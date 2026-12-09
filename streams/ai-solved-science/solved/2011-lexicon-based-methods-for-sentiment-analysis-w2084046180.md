@@ -12,142 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 282d6683f6c4794ff612552f50beda8f94efb2121a9d57581dae03535050a87e
-one_sentence_insight: A hand-crafted lexicon with polarity scores and linguistic valence shifters classifies
-  sentiment across unseen domains without any domain-specific training data.
-the_trick: SO-CAL replaces supervised feature learning with dictionaries of adjectives, nouns, verbs,
-  and adverbs pre-assigned semantic orientation scores on a −5 to +5 scale, then applies three valence
-  shifters—polarity-shift negation, percentage-based intensification, and irrealis blocking—to compute
-  a net orientation score per text. This eliminates the need for domain-specific labeled training data
-  while capturing the pragmatic asymmetry of negation and the graded nature of intensifiers.
-counterfactual: Without the negation shift mechanism, overall accuracy drops from 77.32% to 66.04%, because
-  switch negation (flipping sign) incorrectly treats "not excellent" as equivalent to "atrocious." Without
-  repeated-word downweighting, accuracy drops from 78.74% to 77.32% due to overcounting of salient vocabulary.
+one_sentence_insight: A hand-crafted lexicon with polarity scores and linguistic valence
+  shifters classifies sentiment across unseen domains without any domain-specific
+  training data.
+the_trick: SO-CAL replaces supervised feature learning with dictionaries of adjectives,
+  nouns, verbs, and adverbs pre-assigned semantic orientation scores on a −5 to +5
+  scale, then applies three valence shifters—polarity-shift negation, percentage-based
+  intensification, and irrealis blocking—to compute a net orientation score per text.
+  This eliminates the need for domain-specific labeled training data while capturing
+  the pragmatic asymmetry of negation and the graded nature of intensifiers.
+counterfactual: Without the negation shift mechanism, overall accuracy drops from
+  77.32% to 66.04%, because switch negation (flipping sign) incorrectly treats "not
+  excellent" as equivalent to "atrocious." Without repeated-word downweighting, accuracy
+  drops from 78.74% to 77.32% due to overcounting of salient vocabulary.
 enabling_conditions:
-- Hand-curated lexicons covering adjectives, nouns, verbs, and adverbs with human-annotated SO values
-  validated via Mechanical Turk
-- Polarity-shift negation model that subtracts a fixed value rather than flipping sign, reflecting pragmatic
-  asymmetry between affirmative and negative statements
-- Percentage-based multiplicative intensification that scales with the modified word's existing SO magnitude
-- Irrealis blocking rule that ignores sentiment-bearing words within the scope of non-factual modal markers
-- Repeated-word downweighting (1/n for nth appearance) and 50% boost on negative expressions to correct
-  cognitive weighting biases
+- Hand-curated lexicons covering adjectives, nouns, verbs, and adverbs with human-annotated
+  SO values validated via Mechanical Turk
+- Polarity-shift negation model that subtracts a fixed value rather than flipping
+  sign, reflecting pragmatic asymmetry between affirmative and negative statements
+- Percentage-based multiplicative intensification that scales with the modified word's
+  existing SO magnitude
+- Irrealis blocking rule that ignores sentiment-bearing words within the scope of
+  non-factual modal markers
+- Repeated-word downweighting (1/n for nth appearance) and 50% boost on negative expressions
+  to correct cognitive weighting biases
 problem_structure:
-  objects: Natural-language text tokens mapped to a finite lexicon of sentiment-bearing words, each carrying
-    a scalar semantic orientation value on a −5 to +5 scale, plus contextual valence shifter markers (negators,
-    intensifiers, irrealis modals).
-  unknown: A binary polarity label (positive or negative) for each full text, derived from the aggregated
-    semantic orientation score across all sentiment-bearing tokens.
-  constraints: No domain-specific labeled training data may be used; the system must generalize across
-    arbitrary unseen domains. Lexicon coverage is limited to roughly 5,000 words. Negation must respect
-    pragmatic asymmetry (not flipping sign). Intensification must scale multiplicatively, not additively.
-  objective: Maximize cross-domain classification accuracy of text polarity without overfitting to any
-    single domain's feature distribution.
-  regime: Cross-domain generalization regime with limited lexicon coverage (~5,000 words) applied to review
-    texts of varying length and vocabulary richness; failure mode concentrates in SO-empty texts lacking
-    sentiment-bearing vocabulary.
-  invariants: The semantic orientation scale (−5 to +5) and the valence shifter rules (polarity shift,
-    percentage intensification, irrealis blocking) remain fixed across all domains; the lexicon itself
-    is domain-invariant.
+  objects: Natural-language text tokens mapped to a finite lexicon of sentiment-bearing
+    words, each carrying a scalar semantic orientation value on a −5 to +5 scale,
+    plus contextual valence shifter markers (negators, intensifiers, irrealis modals).
+  unknown: A binary polarity label (positive or negative) for each full text, derived
+    from the aggregated semantic orientation score across all sentiment-bearing tokens.
+  constraints: No domain-specific labeled training data may be used; the system must
+    generalize across arbitrary unseen domains. Lexicon coverage is limited to roughly
+    5,000 words. Negation must respect pragmatic asymmetry (not flipping sign). Intensification
+    must scale multiplicatively, not additively.
+  objective: Maximize cross-domain classification accuracy of text polarity without
+    overfitting to any single domain's feature distribution.
+  regime: Cross-domain generalization regime with limited lexicon coverage (~5,000
+    words) applied to review texts of varying length and vocabulary richness; failure
+    mode concentrates in SO-empty texts lacking sentiment-bearing vocabulary.
+  invariants: The semantic orientation scale (−5 to +5) and the valence shifter rules
+    (polarity shift, percentage intensification, irrealis blocking) remain fixed across
+    all domains; the lexicon itself is domain-invariant.
 failed_attempts:
 - approach: Supervised SVM classifiers trained on domain-specific labeled data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: SVM classifiers achieve high within-domain accuracy (85.1% on movie reviews) but extract
-    domain-specific features—such as function words like "as," "yet," "with," "both" appearing as extremely
-    positive—that are artifacts of the training domain and do not transfer to new domains.
+  why_it_failed: SVM classifiers achieve high within-domain accuracy (85.1% on movie
+    reviews) but extract domain-specific features—such as function words like "as,"
+    "yet," "with," "both" appearing as extremely positive—that are artifacts of the
+    training domain and do not transfer to new domains.
   span: s:003
-- approach: Simple dictionary approach using only adjectives with binary ±2 values and switch negation
-    (polarity flip)
+- approach: Simple dictionary approach using only adjectives with binary ±2 values
+    and switch negation (polarity flip)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: 'Switch negation fundamentally misrepresents pragmatic reality: negating "excellent"
-    (+5) yields "not excellent" which is intuitively far from "atrocious" (−5), and affirmative and negative
-    sentences are not symmetrical, making the polarity flip model structurally inadequate.'
+  why_it_failed: 'Switch negation fundamentally misrepresents pragmatic reality: negating
+    "excellent" (+5) yields "not excellent" which is intuitively far from "atrocious"
+    (−5), and affirmative and negative sentences are not symmetrical, making the polarity
+    flip model structurally inadequate.'
   span: s:011
 - approach: Simple additive intensification (e.g., +1 for "very")
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Additive intensification fails to account for the wide range of intensifiers within the
-    same subcategory and ignores that amplification of already strong ("loud") items should involve a
-    proportionally greater overall increase, which a fixed additive constant cannot capture.
+  why_it_failed: Additive intensification fails to account for the wide range of intensifiers
+    within the same subcategory and ignores that amplification of already strong ("loud")
+    items should involve a proportionally greater overall increase, which a fixed
+    additive constant cannot capture.
   span: s:009
-- approach: Hybrid methods combining statistical and lexicon-based approaches at sentence level
+- approach: Hybrid methods combining statistical and lexicon-based approaches at sentence
+    level
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Hybrid methods achieve only 71.1% average accuracy across all domains and operate on
-    sentences rather than full texts, limiting their ability to capture document-level sentiment aggregation.
+  why_it_failed: Hybrid methods achieve only 71.1% average accuracy across all domains
+    and operate on sentences rather than full texts, limiting their ability to capture
+    document-level sentiment aggregation.
   span: s:018
 operator_interface:
   requires:
-  - A tokenized text stream where each token can be looked up in a pre-annotated polarity lexicon
-  - Lexicon entries with scalar semantic-orientation values on a bounded continuous scale
-  - Identifiable valence-shifter tokens (negators, intensifiers, irrealis markers) with known modifier
-    parameters
+  - A tokenized text stream where each token can be looked up in a pre-annotated polarity
+    lexicon
+  - Lexicon entries with scalar semantic-orientation values on a bounded continuous
+    scale
+  - Identifiable valence-shifter tokens (negators, intensifiers, irrealis markers)
+    with known modifier parameters
   produces:
-  - A single scalar net semantic-orientation score per text segment, sign-determinable as positive or
-    negative
-  - Domain-invariant polarity classification without any domain-specific training data
+  - A single scalar net semantic-orientation score per text segment, sign-determinable
+    as positive or negative
+  - Domain-invariant polarity classification without any domain-specific training
+    data
   conflicts_with:
-  - Texts with zero lexicon-covered tokens (SO-empty texts) produce undefined or zero scores
-  - Contexts requiring domain-specific feature interactions not captured by word-level additive scoring
+  - Texts with zero lexicon-covered tokens (SO-empty texts) produce undefined or zero
+    scores
+  - Contexts requiring domain-specific feature interactions not captured by word-level
+    additive scoring
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: valence_shifted_lexicon_composition
-  abstract_form: 'A hand-annotated scalar dictionary of tokens is composed with context-sensitive algebraic
-    modifiers
+  abstract_form: 'A hand-annotated scalar dictionary of tokens is composed with context-sensitive
+    algebraic modifiers
 
-    (additive polarity shift, multiplicative intensification, scope blocking, frequency damping) to produce
+    (additive polarity shift, multiplicative intensification, scope blocking, frequency
+    damping) to produce
 
-    a single net scalar score per input, achieving domain-invariant classification without supervised
-    training.
+    a single net scalar score per input, achieving domain-invariant classification
+    without supervised training.
 
     '
-  before_state: 'A tokenized input stream with no domain-specific training data available; a pre-built
-    lexicon maps
+  before_state: 'A tokenized input stream with no domain-specific training data available;
+    a pre-built lexicon maps
 
-    individual tokens to scalar orientation values on a bounded scale, but raw additive summation of
+    individual tokens to scalar orientation values on a bounded scale, but raw additive
+    summation of
 
     these values fails under negation, intensification, and non-factive contexts.
 
     '
-  obstacle: 'Supervised classifiers learn domain-specific features (function words, domain nouns) that
-    do not
+  obstacle: 'Supervised classifiers learn domain-specific features (function words,
+    domain nouns) that do not
 
-    transfer across domains; naive polarity-flip negation is asymmetric and pragmatically wrong;
+    transfer across domains; naive polarity-flip negation is asymmetric and pragmatically
+    wrong;
 
     uniform additive intensification ignores graded intensity differences among modifiers.
 
     '
-  transformation: 'Replace supervised feature learning with a fixed lexicon lookup, then apply three compositional
+  transformation: 'Replace supervised feature learning with a fixed lexicon lookup,
+    then apply three compositional
 
-    valence shifters in sequence: (1) negation applies an additive polarity shift (subtract constant c)
+    valence shifters in sequence: (1) negation applies an additive polarity shift
+    (subtract constant c)
 
-    rather than sign-flip, (2) intensification applies a multiplicative percentage modifier to the
+    rather than sign-flip, (2) intensification applies a multiplicative percentage
+    modifier to the
 
-    modified token''s score, (3) irrealis markers block (zero out) the scores of all tokens within their
+    modified token''s score, (3) irrealis markers block (zero out) the scores of all
+    tokens within their
 
-    scope. Additionally, the nth occurrence of a repeated token receives weight 1/n, and negative
+    scope. Additionally, the nth occurrence of a repeated token receives weight 1/n,
+    and negative
 
-    expressions receive a fixed multiplicative boost. The final score is the sum of all adjusted token
+    expressions receive a fixed multiplicative boost. The final score is the sum of
+    all adjusted token
 
     scores; its sign determines the classification.
 
     '
-  invariant_exploited: 'Additive separability of word-level contributions to a global scalar, combined
-    with the empirical
+  invariant_exploited: 'Additive separability of word-level contributions to a global
+    scalar, combined with the empirical
 
-    observation that negation is an asymmetric shift (not a reflection) and intensification is
+    observation that negation is an asymmetric shift (not a reflection) and intensification
+    is
 
-    multiplicative (not additive), preserves the compositional structure while correcting the
+    multiplicative (not additive), preserves the compositional structure while correcting
+    the
 
     pragmatic asymmetry that breaks naive flip-based models.
 
     '
-  cost_paid: 'Requires a manually curated lexicon (~5,000 entries) with human-annotated orientation values;
+  cost_paid: 'Requires a manually curated lexicon (~5,000 entries) with human-annotated
+    orientation values;
 
-    fails entirely on texts with no lexicon-covered tokens (up to 54% of certain text types);
+    fails entirely on texts with no lexicon-covered tokens (up to 54% of certain text
+    types);
 
-    cannot capture domain-specific or context-dependent word meanings absent from the lexicon;
+    cannot capture domain-specific or context-dependent word meanings absent from
+    the lexicon;
 
     fixed negation-shift constant and fixed negative-boost factor are global hyperparameters
 
@@ -155,19 +185,20 @@ operator_card:
 
     '
   preconditions:
-  - A pre-annotated lexicon covering the dominant vocabulary of the target language with scalar orientation
-    values
-  - Tokenized input with identifiable boundaries for negation scope, intensification scope, and irrealis
-    scope
+  - A pre-annotated lexicon covering the dominant vocabulary of the target language
+    with scalar orientation values
+  - Tokenized input with identifiable boundaries for negation scope, intensification
+    scope, and irrealis scope
   - Texts must contain at least some lexicon-covered tokens for the score to be defined
   failure_modes:
-  - SO-empty texts (zero lexicon hits) yield no classification signal, constituting up to 54% of short
-    or headline-style texts
-  - Domain-specific polysemy (words whose orientation flips by domain) is not captured by a single fixed
-    lexicon entry
-  - Fixed negation-shift constant may be suboptimal for languages or genres with different negation semantics
-  - Additive composition assumes token contributions are independent, failing on complex multi-clause
-    or sarcastic constructions
+  - SO-empty texts (zero lexicon hits) yield no classification signal, constituting
+    up to 54% of short or headline-style texts
+  - Domain-specific polysemy (words whose orientation flips by domain) is not captured
+    by a single fixed lexicon entry
+  - Fixed negation-shift constant may be suboptimal for languages or genres with different
+    negation semantics
+  - Additive composition assumes token contributions are independent, failing on complex
+    multi-clause or sarcastic constructions
 sources:
 - id: W2084046180
   title: Lexicon-Based Methods for Sentiment Analysis
@@ -217,6 +248,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

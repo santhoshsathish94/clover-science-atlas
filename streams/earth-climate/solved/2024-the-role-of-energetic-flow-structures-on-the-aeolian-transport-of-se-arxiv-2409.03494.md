@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2409.03494
 kind: solved_problem
-title: The role of energetic flow structures on the aeolian transport of sediment and plastic debris
+title: The role of energetic flow structures on the aeolian transport of sediment
+  and plastic debris
 year: 2024
 streams:
 - earth-climate
@@ -12,142 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f79e64a3dcec29ca9974d3d98b1b0ae9062c75e6282a998f0c82153f1f5bf4f4
-one_sentence_insight: Coarse sediment and plastic debris begin moving because individual turbulent gusts
-  deliver enough sustained energy to push a particle past its critical vertical displacement, not because
-  time-averaged drag exceeds a threshold.
-the_trick: 'Replace the classical time-averaged force criterion with an event-based energy criterion:
-  integrate the excess aerodynamic force above the initial threshold over the duration of each individual
-  flow event, and compare that integral to the geopotential energy barrier F_g·z_cr divided by a transfer
-  efficiency C_eff. This cleanly separates rocking (insufficient energy, particle falls back) from full
-  rolling entrainment (sufficient energy, particle escapes its pocket).'
-counterfactual: Without the event-based framing, short-lived gusts that exceed the mean threshold force
-  are indistinguishable from sustained gusts, so rocking and rolling entrainment cannot be separated and
-  the geomorphic work done by the wind remains unquantified. The time-averaged criterion cannot differentiate
-  between a particle that merely rocks and one that achieves full entrainment.
+one_sentence_insight: Coarse sediment and plastic debris begin moving because individual
+  turbulent gusts deliver enough sustained energy to push a particle past its critical
+  vertical displacement, not because time-averaged drag exceeds a threshold.
+the_trick: 'Replace the classical time-averaged force criterion with an event-based
+  energy criterion: integrate the excess aerodynamic force above the initial threshold
+  over the duration of each individual flow event, and compare that integral to the
+  geopotential energy barrier F_g·z_cr divided by a transfer efficiency C_eff. This
+  cleanly separates rocking (insufficient energy, particle falls back) from full rolling
+  entrainment (sufficient energy, particle escapes its pocket).'
+counterfactual: Without the event-based framing, short-lived gusts that exceed the
+  mean threshold force are indistinguishable from sustained gusts, so rocking and
+  rolling entrainment cannot be separated and the geomorphic work done by the wind
+  remains unquantified. The time-averaged criterion cannot differentiate between a
+  particle that merely rocks and one that achieves full entrainment.
 enabling_conditions:
-- Taylor frozen-turbulence hypothesis allows translating flow structures to be treated as coherent events
-  impinging on a particle
-- High-frequency (1000 Hz) synchronized measurement of both particle displacement and upwind velocity
-  resolves individual events
-- Geometric pocket model provides a deterministic critical vertical displacement z_cr for spherical particles
-  on a uniform surface
-- Event duration T_f is well-defined as the interval where instantaneous drag exceeds initial resistance
-  and net impulse remains positive
+- Taylor frozen-turbulence hypothesis allows translating flow structures to be treated
+  as coherent events impinging on a particle
+- High-frequency (1000 Hz) synchronized measurement of both particle displacement
+  and upwind velocity resolves individual events
+- Geometric pocket model provides a deterministic critical vertical displacement z_cr
+  for spherical particles on a uniform surface
+- Event duration T_f is well-defined as the interval where instantaneous drag exceeds
+  initial resistance and net impulse remains positive
 problem_structure:
-  objects: Coarse spherical particles resting in geometric pockets on a rough bed, subjected to fluctuating
-    aerodynamic drag forces from turbulent boundary-layer flow structures (energetic flow events).
-  unknown: Whether a given turbulent flow event causes rocking (incomplete displacement) or full rolling
-    entrainment (complete escape from the pocket), as a function of event energy content and duration.
-  constraints: Only aerodynamic drag considered (no lift). Particles are spherical on a uniform surface
-    so z_cr is deterministic. Taylor frozen-turbulence hypothesis must hold. Events are defined by instantaneous
-    force exceeding initial resistance F_cr,0.
-  objective: Determine whether the energy integral of excess drag force over event duration exceeds the
-    critical geopotential barrier F_g·z_cr / C_eff, thereby classifying each event as rocking or rolling.
-  regime: Near-threshold aeolian transport of coarse (gravel-size) particles in low-speed wind tunnels;
-    mean velocities just above the classical Bagnold threshold where intermittent rocking and rolling
-    coexist.
-  invariants: The critical vertical displacement z_cr is fixed by pocket geometry (L_R, theta_0, theta_cr).
-    The particle's terminal velocity omega and weight F_g are constant. The energy barrier F_g·z_cr is
-    invariant for a given particle-bed configuration.
+  objects: Coarse spherical particles resting in geometric pockets on a rough bed,
+    subjected to fluctuating aerodynamic drag forces from turbulent boundary-layer
+    flow structures (energetic flow events).
+  unknown: Whether a given turbulent flow event causes rocking (incomplete displacement)
+    or full rolling entrainment (complete escape from the pocket), as a function of
+    event energy content and duration.
+  constraints: Only aerodynamic drag considered (no lift). Particles are spherical
+    on a uniform surface so z_cr is deterministic. Taylor frozen-turbulence hypothesis
+    must hold. Events are defined by instantaneous force exceeding initial resistance
+    F_cr,0.
+  objective: Determine whether the energy integral of excess drag force over event
+    duration exceeds the critical geopotential barrier F_g·z_cr / C_eff, thereby classifying
+    each event as rocking or rolling.
+  regime: Near-threshold aeolian transport of coarse (gravel-size) particles in low-speed
+    wind tunnels; mean velocities just above the classical Bagnold threshold where
+    intermittent rocking and rolling coexist.
+  invariants: The critical vertical displacement z_cr is fixed by pocket geometry
+    (L_R, theta_0, theta_cr). The particle's terminal velocity omega and weight F_g
+    are constant. The energy barrier F_g·z_cr is invariant for a given particle-bed
+    configuration.
 failed_attempts:
-- approach: Classical Bagnold time-averaged force criterion using constant friction velocity from logarithmic
-    wind profile
+- approach: Classical Bagnold time-averaged force criterion using constant friction
+    velocity from logarithmic wind profile
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard framework relies on time-averaged flow measurements and a constant friction
-    velocity, which fails to capture the highly fluctuating aerodynamic forcing that actually triggers
-    intermittent particle movements, making it impossible to distinguish rocking from rolling entrainment.
+  why_it_failed: The standard framework relies on time-averaged flow measurements
+    and a constant friction velocity, which fails to capture the highly fluctuating
+    aerodynamic forcing that actually triggers intermittent particle movements, making
+    it impossible to distinguish rocking from rolling entrainment.
   span: s:008
-- approach: Refinements incorporating turbulence intensity and other corrections but still using averaged
-    flow data
+- approach: Refinements incorporating turbulence intensity and other corrections but
+    still using averaged flow data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These refinements still employ averaged flow data, missing the episodic character of
-    natural sediment transport where short-lived but energetic wind bursts drive particle motion rather
-    than steady mean forces.
+  why_it_failed: These refinements still employ averaged flow data, missing the episodic
+    character of natural sediment transport where short-lived but energetic wind bursts
+    drive particle motion rather than steady mean forces.
   span: s:008
 - approach: Probabilistic approaches accounting for turbulent fluctuations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Probabilistic approaches exist but fail to describe the rich dynamics of individual particles—specifically,
-    whether a particle merely rocks or achieves full entrainment—because instantaneous force magnitude
-    alone is insufficient to predict entrainment outcome.
+  why_it_failed: Probabilistic approaches exist but fail to describe the rich dynamics
+    of individual particles—specifically, whether a particle merely rocks or achieves
+    full entrainment—because instantaneous force magnitude alone is insufficient to
+    predict entrainment outcome.
   span: s:008
 - approach: Instantaneous force threshold criterion (peak force exceeds critical force)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: A short-lived gust may exceed the threshold force yet the particle only rocks and falls
-    back, while a slightly weaker but more sustained gust achieves full rolling; the instantaneous force
-    criterion cannot differentiate between these two outcomes.
+  why_it_failed: A short-lived gust may exceed the threshold force yet the particle
+    only rocks and falls back, while a slightly weaker but more sustained gust achieves
+    full rolling; the instantaneous force criterion cannot differentiate between these
+    two outcomes.
   span: s:012
 operator_interface:
   requires:
-  - A fluctuating input signal decomposable into discrete events by threshold-exceedance detection
-  - A well-defined scalar energy barrier (potential well depth) for the target state transition
-  - Event duration measurable as the interval where instantaneous forcing exceeds static resistance
+  - A fluctuating input signal decomposable into discrete events by threshold-exceedance
+    detection
+  - A well-defined scalar energy barrier (potential well depth) for the target state
+    transition
+  - Event duration measurable as the interval where instantaneous forcing exceeds
+    static resistance
   - A transfer-efficiency factor mapping input energy to useful work on the target
   produces:
-  - A binary classification (transition vs. no-transition) per event based on integrated excess energy
-    vs. barrier
+  - A binary classification (transition vs. no-transition) per event based on integrated
+    excess energy vs. barrier
   - A continuous energy-delivered metric per event enabling frequency-based rate prediction
   conflicts_with:
-  - Systems where the transition depends on force magnitude alone without duration (impulsive/instantaneous
-    forcing)
+  - Systems where the transition depends on force magnitude alone without duration
+    (impulsive/instantaneous forcing)
   - Systems where the energy barrier is not well-defined or is stochastic across realizations
-  - Regimes where the frozen-turbulence (Taylor) hypothesis breaks down for the relevant frequency range
+  - Regimes where the frozen-turbulence (Taylor) hypothesis breaks down for the relevant
+    frequency range
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace a time-averaged threshold criterion with an event-level energy integral: decompose
-    a fluctuating forcing signal into discrete threshold-exceeding events, integrate the excess forcing
-    above a static resistance over each event''s duration, and classify each event as successful or failed
-    by comparing the integrated excess to a fixed scalar energy barrier.
+  abstract_form: 'Replace a time-averaged threshold criterion with an event-level
+    energy integral: decompose a fluctuating forcing signal into discrete threshold-exceeding
+    events, integrate the excess forcing above a static resistance over each event''s
+    duration, and classify each event as successful or failed by comparing the integrated
+    excess to a fixed scalar energy barrier.
 
     '
-  before_state: 'A fluctuating scalar forcing signal acting on a system with a known static resistance
-    threshold and a finite potential barrier separating a resting state from a mobile state; only time-averaged
-    statistics of the forcing are available or used.
+  before_state: 'A fluctuating scalar forcing signal acting on a system with a known
+    static resistance threshold and a finite potential barrier separating a resting
+    state from a mobile state; only time-averaged statistics of the forcing are available
+    or used.
 
     '
-  obstacle: 'The time-averaged forcing magnitude cannot distinguish short-lived high-amplitude excursions
-    (which cause only partial, reversible displacement) from sustained moderate-amplitude excursions (which
-    cause complete state transition), because both may yield the same mean force; the binary outcome depends
-    on the product of excess magnitude and duration, not magnitude alone.
+  obstacle: 'The time-averaged forcing magnitude cannot distinguish short-lived high-amplitude
+    excursions (which cause only partial, reversible displacement) from sustained
+    moderate-amplitude excursions (which cause complete state transition), because
+    both may yield the same mean force; the binary outcome depends on the product
+    of excess magnitude and duration, not magnitude alone.
 
     '
-  transformation: '(1) Detect each event as a contiguous interval [t₀, t₀+T_f] where instantaneous forcing
-    exceeds static resistance. (2) Compute the energy integral W_i = ∫_{t₀}^{t₀+T_f} [F(t) − F_cr] dt
-    for each event. (3) Compare W_i to the scalar barrier E_barrier = F_g · z_cr / C_eff. (4) Classify
-    event as transition if W_i ≥ E_barrier, else as partial/reversible.
+  transformation: '(1) Detect each event as a contiguous interval [t₀, t₀+T_f] where
+    instantaneous forcing exceeds static resistance. (2) Compute the energy integral
+    W_i = ∫_{t₀}^{t₀+T_f} [F(t) − F_cr] dt for each event. (3) Compare W_i to the
+    scalar barrier E_barrier = F_g · z_cr / C_eff. (4) Classify event as transition
+    if W_i ≥ E_barrier, else as partial/reversible.
 
     '
-  invariant_exploited: 'The work-energy theorem: the net displacement achieved by a forcing event depends
-    on the time-integral of excess force (impulse/work), not on the peak force; this integral is invariant
-    to the temporal shape of the excess within the event window.
+  invariant_exploited: 'The work-energy theorem: the net displacement achieved by
+    a forcing event depends on the time-integral of excess force (impulse/work), not
+    on the peak force; this integral is invariant to the temporal shape of the excess
+    within the event window.
 
     '
-  cost_paid: 'Requires high-temporal-resolution time-series of the instantaneous forcing (not just ensemble
-    averages); assumes a single dominant forcing mode per event (superposition of overlapping events is
-    not resolved); requires prior knowledge of the scalar energy barrier and transfer efficiency.
+  cost_paid: 'Requires high-temporal-resolution time-series of the instantaneous forcing
+    (not just ensemble averages); assumes a single dominant forcing mode per event
+    (superposition of overlapping events is not resolved); requires prior knowledge
+    of the scalar energy barrier and transfer efficiency.
 
     '
   preconditions:
-  - The forcing signal must be decomposable into discrete, non-overlapping events by threshold-exceedance
-    detection
-  - The system must possess a well-defined, deterministic scalar energy barrier for the target transition
-  - The forcing must act through a mechanism where work (force × displacement) is the relevant coupling,
-    not impulse or torque alone
+  - The forcing signal must be decomposable into discrete, non-overlapping events
+    by threshold-exceedance detection
+  - The system must possess a well-defined, deterministic scalar energy barrier for
+    the target transition
+  - The forcing must act through a mechanism where work (force × displacement) is
+    the relevant coupling, not impulse or torque alone
   - The event duration must be resolvable at the sampling rate of the forcing measurement
   failure_modes:
   - Overlapping or nested events violate the single-event decomposition assumption
-  - Stochastic or spatially heterogeneous barriers make E_barrier ill-defined, collapsing the binary classification
-    into a probabilistic one
-  - Very high-frequency forcing components aliased below the sampling rate are missed, underestimating
-    event energy
-  - Systems where the transition is driven by impulsive momentum transfer (force × time) rather than work
-    (force × displacement) require a different integral invariant
+  - Stochastic or spatially heterogeneous barriers make E_barrier ill-defined, collapsing
+    the binary classification into a probabilistic one
+  - Very high-frequency forcing components aliased below the sampling rate are missed,
+    underestimating event energy
+  - Systems where the transition is driven by impulsive momentum transfer (force ×
+    time) rather than work (force × displacement) require a different integral invariant
 sources:
 - id: ARXIV-2409.03494
-  title: The role of energetic flow structures on the aeolian transport of sediment and plastic debris
+  title: The role of energetic flow structures on the aeolian transport of sediment
+    and plastic debris
   url: https://arxiv.org/abs/2409.03494
 solves:
 - P-the-role-of-energetic-flow-structures-on-the-aeolian-tra
@@ -189,6 +212,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

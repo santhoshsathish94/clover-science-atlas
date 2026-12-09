@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4646826
 kind: solved_problem
-title: Three-dimensional printing of complex biological structures by freeform reversible embedding of
-  suspended hydrogels
+title: Three-dimensional printing of complex biological structures by freeform reversible
+  embedding of suspended hydrogels
 year: 2015
 streams:
 - engineering
@@ -13,170 +13,202 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 920ae49d7b8a248e08ce0710bba9abe28234c1d2aa44d2d9d4aae3555e63bd67
-one_sentence_insight: FRESH 3D prints soft hydrogels by extruding them into a yield-stress gelatin microparticle
-  bath that holds each filament in place until it gels, then melts away on heating.
-the_trick: 'A slurry of gelatin microparticles behaves as a Bingham plastic: it resists low shear like
-  a solid so printed filaments stay put, but flows locally when the extrusion needle pushes through at
-  higher stress. Because gelatin is thermoreversible, the entire support bath liquefies at 37 °C and drains
-  away, leaving the printed structure freestanding without mechanical damage.'
-counterfactual: Without the yield-stress support bath, soft hydrogels with elastic modulus below 500 kPa
-  would immediately collapse or spread under their own weight the moment they are extruded, making freeform
-  3D geometries impossible to fabricate.
+one_sentence_insight: FRESH 3D prints soft hydrogels by extruding them into a yield-stress
+  gelatin microparticle bath that holds each filament in place until it gels, then
+  melts away on heating.
+the_trick: 'A slurry of gelatin microparticles behaves as a Bingham plastic: it resists
+  low shear like a solid so printed filaments stay put, but flows locally when the
+  extrusion needle pushes through at higher stress. Because gelatin is thermoreversible,
+  the entire support bath liquefies at 37 °C and drains away, leaving the printed
+  structure freestanding without mechanical damage.'
+counterfactual: Without the yield-stress support bath, soft hydrogels with elastic
+  modulus below 500 kPa would immediately collapse or spread under their own weight
+  the moment they are extruded, making freeform 3D geometries impossible to fabricate.
 enabling_conditions:
-- Gelatin microparticle slurry must exhibit Bingham-plastic rheology with a well-defined yield stress
-  (achieved by blending a 4.5% w/v gelatin block for ~120 s and centrifuging to remove supernatant).
-- The printed hydrogel must gelate rapidly enough (via chemical cross-linking such as divalent cations)
-  to hold its shape before the bath can be removed.
-- The support bath material (gelatin) must be thermoreversible so it melts cleanly at physiological temperature
-  (37 °C) without damaging the printed structure or embedded cells.
-- A custom syringe-based extruder with fine-gauge needles (e.g., 150 μm stainless steel) must be used
-  to achieve sufficient spatial resolution for micro-architectural features.
+- Gelatin microparticle slurry must exhibit Bingham-plastic rheology with a well-defined
+  yield stress (achieved by blending a 4.5% w/v gelatin block for ~120 s and centrifuging
+  to remove supernatant).
+- The printed hydrogel must gelate rapidly enough (via chemical cross-linking such
+  as divalent cations) to hold its shape before the bath can be removed.
+- The support bath material (gelatin) must be thermoreversible so it melts cleanly
+  at physiological temperature (37 °C) without damaging the printed structure or embedded
+  cells.
+- A custom syringe-based extruder with fine-gauge needles (e.g., 150 μm stainless
+  steel) must be used to achieve sufficient spatial resolution for micro-architectural
+  features.
 problem_structure:
-  objects: Soft biomaterial hydrogels (alginate, collagen, fibrin) with elastic moduli <500 kPa, deposited
-    as continuous filaments in a yield-stress granular support bath of gelatin microparticles.
-  unknown: The three-dimensional spatial arrangement of deposited hydrogel filaments that reproduces a
-    target geometry (e.g., from CT or MRI data) while maintaining structural fidelity and mechanical integrity.
-  constraints: Each filament must be held in place by the bath until cross-linked; the extruder cannot
-    pass through previously deposited material; the bath must remain solid at deposition temperature and
-    melt cleanly at 37 °C; cells (if present) require pH-, ionic-, temperature-, and sterility-controlled
-    aqueous environment.
-  objective: Maximize geometric complexity and fidelity of freeform 3D printed soft-hydrogel structures
-    while preserving the mechanical and biological functionality of the printed material.
-  regime: Low-elastic-modulus regime (<500 kPa, often <100 kPa) where gravitational and capillary forces
-    dominate over material cohesion, making unsupported deposition impossible.
-  invariants: The Bingham-plastic character of the support bath (yield stress below which it behaves as
-    a rigid body) is invariant throughout the print; the thermoreversible phase transition of gelatin
-    (solid below ~30 °C, liquid at 37 °C) is preserved across the process.
+  objects: Soft biomaterial hydrogels (alginate, collagen, fibrin) with elastic moduli
+    <500 kPa, deposited as continuous filaments in a yield-stress granular support
+    bath of gelatin microparticles.
+  unknown: The three-dimensional spatial arrangement of deposited hydrogel filaments
+    that reproduces a target geometry (e.g., from CT or MRI data) while maintaining
+    structural fidelity and mechanical integrity.
+  constraints: Each filament must be held in place by the bath until cross-linked;
+    the extruder cannot pass through previously deposited material; the bath must
+    remain solid at deposition temperature and melt cleanly at 37 °C; cells (if present)
+    require pH-, ionic-, temperature-, and sterility-controlled aqueous environment.
+  objective: Maximize geometric complexity and fidelity of freeform 3D printed soft-hydrogel
+    structures while preserving the mechanical and biological functionality of the
+    printed material.
+  regime: Low-elastic-modulus regime (<500 kPa, often <100 kPa) where gravitational
+    and capillary forces dominate over material cohesion, making unsupported deposition
+    impossible.
+  invariants: The Bingham-plastic character of the support bath (yield stress below
+    which it behaves as a rigid body) is invariant throughout the print; the thermoreversible
+    phase transition of gelatin (solid below ~30 °C, liquid at 37 °C) is preserved
+    across the process.
 failed_attempts:
-- approach: Syringe-based extrusion printing of PDMS elastomer and alginate hydrogel without a support
-    bath
+- approach: Syringe-based extrusion printing of PDMS elastomer and alginate hydrogel
+    without a support bath
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Syringe-based extrusion without support limited the complexity of microstructures and
-    3D anisotropy that could be achieved, because soft filaments collapsed under gravity before cross-linking.
+  why_it_failed: Syringe-based extrusion without support limited the complexity of
+    microstructures and 3D anisotropy that could be achieved, because soft filaments
+    collapsed under gravity before cross-linking.
   span: s:004
-- approach: Direct bioprinting of fibrin, gelatin, and decellularized-tissue protein mixtures, or casting
-    ECM gels around dissolvable templates
+- approach: Direct bioprinting of fibrin, gelatin, and decellularized-tissue protein
+    mixtures, or casting ECM gels around dissolvable templates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches expanded the range of printable materials only partially and still could
-    not produce the complex, freeform 3D architectures needed to recapitulate true tissue geometry.
+  why_it_failed: These approaches expanded the range of printable materials only partially
+    and still could not produce the complex, freeform 3D architectures needed to recapitulate
+    true tissue geometry.
   span: s:004
 - approach: Printing soft hydrogels in air without any sacrificial support medium
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Soft materials with elastic modulus below 500 kPa lack the structural rigidity to support
-    themselves during freeform deposition and collapse immediately, making air-based printing fundamentally
-    infeasible in this regime.
+  why_it_failed: Soft materials with elastic modulus below 500 kPa lack the structural
+    rigidity to support themselves during freeform deposition and collapse immediately,
+    making air-based printing fundamentally infeasible in this regime.
   span: s:007
 operator_interface:
   requires:
-  - A printable material whose elastic modulus is below ~500 kPa and which can undergo rapid cross-linking
-    (e.g., ionic, thermal, or enzymatic gelation) within the residence time in the support bath
-  - A sacrificial support material that exhibits Bingham-plastic rheology (finite yield stress τ_y below
-    which it behaves as a rigid body) and is thermoreversibly removable (solid at processing temperature,
-    liquid at release temperature)
-  - A deposition system capable of precise syringe-based extrusion through a sub-millimeter nozzle into
-    a granular yield-stress medium
+  - A printable material whose elastic modulus is below ~500 kPa and which can undergo
+    rapid cross-linking (e.g., ionic, thermal, or enzymatic gelation) within the residence
+    time in the support bath
+  - A sacrificial support material that exhibits Bingham-plastic rheology (finite
+    yield stress τ_y below which it behaves as a rigid body) and is thermoreversibly
+    removable (solid at processing temperature, liquid at release temperature)
+  - A deposition system capable of precise syringe-based extrusion through a sub-millimeter
+    nozzle into a granular yield-stress medium
   produces:
-  - A freeform 3D solid structure of soft material with preserved geometry, capable of withstanding elastic
-    strain up to ~40% and recovering, with feature fidelity (length/width variation <15%, angular deviation
-    ≤3°)
-  - A clean release of the printed structure from the support bath via phase-transition melting, leaving
-    no residual support material
+  - A freeform 3D solid structure of soft material with preserved geometry, capable
+    of withstanding elastic strain up to ~40% and recovering, with feature fidelity
+    (length/width variation <15%, angular deviation ≤3°)
+  - A clean release of the printed structure from the support bath via phase-transition
+    melting, leaving no residual support material
   conflicts_with:
-  - Materials that cannot gel rapidly enough in the bath will diffuse before cross-linking, destroying
-    spatial fidelity
-  - Support bath blend times exceeding ~120 s cause gelatin microparticles to fully dissolve, eliminating
-    the yield-stress regime
-  - Structures requiring sub-100 μm feature resolution may exceed the ~55 μm mean particle diameter of
-    the support bath, limiting resolution
+  - Materials that cannot gel rapidly enough in the bath will diffuse before cross-linking,
+    destroying spatial fidelity
+  - Support bath blend times exceeding ~120 s cause gelatin microparticles to fully
+    dissolve, eliminating the yield-stress regime
+  - Structures requiring sub-100 μm feature resolution may exceed the ~55 μm mean
+    particle diameter of the support bath, limiting resolution
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: yield_stress_embedded_freeform_deposition
-  abstract_form: 'A granular yield-stress medium (Bingham plastic) is embedded around a target volume;
-    a nozzle
+  abstract_form: 'A granular yield-stress medium (Bingham plastic) is embedded around
+    a target volume; a nozzle
 
-    extrudes a liquid-phase material into the medium, which locally yields to admit the filament and
+    extrudes a liquid-phase material into the medium, which locally yields to admit
+    the filament and
 
-    then re-solidifies around it, immobilizing the material in freeform 3D space until cross-linking
+    then re-solidifies around it, immobilizing the material in freeform 3D space until
+    cross-linking
 
-    locks the geometry; the medium is subsequently removed by a reversible phase transition, releasing
+    locks the geometry; the medium is subsequently removed by a reversible phase transition,
+    releasing
 
     the solid structure without mechanical disturbance.
 
     '
-  before_state: 'A soft, low-modulus (<500 kPa) liquid-phase material that must be shaped into a complex
-    3D
+  before_state: 'A soft, low-modulus (<500 kPa) liquid-phase material that must be
+    shaped into a complex 3D
 
-    geometry but cannot self-support under gravity or surface tension when deposited in free space.
+    geometry but cannot self-support under gravity or surface tension when deposited
+    in free space.
 
     '
-  obstacle: 'Any material whose elastic modulus is below the threshold for self-supporting extrusion will
+  obstacle: 'Any material whose elastic modulus is below the threshold for self-supporting
+    extrusion will
 
-    collapse or deform under its own weight when printed without external mechanical support, and
+    collapse or deform under its own weight when printed without external mechanical
+    support, and
 
     conventional rigid scaffolds cannot be removed without damaging the soft structure.
 
     '
-  transformation: 'Embed the deposition volume in a Bingham-plastic granular slurry whose yield stress
-    τ_y exceeds
+  transformation: 'Embed the deposition volume in a Bingham-plastic granular slurry
+    whose yield stress τ_y exceeds
 
-    the gravitational and capillary forces acting on the extruded filament (so the filament is held
+    the gravitational and capillary forces acting on the extruded filament (so the
+    filament is held
 
-    in place), while the nozzle''s local shear stress exceeds τ_y (so the nozzle can penetrate and
+    in place), while the nozzle''s local shear stress exceeds τ_y (so the nozzle can
+    penetrate and
 
-    deposit). After cross-linking locks the filament network, apply a reversible phase transition
+    deposit). After cross-linking locks the filament network, apply a reversible phase
+    transition
 
-    (thermal melting) to liquefy and drain the support medium, releasing the freeform solid.
+    (thermal melting) to liquefy and drain the support medium, releasing the freeform
+    solid.
 
     '
-  invariant_exploited: 'The Bingham-plastic constitutive law τ = τ_y + μ_p·γ̇ creates a sharp rheological
-    dichotomy:
+  invariant_exploited: 'The Bingham-plastic constitutive law τ = τ_y + μ_p·γ̇ creates
+    a sharp rheological dichotomy:
 
-    below τ_y the medium acts as a rigid solid (immobilizing the filament), above τ_y it flows as a
+    below τ_y the medium acts as a rigid solid (immobilizing the filament), above
+    τ_y it flows as a
 
-    viscous fluid (admitting the nozzle). The thermoreversible sol-gel transition of the support
+    viscous fluid (admitting the nozzle). The thermoreversible sol-gel transition
+    of the support
 
-    material provides a clean, residue-free release pathway orthogonal to the cross-linking chemistry
+    material provides a clean, residue-free release pathway orthogonal to the cross-linking
+    chemistry
 
     of the printed material.
 
     '
-  cost_paid: 'Resolution is bounded below by the mean particle diameter of the support bath (~55 μm),
-    limiting
+  cost_paid: 'Resolution is bounded below by the mean particle diameter of the support
+    bath (~55 μm), limiting
 
-    minimum feature size. Blend-time control is critical: over-processing dissolves microparticles and
+    minimum feature size. Blend-time control is critical: over-processing dissolves
+    microparticles and
 
-    destroys the yield-stress regime. Wall thickness must be increased relative to the digital model
+    destroys the yield-stress regime. Wall thickness must be increased relative to
+    the digital model
 
-    to ensure structural integrity post-release, introducing a systematic geometric bias. The support
+    to ensure structural integrity post-release, introducing a systematic geometric
+    bias. The support
 
-    bath must be maintained at a temperature below its gelation point throughout printing, requiring
+    bath must be maintained at a temperature below its gelation point throughout printing,
+    requiring
 
     thermal management infrastructure.
 
     '
   preconditions:
-  - The printed material must undergo rapid cross-linking (ionic, enzymatic, or thermal) within the residence
-    time in the support bath to prevent diffusion-driven shape loss
-  - The support bath material must exhibit a well-defined yield stress τ_y and a thermoreversible phase
-    transition at a temperature accessible without degrading the printed structure
-  - The nozzle extrusion force must locally exceed τ_y to penetrate the bath while the bulk bath remains
-    below τ_y to immobilize the deposited filament
+  - The printed material must undergo rapid cross-linking (ionic, enzymatic, or thermal)
+    within the residence time in the support bath to prevent diffusion-driven shape
+    loss
+  - The support bath material must exhibit a well-defined yield stress τ_y and a thermoreversible
+    phase transition at a temperature accessible without degrading the printed structure
+  - The nozzle extrusion force must locally exceed τ_y to penetrate the bath while
+    the bulk bath remains below τ_y to immobilize the deposited filament
   failure_modes:
-  - If the printed material's gelation kinetics are too slow relative to Brownian diffusion in the bath,
-    the filament disperses and spatial fidelity is lost
-  - If the support bath is over-blended (beyond ~120 s), microparticles dissolve into solution, eliminating
-    the yield-stress plateau and causing the bath to behave as a Newtonian fluid
-  - If the printed structure's wall thickness is below the structural integrity threshold, post-release
-    handling causes mechanical failure
-  - If the release temperature degrades the printed material (e.g., thermal denaturation of protein-based
-    hydrogels), the structure is damaged during support removal
+  - If the printed material's gelation kinetics are too slow relative to Brownian
+    diffusion in the bath, the filament disperses and spatial fidelity is lost
+  - If the support bath is over-blended (beyond ~120 s), microparticles dissolve into
+    solution, eliminating the yield-stress plateau and causing the bath to behave
+    as a Newtonian fluid
+  - If the printed structure's wall thickness is below the structural integrity threshold,
+    post-release handling causes mechanical failure
+  - If the release temperature degrades the printed material (e.g., thermal denaturation
+    of protein-based hydrogels), the structure is damaged during support removal
 sources:
 - id: PMC-4646826
-  title: Three-dimensional printing of complex biological structures by freeform reversible embedding
-    of suspended hydrogels
+  title: Three-dimensional printing of complex biological structures by freeform reversible
+    embedding of suspended hydrogels
   url: https://doi.org/10.1126/sciadv.1500758
 solves:
 - P-three-dimensional-printing-of-complex-biological-structu
@@ -219,6 +251,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

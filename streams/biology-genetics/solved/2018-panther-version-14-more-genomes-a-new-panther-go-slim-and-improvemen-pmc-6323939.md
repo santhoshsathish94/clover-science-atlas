@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6323939
 kind: solved_problem
-title: 'PANTHER version 14: more genomes, a new PANTHER GO-slim and improvements in enrichment analysis
-  tools'
+title: 'PANTHER version 14: more genomes, a new PANTHER GO-slim and improvements in
+  enrichment analysis tools'
 year: 2018
 streams:
 - biology-genetics
@@ -13,153 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c220b3bef717096370229a913e4948b73c21c3e510b56c1e066a7df09475d451
-one_sentence_insight: PANTHER v14 quadrupled its GO-slim, replaced legacy annotations with expert-curated
-  phylogenetic annotations, and switched to Fisher's exact test with FDR correction, enabling analysis
-  of 900+ genomes with less conservative enrichment results.
-the_trick: A two-stage GO-slim construction rule selects only GO terms annotated on more than five phylogenetic
-  tree branches (counting descendants via is_a and part_of relations), then closes the set under common
-  ancestors to guarantee full traceability to the ontology root. This deterministic filter transforms
-  8759 raw curated terms into a coherent, non-redundant slim that is over four times larger than the previous
+one_sentence_insight: PANTHER v14 quadrupled its GO-slim, replaced legacy annotations
+  with expert-curated phylogenetic annotations, and switched to Fisher's exact test
+  with FDR correction, enabling analysis of 900+ genomes with less conservative enrichment
+  results.
+the_trick: A two-stage GO-slim construction rule selects only GO terms annotated on
+  more than five phylogenetic tree branches (counting descendants via is_a and part_of
+  relations), then closes the set under common ancestors to guarantee full traceability
+  to the ontology root. This deterministic filter transforms 8759 raw curated terms
+  into a coherent, non-redundant slim that is over four times larger than the previous
   655-term version while remaining structurally sound.
-counterfactual: Without the expanded GO-slim and phylogenetic annotation pipeline, PANTHER would have
-  retained only 655 function terms, failing to represent the 8759 distinct GO terms actually used during
-  manual curation across 5500+ families. Users would have remained limited to 104 genomes with overly
-  conservative Bonferroni corrections masking biologically significant enrichment results.
+counterfactual: Without the expanded GO-slim and phylogenetic annotation pipeline,
+  PANTHER would have retained only 655 function terms, failing to represent the 8759
+  distinct GO terms actually used during manual curation across 5500+ families. Users
+  would have remained limited to 104 genomes with overly conservative Bonferroni corrections
+  masking biologically significant enrichment results.
 enabling_conditions:
-- Expert biocurators in the GO Phylogenetic Annotation project mapping GO terms onto specific branches
-  of PANTHER family trees
-- Collaboration with Ensembl Compara/TreeFam to identify and recluster 228 families with poor multiple
-  sequence alignments
-- Quest for Orthologs Consortium and Phylogenes project partnerships supplying 28 new genomes including
-  tripled plant coverage
-- UniProt Reference Proteome database providing pre-scored HMM classifications for 800+ additional genomes
-  with >4000 protein-coding genes
-- Availability of Fisher's exact test and Benjamini-Hochberg FDR as established statistical alternatives
-  to binomial + Bonferroni
+- Expert biocurators in the GO Phylogenetic Annotation project mapping GO terms onto
+  specific branches of PANTHER family trees
+- Collaboration with Ensembl Compara/TreeFam to identify and recluster 228 families
+  with poor multiple sequence alignments
+- Quest for Orthologs Consortium and Phylogenes project partnerships supplying 28
+  new genomes including tripled plant coverage
+- UniProt Reference Proteome database providing pre-scored HMM classifications for
+  800+ additional genomes with >4000 protein-coding genes
+- Availability of Fisher's exact test and Benjamini-Hochberg FDR as established statistical
+  alternatives to binomial + Bonferroni
 problem_structure:
-  objects: Phylogenetic gene family trees, Gene Ontology DAG (directed acyclic graph with is_a and part_of
-    relations), protein family HMM profiles, genome-wide gene sets, and statistical enrichment test frameworks.
-  unknown: The optimal set of GO-slim terms that balances coverage of curated annotations against redundancy,
-    the correct genome-to-family assignment map, and the appropriate statistical correction for ontology-structured
-    multiple testing.
-  constraints: GO-slim terms must be traceable to the ontology root via common-ancestor closure; family
-    boundaries must reflect alignment quality (core alignment length and member fraction); enrichment
-    tests must account for class-subclass dependencies in ontologies that violate independence assumptions
-    of Bonferroni correction.
-  objective: Maximize functional annotation coverage and genome support while maintaining statistical
-    validity of enrichment results and phylogenetic tree quality.
-  regime: Large-scale comparative genomics regime with hundreds of genomes, thousands of protein families,
-    and tens of thousands of GO terms, where multiple testing burden and ontology structure dominate statistical
-    behavior.
-  invariants: The GO ontology DAG structure (is_a and part_of relations) is fixed; phylogenetic tree topology
-    constrains which branches can share annotations; family membership is determined by sequence alignment
-    quality thresholds.
+  objects: Phylogenetic gene family trees, Gene Ontology DAG (directed acyclic graph
+    with is_a and part_of relations), protein family HMM profiles, genome-wide gene
+    sets, and statistical enrichment test frameworks.
+  unknown: The optimal set of GO-slim terms that balances coverage of curated annotations
+    against redundancy, the correct genome-to-family assignment map, and the appropriate
+    statistical correction for ontology-structured multiple testing.
+  constraints: GO-slim terms must be traceable to the ontology root via common-ancestor
+    closure; family boundaries must reflect alignment quality (core alignment length
+    and member fraction); enrichment tests must account for class-subclass dependencies
+    in ontologies that violate independence assumptions of Bonferroni correction.
+  objective: Maximize functional annotation coverage and genome support while maintaining
+    statistical validity of enrichment results and phylogenetic tree quality.
+  regime: Large-scale comparative genomics regime with hundreds of genomes, thousands
+    of protein families, and tens of thousands of GO terms, where multiple testing
+    burden and ontology structure dominate statistical behavior.
+  invariants: The GO ontology DAG structure (is_a and part_of relations) is fixed;
+    phylogenetic tree topology constrains which branches can share annotations; family
+    membership is determined by sequence alignment quality thresholds.
 failed_attempts:
 - approach: Static manually curated GO-slim of 655 terms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The legacy GO-slim of 655 terms was a static, manually curated subset that had not kept
-    pace with the much richer phylogenetic annotations being produced by expert biocurators who used 8759
-    distinct GO terms across over 5500 manually curated families, creating a massive mismatch between
-    the slim and the full annotation set.
+  why_it_failed: The legacy GO-slim of 655 terms was a static, manually curated subset
+    that had not kept pace with the much richer phylogenetic annotations being produced
+    by expert biocurators who used 8759 distinct GO terms across over 5500 manually
+    curated families, creating a massive mismatch between the slim and the full annotation
+    set.
   span: s:012
 - approach: Low-quality multiple sequence alignments for highly diverse protein families
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Many PANTHER protein families had low-quality multiple sequence alignments because they
-    were highly diverse in sequence and/or domain structure, which degraded tree inference quality; 228
-    families were identified where either over 50% of members did not align to the retained core, or the
-    core alignment was shorter than 100 columns while the total alignment was at least 4 times larger.
+  why_it_failed: Many PANTHER protein families had low-quality multiple sequence alignments
+    because they were highly diverse in sequence and/or domain structure, which degraded
+    tree inference quality; 228 families were identified where either over 50% of
+    members did not align to the retained core, or the core alignment was shorter
+    than 100 columns while the total alignment was at least 4 times larger.
   span: s:009
 - approach: Bonferroni correction for multiple testing in enrichment analysis
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Bonferroni correction assumes independent tests, but PANTHER's ontologies contain
-    many class-subclass relations that violate this independence assumption, making the correction overly
-    conservative and potentially masking biologically significant enrichment results.
+  why_it_failed: The Bonferroni correction assumes independent tests, but PANTHER's
+    ontologies contain many class-subclass relations that violate this independence
+    assumption, making the correction overly conservative and potentially masking
+    biologically significant enrichment results.
   span: s:022
 - approach: Binomial test as default statistical method for enrichment
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The binomial test was less accurate than Fisher's exact test (hypergeometric distribution)
-    for smaller gene lists, leading to unreliable enrichment results in the regime where gene lists are
-    short.
+  why_it_failed: The binomial test was less accurate than Fisher's exact test (hypergeometric
+    distribution) for smaller gene lists, leading to unreliable enrichment results
+    in the regime where gene lists are short.
   span: s:022
 - approach: Limited genome support restricted to phylogenetic tree genomes only
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Users could only analyze genomes present in the phylogenetic trees (104 genomes), and
-    the downloadable software for analyzing genomes outside those trees was difficult to use for those
-    with limited computational expertise, severely restricting the scope of comparative analyses.
+  why_it_failed: Users could only analyze genomes present in the phylogenetic trees
+    (104 genomes), and the downloadable software for analyzing genomes outside those
+    trees was difficult to use for those with limited computational expertise, severely
+    restricting the scope of comparative analyses.
   span: s:018
 operator_interface:
   requires:
   - A hierarchical ontology with typed parent-child relations (e.g. is_a, part_of)
-  - A set of elements annotated onto branches of a phylogenetic or classification tree
+  - A set of elements annotated onto branches of a phylogenetic or classification
+    tree
   - A frequency or usage count per ontology term across annotated branches
   - A pre-existing classification system (e.g. HMM profiles) applicable to new elements
   produces:
   - A reduced but traceable ontology subset closed under ancestor relations
-  - A less conservative multiple-testing correction calibrated to ontology dependency structure
+  - A less conservative multiple-testing correction calibrated to ontology dependency
+    structure
   - Expanded coverage of the classification space beyond the original curated set
   conflicts_with:
-  - When the underlying classification boundaries are poorly drawn, enrichment results inherit those errors
-  - When ontology terms are used on fewer branches than the threshold, they are excluded even if biologically
-    critical
+  - When the underlying classification boundaries are poorly drawn, enrichment results
+    inherit those errors
+  - When ontology terms are used on fewer branches than the threshold, they are excluded
+    even if biologically critical
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Coarsen a high-resolution hierarchical structure by selecting elements exceeding a usage-frequency
-    threshold, then close the selected set under ancestor relations to preserve traceability to the root,
-    and simultaneously relax the statistical correction from a conservative to a liberal regime to match
-    the dependency structure of the hierarchy.
+  abstract_form: 'Coarsen a high-resolution hierarchical structure by selecting elements
+    exceeding a usage-frequency threshold, then close the selected set under ancestor
+    relations to preserve traceability to the root, and simultaneously relax the statistical
+    correction from a conservative to a liberal regime to match the dependency structure
+    of the hierarchy.
 
     '
-  before_state: 'A fine-grained hierarchical ontology with thousands of annotated terms, a coarse static
-    subset used for classification, a small set of supported elements, and a conservative multiple-testing
-    correction (Bonferroni) that assumes independence among non-independent tests.
+  before_state: 'A fine-grained hierarchical ontology with thousands of annotated
+    terms, a coarse static subset used for classification, a small set of supported
+    elements, and a conservative multiple-testing correction (Bonferroni) that assumes
+    independence among non-independent tests.
 
     '
-  obstacle: 'The coarse subset is orders of magnitude smaller than the full annotation set, creating a
-    granularity mismatch; the conservative correction over-corrects due to class-subclass dependencies
-    in the ontology; and the element coverage is too narrow to support general analysis.
+  obstacle: 'The coarse subset is orders of magnitude smaller than the full annotation
+    set, creating a granularity mismatch; the conservative correction over-corrects
+    due to class-subclass dependencies in the ontology; and the element coverage is
+    too narrow to support general analysis.
 
     '
-  transformation: '(1) Select ontology terms whose branch-usage count exceeds a threshold T. (2) Close
-    the selected set under ancestor relations (add all common ancestors of selected terms). (3) Replace
-    legacy annotations with tree-branch-mapped annotations enabling function propagation. (4) Swap the
-    multiple-testing correction from Bonferroni to Benjamini-Hochberg FDR. (5) Pre-score new elements
-    against existing classification profiles to expand coverage without re-running inference.
+  transformation: '(1) Select ontology terms whose branch-usage count exceeds a threshold
+    T. (2) Close the selected set under ancestor relations (add all common ancestors
+    of selected terms). (3) Replace legacy annotations with tree-branch-mapped annotations
+    enabling function propagation. (4) Swap the multiple-testing correction from Bonferroni
+    to Benjamini-Hochberg FDR. (5) Pre-score new elements against existing classification
+    profiles to expand coverage without re-running inference.
 
     '
-  invariant_exploited: 'The ancestor-closure property of the hierarchy guarantees that any selected term''s
-    full path to the root is preserved, so the coarse-grained subset remains a valid, traceable sub-ontology;
-    the ontology''s class-subclass dependency structure violates the independence assumption of Bonferroni,
-    justifying a less conservative FDR correction.
+  invariant_exploited: 'The ancestor-closure property of the hierarchy guarantees
+    that any selected term''s full path to the root is preserved, so the coarse-grained
+    subset remains a valid, traceable sub-ontology; the ontology''s class-subclass
+    dependency structure violates the independence assumption of Bonferroni, justifying
+    a less conservative FDR correction.
 
     '
-  cost_paid: 'The threshold T introduces a hard cutoff that excludes low-frequency but potentially critical
-    terms; pre-scoring new elements against fixed HMM profiles assumes classification quality is stable
-    and does not adapt to novel element types; the FDR correction, while less conservative, still depends
-    on the quality of the underlying classifications and annotations.
+  cost_paid: 'The threshold T introduces a hard cutoff that excludes low-frequency
+    but potentially critical terms; pre-scoring new elements against fixed HMM profiles
+    assumes classification quality is stable and does not adapt to novel element types;
+    the FDR correction, while less conservative, still depends on the quality of the
+    underlying classifications and annotations.
 
     '
   preconditions:
   - A hierarchical ontology with well-defined typed parent-child relations
   - Branch-level annotation data with usage counts per ontology term
   - A pre-existing classification system (e.g. profile HMMs) applicable to new elements
-  - Ontology dependency structure that violates independence assumptions of conservative corrections
+  - Ontology dependency structure that violates independence assumptions of conservative
+    corrections
   failure_modes:
-  - Terms used on fewer than T branches are excluded even if biologically essential (threshold sensitivity)
-  - If the underlying classification boundaries are poorly drawn, the coarse-grained ontology inherits
-    and amplifies those errors
-  - Pre-scored classification of new elements fails for elements outside the original classification domain
-    or below a minimum size threshold
-  - Ancestor-closure may reintroduce a large number of terms if the selected set is highly dispersed in
-    the hierarchy, partially defeating the coarsening goal
+  - Terms used on fewer than T branches are excluded even if biologically essential
+    (threshold sensitivity)
+  - If the underlying classification boundaries are poorly drawn, the coarse-grained
+    ontology inherits and amplifies those errors
+  - Pre-scored classification of new elements fails for elements outside the original
+    classification domain or below a minimum size threshold
+  - Ancestor-closure may reintroduce a large number of terms if the selected set is
+    highly dispersed in the hierarchy, partially defeating the coarsening goal
 sources:
 - id: PMC-6323939
-  title: 'PANTHER version 14: more genomes, a new PANTHER GO-slim and improvements in enrichment analysis
-    tools'
+  title: 'PANTHER version 14: more genomes, a new PANTHER GO-slim and improvements
+    in enrichment analysis tools'
   url: https://doi.org/10.1093/nar/gky1038
 solves:
 - P-panther-version-14-more-genomes-a-new-panther-go-slim-an
@@ -204,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,144 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 68949d9b836a9af9dd5bff4b348d3711d04581935edd6451dad5f343b4df876a
-one_sentence_insight: MadGraph 5 replaces brute-force topology enumeration with a model-aware recursive
-  grouping algorithm that prunes dead branches early, cutting diagram generation time dramatically.
-the_trick: Instead of generating every topology and then checking each against the model Lagrangian, MadGraph
-  5 groups external particles, replaces them with the intermediate particles allowed by actual model interactions,
-  and immediately discards any grouping that yields fewer than two particles flagged from_group=True—the
-  condition needed to form a valid vertex. This model-aware pruning eliminates wasted topology checks
-  at every recursion level, so the search tree shrinks combinatorially rather than linearly.
-counterfactual: Without this pruning, every topology must be explicitly checked even if only a small fraction
-  contribute viable diagrams, and the time requirement grows quickly with the number of external particles.
-  The brute-force approach becomes prohibitively slow for multi-particle final states typical of LHC collisions.
+one_sentence_insight: MadGraph 5 replaces brute-force topology enumeration with a
+  model-aware recursive grouping algorithm that prunes dead branches early, cutting
+  diagram generation time dramatically.
+the_trick: Instead of generating every topology and then checking each against the
+  model Lagrangian, MadGraph 5 groups external particles, replaces them with the intermediate
+  particles allowed by actual model interactions, and immediately discards any grouping
+  that yields fewer than two particles flagged from_group=True—the condition needed
+  to form a valid vertex. This model-aware pruning eliminates wasted topology checks
+  at every recursion level, so the search tree shrinks combinatorially rather than
+  linearly.
+counterfactual: Without this pruning, every topology must be explicitly checked even
+  if only a small fraction contribute viable diagrams, and the time requirement grows
+  quickly with the number of external particles. The brute-force approach becomes
+  prohibitively slow for multi-particle final states typical of LHC collisions.
 enabling_conditions:
-- Model interaction vertices are known a priori and can guide particle grouping at each recursion step
-- The from_group flag provides an immediate, local validity check that avoids full topology evaluation
-- UFO (Universal FeynRules Output) format decouples model definitions from the diagram generator, enabling
-  flexible model-aware grouping
-- Helicity amplitude reuse across diagrams exploits subdiagram identity to reduce wavefunction calls by
-  up to a factor of one hundred
+- Model interaction vertices are known a priori and can guide particle grouping at
+  each recursion step
+- The from_group flag provides an immediate, local validity check that avoids full
+  topology evaluation
+- UFO (Universal FeynRules Output) format decouples model definitions from the diagram
+  generator, enabling flexible model-aware grouping
+- Helicity amplitude reuse across diagrams exploits subdiagram identity to reduce
+  wavefunction calls by up to a factor of one hundred
 problem_structure:
-  objects: Feynman diagram topologies, external particle states, intermediate propagator particles, model
-    Lagrangian interaction vertices, colour-ordered subamplitudes, colour factors, helicity wavefunctions,
-    and subprocess directories for event generation.
-  unknown: The complete set of valid Feynman diagrams (topologies plus particle assignments) for a given
-    multi-particle scattering process, along with their colour-decomposed amplitudes and helicity structures.
-  constraints: Every valid diagram must form proper vertices using only model-allowed interactions; colour
-    decomposition must yield a Hermitian, positive semi-definite colour matrix; gauge invariance requires
-    polarization-vector-to-momentum substitution to vanish; fermion-flow conservation must hold except
-    at charge-conjugate or Majorana vertices.
-  objective: Generate all physically valid diagrams for a scattering process as quickly as possible, compute
-    their squared matrix elements efficiently, and produce event-generator output in modern formats.
-  regime: High-multiplicity proton-proton collisions at the LHC with increasing numbers of external particles
-    (jets, heavy-flavour quarks, leptons), where diagram count and colour complexity grow combinatorially
-    or factorially.
-  invariants: Gauge invariance (polarization vectors replaced by momenta yields zero amplitude), Lorentz
-    invariance (matrix element unchanged under boosts), colour charge conservation, and the Hermitian
-    positive semi-definiteness of the colour matrix.
+  objects: Feynman diagram topologies, external particle states, intermediate propagator
+    particles, model Lagrangian interaction vertices, colour-ordered subamplitudes,
+    colour factors, helicity wavefunctions, and subprocess directories for event generation.
+  unknown: The complete set of valid Feynman diagrams (topologies plus particle assignments)
+    for a given multi-particle scattering process, along with their colour-decomposed
+    amplitudes and helicity structures.
+  constraints: Every valid diagram must form proper vertices using only model-allowed
+    interactions; colour decomposition must yield a Hermitian, positive semi-definite
+    colour matrix; gauge invariance requires polarization-vector-to-momentum substitution
+    to vanish; fermion-flow conservation must hold except at charge-conjugate or Majorana
+    vertices.
+  objective: Generate all physically valid diagrams for a scattering process as quickly
+    as possible, compute their squared matrix elements efficiently, and produce event-generator
+    output in modern formats.
+  regime: High-multiplicity proton-proton collisions at the LHC with increasing numbers
+    of external particles (jets, heavy-flavour quarks, leptons), where diagram count
+    and colour complexity grow combinatorially or factorially.
+  invariants: Gauge invariance (polarization vectors replaced by momenta yields zero
+    amplitude), Lorentz invariance (matrix element unchanged under boosts), colour
+    charge conservation, and the Hermitian positive semi-definiteness of the colour
+    matrix.
 failed_attempts:
-- approach: MadGraph 4 brute-force topology enumeration followed by model Lagrangian checking
+- approach: MadGraph 4 brute-force topology enumeration followed by model Lagrangian
+    checking
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The six-step procedure generated all topologies first, then checked each against the
-    model Lagrangian, which was wasteful because every topology had to be explicitly checked even if only
-    a small fraction contributed viable diagrams, and the time requirement grew quickly with the number
-    of external particles.
+  why_it_failed: The six-step procedure generated all topologies first, then checked
+    each against the model Lagrangian, which was wasteful because every topology had
+    to be explicitly checked even if only a small fraction contributed viable diagrams,
+    and the time requirement grew quickly with the number of external particles.
   span: s:006
 - approach: Old colour algebra module for multiparton amplitudes
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Multiparton amplitudes with many external quarks and gluons caused both computational
-    complexity and storage to grow factorially, and new-physics models introduced exotic colour representations
-    such as sextets and epsilon-tensors that the old colour module could not handle.
+  why_it_failed: Multiparton amplitudes with many external quarks and gluons caused
+    both computational complexity and storage to grow factorially, and new-physics
+    models introduced exotic colour representations such as sextets and epsilon-tensors
+    that the old colour module could not handle.
   span: s:011
 - approach: Fortran 77 output pipeline with tightly coupled model definitions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Output was locked to Fortran 77 with no native support for modern event generators like
-    Pythia 8, and model definitions were tightly coupled to MadGraph 4's specific format, making it difficult
-    to incorporate new physics models.
+  why_it_failed: Output was locked to Fortran 77 with no native support for modern
+    event generators like Pythia 8, and model definitions were tightly coupled to
+    MadGraph 4's specific format, making it difficult to incorporate new physics models.
   span: s:014
 - approach: Length-minimization diagram drawing procedure
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The old diagram drawing was limited to three- and four-point vertices and used a length-minimization
-    procedure whose convergence was not guaranteed, sometimes creating lines with zero length.
+  why_it_failed: The old diagram drawing was limited to three- and four-point vertices
+    and used a length-minimization procedure whose convergence was not guaranteed,
+    sometimes creating lines with zero length.
   span: s:017
 operator_interface:
   requires:
   - A finite set of external elements (particles, fields, or tokens) to be combined
-  - A declarative specification of allowed interaction rules (model Lagrangian, grammar, or coupling table)
-  - A validity predicate that can be evaluated on candidate groupings to accept or reject them early
+  - A declarative specification of allowed interaction rules (model Lagrangian, grammar,
+    or coupling table)
+  - A validity predicate that can be evaluated on candidate groupings to accept or
+    reject them early
   produces:
-  - A pruned set of valid composite structures (diagrams, parse trees, or decomposed sub-amplitudes) with
-    no dead branches
-  - A decoupled intermediate representation (e.g., UFO-style module) consumable by downstream solvers
-    without re-encoding the interaction rules
-  - A structured coupling matrix over ordered sub-units amenable to analytic or numerical post-processing
+  - A pruned set of valid composite structures (diagrams, parse trees, or decomposed
+    sub-amplitudes) with no dead branches
+  - A decoupled intermediate representation (e.g., UFO-style module) consumable by
+    downstream solvers without re-encoding the interaction rules
+  - A structured coupling matrix over ordered sub-units amenable to analytic or numerical
+    post-processing
   conflicts_with:
-  - Systems where the number of valid groupings grows super-exponentially even after early pruning (e.g.,
-    >7 gluons in colour decomposition)
-  - Interaction-rule sets that lack a local validity predicate, forcing full enumeration before rejection
-  - Downstream consumers that cannot interpret non-standard representations (e.g., exotic colour labels
-    without agreed encoding)
+  - Systems where the number of valid groupings grows super-exponentially even after
+    early pruning (e.g., >7 gluons in colour decomposition)
+  - Interaction-rule sets that lack a local validity predicate, forcing full enumeration
+    before rejection
+  - Downstream consumers that cannot interpret non-standard representations (e.g.,
+    exotic colour labels without agreed encoding)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace exhaustive enumeration-then-filter with a recursive grouping algorithm that
-    applies a domain-specific validity predicate at each branching step, pruning invalid subtrees before
-    they expand, and further reduces cost by reusing sub-results across distinct parent structures.
+  abstract_form: 'Replace exhaustive enumeration-then-filter with a recursive grouping
+    algorithm that applies a domain-specific validity predicate at each branching
+    step, pruning invalid subtrees before they expand, and further reduces cost by
+    reusing sub-results across distinct parent structures.
 
     '
-  before_state: 'A combinatorial search space of candidate structures (topologies, groupings, or decompositions)
-    whose size grows rapidly with input cardinality, where only a small fraction satisfy the governing
-    interaction or coupling rules.
+  before_state: 'A combinatorial search space of candidate structures (topologies,
+    groupings, or decompositions) whose size grows rapidly with input cardinality,
+    where only a small fraction satisfy the governing interaction or coupling rules.
 
     '
-  obstacle: 'Brute-force enumeration generates all candidates before any validity check, so computation
-    time scales with the full (unpruned) search space rather than the viable subspace; additionally, coupled
-    algebraic quantities (e.g., colour or symmetry factors) grow factorially with the number of external
-    elements.
+  obstacle: 'Brute-force enumeration generates all candidates before any validity
+    check, so computation time scales with the full (unpruned) search space rather
+    than the viable subspace; additionally, coupled algebraic quantities (e.g., colour
+    or symmetry factors) grow factorially with the number of external elements.
 
     '
-  transformation: '(1) Recursively group external elements and substitute only those intermediate elements
-    permitted by the interaction rules, discarding any grouping that fails to produce at least two newly
-    generated elements (the minimum needed to form a valid vertex).
+  transformation: '(1) Recursively group external elements and substitute only those
+    intermediate elements permitted by the interaction rules, discarding any grouping
+    that fails to produce at least two newly generated elements (the minimum needed
+    to form a valid vertex).
 
-    (2) Decompose the full amplitude into a sum of ordered sub-amplitudes weighted by algebraic coupling
-    factors, reducing the problem to computing a structured coupling matrix over a much smaller basis.
+    (2) Decompose the full amplitude into a sum of ordered sub-amplitudes weighted
+    by algebraic coupling factors, reducing the problem to computing a structured
+    coupling matrix over a much smaller basis.
 
-    (3) Cache and reuse sub-results (wavefunctions, sub-amplitudes) across distinct parent structures
-    that share identical sub-components.
+    (3) Cache and reuse sub-results (wavefunctions, sub-amplitudes) across distinct
+    parent structures that share identical sub-components.
 
-    (4) Merge related sub-problems into shared computational units to reduce redundant integration channels.
-
-    '
-  invariant_exploited: 'The interaction rules (model Lagrangian or coupling table) define a local validity
-    predicate that can be evaluated on partial groupings before full expansion—any grouping that cannot
-    satisfy the minimum vertex condition is guaranteed to never yield a valid complete structure, making
-    late rejection unnecessary.
+    (4) Merge related sub-problems into shared computational units to reduce redundant
+    integration channels.
 
     '
-  cost_paid: 'The recursive grouping still enumerates all valid groupings (exponential in the worst case),
-    and the coupling-matrix decomposition becomes infeasible beyond a threshold number of external elements
-    (e.g., >7 gluons). The pruning is exact (no approximation), but the overhead of evaluating the validity
-    predicate at each node adds constant-factor cost compared to a naive loop when the viable fraction
+  invariant_exploited: 'The interaction rules (model Lagrangian or coupling table)
+    define a local validity predicate that can be evaluated on partial groupings before
+    full expansion—any grouping that cannot satisfy the minimum vertex condition is
+    guaranteed to never yield a valid complete structure, making late rejection unnecessary.
+
+    '
+  cost_paid: 'The recursive grouping still enumerates all valid groupings (exponential
+    in the worst case), and the coupling-matrix decomposition becomes infeasible beyond
+    a threshold number of external elements (e.g., >7 gluons). The pruning is exact
+    (no approximation), but the overhead of evaluating the validity predicate at each
+    node adds constant-factor cost compared to a naive loop when the viable fraction
     is high.
 
     '
   preconditions:
   - A finite, enumerable set of external elements
-  - A declarative, machine-readable specification of allowed interactions (vertices, couplings, or rules)
-  - A local validity predicate evaluable on partial groupings (not only on complete structures)
-  - Sub-components (sub-diagrams, sub-amplitudes) are identifiable and hashable for reuse
+  - A declarative, machine-readable specification of allowed interactions (vertices,
+    couplings, or rules)
+  - A local validity predicate evaluable on partial groupings (not only on complete
+    structures)
+  - Sub-components (sub-diagrams, sub-amplitudes) are identifiable and hashable for
+    reuse
   failure_modes:
-  - When the number of external elements exceeds the threshold where the coupling-matrix decomposition
-    becomes intractable (e.g., >7 gluons), the algebraic decomposition step fails and alternative methods
-    are required
-  - When interaction rules are non-local or context-dependent such that no valid partial grouping can
-    be rejected early, the pruning degenerates to brute-force enumeration
-  - When exotic representations (e.g., non-standard colour labels) lack a downstream encoding convention,
-    the output cannot be consumed by downstream solvers despite correct generation
+  - When the number of external elements exceeds the threshold where the coupling-matrix
+    decomposition becomes intractable (e.g., >7 gluons), the algebraic decomposition
+    step fails and alternative methods are required
+  - When interaction rules are non-local or context-dependent such that no valid partial
+    grouping can be rejected early, the pruning degenerates to brute-force enumeration
+  - When exotic representations (e.g., non-standard colour labels) lack a downstream
+    encoding convention, the output cannot be consumed by downstream solvers despite
+    correct generation
 sources:
 - id: W2037246595
   title: 'MadGraph 5: going beyond'
@@ -198,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

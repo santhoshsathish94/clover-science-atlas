@@ -12,141 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9f0964720b347c6eadfca1cbc0f224e69989a9362f937361ebce91cba7b4fe0e
-one_sentence_insight: Billion-scale GPU similarity search was bottlenecked by k-selection algorithms that
-  expose too little parallelism or make poor use of the GPU memory hierarchy, not by raw distance computation.
-the_trick: WarpSelect keeps all selection state in GPU registers using a two-level queue system—per-lane
-  thread queues and a warp-wide queue—enabling a single-pass, zero-cross-warp-synchronization k-selection.
-  New elements are first filtered against the lane's thread queue head; only if they pass does insertion
-  trigger, and only if a warp-wide invariant is violated does the expensive bitonic merge execute, keeping
+one_sentence_insight: Billion-scale GPU similarity search was bottlenecked by k-selection
+  algorithms that expose too little parallelism or make poor use of the GPU memory
+  hierarchy, not by raw distance computation.
+the_trick: WarpSelect keeps all selection state in GPU registers using a two-level
+  queue system—per-lane thread queues and a warp-wide queue—enabling a single-pass,
+  zero-cross-warp-synchronization k-selection. New elements are first filtered against
+  the lane's thread queue head; only if they pass does insertion trigger, and only
+  if a warp-wide invariant is violated does the expensive bitonic merge execute, keeping
   the costly path rare.
-counterfactual: Without register-resident selection, prior GPU approaches were forced into multiple global-memory
-  passes, data-dependent partitioning, or high warp divergence, making billion-scale k-NN graph construction
-  impractical. The fundamental issue is that these algorithms cannot perform a single pass while keeping
-  intermediate state in the fastest memory (registers).
+counterfactual: Without register-resident selection, prior GPU approaches were forced
+  into multiple global-memory passes, data-dependent partitioning, or high warp divergence,
+  making billion-scale k-NN graph construction impractical. The fundamental issue
+  is that these algorithms cannot perform a single pass while keeping intermediate
+  state in the fastest memory (registers).
 enabling_conditions:
-- GPU warp-level primitives (ballot, shuffle) enable synchronization-free coordination among 32 lanes
-- Register file bandwidth is 5–10× faster than global memory, making register-resident state critical
-- Coalesced memory access pattern via stride-32 lane assignment ensures contiguous reads
-- Odd-sized bitonic sorting network handles arbitrary array lengths without power-of-2 padding
-- Two-level filtering ensures expensive merges happen only when a new element could enter the global top-k
+- GPU warp-level primitives (ballot, shuffle) enable synchronization-free coordination
+  among 32 lanes
+- Register file bandwidth is 5–10× faster than global memory, making register-resident
+  state critical
+- Coalesced memory access pattern via stride-32 lane assignment ensures contiguous
+  reads
+- Odd-sized bitonic sorting network handles arbitrary array lengths without power-of-2
+  padding
+- Two-level filtering ensures expensive merges happen only when a new element could
+  enter the global top-k
 problem_structure:
-  objects: High-dimensional vectors (50–1000+ dimensions) represented as product quantization codes, a
-    stream of distance values per query, and a k-element selection window maintained in GPU registers
-    across 32-lane warps.
-  unknown: The k smallest distance values (and their corresponding indices) from a stream of N distances
-    for each query vector, where N can reach billions.
-  constraints: All state must reside in GPU registers (no global-memory intermediate passes); k ≤ 1024;
-    input processed in warp-width groups of 32; register file capacity is finite and shared across all
-    lanes.
-  objective: Minimize wall-clock time for exact k-selection per query while maximizing fraction of theoretical
-    peak GPU performance, enabling billion-scale k-NN graph construction.
-  regime: Billion-scale databases with high-dimensional embeddings (50–1000+ dims); compressed-domain
-    search via product quantization codes; single-GPU or multi-GPU exhaustive or approximate nearest-neighbor
-    search.
-  invariants: The warp queue always holds the k smallest elements seen so far (sorted smallest-to-largest);
-    each thread queue holds t elements sorted largest-to-smallest; the warp-wide invariant guarantees
-    no element in any thread queue is smaller than the largest element in the warp queue.
+  objects: High-dimensional vectors (50–1000+ dimensions) represented as product quantization
+    codes, a stream of distance values per query, and a k-element selection window
+    maintained in GPU registers across 32-lane warps.
+  unknown: The k smallest distance values (and their corresponding indices) from a
+    stream of N distances for each query vector, where N can reach billions.
+  constraints: All state must reside in GPU registers (no global-memory intermediate
+    passes); k ≤ 1024; input processed in warp-width groups of 32; register file capacity
+    is finite and shared across all lanes.
+  objective: Minimize wall-clock time for exact k-selection per query while maximizing
+    fraction of theoretical peak GPU performance, enabling billion-scale k-NN graph
+    construction.
+  regime: Billion-scale databases with high-dimensional embeddings (50–1000+ dims);
+    compressed-domain search via product quantization codes; single-GPU or multi-GPU
+    exhaustive or approximate nearest-neighbor search.
+  invariants: The warp queue always holds the k smallest elements seen so far (sorted
+    smallest-to-largest); each thread queue holds t elements sorted largest-to-smallest;
+    the warp-wide invariant guarantees no element in any thread queue is smaller than
+    the largest element in the warp queue.
 failed_attempts:
 - approach: Radix selection and bucket selection
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These algorithms are dominated by multiple passes over input data in global memory, which
-    is 5–10× slower than register file bandwidth on GPUs, preventing single-pass operation.
+  why_it_failed: These algorithms are dominated by multiple passes over input data
+    in global memory, which is 5–10× slower than register file bandwidth on GPUs,
+    preventing single-pass operation.
   span: s:025
 - approach: Quickselect (parallel partition-based selection)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Quickselect requires data-dependent memory movement with partitioning, causing excessive
-    memory transactions and synchronization overhead from parallel prefix sums, making it unsuitable for
-    GPU execution.
+  why_it_failed: Quickselect requires data-dependent memory movement with partitioning,
+    causing excessive memory transactions and synchronization overhead from parallel
+    prefix sums, making it unsuitable for GPU execution.
   span: s:025
 - approach: GPU heap-based selection
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: GPU heap implementations suffer from high warp divergence and irregular, data-dependent
-    memory movement because each insertion path depends on existing heap values, destroying warp-level
-    parallelism.
+  why_it_failed: GPU heap implementations suffer from high warp divergence and irregular,
+    data-dependent memory movement because each insertion path depends on existing
+    heap values, destroying warp-level parallelism.
   span: s:027
 - approach: GPU parallel priority queues
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These improve concurrency but still require small sorts per insert, data-dependent movement,
-    and multiple synchronization barriers across kernel launches, preventing efficient single-pass register-resident
-    operation.
+  why_it_failed: These improve concurrency but still require small sorts per insert,
+    data-dependent movement, and multiple synchronization barriers across kernel launches,
+    preventing efficient single-pass register-resident operation.
   span: s:027
 - approach: fgknn library selection algorithm
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The fgknn selection algorithm has too many synchronization points, excessive kernel launch
-    overhead, and heavy use of slower memory hierarchies, preventing it from approaching roofline performance.
+  why_it_failed: The fgknn selection algorithm has too many synchronization points,
+    excessive kernel launch overhead, and heavy use of slower memory hierarchies,
+    preventing it from approaching roofline performance.
   span: s:028
 operator_interface:
   requires:
-  - Input stream processable in fixed-width groups (warp-width = 32) with coalesced access
+  - Input stream processable in fixed-width groups (warp-width = 32) with coalesced
+    access
   - Selection target k must fit within lane-stride register array capacity (k <= 1024)
   - Comparison operator on input elements must be total-order and associative
   - Thread queue size t must satisfy t << k/32 for amortized filtering advantage
   produces:
-  - Exact min-k subset of input stream in a single pass with no global-memory intermediate state
-  - Per-group amortized cost dominated by cheap first-level filter (C_1) with rare expensive merges (C_3)
+  - Exact min-k subset of input stream in a single pass with no global-memory intermediate
+    state
+  - Per-group amortized cost dominated by cheap first-level filter (C_1) with rare
+    expensive merges (C_3)
   conflicts_with:
   - k exceeding register-file capacity per warp (k > 1024)
   - Input lengths not divisible by warp-width without remainder-handling logic
   - Partial-order or non-transitive comparison relations on input elements
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A two-level hierarchical filtering architecture maintains a local sorted buffer per
-    processing lane and a global sorted buffer shared across lanes, enabling single-pass exact min-k selection
-    with zero cross-group synchronization by cascading cheap local filters into rare, amortized global
-    merges via a bitonic sorting network.
+  abstract_form: 'A two-level hierarchical filtering architecture maintains a local
+    sorted buffer per processing lane and a global sorted buffer shared across lanes,
+    enabling single-pass exact min-k selection with zero cross-group synchronization
+    by cascading cheap local filters into rare, amortized global merges via a bitonic
+    sorting network.
 
     '
-  before_state: 'A stream of N elements arriving in fixed-width groups, with no efficient single-pass
-    method to extract the k smallest elements while keeping intermediate state in the fastest available
-    memory; prior approaches require multiple passes over slow memory or suffer high divergence from data-dependent
-    control flow.
+  before_state: 'A stream of N elements arriving in fixed-width groups, with no efficient
+    single-pass method to extract the k smallest elements while keeping intermediate
+    state in the fastest available memory; prior approaches require multiple passes
+    over slow memory or suffer high divergence from data-dependent control flow.
 
     '
-  obstacle: 'Exact k-selection over a stream requires maintaining a sorted top-k set, but the data-dependent
-    insertion pattern causes either (a) multiple global-memory passes (radix/bucket), (b) warp-divergent
-    irregular memory access (heap), or (c) excessive synchronization barriers (parallel priority queues),
-    preventing single-pass execution at hardware peak throughput.
+  obstacle: 'Exact k-selection over a stream requires maintaining a sorted top-k set,
+    but the data-dependent insertion pattern causes either (a) multiple global-memory
+    passes (radix/bucket), (b) warp-divergent irregular memory access (heap), or (c)
+    excessive synchronization barriers (parallel priority queues), preventing single-pass
+    execution at hardware peak throughput.
 
     '
-  transformation: 'Partition selection state into two tiers: (1) per-lane thread queues of size t, each
-    sorted and holding candidate minima; (2) a warp-wide queue of size k holding the current global min-k.
-    Process each group of 32 elements by first filtering against the lane-local queue head (O(1) rejection
-    for most elements), then conditionally merging all lane queues into the warp queue via an odd-sized
+  transformation: 'Partition selection state into two tiers: (1) per-lane thread queues
+    of size t, each sorted and holding candidate minima; (2) a warp-wide queue of
+    size k holding the current global min-k. Process each group of 32 elements by
+    first filtering against the lane-local queue head (O(1) rejection for most elements),
+    then conditionally merging all lane queues into the warp queue via an odd-sized
     bitonic sorting network triggered only when a warp-ballot detects invariant violation.
 
     '
-  invariant_exploited: 'The min-k invariant: any element exceeding the largest value in its lane''s thread
-    queue cannot belong to the global min-k, enabling O(1) rejection without touching the warp queue.
-    The bitonic network''s odd-size support allows merging arrays of arbitrary (non-power-of-2) length
-    without padding, preserving register efficiency.
+  invariant_exploited: 'The min-k invariant: any element exceeding the largest value
+    in its lane''s thread queue cannot belong to the global min-k, enabling O(1) rejection
+    without touching the warp queue. The bitonic network''s odd-size support allows
+    merging arrays of arbitrary (non-power-of-2) length without padding, preserving
+    register efficiency.
 
     '
-  cost_paid: 'Register file capacity is bounded, capping k at the maximum lane-stride array size (k <=
-    1024). The expensive merge (C_3 = O(t log(32t)^2 + k log max(k, 32t))) fires only when the warp-ballot
-    detects violation, but worst-case merge frequency scales with input distribution; if t approaches
-    k/32, the amortized advantage of two-level filtering collapses toward single-level cost.
+  cost_paid: 'Register file capacity is bounded, capping k at the maximum lane-stride
+    array size (k <= 1024). The expensive merge (C_3 = O(t log(32t)^2 + k log max(k,
+    32t))) fires only when the warp-ballot detects violation, but worst-case merge
+    frequency scales with input distribution; if t approaches k/32, the amortized
+    advantage of two-level filtering collapses toward single-level cost.
 
     '
   preconditions:
   - Input elements are comparable under a total order (e.g., scalar distances)
   - Input stream length is processable in groups of the hardware warp width (32)
-  - k is small enough that the warp queue fits in lane-stride registers (k <= register_capacity / lanes)
-  - Thread queue size t is chosen so that t << k/32, ensuring most elements are rejected at the first
-    level
+  - k is small enough that the warp queue fits in lane-stride registers (k <= register_capacity
+    / lanes)
+  - Thread queue size t is chosen so that t << k/32, ensuring most elements are rejected
+    at the first level
   failure_modes:
-  - k exceeds register-file capacity per warp, forcing spill to slower memory and negating the single-pass
-    advantage
-  - Input distribution causes near-uniform invariant violations, making expensive merges fire on nearly
-    every group (C_3 dominates)
-  - Non-divisible input lengths require special remainder handling not covered by the warp-width-grouped
-    processing model
-  - Partial-order or non-transitive comparisons break the sorted-queue invariant that enables O(1) first-level
-    rejection
+  - k exceeds register-file capacity per warp, forcing spill to slower memory and
+    negating the single-pass advantage
+  - Input distribution causes near-uniform invariant violations, making expensive
+    merges fire on nearly every group (C_3 dominates)
+  - Non-divisible input lengths require special remainder handling not covered by
+    the warp-width-grouped processing model
+  - Partial-order or non-transitive comparisons break the sorted-queue invariant that
+    enables O(1) first-level rejection
 sources:
 - id: ARXIV-1702.08734
   title: Billion-Scale Similarity Search with GPUs
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

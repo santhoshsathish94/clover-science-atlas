@@ -12,113 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5d23bd29372e62d4fbad5ecd41981318dd79599ca377c484b76cc313e5e48d7e
-one_sentence_insight: Selling block-proposal rights ahead of time lets the strongest builder set a resale
-  reserve above their own value, compounding their advantage and winning every auction.
-the_trick: Model the market as a two-stage game—first an execution auction where builders bid based on
-  known value distributions, then a just-in-time resale auction where the winner exercises market power
-  via Myerson optimal reserve pricing—then solve for subgame-perfect Nash equilibrium by backward induction.
-  The key mechanism is that the execution-auction winner can set a resale reserve price strictly above
-  their own realized value, creating a compounding advantage that only the strongest builder (under hazard-rate
-  dominance) can fully exploit, making their willingness to pay in the first auction strictly highest.
-counterfactual: Without modeling the two-stage interaction, the centralizing force of APS remains invisible
-  because the resale market's reserve-price distortion looks like a minor detail rather than a compounding
-  advantage. Under MEV-Boost alone, a single real-time auction gives Builder 2 a chance whenever their
-  realized value exceeds Builder 1's, but APS raises the bar to a Myerson reserve strictly above Builder
-  1's value.
+one_sentence_insight: Selling block-proposal rights ahead of time lets the strongest
+  builder set a resale reserve above their own value, compounding their advantage
+  and winning every auction.
+the_trick: Model the market as a two-stage game—first an execution auction where builders
+  bid based on known value distributions, then a just-in-time resale auction where
+  the winner exercises market power via Myerson optimal reserve pricing—then solve
+  for subgame-perfect Nash equilibrium by backward induction. The key mechanism is
+  that the execution-auction winner can set a resale reserve price strictly above
+  their own realized value, creating a compounding advantage that only the strongest
+  builder (under hazard-rate dominance) can fully exploit, making their willingness
+  to pay in the first auction strictly highest.
+counterfactual: Without modeling the two-stage interaction, the centralizing force
+  of APS remains invisible because the resale market's reserve-price distortion looks
+  like a minor detail rather than a compounding advantage. Under MEV-Boost alone,
+  a single real-time auction gives Builder 2 a chance whenever their realized value
+  exceeds Builder 1's, but APS raises the bar to a Myerson reserve strictly above
+  Builder 1's value.
 enabling_conditions:
-- Builders draw values from distinct distributions ordered in hazard-rate order (stronger than first-order
-  stochastic dominance)
+- Builders draw values from distinct distributions ordered in hazard-rate order (stronger
+  than first-order stochastic dominance)
 - The execution-auction winner can resell the proposal right in a just-in-time auction
-- The resale winner optimally (or near-optimally) exercises market power via Myerson reserve pricing
+- The resale winner optimally (or near-optimally) exercises market power via Myerson
+  reserve pricing
 problem_structure:
-  objects: Two builders with private valuations drawn from known distributions; a two-stage auction mechanism
-    consisting of an ahead-of-time execution auction (English or second-price) and a just-in-time resale
-    auction; Myerson optimal reserve pricing function mapping realized values to take-it-or-leave-it prices.
-  unknown: Whether Builder 1 (the strongest) wins the execution auction with certainty in subgame-perfect
-    equilibrium, and whether Builder 1's block-proposal probability strictly exceeds their MEV-Boost share.
-  constraints: Hazard-rate ordering F_1 ≻ F_2 (stronger than first-order stochastic dominance); resale
-    of proposal rights is permitted; the execution-auction winner acts as a monopolist in the resale market;
-    builders are risk-neutral expected-profit maximizers.
-  objective: Prove that Builder 1's willingness to pay in the execution auction strictly exceeds Builder
-    2's and all non-builders', establishing that Builder 1 wins every execution auction and proposes blocks
-    more often than under MEV-Boost.
-  regime: Finite two-builder (extendable to three-builder) auction game with continuous value distributions;
-    no asymptotic regime—result holds for any hazard-rate-ordered pair of distributions.
-  invariants: The inequality p_1 - s^1_2 > p_2 - s^2_1 > p_0 holds across all hazard-rate-ordered distribution
-    pairs; Builder 1's resale reserve v_2*(v_1) always exceeds v_1, making Builder 2's proposal threshold
-    strictly higher than under MEV-Boost.
+  objects: Two builders with private valuations drawn from known distributions; a
+    two-stage auction mechanism consisting of an ahead-of-time execution auction (English
+    or second-price) and a just-in-time resale auction; Myerson optimal reserve pricing
+    function mapping realized values to take-it-or-leave-it prices.
+  unknown: Whether Builder 1 (the strongest) wins the execution auction with certainty
+    in subgame-perfect equilibrium, and whether Builder 1's block-proposal probability
+    strictly exceeds their MEV-Boost share.
+  constraints: Hazard-rate ordering F_1 ≻ F_2 (stronger than first-order stochastic
+    dominance); resale of proposal rights is permitted; the execution-auction winner
+    acts as a monopolist in the resale market; builders are risk-neutral expected-profit
+    maximizers.
+  objective: Prove that Builder 1's willingness to pay in the execution auction strictly
+    exceeds Builder 2's and all non-builders', establishing that Builder 1 wins every
+    execution auction and proposes blocks more often than under MEV-Boost.
+  regime: Finite two-builder (extendable to three-builder) auction game with continuous
+    value distributions; no asymptotic regime—result holds for any hazard-rate-ordered
+    pair of distributions.
+  invariants: The inequality p_1 - s^1_2 > p_2 - s^2_1 > p_0 holds across all hazard-rate-ordered
+    distribution pairs; Builder 1's resale reserve v_2*(v_1) always exceeds v_1, making
+    Builder 2's proposal threshold strictly higher than under MEV-Boost.
 failed_attempts:
-- approach: Single-stage analysis of MEV-Boost auctions without modeling ahead-of-time execution auctions
+- approach: Single-stage analysis of MEV-Boost auctions without modeling ahead-of-time
+    execution auctions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior analyses focused on multi-block MEV concerns rather than the fundamental centralizing
-    force, and did not model the two-stage strategic interaction between the execution auction and the
-    JIT resale market, leaving the compounding advantage invisible.
+  why_it_failed: Prior analyses focused on multi-block MEV concerns rather than the
+    fundamental centralizing force, and did not model the two-stage strategic interaction
+    between the execution auction and the JIT resale market, leaving the compounding
+    advantage invisible.
   span: s:002
-- approach: Analysis treating execution-auction bidders as knowing their realized values
+- approach: Analysis treating execution-auction bidders as knowing their realized
+    values
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In the execution auction, bidders only know the distribution of their valuations, not
-    their realized values; ignoring this informational gap misses the critical mechanism where the winner's
-    market power in the resale market feeds back into their execution-auction willingness to pay.
+  why_it_failed: In the execution auction, bidders only know the distribution of their
+    valuations, not their realized values; ignoring this informational gap misses
+    the critical mechanism where the winner's market power in the resale market feeds
+    back into their execution-auction willingness to pay.
   span: s:006
 operator_interface:
   requires:
-  - A two-stage sequential game where stage-1 agents bid on distributions (not realizations) and stage-2
-    agents hold private realizations
-  - Agents' value distributions are ordered by hazard-rate dominance (strictly stronger than first-order
-    stochastic dominance)
-  - Stage-1 winner can exercise unilateral market power (set reserve price) in stage-2 resale
+  - A two-stage sequential game where stage-1 agents bid on distributions (not realizations)
+    and stage-2 agents hold private realizations
+  - Agents' value distributions are ordered by hazard-rate dominance (strictly stronger
+    than first-order stochastic dominance)
+  - Stage-1 winner can exercise unilateral market power (set reserve price) in stage-2
+    resale
   produces:
-  - Proof that the stage-1 strongest agent wins with probability one in subgame-perfect equilibrium
+  - Proof that the stage-1 strongest agent wins with probability one in subgame-perfect
+    equilibrium
   - Quantitative amplification of the winner's share relative to a single-stage benchmark
   conflicts_with:
   - Agents have identical value distributions (hazard-rate ordering fails)
   - Stage-2 resale is prohibited or the winner cannot set a reserve above own realization
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Solve a two-stage sequential auction game by backward induction, showing that a stage-1
-    winner''s ability to set a stage-2 reserve price above their own realized value creates a compounding
-    willingness-to-pay advantage that guarantees victory to the ex-ante strongest agent.
+  abstract_form: 'Solve a two-stage sequential auction game by backward induction,
+    showing that a stage-1 winner''s ability to set a stage-2 reserve price above
+    their own realized value creates a compounding willingness-to-pay advantage that
+    guarantees victory to the ex-ante strongest agent.
 
     '
-  before_state: 'N agents with known but distinct value distributions compete in a single-stage auction;
-    the strongest agent wins with probability strictly less than one, leaving room for weaker agents to
-    win when their realized value exceeds the strongest agent''s.
+  before_state: 'N agents with known but distinct value distributions compete in a
+    single-stage auction; the strongest agent wins with probability strictly less
+    than one, leaving room for weaker agents to win when their realized value exceeds
+    the strongest agent''s.
 
     '
-  obstacle: 'In a two-stage game where stage-1 bidders know only distributions and stage-2 bidders know
-    realizations, the stage-1 winner can extract surplus from weaker stage-2 opponents by setting a reserve
-    price above their own realized value, creating a compounding advantage invisible to single-stage analysis.
+  obstacle: 'In a two-stage game where stage-1 bidders know only distributions and
+    stage-2 bidders know realizations, the stage-1 winner can extract surplus from
+    weaker stage-2 opponents by setting a reserve price above their own realized value,
+    creating a compounding advantage invisible to single-stage analysis.
 
     '
-  transformation: 'Decompose each agent''s total expected payoff into (stage-1 winning profit) minus (expected
-    stage-2 surplus given to opponents), then apply backward induction: compute Myerson-optimal reserve
-    prices in stage 2, derive willingness-to-pay in stage 1, and show hazard-rate dominance of distributions
-    implies a strict ordering of willingness-to-pay that guarantees the strongest agent wins stage 1 with
-    certainty.
+  transformation: 'Decompose each agent''s total expected payoff into (stage-1 winning
+    profit) minus (expected stage-2 surplus given to opponents), then apply backward
+    induction: compute Myerson-optimal reserve prices in stage 2, derive willingness-to-pay
+    in stage 1, and show hazard-rate dominance of distributions implies a strict ordering
+    of willingness-to-pay that guarantees the strongest agent wins stage 1 with certainty.
 
     '
-  invariant_exploited: 'Hazard-rate dominance ordering is preserved through the Myerson virtual-value
-    mapping and the backward-induction composition, so the inequality chain on willingness-to-pay is strict
-    and transitive across all agents.
+  invariant_exploited: 'Hazard-rate dominance ordering is preserved through the Myerson
+    virtual-value mapping and the backward-induction composition, so the inequality
+    chain on willingness-to-pay is strict and transitive across all agents.
 
     '
-  cost_paid: 'Requires parametric distributional assumptions (hazard-rate ordering) and closed-form or
-    numerical computation of Myerson reserves and expected surpluses; the result is distribution-specific
-    rather than distribution-free.
+  cost_paid: 'Requires parametric distributional assumptions (hazard-rate ordering)
+    and closed-form or numerical computation of Myerson reserves and expected surpluses;
+    the result is distribution-specific rather than distribution-free.
 
     '
   preconditions:
-  - Agents' value distributions are ordered by hazard-rate dominance (strictly stronger than FOSD)
-  - Stage-1 winner retains the right to resell in stage 2 and can set a take-it-or-leave-it price
-  - Stage-2 buyers' value distributions are common knowledge (or estimable) by the stage-1 winner
+  - Agents' value distributions are ordered by hazard-rate dominance (strictly stronger
+    than FOSD)
+  - Stage-1 winner retains the right to resell in stage 2 and can set a take-it-or-leave-it
+    price
+  - Stage-2 buyers' value distributions are common knowledge (or estimable) by the
+    stage-1 winner
   failure_modes:
-  - Identical value distributions across agents collapse the willingness-to-pay ordering, restoring single-stage
-    competitive outcomes
-  - Prohibition of stage-2 resale eliminates the compounding advantage, reverting to single-stage dynamics
-  - Suboptimal stage-2 pricing (e.g., uniform markup) may weaken but does not reverse the centralization
-    result in tested regimes
+  - Identical value distributions across agents collapse the willingness-to-pay ordering,
+    restoring single-stage competitive outcomes
+  - Prohibition of stage-2 resale eliminates the compounding advantage, reverting
+    to single-stage dynamics
+  - Suboptimal stage-2 pricing (e.g., uniform markup) may weaken but does not reverse
+    the centralization result in tested regimes
 sources:
 - id: ARXIV-2408.03116
   title: Centralization in Attester-Proposer Separation
@@ -163,6 +185,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,129 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a8db7ff4f2a215e581673e4e2a9b1b0438b2b23f114166970dc45311182ac65e
-one_sentence_insight: Every machine learning dataset should ship with a structured datasheet documenting
-  its lifecycle, enabling informed use and reproducibility.
-the_trick: Map the entire dataset lifecycle—motivation, composition, collection, preprocessing, uses,
-  distribution, and maintenance—into a fixed set of carefully designed questions that force creators to
-  systematically reflect on assumptions, risks, and implications. The questions are deliberately not automated;
-  their value lies in prompting human reflection that can alter the creation process itself.
-counterfactual: Without standardized datasheets, dataset consumers lack the information needed to judge
-  suitability, leading to model deployment failures, amplified societal biases, and reproducibility crises
-  in high-stakes domains like criminal justice, hiring, and finance.
+one_sentence_insight: Every machine learning dataset should ship with a structured
+  datasheet documenting its lifecycle, enabling informed use and reproducibility.
+the_trick: Map the entire dataset lifecycle—motivation, composition, collection, preprocessing,
+  uses, distribution, and maintenance—into a fixed set of carefully designed questions
+  that force creators to systematically reflect on assumptions, risks, and implications.
+  The questions are deliberately not automated; their value lies in prompting human
+  reflection that can alter the creation process itself.
+counterfactual: Without standardized datasheets, dataset consumers lack the information
+  needed to judge suitability, leading to model deployment failures, amplified societal
+  biases, and reproducibility crises in high-stakes domains like criminal justice,
+  hiring, and finance.
 enabling_conditions:
-- Existence of a widely understood analogy (electronics component datasheets) that makes the documentation
-  concept immediately legible
-- Active adoption by major industry players (Microsoft, Google, IBM) who piloted datasheets internally
-  and published follow-up artifacts
-- Iterative refinement through community feedback loops including example datasheets, industry product
-  teams, and broader academic circulation
+- Existence of a widely understood analogy (electronics component datasheets) that
+  makes the documentation concept immediately legible
+- Active adoption by major industry players (Microsoft, Google, IBM) who piloted datasheets
+  internally and published follow-up artifacts
+- Iterative refinement through community feedback loops including example datasheets,
+  industry product teams, and broader academic circulation
 problem_structure:
-  objects: Machine learning datasets treated as structured artifacts with a multi-stage lifecycle (motivation,
-    composition, collection, preprocessing, uses, distribution, maintenance) and associated metadata about
-    provenance, biases, and intended use.
-  unknown: A standardized documentation schema—a fixed set of lifecycle-aligned questions—that captures
-    all relevant dataset characteristics so consumers can make informed decisions about suitability, risks,
-    and appropriate use.
-  constraints: Documentation must cover the full dataset lifecycle without requiring automation; it must
-    discourage trivial yes/no answers; it must accommodate dynamic datasets that change over time; and
-    it must work within existing organizational infrastructure and privacy constraints.
-  objective: Maximize transparency and accountability by ensuring every dataset ships with structured
-    metadata that enables reproducibility, informed selection, and bias detection across the machine learning
-    community.
-  regime: The regime of large-scale, heterogeneous ML datasets used across high-stakes domains where dataset
-    characteristics fundamentally influence model behavior and societal impact.
-  invariants: Every dataset has a lifecycle with identifiable stages; every consumer needs provenance
-    and composition information to make informed decisions; documentation quality is invariant to the
-    specific domain or dataset size.
+  objects: Machine learning datasets treated as structured artifacts with a multi-stage
+    lifecycle (motivation, composition, collection, preprocessing, uses, distribution,
+    maintenance) and associated metadata about provenance, biases, and intended use.
+  unknown: A standardized documentation schema—a fixed set of lifecycle-aligned questions—that
+    captures all relevant dataset characteristics so consumers can make informed decisions
+    about suitability, risks, and appropriate use.
+  constraints: Documentation must cover the full dataset lifecycle without requiring
+    automation; it must discourage trivial yes/no answers; it must accommodate dynamic
+    datasets that change over time; and it must work within existing organizational
+    infrastructure and privacy constraints.
+  objective: Maximize transparency and accountability by ensuring every dataset ships
+    with structured metadata that enables reproducibility, informed selection, and
+    bias detection across the machine learning community.
+  regime: The regime of large-scale, heterogeneous ML datasets used across high-stakes
+    domains where dataset characteristics fundamentally influence model behavior and
+    societal impact.
+  invariants: Every dataset has a lifecycle with identifiable stages; every consumer
+    needs provenance and composition information to make informed decisions; documentation
+    quality is invariant to the specific domain or dataset size.
 failed_attempts:
 - approach: Data provenance tracking from the databases community
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although data provenance had been studied extensively in the databases community, it
-    was rarely discussed in the machine learning community, leaving ML practitioners without any provenance
-    documentation practices.
+  why_it_failed: Although data provenance had been studied extensively in the databases
+    community, it was rarely discussed in the machine learning community, leaving
+    ML practitioners without any provenance documentation practices.
   span: s:002
-- approach: World Economic Forum high-level recommendation to document dataset provenance, creation, and
-    use
+- approach: World Economic Forum high-level recommendation to document dataset provenance,
+    creation, and use
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The World Economic Forum suggested that all entities should document the provenance,
-    creation, and use of machine learning datasets, but no concrete mechanism existed to operationalize
-    this recommendation into actionable documentation.
+  why_it_failed: The World Economic Forum suggested that all entities should document
+    the provenance, creation, and use of machine learning datasets, but no concrete
+    mechanism existed to operationalize this recommendation into actionable documentation.
   span: s:001
 - approach: General attention to documenting dataset creation and use
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Documenting the creation and use of datasets had received even less attention than provenance
-    tracking, and no structured lifecycle-aligned documentation framework existed for dataset creators
-    to actually follow.
+  why_it_failed: Documenting the creation and use of datasets had received even less
+    attention than provenance tracking, and no structured lifecycle-aligned documentation
+    framework existed for dataset creators to actually follow.
   span: s:002
 operator_interface:
   requires:
-  - A dataset or artifact with a multi-stage lifecycle (creation → distribution → maintenance) that currently
-    lacks structured documentation
-  - A human creator or maintainer willing to reflect systematically on assumptions, biases, and intended
-    uses
+  - A dataset or artifact with a multi-stage lifecycle (creation → distribution →
+    maintenance) that currently lacks structured documentation
+  - A human creator or maintainer willing to reflect systematically on assumptions,
+    biases, and intended uses
   - A fixed taxonomy of lifecycle stages against which completeness can be measured
   produces:
-  - A structured datasheet covering all lifecycle stages, enabling consumers to assess suitability without
-    direct interaction with the creator
-  - A completeness ratio (fraction of lifecycle stages with ≥1 answered question) that can be tracked
-    and improved over time
-  - A communication channel between dataset creators and consumers encoding motivation, composition, collection,
-    and use constraints
+  - A structured datasheet covering all lifecycle stages, enabling consumers to assess
+    suitability without direct interaction with the creator
+  - A completeness ratio (fraction of lifecycle stages with ≥1 answered question)
+    that can be tracked and improved over time
+  - A communication channel between dataset creators and consumers encoding motivation,
+    composition, collection, and use constraints
   conflicts_with:
-  - Dynamically changing datasets where the datasheet becomes stale between updates and no versioning
-    protocol is in place
-  - Contexts where organizational overhead or incentive misalignment prevents creators from investing
-    in documentation
-  - Domains where privacy constraints prevent disclosure of demographic or provenance information needed
-    to answer key questions
+  - Dynamically changing datasets where the datasheet becomes stale between updates
+    and no versioning protocol is in place
+  - Contexts where organizational overhead or incentive misalignment prevents creators
+    from investing in documentation
+  - Domains where privacy constraints prevent disclosure of demographic or provenance
+    information needed to answer key questions
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Map an unstructured, opaque artifact into a fixed-schema questionnaire aligned to its
-    lifecycle stages, reducing the problem of "unknown properties of a complex object" to the problem
-    of "fill in a known set of structured slots."
+  abstract_form: 'Map an unstructured, opaque artifact into a fixed-schema questionnaire
+    aligned to its lifecycle stages, reducing the problem of "unknown properties of
+    a complex object" to the problem of "fill in a known set of structured slots."
 
     '
-  before_state: 'A complex artifact exists with multiple lifecycle stages (creation, processing, distribution,
-    maintenance) but no standardized documentation; consumers face an opaque interface and cannot assess
-    suitability, risks, or provenance.
+  before_state: 'A complex artifact exists with multiple lifecycle stages (creation,
+    processing, distribution, maintenance) but no standardized documentation; consumers
+    face an opaque interface and cannot assess suitability, risks, or provenance.
 
     '
-  obstacle: 'No structured, lifecycle-aligned documentation framework exists to force systematic reflection
-    on assumptions, biases, and implications at each stage; awareness alone is insufficient without a
-    concrete mechanism to operationalize it.
+  obstacle: 'No structured, lifecycle-aligned documentation framework exists to force
+    systematic reflection on assumptions, biases, and implications at each stage;
+    awareness alone is insufficient without a concrete mechanism to operationalize
+    it.
 
     '
-  transformation: 'Decompose the artifact lifecycle into a fixed set of stages; design a question set
-    per stage that elicits information about characteristics, risks, and intended uses; iterate the question
-    set via empirical testing (example instances) and community feedback until gaps, redundancies, and
-    ambiguities are resolved; enforce completeness by requiring at least one answered question per stage.
+  transformation: 'Decompose the artifact lifecycle into a fixed set of stages; design
+    a question set per stage that elicits information about characteristics, risks,
+    and intended uses; iterate the question set via empirical testing (example instances)
+    and community feedback until gaps, redundancies, and ambiguities are resolved;
+    enforce completeness by requiring at least one answered question per stage.
 
     '
-  invariant_exploited: 'Lifecycle decomposition invariant: every artifact passes through a finite, enumerable
-    set of stages (motivation, composition, collection, preprocessing, uses, distribution, maintenance),
-    and completeness of documentation is equivalent to covering every stage with ≥1 answered question
-    (completeness_ratio = 1.0).
+  invariant_exploited: 'Lifecycle decomposition invariant: every artifact passes through
+    a finite, enumerable set of stages (motivation, composition, collection, preprocessing,
+    uses, distribution, maintenance), and completeness of documentation is equivalent
+    to covering every stage with ≥1 answered question (completeness_ratio = 1.0).
 
     '
-  cost_paid: 'Human reflection overhead imposed on creators; organizational infrastructure and incentive
-    modification required; datasheets may become stale for dynamic artifacts; cannot anticipate every
-    possible misuse; privacy constraints may block disclosure of certain information.
+  cost_paid: 'Human reflection overhead imposed on creators; organizational infrastructure
+    and incentive modification required; datasheets may become stale for dynamic artifacts;
+    cannot anticipate every possible misuse; privacy constraints may block disclosure
+    of certain information.
 
     '
   preconditions:
   - The artifact has a decomposable lifecycle with a finite, enumerable set of stages
   - A human creator or maintainer is available and willing to invest reflection effort
-  - A fixed question taxonomy can be designed and iteratively refined through empirical testing and community
-    feedback
+  - A fixed question taxonomy can be designed and iteratively refined through empirical
+    testing and community feedback
   failure_modes:
-  - Dynamic artifacts change faster than datasheets are updated, producing stale or misleading documentation
-  - Organizational incentives do not reward documentation, leading to superficial or incomplete answers
-  - Privacy or legal constraints prevent answering critical questions, leaving key lifecycle stages undocumented
-  - Creators cannot anticipate all downstream uses, so the datasheet provides false confidence in suitability
-    for unanticipated contexts
+  - Dynamic artifacts change faster than datasheets are updated, producing stale or
+    misleading documentation
+  - Organizational incentives do not reward documentation, leading to superficial
+    or incomplete answers
+  - Privacy or legal constraints prevent answering critical questions, leaving key
+    lifecycle stages undocumented
+  - Creators cannot anticipate all downstream uses, so the datasheet provides false
+    confidence in suitability for unanticipated contexts
 sources:
 - id: ARXIV-1803.09010
   title: Datasheets for datasets
@@ -179,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

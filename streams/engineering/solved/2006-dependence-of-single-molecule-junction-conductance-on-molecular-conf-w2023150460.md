@@ -12,130 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d3a842e07a7bccdf263cd97e3e78018f14ef1de181253596bfda1ffb444f6d34
-one_sentence_insight: Single-molecule junction conductance scales as cos²θ with inter-ring twist angle
-  because π-electron transfer is proportional to the square of orbital overlap.
-the_trick: Amine (–NH₂) link groups form stable, well-defined gold–nitrogen bonds that anchor single molecules
-  reliably in break junctions, and collecting over 10,000 conductance traces per molecule without data
-  selection produces clear histogram peaks at reproducible conductance values. Systematic steric substituents
-  on biphenyl rings then force twist angles from ~0° to ~88°, enabling a clean cos²θ fit across seven
-  molecules.
-counterfactual: Without amine anchors and large-N histograms, junction-to-junction conductance variation
-  would have been so large that no reproducible peak conductance could be extracted, making it impossible
-  to resolve the cos²θ relationship or even verify the simplest conformational prediction for molecular
-  devices.
+one_sentence_insight: Single-molecule junction conductance scales as cos²θ with inter-ring
+  twist angle because π-electron transfer is proportional to the square of orbital
+  overlap.
+the_trick: Amine (–NH₂) link groups form stable, well-defined gold–nitrogen bonds
+  that anchor single molecules reliably in break junctions, and collecting over 10,000
+  conductance traces per molecule without data selection produces clear histogram
+  peaks at reproducible conductance values. Systematic steric substituents on biphenyl
+  rings then force twist angles from ~0° to ~88°, enabling a clean cos²θ fit across
+  seven molecules.
+counterfactual: Without amine anchors and large-N histograms, junction-to-junction
+  conductance variation would have been so large that no reproducible peak conductance
+  could be extracted, making it impossible to resolve the cos²θ relationship or even
+  verify the simplest conformational prediction for molecular devices.
 enabling_conditions:
-- Amine (–NH₂) link groups forming stable Au–N bonds for reproducible single-molecule contacts
-- Large-N statistical sampling (≥10,000 traces per molecule) without data selection to build conductance
-  histograms
-- Systematic steric substitution on biphenyl rings to control twist angle across a wide range (0°–88°)
-- Low rotation barriers (2–3 kcal/mole) allowing thermal averaging to preserve the static cos²θ trend
+- Amine (–NH₂) link groups forming stable Au–N bonds for reproducible single-molecule
+  contacts
+- Large-N statistical sampling (≥10,000 traces per molecule) without data selection
+  to build conductance histograms
+- Systematic steric substitution on biphenyl rings to control twist angle across a
+  wide range (0°–88°)
+- Low rotation barriers (2–3 kcal/mole) allowing thermal averaging to preserve the
+  static cos²θ trend
 problem_structure:
-  objects: Single biphenyl-type molecules with amine link groups bridging a gold break junction; each
-    molecule is characterized by its inter-ring twist angle θ and steric substituents.
-  unknown: The functional relationship between single-molecule junction conductance G and the inter-ring
-    twist angle θ, specifically whether G follows a cos²θ law.
-  constraints: Junction-to-junction conductance variation is large and stochastic; each measurement probes
-    a different gold contact geometry; thermal fluctuations cause ring rotation with low barriers (~2–3
-    kcal/mole); substituents must not introduce confounding electronic effects.
-  objective: Extract reliable peak conductance values for specific single-molecule junctions and verify
-    the predicted cos²θ dependence of conductance on twist angle.
-  regime: Single-molecule tunnelling transport regime at room temperature, with conductances on the order
-    of 10⁻⁵–10⁻² G₀ (conductance quantum units).
-  invariants: The π-overlap between adjacent phenyl rings is proportional to cos θ; molecular electron
-    transfer rates scale as the square of π-overlap; conductance decays exponentially with molecular length
-    for oligophenyls.
+  objects: Single biphenyl-type molecules with amine link groups bridging a gold break
+    junction; each molecule is characterized by its inter-ring twist angle θ and steric
+    substituents.
+  unknown: The functional relationship between single-molecule junction conductance
+    G and the inter-ring twist angle θ, specifically whether G follows a cos²θ law.
+  constraints: Junction-to-junction conductance variation is large and stochastic;
+    each measurement probes a different gold contact geometry; thermal fluctuations
+    cause ring rotation with low barriers (~2–3 kcal/mole); substituents must not
+    introduce confounding electronic effects.
+  objective: Extract reliable peak conductance values for specific single-molecule
+    junctions and verify the predicted cos²θ dependence of conductance on twist angle.
+  regime: Single-molecule tunnelling transport regime at room temperature, with conductances
+    on the order of 10⁻⁵–10⁻² G₀ (conductance quantum units).
+  invariants: The π-overlap between adjacent phenyl rings is proportional to cos θ;
+    molecular electron transfer rates scale as the square of π-overlap; conductance
+    decays exponentially with molecular length for oligophenyls.
 failed_attempts:
 - approach: Repeated formation of molecular junctions without stable anchoring groups
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Junction-to-junction conductance variation was so large that it prevented verification
-    of even the simplest predictions about molecular behavior in unimolecular devices, making it impossible
-    to attribute conductance differences to specific molecular conformations.
+  why_it_failed: Junction-to-junction conductance variation was so large that it prevented
+    verification of even the simplest predictions about molecular behavior in unimolecular
+    devices, making it impossible to attribute conductance differences to specific
+    molecular conformations.
   span: s:001
 - approach: Scanning tunneling microscopy manipulation of single molecules
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While STM manipulation could position individual molecules, the conductance variation
-    from junction to junction remained too large to extract statistically meaningful average conductance
-    values for specific single-molecule junctions.
+  why_it_failed: While STM manipulation could position individual molecules, the conductance
+    variation from junction to junction remained too large to extract statistically
+    meaningful average conductance values for specific single-molecule junctions.
   span: s:007
 - approach: Driving current through single organic molecules without statistical sampling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without collecting over 10,000 traces per molecule to build conductance histograms, the
-    peak conductance values attributable to specific molecular conformations could not be resolved from
-    the stochastic junction-to-junction variation.
+  why_it_failed: Without collecting over 10,000 traces per molecule to build conductance
+    histograms, the peak conductance values attributable to specific molecular conformations
+    could not be resolved from the stochastic junction-to-junction variation.
   span: s:001
 operator_interface:
   requires:
-  - A controllable continuous geometric parameter θ that modulates a coupling integral between two subsystems
-  - A stable anchoring mechanism that fixes molecular identity at contacts so that only θ varies across
-    trials
-  - Sufficient sample size N to resolve distribution peaks above junction-to-junction noise floor
+  - A controllable continuous geometric parameter θ that modulates a coupling integral
+    between two subsystems
+  - A stable anchoring mechanism that fixes molecular identity at contacts so that
+    only θ varies across trials
+  - Sufficient sample size N to resolve distribution peaks above junction-to-junction
+    noise floor
   produces:
-  - A monotonic conductance-vs-cos²θ calibration curve mapping twist angle to transport coefficient
-  - A validated scaling law (cos²θ) that predicts conductance for any intermediate twist angle
+  - A monotonic conductance-vs-cos²θ calibration curve mapping twist angle to transport
+    coefficient
+  - A validated scaling law (cos²θ) that predicts conductance for any intermediate
+    twist angle
   conflicts_with:
-  - When additional rotational degrees of freedom broaden the conformational distribution beyond the lowest-energy
-    basin, the single-θ assumption fails
-  - When σ-orbital tunnelling contributes non-negligibly, the pure π-overlap cos²θ model underestimates
-    conductance at large θ
+  - When additional rotational degrees of freedom broaden the conformational distribution
+    beyond the lowest-energy basin, the single-θ assumption fails
+  - When σ-orbital tunnelling contributes non-negligibly, the pure π-overlap cos²θ
+    model underestimates conductance at large θ
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A continuous structural parameter (twist angle θ) is systematically varied via steric
-    perturbations across a family of instances, and the resulting observable is shown to follow a deterministic
-    scaling law (cos²θ) derived from the square of a geometric overlap integral, enabling predictive control
-    of transport by geometric design alone.
+  abstract_form: 'A continuous structural parameter (twist angle θ) is systematically
+    varied via steric perturbations across a family of instances, and the resulting
+    observable is shown to follow a deterministic scaling law (cos²θ) derived from
+    the square of a geometric overlap integral, enabling predictive control of transport
+    by geometric design alone.
 
     '
-  before_state: 'A family of structurally similar instances whose internal geometric parameter θ is unknown
-    or uncontrolled, coupled through noisy, high-variance measurement channels that prevent extraction
-    of any systematic θ-dependent signal.
+  before_state: 'A family of structurally similar instances whose internal geometric
+    parameter θ is unknown or uncontrolled, coupled through noisy, high-variance measurement
+    channels that prevent extraction of any systematic θ-dependent signal.
 
     '
-  obstacle: 'Junction-to-junction conductance variation is so large that it obscures the underlying θ-dependence,
-    making it impossible to verify even the simplest predicted relationship between a controllable geometric
-    parameter and the measured observable.
+  obstacle: 'Junction-to-junction conductance variation is so large that it obscures
+    the underlying θ-dependence, making it impossible to verify even the simplest
+    predicted relationship between a controllable geometric parameter and the measured
+    observable.
 
     '
-  transformation: '(1) Anchor each instance via a stable, well-defined contact chemistry to eliminate
-    contact-variability noise. (2) Accumulate N > 10⁴ unselected traces per instance to build conductance
-    histograms whose peaks reveal the most-probable single-instance conductance. (3) Synthesize a family
-    of instances with systematically increasing steric bulk to enforce a known range of θ values from
-    ~0° to ~88°. (4) Plot peak conductance against cos²θ and verify a single-parameter fit.
+  transformation: '(1) Anchor each instance via a stable, well-defined contact chemistry
+    to eliminate contact-variability noise. (2) Accumulate N > 10⁴ unselected traces
+    per instance to build conductance histograms whose peaks reveal the most-probable
+    single-instance conductance. (3) Synthesize a family of instances with systematically
+    increasing steric bulk to enforce a known range of θ values from ~0° to ~88°.
+    (4) Plot peak conductance against cos²θ and verify a single-parameter fit.
 
     '
-  invariant_exploited: 'The π-electron transfer integral between two conjugated subunits is proportional
-    to cos θ (the overlap of p-orbitals projected along the inter-ring axis), and the conductance—being
-    proportional to the square of the transfer rate—inherits the cos²θ dependence. This is a direct consequence
-    of the projection identity ⟨p_i|p_j⟩ ∝ cos θ for orbitals rotated by angle θ about their shared axis.
+  invariant_exploited: 'The π-electron transfer integral between two conjugated subunits
+    is proportional to cos θ (the overlap of p-orbitals projected along the inter-ring
+    axis), and the conductance—being proportional to the square of the transfer rate—inherits
+    the cos²θ dependence. This is a direct consequence of the projection identity
+    ⟨p_i|p_j⟩ ∝ cos θ for orbitals rotated by angle θ about their shared axis.
 
     '
-  cost_paid: 'Synthesis of seven distinct molecular variants with carefully chosen steric substituents;
-    acquisition of >10,000 conductance traces per variant (no data selection); assumption that substituent
-    electronic effects on conductance are negligible relative to the geometric cos²θ factor; neglect of
-    σ-orbital tunnelling contribution (within measurement error).
+  cost_paid: 'Synthesis of seven distinct molecular variants with carefully chosen
+    steric substituents; acquisition of >10,000 conductance traces per variant (no
+    data selection); assumption that substituent electronic effects on conductance
+    are negligible relative to the geometric cos²θ factor; neglect of σ-orbital tunnelling
+    contribution (within measurement error).
 
     '
   preconditions:
-  - The observable must depend on a single dominant geometric parameter θ through a known analytic scaling
-    law (here cos²θ).
-  - A stable, reproducible contact chemistry must exist to anchor instances and suppress contact-variability
-    noise below the signal magnitude.
-  - Steric substituents must shift θ without substantially altering the electronic structure (i.e., electronic
-    perturbation ≪ geometric perturbation).
-  - Thermal rotation barriers must be large enough (or measurement fast enough) that each instance samples
-    a narrow distribution of θ.
+  - The observable must depend on a single dominant geometric parameter θ through
+    a known analytic scaling law (here cos²θ).
+  - A stable, reproducible contact chemistry must exist to anchor instances and suppress
+    contact-variability noise below the signal magnitude.
+  - Steric substituents must shift θ without substantially altering the electronic
+    structure (i.e., electronic perturbation ≪ geometric perturbation).
+  - Thermal rotation barriers must be large enough (or measurement fast enough) that
+    each instance samples a narrow distribution of θ.
   failure_modes:
-  - When additional rotatable bonds introduce multiple conformational degrees of freedom, histogram peaks
-    broaden and the single-θ mapping breaks down.
-  - When steric substituents also alter electronic coupling (e.g., through conjugation-breaking or charge-transfer
-    effects), the cos²θ fit degrades and the geometric-only model is invalidated.
-  - When σ-orbital tunnelling channels become significant (e.g., at very large θ where π-overlap is minimal),
-    the conductance floor is set by σ-tunnelling rather than cos²θ, causing deviation from the predicted
-    scaling at large angles.
-  - When thermal energy is comparable to the rotation barrier, Boltzmann averaging over θ introduces a
-    conductance offset that differs from the static-molecule prediction.
+  - When additional rotatable bonds introduce multiple conformational degrees of freedom,
+    histogram peaks broaden and the single-θ mapping breaks down.
+  - When steric substituents also alter electronic coupling (e.g., through conjugation-breaking
+    or charge-transfer effects), the cos²θ fit degrades and the geometric-only model
+    is invalidated.
+  - When σ-orbital tunnelling channels become significant (e.g., at very large θ where
+    π-overlap is minimal), the conductance floor is set by σ-tunnelling rather than
+    cos²θ, causing deviation from the predicted scaling at large angles.
+  - When thermal energy is comparable to the rotation barrier, Boltzmann averaging
+    over θ introduces a conductance offset that differs from the static-molecule prediction.
 sources:
 - id: W2023150460
   title: Dependence of single-molecule junction conductance on molecular conformation
@@ -179,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

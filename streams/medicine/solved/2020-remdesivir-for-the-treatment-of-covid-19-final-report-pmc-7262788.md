@@ -12,147 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: da3479e89a883ebb540d51a631e1e72fc1f7af30374b854c763c261b76ef7372
-one_sentence_insight: Remdesivir, a viral RNA polymerase inhibitor, cut median recovery time from 15 to
-  10 days in hospitalized Covid-19 patients, the first antiviral proven efficacious in this population.
-the_trick: The ACTT-1 trial used an adaptive platform design whose statisticians—blinded to treatment
-  assignments—proposed a mid-trial switch of the primary endpoint from a day-15 ordinal clinical-status
-  scale to time-to-recovery by day 29, after only 72 patients had been enrolled. This amendment captured
-  the protracted disease course that the original endpoint risked missing, without introducing outcome-reporting
-  bias, and revealed a statistically significant recovery benefit (rate ratio 1.29, P<0.001) that the
-  original design might have obscured.
-counterfactual: Without the blinded endpoint amendment, the trial would have assessed patients at day
-  15 on a coarse ordinal scale, likely missing the recovery signal that emerged over the full 29-day window
-  and potentially declaring remdesivir ineffective despite its true benefit. Without remdesivir itself,
-  placebo patients faced a median 15-day recovery, 11.9% mortality by day 15, and 31.6% serious adverse
-  events with no targeted antiviral intervention available.
+one_sentence_insight: Remdesivir, a viral RNA polymerase inhibitor, cut median recovery
+  time from 15 to 10 days in hospitalized Covid-19 patients, the first antiviral proven
+  efficacious in this population.
+the_trick: The ACTT-1 trial used an adaptive platform design whose statisticians—blinded
+  to treatment assignments—proposed a mid-trial switch of the primary endpoint from
+  a day-15 ordinal clinical-status scale to time-to-recovery by day 29, after only
+  72 patients had been enrolled. This amendment captured the protracted disease course
+  that the original endpoint risked missing, without introducing outcome-reporting
+  bias, and revealed a statistically significant recovery benefit (rate ratio 1.29,
+  P<0.001) that the original design might have obscured.
+counterfactual: Without the blinded endpoint amendment, the trial would have assessed
+  patients at day 15 on a coarse ordinal scale, likely missing the recovery signal
+  that emerged over the full 29-day window and potentially declaring remdesivir ineffective
+  despite its true benefit. Without remdesivir itself, placebo patients faced a median
+  15-day recovery, 11.9% mortality by day 15, and 31.6% serious adverse events with
+  no targeted antiviral intervention available.
 enabling_conditions:
-- Preclinical validation of remdesivir as an RNA-dependent RNA polymerase inhibitor active against SARS-CoV-2
-  and related coronaviruses in vitro and in nonhuman primate models
-- Adaptive platform trial infrastructure allowing blinded mid-study protocol amendments without compromising
-  integrity
-- Stratified randomization by disease severity ensuring balanced comparison across the wide spectrum of
-  clinical presentations
-- Multi-site international enrollment (60 sites, 13 subsites, 10 countries) achieving sufficient sample
-  size (1062 patients) for powered detection of recovery differences
-- FDA Emergency Use Authorization pathway enabling rapid regulatory translation of positive results during
-  a public health emergency
+- Preclinical validation of remdesivir as an RNA-dependent RNA polymerase inhibitor
+  active against SARS-CoV-2 and related coronaviruses in vitro and in nonhuman primate
+  models
+- Adaptive platform trial infrastructure allowing blinded mid-study protocol amendments
+  without compromising integrity
+- Stratified randomization by disease severity ensuring balanced comparison across
+  the wide spectrum of clinical presentations
+- Multi-site international enrollment (60 sites, 13 subsites, 10 countries) achieving
+  sufficient sample size (1062 patients) for powered detection of recovery differences
+- FDA Emergency Use Authorization pathway enabling rapid regulatory translation of
+  positive results during a public health emergency
 problem_structure:
-  objects: Hospitalized adults with laboratory-confirmed SARS-CoV-2 lower respiratory tract infection,
-    each characterized by an ordinal clinical-status score (1–8) spanning from healthy at enrollment to
-    death, plus a viral RNA-dependent RNA polymerase enzyme targeted by a nucleotide prodrug inhibitor.
-  unknown: The causal effect of remdesivir versus placebo on time to recovery, clinical status improvement
-    at day 15, and mortality by day 15 and day 29, quantified as rate ratios, odds ratios, and hazard
-    ratios with 95% confidence intervals.
-  constraints: Double-blind, placebo-controlled, randomized 1:1 allocation; stratified by site and baseline
-    disease severity; 10-day treatment course (200 mg loading dose then 100 mg daily); mid-trial primary-outcome
-    amendment must be proposed by statisticians blinded to treatment assignment to avoid bias; restricted
-    travel and PPE scarcity during pandemic enrollment period.
-  objective: Demonstrate statistically significant superiority of remdesivir over placebo on a primary
-    endpoint of time to recovery by day 29, with supportive endpoints of ordinal clinical improvement
-    at day 15 and all-cause mortality, sufficient to justify regulatory authorization.
-  regime: Moderate-to-severe hospitalized Covid-19 population (90.1% with ordinal score ≥5 at enrollment)
-    in a rapidly evolving pandemic with limited prior knowledge of disease kinetics, enrolled under emergency
-    conditions with constrained logistics.
-  invariants: Randomization ratio (1:1), stratification by severity and site, blinding of outcome assessors
-    and statisticians, and the ordinal clinical-status scale (categories 1–8) remained fixed throughout
-    the trial despite the primary-endpoint amendment.
+  objects: Hospitalized adults with laboratory-confirmed SARS-CoV-2 lower respiratory
+    tract infection, each characterized by an ordinal clinical-status score (1–8)
+    spanning from healthy at enrollment to death, plus a viral RNA-dependent RNA polymerase
+    enzyme targeted by a nucleotide prodrug inhibitor.
+  unknown: The causal effect of remdesivir versus placebo on time to recovery, clinical
+    status improvement at day 15, and mortality by day 15 and day 29, quantified as
+    rate ratios, odds ratios, and hazard ratios with 95% confidence intervals.
+  constraints: Double-blind, placebo-controlled, randomized 1:1 allocation; stratified
+    by site and baseline disease severity; 10-day treatment course (200 mg loading
+    dose then 100 mg daily); mid-trial primary-outcome amendment must be proposed
+    by statisticians blinded to treatment assignment to avoid bias; restricted travel
+    and PPE scarcity during pandemic enrollment period.
+  objective: Demonstrate statistically significant superiority of remdesivir over
+    placebo on a primary endpoint of time to recovery by day 29, with supportive endpoints
+    of ordinal clinical improvement at day 15 and all-cause mortality, sufficient
+    to justify regulatory authorization.
+  regime: Moderate-to-severe hospitalized Covid-19 population (90.1% with ordinal
+    score ≥5 at enrollment) in a rapidly evolving pandemic with limited prior knowledge
+    of disease kinetics, enrolled under emergency conditions with constrained logistics.
+  invariants: Randomization ratio (1:1), stratification by severity and site, blinding
+    of outcome assessors and statisticians, and the ordinal clinical-status scale
+    (categories 1–8) remained fixed throughout the trial despite the primary-endpoint
+    amendment.
 failed_attempts:
-- approach: Original day-15 ordinal-scale primary endpoint as designed in February 2020 before disease
-    trajectory was well understood.
+- approach: Original day-15 ordinal-scale primary endpoint as designed in February
+    2020 before disease trajectory was well understood.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The original primary outcome assessed clinical status at a single fixed day-15 time point
-    on a coarse eight-category ordinal scale, which risked missing treatment effects that would manifest
-    beyond day 15 given the protracted disease course that emerged as more data became available during
-    the trial.
+  why_it_failed: The original primary outcome assessed clinical status at a single
+    fixed day-15 time point on a coarse eight-category ordinal scale, which risked
+    missing treatment effects that would manifest beyond day 15 given the protracted
+    disease course that emerged as more data became available during the trial.
   span: s:014
-- approach: Pre-trial therapeutic landscape with no proven antiviral agent for hospitalized SARS-CoV-2
-    patients.
+- approach: Pre-trial therapeutic landscape with no proven antiviral agent for hospitalized
+    SARS-CoV-2 patients.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No antiviral agent had yet been shown to be efficacious in hospitalized patients with
-    SARS-CoV-2, leaving clinicians with only supportive care and no targeted intervention to halt viral
-    replication in the lower respiratory tract.
+  why_it_failed: No antiviral agent had yet been shown to be efficacious in hospitalized
+    patients with SARS-CoV-2, leaving clinicians with only supportive care and no
+    targeted intervention to halt viral replication in the lower respiratory tract.
   span: s:004
-- approach: Trial logistics under pandemic restrictions including travel bans, staff illness, and PPE
-    shortages.
+- approach: Trial logistics under pandemic restrictions including travel bans, staff
+    illness, and PPE shortages.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Hospitals limited nonessential personnel entry, staff illnesses strained research resources,
-    and many sites lacked adequate personal protective equipment and trial-related supplies, compounding
-    the scientific challenge of demonstrating antiviral benefit under constrained operational conditions.
+  why_it_failed: Hospitals limited nonessential personnel entry, staff illnesses strained
+    research resources, and many sites lacked adequate personal protective equipment
+    and trial-related supplies, compounding the scientific challenge of demonstrating
+    antiviral benefit under constrained operational conditions.
   span: s:033
 operator_interface:
   requires:
-  - A molecular target (e.g., a specific enzyme or receptor) with demonstrated in vitro inhibition by
-    the candidate agent
-  - A measurable, time-to-event clinical endpoint with sufficient event rate within the trial window
-  - A blinded adaptive design framework capable of mid-trial outcome amendment without unblinding
+  - A molecular target (e.g., a specific enzyme or receptor) with demonstrated in
+    vitro inhibition by the candidate agent
+  - A measurable, time-to-event clinical endpoint with sufficient event rate within
+    the trial window
+  - A blinded adaptive design framework capable of mid-trial outcome amendment without
+    unblinding
   - Stratification variables capturing baseline severity to ensure balanced arm comparison
   produces:
-  - A time-to-event rate ratio quantifying relative recovery speed between treatment and control arms
-  - A stratified ordinal-scale odds ratio for clinical status improvement at a fixed horizon
+  - A time-to-event rate ratio quantifying relative recovery speed between treatment
+    and control arms
+  - A stratified ordinal-scale odds ratio for clinical status improvement at a fixed
+    horizon
   - A hazard ratio for mortality at prespecified time horizons
   - Evidence of disease-progression prevention (reduced incidence of severity escalation)
   conflicts_with:
-  - When the molecular target is no longer the dominant driver of pathology (e.g., late-stage immune-mediated
-    damage), the targeted inhibition alone is insufficient
-  - When disease severity at enrollment exceeds the therapeutic window where the molecular mechanism can
-    alter trajectory (e.g., irreversible organ failure)
+  - When the molecular target is no longer the dominant driver of pathology (e.g.,
+    late-stage immune-mediated damage), the targeted inhibition alone is insufficient
+  - When disease severity at enrollment exceeds the therapeutic window where the molecular
+    mechanism can alter trajectory (e.g., irreversible organ failure)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A specific molecular inhibitor is introduced to selectively block a single enzymatic
-    step in a self-replicating system''s propagation pathway, halting exponential growth of the harmful
-    component while leaving the host system''s clearance mechanisms intact.
+  abstract_form: 'A specific molecular inhibitor is introduced to selectively block
+    a single enzymatic step in a self-replicating system''s propagation pathway, halting
+    exponential growth of the harmful component while leaving the host system''s clearance
+    mechanisms intact.
 
     '
-  before_state: 'A self-replicating agent propagates unchecked through a host system via a specific enzymatic
-    replication step; the host''s natural clearance is too slow relative to replication rate, leading
-    to progressive system deterioration along a measurable severity ordinal scale.
+  before_state: 'A self-replicating agent propagates unchecked through a host system
+    via a specific enzymatic replication step; the host''s natural clearance is too
+    slow relative to replication rate, leading to progressive system deterioration
+    along a measurable severity ordinal scale.
 
     '
-  obstacle: 'No existing intervention selectively interrupts the replication enzyme; the host system''s
-    own clearance mechanisms are overwhelmed by the replication rate, and the disease trajectory is too
-    protracted for fixed-horizon binary endpoints to capture treatment effects.
+  obstacle: 'No existing intervention selectively interrupts the replication enzyme;
+    the host system''s own clearance mechanisms are overwhelmed by the replication
+    rate, and the disease trajectory is too protracted for fixed-horizon binary endpoints
+    to capture treatment effects.
 
     '
-  transformation: 'A small-molecule inhibitor is administered that mimics a substrate analog, incorporating
-    into the replication product and causing delayed chain termination at a specific enzymatic step, thereby
-    reducing the net replication rate below the host clearance rate threshold.
+  transformation: 'A small-molecule inhibitor is administered that mimics a substrate
+    analog, incorporating into the replication product and causing delayed chain termination
+    at a specific enzymatic step, thereby reducing the net replication rate below
+    the host clearance rate threshold.
 
     '
-  invariant_exploited: 'The replication enzyme''s active site accepts the inhibitor analog with sufficient
-    affinity to incorporate it, but the resulting delayed chain termination is a stoichiometric consequence
-    of the enzyme''s own catalytic mechanism — the inhibitor exploits the enzyme''s substrate specificity
-    as its point of vulnerability.
+  invariant_exploited: 'The replication enzyme''s active site accepts the inhibitor
+    analog with sufficient affinity to incorporate it, but the resulting delayed chain
+    termination is a stoichiometric consequence of the enzyme''s own catalytic mechanism
+    — the inhibitor exploits the enzyme''s substrate specificity as its point of vulnerability.
 
     '
-  cost_paid: 'The inhibitor is not perfectly selective (off-target effects on host polymerases produce
-    measurable adverse events in ~25% of treated subjects); the therapeutic window is limited to the period
-    of active replication, yielding no benefit once the disease is driven by secondary inflammatory cascades;
-    the adaptive outcome amendment, while blinded, introduces a post-hoc endpoint selection that requires
-    careful regulatory justification.
+  cost_paid: 'The inhibitor is not perfectly selective (off-target effects on host
+    polymerases produce measurable adverse events in ~25% of treated subjects); the
+    therapeutic window is limited to the period of active replication, yielding no
+    benefit once the disease is driven by secondary inflammatory cascades; the adaptive
+    outcome amendment, while blinded, introduces a post-hoc endpoint selection that
+    requires careful regulatory justification.
 
     '
   preconditions:
-  - The harmful agent's propagation is enzymatically mediated and the enzyme has a druggable active site
-    with demonstrated in vitro inhibition by the candidate compound
-  - The disease course is protracted enough that a time-to-event endpoint (rather than a fixed short-horizon
-    binary) can discriminate treatment effects
-  - The host clearance mechanism, while insufficient alone, can resolve infection once replication is
-    suppressed below a critical rate
-  - A blinded adaptive trial infrastructure exists to amend endpoints mid-study without knowledge of treatment
-    allocation
+  - The harmful agent's propagation is enzymatically mediated and the enzyme has a
+    druggable active site with demonstrated in vitro inhibition by the candidate compound
+  - The disease course is protracted enough that a time-to-event endpoint (rather
+    than a fixed short-horizon binary) can discriminate treatment effects
+  - The host clearance mechanism, while insufficient alone, can resolve infection
+    once replication is suppressed below a critical rate
+  - A blinded adaptive trial infrastructure exists to amend endpoints mid-study without
+    knowledge of treatment allocation
   failure_modes:
-  - When the disease has transitioned from replication-driven to immune-mediated pathology, inhibiting
-    replication no longer alters the dominant disease trajectory (observed in the most severe stratum
-    where rate ratio for recovery was 0.98)
-  - When the replication enzyme mutates to exclude the inhibitor analog, the stoichiometric chain-termination
-    mechanism is abolished (viral resistance)
-  - When the therapeutic window closes before the drug reaches sufficient tissue concentration to suppress
-    replication below the clearance threshold
-  - When the adaptive outcome amendment is proposed by unblinded personnel, introducing outcome-reporting
-    bias that invalidates the trial's inferential integrity
+  - When the disease has transitioned from replication-driven to immune-mediated pathology,
+    inhibiting replication no longer alters the dominant disease trajectory (observed
+    in the most severe stratum where rate ratio for recovery was 0.98)
+  - When the replication enzyme mutates to exclude the inhibitor analog, the stoichiometric
+    chain-termination mechanism is abolished (viral resistance)
+  - When the therapeutic window closes before the drug reaches sufficient tissue concentration
+    to suppress replication below the clearance threshold
+  - When the adaptive outcome amendment is proposed by unblinded personnel, introducing
+    outcome-reporting bias that invalidates the trial's inferential integrity
 sources:
 - id: PMC-7262788
   title: Remdesivir for the Treatment of Covid-19 — Final Report
@@ -196,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

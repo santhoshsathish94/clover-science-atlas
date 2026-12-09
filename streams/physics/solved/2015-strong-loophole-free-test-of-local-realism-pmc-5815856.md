@@ -12,146 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 71ab064ad07bf8660a49d06a4a371d4f9bc10908c0dad9509765110404e8793a
-one_sentence_insight: A single photonic Bell test simultaneously closed the locality, freedom-of-choice,
-  and fair-sampling loopholes, rejecting local realism at p = 5.9 × 10⁻⁹.
-the_trick: 'The experiment combines three hardware breakthroughs into one setup: superconducting nanowire
-  detectors with ~75% system efficiency (above the 72.5% fair-sampling threshold), fast optical-phase-diffusion
-  random number generators producing new bits every 5 ns, and GPS-surveyed positions with sub-meter uncertainty
-  that enforce strict spacelike separation of all critical events. By satisfying all three loophole-closing
-  conditions at once rather than sequentially, no local hidden-variable model can exploit any single experimental
-  weakness to explain away the observed Bell violation.'
-counterfactual: If any one loophole remains open, a local realist can argue that undetected photons were
-  lost in a biased way, that a subluminal signal coordinated the two measurement stations, or that hidden
-  variables predicted the measurement settings, leaving local realism technically unrefuted despite an
-  apparent Bell violation.
+one_sentence_insight: A single photonic Bell test simultaneously closed the locality,
+  freedom-of-choice, and fair-sampling loopholes, rejecting local realism at p = 5.9
+  × 10⁻⁹.
+the_trick: 'The experiment combines three hardware breakthroughs into one setup: superconducting
+  nanowire detectors with ~75% system efficiency (above the 72.5% fair-sampling threshold),
+  fast optical-phase-diffusion random number generators producing new bits every 5
+  ns, and GPS-surveyed positions with sub-meter uncertainty that enforce strict spacelike
+  separation of all critical events. By satisfying all three loophole-closing conditions
+  at once rather than sequentially, no local hidden-variable model can exploit any
+  single experimental weakness to explain away the observed Bell violation.'
+counterfactual: If any one loophole remains open, a local realist can argue that undetected
+  photons were lost in a biased way, that a subluminal signal coordinated the two
+  measurement stations, or that hidden variables predicted the measurement settings,
+  leaving local realism technically unrefuted despite an apparent Bell violation.
 enabling_conditions:
-- Superconducting nanowire single-photon detectors with system efficiencies exceeding 72.5% to close the
-  fair-sampling loophole
-- Fast random number generators (new bit every 5 ns) physically independent of the entangled photons to
-  constrain the freedom-of-choice loophole
-- GPS-measured positions with sub-meter uncertainty ensuring all measurement choices and outcomes are
-  spacelike separated to close the locality loophole
-- High-visibility polarization-entangled photon source (visibility 0.999 ± 0.001) from spontaneous parametric
-  downconversion in a PPKTP crystal
-- Martingale-based statistical hypothesis testing that makes no distributional assumptions about event
-  sequences
+- Superconducting nanowire single-photon detectors with system efficiencies exceeding
+  72.5% to close the fair-sampling loophole
+- Fast random number generators (new bit every 5 ns) physically independent of the
+  entangled photons to constrain the freedom-of-choice loophole
+- GPS-measured positions with sub-meter uncertainty ensuring all measurement choices
+  and outcomes are spacelike separated to close the locality loophole
+- High-visibility polarization-entangled photon source (visibility 0.999 ± 0.001)
+  from spontaneous parametric downconversion in a PPKTP crystal
+- Martingale-based statistical hypothesis testing that makes no distributional assumptions
+  about event sequences
 problem_structure:
-  objects: Polarization-entangled photon pairs emitted from a nonlinear crystal, two spatially separated
-    measurement stations (Alice and Bob) each with a randomly chosen polarization setting, single-photon
-    detectors, and classical timing/position metadata.
-  unknown: Whether the joint probability distribution of detection outcomes at Alice and Bob can be explained
-    by any local hidden-variable model, or whether it violates a Bell inequality (specifically the Clauser-Horne
-    inequality) beyond statistical fluctuation.
-  constraints: Locality (no subluminal signal between stations during measurement), freedom of choice
-    (settings physically independent of the source), fair sampling (detector efficiency above 72.5%),
-    and spacelike separation of all four critical events (two choices, two outcomes).
-  objective: Compute a p-value against the null hypothesis of local realism using a Clauser-Horne inequality,
-    with all experimental loopholes simultaneously closed, and demonstrate statistical significance.
-  regime: Single-photon detection regime with ~79.3 MHz pair generation rate, macroscopic distances (~160
-    m) requiring nanosecond-level timing, and finite-sample statistics requiring distribution-free hypothesis
-    testing.
-  invariants: Polarization entanglement visibility (0.999 ± 0.001), detector system efficiencies (74.7%
-    and 75.6%), spacelike separation margins (minimum 5.4 m from light-cone boundaries), and the Clauser-Horne
-    inequality bound of zero under local realism.
+  objects: Polarization-entangled photon pairs emitted from a nonlinear crystal, two
+    spatially separated measurement stations (Alice and Bob) each with a randomly
+    chosen polarization setting, single-photon detectors, and classical timing/position
+    metadata.
+  unknown: Whether the joint probability distribution of detection outcomes at Alice
+    and Bob can be explained by any local hidden-variable model, or whether it violates
+    a Bell inequality (specifically the Clauser-Horne inequality) beyond statistical
+    fluctuation.
+  constraints: Locality (no subluminal signal between stations during measurement),
+    freedom of choice (settings physically independent of the source), fair sampling
+    (detector efficiency above 72.5%), and spacelike separation of all four critical
+    events (two choices, two outcomes).
+  objective: Compute a p-value against the null hypothesis of local realism using
+    a Clauser-Horne inequality, with all experimental loopholes simultaneously closed,
+    and demonstrate statistical significance.
+  regime: Single-photon detection regime with ~79.3 MHz pair generation rate, macroscopic
+    distances (~160 m) requiring nanosecond-level timing, and finite-sample statistics
+    requiring distribution-free hypothesis testing.
+  invariants: Polarization entanglement visibility (0.999 ± 0.001), detector system
+    efficiencies (74.7% and 75.6%), spacelike separation margins (minimum 5.4 m from
+    light-cone boundaries), and the Clauser-Horne inequality bound of zero under local
+    realism.
 failed_attempts:
-- approach: Freedman-Clauser (1972) and Aspect et al. (1981–1982) atomic-cascade Bell tests
+- approach: Freedman-Clauser (1972) and Aspect et al. (1981–1982) atomic-cascade Bell
+    tests
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These landmark experiments demonstrated Bell inequality violations using polarization-entangled
-    photons from atomic cascades, but detector inefficiencies meant not all emitted photon pairs were
-    observed, forcing reliance on the fair-sampling assumption that undetected photons were lost in an
-    unbiased manner—an assumption a local hidden-variable theory could exploit.
+  why_it_failed: These landmark experiments demonstrated Bell inequality violations
+    using polarization-entangled photons from atomic cascades, but detector inefficiencies
+    meant not all emitted photon pairs were observed, forcing reliance on the fair-sampling
+    assumption that undetected photons were lost in an unbiased manner—an assumption
+    a local hidden-variable theory could exploit.
   span: s:006
-- approach: Sequential loophole closure (locality in one system, fair-sampling in another)
+- approach: Sequential loophole closure (locality in one system, fair-sampling in
+    another)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Although the locality loophole and the fair-sampling loophole had each been closed individually
-    in different experimental systems, no experiment had simultaneously closed all loopholes with sufficient
-    statistical significance, leaving open the possibility that a local realist model exploiting the unaddressed
+  why_it_failed: Although the locality loophole and the fair-sampling loophole had
+    each been closed individually in different experimental systems, no experiment
+    had simultaneously closed all loopholes with sufficient statistical significance,
+    leaving open the possibility that a local realist model exploiting the unaddressed
     loophole could still reproduce the observed correlations.
   span: s:009
 - approach: Aspect-type experiments without spacelike separation of measurement choices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without ensuring that measurement settings at one station were chosen after any light-speed
-    signal from the other station could arrive, one must assume that local hidden variables cannot coordinate
-    outcomes via subluminal signaling, which is precisely the assumption Bell tests aim to eliminate.
+  why_it_failed: Without ensuring that measurement settings at one station were chosen
+    after any light-speed signal from the other station could arrive, one must assume
+    that local hidden variables cannot coordinate outcomes via subluminal signaling,
+    which is precisely the assumption Bell tests aim to eliminate.
   span: s:007
 operator_interface:
   requires:
-  - A bipartite source emitting correlated pairs that can be spatially separated into two distant measurement
-    stations
-  - Detection system efficiencies exceeding the critical threshold of the chosen inequality (e.g., >72.5%
-    for Clauser-Horne)
-  - Physically independent, fast random-number generators at each station producing setting choices on
-    timescales shorter than the light-travel time between stations
-  - Precise spatiotemporal calibration (position uncertainty ≪ c·Δt) to enforce spacelike separation of
-    all critical events
+  - A bipartite source emitting correlated pairs that can be spatially separated into
+    two distant measurement stations
+  - Detection system efficiencies exceeding the critical threshold of the chosen inequality
+    (e.g., >72.5% for Clauser-Horne)
+  - Physically independent, fast random-number generators at each station producing
+    setting choices on timescales shorter than the light-travel time between stations
+  - Precise spatiotemporal calibration (position uncertainty ≪ c·Δt) to enforce spacelike
+    separation of all critical events
   produces:
-  - A statistically significant violation of a Bell-type inequality with all major experimental loopholes
-    simultaneously closed, yielding a p-value against local realism without auxiliary assumptions
+  - A statistically significant violation of a Bell-type inequality with all major
+    experimental loopholes simultaneously closed, yielding a p-value against local
+    realism without auxiliary assumptions
   - A bounded predictability parameter ε quantifying residual freedom-of-choice vulnerability
   conflicts_with:
-  - If detector efficiency drops below the inequality-specific threshold, the fair-sampling loophole reopens
-    and the violation becomes assumption-dependent
-  - If station timing drifts such that events become timelike separated, the locality loophole reopens
-  - If random-number generators become predictable (ε unbounded), the freedom-of-choice loophole cannot
-    be constrained
+  - If detector efficiency drops below the inequality-specific threshold, the fair-sampling
+    loophole reopens and the violation becomes assumption-dependent
+  - If station timing drifts such that events become timelike separated, the locality
+    loophole reopens
+  - If random-number generators become predictable (ε unbounded), the freedom-of-choice
+    loophole cannot be constrained
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: simultaneous_loophole_closure_via_conjunction
-  abstract_form: 'Simultaneously satisfy a conjunction of independent physical constraints—each individually
-    necessary to block a distinct class of alternative explanations—by engineering each subsystem to exceed
-    its own critical threshold, then aggregate evidence via assumption-free statistical hypothesis testing
-    to reject a composite null hypothesis.
+  abstract_form: 'Simultaneously satisfy a conjunction of independent physical constraints—each
+    individually necessary to block a distinct class of alternative explanations—by
+    engineering each subsystem to exceed its own critical threshold, then aggregate
+    evidence via assumption-free statistical hypothesis testing to reject a composite
+    null hypothesis.
 
     '
-  before_state: 'A bipartite correlation experiment where each of several independent measurement stations
-    can produce results consistent with either quantum mechanics or a local realistic alternative, but
-    where no single experimental configuration closes all alternative-explanation channels simultaneously;
-    each subsystem operates below its critical threshold, leaving at least one loophole open.
+  before_state: 'A bipartite correlation experiment where each of several independent
+    measurement stations can produce results consistent with either quantum mechanics
+    or a local realistic alternative, but where no single experimental configuration
+    closes all alternative-explanation channels simultaneously; each subsystem operates
+    below its critical threshold, leaving at least one loophole open.
 
     '
-  obstacle: 'Multiple independent loopholes (detection inefficiency, subluminal signaling, setting predictability)
-    each provide a distinct escape route for the null hypothesis; closing any subset still leaves the
-    complement unconstrained, so partial closure cannot decisively reject the null.
+  obstacle: 'Multiple independent loopholes (detection inefficiency, subluminal signaling,
+    setting predictability) each provide a distinct escape route for the null hypothesis;
+    closing any subset still leaves the complement unconstrained, so partial closure
+    cannot decisively reject the null.
 
     '
-  transformation: 'Engineer each subsystem to independently exceed its own critical threshold (detector
-    efficiency > inequality bound, station separation > c·timing uncertainty, RNG entropy rate > predictability
-    bound), enforce spacelike separation of all critical events via precise spatiotemporal calibration,
-    and aggregate trials using a martingale-based hypothesis test that requires no distributional assumptions,
+  transformation: 'Engineer each subsystem to independently exceed its own critical
+    threshold (detector efficiency > inequality bound, station separation > c·timing
+    uncertainty, RNG entropy rate > predictability bound), enforce spacelike separation
+    of all critical events via precise spatiotemporal calibration, and aggregate trials
+    using a martingale-based hypothesis test that requires no distributional assumptions,
     yielding a single p-value against the composite null.
 
     '
-  invariant_exploited: 'The conjunction of independently verified physical constraints (efficiency, spacelike
-    separation, entropy rate) maps onto a single inequality whose violation is incompatible with any theory
-    satisfying all constraints simultaneously; the martingale binomial technique exploits the fact that
-    conditional expectation bounds hold regardless of event-time dependencies.
+  invariant_exploited: 'The conjunction of independently verified physical constraints
+    (efficiency, spacelike separation, entropy rate) maps onto a single inequality
+    whose violation is incompatible with any theory satisfying all constraints simultaneously;
+    the martingale binomial technique exploits the fact that conditional expectation
+    bounds hold regardless of event-time dependencies.
 
     '
-  cost_paid: 'Requires simultaneous optimization of multiple hardware subsystems to exceed individual
-    thresholds (e.g., superconducting detectors at ~75% efficiency, sub-ns RNG refresh, GPS-level positioning),
-    reducing aggregate event rate and increasing experimental complexity; residual freedom-of-choice vulnerability
-    bounded but never fully eliminated; aggregation of multiple pulses can degrade due to hardware instability
-    (e.g., Pockels cell voltage drift).
+  cost_paid: 'Requires simultaneous optimization of multiple hardware subsystems to
+    exceed individual thresholds (e.g., superconducting detectors at ~75% efficiency,
+    sub-ns RNG refresh, GPS-level positioning), reducing aggregate event rate and
+    increasing experimental complexity; residual freedom-of-choice vulnerability bounded
+    but never fully eliminated; aggregation of multiple pulses can degrade due to
+    hardware instability (e.g., Pockels cell voltage drift).
 
     '
   preconditions:
-  - A source producing correlated bipartite pairs with sufficient correlation strength (visibility near
-    unity) to violate the inequality under quantum mechanics
-  - Each measurement station capable of operating independently with local timing and local trial definition
+  - A source producing correlated bipartite pairs with sufficient correlation strength
+    (visibility near unity) to violate the inequality under quantum mechanics
+  - Each measurement station capable of operating independently with local timing
+    and local trial definition
   - Physical separation sufficient that c·Δt exceeds all timing uncertainties
   - Random-number generators whose predictability ε can be empirically bounded
   failure_modes:
-  - Any single subsystem falling below its critical threshold reopens the corresponding loophole, rendering
-    the overall test assumption-dependent
-  - Hardware instability during pulse aggregation (e.g., voltage drift) can degrade correlation quality
-    and increase p-values despite more data
-  - The freedom-of-choice loophole is never fully closed; if hidden-variable models predict settings with
-    unbounded accuracy, the test loses force
-  - If positional or timing calibration errors exceed the spacelike-separation margin, events become timelike
-    separated and locality is violated
+  - Any single subsystem falling below its critical threshold reopens the corresponding
+    loophole, rendering the overall test assumption-dependent
+  - Hardware instability during pulse aggregation (e.g., voltage drift) can degrade
+    correlation quality and increase p-values despite more data
+  - The freedom-of-choice loophole is never fully closed; if hidden-variable models
+    predict settings with unbounded accuracy, the test loses force
+  - If positional or timing calibration errors exceed the spacelike-separation margin,
+    events become timelike separated and locality is violated
 sources:
 - id: PMC-5815856
   title: Strong Loophole-Free Test of Local Realism
@@ -197,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

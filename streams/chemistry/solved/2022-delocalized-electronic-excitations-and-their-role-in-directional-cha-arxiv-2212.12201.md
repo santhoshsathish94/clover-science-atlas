@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2212.12201
 kind: solved_problem
-title: Delocalized Electronic Excitations and their Role in Directional Charge Transfer in the Reaction
-  Center of Rhodobacter Sphaeroides
+title: Delocalized Electronic Excitations and their Role in Directional Charge Transfer
+  in the Reaction Center of Rhodobacter Sphaeroides
 year: 2022
 streams:
 - chemistry
@@ -13,161 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c8cc118f13efd1ab8a43036233b8a1a64983645ee35e496d3218ad6c5f042ac9
-one_sentence_insight: The lowest charge-transfer state in the R. sphaeroides reaction center sits ~0.5
-  eV below its B-branch counterpart, explaining unidirectional charge separation along the A branch.
-the_trick: Systematically add amino-acid residues around all six primary pigments in first-principles
-  TDDFT calculations using an optimally-tuned range-separated hybrid functional (ωPBE), building a hierarchy
-  from bare hexamer to fully solvated models. Classify charge-transfer excitations via difference densities
-  integrated over pigment subsystem volumes rather than relying on transition densities alone, which reveals
-  inter-pigment charge flow unambiguously.
-counterfactual: Without explicit protein residues, charge-transfer excitation energies are blueshifted
-  by up to ~0.2 eV, making the energetic ordering of A- versus B-branch charge-transfer states unreliable
-  and potentially reversing the predicted directionality. The ~0.5 eV gap that guarantees unidirectionality
-  would be obscured or lost.
+one_sentence_insight: The lowest charge-transfer state in the R. sphaeroides reaction
+  center sits ~0.5 eV below its B-branch counterpart, explaining unidirectional charge
+  separation along the A branch.
+the_trick: Systematically add amino-acid residues around all six primary pigments
+  in first-principles TDDFT calculations using an optimally-tuned range-separated
+  hybrid functional (ωPBE), building a hierarchy from bare hexamer to fully solvated
+  models. Classify charge-transfer excitations via difference densities integrated
+  over pigment subsystem volumes rather than relying on transition densities alone,
+  which reveals inter-pigment charge flow unambiguously.
+counterfactual: Without explicit protein residues, charge-transfer excitation energies
+  are blueshifted by up to ~0.2 eV, making the energetic ordering of A- versus B-branch
+  charge-transfer states unreliable and potentially reversing the predicted directionality.
+  The ~0.5 eV gap that guarantees unidirectionality would be obscured or lost.
 enabling_conditions:
-- Optimally-tuned ωPBE range-separated hybrid functional with 6-31G(d,p) basis set converging Q_y and
-  Q_x excitation energies to within 50 meV
-- Crystal structure (PDB 1M3X) with CHARMM-added hydrogens providing accurate pigment geometry
-- Branch-decomposition approximation justified by spatial separation of A- and B-branch accessory pigments
-- Difference-density analysis integrated over pigment subsystem volumes to classify charge-transfer character
-- Systematic model hierarchy (bare hexamer → tetrameric M1–M4 → branch-specific A1/B1) isolating environment
-  contributions
+- Optimally-tuned ωPBE range-separated hybrid functional with 6-31G(d,p) basis set
+  converging Q_y and Q_x excitation energies to within 50 meV
+- Crystal structure (PDB 1M3X) with CHARMM-added hydrogens providing accurate pigment
+  geometry
+- Branch-decomposition approximation justified by spatial separation of A- and B-branch
+  accessory pigments
+- Difference-density analysis integrated over pigment subsystem volumes to classify
+  charge-transfer character
+- Systematic model hierarchy (bare hexamer → tetrameric M1–M4 → branch-specific A1/B1)
+  isolating environment contributions
 problem_structure:
-  objects: Six strongly coupled bacteriochlorophyll/bacteriopheophytin pigments (special pair P, accessory
-    BACs B, bacteriopheophytins H) embedded in a protein environment of coordinating histidines and nearby
-    amino-acid residues, treated as quantum-mechanical subsystems within a TDDFT framework.
-  unknown: The relative energies of charge-transfer excitations along the A versus B branch (specifically
-    B_A⁺H_A⁻ vs B_B⁺H_B⁻) and the identification of which pigments participate in the initial charge separation.
-  constraints: Strong electronic coupling between pigments produces delocalized multi-particle excitations;
-    charge conservation requires total integrated difference density to vanish; the static (0 K) approximation
-    neglects thermal fluctuations that could bring competing states within 25 meV; full hexamer-plus-protein
-    TDDFT is computationally infeasible, requiring branch decomposition.
-  objective: Determine which charge-transfer state is lowest in energy and whether the energetic ordering
-    robustly favors A-branch charge separation, thereby explaining the experimentally observed unidirectionality.
-  regime: Ground-state and low-lying excited-state regime of a ~500-atom quantum-mechanical subsystem;
-    static 0 K TDDFT with selected static protein residues; convergence regime where 6-31G(d,p) captures
-    Q-band excitations to within 50 meV.
-  invariants: Total charge is conserved across all difference-density integrals; the A-branch charge-transfer
-    state remains lower in energy than the B-branch counterpart even after adding histidines and leucines
-    (>100 meV redshift for both) and under vibrational distortions (up to 50 meV energy changes at 300
-    K amplitudes).
+  objects: Six strongly coupled bacteriochlorophyll/bacteriopheophytin pigments (special
+    pair P, accessory BACs B, bacteriopheophytins H) embedded in a protein environment
+    of coordinating histidines and nearby amino-acid residues, treated as quantum-mechanical
+    subsystems within a TDDFT framework.
+  unknown: The relative energies of charge-transfer excitations along the A versus
+    B branch (specifically B_A⁺H_A⁻ vs B_B⁺H_B⁻) and the identification of which pigments
+    participate in the initial charge separation.
+  constraints: Strong electronic coupling between pigments produces delocalized multi-particle
+    excitations; charge conservation requires total integrated difference density
+    to vanish; the static (0 K) approximation neglects thermal fluctuations that could
+    bring competing states within 25 meV; full hexamer-plus-protein TDDFT is computationally
+    infeasible, requiring branch decomposition.
+  objective: Determine which charge-transfer state is lowest in energy and whether
+    the energetic ordering robustly favors A-branch charge separation, thereby explaining
+    the experimentally observed unidirectionality.
+  regime: Ground-state and low-lying excited-state regime of a ~500-atom quantum-mechanical
+    subsystem; static 0 K TDDFT with selected static protein residues; convergence
+    regime where 6-31G(d,p) captures Q-band excitations to within 50 meV.
+  invariants: Total charge is conserved across all difference-density integrals; the
+    A-branch charge-transfer state remains lower in energy than the B-branch counterpart
+    even after adding histidines and leucines (>100 meV redshift for both) and under
+    vibrational distortions (up to 50 meV energy changes at 300 K amplitudes).
 failed_attempts:
-- approach: Model Hamiltonian and semiempirical approaches for large pigment-protein complexes
+- approach: Model Hamiltonian and semiempirical approaches for large pigment-protein
+    complexes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches could simulate excitation processes in large pigment-protein complexes
-    but lacked first-principles rigor, making it impossible to reliably compute charge-transfer excitation
-    energies or classify their character without empirical parameterization.
+  why_it_failed: These approaches could simulate excitation processes in large pigment-protein
+    complexes but lacked first-principles rigor, making it impossible to reliably
+    compute charge-transfer excitation energies or classify their character without
+    empirical parameterization.
   span: s:006
-- approach: TDDFT with polarizable continuum model (PCM) or truncated chlorophyll models (as in photosystem
-    II studies)
+- approach: TDDFT with polarizable continuum model (PCM) or truncated chlorophyll
+    models (as in photosystem II studies)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These studies did not explicitly include amino-acid residues, omitting the specific protein-environment
-    interactions (particularly coordinating histidines) that drive critical energy shifts of up to ~120
-    meV in charge-transfer states, leaving the A/B-branch energetic ordering unreliable.
+  why_it_failed: These studies did not explicitly include amino-acid residues, omitting
+    the specific protein-environment interactions (particularly coordinating histidines)
+    that drive critical energy shifts of up to ~120 meV in charge-transfer states,
+    leaving the A/B-branch energetic ordering unreliable.
   span: s:007
-- approach: Earlier TDDFT calculations by Wawrzyniak et al. and Eisenmayer et al. on the R. sphaeroides
-    RC
+- approach: Earlier TDDFT calculations by Wawrzyniak et al. and Eisenmayer et al.
+    on the R. sphaeroides RC
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These calculations included only the special pair and a few residues, capturing ground-state
-    electron-density asymmetry but not the full excited-state landscape needed to identify and compare
-    charge-transfer states across both branches.
+  why_it_failed: These calculations included only the special pair and a few residues,
+    capturing ground-state electron-density asymmetry but not the full excited-state
+    landscape needed to identify and compare charge-transfer states across both branches.
   span: s:008
 - approach: TDDFT with PCM used by Aksu et al. on the R. sphaeroides RC
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Despite using TDDFT, these calculations still lacked explicit protein residues, relying
-    on a continuum approximation that cannot capture the discrete, residue-specific electrostatic and
-    coordination effects responsible for the ~0.5 eV A/B-branch energy gap.
+  why_it_failed: Despite using TDDFT, these calculations still lacked explicit protein
+    residues, relying on a continuum approximation that cannot capture the discrete,
+    residue-specific electrostatic and coordination effects responsible for the ~0.5
+    eV A/B-branch energy gap.
   span: s:008
 operator_interface:
   requires:
-  - A coupled subsystem whose individual components are spatially resolvable and assignable to disjoint
-    volumes
-  - A range-separated exchange-correlation functional with a tunable long-range mixing parameter calibrated
-    to converge single-component excitation energies within a target tolerance
-  - A hierarchy of nested model sizes (bare core to progressively larger environment shells) to isolate
-    which environmental components drive critical energy shifts
-  - Charge-conservation constraint on difference-density integrals (total integrated delta-n must sum
-    to zero)
+  - A coupled subsystem whose individual components are spatially resolvable and assignable
+    to disjoint volumes
+  - A range-separated exchange-correlation functional with a tunable long-range mixing
+    parameter calibrated to converge single-component excitation energies within a
+    target tolerance
+  - A hierarchy of nested model sizes (bare core to progressively larger environment
+    shells) to isolate which environmental components drive critical energy shifts
+  - Charge-conservation constraint on difference-density integrals (total integrated
+    delta-n must sum to zero)
   produces:
-  - A ranked energy ordering of charge-transfer excitations across subsystem branches with each excitation
-    classified by its donor-acceptor assignment via subsystem-resolved difference densities
-  - Identification of the energetically favored charge-transfer pathway (lowest-energy CT state) with
-    quantified energy gap to competing pathways
-  - Convergence certificate showing that a truncated environment shell reproduces the full-environment
-    spectrum within a stated tolerance
+  - A ranked energy ordering of charge-transfer excitations across subsystem branches
+    with each excitation classified by its donor-acceptor assignment via subsystem-resolved
+    difference densities
+  - Identification of the energetically favored charge-transfer pathway (lowest-energy
+    CT state) with quantified energy gap to competing pathways
+  - Convergence certificate showing that a truncated environment shell reproduces
+    the full-environment spectrum within a stated tolerance
   conflicts_with:
-  - When thermal fluctuations at operating temperature bring competing CT states within the vibrational
-    broadening window the static energy ordering may not determine directionality
-  - When subsystems are too strongly coupled to be treated as independent branches the branch-decomposition
-    approximation fails and full-system TDDFT becomes necessary
-  - When the range-separated functional optimal tuning parameter is not transferable across different
-    pigment geometries or coordination environments
+  - When thermal fluctuations at operating temperature bring competing CT states within
+    the vibrational broadening window the static energy ordering may not determine
+    directionality
+  - When subsystems are too strongly coupled to be treated as independent branches
+    the branch-decomposition approximation fails and full-system TDDFT becomes necessary
+  - When the range-separated functional optimal tuning parameter is not transferable
+    across different pigment geometries or coordination environments
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a strongly coupled multi-component system into a hierarchy of nested subsystem
-    models of increasing size, compute excitations at each level, and use subsystem-resolved difference
-    densities to classify and rank charge-transfer states across branches, identifying the energetically
-    favored pathway.
+  abstract_form: 'Decompose a strongly coupled multi-component system into a hierarchy
+    of nested subsystem models of increasing size, compute excitations at each level,
+    and use subsystem-resolved difference densities to classify and rank charge-transfer
+    states across branches, identifying the energetically favored pathway.
 
     '
-  before_state: 'A multi-component system with strong inter-component coupling where excitation energies
-    of charge-transfer states are sensitive to the surrounding environment and where the bare-core model
-    produces systematically blueshifted charge-transfer energies that misorder competing pathways.
+  before_state: 'A multi-component system with strong inter-component coupling where
+    excitation energies of charge-transfer states are sensitive to the surrounding
+    environment and where the bare-core model produces systematically blueshifted
+    charge-transfer energies that misorder competing pathways.
 
     '
-  obstacle: 'The charge-transfer energy ordering between competing branches is reversed or indeterminate
-    when the environment is omitted because missing long-range electrostatic and coordination effects
-    shift CT states by more than the inter-branch energy gap. Additionally, delocalized multi-particle
-    excitations cannot be assigned to specific component pairs using transition densities alone.
+  obstacle: 'The charge-transfer energy ordering between competing branches is reversed
+    or indeterminate when the environment is omitted because missing long-range electrostatic
+    and coordination effects shift CT states by more than the inter-branch energy
+    gap. Additionally, delocalized multi-particle excitations cannot be assigned to
+    specific component pairs using transition densities alone.
 
     '
-  transformation: '(1) Construct a nested sequence of models from a bare core to a full-environment shell,
-    adding components in chemically motivated groups. (2) At each level, compute excited states with a
-    range-separated hybrid functional tuned to converge single-component reference energies. (3) For each
-    excitation, compute the difference density delta-n = n_excited - n_ground and integrate over disjoint
-    subsystem volumes to assign donor-acceptor character. (4) Decompose the full system into spatially
-    separated branches whose spectra can be treated as independent combinations. (5) Compare CT-state
-    energies across branches to identify the lowest-energy pathway.
+  transformation: '(1) Construct a nested sequence of models from a bare core to a
+    full-environment shell, adding components in chemically motivated groups. (2)
+    At each level, compute excited states with a range-separated hybrid functional
+    tuned to converge single-component reference energies. (3) For each excitation,
+    compute the difference density delta-n = n_excited - n_ground and integrate over
+    disjoint subsystem volumes to assign donor-acceptor character. (4) Decompose the
+    full system into spatially separated branches whose spectra can be treated as
+    independent combinations. (5) Compare CT-state energies across branches to identify
+    the lowest-energy pathway.
 
     '
-  invariant_exploited: 'Charge conservation (total integrated difference density is zero) provides a rigorous
-    partition of electron redistribution among subsystems. Spatial separability of branches ensures that
-    cross-branch coupling is negligible, allowing independent spectral computation per branch without
-    loss of accuracy.
+  invariant_exploited: 'Charge conservation (total integrated difference density is
+    zero) provides a rigorous partition of electron redistribution among subsystems.
+    Spatial separability of branches ensures that cross-branch coupling is negligible,
+    allowing independent spectral computation per branch without loss of accuracy.
 
     '
-  cost_paid: 'Multiple TDDFT calculations on systems of 100-500 atoms at each hierarchy level. The full
-    system with complete environment is computationally infeasible, requiring the branch-decomposition
-    approximation. Static (0 K) nuclear geometry neglects thermal fluctuations that could bring competing
-    states within the vibrational broadening window.
+  cost_paid: 'Multiple TDDFT calculations on systems of 100-500 atoms at each hierarchy
+    level. The full system with complete environment is computationally infeasible,
+    requiring the branch-decomposition approximation. Static (0 K) nuclear geometry
+    neglects thermal fluctuations that could bring competing states within the vibrational
+    broadening window.
 
     '
   preconditions:
-  - Components must be spatially resolvable and assignable to disjoint integration volumes for difference-density
-    analysis
-  - The range-separated functional must be calibratable against a known single-component reference to
-    within the energy resolution needed to distinguish competing CT states
-  - Branches must be sufficiently spatially separated that their excitation spectra are approximately
-    additive
-  - The energy gap between competing CT states must exceed the maximum energy perturbation from thermal
-    nuclear fluctuations
+  - Components must be spatially resolvable and assignable to disjoint integration
+    volumes for difference-density analysis
+  - The range-separated functional must be calibratable against a known single-component
+    reference to within the energy resolution needed to distinguish competing CT states
+  - Branches must be sufficiently spatially separated that their excitation spectra
+    are approximately additive
+  - The energy gap between competing CT states must exceed the maximum energy perturbation
+    from thermal nuclear fluctuations
   failure_modes:
-  - Branch decomposition fails when inter-branch coupling is strong enough that branch spectra are not
-    additive
-  - Static energy ordering breaks down when thermal fluctuations bring competing CT states within the
-    vibrational broadening window enabling state mixing not captured by the static calculation
-  - If the optimal range-separation parameter is geometry-dependent and not transferable across different
-    coordination environments then CT energies at different hierarchy levels may be inconsistently shifted
-  - Difference-density integration is sensitive to the choice of subsystem volume boundaries; ambiguous
-    boundaries can misassign or blur CT character
+  - Branch decomposition fails when inter-branch coupling is strong enough that branch
+    spectra are not additive
+  - Static energy ordering breaks down when thermal fluctuations bring competing CT
+    states within the vibrational broadening window enabling state mixing not captured
+    by the static calculation
+  - If the optimal range-separation parameter is geometry-dependent and not transferable
+    across different coordination environments then CT energies at different hierarchy
+    levels may be inconsistently shifted
+  - Difference-density integration is sensitive to the choice of subsystem volume
+    boundaries; ambiguous boundaries can misassign or blur CT character
 sources:
 - id: ARXIV-2212.12201
-  title: Delocalized Electronic Excitations and their Role in Directional Charge Transfer in the Reaction
-    Center of Rhodobacter Sphaeroides
+  title: Delocalized Electronic Excitations and their Role in Directional Charge Transfer
+    in the Reaction Center of Rhodobacter Sphaeroides
   url: https://arxiv.org/abs/2212.12201
 solves:
 - P-delocalized-electronic-excitations-and-their-role-in-dir
@@ -211,6 +234,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

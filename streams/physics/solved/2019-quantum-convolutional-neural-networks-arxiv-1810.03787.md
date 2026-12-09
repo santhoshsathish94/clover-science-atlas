@@ -12,142 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 01073e1aa74d75b577d3dec15aadf0e1f0dbf8eced732e0a75c5543ea2d1fbd4
-one_sentence_insight: A quantum convolutional neural network classifies many-body quantum phases and optimizes
-  error correction using only logarithmically many parameters in system size.
-the_trick: 'The architecture fuses the multi-scale entanglement renormalization ansatz with nested quantum
-  error correction running in reverse: convolution layers apply translationally-invariant quasi-local
-  unitaries to extract features from neighboring qubits, while pooling layers measure a subset of qubits
-  and use their outcomes to trigger corrective unitaries on the survivors, iteratively halving the system.
-  This MERA-QEC duality compresses the exponentially large Hilbert space down to a handful of qubits,
-  yielding O(log N) variational parameters instead of O(N) or worse.'
-counterfactual: Without the MERA-QEC hybrid structure, classifying quantum phases would demand exponentially
-  many variational parameters or exponentially costly quantum state tomography, rendering near-term quantum
-  hardware implementation infeasible. Conventional string order parameters also fail because their expectation
-  values vanish near phase boundaries, requiring exponentially many measurements to resolve.
+one_sentence_insight: A quantum convolutional neural network classifies many-body
+  quantum phases and optimizes error correction using only logarithmically many parameters
+  in system size.
+the_trick: 'The architecture fuses the multi-scale entanglement renormalization ansatz
+  with nested quantum error correction running in reverse: convolution layers apply
+  translationally-invariant quasi-local unitaries to extract features from neighboring
+  qubits, while pooling layers measure a subset of qubits and use their outcomes to
+  trigger corrective unitaries on the survivors, iteratively halving the system. This
+  MERA-QEC duality compresses the exponentially large Hilbert space down to a handful
+  of qubits, yielding O(log N) variational parameters instead of O(N) or worse.'
+counterfactual: Without the MERA-QEC hybrid structure, classifying quantum phases
+  would demand exponentially many variational parameters or exponentially costly quantum
+  state tomography, rendering near-term quantum hardware implementation infeasible.
+  Conventional string order parameters also fail because their expectation values
+  vanish near phase boundaries, requiring exponentially many measurements to resolve.
 enabling_conditions:
-- Translation-invariant quasi-local unitaries that respect the symmetry structure of the target phase
-- Measurement-based pooling layers whose outcomes deterministically select corrective unitaries, mimicking
-  QEC syndrome extraction
-- Multi-scale renormalization structure (MERA) that enables iterative coarse-graining from N qubits down
-  to O(1)
-- Access to near-term quantum hardware (e.g., Rydberg atom arrays) capable of executing multi-qubit gates
-  with sufficient fidelity
-- Gradient-based training with mean-squared error loss on classified quantum state samples
+- Translation-invariant quasi-local unitaries that respect the symmetry structure
+  of the target phase
+- Measurement-based pooling layers whose outcomes deterministically select corrective
+  unitaries, mimicking QEC syndrome extraction
+- Multi-scale renormalization structure (MERA) that enables iterative coarse-graining
+  from N qubits down to O(1)
+- Access to near-term quantum hardware (e.g., Rydberg atom arrays) capable of executing
+  multi-qubit gates with sufficient fidelity
+- Gradient-based training with mean-squared error loss on classified quantum state
+  samples
 problem_structure:
-  objects: Unknown N-qubit quantum many-body states prepared in physical systems, represented as density
-    matrices or pure states in a 2^N-dimensional Hilbert space, together with translationally-invariant
-    quasi-local unitary gates and measurement operators acting on subsets of qubits.
-  unknown: A classification map from unknown quantum states to their quantum phase of matter (or equivalently,
-    an optimal quantum error correction code maximizing recovery fidelity under a given error model),
-    parameterized by a shallow variational quantum circuit.
-  constraints: No classical description of input states is available; the circuit must use only O(log
-    N) variational parameters; gates must be quasi-local and translationally invariant; measurements are
-    projective and their outcomes condition subsequent unitaries; hardware coherence times limit circuit
-    depth.
-  objective: Maximize classification accuracy (or recovery fidelity for QEC) while keeping the number
-    of variational parameters at O(log N), and minimize sample complexity relative to conventional order-parameter
-    methods.
-  regime: Many-body quantum regime with N up to ~100+ qubits, near-term noisy intermediate-scale quantum
-    (NISQ) hardware, and phases of matter characterized by symmetry-protected topological order or correlated
-    error models.
-  invariants: The symmetry-protected topological order of the target phase (e.g., Z2 × Z2 symmetry) is
-    invariant under local unitary transformations; the QCNN's multiscale string order parameter aggregates
-    exponentially many individual string order parameters into a single sharp observable that remains
-    nonzero up to the phase boundary.
+  objects: Unknown N-qubit quantum many-body states prepared in physical systems,
+    represented as density matrices or pure states in a 2^N-dimensional Hilbert space,
+    together with translationally-invariant quasi-local unitary gates and measurement
+    operators acting on subsets of qubits.
+  unknown: A classification map from unknown quantum states to their quantum phase
+    of matter (or equivalently, an optimal quantum error correction code maximizing
+    recovery fidelity under a given error model), parameterized by a shallow variational
+    quantum circuit.
+  constraints: No classical description of input states is available; the circuit
+    must use only O(log N) variational parameters; gates must be quasi-local and translationally
+    invariant; measurements are projective and their outcomes condition subsequent
+    unitaries; hardware coherence times limit circuit depth.
+  objective: Maximize classification accuracy (or recovery fidelity for QEC) while
+    keeping the number of variational parameters at O(log N), and minimize sample
+    complexity relative to conventional order-parameter methods.
+  regime: Many-body quantum regime with N up to ~100+ qubits, near-term noisy intermediate-scale
+    quantum (NISQ) hardware, and phases of matter characterized by symmetry-protected
+    topological order or correlated error models.
+  invariants: The symmetry-protected topological order of the target phase (e.g.,
+    Z2 × Z2 symmetry) is invariant under local unitary transformations; the QCNN's
+    multiscale string order parameter aggregates exponentially many individual string
+    order parameters into a single sharp observable that remains nonzero up to the
+    phase boundary.
 failed_attempts:
-- approach: Tensor network schemes requiring classical descriptions of input quantum states
+- approach: Tensor network schemes requiring classical descriptions of input quantum
+    states
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing tensor-network-based classification schemes assumed direct access to classical
-    descriptions of the input quantum states, which is unavailable when states are prepared in physical
-    quantum systems and cannot be efficiently read out without exponentially costly tomography.
+  why_it_failed: Existing tensor-network-based classification schemes assumed direct
+    access to classical descriptions of the input quantum states, which is unavailable
+    when states are prepared in physical quantum systems and cannot be efficiently
+    read out without exponentially costly tomography.
   span: s:004
-- approach: Conventional large-scale neural networks applied to quantum many-body problems
+- approach: Conventional large-scale neural networks applied to quantum many-body
+    problems
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Conventional neural networks cannot efficiently handle quantum many-body problems because
-    the exponentially large Hilbert space prevents efficient translation into a classical framework without
-    performing exponentially difficult quantum state or process tomography.
+  why_it_failed: Conventional neural networks cannot efficiently handle quantum many-body
+    problems because the exponentially large Hilbert space prevents efficient translation
+    into a classical framework without performing exponentially difficult quantum
+    state or process tomography.
   span: s:005
 - approach: Generic quantum circuit-based classifiers with full connectivity
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Generic quantum circuit classifiers require exponentially many variational parameters,
-    making them infeasible for realistic quantum devices with limited size and coherence times.
+  why_it_failed: Generic quantum circuit classifiers require exponentially many variational
+    parameters, making them infeasible for realistic quantum devices with limited
+    size and coherence times.
   span: s:009
-- approach: String order parameters (SOPs) for detecting symmetry-protected topological phases
+- approach: String order parameters (SOPs) for detecting symmetry-protected topological
+    phases
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: String order parameter expectation values vanish near phase boundaries due to diverging
-    correlation length, requiring exponentially many experimental repetitions to affirm a nonzero expectation
-    value, which breaks down precisely where phase identification is most critical.
+  why_it_failed: String order parameter expectation values vanish near phase boundaries
+    due to diverging correlation length, requiring exponentially many experimental
+    repetitions to affirm a nonzero expectation value, which breaks down precisely
+    where phase identification is most critical.
   span: s:017
 operator_interface:
   requires:
-  - Input is a many-body quantum state of N qubits accessible via quantum hardware (not a classical description)
+  - Input is a many-body quantum state of N qubits accessible via quantum hardware
+    (not a classical description)
   - Target classification task exhibits a locality structure exploitable by translationally-invariant
     or quasi-local unitaries
-  - System size N is large enough that O(log N) parameter scaling provides advantage over O(N) or O(poly
-    N) alternatives
+  - System size N is large enough that O(log N) parameter scaling provides advantage
+    over O(N) or O(poly N) alternatives
   produces:
-  - A binary or multi-class classification of quantum phases using O(log N) variational parameters
-  - A multiscale order parameter whose sample complexity scales exponentially with circuit depth, enabling
-    sharp phase-boundary detection
-  - An optimized error-correction code (as a learned unitary circuit) outperforming known codes under
-    correlated noise models
+  - A binary or multi-class classification of quantum phases using O(log N) variational
+    parameters
+  - A multiscale order parameter whose sample complexity scales exponentially with
+    circuit depth, enabling sharp phase-boundary detection
+  - An optimized error-correction code (as a learned unitary circuit) outperforming
+    known codes under correlated noise models
   conflicts_with:
-  - Phases lacking translational invariance or locality structure (requires O(N) parameters, losing the
-    exponential advantage)
-  - Input states that cannot be prepared on quantum hardware (requires exponentially costly tomography,
-    negating the quantum advantage)
+  - Phases lacking translational invariance or locality structure (requires O(N) parameters,
+    losing the exponential advantage)
+  - Input states that cannot be prepared on quantum hardware (requires exponentially
+    costly tomography, negating the quantum advantage)
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'A hierarchical circuit alternates translationally-invariant quasi-local unitaries (coarse-graining)
-    with measurement-conditioned feedback pooling (information extraction and dimension reduction), iteratively
-    compressing an N-element input into O(log N) effective degrees of freedom while preserving a global
-    invariant that distinguishes distinct phases.
+  abstract_form: 'A hierarchical circuit alternates translationally-invariant quasi-local
+    unitaries (coarse-graining) with measurement-conditioned feedback pooling (information
+    extraction and dimension reduction), iteratively compressing an N-element input
+    into O(log N) effective degrees of freedom while preserving a global invariant
+    that distinguishes distinct phases.
 
     '
-  before_state: 'An N-element input system whose global classification label depends on a long-range structural
-    invariant, with no known efficient classical representation due to exponential state-space size.
+  before_state: 'An N-element input system whose global classification label depends
+    on a long-range structural invariant, with no known efficient classical representation
+    due to exponential state-space size.
 
     '
-  obstacle: 'Direct classification requires either exponentially many parameters (generic circuit classifiers)
-    or exponentially costly state tomography (classical ML on quantum inputs), making both training and
-    inference infeasible at scale.
+  obstacle: 'Direct classification requires either exponentially many parameters (generic
+    circuit classifiers) or exponentially costly state tomography (classical ML on
+    quantum inputs), making both training and inference infeasible at scale.
 
     '
-  transformation: 'Apply L rounds of (1) quasi-local translationally-invariant unitaries that entangle
-    neighboring elements, then (2) measure a subset of elements and apply outcome-conditioned corrective
-    unitaries on the remaining elements, reducing system size by a constant factor per round; finish with
-    a fully-connected readout on the O(1) surviving elements.
+  transformation: 'Apply L rounds of (1) quasi-local translationally-invariant unitaries
+    that entangle neighboring elements, then (2) measure a subset of elements and
+    apply outcome-conditioned corrective unitaries on the remaining elements, reducing
+    system size by a constant factor per round; finish with a fully-connected readout
+    on the O(1) surviving elements.
 
     '
-  invariant_exploited: 'Translation invariance of the underlying phase structure allows the same quasi-local
-    unitary to be reused at every site, reducing the parameter count from O(N) to O(1) per layer; measurement
-    outcomes act as syndrome-like indicators that collapse the state onto a representative of the target
-    equivalence class, preserving the distinguishing invariant while discarding irrelevant local fluctuations.
+  invariant_exploited: 'Translation invariance of the underlying phase structure allows
+    the same quasi-local unitary to be reused at every site, reducing the parameter
+    count from O(N) to O(1) per layer; measurement outcomes act as syndrome-like indicators
+    that collapse the state onto a representative of the target equivalence class,
+    preserving the distinguishing invariant while discarding irrelevant local fluctuations.
 
     '
-  cost_paid: 'Requires quantum hardware to prepare and process the input state (no classical simulation
-    shortcut); circuit depth grows as O(log N), demanding multi-qubit gate fidelity sufficient for O(log
-    N) sequential operations; for phases without translational invariance, parameter count reverts to
-    O(N).
+  cost_paid: 'Requires quantum hardware to prepare and process the input state (no
+    classical simulation shortcut); circuit depth grows as O(log N), demanding multi-qubit
+    gate fidelity sufficient for O(log N) sequential operations; for phases without
+    translational invariance, parameter count reverts to O(N).
 
     '
   preconditions:
-  - Input system possesses a locality or translational-invariance structure that the quasi-local unitaries
-    can exploit
-  - The distinguishing invariant of the target classification is a long-range or string-like order parameter
-    detectable by multiscale correlators
-  - Quantum hardware with sufficient coherence to execute O(log N) sequential multi-qubit gates is available
+  - Input system possesses a locality or translational-invariance structure that the
+    quasi-local unitaries can exploit
+  - The distinguishing invariant of the target classification is a long-range or string-like
+    order parameter detectable by multiscale correlators
+  - Quantum hardware with sufficient coherence to execute O(log N) sequential multi-qubit
+    gates is available
   failure_modes:
-  - Phases lacking translational invariance or with only short-range order (string order parameter vanishes,
-    no signal to amplify)
-  - Circuit depth exceeding hardware coherence limits, causing decoherence to destroy the invariant before
-    readout
-  - Exotic phases requiring non-local or non-translationally-invariant features, forcing O(N) parameters
-    and negating the exponential advantage
+  - Phases lacking translational invariance or with only short-range order (string
+    order parameter vanishes, no signal to amplify)
+  - Circuit depth exceeding hardware coherence limits, causing decoherence to destroy
+    the invariant before readout
+  - Exotic phases requiring non-local or non-translationally-invariant features, forcing
+    O(N) parameters and negating the exponential advantage
 sources:
 - id: ARXIV-1810.03787
   title: Quantum convolutional neural networks
@@ -194,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

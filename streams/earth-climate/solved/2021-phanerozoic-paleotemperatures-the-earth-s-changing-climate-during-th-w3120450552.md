@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W3120450552
 kind: solved_problem
-title: 'Phanerozoic paleotemperatures: The earth’s changing climate during the last 540 million years'
+title: 'Phanerozoic paleotemperatures: The earth’s changing climate during the last
+  540 million years'
 year: 2021
 streams:
 - earth-climate
@@ -12,148 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 77f0cd4c3b77927f098e70b1fc260fa65acc59fceef2b19073396950b59280f4
-one_sentence_insight: Mapping five Köppen climate belts from rock evidence and computing a weighted area-times-temperature
-  average yields a global paleotemperature curve free of tropical-only bias.
-the_trick: The authors combine two independent evidence streams—lithologic climate indicators mapped onto
-  paleogeographic grids for long-term (>50 Myr) global average temperature, and oxygen isotope ratios
-  for shorter-term (10–20 Myr) tropical fluctuations—then adjust the isotopic record at seven specific
-  intervals where it conflicts with geological constraints. The Köppen belt mapping converts qualitative
-  rock types into quantitative area fractions that, multiplied by fixed mean annual temperatures, produce
-  a physically grounded GAT estimate that isotopic data alone cannot provide.
-counterfactual: Without the Köppen belt mapping, the Phanerozoic temperature curve would be essentially
-  a tropical-only record, missing the critical distinction between icehouse and hothouse states and unable
-  to constrain polar or deep-ocean temperatures at all. Raw isotopic data alone would imply implausible
-  tropical ocean temperatures exceeding 50°C during the early Paleozoic.
+one_sentence_insight: Mapping five Köppen climate belts from rock evidence and computing
+  a weighted area-times-temperature average yields a global paleotemperature curve
+  free of tropical-only bias.
+the_trick: The authors combine two independent evidence streams—lithologic climate
+  indicators mapped onto paleogeographic grids for long-term (>50 Myr) global average
+  temperature, and oxygen isotope ratios for shorter-term (10–20 Myr) tropical fluctuations—then
+  adjust the isotopic record at seven specific intervals where it conflicts with geological
+  constraints. The Köppen belt mapping converts qualitative rock types into quantitative
+  area fractions that, multiplied by fixed mean annual temperatures, produce a physically
+  grounded GAT estimate that isotopic data alone cannot provide.
+counterfactual: Without the Köppen belt mapping, the Phanerozoic temperature curve
+  would be essentially a tropical-only record, missing the critical distinction between
+  icehouse and hothouse states and unable to constrain polar or deep-ocean temperatures
+  at all. Raw isotopic data alone would imply implausible tropical ocean temperatures
+  exceeding 50°C during the early Paleozoic.
 enabling_conditions:
-- A global database of over 15,000 lithologic climate indicators (tillites, coals, evaporites, bauxites,
-  etc.) plotted on paleogeographic maps at 5-million-year intervals
-- A compilation of over 22,000 oxygen isotope measurements with Savitzky-Golay smoothing to extract long-term
-  and short-term signals
-- Stable Hadley Cell circulation keeping equatorial wet and subtropical arid belt widths relatively constant,
-  so gradient changes are driven by temperate and polar belt widths
-- Modern Köppen belt mean annual temperatures as fixed calibration anchors for the area-weighted GAT computation
+- A global database of over 15,000 lithologic climate indicators (tillites, coals,
+  evaporites, bauxites, etc.) plotted on paleogeographic maps at 5-million-year intervals
+- A compilation of over 22,000 oxygen isotope measurements with Savitzky-Golay smoothing
+  to extract long-term and short-term signals
+- Stable Hadley Cell circulation keeping equatorial wet and subtropical arid belt
+  widths relatively constant, so gradient changes are driven by temperate and polar
+  belt widths
+- Modern Köppen belt mean annual temperatures as fixed calibration anchors for the
+  area-weighted GAT computation
 problem_structure:
-  objects: Five Köppen climate belts (Equatorial Rainy, Subtropical Arid, Warm Temperate, Cool Temperate,
-    Polar) each characterized by surface-area fraction and mean annual temperature; oxygen isotope (δ¹⁸O)
-    measurements as a secondary scalar field; lithologic indicators as categorical presence/absence markers
-    on paleogeographic grids.
-  unknown: Global average temperature (GAT) as a continuous function of time over 540 million years, plus
-    the pole-to-equator temperature gradient through time.
-  constraints: No single proxy is sufficient; isotopic data are strongly biased toward tropical latitudes
-    (sparse above 40° N/S); seawater δ¹⁸O composition is debated over 30+ years; evaporitic anomalies
-    and freshwater influx introduce systematic biases in subtropical epeiric seas; seven specific time
-    intervals require geological override of isotopic data.
-  objective: Produce a synthetic, multi-proxy Phanerozoic GAT curve that reconciles isotopic measurements
-    with lithologic and paleontological constraints, distinguishing icehouse from hothouse climate states.
-  regime: Deep-time (>50 Myr resolution for GAT; 10–20 Myr for tropical fluctuations) over 540 Myr; sample
-    regime of >15,000 lithologic indicators and >22,000 isotope measurements; does not resolve sub-1-Myr
-    Milankovitch-scale fluctuations.
-  invariants: Equatorial wet and subtropical arid belt widths remain stable (controlled by Hadley Cell
-    circulation); each belt's assigned MAT is fixed to modern analogues; the five belt area fractions
-    must sum to 1.0 at every time slice; the long-term isotopic baseline is defined by a 60-Myr running
-    average.
+  objects: Five Köppen climate belts (Equatorial Rainy, Subtropical Arid, Warm Temperate,
+    Cool Temperate, Polar) each characterized by surface-area fraction and mean annual
+    temperature; oxygen isotope (δ¹⁸O) measurements as a secondary scalar field; lithologic
+    indicators as categorical presence/absence markers on paleogeographic grids.
+  unknown: Global average temperature (GAT) as a continuous function of time over
+    540 million years, plus the pole-to-equator temperature gradient through time.
+  constraints: No single proxy is sufficient; isotopic data are strongly biased toward
+    tropical latitudes (sparse above 40° N/S); seawater δ¹⁸O composition is debated
+    over 30+ years; evaporitic anomalies and freshwater influx introduce systematic
+    biases in subtropical epeiric seas; seven specific time intervals require geological
+    override of isotopic data.
+  objective: Produce a synthetic, multi-proxy Phanerozoic GAT curve that reconciles
+    isotopic measurements with lithologic and paleontological constraints, distinguishing
+    icehouse from hothouse climate states.
+  regime: Deep-time (>50 Myr resolution for GAT; 10–20 Myr for tropical fluctuations)
+    over 540 Myr; sample regime of >15,000 lithologic indicators and >22,000 isotope
+    measurements; does not resolve sub-1-Myr Milankovitch-scale fluctuations.
+  invariants: Equatorial wet and subtropical arid belt widths remain stable (controlled
+    by Hadley Cell circulation); each belt's assigned MAT is fixed to modern analogues;
+    the five belt area fractions must sum to 1.0 at every time slice; the long-term
+    isotopic baseline is defined by a 60-Myr running average.
 failed_attempts:
-- approach: Extreme hothouse curves from raw isotopic temperatures (Mills et al., 2019; Wing and Huber,
-    2019)
+- approach: Extreme hothouse curves from raw isotopic temperatures (Mills et al.,
+    2019; Wing and Huber, 2019)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Raw δ¹⁸O isotope measurements were used directly as tropical temperature proxies without
-    accounting for regional variations in seawater isotopic composition or proposed Phanerozoic changes
-    in the ¹⁸O/¹⁶O ratio of seawater itself, producing implausible tropical ocean temperatures as high
-    as 50°C during the early Paleozoic.
+  why_it_failed: Raw δ¹⁸O isotope measurements were used directly as tropical temperature
+    proxies without accounting for regional variations in seawater isotopic composition
+    or proposed Phanerozoic changes in the ¹⁸O/¹⁶O ratio of seawater itself, producing
+    implausible tropical ocean temperatures as high as 50°C during the early Paleozoic.
   span: s:018
 - approach: Isotopic-only GAT curves built exclusively from δ¹⁸O data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The isotopic record is strongly biased toward tropical regions with measurements above
-    40° N or S latitude being sparse, meaning curves built exclusively from δ¹⁸O data measure tropical
-    temperature, not global temperature, and cannot constrain polar or deep-ocean conditions at all.
+  why_it_failed: The isotopic record is strongly biased toward tropical regions with
+    measurements above 40° N or S latitude being sparse, meaning curves built exclusively
+    from δ¹⁸O data measure tropical temperature, not global temperature, and cannot
+    constrain polar or deep-ocean conditions at all.
   span: s:005
-- approach: Single-proxy reliance on any one evidence line (lithologic, isotopic, or CO₂ proxies alone)
+- approach: Single-proxy reliance on any one evidence line (lithologic, isotopic,
+    or CO₂ proxies alone)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No single line of evidence—lithologic indicators, oxygen isotopes, or CO₂ proxies—was
-    sufficient alone to estimate past temperatures reliably, because each carries distinct systematic
-    biases (evaporitic anomalies, freshwater influx, seawater composition drift) that confound temperature
-    inference.
+  why_it_failed: No single line of evidence—lithologic indicators, oxygen isotopes,
+    or CO₂ proxies—was sufficient alone to estimate past temperatures reliably, because
+    each carries distinct systematic biases (evaporitic anomalies, freshwater influx,
+    seawater composition drift) that confound temperature inference.
   span: s:007
 operator_interface:
   requires:
-  - A set of >=2 independent proxy types measuring the same target variable but with complementary spatial
-    or temporal coverage
-  - A categorical or ordinal classification scheme partitioning the domain into discrete zones with assigned
-    reference values
-  - A long-term baseline extractable from one proxy via smoothing over a window much longer than the target
-    fluctuation timescale
+  - A set of >=2 independent proxy types measuring the same target variable but with
+    complementary spatial or temporal coverage
+  - A categorical or ordinal classification scheme partitioning the domain into discrete
+    zones with assigned reference values
+  - A long-term baseline extractable from one proxy via smoothing over a window much
+    longer than the target fluctuation timescale
   produces:
-  - A continuous scalar time-series of the target variable spanning the full temporal range of the combined
-    proxies
-  - A constrained gradient or contrast metric between end-member zones derived from zone-boundary positions
+  - A continuous scalar time-series of the target variable spanning the full temporal
+    range of the combined proxies
+  - A constrained gradient or contrast metric between end-member zones derived from
+    zone-boundary positions
   conflicts_with:
-  - When all available proxies share the same spatial bias (e.g., all tropical), the multi-proxy complementarity
-    assumption fails
-  - When the classification scheme's reference values are calibrated only on one end-member state and
-    applied to a qualitatively different state without recalibration
+  - When all available proxies share the same spatial bias (e.g., all tropical), the
+    multi-proxy complementarity assumption fails
+  - When the classification scheme's reference values are calibrated only on one end-member
+    state and applied to a qualitatively different state without recalibration
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a scalar time-series estimation problem into a long-term trend estimated from
-    a spatially distributed categorical zone-area-weighted average and a short-term fluctuation extracted
-    as a deviation from a smoothed baseline of a second, spatially biased proxy, then synthesize by superposition
-    after targeted correction of intervals where the second proxy conflicts with independent constraints.
+  abstract_form: 'Decompose a scalar time-series estimation problem into a long-term
+    trend estimated from a spatially distributed categorical zone-area-weighted average
+    and a short-term fluctuation extracted as a deviation from a smoothed baseline
+    of a second, spatially biased proxy, then synthesize by superposition after targeted
+    correction of intervals where the second proxy conflicts with independent constraints.
 
     '
-  before_state: 'Two or more independent proxy records of the same scalar quantity, each with distinct
-    spatial coverage biases and temporal resolution limits; no single record spans the full domain or
-    timescale reliably.
+  before_state: 'Two or more independent proxy records of the same scalar quantity,
+    each with distinct spatial coverage biases and temporal resolution limits; no
+    single record spans the full domain or timescale reliably.
 
     '
-  obstacle: 'Each proxy is spatially or temporally biased such that its raw output systematically misrepresents
-    the domain-wide average; naive combination amplifies rather than cancels the bias because the biases
-    are correlated with the signal in different ways.
+  obstacle: 'Each proxy is spatially or temporally biased such that its raw output
+    systematically misrepresents the domain-wide average; naive combination amplifies
+    rather than cancels the bias because the biases are correlated with the signal
+    in different ways.
 
     '
-  transformation: '(1) Map a second proxy onto a discrete categorical partition of the domain, compute
-    area-weighted zone-average to obtain a long-term trend. (2) Smooth the first proxy over a window >>
-    target fluctuation timescale to extract a baseline, then take residuals as short-term deviations.
-    (3) Identify and adjust intervals where the first proxy''s raw values conflict with independent categorical
-    constraints. (4) Superimpose adjusted short-term deviations onto the long-term trend.
+  transformation: '(1) Map a second proxy onto a discrete categorical partition of
+    the domain, compute area-weighted zone-average to obtain a long-term trend. (2)
+    Smooth the first proxy over a window >> target fluctuation timescale to extract
+    a baseline, then take residuals as short-term deviations. (3) Identify and adjust
+    intervals where the first proxy''s raw values conflict with independent categorical
+    constraints. (4) Superimpose adjusted short-term deviations onto the long-term
+    trend.
 
     '
-  invariant_exploited: 'The relative widths of the two equatorial-most categorical zones are governed
-    by a stable large-scale circulation feature (Hadley Cell), so changes in the pole-to-equator gradient
-    are driven almost exclusively by the widths of the mid-latitude and polar zones—making zone-boundary
-    migration a robust proxy for gradient change even when absolute zone temperatures are uncertain.
+  invariant_exploited: 'The relative widths of the two equatorial-most categorical
+    zones are governed by a stable large-scale circulation feature (Hadley Cell),
+    so changes in the pole-to-equator gradient are driven almost exclusively by the
+    widths of the mid-latitude and polar zones—making zone-boundary migration a robust
+    proxy for gradient change even when absolute zone temperatures are uncertain.
 
     '
-  cost_paid: 'Fixed modern-calibrated reference temperatures per zone introduce systematic bias when applied
-    to qualitatively different climate states (e.g., hothouse worlds); the method constrains gradients
-    more reliably than absolute values. Seven specific temporal intervals required manual geological cross-checking
-    and adjustment, introducing expert-judgment dependence. Temporal resolution is limited to >50 Myr
-    for the trend component and >10 Myr for the fluctuation component.
+  cost_paid: 'Fixed modern-calibrated reference temperatures per zone introduce systematic
+    bias when applied to qualitatively different climate states (e.g., hothouse worlds);
+    the method constrains gradients more reliably than absolute values. Seven specific
+    temporal intervals required manual geological cross-checking and adjustment, introducing
+    expert-judgment dependence. Temporal resolution is limited to >50 Myr for the
+    trend component and >10 Myr for the fluctuation component.
 
     '
   preconditions:
-  - At least two independent proxy types with complementary spatial or temporal coverage must exist for
-    the same target variable
-  - A discrete classification scheme with assigned reference values must be available and applicable across
-    the full temporal range
-  - A long-term baseline must be extractable from at least one proxy via smoothing over a window much
-    longer than the target fluctuation timescale
-  - Independent geological or physical constraints must exist to identify intervals where the spatially
-    biased proxy produces implausible values
+  - At least two independent proxy types with complementary spatial or temporal coverage
+    must exist for the same target variable
+  - A discrete classification scheme with assigned reference values must be available
+    and applicable across the full temporal range
+  - A long-term baseline must be extractable from at least one proxy via smoothing
+    over a window much longer than the target fluctuation timescale
+  - Independent geological or physical constraints must exist to identify intervals
+    where the spatially biased proxy produces implausible values
   failure_modes:
-  - When all proxies share the same spatial bias (e.g., all tropical), the complementarity assumption
-    fails and the synthesis reduces to a single biased record
-  - When the categorical zone reference values are calibrated on one end-member state and applied to a
-    qualitatively different state, absolute values are systematically biased (though gradients may remain
-    robust)
-  - When the temporal resolution of the spatially distributed proxy is coarser than the target fluctuation
-    timescale, short-term features are lost in the trend component
-  - When too many intervals require manual adjustment, the method becomes circular—geological constraints
-    override the proxy data rather than cross-validating it
+  - When all proxies share the same spatial bias (e.g., all tropical), the complementarity
+    assumption fails and the synthesis reduces to a single biased record
+  - When the categorical zone reference values are calibrated on one end-member state
+    and applied to a qualitatively different state, absolute values are systematically
+    biased (though gradients may remain robust)
+  - When the temporal resolution of the spatially distributed proxy is coarser than
+    the target fluctuation timescale, short-term features are lost in the trend component
+  - When too many intervals require manual adjustment, the method becomes circular—geological
+    constraints override the proxy data rather than cross-validating it
 sources:
 - id: W3120450552
-  title: 'Phanerozoic paleotemperatures: The earth’s changing climate during the last 540 million years'
+  title: 'Phanerozoic paleotemperatures: The earth’s changing climate during the last
+    540 million years'
   url: https://doi.org/10.1016/j.earscirev.2021.103503
 solves:
 - P-phanerozoic-paleotemperatures-the-earth-s-changing-clima
@@ -199,6 +217,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

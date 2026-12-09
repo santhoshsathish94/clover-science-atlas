@@ -2,9 +2,10 @@
 schema_version: '2.1'
 id: W2150697053
 kind: solved_problem
-title: 'The M06 suite of density functionals for main group thermochemistry, thermochemical kinetics,
-  noncovalent interactions, excited states, and transition elements: two new functionals and systematic
-  testing of four M06-class functionals and 12 other functionals'
+title: 'The M06 suite of density functionals for main group thermochemistry, thermochemical
+  kinetics, noncovalent interactions, excited states, and transition elements: two
+  new functionals and systematic testing of four M06-class functionals and 12 other
+  functionals'
 year: 2007
 streams:
 - physics
@@ -14,154 +15,178 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: fe3f50a875113af1f7907f3e0a8eb86071675c4ed1217ce6a8876db9d8675830
-one_sentence_insight: A single functional form blending M05 and VSXC structures, fitted against broad
-  multi-niche training data, achieves high accuracy across thermochemistry, kinetics, noncovalent interactions,
-  excited states, and transition-metal chemistry simultaneously.
-the_trick: The authors re-optimized the M05 and M05-2X objectives using the newer M06-L functional form,
-  which incorporates kinetic-energy-density-dependent terms from VSXC, yielding a richer parameterization
-  with more adjustable degrees of freedom. They then fitted this expanded form against a much broader
-  training set spanning main-group thermochemistry, noncovalent interactions, and transition-metal bonding
+one_sentence_insight: A single functional form blending M05 and VSXC structures, fitted
+  against broad multi-niche training data, achieves high accuracy across thermochemistry,
+  kinetics, noncovalent interactions, excited states, and transition-metal chemistry
+  simultaneously.
+the_trick: The authors re-optimized the M05 and M05-2X objectives using the newer
+  M06-L functional form, which incorporates kinetic-energy-density-dependent terms
+  from VSXC, yielding a richer parameterization with more adjustable degrees of freedom.
+  They then fitted this expanded form against a much broader training set spanning
+  main-group thermochemistry, noncovalent interactions, and transition-metal bonding
   simultaneously, rather than optimizing for any single niche.
-counterfactual: Without the VSXC-derived kinetic-energy-density machinery, the functional lacks the extra
-  degrees of freedom needed to capture diverse bonding regimes, and without the broad multi-niche training
-  set, a functional optimized only on main-group thermochemistry would degrade badly on transition-metal
-  energetics or noncovalent interactions, as earlier functionals like B3LYP demonstrated.
+counterfactual: Without the VSXC-derived kinetic-energy-density machinery, the functional
+  lacks the extra degrees of freedom needed to capture diverse bonding regimes, and
+  without the broad multi-niche training set, a functional optimized only on main-group
+  thermochemistry would degrade badly on transition-metal energetics or noncovalent
+  interactions, as earlier functionals like B3LYP demonstrated.
 enabling_conditions:
-- Availability of the M06-L functional form incorporating VSXC kinetic-energy-density-dependent terms,
-  providing a richer parameterization than M05 alone.
-- Access to broad, diverse training databases (MGAE109, DBH76, NCCE31, TMML30, etc.) spanning thermochemistry,
-  kinetics, noncovalent interactions, transition-metal bonding, and atomic energies simultaneously.
-- Enforcement of physical constraints (UEG limit, self-interaction correction vanishing for one-electron
-  systems) during optimization to keep the functional physically meaningful across all niches.
+- Availability of the M06-L functional form incorporating VSXC kinetic-energy-density-dependent
+  terms, providing a richer parameterization than M05 alone.
+- Access to broad, diverse training databases (MGAE109, DBH76, NCCE31, TMML30, etc.)
+  spanning thermochemistry, kinetics, noncovalent interactions, transition-metal bonding,
+  and atomic energies simultaneously.
+- Enforcement of physical constraints (UEG limit, self-interaction correction vanishing
+  for one-electron systems) during optimization to keep the functional physically
+  meaningful across all niches.
 problem_structure:
-  objects: Exchange-correlation energy functionals expressed as functions of spin densities, spin-density
-    gradients, and kinetic-energy densities, parameterized by a set of empirical coefficients and a Hartree-Fock
-    exchange mixing fraction.
-  unknown: The optimal set of empirical parameters (including the HF exchange percentage X and coefficients
-    a₀, d₀–d₅, and others) that minimize errors across all target chemical niches simultaneously.
-  constraints: The uniform-electron-gas limit must be recovered exactly (a₀ + d₀ + X/100 = 1 for M06;
-    a₀ + X/100 = 1 for M06-2X). Self-interaction correction factors must vanish for one-electron systems.
-    Two coefficient bounds (c_{Cαβ,0} < 5 and c_{Cσσ,0} < 5) are enforced for physical admissibility.
-  objective: Minimize a training function F that sums root-mean-square errors across ten diverse databases
-    covering thermochemistry, noncovalent interactions, transition-metal bonding, and atomic energies.
-  regime: Main-group and transition-metal thermochemistry, barrier heights, noncovalent interactions,
-    and excited states at the DFT level, evaluated against 403 energetic data points in 29 databases.
-  invariants: The uniform-electron-gas exchange energy is an invariant that must be exactly recovered.
-    The functional must reduce to the correct one-electron limit (self-interaction-free). The total exchange-correlation
-    energy decomposes additively into HF exchange, DFT exchange, and DFT correlation with fixed mixing
-    weights.
+  objects: Exchange-correlation energy functionals expressed as functions of spin
+    densities, spin-density gradients, and kinetic-energy densities, parameterized
+    by a set of empirical coefficients and a Hartree-Fock exchange mixing fraction.
+  unknown: The optimal set of empirical parameters (including the HF exchange percentage
+    X and coefficients a₀, d₀–d₅, and others) that minimize errors across all target
+    chemical niches simultaneously.
+  constraints: The uniform-electron-gas limit must be recovered exactly (a₀ + d₀ +
+    X/100 = 1 for M06; a₀ + X/100 = 1 for M06-2X). Self-interaction correction factors
+    must vanish for one-electron systems. Two coefficient bounds (c_{Cαβ,0} < 5 and
+    c_{Cσσ,0} < 5) are enforced for physical admissibility.
+  objective: Minimize a training function F that sums root-mean-square errors across
+    ten diverse databases covering thermochemistry, noncovalent interactions, transition-metal
+    bonding, and atomic energies.
+  regime: Main-group and transition-metal thermochemistry, barrier heights, noncovalent
+    interactions, and excited states at the DFT level, evaluated against 403 energetic
+    data points in 29 databases.
+  invariants: The uniform-electron-gas exchange energy is an invariant that must be
+    exactly recovered. The functional must reduce to the correct one-electron limit
+    (self-interaction-free). The total exchange-correlation energy decomposes additively
+    into HF exchange, DFT exchange, and DFT correlation with fixed mixing weights.
 failed_attempts:
-- approach: Local spin density approximation (LSDA) and density-gradient expansions without Hartree-Fock
-    exchange
+- approach: Local spin density approximation (LSDA) and density-gradient expansions
+    without Hartree-Fock exchange
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Functionals constrained to be local (no Hartree-Fock exchange) gained computational speed
-    but lost accuracy for one-electron systems and long-range charge-transfer excited states, making them
-    unreliable across the full breadth of chemical problems.
+  why_it_failed: Functionals constrained to be local (no Hartree-Fock exchange) gained
+    computational speed but lost accuracy for one-electron systems and long-range
+    charge-transfer excited states, making them unreliable across the full breadth
+    of chemical problems.
   span: s:005
-- approach: Functionals with full Hartree-Fock exchange mixing (e.g., B3LYP with moderate HF exchange)
+- approach: Functionals with full Hartree-Fock exchange mixing (e.g., B3LYP with moderate
+    HF exchange)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Functionals with full Hartree-Fock exchange solved problems for one-electron systems
-    but became problematic for transition metals, where the exchange treatment breaks down in regimes
-    with complex d-orbital bonding.
+  why_it_failed: Functionals with full Hartree-Fock exchange solved problems for one-electron
+    systems but became problematic for transition metals, where the exchange treatment
+    breaks down in regimes with complex d-orbital bonding.
   span: s:033
-- approach: B3LYP and similar hybrid functionals optimized primarily for standard thermochemistry
+- approach: B3LYP and similar hybrid functionals optimized primarily for standard
+    thermochemistry
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: B3LYP performed adequately on standard thermochemistry but degraded significantly on
-    noncovalent interactions, medium-range correlation effects in hydrocarbons, and transition-metal systems,
-    failing to cover the full application space.
+  why_it_failed: B3LYP performed adequately on standard thermochemistry but degraded
+    significantly on noncovalent interactions, medium-range correlation effects in
+    hydrocarbons, and transition-metal systems, failing to cover the full application
+    space.
   span: s:035
-- approach: M05 and M05-2X functionals built with constraint satisfaction, empirical fitting, and HF exchange
-    mixing
+- approach: M05 and M05-2X functionals built with constraint satisfaction, empirical
+    fitting, and HF exchange mixing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While M05 and M05-2X were already excellent, their functional form lacked the kinetic-energy-density-dependent
-    terms from VSXC, providing a less rich parameterization that could not be re-optimized against a sufficiently
-    broad training set to cover all niches simultaneously.
+  why_it_failed: While M05 and M05-2X were already excellent, their functional form
+    lacked the kinetic-energy-density-dependent terms from VSXC, providing a less
+    rich parameterization that could not be re-optimized against a sufficiently broad
+    training set to cover all niches simultaneously.
   span: s:008
 operator_interface:
   requires:
-  - A many-body energy functional defined over a density or density-matrix representation with separable
-    exchange and correlation contributions
-  - A broad, multi-domain training set spanning distinct accuracy niches (thermochemistry, barrier heights,
-    noncovalent interactions, transition-metal bonding)
-  - A known exact-limit constraint (e.g., uniform-density limit) that the approximate functional must
-    recover
+  - A many-body energy functional defined over a density or density-matrix representation
+    with separable exchange and correlation contributions
+  - A broad, multi-domain training set spanning distinct accuracy niches (thermochemistry,
+    barrier heights, noncovalent interactions, transition-metal bonding)
+  - A known exact-limit constraint (e.g., uniform-density limit) that the approximate
+    functional must recover
   produces:
-  - A single parameterized energy functional achieving sub-chemical-accuracy RMSE simultaneously across
-    all training niches
-  - A weighted blend of exact-exchange and approximate-exchange fractions plus a full approximate correlation,
-    constrained to recover the exact uniform-limit energy
+  - A single parameterized energy functional achieving sub-chemical-accuracy RMSE
+    simultaneously across all training niches
+  - A weighted blend of exact-exchange and approximate-exchange fractions plus a full
+    approximate correlation, constrained to recover the exact uniform-limit energy
   conflicts_with:
-  - Functionals restricted to a single accuracy niche (e.g., pure noncovalent-interaction optimization)
-    will degrade outside that niche
-  - High exact-exchange fractions (M06-2X class) fail for transition-metal systems where exact exchange
-    overcorrects
+  - Functionals restricted to a single accuracy niche (e.g., pure noncovalent-interaction
+    optimization) will degrade outside that niche
+  - High exact-exchange fractions (M06-2X class) fail for transition-metal systems
+    where exact exchange overcorrects
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A parameterized approximate energy functional is constructed by blending an exact-exchange
-    component with an approximate exchange-correlation component, then all free parameters are optimized
-    by minimizing a composite objective function that sums errors across multiple heterogeneous training
-    databases, subject to an exact-limit constraint that anchors the functional in a known analytical
+  abstract_form: 'A parameterized approximate energy functional is constructed by
+    blending an exact-exchange component with an approximate exchange-correlation
+    component, then all free parameters are optimized by minimizing a composite objective
+    function that sums errors across multiple heterogeneous training databases, subject
+    to an exact-limit constraint that anchors the functional in a known analytical
     regime.
 
     '
-  before_state: 'A set of distinct accuracy niches (e.g., thermochemistry, barrier heights, noncovalent
-    interactions, transition-metal bonding), each requiring a separately tuned approximate energy functional;
-    no single functional form achieves acceptable accuracy across all niches simultaneously.
+  before_state: 'A set of distinct accuracy niches (e.g., thermochemistry, barrier
+    heights, noncovalent interactions, transition-metal bonding), each requiring a
+    separately tuned approximate energy functional; no single functional form achieves
+    acceptable accuracy across all niches simultaneously.
 
     '
-  obstacle: 'Each existing approximate functional is optimized for one niche and degrades outside it;
-    the structural richness of one functional form (e.g., kinetic-energy-density-dependent terms) is insufficient
-    to capture correlations relevant to other niches, and adding exact-exchange content to fix one niche
-    breaks another.
+  obstacle: 'Each existing approximate functional is optimized for one niche and degrades
+    outside it; the structural richness of one functional form (e.g., kinetic-energy-density-dependent
+    terms) is insufficient to capture correlations relevant to other niches, and adding
+    exact-exchange content to fix one niche breaks another.
 
     '
-  transformation: '(1) Construct a richer functional form by combining two complementary approximate exchange-correlation
-    structures, introducing additional working variables that depend on spin-density gradients and kinetic-energy
-    density. (2) Define a composite training objective F that sums root-mean-square errors across all
-    target databases. (3) Optimize all free parameters (including the exact-exchange mixing fraction)
-    by minimizing F subject to an exact-limit constraint that recovers the known analytical energy in
-    the uniform-density limit. (4) Produce a family of functionals by varying the exact-exchange fraction
-    and parameter subset, yielding complementary members for different niche subsets.
+  transformation: '(1) Construct a richer functional form by combining two complementary
+    approximate exchange-correlation structures, introducing additional working variables
+    that depend on spin-density gradients and kinetic-energy density. (2) Define a
+    composite training objective F that sums root-mean-square errors across all target
+    databases. (3) Optimize all free parameters (including the exact-exchange mixing
+    fraction) by minimizing F subject to an exact-limit constraint that recovers the
+    known analytical energy in the uniform-density limit. (4) Produce a family of
+    functionals by varying the exact-exchange fraction and parameter subset, yielding
+    complementary members for different niche subsets.
 
     '
-  invariant_exploited: 'The uniform-electron-gas (or uniform-density) limit provides an exact analytical
-    constraint that any physically valid approximate functional must satisfy; this constraint reduces
-    the number of free parameters by one and ensures correct behavior in a known limiting case, anchoring
-    the parameterization.
+  invariant_exploited: 'The uniform-electron-gas (or uniform-density) limit provides
+    an exact analytical constraint that any physically valid approximate functional
+    must satisfy; this constraint reduces the number of free parameters by one and
+    ensures correct behavior in a known limiting case, anchoring the parameterization.
 
     '
-  cost_paid: 'A large, diverse, multi-niche training set (hundreds of data points across dozens of databases)
-    is required; the optimization is a multi-parameter nonlinear fit with no closed-form solution; the
-    resulting functional is semi-empirical and its accuracy is bounded by the training-set coverage; functionals
-    optimized for broader niche sets sacrifice peak accuracy in any single niche compared to niche-specific
-    functionals.
+  cost_paid: 'A large, diverse, multi-niche training set (hundreds of data points
+    across dozens of databases) is required; the optimization is a multi-parameter
+    nonlinear fit with no closed-form solution; the resulting functional is semi-empirical
+    and its accuracy is bounded by the training-set coverage; functionals optimized
+    for broader niche sets sacrifice peak accuracy in any single niche compared to
+    niche-specific functionals.
 
     '
   preconditions:
-  - The approximate energy functional must be expressible as a local or semi-local function of density,
-    density gradients, and kinetic-energy density (or their spin-resolved analogues)
-  - An exact-limit (e.g., uniform-density) analytical expression must be known to serve as a constraint
-  - A sufficiently broad and diverse training set must exist to cover all target accuracy niches
-  - The exchange and correlation contributions must be separable so that exact-exchange and approximate-exchange
-    fractions can be independently weighted
+  - The approximate energy functional must be expressible as a local or semi-local
+    function of density, density gradients, and kinetic-energy density (or their spin-resolved
+    analogues)
+  - An exact-limit (e.g., uniform-density) analytical expression must be known to
+    serve as a constraint
+  - A sufficiently broad and diverse training set must exist to cover all target accuracy
+    niches
+  - The exchange and correlation contributions must be separable so that exact-exchange
+    and approximate-exchange fractions can be independently weighted
   failure_modes:
-  - If the training set omits a niche, the functional will degrade unpredictably on systems in that niche
-    (e.g., M06-2X fails for transition metals because it was trained only on nonmetals)
-  - If the exact-limit constraint is violated during optimization, the functional produces unphysical
-    energies in low-density or uniform-density regions
-  - The composite objective F may have multiple local minima, making the optimization sensitive to initial
-    parameter guesses
-  - Adding too many free parameters relative to training data leads to overfitting, where the functional
-    fits training niches but fails to generalize
+  - If the training set omits a niche, the functional will degrade unpredictably on
+    systems in that niche (e.g., M06-2X fails for transition metals because it was
+    trained only on nonmetals)
+  - If the exact-limit constraint is violated during optimization, the functional
+    produces unphysical energies in low-density or uniform-density regions
+  - The composite objective F may have multiple local minima, making the optimization
+    sensitive to initial parameter guesses
+  - Adding too many free parameters relative to training data leads to overfitting,
+    where the functional fits training niches but fails to generalize
 sources:
 - id: W2150697053
-  title: 'The M06 suite of density functionals for main group thermochemistry, thermochemical kinetics,
-    noncovalent interactions, excited states, and transition elements: two new functionals and systematic
-    testing of four M06-class functionals and 12 other functionals'
+  title: 'The M06 suite of density functionals for main group thermochemistry, thermochemical
+    kinetics, noncovalent interactions, excited states, and transition elements: two
+    new functionals and systematic testing of four M06-class functionals and 12 other
+    functionals'
   url: https://doi.org/10.1007/s00214-007-0310-x
 solves:
 - P-the-m06-suite-of-density-functionals-for-main-group-ther
@@ -205,6 +230,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

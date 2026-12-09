@@ -12,134 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0ca1e085ca35404e7532298ba72cd53d0184b813eef33a8b050f1d6dd46ca376
-one_sentence_insight: A 10% increase in a city's road stock causally drives about a 2% population increase
-  over 20 years, but naive regression captures less than a quarter of this effect due to endogeneity.
-the_trick: Use the 1947 planned interstate highway system and an 1898 railroad map as instrumental variables
-  for 1980 road stock—both were drawn by mandates that explicitly did not require anticipating future
-  population growth, yet strongly predict current infrastructure. The first-stage F-statistics (11–18)
-  confirm instrument relevance, and Hansen's J test (p-values 0.43–0.96) fails to reject joint exogeneity,
-  validating that the instruments affect growth only through their impact on road stock.
-counterfactual: Without these instruments, OLS yields a road elasticity of only 0.042–0.052, dramatically
-  underestimating the true causal effect of approximately 0.2, because cities build roads in anticipation
-  of growth, creating reverse causation that biases naive estimates downward.
+one_sentence_insight: A 10% increase in a city's road stock causally drives about
+  a 2% population increase over 20 years, but naive regression captures less than
+  a quarter of this effect due to endogeneity.
+the_trick: Use the 1947 planned interstate highway system and an 1898 railroad map
+  as instrumental variables for 1980 road stock—both were drawn by mandates that explicitly
+  did not require anticipating future population growth, yet strongly predict current
+  infrastructure. The first-stage F-statistics (11–18) confirm instrument relevance,
+  and Hansen's J test (p-values 0.43–0.96) fails to reject joint exogeneity, validating
+  that the instruments affect growth only through their impact on road stock.
+counterfactual: Without these instruments, OLS yields a road elasticity of only 0.042–0.052,
+  dramatically underestimating the true causal effect of approximately 0.2, because
+  cities build roads in anticipation of growth, creating reverse causation that biases
+  naive estimates downward.
 enabling_conditions:
-- Two historical instruments (1947 highway plan, 1898 railroad map) that are strongly correlated with
-  1980 road stock but uncorrelated with future population growth shocks
-- A 20-year panel across 275 US Metropolitan Statistical Areas with sufficient cross-city variation in
-  both infrastructure and growth
-- First-stage F-statistics exceeding Stock-Yogo critical values, ruling out weak-instrument bias
-- Over-identification test (Hansen's J) passing across specifications, supporting joint exogeneity of
-  both instruments
+- Two historical instruments (1947 highway plan, 1898 railroad map) that are strongly
+  correlated with 1980 road stock but uncorrelated with future population growth shocks
+- A 20-year panel across 275 US Metropolitan Statistical Areas with sufficient cross-city
+  variation in both infrastructure and growth
+- First-stage F-statistics exceeding Stock-Yogo critical values, ruling out weak-instrument
+  bias
+- Over-identification test (Hansen's J) passing across specifications, supporting
+  joint exogeneity of both instruments
 problem_structure:
-  objects: City-level road kilometers (R), public transit stock (buses), population (N), commuting costs
-    (τ), and historical infrastructure maps (1898 railroads, 1947 planned highways) across 275 US MSAs
-    observed over two decades.
-  unknown: The causal elasticity of population and employment with respect to road infrastructure stock—specifically,
-    the parameter β in ln N = β ln R + controls, where β represents how much population responds to a
-    marginal increase in roads.
-  constraints: 'Road infrastructure is endogenous: it depends on past population, initial road stock,
-    and fixed city characteristics, creating simultaneity between roads and growth. The error term in
-    the population equation is correlated with road stock unless valid instruments are found. Commuting
-    costs depend on infrastructure and technology, and population adjusts to commuting costs while infrastructure
+  objects: City-level road kilometers (R), public transit stock (buses), population
+    (N), commuting costs (τ), and historical infrastructure maps (1898 railroads,
+    1947 planned highways) across 275 US MSAs observed over two decades.
+  unknown: The causal elasticity of population and employment with respect to road
+    infrastructure stock—specifically, the parameter β in ln N = β ln R + controls,
+    where β represents how much population responds to a marginal increase in roads.
+  constraints: 'Road infrastructure is endogenous: it depends on past population,
+    initial road stock, and fixed city characteristics, creating simultaneity between
+    roads and growth. The error term in the population equation is correlated with
+    road stock unless valid instruments are found. Commuting costs depend on infrastructure
+    and technology, and population adjusts to commuting costs while infrastructure
     responds to population.'
-  objective: Identify and estimate the causal parameter β (road elasticity of population) free from reverse-causation
-    bias, using instrumental variables that satisfy relevance and exclusion restrictions.
-  regime: Medium-run (20-year) cross-city panel regime across 275 US Metropolitan Statistical Areas, where
-    agglomeration forces and commuting-cost adjustments operate but long-run equilibrium has not yet been
-    reached.
-  invariants: The 1947 highway plan was mandated to connect major population centers for inter-city trade
-    and national defense based on mid-1940s conditions, not future growth projections. The 1898 railroad
-    map reflects infrastructure built during and immediately after the Civil War and Industrial Revolution,
-    long before the study period. Both instruments' planning logic is structurally independent of post-1950
-    population shocks.
+  objective: Identify and estimate the causal parameter β (road elasticity of population)
+    free from reverse-causation bias, using instrumental variables that satisfy relevance
+    and exclusion restrictions.
+  regime: Medium-run (20-year) cross-city panel regime across 275 US Metropolitan
+    Statistical Areas, where agglomeration forces and commuting-cost adjustments operate
+    but long-run equilibrium has not yet been reached.
+  invariants: The 1947 highway plan was mandated to connect major population centers
+    for inter-city trade and national defense based on mid-1940s conditions, not future
+    growth projections. The 1898 railroad map reflects infrastructure built during
+    and immediately after the Civil War and Industrial Revolution, long before the
+    study period. Both instruments' planning logic is structurally independent of
+    post-1950 population shocks.
 failed_attempts:
 - approach: Naive OLS regression of population growth on road stock across cities
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cities build roads because they expect to grow, and they grow partly because they have
-    roads, creating simultaneous causation that makes the road coefficient in OLS capture a biased mix
-    of causal and reverse-causal effects, yielding an elasticity of only 0.042–0.052 instead of the true
-    ~0.2.
+  why_it_failed: Cities build roads because they expect to grow, and they grow partly
+    because they have roads, creating simultaneous causation that makes the road coefficient
+    in OLS capture a biased mix of causal and reverse-causal effects, yielding an
+    elasticity of only 0.042–0.052 instead of the true ~0.2.
   span: s:003
-- approach: Cross-country growth regressions linking transportation infrastructure to wages or productivity
+- approach: Cross-country growth regressions linking transportation infrastructure
+    to wages or productivity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cross-country growth regressions are plagued by endogeneity problems that are extremely
-    hard to deal with, compounded by fundamental data and country heterogeneity problems, making it impossible
-    to isolate the causal effect of infrastructure on growth.
+  why_it_failed: Cross-country growth regressions are plagued by endogeneity problems
+    that are extremely hard to deal with, compounded by fundamental data and country
+    heterogeneity problems, making it impossible to isolate the causal effect of infrastructure
+    on growth.
   span: s:004
 - approach: Prior urban literature focusing on land use and land prices within cities
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior urban literature focused mostly on land use and land prices within cities rather
-    than the relationship between transportation costs and the spatial distribution of population, leaving
-    the key agglomeration-growth feedback loop unexamined.
+  why_it_failed: Prior urban literature focused mostly on land use and land prices
+    within cities rather than the relationship between transportation costs and the
+    spatial distribution of population, leaving the key agglomeration-growth feedback
+    loop unexamined.
   span: s:004
 operator_interface:
   requires:
-  - A candidate endogenous regressor X correlated with the structural error term via reverse causation
-    or omitted anticipatory feedback
-  - At least one instrument Z satisfying (a) relevance—nonzero first-stage coefficient on X—and (b) exclusion—Z
-    affects the outcome only through X
-  - Sufficient historical or institutional detail to argue Z was assigned by a mechanism independent of
-    the outcome's error term
+  - A candidate endogenous regressor X correlated with the structural error term via
+    reverse causation or omitted anticipatory feedback
+  - At least one instrument Z satisfying (a) relevance—nonzero first-stage coefficient
+    on X—and (b) exclusion—Z affects the outcome only through X
+  - Sufficient historical or institutional detail to argue Z was assigned by a mechanism
+    independent of the outcome's error term
   produces:
-  - Consistent two-stage-least-squares (or equivalent) estimate of the causal elasticity of outcome on
-    X, purged of simultaneity bias
-  - Over-identification test statistic (e.g., Hansen J) certifying joint exogeneity when multiple instruments
-    are available
+  - Consistent two-stage-least-squares (or equivalent) estimate of the causal elasticity
+    of outcome on X, purged of simultaneity bias
+  - Over-identification test statistic (e.g., Hansen J) certifying joint exogeneity
+    when multiple instruments are available
   conflicts_with:
-  - When no credible instrument exists (all candidate instruments are themselves correlated with the error
-    term), the operator cannot break the endogeneity loop
-  - When the first stage is weak (F-statistic below critical value), the IV estimate is biased toward
-    OLS and inference is invalid
+  - When no credible instrument exists (all candidate instruments are themselves correlated
+    with the error term), the operator cannot break the endogeneity loop
+  - When the first stage is weak (F-statistic below critical value), the IV estimate
+    is biased toward OLS and inference is invalid
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Replace a biased direct regression of outcome Y on endogenous regressor X with a two-stage
-    procedure that projects X onto an exogenous instrument Z (correlated with X but uncorrelated with
-    Y''s error term), recovering the causal parameter as the ratio of reduced-form to first-stage coefficients.
+  abstract_form: 'Replace a biased direct regression of outcome Y on endogenous regressor
+    X with a two-stage procedure that projects X onto an exogenous instrument Z (correlated
+    with X but uncorrelated with Y''s error term), recovering the causal parameter
+    as the ratio of reduced-form to first-stage coefficients.
 
     '
-  before_state: 'A structural equation Y = βX + ε where X is correlated with ε (simultaneous causation
-    or anticipatory feedback), so OLS of Y on X yields a biased estimate of β.
+  before_state: 'A structural equation Y = βX + ε where X is correlated with ε (simultaneous
+    causation or anticipatory feedback), so OLS of Y on X yields a biased estimate
+    of β.
 
     '
-  obstacle: 'The regressor X is endogenous—it responds to the same unobserved factors that drive Y—so
-    the conditional expectation E[Y|X] conflates the causal effect β with the correlation induced by the
-    feedback loop, making direct estimation inconsistent.
+  obstacle: 'The regressor X is endogenous—it responds to the same unobserved factors
+    that drive Y—so the conditional expectation E[Y|X] conflates the causal effect
+    β with the correlation induced by the feedback loop, making direct estimation
+    inconsistent.
 
     '
-  transformation: '(1) First stage: regress X on instrument(s) Z to obtain fitted values X̂ that retain
-    only the Z-driven variation in X. (2) Second stage: regress Y on X̂ to obtain β̂_IV = (reduced-form
-    coefficient) / (first-stage coefficient). With multiple instruments, apply 2SLS (or LIML) and test
-    joint exogeneity via an over-identification statistic.
+  transformation: '(1) First stage: regress X on instrument(s) Z to obtain fitted
+    values X̂ that retain only the Z-driven variation in X. (2) Second stage: regress
+    Y on X̂ to obtain β̂_IV = (reduced-form coefficient) / (first-stage coefficient).
+    With multiple instruments, apply 2SLS (or LIML) and test joint exogeneity via
+    an over-identification statistic.
 
     '
-  invariant_exploited: 'The exclusion restriction: Z is assigned by a mechanism (historical mandate, geographic
-    constraint, institutional rule) that is orthogonal to the structural error ε, so the only channel
-    through which Z influences Y is via X—making the ratio γ/π an unbiased estimator of β.
+  invariant_exploited: 'The exclusion restriction: Z is assigned by a mechanism (historical
+    mandate, geographic constraint, institutional rule) that is orthogonal to the
+    structural error ε, so the only channel through which Z influences Y is via X—making
+    the ratio γ/π an unbiased estimator of β.
 
     '
-  cost_paid: 'Variance inflation relative to OLS (standard errors are larger by a factor of 1/√R² from
-    the first stage); reliance on the unverifiable exclusion restriction; loss of efficiency when instruments
-    are weak; inability to detect bias from a single invalid instrument without over-identification tests.
+  cost_paid: 'Variance inflation relative to OLS (standard errors are larger by a
+    factor of 1/√R² from the first stage); reliance on the unverifiable exclusion
+    restriction; loss of efficiency when instruments are weak; inability to detect
+    bias from a single invalid instrument without over-identification tests.
 
     '
   preconditions:
-  - At least one instrument Z exists that is strongly correlated with X (first-stage F-statistic above
-    weak-instrument critical values, e.g., F > 10)
-  - The instrument Z was assigned by a mechanism plausibly independent of the outcome's unobserved determinants
-    (exclusion restriction)
-  - The relationship between X and Y is at least locally linear (or log-linear) so that a single elasticity
-    parameter is meaningful
+  - At least one instrument Z exists that is strongly correlated with X (first-stage
+    F-statistic above weak-instrument critical values, e.g., F > 10)
+  - The instrument Z was assigned by a mechanism plausibly independent of the outcome's
+    unobserved determinants (exclusion restriction)
+  - The relationship between X and Y is at least locally linear (or log-linear) so
+    that a single elasticity parameter is meaningful
   failure_modes:
-  - Weak instrument (low first-stage F) causes IV estimate to revert toward the biased OLS estimate and
-    invalidates standard inference
-  - Invalid instrument (Z correlated with ε) produces a biased IV estimate that is undetectable with a
-    single instrument; with multiple instruments, over-identification tests can flag but not fully resolve
-    the violation
-  - Omitting key controls that mediate the instrument's effect on the outcome breaks the exclusion restriction,
-    yielding a nonsensical or sign-flipped coefficient
+  - Weak instrument (low first-stage F) causes IV estimate to revert toward the biased
+    OLS estimate and invalidates standard inference
+  - Invalid instrument (Z correlated with ε) produces a biased IV estimate that is
+    undetectable with a single instrument; with multiple instruments, over-identification
+    tests can flag but not fully resolve the violation
+  - Omitting key controls that mediate the instrument's effect on the outcome breaks
+    the exclusion restriction, yielding a nonsensical or sign-flipped coefficient
 sources:
 - id: W2167683892
   title: Urban Growth and Transportation
@@ -185,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

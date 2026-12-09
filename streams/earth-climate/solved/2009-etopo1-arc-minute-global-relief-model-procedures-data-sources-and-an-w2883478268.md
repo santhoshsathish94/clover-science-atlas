@@ -12,128 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 632417f663e4a9b1ed92ca75cdea740c956264e3c7266b646f97bfcb8e3fad6c
-one_sentence_insight: ETOPO1 produced a seamless global 1 arc-minute relief model by harmonizing dozens
-  of heterogeneous data sets to common datums and applying a strict weighted hierarchy during spline gridding.
-the_trick: A strict data hierarchy was applied during MB-System's spline-tension gridding, assigning maximum
-  relative weight (100) to high-quality regional sources like Antarctica RAMP and BEDMAP while giving
-  the lowest weight to global data sets and interpolated bathymetric surfaces, ensuring the best measurements
-  dominated each grid cell. All source data were first shifted to WGS 84 horizontal and sea-level vertical
-  datums using FME, resolving coordinate and vertical-reference mismatches before any gridding occurred.
-counterfactual: Without the weighted-hierarchy gridding and datum harmonization, merging heterogeneous
-  data sets of vastly different resolutions, coordinate systems, and vertical references would produce
-  discontinuities and anomalous values at data-set boundaries, degrading the model's utility for tsunami
-  forecasting and ocean circulation modeling.
+one_sentence_insight: ETOPO1 produced a seamless global 1 arc-minute relief model
+  by harmonizing dozens of heterogeneous data sets to common datums and applying a
+  strict weighted hierarchy during spline gridding.
+the_trick: A strict data hierarchy was applied during MB-System's spline-tension gridding,
+  assigning maximum relative weight (100) to high-quality regional sources like Antarctica
+  RAMP and BEDMAP while giving the lowest weight to global data sets and interpolated
+  bathymetric surfaces, ensuring the best measurements dominated each grid cell. All
+  source data were first shifted to WGS 84 horizontal and sea-level vertical datums
+  using FME, resolving coordinate and vertical-reference mismatches before any gridding
+  occurred.
+counterfactual: Without the weighted-hierarchy gridding and datum harmonization, merging
+  heterogeneous data sets of vastly different resolutions, coordinate systems, and
+  vertical references would produce discontinuities and anomalous values at data-set
+  boundaries, degrading the model's utility for tsunami forecasting and ocean circulation
+  modeling.
 enabling_conditions:
-- Safe Software's Feature Manipulation Engine (FME) available for datum transformation across heterogeneous
-  source formats
-- ArcGIS environment for manual visual quality assessment and editing of harmonized shape files and rasters
-- MB-System's mbgrid tool supporting weighted spline-tension interpolation of xyz data
-- GSHHS and ADD Antarctica coastline data sets available for shoreline clipping to eliminate land-sea
-  boundary artifacts
-- Existence of high-quality regional data sets (Antarctica RAMP, BEDMAP, Greenland NSIDC) to anchor the
-  top of the weight hierarchy
+- Safe Software's Feature Manipulation Engine (FME) available for datum transformation
+  across heterogeneous source formats
+- ArcGIS environment for manual visual quality assessment and editing of harmonized
+  shape files and rasters
+- MB-System's mbgrid tool supporting weighted spline-tension interpolation of xyz
+  data
+- GSHHS and ADD Antarctica coastline data sets available for shoreline clipping to
+  eliminate land-sea boundary artifacts
+- Existence of high-quality regional data sets (Antarctica RAMP, BEDMAP, Greenland
+  NSIDC) to anchor the top of the weight hierarchy
 problem_structure:
-  objects: Dozens of heterogeneous regional and global data sets spanning bathymetry, topography, shoreline,
-    and bedrock elevation, each defined on its own grid with different spatial resolutions, horizontal
-    datums (WGS 84 geographic or polar stereographic), and vertical references (sea level or local lake
-    levels).
-  unknown: A single seamless global elevation/bathymetry map at 1 arc-minute resolution covering −90°
-    to +90° latitude and −180° to +180° longitude, in both Ice Surface and Bedrock versions.
-  constraints: Each source data set carries its own coordinate system, vertical datum, and quality profile;
-    some contain anomalous values (e.g., >1000 m depths in shallow coastal waters, positive bathymetric
-    values in fjords); no single source provides complete global coverage at the target resolution.
-  objective: Produce a globally consistent, artifact-free 1 arc-minute digital elevation model where the
-    highest-quality available measurement dominates each grid cell and no discontinuities appear at data-set
-    boundaries.
-  regime: Global scale at 1 arc-minute resolution (~1.85 km at the equator), integrating data of vastly
-    different native resolutions from point soundings to satellite altimetry to multibeam swath grids.
-  invariants: The WGS 84 horizontal datum and sea-level vertical datum are enforced as the common reference
-    frame; the weight hierarchy ordering (regional high-quality > global) is preserved so that better
-    measurements always dominate over lower-priority sources in the final grid.
+  objects: Dozens of heterogeneous regional and global data sets spanning bathymetry,
+    topography, shoreline, and bedrock elevation, each defined on its own grid with
+    different spatial resolutions, horizontal datums (WGS 84 geographic or polar stereographic),
+    and vertical references (sea level or local lake levels).
+  unknown: A single seamless global elevation/bathymetry map at 1 arc-minute resolution
+    covering −90° to +90° latitude and −180° to +180° longitude, in both Ice Surface
+    and Bedrock versions.
+  constraints: Each source data set carries its own coordinate system, vertical datum,
+    and quality profile; some contain anomalous values (e.g., >1000 m depths in shallow
+    coastal waters, positive bathymetric values in fjords); no single source provides
+    complete global coverage at the target resolution.
+  objective: Produce a globally consistent, artifact-free 1 arc-minute digital elevation
+    model where the highest-quality available measurement dominates each grid cell
+    and no discontinuities appear at data-set boundaries.
+  regime: Global scale at 1 arc-minute resolution (~1.85 km at the equator), integrating
+    data of vastly different native resolutions from point soundings to satellite
+    altimetry to multibeam swath grids.
+  invariants: The WGS 84 horizontal datum and sea-level vertical datum are enforced
+    as the common reference frame; the weight hierarchy ordering (regional high-quality
+    > global) is preserved so that better measurements always dominate over lower-priority
+    sources in the final grid.
 failed_attempts:
-- approach: Direct tiling or averaging of heterogeneous data sets without datum harmonization or weighted
-    hierarchy
+- approach: Direct tiling or averaging of heterogeneous data sets without datum harmonization
+    or weighted hierarchy
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Each source used different horizontal datums and vertical references, so without correcting
-    offsets such as the Caspian Sea's 28 m lake-level shift, data sets would not align spatially or vertically,
-    creating artificial discontinuities at their boundaries.
+  why_it_failed: Each source used different horizontal datums and vertical references,
+    so without correcting offsets such as the Caspian Sea's 28 m lake-level shift,
+    data sets would not align spatially or vertically, creating artificial discontinuities
+    at their boundaries.
   span: s:018
-- approach: Uncritical inclusion of all available data sets without quality assessment and manual editing
+- approach: Uncritical inclusion of all available data sets without quality assessment
+    and manual editing
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Source grids contained anomalous values—such as depths exceeding 1000 meters in shallow
-    coastal waters north of Vancouver Island and positive bathymetric values in Iceland's fjords—which
-    would propagate errors into the final product if not identified and corrected.
+  why_it_failed: Source grids contained anomalous values—such as depths exceeding
+    1000 meters in shallow coastal waters north of Vancouver Island and positive bathymetric
+    values in Iceland's fjords—which would propagate errors into the final product
+    if not identified and corrected.
   span: s:014
 operator_interface:
   requires:
-  - Multiple heterogeneous data sources covering overlapping or adjacent regions of a common domain
-  - Each source assignable to a common horizontal and vertical reference frame (or correctable to one)
+  - Multiple heterogeneous data sources covering overlapping or adjacent regions of
+    a common domain
+  - Each source assignable to a common horizontal and vertical reference frame (or
+    correctable to one)
   - A quality hierarchy or trust ordering among sources for each grid cell
-  - A gridding engine supporting weighted spline-tension interpolation over scattered xyz data
+  - A gridding engine supporting weighted spline-tension interpolation over scattered
+    xyz data
   produces:
-  - A seamless, globally complete single-resolution grid with no boundary discontinuities between source
-    regions
-  - Guaranteed dominance of highest-quality source values at each cell where sources overlap
+  - A seamless, globally complete single-resolution grid with no boundary discontinuities
+    between source regions
+  - Guaranteed dominance of highest-quality source values at each cell where sources
+    overlap
   - Both surface and sub-surface (bedrock) representations from the same pipeline
   conflicts_with:
-  - Sources whose vertical datums cannot be corrected to the common reference (unresolvable offset)
-  - Regions where all contributing sources are low-weight global estimates (no high-quality regional data
-    to anchor accuracy)
+  - Sources whose vertical datums cannot be corrected to the common reference (unresolvable
+    offset)
+  - Regions where all contributing sources are low-weight global estimates (no high-quality
+    regional data to anchor accuracy)
   - Domains requiring sub-grid-cell resolution finer than the target grid spacing
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Merge N heterogeneous, partially overlapping data sources of varying quality and resolution
-    into a single seamless grid by harmonizing all sources to a common reference frame, assigning a strict
-    quality-based weight hierarchy, and applying weighted spline-tension interpolation over tiled sub-regions.
+  abstract_form: 'Merge N heterogeneous, partially overlapping data sources of varying
+    quality and resolution into a single seamless grid by harmonizing all sources
+    to a common reference frame, assigning a strict quality-based weight hierarchy,
+    and applying weighted spline-tension interpolation over tiled sub-regions.
 
     '
-  before_state: 'A collection of M data sources, each defined over a sub-domain of the target region,
-    with mutually incompatible coordinate systems, vertical references, spatial resolutions, and data
-    quality levels; some sources contain anomalous values at domain boundaries or in regions of expected
-    sign.
+  before_state: 'A collection of M data sources, each defined over a sub-domain of
+    the target region, with mutually incompatible coordinate systems, vertical references,
+    spatial resolutions, and data quality levels; some sources contain anomalous values
+    at domain boundaries or in regions of expected sign.
 
     '
-  obstacle: 'Direct tiling or unweighted averaging of heterogeneous sources produces discontinuities at
-    source boundaries, propagates anomalous values from low-quality sources, and fails to resolve vertical
-    datum offsets—yielding a spatially and vertically incoherent composite.
+  obstacle: 'Direct tiling or unweighted averaging of heterogeneous sources produces
+    discontinuities at source boundaries, propagates anomalous values from low-quality
+    sources, and fails to resolve vertical datum offsets—yielding a spatially and
+    vertically incoherent composite.
 
     '
-  transformation: '(1) Map all sources to a common horizontal and vertical datum via deterministic coordinate
-    transforms. (2) Manually inspect and edit anomalous values identified through visual overlay. (3)
-    Clip sources at physical boundaries (e.g., coastline) to remove cross-boundary artifacts. (4) Assign
-    each source a relative weight in a strict hierarchy (highest weight to highest-quality source). (5)
-    Apply weighted spline-tension gridding over tiled sub-regions, where each grid cell''s value is the
-    weight-normalized sum of all contributing source values, ensuring the highest-weight source dominates.
-    (6) Incorporate a pre-surface to enforce interpolation into boundary zones where raw data is absent
-    or erroneous.
+  transformation: '(1) Map all sources to a common horizontal and vertical datum via
+    deterministic coordinate transforms. (2) Manually inspect and edit anomalous values
+    identified through visual overlay. (3) Clip sources at physical boundaries (e.g.,
+    coastline) to remove cross-boundary artifacts. (4) Assign each source a relative
+    weight in a strict hierarchy (highest weight to highest-quality source). (5) Apply
+    weighted spline-tension gridding over tiled sub-regions, where each grid cell''s
+    value is the weight-normalized sum of all contributing source values, ensuring
+    the highest-weight source dominates. (6) Incorporate a pre-surface to enforce
+    interpolation into boundary zones where raw data is absent or erroneous.
 
     '
-  invariant_exploited: 'The quality hierarchy guarantees that at any grid cell, the output value converges
-    to the highest-quality source''s measurement in the limit of dominant weight, exploiting the linearity
-    of weighted averaging to enforce source precedence without hard exclusion of lower-quality data.
+  invariant_exploited: 'The quality hierarchy guarantees that at any grid cell, the
+    output value converges to the highest-quality source''s measurement in the limit
+    of dominant weight, exploiting the linearity of weighted averaging to enforce
+    source precedence without hard exclusion of lower-quality data.
 
     '
-  cost_paid: 'Manual quality assessment and editing of each source data set; computational cost of tiled
-    gridding across 16 regional tiles; residual accuracy bounded by the lowest-quality source in data-sparse
-    regions; spline tension parameter requires tuning to balance smoothness against data fidelity.
+  cost_paid: 'Manual quality assessment and editing of each source data set; computational
+    cost of tiled gridding across 16 regional tiles; residual accuracy bounded by
+    the lowest-quality source in data-sparse regions; spline tension parameter requires
+    tuning to balance smoothness against data fidelity.
 
     '
   preconditions:
-  - All source data sets must be correctable to a single common horizontal and vertical reference frame
-  - A quality ranking among sources must be definable (even if approximate) for each sub-region
-  - Source data must be available in a format convertible to scattered xyz points for gridding
-  - The target grid resolution must be coarser than or equal to the finest source resolution to avoid
-    aliasing
+  - All source data sets must be correctable to a single common horizontal and vertical
+    reference frame
+  - A quality ranking among sources must be definable (even if approximate) for each
+    sub-region
+  - Source data must be available in a format convertible to scattered xyz points
+    for gridding
+  - The target grid resolution must be coarser than or equal to the finest source
+    resolution to avoid aliasing
   failure_modes:
-  - A source with an unresolvable datum offset introduces a systematic bias that propagates into all overlapping
-    cells
-  - In regions where only low-weight global sources exist, the output inherits their full error with no
-    high-quality anchor to correct it
-  - Manual editing of anomalous values is subjective and non-reproducible without documented edit logs
-  - Spline tension that is too tight overfits noisy sources; too loose oversmooths genuine high-frequency
-    signal
+  - A source with an unresolvable datum offset introduces a systematic bias that propagates
+    into all overlapping cells
+  - In regions where only low-weight global sources exist, the output inherits their
+    full error with no high-quality anchor to correct it
+  - Manual editing of anomalous values is subjective and non-reproducible without
+    documented edit logs
+  - Spline tension that is too tight overfits noisy sources; too loose oversmooths
+    genuine high-frequency signal
 sources:
 - id: W2883478268
   title: 'ETOPO1 arc-minute global relief model : procedures, data sources and analysis'
@@ -180,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

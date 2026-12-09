@@ -12,114 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 804fd4217b7b36020280b7bca05646eeaac6c7ff7d0e2d54dd218bb273b2c8d9
-one_sentence_insight: The de Bruijn-Newman constant Λ is non-negative, meaning the Riemann Hypothesis
-  is "barely" true if true at all.
-the_trick: Assume Λ < 0 for contradiction, then show the zeroes of H_t must relax into a rigid local equilibrium
-  resembling an arithmetic progression for Λ < t ≤ 0. This rigid structure forces pair-correlation statistics
-  that contradict Montgomery's known estimates for the Riemann zeta function zeroes, yielding the contradiction.
-counterfactual: Without the local-equilibrium relaxation mechanism, one is left with only pairwise repulsion
-  bounds, which cannot be sharpened unconditionally to force Λ ≥ 0. The proof would stall because known
-  upper bounds on narrow gaps between zeta zeroes are insufficient to generate the infinite sequence of
-  high-quality Lehmer pairs needed.
+one_sentence_insight: The de Bruijn-Newman constant Λ is non-negative, meaning the
+  Riemann Hypothesis is "barely" true if true at all.
+the_trick: Assume Λ < 0 for contradiction, then show the zeroes of H_t must relax
+  into a rigid local equilibrium resembling an arithmetic progression for Λ < t ≤
+  0. This rigid structure forces pair-correlation statistics that contradict Montgomery's
+  known estimates for the Riemann zeta function zeroes, yielding the contradiction.
+counterfactual: Without the local-equilibrium relaxation mechanism, one is left with
+  only pairwise repulsion bounds, which cannot be sharpened unconditionally to force
+  Λ ≥ 0. The proof would stall because known upper bounds on narrow gaps between zeta
+  zeroes are insufficient to generate the infinite sequence of high-quality Lehmer
+  pairs needed.
 enabling_conditions:
-- The backwards heat equation dynamics give a well-defined ODE system for real zeroes with repulsive 1/r
-  interactions.
-- A Hamiltonian energy E(t) exists that is monotone non-increasing, enabling a gradient-flow analysis
-  of zero relaxation.
-- Montgomery's pair-correlation estimates for zeta zeroes are known unconditionally and provide the statistical
-  contradiction.
-- The saddle-point method yields precise asymptotics for H_t(z) in the critical region Λ < t ≤ 0.
+- The backwards heat equation dynamics give a well-defined ODE system for real zeroes
+  with repulsive 1/r interactions.
+- A Hamiltonian energy E(t) exists that is monotone non-increasing, enabling a gradient-flow
+  analysis of zero relaxation.
+- Montgomery's pair-correlation estimates for zeta zeroes are known unconditionally
+  and provide the statistical contradiction.
+- The saddle-point method yields precise asymptotics for H_t(z) in the critical region
+  Λ < t ≤ 0.
 problem_structure:
-  objects: Entire function H_t derived from the Riemann xi function, its real zeroes x_j(t) evolving under
-    a backwards heat equation, a 1D Coulomb-gas particle system with logarithmic interaction energy, and
-    the Riemann zeta function's pair-correlation statistics.
-  unknown: The sharp lower bound on the de Bruijn-Newman constant Λ, specifically whether Λ ≥ 0.
-  constraints: Zeroes of H_0 are real if and only if RH holds (Λ ≤ 0). The zero dynamics obey a specific
-    ODE with inverse-distance repulsion. The energy E(t) is monotone non-increasing. The analysis is restricted
-    to the regime where the imaginary part y is comparable to log x for saddle-point validity.
-  objective: Prove Λ ≥ 0 unconditionally, i.e., that RH is "barely" true if true at all.
-  regime: The critical window Λ < t ≤ 0 where zeroes transition from complex to real; asymptotic regime
-    requiring y ~ log x for saddle-point control.
-  invariants: The Hamiltonian H(t) = sum_{j<k} 1/(x_j - x_k)^2 is stationary at equilibrium. The energy
-    E(t) is monotone non-increasing in time. The total number of zeroes is conserved. Arithmetic-progression
-    configurations are equilibrium states of the zero-dynamics ODE.
+  objects: Entire function H_t derived from the Riemann xi function, its real zeroes
+    x_j(t) evolving under a backwards heat equation, a 1D Coulomb-gas particle system
+    with logarithmic interaction energy, and the Riemann zeta function's pair-correlation
+    statistics.
+  unknown: The sharp lower bound on the de Bruijn-Newman constant Λ, specifically
+    whether Λ ≥ 0.
+  constraints: Zeroes of H_0 are real if and only if RH holds (Λ ≤ 0). The zero dynamics
+    obey a specific ODE with inverse-distance repulsion. The energy E(t) is monotone
+    non-increasing. The analysis is restricted to the regime where the imaginary part
+    y is comparable to log x for saddle-point validity.
+  objective: Prove Λ ≥ 0 unconditionally, i.e., that RH is "barely" true if true at
+    all.
+  regime: The critical window Λ < t ≤ 0 where zeroes transition from complex to real;
+    asymptotic regime requiring y ~ log x for saddle-point control.
+  invariants: The Hamiltonian H(t) = sum_{j<k} 1/(x_j - x_k)^2 is stationary at equilibrium.
+    The energy E(t) is monotone non-increasing in time. The total number of zeroes
+    is conserved. Arithmetic-progression configurations are equilibrium states of
+    the zero-dynamics ODE.
 failed_attempts:
 - approach: Repulsion phenomenon via Lehmer pairs (Csordas, Smith, Varga)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This approach relied on adjacent zeroes of H_0 being repelled apart, using Lehmer pairs
-    (unusually close zero pairs) to derive lower bounds on Λ. Settling the conjecture would require an
-    infinite sequence of Lehmer pairs of arbitrarily high quality, which is possible under the GUE hypothesis
-    but fails unconditionally because known upper bounds on narrow gaps between zeta zeroes are insufficient
+  why_it_failed: This approach relied on adjacent zeroes of H_0 being repelled apart,
+    using Lehmer pairs (unusually close zero pairs) to derive lower bounds on Λ. Settling
+    the conjecture would require an infinite sequence of Lehmer pairs of arbitrarily
+    high quality, which is possible under the GUE hypothesis but fails unconditionally
+    because known upper bounds on narrow gaps between zeta zeroes are insufficient
     to guarantee such pairs exist at the needed quality.
   span: s:008
 operator_interface:
   requires:
-  - A one-parameter family of entire functions whose zeros evolve under a backwards heat-type PDE
-  - A known statistical distribution (pair correlation) of the zeros at the terminal parameter value
+  - A one-parameter family of entire functions whose zeros evolve under a backwards
+    heat-type PDE
+  - A known statistical distribution (pair correlation) of the zeros at the terminal
+    parameter value
   - A finite critical parameter below which zeros cease to be all real
   - A repulsion mechanism giving an ODE system for zero trajectories
   produces:
-  - A sharp lower bound on the critical parameter via contradiction with known zero statistics
-  - A local-equilibrium rigidity result forcing zeros into arithmetic-progression structure
-  - A monotone energy functional certifying gradient-flow convergence of the zero system
+  - A sharp lower bound on the critical parameter via contradiction with known zero
+    statistics
+  - A local-equilibrium rigidity result forcing zeros into arithmetic-progression
+    structure
+  - A monotone energy functional certifying gradient-flow convergence of the zero
+    system
   conflicts_with:
-  - Regions where the saddle-point approximation breaks down (imaginary part much smaller than log of
-    real part)
-  - Parameter ranges where zeros are complex, invalidating the real-line particle dynamics description
+  - Regions where the saddle-point approximation breaks down (imaginary part much
+    smaller than log of real part)
+  - Parameter ranges where zeros are complex, invalidating the real-line particle
+    dynamics description
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Assume a critical parameter is negative for contradiction; show that a repulsive particle
-    system driven by a backwards heat flow must relax to a rigid local-equilibrium configuration whose
-    statistical signature contradicts known boundary statistics, thereby forcing the critical parameter
-    to be non-negative.
+  abstract_form: 'Assume a critical parameter is negative for contradiction; show
+    that a repulsive particle system driven by a backwards heat flow must relax to
+    a rigid local-equilibrium configuration whose statistical signature contradicts
+    known boundary statistics, thereby forcing the critical parameter to be non-negative.
 
     '
-  before_state: 'A one-parameter family of entire functions with zeros evolving under a repulsive ODE
-    system, where the critical parameter (below which zeros become complex) is conjectured to be non-negative
-    but only weak lower bounds are known.
+  before_state: 'A one-parameter family of entire functions with zeros evolving under
+    a repulsive ODE system, where the critical parameter (below which zeros become
+    complex) is conjectured to be non-negative but only weak lower bounds are known.
 
     '
-  obstacle: 'Pairwise repulsion forces alone are insufficient to derive a sharp bound on the critical
-    parameter; controlling the collective behavior of the particle system in the critical range requires
-    a mechanism stronger than two-body interaction estimates, and known gap statistics are too weak to
-    produce the needed infinite sequence of extremal configurations.
+  obstacle: 'Pairwise repulsion forces alone are insufficient to derive a sharp bound
+    on the critical parameter; controlling the collective behavior of the particle
+    system in the critical range requires a mechanism stronger than two-body interaction
+    estimates, and known gap statistics are too weak to produce the needed infinite
+    sequence of extremal configurations.
 
     '
-  transformation: 'Define a Hamiltonian energy as the sum of inverse-square pairwise interactions; establish
-    its monotone non-increase under the flow (gradient-flow structure); derive a local-equilibrium rigidity
-    theorem showing that in the critical parameter range the particles must arrange into an approximate
-    arithmetic progression; then show this rigid structure is incompatible with known pair-correlation
-    statistics at the boundary, yielding a contradiction.
+  transformation: 'Define a Hamiltonian energy as the sum of inverse-square pairwise
+    interactions; establish its monotone non-increase under the flow (gradient-flow
+    structure); derive a local-equilibrium rigidity theorem showing that in the critical
+    parameter range the particles must arrange into an approximate arithmetic progression;
+    then show this rigid structure is incompatible with known pair-correlation statistics
+    at the boundary, yielding a contradiction.
 
     '
-  invariant_exploited: 'The monotonicity of the interaction energy under the gradient flow, combined with
-    the symmetry of the repulsion kernel (1/r² pairwise force) which makes equally-spaced configurations
-    the unique local equilibrium, and the known statistical repulsion (pair correlation) of the boundary
-    zeros which forbids such rigid structure.
+  invariant_exploited: 'The monotonicity of the interaction energy under the gradient
+    flow, combined with the symmetry of the repulsion kernel (1/r² pairwise force)
+    which makes equally-spaced configurations the unique local equilibrium, and the
+    known statistical repulsion (pair correlation) of the boundary zeros which forbids
+    such rigid structure.
 
     '
-  cost_paid: 'The proof is conditional on the Riemann Hypothesis being true (the contradiction argument
-    assumes Λ < 0 implies all zeros are real); the saddle-point analysis requires the imaginary part of
-    the spectral parameter to be comparable to the logarithm of the real part, limiting the region of
-    validity; the argument is non-constructive (it proves Λ ≥ 0 without computing Λ exactly).
+  cost_paid: 'The proof is conditional on the Riemann Hypothesis being true (the contradiction
+    argument assumes Λ < 0 implies all zeros are real); the saddle-point analysis
+    requires the imaginary part of the spectral parameter to be comparable to the
+    logarithm of the real part, limiting the region of validity; the argument is non-constructive
+    (it proves Λ ≥ 0 without computing Λ exactly).
 
     '
   preconditions:
   - A one-parameter deformation of the function family via a backwards heat equation
-  - Zeros of the function at the terminal parameter are all real (or assumed real for contradiction)
-  - A known pair-correlation or statistical distribution for zeros at the boundary parameter
+  - Zeros of the function at the terminal parameter are all real (or assumed real
+    for contradiction)
+  - A known pair-correlation or statistical distribution for zeros at the boundary
+    parameter
   - A repulsion mechanism yielding a closed ODE system for zero trajectories
   - A monotone energy functional for the particle system
   failure_modes:
-  - If the pair-correlation statistics at the boundary were consistent with arithmetic-progression rigidity,
-    the contradiction would fail
-  - If the repulsion force were weaker (e.g., logarithmic rather than inverse-distance), the relaxation
-    to local equilibrium might not occur within the critical parameter range
-  - If zeros become complex in the critical range, the real-line particle dynamics and the energy monotonicity
-    argument break down
-  - If the saddle-point approximation is applied outside its valid regime (imaginary part too small relative
-    to real part), the density-of-zeros formula becomes unreliable
+  - If the pair-correlation statistics at the boundary were consistent with arithmetic-progression
+    rigidity, the contradiction would fail
+  - If the repulsion force were weaker (e.g., logarithmic rather than inverse-distance),
+    the relaxation to local equilibrium might not occur within the critical parameter
+    range
+  - If zeros become complex in the critical range, the real-line particle dynamics
+    and the energy monotonicity argument break down
+  - If the saddle-point approximation is applied outside its valid regime (imaginary
+    part too small relative to real part), the density-of-zeros formula becomes unreliable
 sources:
 - id: ARXIV-1801.05914
   title: The De Bruijn-Newman constant is non-negative
@@ -156,6 +178,7 @@ provenance:
     role: eng-11
     exec_on: eng-17
     box: BoxE
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

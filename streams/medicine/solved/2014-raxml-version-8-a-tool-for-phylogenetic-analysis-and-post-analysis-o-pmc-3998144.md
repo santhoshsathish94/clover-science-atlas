@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3998144
 kind: solved_problem
-title: 'RAxML version 8: a tool for phylogenetic analysis and post-analysis of large phylogenies'
+title: 'RAxML version 8: a tool for phylogenetic analysis and post-analysis of large
+  phylogenies'
 year: 2014
 streams:
 - medicine
@@ -12,142 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 77a3cc538c341c303adb3cd1e34f2faf3b19509adc80d50411e3b3f32c82ebe8
-one_sentence_insight: RAxML version 8 makes maximum likelihood phylogenetic analysis tractable at scale
-  by fusing CPU vector intrinsics, hybrid parallelization, and memory compression into a single pipeline.
-the_trick: The software hand-inserts x86 vector intrinsics (SSE3, AVX, AVX2) so that the CPU processes
-  multiple alignment sites simultaneously inside 256-bit registers, cutting per-site likelihood scoring
-  time dramatically. It then layers a two-tier parallelization strategy—fine-grain PThreads for within-node
-  likelihood evaluation and coarse-grain MPI for across-node independent tree searches—while a dedicated
-  memory-reduction scheme compresses data structures proportional to missing-data content, unlocking analyses
-  of alignments with tens of thousands of taxa.
-counterfactual: Without vector intrinsics and parallelization, the unvectorized baseline required 111.5
-  seconds for a single-gene task where the AVX version finished in 66.22 seconds, and memory ceilings
-  would have prevented processing of large phylogenomic datasets entirely. Next-generation sequencing
-  volumes would remain computationally intractable for rigorous maximum likelihood tree search.
+one_sentence_insight: RAxML version 8 makes maximum likelihood phylogenetic analysis
+  tractable at scale by fusing CPU vector intrinsics, hybrid parallelization, and
+  memory compression into a single pipeline.
+the_trick: The software hand-inserts x86 vector intrinsics (SSE3, AVX, AVX2) so that
+  the CPU processes multiple alignment sites simultaneously inside 256-bit registers,
+  cutting per-site likelihood scoring time dramatically. It then layers a two-tier
+  parallelization strategy—fine-grain PThreads for within-node likelihood evaluation
+  and coarse-grain MPI for across-node independent tree searches—while a dedicated
+  memory-reduction scheme compresses data structures proportional to missing-data
+  content, unlocking analyses of alignments with tens of thousands of taxa.
+counterfactual: Without vector intrinsics and parallelization, the unvectorized baseline
+  required 111.5 seconds for a single-gene task where the AVX version finished in
+  66.22 seconds, and memory ceilings would have prevented processing of large phylogenomic
+  datasets entirely. Next-generation sequencing volumes would remain computationally
+  intractable for rigorous maximum likelihood tree search.
 enabling_conditions:
-- x86 CPU hardware supporting SSE3, AVX, or AVX2 instruction sets with fused multiply-add capability
-- Multi-core or multi-node compute environment (PThreads for shared-memory, MPI for distributed-memory)
-- Alignments with significant missing-data fractions where memory-reduction techniques yield proportional
-  savings
-- Availability of post-analysis algorithms (rogue taxon detection, Tree Certainty, Internode Certainty)
-  integrated into the same pipeline
+- x86 CPU hardware supporting SSE3, AVX, or AVX2 instruction sets with fused multiply-add
+  capability
+- Multi-core or multi-node compute environment (PThreads for shared-memory, MPI for
+  distributed-memory)
+- Alignments with significant missing-data fractions where memory-reduction techniques
+  yield proportional savings
+- Availability of post-analysis algorithms (rogue taxon detection, Tree Certainty,
+  Internode Certainty) integrated into the same pipeline
 problem_structure:
-  objects: Multiple sequence alignments (DNA, protein, binary, multi-state morphological, RNA secondary
-    structure) represented as site-by-taxon character matrices, and phylogenetic trees (topologies with
-    branch lengths) mapping evolutionary relationships among taxa.
-  unknown: The maximum likelihood tree topology and branch lengths that best explain the observed alignment
-    under a given substitution model, plus statistical support measures (bootstrap, RELL, SH-like) for
-    each internode.
-  constraints: Substitution model parameters (e.g., GTR+GAMMA) are fixed during tree search; tree topologies
-    must be valid bifurcating (or multifurcating) graphs; missing data entries impose structural sparsity;
-    memory footprint must scale with observed data, not total possible data.
-  objective: Maximize the likelihood of the alignment given the tree topology, branch lengths, and substitution
-    model, while keeping wall-clock time and memory usage within feasible bounds for datasets ranging
-    from hundreds to tens of thousands of taxa.
-  regime: Large-N phylogenomic regime where the number of taxa and alignment sites both grow, driven by
-    next-generation sequencing output; the bottleneck is superlinear scaling of likelihood evaluation
-    per tree search iteration.
-  invariants: The likelihood score for a given (tree, alignment, model) triple is deterministic and invariant
-    to the parallelization or vectorization strategy used to compute it; the optimal topology is independent
-    of the search heuristic's hardware implementation.
+  objects: Multiple sequence alignments (DNA, protein, binary, multi-state morphological,
+    RNA secondary structure) represented as site-by-taxon character matrices, and
+    phylogenetic trees (topologies with branch lengths) mapping evolutionary relationships
+    among taxa.
+  unknown: The maximum likelihood tree topology and branch lengths that best explain
+    the observed alignment under a given substitution model, plus statistical support
+    measures (bootstrap, RELL, SH-like) for each internode.
+  constraints: Substitution model parameters (e.g., GTR+GAMMA) are fixed during tree
+    search; tree topologies must be valid bifurcating (or multifurcating) graphs;
+    missing data entries impose structural sparsity; memory footprint must scale with
+    observed data, not total possible data.
+  objective: Maximize the likelihood of the alignment given the tree topology, branch
+    lengths, and substitution model, while keeping wall-clock time and memory usage
+    within feasible bounds for datasets ranging from hundreds to tens of thousands
+    of taxa.
+  regime: Large-N phylogenomic regime where the number of taxa and alignment sites
+    both grow, driven by next-generation sequencing output; the bottleneck is superlinear
+    scaling of likelihood evaluation per tree search iteration.
+  invariants: The likelihood score for a given (tree, alignment, model) triple is
+    deterministic and invariant to the parallelization or vectorization strategy used
+    to compute it; the optimal topology is independent of the search heuristic's hardware
+    implementation.
 failed_attempts:
 - approach: Unvectorized scalar likelihood computation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The unvectorized version processed one alignment site per CPU cycle, requiring 111.5
-    seconds for a single-gene DNA alignment where the AVX-vectorized version completed in 66.22 seconds,
-    making it unable to keep pace with the unprecedented data growth from next-generation sequencing.
+  why_it_failed: The unvectorized version processed one alignment site per CPU cycle,
+    requiring 111.5 seconds for a single-gene DNA alignment where the AVX-vectorized
+    version completed in 66.22 seconds, making it unable to keep pace with the unprecedented
+    data growth from next-generation sequencing.
   span: s:016
 - approach: Standard memory allocation without missing-data compression
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without memory-reduction techniques that scale proportionally to missing data, RAM requirements
-    for large phylogenomic alignments with significant missing entries hit a hard ceiling, preventing
-    analysis of huge phylogenies containing tens of thousands of taxa.
+  why_it_failed: Without memory-reduction techniques that scale proportionally to
+    missing data, RAM requirements for large phylogenomic alignments with significant
+    missing entries hit a hard ceiling, preventing analysis of huge phylogenies containing
+    tens of thousands of taxa.
   span: s:018
 - approach: Manual or unoptimized post-analysis of large bootstrap tree sets
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Researchers lacked integrated fast methods to process sets of trees from bootstrap replicates,
-    leaving them to manually inspect or inefficiently handle huge trees that could not be verified by
-    eye, with no automated rogue taxon detection or internode certainty computation.
+  why_it_failed: Researchers lacked integrated fast methods to process sets of trees
+    from bootstrap replicates, leaving them to manually inspect or inefficiently handle
+    huge trees that could not be verified by eye, with no automated rogue taxon detection
+    or internode certainty computation.
   span: s:014
 operator_interface:
   requires:
-  - Input decomposable into independent scoring units that can be batched into fixed-width SIMD lanes
-  - Scoring kernel is dominated by repetitive, data-parallel arithmetic amenable to vectorization
+  - Input decomposable into independent scoring units that can be batched into fixed-width
+    SIMD lanes
+  - Scoring kernel is dominated by repetitive, data-parallel arithmetic amenable to
+    vectorization
   - Target hardware exposes vector intrinsic instruction sets (SSE3, AVX, or AVX2)
   - Input exhibits exploitable sparsity or missing-data structure for memory compression
-  - Workload admits decomposition into fine-grain (intra-node thread) and coarse-grain (inter-node process)
-    parallelism
+  - Workload admits decomposition into fine-grain (intra-node thread) and coarse-grain
+    (inter-node process) parallelism
   produces:
-  - Reduced wall-clock time for exhaustive scoring via SIMD lane packing (measured ~1.7× speedup on tested
-    kernel)
-  - Memory footprint that scales with observed data density rather than worst-case allocation
-  - Approximate support/confidence measures computed via rapid resampling shortcuts instead of exhaustive
-    enumeration
+  - Reduced wall-clock time for exhaustive scoring via SIMD lane packing (measured
+    ~1.7× speedup on tested kernel)
+  - Memory footprint that scales with observed data density rather than worst-case
+    allocation
+  - Approximate support/confidence measures computed via rapid resampling shortcuts
+    instead of exhaustive enumeration
   - Automated detection of structurally unstable elements in large output structures
   conflicts_with:
-  - Scoring kernel has low arithmetic intensity or irregular memory access patterns that defeat SIMD batching
-  - Problem scale exceeds single-node or standard-cluster capacity, requiring dedicated exascale decomposition
-  - Exact (non-approximate) resampling distributions are required, as rapid shortcuts introduce approximation
-    error
-  - Output structure is small enough that post-analysis verification is trivially performed by inspection
+  - Scoring kernel has low arithmetic intensity or irregular memory access patterns
+    that defeat SIMD batching
+  - Problem scale exceeds single-node or standard-cluster capacity, requiring dedicated
+    exascale decomposition
+  - Exact (non-approximate) resampling distributions are required, as rapid shortcuts
+    introduce approximation error
+  - Output structure is small enough that post-analysis verification is trivially
+    performed by inspection
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A computationally intensive repetitive scoring problem is made tractable at scale by
-    simultaneously (a) vectorizing the inner scoring loop across fixed-width hardware lanes, (b) decomposing
-    the search across threads and processes at two granularity levels, and (c) compressing memory allocation
-    to track observed data density rather than worst-case bounds.
+  abstract_form: 'A computationally intensive repetitive scoring problem is made tractable
+    at scale by simultaneously (a) vectorizing the inner scoring loop across fixed-width
+    hardware lanes, (b) decomposing the search across threads and processes at two
+    granularity levels, and (c) compressing memory allocation to track observed data
+    density rather than worst-case bounds.
 
     '
-  before_state: 'A scoring/search problem whose cost grows with input size, where each candidate solution
-    requires evaluating a large number of independent scoring units sequentially on scalar hardware, with
-    memory allocated proportionally to worst-case input dimensions.
+  before_state: 'A scoring/search problem whose cost grows with input size, where
+    each candidate solution requires evaluating a large number of independent scoring
+    units sequentially on scalar hardware, with memory allocated proportionally to
+    worst-case input dimensions.
 
     '
-  obstacle: 'The inner scoring kernel is compute-bound and executed identically across many independent
-    units, but scalar execution leaves hardware parallelism unused; simultaneously, memory allocation
-    scales with worst-case input size rather than actual data density, creating a hard capacity ceiling
-    before compute speed is even the binding constraint.
+  obstacle: 'The inner scoring kernel is compute-bound and executed identically across
+    many independent units, but scalar execution leaves hardware parallelism unused;
+    simultaneously, memory allocation scales with worst-case input size rather than
+    actual data density, creating a hard capacity ceiling before compute speed is
+    even the binding constraint.
 
     '
-  transformation: 'Three-layer decomposition: (1) the inner scoring loop is rewritten to process multiple
-    independent units per CPU cycle using fixed-width vector registers (SIMD), exploiting the data-parallel
-    independence of scoring units; (2) the outer search is split into fine-grain parallelism (threads
-    sharing memory on one node) and coarse-grain parallelism (independent processes across nodes); (3)
-    memory structures are compressed to allocate proportionally to observed sparsity/missing-data fraction
-    rather than maximum possible dimensions.
+  transformation: 'Three-layer decomposition: (1) the inner scoring loop is rewritten
+    to process multiple independent units per CPU cycle using fixed-width vector registers
+    (SIMD), exploiting the data-parallel independence of scoring units; (2) the outer
+    search is split into fine-grain parallelism (threads sharing memory on one node)
+    and coarse-grain parallelism (independent processes across nodes); (3) memory
+    structures are compressed to allocate proportionally to observed sparsity/missing-data
+    fraction rather than maximum possible dimensions.
 
     '
-  invariant_exploited: 'Independence of scoring units: each unit''s contribution to the total score is
-    computed without dependency on other units, making them safe to batch into SIMD lanes and distribute
-    across threads/processes without synchronization overhead in the inner loop.
+  invariant_exploited: 'Independence of scoring units: each unit''s contribution to
+    the total score is computed without dependency on other units, making them safe
+    to batch into SIMD lanes and distribute across threads/processes without synchronization
+    overhead in the inner loop.
 
     '
-  cost_paid: 'Hardware-specific code paths must be maintained for each vector instruction set (SSE3, AVX,
-    AVX2); diminishing returns beyond a certain vector width (AVX2 yields <5% over AVX in tested regime);
-    rapid resampling shortcuts introduce approximation error relative to exhaustive enumeration; exascale
-    problems require a separate dedicated solver outside this operator''s scope.
+  cost_paid: 'Hardware-specific code paths must be maintained for each vector instruction
+    set (SSE3, AVX, AVX2); diminishing returns beyond a certain vector width (AVX2
+    yields <5% over AVX in tested regime); rapid resampling shortcuts introduce approximation
+    error relative to exhaustive enumeration; exascale problems require a separate
+    dedicated solver outside this operator''s scope.
 
     '
   preconditions:
   - Scoring units are mutually independent (no intra-batch data dependency)
   - Input can be padded or masked to align with fixed vector register widths
   - Target hardware exposes the required vector intrinsic instruction set
-  - Input exhibits exploitable sparsity or structure that allows memory compression below worst-case bounds
-  - Workload decomposes into both intra-node (thread-level) and inter-node (process-level) parallelism
-    axes
+  - Input exhibits exploitable sparsity or structure that allows memory compression
+    below worst-case bounds
+  - Workload decomposes into both intra-node (thread-level) and inter-node (process-level)
+    parallelism axes
   failure_modes:
-  - Irregular or branch-heavy scoring kernels where SIMD masking overhead exceeds lane-parallelism benefit
-  - Problems whose memory requirements are dominated by dense structures with no compressible sparsity
-  - Scale regimes requiring dedicated exascale decomposition beyond standard cluster parallelism
-  - Applications requiring exact resampling distributions where rapid approximations are insufficient
-  - Vector width saturation where further widening yields negligible speedup (e.g., <5% gain from AVX
-    to AVX2)
+  - Irregular or branch-heavy scoring kernels where SIMD masking overhead exceeds
+    lane-parallelism benefit
+  - Problems whose memory requirements are dominated by dense structures with no compressible
+    sparsity
+  - Scale regimes requiring dedicated exascale decomposition beyond standard cluster
+    parallelism
+  - Applications requiring exact resampling distributions where rapid approximations
+    are insufficient
+  - Vector width saturation where further widening yields negligible speedup (e.g.,
+    <5% gain from AVX to AVX2)
 sources:
 - id: PMC-3998144
-  title: 'RAxML version 8: a tool for phylogenetic analysis and post-analysis of large phylogenies'
+  title: 'RAxML version 8: a tool for phylogenetic analysis and post-analysis of large
+    phylogenies'
   url: https://doi.org/10.1093/bioinformatics/btu033
 solves:
 - P-raxml-version-8-a-tool-for-phylogenetic-analysis-and-pos
@@ -192,6 +223,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

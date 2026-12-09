@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5943714
 kind: solved_problem
-title: Spatial Organization and Molecular Correlation of Tumor-Infiltrating Lymphocytes Using Deep Learning
-  on Pathology Images
+title: Spatial Organization and Molecular Correlation of Tumor-Infiltrating Lymphocytes
+  Using Deep Learning on Pathology Images
 year: 2018
 streams:
 - ai-solved-science
@@ -13,150 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 83960c9c37a4cb44650d0417fa92815505546681cff7a5869c2f1de39066fb29
-one_sentence_insight: A convolutional autoencoder pre-trained on unlabeled tissue patches initializes
-  a CNN that classifies lymphocyte infiltration in H&E slides, producing spatial TIL maps across 13 cancer
-  types without manual staining.
-the_trick: The lymphocyte CNN is initialized from a convolutional autoencoder trained unsupervised on
-  thousands of unlabeled 50×50 μm² patches, which learns to separately encode foreground nuclear features
-  (sparse, high-resolution) and background tissue features (dense, low-resolution). These pre-trained
-  encoder weights are then fine-tuned with a small labeled patch set, allowing the network to leverage
-  abundant unlabeled tissue structure rather than starting from random initialization. A complementary
-  necrosis-segmentation CNN (DeconvNet on larger patches) suppresses false-positive lymphocyte predictions
-  in necrotic regions that mimic lymphoid morphology.
-counterfactual: Without the CAE pre-training step, the CNN achieved significantly lower AUROC on the held-out
-  lung adenocarcinoma test set and would have underperformed the fine-tuned VGG16 baseline by a wider
-  margin than the observed 3.1% advantage. The network would also lack the structured foreground/background
-  feature separation that enables robust classification from limited labeled patches.
+one_sentence_insight: A convolutional autoencoder pre-trained on unlabeled tissue
+  patches initializes a CNN that classifies lymphocyte infiltration in H&E slides,
+  producing spatial TIL maps across 13 cancer types without manual staining.
+the_trick: The lymphocyte CNN is initialized from a convolutional autoencoder trained
+  unsupervised on thousands of unlabeled 50×50 μm² patches, which learns to separately
+  encode foreground nuclear features (sparse, high-resolution) and background tissue
+  features (dense, low-resolution). These pre-trained encoder weights are then fine-tuned
+  with a small labeled patch set, allowing the network to leverage abundant unlabeled
+  tissue structure rather than starting from random initialization. A complementary
+  necrosis-segmentation CNN (DeconvNet on larger patches) suppresses false-positive
+  lymphocyte predictions in necrotic regions that mimic lymphoid morphology.
+counterfactual: Without the CAE pre-training step, the CNN achieved significantly
+  lower AUROC on the held-out lung adenocarcinoma test set and would have underperformed
+  the fine-tuned VGG16 baseline by a wider margin than the observed 3.1% advantage.
+  The network would also lack the structured foreground/background feature separation
+  that enables robust classification from limited labeled patches.
 enabling_conditions:
-- Large archive of digitized H&E whole-slide images (5,455 slides, 13 TCGA tumor types) available for
-  unsupervised pre-training
-- Small but expert-annotated labeled patch set sufficient for fine-tuning after CAE initialization
-- Iterative pathologist feedback loop to correct predictions and improve training labels
-- Complementary necrosis CNN to disambiguate necrotic debris from true lymphocyte clusters
-- Foreground/background variance filter (mean per-channel σ ≥ 18) to discard non-tissue patches before
-  classification
+- Large archive of digitized H&E whole-slide images (5,455 slides, 13 TCGA tumor types)
+  available for unsupervised pre-training
+- Small but expert-annotated labeled patch set sufficient for fine-tuning after CAE
+  initialization
+- Iterative pathologist feedback loop to correct predictions and improve training
+  labels
+- Complementary necrosis CNN to disambiguate necrotic debris from true lymphocyte
+  clusters
+- Foreground/background variance filter (mean per-channel σ ≥ 18) to discard non-tissue
+  patches before classification
 problem_structure:
-  objects: Digitized H&E-stained whole-slide images partitioned into 50×50 μm² patches (100×100 pixels
-    at 20× magnification), each patch a 3-channel RGB array; molecular and clinical covariates per patient
-    from TCGA.
-  unknown: A binary lymphocyte-infiltration label per patch, aggregated into a continuous spatial TIL
-    map per slide, plus a global spatial pattern category (five pathologist-defined classes).
-  constraints: No immunohistochemistry staining available; only standard H&E diagnostic slides. Labeled
-    patches are scarce relative to unlabeled data. Necrotic regions contain nuclei morphologically similar
-    to lymphocytes, creating irreducible false-positive risk at patch scale. Image quality varies across
-    slides; 4.6% of slides fail TIL map generation entirely.
-  objective: Maximize patch-level classification accuracy (AUROC) for lymphocyte infiltration while scaling
-    to thousands of whole-slide images, then correlate derived spatial TIL features with molecular estimates
-    and survival outcomes.
-  regime: Semi-supervised regime with abundant unlabeled patches (thousands of slides) but limited labeled
-    patches; multi-institutional heterogeneous data across 13 tumor types with variable image quality
-    and staining protocols.
-  invariants: TIL presence correlates with favorable prognosis across cancer types (established clinical
-    invariant). Spatial TIL fraction should correlate with molecular immune estimates when both are measured
-    on comparable tissue. The negative control (uveal melanoma) should show no such correlation, validating
-    the pipeline's specificity.
+  objects: Digitized H&E-stained whole-slide images partitioned into 50×50 μm² patches
+    (100×100 pixels at 20× magnification), each patch a 3-channel RGB array; molecular
+    and clinical covariates per patient from TCGA.
+  unknown: A binary lymphocyte-infiltration label per patch, aggregated into a continuous
+    spatial TIL map per slide, plus a global spatial pattern category (five pathologist-defined
+    classes).
+  constraints: No immunohistochemistry staining available; only standard H&E diagnostic
+    slides. Labeled patches are scarce relative to unlabeled data. Necrotic regions
+    contain nuclei morphologically similar to lymphocytes, creating irreducible false-positive
+    risk at patch scale. Image quality varies across slides; 4.6% of slides fail TIL
+    map generation entirely.
+  objective: Maximize patch-level classification accuracy (AUROC) for lymphocyte infiltration
+    while scaling to thousands of whole-slide images, then correlate derived spatial
+    TIL features with molecular estimates and survival outcomes.
+  regime: Semi-supervised regime with abundant unlabeled patches (thousands of slides)
+    but limited labeled patches; multi-institutional heterogeneous data across 13
+    tumor types with variable image quality and staining protocols.
+  invariants: TIL presence correlates with favorable prognosis across cancer types
+    (established clinical invariant). Spatial TIL fraction should correlate with molecular
+    immune estimates when both are measured on comparable tissue. The negative control
+    (uveal melanoma) should show no such correlation, validating the pipeline's specificity.
 failed_attempts:
 - approach: Manual pathologist visual inspection of H&E slides for TIL characterization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Human review of diagnostic tissue is qualitative and prone to both inter- and intra-observer
-    variability, making reproducible quantification of feature-rich phenomena like tumor-associated lymphocytic
-    infiltrates impossible at scale.
+  why_it_failed: Human review of diagnostic tissue is qualitative and prone to both
+    inter- and intra-observer variability, making reproducible quantification of feature-rich
+    phenomena like tumor-associated lymphocytic infiltrates impossible at scale.
   span: s:007
 - approach: Standard CNN trained from scratch on limited labeled patches
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CNNs trained from random initialization on a small labeled patch set fail to learn robust
-    low-level tissue features from the abundant unlabeled image data, resulting in significantly lower
-    classification accuracy compared to semi-supervised initialization strategies.
+  why_it_failed: CNNs trained from random initialization on a small labeled patch
+    set fail to learn robust low-level tissue features from the abundant unlabeled
+    image data, resulting in significantly lower classification accuracy compared
+    to semi-supervised initialization strategies.
   span: s:036
 - approach: Single-scale lymphocyte classifier without necrosis disambiguation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Necrotic regions in tissue contain nuclei with characteristics similar to lymphocyte-infiltrated
-    regions, creating false positives that a single-scale classifier cannot resolve without a complementary
-    segmentation model operating at larger spatial context.
+  why_it_failed: Necrotic regions in tissue contain nuclei with characteristics similar
+    to lymphocyte-infiltrated regions, creating false positives that a single-scale
+    classifier cannot resolve without a complementary segmentation model operating
+    at larger spatial context.
   span: s:037
 operator_interface:
   requires:
   - Large corpus of unlabeled fixed-resolution image patches from the target domain
   - Small labeled subset of patches with ground-truth class annotations
-  - A secondary discriminative signal (e.g., texture variance threshold) to separate foreground from background
-    patches
-  - A confusable class distinguishable by a separate segmentation model operating at a coarser scale
+  - A secondary discriminative signal (e.g., texture variance threshold) to separate
+    foreground from background patches
+  - A confusable class distinguishable by a separate segmentation model operating
+    at a coarser scale
   produces:
-  - Per-patch binary classification scores at fine spatial resolution, yielding a dense spatial map of
-    the target class
+  - Per-patch binary classification scores at fine spatial resolution, yielding a
+    dense spatial map of the target class
   - False-positive-suppressed classification map after auxiliary segmentation masking
-  - Cluster-level and global spatial pattern descriptors suitable for downstream correlation with arbitrary
-    tabular or survival data
+  - Cluster-level and global spatial pattern descriptors suitable for downstream correlation
+    with arbitrary tabular or survival data
   conflicts_with:
-  - Target class cannot be visually distinguished from confusable classes at the operating resolution
-    without a dedicated auxiliary discriminator
-  - Input images lack sufficient resolution or staining contrast for the foreground/background variance
-    filter to separate tissue from non-tissue
+  - Target class cannot be visually distinguished from confusable classes at the operating
+    resolution without a dedicated auxiliary discriminator
+  - Input images lack sufficient resolution or staining contrast for the foreground/background
+    variance filter to separate tissue from non-tissue
   - No meaningful unlabeled in-domain patch corpus exists for unsupervised pre-training
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A semi-supervised convolutional classifier—initialized by unsupervised convolutional
-    autoencoder pre-training on abundant unlabeled patches and fine-tuned on a small labeled subset—is
-    deployed as a sliding-window patch-level predictor to amortize expensive manual annotation into a
-    single forward pass per patch, with a secondary segmentation network suppressing a known confusable
-    class to yield a clean spatial map.
+  abstract_form: 'A semi-supervised convolutional classifier—initialized by unsupervised
+    convolutional autoencoder pre-training on abundant unlabeled patches and fine-tuned
+    on a small labeled subset—is deployed as a sliding-window patch-level predictor
+    to amortize expensive manual annotation into a single forward pass per patch,
+    with a secondary segmentation network suppressing a known confusable class to
+    yield a clean spatial map.
 
     '
-  before_state: 'A large archive of fixed-resolution image patches, mostly unlabeled, with a small labeled
-    subset; a target class whose visual appearance overlaps with at least one confusable class; no scalable
-    automated method exists to produce per-patch labels at whole-archive scale.
+  before_state: 'A large archive of fixed-resolution image patches, mostly unlabeled,
+    with a small labeled subset; a target class whose visual appearance overlaps with
+    at least one confusable class; no scalable automated method exists to produce
+    per-patch labels at whole-archive scale.
 
     '
-  obstacle: 'Supervised training from scratch on a small labeled set converges to a poor local minimum
-    because the network fails to learn robust low-level features from the abundant unlabeled data; additionally,
-    a confusable class creates systematic false positives that a single-scale classifier cannot resolve.
+  obstacle: 'Supervised training from scratch on a small labeled set converges to
+    a poor local minimum because the network fails to learn robust low-level features
+    from the abundant unlabeled data; additionally, a confusable class creates systematic
+    false positives that a single-scale classifier cannot resolve.
 
     '
-  transformation: '(1) Train a convolutional autoencoder on all unlabeled patches to learn a compressed
-    encoder that separates foreground (sparse, high-resolution) from background (dense, low-resolution)
-    feature maps. (2) Initialize a supervised CNN encoder with the CAE weights, append task-specific classification
-    layers, and fine-tune on the labeled subset. (3) Train a separate segmentation CNN at a coarser scale
-    to identify and mask the confusable class. (4) Slide both networks over the full archive with test-time
-    augmentation (multiple augmented views per patch, predictions averaged), then apply the segmentation
-    mask to suppress false positives, producing a per-patch binary spatial map.
+  transformation: '(1) Train a convolutional autoencoder on all unlabeled patches
+    to learn a compressed encoder that separates foreground (sparse, high-resolution)
+    from background (dense, low-resolution) feature maps. (2) Initialize a supervised
+    CNN encoder with the CAE weights, append task-specific classification layers,
+    and fine-tune on the labeled subset. (3) Train a separate segmentation CNN at
+    a coarser scale to identify and mask the confusable class. (4) Slide both networks
+    over the full archive with test-time augmentation (multiple augmented views per
+    patch, predictions averaged), then apply the segmentation mask to suppress false
+    positives, producing a per-patch binary spatial map.
 
     '
-  invariant_exploited: 'The foreground/background structural dichotomy in the image domain is captured
-    by the autoencoder''s sparse-vs-dense encoding split, which provides a data-driven feature initialization
-    that is invariant to the scarcity of labeled examples; the confusable class occupies a distinct spatial
-    scale, enabling scale-separated discrimination.
+  invariant_exploited: 'The foreground/background structural dichotomy in the image
+    domain is captured by the autoencoder''s sparse-vs-dense encoding split, which
+    provides a data-driven feature initialization that is invariant to the scarcity
+    of labeled examples; the confusable class occupies a distinct spatial scale, enabling
+    scale-separated discrimination.
 
     '
-  cost_paid: 'Two separate neural networks must be trained and maintained; the CAE pre-training requires
-    a large unlabeled corpus (thousands of patches); test-time augmentation multiplies inference cost
-    by the augmentation factor (24× in the source); the foreground/background variance threshold is a
-    manually tuned hyperparameter; the method cannot distinguish subtypes within the target class without
-    additional molecular data.
+  cost_paid: 'Two separate neural networks must be trained and maintained; the CAE
+    pre-training requires a large unlabeled corpus (thousands of patches); test-time
+    augmentation multiplies inference cost by the augmentation factor (24× in the
+    source); the foreground/background variance threshold is a manually tuned hyperparameter;
+    the method cannot distinguish subtypes within the target class without additional
+    molecular data.
 
     '
   preconditions:
   - Abundant unlabeled in-domain patches available for unsupervised pre-training
   - A small but representative labeled subset exists for fine-tuning
-  - The confusable class is spatially or texturally distinguishable at a different scale, enabling a dedicated
-    segmentation model
-  - Input images share sufficient resolution and staining contrast for the variance-based foreground filter
-    to operate
+  - The confusable class is spatially or texturally distinguishable at a different
+    scale, enabling a dedicated segmentation model
+  - Input images share sufficient resolution and staining contrast for the variance-based
+    foreground filter to operate
   failure_modes:
-  - Low image quality or staining variability causes the foreground/background variance filter to misclassify
-    patches, leading to failed map generation
-  - The confusable class overlaps with the target class at the same spatial scale, rendering the auxiliary
-    segmentation mask ineffective
-  - The labeled subset is too small or unrepresentative, causing the fine-tuned CNN to overfit despite
-    CAE initialization
-  - The target class lacks a visually discriminable signature (e.g., requires molecular subtyping), making
-    image-only classification fundamentally insufficient
+  - Low image quality or staining variability causes the foreground/background variance
+    filter to misclassify patches, leading to failed map generation
+  - The confusable class overlaps with the target class at the same spatial scale,
+    rendering the auxiliary segmentation mask ineffective
+  - The labeled subset is too small or unrepresentative, causing the fine-tuned CNN
+    to overfit despite CAE initialization
+  - The target class lacks a visually discriminable signature (e.g., requires molecular
+    subtyping), making image-only classification fundamentally insufficient
 sources:
 - id: PMC-5943714
-  title: Spatial Organization and Molecular Correlation of Tumor-Infiltrating Lymphocytes Using Deep Learning
-    on Pathology Images
+  title: Spatial Organization and Molecular Correlation of Tumor-Infiltrating Lymphocytes
+    Using Deep Learning on Pathology Images
   url: https://doi.org/10.1016/j.celrep.2018.03.086
 solves:
 - P-spatial-organization-and-molecular-correlation-of-tumor-
@@ -199,6 +216,7 @@ provenance:
     exec_on: eng-18
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1904.06759
 kind: solved_problem
-title: Relativistic Shapiro delay measurements of an extremely massive millisecond pulsar
+title: Relativistic Shapiro delay measurements of an extremely massive millisecond
+  pulsar
 year: 2019
 streams:
 - physics
@@ -12,137 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e2dca33e88bf45943db7e024ab313a7a2694a4ab264ff033140982f8e51c2c5d
-one_sentence_insight: Targeted observations at orbital conjunction phases unlock the Shapiro delay signal
-  in a nearly edge-on binary pulsar, yielding a pulsar mass of 2.14 solar masses.
-the_trick: The team concentrated telescope time on specific orbital phases near superior conjunction (phase
-  0.15 and 0.25), where the Shapiro delay signal peaks and troughs most sharply, rather than relying on
-  random-phase monitoring. This targeted sampling dramatically improved the signal-to-noise ratio on the
-  delay parameters r and s, which are otherwise buried in timing noise during typical monthly observations.
-counterfactual: Without conjunction-phase-specific observations, the Shapiro delay parameters would remain
-  poorly constrained due to sparse sampling of the signal's most informative regions, degrading the mass
-  measurement precision and leaving equation-of-state constraints ambiguous.
+one_sentence_insight: Targeted observations at orbital conjunction phases unlock the
+  Shapiro delay signal in a nearly edge-on binary pulsar, yielding a pulsar mass of
+  2.14 solar masses.
+the_trick: The team concentrated telescope time on specific orbital phases near superior
+  conjunction (phase 0.15 and 0.25), where the Shapiro delay signal peaks and troughs
+  most sharply, rather than relying on random-phase monitoring. This targeted sampling
+  dramatically improved the signal-to-noise ratio on the delay parameters r and s,
+  which are otherwise buried in timing noise during typical monthly observations.
+counterfactual: Without conjunction-phase-specific observations, the Shapiro delay
+  parameters would remain poorly constrained due to sparse sampling of the signal's
+  most informative regions, degrading the mass measurement precision and leaving equation-of-state
+  constraints ambiguous.
 enabling_conditions:
-- Nearly edge-on orbital inclination (high sin i) producing a strong Shapiro delay signal of order 10
-  microseconds
+- Nearly edge-on orbital inclination (high sin i) producing a strong Shapiro delay
+  signal of order 10 microseconds
 - Nearly circular orbit (e ~ 5e-6) allowing clean ELL1 binary model parameterization
 - Concentrated GBT observing campaigns at superior conjunction phases 0.15 and 0.25
 - Piecewise-constant DMX model that avoids absorbing the Shapiro delay signal
 - 12.5-year NANOGrav timing baseline providing sufficient orbital phase coverage
 problem_structure:
-  objects: A millisecond pulsar in a binary orbit with a white dwarf companion, characterized by pulse
-    time-of-arrival (TOA) measurements, orbital parameters (period, semi-major axis, inclination), and
-    Shapiro delay parameters (range r and shape s).
-  unknown: The pulsar mass m_p, determined by combining the measured Shapiro delay range and shape parameters
-    with the binary mass function.
-  constraints: The binary mass function algebraically links m_p, m_c, P_b, and i. The Shapiro delay signal
-    is only observable near superior conjunction. Interstellar dispersion measure variations can mimic
-    or absorb the delay signal. The orbit is nearly circular, constraining the binary model to ELL1 parameterization.
-  objective: Maximize the precision of the pulsar mass measurement by optimally constraining the Shapiro
-    delay parameters r and s through targeted timing observations and careful noise modeling.
-  regime: Weak-field general relativity in a binary system; the Shapiro delay is a first-order post-Newtonian
-    effect producing microsecond-scale timing residuals over a 4.77-day orbital period.
-  invariants: The binary mass function f = (m_p sin i)^3 / (m_p + m_c)^2 is a conserved quantity determined
-    by observable orbital parameters. The orbital period P_b and projected semi-major axis are stable
-    over the observation baseline.
+  objects: A millisecond pulsar in a binary orbit with a white dwarf companion, characterized
+    by pulse time-of-arrival (TOA) measurements, orbital parameters (period, semi-major
+    axis, inclination), and Shapiro delay parameters (range r and shape s).
+  unknown: The pulsar mass m_p, determined by combining the measured Shapiro delay
+    range and shape parameters with the binary mass function.
+  constraints: The binary mass function algebraically links m_p, m_c, P_b, and i.
+    The Shapiro delay signal is only observable near superior conjunction. Interstellar
+    dispersion measure variations can mimic or absorb the delay signal. The orbit
+    is nearly circular, constraining the binary model to ELL1 parameterization.
+  objective: Maximize the precision of the pulsar mass measurement by optimally constraining
+    the Shapiro delay parameters r and s through targeted timing observations and
+    careful noise modeling.
+  regime: Weak-field general relativity in a binary system; the Shapiro delay is a
+    first-order post-Newtonian effect producing microsecond-scale timing residuals
+    over a 4.77-day orbital period.
+  invariants: The binary mass function f = (m_p sin i)^3 / (m_p + m_c)^2 is a conserved
+    quantity determined by observable orbital parameters. The orbital period P_b and
+    projected semi-major axis are stable over the observation baseline.
 failed_attempts:
 - approach: Random-phase NANOGrav monitoring without conjunction-specific observations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard monthly observing campaigns sample orbital phases at random intervals, meaning
-    most observations miss the critical conjunction window where the Shapiro delay signal is strongest,
-    leaving the delay parameters poorly constrained.
+  why_it_failed: Standard monthly observing campaigns sample orbital phases at random
+    intervals, meaning most observations miss the critical conjunction window where
+    the Shapiro delay signal is strongest, leaving the delay parameters poorly constrained.
   span: s:011
 - approach: Quadratic dispersion measure (DM) fit to absorb interstellar medium variations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A quadratic DM fit reduced formal parameter uncertainties but was strongly disfavored
-    by F-test and Akaike information criterion tests because it risked absorbing the Shapiro delay signal,
-    which shares similar duration scales tied to the conjunction epoch.
+  why_it_failed: A quadratic DM fit reduced formal parameter uncertainties but was
+    strongly disfavored by F-test and Akaike information criterion tests because it
+    risked absorbing the Shapiro delay signal, which shares similar duration scales
+    tied to the conjunction epoch.
   span: s:026
 - approach: Red noise modeling in the timing residuals
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bayesian model selection disfavored inclusion of red noise components, indicating that
-    white-noise modeling was sufficient and that adding red noise would introduce unnecessary free parameters
-    without improving the fit.
+  why_it_failed: Bayesian model selection disfavored inclusion of red noise components,
+    indicating that white-noise modeling was sufficient and that adding red noise
+    would introduce unnecessary free parameters without improving the fit.
   span: s:025
 operator_interface:
   requires:
-  - A binary system with a known orbital period and a nearly-circular orbit parameterizable by a low-dimensional
-    Keplerian model
-  - A weak periodic signal (amplitude ~10 μs) embedded in stochastic noise of comparable magnitude, observable
-    only near specific orbital phases
-  - A nuisance parameter (dispersion measure) whose temporal variation timescale overlaps the signal window,
-    risking degeneracy
-  - A deterministic algebraic mass-function identity linking measured observables to the target quantity
+  - A binary system with a known orbital period and a nearly-circular orbit parameterizable
+    by a low-dimensional Keplerian model
+  - A weak periodic signal (amplitude ~10 μs) embedded in stochastic noise of comparable
+    magnitude, observable only near specific orbital phases
+  - A nuisance parameter (dispersion measure) whose temporal variation timescale overlaps
+    the signal window, risking degeneracy
+  - A deterministic algebraic mass-function identity linking measured observables
+    to the target quantity
   produces:
-  - A posterior distribution over the target mass with ~5% relative uncertainty, derived from jointly
-    fitted Shapiro delay range and shape parameters combined with the mass function
-  - A model-selection verdict (piecewise-constant vs. smooth nuisance model) that preserves signal integrity
+  - A posterior distribution over the target mass with ~5% relative uncertainty, derived
+    from jointly fitted Shapiro delay range and shape parameters combined with the
+    mass function
+  - A model-selection verdict (piecewise-constant vs. smooth nuisance model) that
+    preserves signal integrity
   - Exclusion bounds on competing hypotheses (equations of state) via the mass posterior
   conflicts_with:
-  - If the orbital inclination is far from edge-on (sin i << 1), the Shapiro delay amplitude vanishes
-    and the mass constraint becomes uninformative
-  - If the nuisance-parameter model is too flexible (e.g., quadratic DM), it absorbs the signal and biases
-    the mass estimate downward
-  - If observing cadence cannot be steered to target the critical orbital phase window, the signal-to-noise
-    ratio remains insufficient for detection
+  - If the orbital inclination is far from edge-on (sin i << 1), the Shapiro delay
+    amplitude vanishes and the mass constraint becomes uninformative
+  - If the nuisance-parameter model is too flexible (e.g., quadratic DM), it absorbs
+    the signal and biases the mass estimate downward
+  - If observing cadence cannot be steered to target the critical orbital phase window,
+    the signal-to-noise ratio remains insufficient for detection
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Concentrate observational resources into a narrow, physically motivated region of parameter
-    space where a weak signal is maximally exposed, then jointly fit the signal and nuisance parameters
-    under a constrained noise model to extract a deterministic algebraic quantity.
+  abstract_form: 'Concentrate observational resources into a narrow, physically motivated
+    region of parameter space where a weak signal is maximally exposed, then jointly
+    fit the signal and nuisance parameters under a constrained noise model to extract
+    a deterministic algebraic quantity.
 
     '
-  before_state: 'A periodic binary system observed at sparse, quasi-random orbital phases, yielding a
-    time series in which a weak relativistic signal (~10 μs) is buried in stochastic noise of comparable
-    amplitude, and a nuisance parameter (dispersion measure) varies on a timescale that overlaps the signal
-    window.
+  before_state: 'A periodic binary system observed at sparse, quasi-random orbital
+    phases, yielding a time series in which a weak relativistic signal (~10 μs) is
+    buried in stochastic noise of comparable amplitude, and a nuisance parameter (dispersion
+    measure) varies on a timescale that overlaps the signal window.
 
     '
-  obstacle: 'The signal is concentrated in a narrow orbital-phase window that random sampling almost always
-    misses; additionally, a flexible nuisance-parameter model can absorb the signal, creating a degeneracy
-    that biases or erases the measurement.
+  obstacle: 'The signal is concentrated in a narrow orbital-phase window that random
+    sampling almost always misses; additionally, a flexible nuisance-parameter model
+    can absorb the signal, creating a degeneracy that biases or erases the measurement.
 
     '
-  transformation: '(1) Steer observations to concentrate on the critical orbital-phase window where the
-    signal amplitude peaks. (2) Fit a low-dimensional Keplerian model plus Shapiro delay parameters (range
-    and shape) jointly with a piecewise-constant nuisance model, using Bayesian model selection to reject
-    overly flexible nuisance alternatives. (3) Combine fitted delay parameters with a deterministic algebraic
+  transformation: '(1) Steer observations to concentrate on the critical orbital-phase
+    window where the signal amplitude peaks. (2) Fit a low-dimensional Keplerian model
+    plus Shapiro delay parameters (range and shape) jointly with a piecewise-constant
+    nuisance model, using Bayesian model selection to reject overly flexible nuisance
+    alternatives. (3) Combine fitted delay parameters with a deterministic algebraic
     mass-function identity to solve for the target mass.
 
     '
-  invariant_exploited: 'The binary mass function is an exact algebraic identity relating the pulsar mass,
-    companion mass, orbital period, and inclination; the Shapiro delay range parameter is proportional
-    to the companion mass and the shape parameter equals sin(inclination), so measuring both delay parameters
-    plus the mass function uniquely determines the pulsar mass without degeneracy.
+  invariant_exploited: 'The binary mass function is an exact algebraic identity relating
+    the pulsar mass, companion mass, orbital period, and inclination; the Shapiro
+    delay range parameter is proportional to the companion mass and the shape parameter
+    equals sin(inclination), so measuring both delay parameters plus the mass function
+    uniquely determines the pulsar mass without degeneracy.
 
     '
-  cost_paid: 'Dedicated telescope time concentrated on a narrow orbital-phase window (two multi-hour campaigns);
-    increased relative uncertainty (~5%) compared to more favorable systems (~2%) due to the white-dwarf
-    companion mass being small; reliance on Bayesian model selection to avoid nuisance-model overfitting,
-    which adds computational overhead in MCMC noise modeling.
+  cost_paid: 'Dedicated telescope time concentrated on a narrow orbital-phase window
+    (two multi-hour campaigns); increased relative uncertainty (~5%) compared to more
+    favorable systems (~2%) due to the white-dwarf companion mass being small; reliance
+    on Bayesian model selection to avoid nuisance-model overfitting, which adds computational
+    overhead in MCMC noise modeling.
 
     '
   preconditions:
-  - The binary orbit must be nearly edge-on (sin i bounded away from zero) so the Shapiro delay signal
-    is detectable
-  - The orbital period and projected semi-major axis must be precisely measured from prior timing
-  - The nuisance parameter (dispersion measure) must vary on a timescale distinguishable from the orbital-phase
-    signal window, or be modeled with sufficient rigidity (piecewise-constant) to avoid signal absorption
-  - The orbit must be nearly circular so a low-dimensional Keplerian parameterization (ELL1) is valid
+  - The binary orbit must be nearly edge-on (sin i bounded away from zero) so the
+    Shapiro delay signal is detectable
+  - The orbital period and projected semi-major axis must be precisely measured from
+    prior timing
+  - The nuisance parameter (dispersion measure) must vary on a timescale distinguishable
+    from the orbital-phase signal window, or be modeled with sufficient rigidity (piecewise-constant)
+    to avoid signal absorption
+  - The orbit must be nearly circular so a low-dimensional Keplerian parameterization
+    (ELL1) is valid
   failure_modes:
-  - If the inclination is too face-on, sin i → 0 and the Shapiro delay amplitude becomes undetectable,
-    leaving the mass unconstrained
-  - If the nuisance-parameter model is too flexible (e.g., smooth polynomial), it absorbs the Shapiro
-    delay signal, biasing the mass estimate downward
-  - If the observing cadence cannot be steered to the critical phase window, the signal remains buried
-    in noise and the measurement precision degrades to the level of random-phase observations
-  - If the orbit has significant eccentricity, the ELL1 parameterization breaks down and higher-order
-    Keplerian terms are needed, increasing parameter degeneracy
+  - If the inclination is too face-on, sin i → 0 and the Shapiro delay amplitude becomes
+    undetectable, leaving the mass unconstrained
+  - If the nuisance-parameter model is too flexible (e.g., smooth polynomial), it
+    absorbs the Shapiro delay signal, biasing the mass estimate downward
+  - If the observing cadence cannot be steered to the critical phase window, the signal
+    remains buried in noise and the measurement precision degrades to the level of
+    random-phase observations
+  - If the orbit has significant eccentricity, the ELL1 parameterization breaks down
+    and higher-order Keplerian terms are needed, increasing parameter degeneracy
 sources:
 - id: ARXIV-1904.06759
-  title: Relativistic Shapiro delay measurements of an extremely massive millisecond pulsar
+  title: Relativistic Shapiro delay measurements of an extremely massive millisecond
+    pulsar
   url: https://doi.org/10.1038/s41550-019-0880-2
 solves:
 - P-relativistic-shapiro-delay-measurements-of-an-extremely-
@@ -186,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

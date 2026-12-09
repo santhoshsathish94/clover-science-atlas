@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3935878
 kind: solved_problem
-title: Automatic Detection of Key Innovations, Rate Shifts, and Diversity-Dependence on Phylogenetic Trees
+title: Automatic Detection of Key Innovations, Rate Shifts, and Diversity-Dependence
+  on Phylogenetic Trees
 year: 2014
 streams:
 - earth-climate
@@ -12,122 +13,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 000d24f2bf984da58ff8e1f7f81135c187ff26acc2ffb73cf58bff395a6e9ac1
-one_sentence_insight: A compound Poisson process model with reversible-jump MCMC automatically discovers
-  the number, location, and parameters of distinct diversification regimes on a phylogenetic tree without
-  pre-specifying them.
-the_trick: Treat the number of regime transitions as a Poisson-distributed random variable with rate Λ,
-  so the model dimension itself becomes a random quantity explored by the Markov chain. Reversible-jump
-  MCMC then moves between subspaces of different dimensionality—adding, deleting, or repositioning transitions—while
-  sampling each model in proportion to its posterior probability, letting model selection emerge from
-  the data rather than from a pre-specified hypothesis.
-counterfactual: Without transdimensional sampling, analysts must pre-specify the number and location of
-  rate shifts or assume time-homogeneous rates within clades, both of which lead to profoundly biased
-  parameter estimation and conceptually flawed interpretations of diversification dynamics.
+one_sentence_insight: A compound Poisson process model with reversible-jump MCMC automatically
+  discovers the number, location, and parameters of distinct diversification regimes
+  on a phylogenetic tree without pre-specifying them.
+the_trick: Treat the number of regime transitions as a Poisson-distributed random
+  variable with rate Λ, so the model dimension itself becomes a random quantity explored
+  by the Markov chain. Reversible-jump MCMC then moves between subspaces of different
+  dimensionality—adding, deleting, or repositioning transitions—while sampling each
+  model in proportion to its posterior probability, letting model selection emerge
+  from the data rather than from a pre-specified hypothesis.
+counterfactual: Without transdimensional sampling, analysts must pre-specify the number
+  and location of rate shifts or assume time-homogeneous rates within clades, both
+  of which lead to profoundly biased parameter estimation and conceptually flawed
+  interpretations of diversification dynamics.
 enabling_conditions:
 - Fully bifurcating phylogenetic tree with known topology and branch lengths
 - Compound Poisson process governing transitions between macroevolutionary regimes
-- Exponential change function parameterizing time-varying speciation rates within each regime
-- Reversible-jump MCMC with identity-based Jacobian (determinant equals 1) for between-model moves
+- Exponential change function parameterizing time-varying speciation rates within
+  each regime
+- Reversible-jump MCMC with identity-based Jacobian (determinant equals 1) for between-model
+  moves
 - Discretization of branches into unit-time segments for likelihood computation
 - Missing-at-random taxon sampling assumption for diversity-dependent corrections
 problem_structure:
-  objects: A fully bifurcating phylogenetic tree with branch lengths in time; a set of macroevolutionary
-    regimes Φ, each defined by a speciation function λ(t) and extinction rate μ; transition locations
-    ξ on branches; a Poisson rate parameter Λ governing the number of regime shifts.
-  unknown: The number of distinct diversification processes k, their locations ξ on the tree, and their
-    parameters (λ₀, z, μ) for each regime—jointly determining the posterior distribution over model space
-    of varying dimensionality.
-  constraints: Each transition initiates a new regime governing all downstream lineages until a terminal
-    branch or the next transition; speciation rates vary through time within each regime via an exponential
-    change function; extinction is held constant within each regime; branches are discretized into unit-time
-    segments for likelihood evaluation.
-  objective: Sample diversification models proportional to their posterior probability, thereby identifying
-    the most probable number, placement, and parameters of heterogeneous diversification processes given
-    the observed tree.
-  regime: Finite phylogenetic trees of arbitrary size (up to thousands of taxa); model space grows combinatorially
-    with the number of possible transition locations, necessitating stochastic exploration rather than
-    exhaustive enumeration.
-  invariants: Total tree topology and branch lengths are fixed; the compound Poisson process guarantees
-    that regime transitions are independent across branches; the Jacobian determinant for between-model
-    moves equals 1 due to identity-based mapping; marginal speciation and extinction rates are defined
-    for every branch regardless of model dimension.
+  objects: A fully bifurcating phylogenetic tree with branch lengths in time; a set
+    of macroevolutionary regimes Φ, each defined by a speciation function λ(t) and
+    extinction rate μ; transition locations ξ on branches; a Poisson rate parameter
+    Λ governing the number of regime shifts.
+  unknown: The number of distinct diversification processes k, their locations ξ on
+    the tree, and their parameters (λ₀, z, μ) for each regime—jointly determining
+    the posterior distribution over model space of varying dimensionality.
+  constraints: Each transition initiates a new regime governing all downstream lineages
+    until a terminal branch or the next transition; speciation rates vary through
+    time within each regime via an exponential change function; extinction is held
+    constant within each regime; branches are discretized into unit-time segments
+    for likelihood evaluation.
+  objective: Sample diversification models proportional to their posterior probability,
+    thereby identifying the most probable number, placement, and parameters of heterogeneous
+    diversification processes given the observed tree.
+  regime: Finite phylogenetic trees of arbitrary size (up to thousands of taxa); model
+    space grows combinatorially with the number of possible transition locations,
+    necessitating stochastic exploration rather than exhaustive enumeration.
+  invariants: Total tree topology and branch lengths are fixed; the compound Poisson
+    process guarantees that regime transitions are independent across branches; the
+    Jacobian determinant for between-model moves equals 1 due to identity-based mapping;
+    marginal speciation and extinction rates are defined for every branch regardless
+    of model dimension.
 failed_attempts:
 - approach: Time-homogeneous multi-rate clade models (e.g., MEDUSA with stepwise AIC)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods assumed that rates of speciation and extinction were constant through time
-    within each clade, relaxing only the assumption of constant rates among lineages, yet empirical evidence
-    across a range of taxonomic scales had already rejected the time-homogeneity assumption, and the consequences
-    of violating it for such analyses had not been investigated.
+  why_it_failed: These methods assumed that rates of speciation and extinction were
+    constant through time within each clade, relaxing only the assumption of constant
+    rates among lineages, yet empirical evidence across a range of taxonomic scales
+    had already rejected the time-homogeneity assumption, and the consequences of
+    violating it for such analyses had not been investigated.
   span: s:009
 - approach: Paleontological rate estimation from fossil records
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Paleontological approaches were restricted to groups with exceptional fossil records
-    and coarse temporal scales, leaving the vast majority of phylogenetic trees—especially those from
-    molecular phylogenetics—without any applicable method for detecting heterogeneous diversification
-    processes.
+  why_it_failed: Paleontological approaches were restricted to groups with exceptional
+    fossil records and coarse temporal scales, leaving the vast majority of phylogenetic
+    trees—especially those from molecular phylogenetics—without any applicable method
+    for detecting heterogeneous diversification processes.
   span: s:004
 - approach: Pre-specified fixed-number rate-shift models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No existing method could simultaneously account for rate variation through time and among
-    lineages, nor could it automatically explore a vast state space of candidate models without pre-specifying
-    the number of distinct processes, making it impossible to let model complexity be determined by the
-    data.
+  why_it_failed: No existing method could simultaneously account for rate variation
+    through time and among lineages, nor could it automatically explore a vast state
+    space of candidate models without pre-specifying the number of distinct processes,
+    making it impossible to let model complexity be determined by the data.
   span: s:008
 operator_interface:
   requires:
   - A fully bifurcating phylogenetic tree with branch lengths in consistent time units
   - A specified prior hyperparameter gamma on the expected number of regime transitions
-  - Branch lengths sufficiently long relative to the discretization step size (default 1.0 time units)
+  - Branch lengths sufficiently long relative to the discretization step size (default
+    1.0 time units)
   - Taxon sampling assumed to be missing-at-random
   produces:
   - Posterior distribution over the number of distinct diversification regimes k
-  - Branch-specific marginal distributions of speciation rate lambda(t) and extinction rate mu
-  - Posterior probabilities for each sampled model configuration (regime count, locations, parameters)
+  - Branch-specific marginal distributions of speciation rate lambda(t) and extinction
+    rate mu
+  - Posterior probabilities for each sampled model configuration (regime count, locations,
+    parameters)
   conflicts_with:
   - Non-random (biased) taxon sampling violates the missing-at-random assumption
-  - Branch lengths much shorter than the discretization step force single-rate approximation per branch
-  - True generating process with dynamics beyond exponential rate change cannot be captured
+  - Branch lengths much shorter than the discretization step force single-rate approximation
+    per branch
+  - True generating process with dynamics beyond exponential rate change cannot be
+    captured
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: transdimensional_regime_detection
-  abstract_form: 'A compound Poisson process on a tree structure, combined with reversible-jump MCMC that
-    transitions between model subspaces of varying dimensionality, automatically identifies the number,
-    location, and parameters of heterogeneous generative regimes without pre-specifying regime count.
+  abstract_form: 'A compound Poisson process on a tree structure, combined with reversible-jump
+    MCMC that transitions between model subspaces of varying dimensionality, automatically
+    identifies the number, location, and parameters of heterogeneous generative regimes
+    without pre-specifying regime count.
 
     '
-  before_state: 'A tree-structured dataset where each edge is assumed to be generated by a single homogeneous
-    process, but the true generative process is a heterogeneous mixture of distinct regimes whose number
-    and locations are unknown.
+  before_state: 'A tree-structured dataset where each edge is assumed to be generated
+    by a single homogeneous process, but the true generative process is a heterogeneous
+    mixture of distinct regimes whose number and locations are unknown.
 
     '
-  obstacle: 'The model space is transdimensional—different regime counts yield different parameter dimensionalities—so
-    standard fixed-dimensional MCMC cannot explore it, and pre-specifying regime count risks systematic
-    misspecification and biased parameter estimates.
+  obstacle: 'The model space is transdimensional—different regime counts yield different
+    parameter dimensionalities—so standard fixed-dimensional MCMC cannot explore it,
+    and pre-specifying regime count risks systematic misspecification and biased parameter
+    estimates.
 
     '
-  transformation: '(1) Model regime transitions as a Poisson process with rate Λ on the tree, yielding
-    a variable-dimensional parameter space indexed by k (number of transitions). (2) Assign each regime
-    a time-varying rate function parameterized by (λ₀, z). (3) Run reversible-jump MCMC with seven move
-    types (add/delete/reposition transitions; update Λ, λ₀, z, μ) that propose moves between subspaces
-    of dimension k and k±1, using Jacobian determinants of identity mappings. (4) Discretize each branch
-    into fixed-length segments and compute piecewise-constant birth-death likelihoods rootward from tips.
+  transformation: '(1) Model regime transitions as a Poisson process with rate Λ on
+    the tree, yielding a variable-dimensional parameter space indexed by k (number
+    of transitions). (2) Assign each regime a time-varying rate function parameterized
+    by (λ₀, z). (3) Run reversible-jump MCMC with seven move types (add/delete/reposition
+    transitions; update Λ, λ₀, z, μ) that propose moves between subspaces of dimension
+    k and k±1, using Jacobian determinants of identity mappings. (4) Discretize each
+    branch into fixed-length segments and compute piecewise-constant birth-death likelihoods
+    rootward from tips.
 
     '
-  invariant_exploited: 'The closed-form analytical solution for the probability D(Δt) that a lineage under
-    constant birth-death rates (λ, μ) over interval Δt produces a clade matching the observed descendants—this
-    closed form enables exact likelihood computation on each discretized segment without numerical integration,
-    making transdimensional MCMC tractable.
+  invariant_exploited: 'The closed-form analytical solution for the probability D(Δt)
+    that a lineage under constant birth-death rates (λ, μ) over interval Δt produces
+    a clade matching the observed descendants—this closed form enables exact likelihood
+    computation on each discretized segment without numerical integration, making
+    transdimensional MCMC tractable.
 
     '
-  cost_paid: '(1) Discretization error: branches shorter than the step size (1.0 time units) are approximated
-    as single-rate segments. (2) Computational cost of transdimensional MCMC: seven move types must be
-    tuned, and convergence requires long chains to adequately explore the model space. (3) Prior sensitivity:
-    the hyperparameter γ on expected regime count influences posterior model probabilities, with higher
-    γ showing weak overfitting tendency. (4) Exponential change function restricts the class of detectable
-    temporal rate variation.
+  cost_paid: '(1) Discretization error: branches shorter than the step size (1.0 time
+    units) are approximated as single-rate segments. (2) Computational cost of transdimensional
+    MCMC: seven move types must be tuned, and convergence requires long chains to
+    adequately explore the model space. (3) Prior sensitivity: the hyperparameter
+    γ on expected regime count influences posterior model probabilities, with higher
+    γ showing weak overfitting tendency. (4) Exponential change function restricts
+    the class of detectable temporal rate variation.
 
     '
   preconditions:
@@ -135,20 +155,23 @@ operator_card:
   - Branch lengths are not all much shorter than the discretization step size
   - Taxon sampling is approximately missing-at-random
   - A prior hyperparameter on expected number of regimes is specified
-  - True regime dynamics are at least approximately exponential in the rate-change parameterization
+  - True regime dynamics are at least approximately exponential in the rate-change
+    parameterization
   failure_modes:
-  - Biased (non-random) taxon sampling violates the missing-at-random correction, biasing rate estimates
-  - Extremely short branches relative to discretization step collapse to single-rate approximation, losing
-    temporal resolution
-  - True generative dynamics more complex than exponential change (e.g., oscillatory, step-function) are
-    not captured by the parameterization
-  - Very large trees require prohibitively long MCMC chains for convergence across the transdimensional
-    model space
-  - Misspecification of the prior γ can lead to systematic over- or under-detection of regime shifts
+  - Biased (non-random) taxon sampling violates the missing-at-random correction,
+    biasing rate estimates
+  - Extremely short branches relative to discretization step collapse to single-rate
+    approximation, losing temporal resolution
+  - True generative dynamics more complex than exponential change (e.g., oscillatory,
+    step-function) are not captured by the parameterization
+  - Very large trees require prohibitively long MCMC chains for convergence across
+    the transdimensional model space
+  - Misspecification of the prior γ can lead to systematic over- or under-detection
+    of regime shifts
 sources:
 - id: PMC-3935878
-  title: Automatic Detection of Key Innovations, Rate Shifts, and Diversity-Dependence on Phylogenetic
-    Trees
+  title: Automatic Detection of Key Innovations, Rate Shifts, and Diversity-Dependence
+    on Phylogenetic Trees
   url: https://doi.org/10.1371/journal.pone.0089543
 solves:
 - P-automatic-detection-of-key-innovations-rate-shifts-and-d
@@ -194,6 +217,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

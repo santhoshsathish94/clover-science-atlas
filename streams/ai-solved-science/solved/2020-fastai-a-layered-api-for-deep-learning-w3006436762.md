@@ -12,146 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: eaa25de6a744c3a8eda651a73350cac2d278fcc1f9a481eef6cb31e491b13d0d
-one_sentence_insight: A three-tier API architecture—high-level convenience, mid-level composable components,
-  and low-level primitives—lets deep learning practitioners work at their ideal abstraction level without
-  sacrificing performance or flexibility.
-the_trick: The library inserts a mid-level API layer between high-level application interfaces and low-level
-  optimized primitives, acting as a crucial bridge that prevents the low-level API from becoming cluttered
-  while giving users enough building blocks to customize without rewriting entire high-level systems.
-  Two-way callbacks replace monolithic training loops with a universal training system where gradients,
-  data, losses, and control flow can be read and modified at any point, and a functional data block API
-  makes processing steps explicit and composable.
-counterfactual: Without the mid-level layer, researchers combining novel techniques like mixup with standard
-  practices like mixed precision would need to rewrite code largely from scratch, since monolithic high-level
-  APIs force all-or-nothing adoption. The low-level API would continue accumulating complexity from high-level
-  demands, making it increasingly difficult to build new functionality on top.
+one_sentence_insight: A three-tier API architecture—high-level convenience, mid-level
+  composable components, and low-level primitives—lets deep learning practitioners
+  work at their ideal abstraction level without sacrificing performance or flexibility.
+the_trick: The library inserts a mid-level API layer between high-level application
+  interfaces and low-level optimized primitives, acting as a crucial bridge that prevents
+  the low-level API from becoming cluttered while giving users enough building blocks
+  to customize without rewriting entire high-level systems. Two-way callbacks replace
+  monolithic training loops with a universal training system where gradients, data,
+  losses, and control flow can be read and modified at any point, and a functional
+  data block API makes processing steps explicit and composable.
+counterfactual: Without the mid-level layer, researchers combining novel techniques
+  like mixup with standard practices like mixed precision would need to rewrite code
+  largely from scratch, since monolithic high-level APIs force all-or-nothing adoption.
+  The low-level API would continue accumulating complexity from high-level demands,
+  making it increasingly difficult to build new functionality on top.
 enabling_conditions:
-- PyTorch's dynamic computation graph allows two-way callbacks to read and modify intermediate tensors
-  during training
-- Semantic tensor subclassing preserves type information through operations, enabling type-dispatch in
-  the transform pipeline
-- Functional (non-fluent) API style makes execution order explicit and composable, unlike method-chaining
-  approaches
-- Transfer learning provides a practical high-level use case where intelligent defaults yield state-of-the-art
-  results with minimal code
+- PyTorch's dynamic computation graph allows two-way callbacks to read and modify
+  intermediate tensors during training
+- Semantic tensor subclassing preserves type information through operations, enabling
+  type-dispatch in the transform pipeline
+- Functional (non-fluent) API style makes execution order explicit and composable,
+  unlike method-chaining approaches
+- Transfer learning provides a practical high-level use case where intelligent defaults
+  yield state-of-the-art results with minimal code
 problem_structure:
-  objects: Deep learning training pipelines comprising data loading, model architecture, loss functions,
-    optimizers, learning rate schedules, and training loops, along with data processing transforms and
-    their type annotations.
-  unknown: The optimal API architecture that simultaneously serves beginners needing concise defaults
-    and researchers needing full composability, without either group compromising on capability or performance.
-  constraints: High-level APIs must remain simple enough for beginners (four lines of code for SOTA vision).
-    Low-level APIs must remain uncluttered despite growing high-level demands. Customization points must
-    not require understanding the full low-level surface area. Training loop modifications must not require
-    rewriting the entire loop.
-  objective: Minimize the code and conceptual overhead required to go from a standard or novel deep learning
-    technique to a working, competitive implementation, while maximizing the range of techniques expressible
-    without architectural rewrites.
-  regime: Modern deep learning practice (circa 2018–2020) where model architectures, training tricks,
-    and data pipelines proliferate rapidly, and researchers routinely need to combine techniques from
-    multiple recent papers.
-  invariants: 'The separation of concerns between abstraction layers is preserved: high-level never leaks
-    low-level complexity, mid-level never requires low-level internals, and low-level remains stable as
-    high-level features grow.'
+  objects: Deep learning training pipelines comprising data loading, model architecture,
+    loss functions, optimizers, learning rate schedules, and training loops, along
+    with data processing transforms and their type annotations.
+  unknown: The optimal API architecture that simultaneously serves beginners needing
+    concise defaults and researchers needing full composability, without either group
+    compromising on capability or performance.
+  constraints: High-level APIs must remain simple enough for beginners (four lines
+    of code for SOTA vision). Low-level APIs must remain uncluttered despite growing
+    high-level demands. Customization points must not require understanding the full
+    low-level surface area. Training loop modifications must not require rewriting
+    the entire loop.
+  objective: Minimize the code and conceptual overhead required to go from a standard
+    or novel deep learning technique to a working, competitive implementation, while
+    maximizing the range of techniques expressible without architectural rewrites.
+  regime: Modern deep learning practice (circa 2018–2020) where model architectures,
+    training tricks, and data pipelines proliferate rapidly, and researchers routinely
+    need to combine techniques from multiple recent papers.
+  invariants: 'The separation of concerns between abstraction layers is preserved:
+    high-level never leaks low-level complexity, mid-level never requires low-level
+    internals, and low-level remains stable as high-level features grow.'
 failed_attempts:
 - approach: Monolithic high-level APIs with low-level internals but no mid-level layer
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: As the high-level API grew more sophisticated, the underlying low-level API became increasingly
-    complicated and cluttered, making it harder to create additional high-level functionality and forcing
-    users who wanted to customize to rewrite significant portions of the high-level API or understand
-    the entire low-level surface area.
+  why_it_failed: As the high-level API grew more sophisticated, the underlying low-level
+    API became increasingly complicated and cluttered, making it harder to create
+    additional high-level functionality and forcing users who wanted to customize
+    to rewrite significant portions of the high-level API or understand the entire
+    low-level surface area.
   span: s:012
-- approach: Repeatedly modifying a monolithic training loop to support new tweaks and customizations
+- approach: Repeatedly modifying a monolithic training loop to support new tweaks
+    and customizations
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The fastai team found that their training loop in version 0.7 was repeatedly modified
-    to support different tweaks and customizations, growing unwieldy until they realized a wide variety
-    of training methods could instead be represented through a single universal training system with two-way
-    callback customization points.
+  why_it_failed: The fastai team found that their training loop in version 0.7 was
+    repeatedly modified to support different tweaks and customizations, growing unwieldy
+    until they realized a wide variety of training methods could instead be represented
+    through a single universal training system with two-way callback customization
+    points.
   span: s:013
 - approach: Fluent (method-chaining) data processing APIs
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Fluent chaining obscured the execution order of data processing steps, making it unclear
-    what transformations were applied and in what sequence, whereas a functional style made the pipeline
-    explicit and worked well with auto-completion.
+  why_it_failed: Fluent chaining obscured the execution order of data processing steps,
+    making it unclear what transformations were applied and in what sequence, whereas
+    a functional style made the pipeline explicit and worked well with auto-completion.
   span: s:010
 operator_interface:
   requires:
-  - A monolithic computational pipeline whose concerns (data processing, optimization, model architecture)
-    are entangled in a single control flow
-  - A sufficiently diverse set of use-cases to identify recurring sub-patterns that can be factored into
-    independent layers
-  - Users must be able to express customization points as interceptable hooks rather than source-code
-    forks
+  - A monolithic computational pipeline whose concerns (data processing, optimization,
+    model architecture) are entangled in a single control flow
+  - A sufficiently diverse set of use-cases to identify recurring sub-patterns that
+    can be factored into independent layers
+  - Users must be able to express customization points as interceptable hooks rather
+    than source-code forks
   produces:
-  - A three-tier API (high-level defaults, mid-level composable components, low-level primitives) where
-    each tier is independently usable without forcing traversal of the tiers below
-  - A universal training loop parameterized by two-way callbacks that can read and mutate any intermediate
-    state (gradients, data, losses, control flow) at any step
-  - A functional transform pipeline with encode/decode invertibility and type-dispatch for heterogeneous
-    data representations
+  - A three-tier API (high-level defaults, mid-level composable components, low-level
+    primitives) where each tier is independently usable without forcing traversal
+    of the tiers below
+  - A universal training loop parameterized by two-way callbacks that can read and
+    mutate any intermediate state (gradients, data, losses, control flow) at any step
+  - A functional transform pipeline with encode/decode invertibility and type-dispatch
+    for heterogeneous data representations
   conflicts_with:
-  - Pipelines where the high-level abstraction must be bypassed at every step (i.e., no reusable sub-patterns
-    exist)
-  - Systems where intermediate state is immutable or opaque, preventing two-way callback interception
-  - Environments where monkey-patching or subclassing of core tensor/data types is prohibited by the runtime
+  - Pipelines where the high-level abstraction must be bypassed at every step (i.e.,
+    no reusable sub-patterns exist)
+  - Systems where intermediate state is immutable or opaque, preventing two-way callback
+    interception
+  - Environments where monkey-patching or subclassing of core tensor/data types is
+    prohibited by the runtime
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic computational pipeline into a layered architecture (high-level
-    defaults, mid-level composable components, low-level primitives) and replace a rigid control loop
-    with a universal loop parameterized by two-way interceptable callbacks, thereby reducing N distinct
-    customization tasks to a single interface with extension points.
+  abstract_form: 'Decompose a monolithic computational pipeline into a layered architecture
+    (high-level defaults, mid-level composable components, low-level primitives) and
+    replace a rigid control loop with a universal loop parameterized by two-way interceptable
+    callbacks, thereby reducing N distinct customization tasks to a single interface
+    with extension points.
 
     '
-  before_state: 'A monolithic pipeline where simplicity for end-users and flexibility for customizers
-    are mutually exclusive: the high-level API hides all internals, and the low-level API exposes an unmanageably
-    large surface area, with no intermediate compositional layer.
+  before_state: 'A monolithic pipeline where simplicity for end-users and flexibility
+    for customizers are mutually exclusive: the high-level API hides all internals,
+    and the low-level API exposes an unmanageably large surface area, with no intermediate
+    compositional layer.
 
     '
-  obstacle: 'As the high-level API grows more sophisticated, the underlying low-level API becomes increasingly
-    cluttered, making it harder to add new high-level functionality; users who want to customize must
-    either rewrite large portions of the high-level system or master the full low-level surface area.
+  obstacle: 'As the high-level API grows more sophisticated, the underlying low-level
+    API becomes increasingly cluttered, making it harder to add new high-level functionality;
+    users who want to customize must either rewrite large portions of the high-level
+    system or master the full low-level surface area.
 
     '
-  transformation: '(1) Partition the pipeline into three abstraction tiers with explicit contracts between
-    them. (2) Identify the recurring sub-patterns across diverse use-cases and encode them as composable
-    mid-level components. (3) Replace the monolithic training loop with a universal loop whose behavior
-    is controlled by two-way callbacks that can read and mutate any intermediate state at any step. (4)
-    Express data processing as a functional transform pipeline with type-dispatch and invertibility. (5)
-    Provide intelligent defaults at the highest tier so that common cases require minimal code.
+  transformation: '(1) Partition the pipeline into three abstraction tiers with explicit
+    contracts between them. (2) Identify the recurring sub-patterns across diverse
+    use-cases and encode them as composable mid-level components. (3) Replace the
+    monolithic training loop with a universal loop whose behavior is controlled by
+    two-way callbacks that can read and mutate any intermediate state at any step.
+    (4) Express data processing as a functional transform pipeline with type-dispatch
+    and invertibility. (5) Provide intelligent defaults at the highest tier so that
+    common cases require minimal code.
 
     '
-  invariant_exploited: 'The observation that a wide variety of apparently distinct training and data-processing
-    methods share a common structural skeleton (forward pass → loss → backward pass → update) that can
-    be captured by a single parameterized loop with interception points, rather than requiring separate
-    loop implementations per method.
+  invariant_exploited: 'The observation that a wide variety of apparently distinct
+    training and data-processing methods share a common structural skeleton (forward
+    pass → loss → backward pass → update) that can be captured by a single parameterized
+    loop with interception points, rather than requiring separate loop implementations
+    per method.
 
     '
-  cost_paid: 'Indirection overhead from the three-tier separation (additional abstraction layers between
-    user intent and hardware execution); the semantic-type-dispatch system requires patching core data
-    types, which may not compose with all downstream operations; the callback system adds a small per-step
-    dispatch cost; users must learn the layered architecture to exploit it fully.
+  cost_paid: 'Indirection overhead from the three-tier separation (additional abstraction
+    layers between user intent and hardware execution); the semantic-type-dispatch
+    system requires patching core data types, which may not compose with all downstream
+    operations; the callback system adds a small per-step dispatch cost; users must
+    learn the layered architecture to exploit it fully.
 
     '
   preconditions:
-  - The problem domain exhibits enough structural repetition across use-cases to identify reusable mid-level
-    components
-  - Intermediate computational state (gradients, activations, losses) is mutable and accessible at each
-    step
-  - The core data types support subclassing or patching for type-dispatch without breaking downstream
-    consumers
+  - The problem domain exhibits enough structural repetition across use-cases to identify
+    reusable mid-level components
+  - Intermediate computational state (gradients, activations, losses) is mutable and
+    accessible at each step
+  - The core data types support subclassing or patching for type-dispatch without
+    breaking downstream consumers
   failure_modes:
-  - When every use-case is genuinely novel with no shared sub-patterns, the mid-level layer provides no
-    leverage and adds indirection without benefit
+  - When every use-case is genuinely novel with no shared sub-patterns, the mid-level
+    layer provides no leverage and adds indirection without benefit
   - When the runtime prohibits monkey-patching or subclassing of core types, the semantic-type-dispatch
     mechanism breaks
-  - When users need to bypass the high-level API entirely at every step, the layered architecture becomes
-    overhead rather than convenience
-  - When the callback interception points are insufficiently fine-grained, complex multi-model training
-    scenarios (e.g., adversarial training with alternating objectives) require increasingly convoluted
-    callback logic
+  - When users need to bypass the high-level API entirely at every step, the layered
+    architecture becomes overhead rather than convenience
+  - When the callback interception points are insufficiently fine-grained, complex
+    multi-model training scenarios (e.g., adversarial training with alternating objectives)
+    require increasingly convoluted callback logic
 sources:
 - id: W3006436762
   title: 'Fastai: A Layered API for Deep Learning'
@@ -200,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

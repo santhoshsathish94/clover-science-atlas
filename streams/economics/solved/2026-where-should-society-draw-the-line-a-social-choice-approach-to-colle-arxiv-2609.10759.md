@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2609.10759
 kind: solved_problem
-title: Where Should Society Draw the Line? A Social Choice Approach to Collective Consent
+title: Where Should Society Draw the Line? A Social Choice Approach to Collective
+  Consent
 year: 2026
 streams:
 - economics
@@ -12,129 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 554983335db6053c732832d7e2c87a030194c9925dd6f660b1b7da9293a6783c
-one_sentence_insight: Society can derive a defensible set of collectively consented options by enforcing
-  three independent blocking principles—sufficient support, minority protection, and dominance by better
-  options—each implemented by a canonical solution concept.
-the_trick: Endow each voter with a veto budget she may spend to block candidates, then weight that blocking
-  power by the approval support of the challenged option, yielding the Approval-Weighted Veto Core (AWVC)
-  that smoothly interpolates between proportional minority protection and majority-threshold support.
-  Composing AWVC with the disapproval Smith set satisfies all three blocking principles simultaneously.
-counterfactual: Without the game-theoretic veto-budgeting characterization, balancing all three principles
-  simultaneously would lack a principled, tunable mechanism; the AWVC would not exist as a distinct, well-motivated
-  concept sitting in the Goldilocks zone between the two extremes.
+one_sentence_insight: Society can derive a defensible set of collectively consented
+  options by enforcing three independent blocking principles—sufficient support, minority
+  protection, and dominance by better options—each implemented by a canonical solution
+  concept.
+the_trick: Endow each voter with a veto budget she may spend to block candidates,
+  then weight that blocking power by the approval support of the challenged option,
+  yielding the Approval-Weighted Veto Core (AWVC) that smoothly interpolates between
+  proportional minority protection and majority-threshold support. Composing AWVC
+  with the disapproval Smith set satisfies all three blocking principles simultaneously.
+counterfactual: Without the game-theoretic veto-budgeting characterization, balancing
+  all three principles simultaneously would lack a principled, tunable mechanism;
+  the AWVC would not exist as a distinct, well-motivated concept sitting in the Goldilocks
+  zone between the two extremes.
 enabling_conditions:
-- Each voter reports both a continuous utility function and an approval set over the candidate space
-- Candidate prices in the veto budgeting game are set proportional to approval scores, enabling smooth
-  interpolation between veto-core and threshold regimes
-- The three blocking principles (local, coalitional, relational) are formally independent, requiring separate
-  tailored solution concepts composed together
-- Well-behaved candidate sets (intersections with halfspaces) allow measure-theoretic veto-power definitions
+- Each voter reports both a continuous utility function and an approval set over the
+  candidate space
+- Candidate prices in the veto budgeting game are set proportional to approval scores,
+  enabling smooth interpolation between veto-core and threshold regimes
+- The three blocking principles (local, coalitional, relational) are formally independent,
+  requiring separate tailored solution concepts composed together
+- Well-behaved candidate sets (intersections with halfspaces) allow measure-theoretic
+  veto-power definitions
 problem_structure:
-  objects: 'A profile of n voters, each reporting a continuous utility function u_i : C → ℝ and an approval
-    set τ_i ⊆ C over a candidate space C, forming an instance 𝓘 = (u, τ).'
-  unknown: The subset of candidates that should receive societal consent—a flexible-size subset with no
-    cardinality constraint, where each individual candidate's inclusion or exclusion is independently
-    defensible.
-  constraints: 'Three independent blocking principles must hold simultaneously: (1) local—every consented
-    candidate must have at least α fraction approval; (2) coalitional—any coalition of size s can block
-    a proportional fraction of the candidate space; (3) relational—candidates dominated by a better alternative
-    via the disapproval Smith set are excluded. Every exclusion must be transparently attributable to
+  objects: 'A profile of n voters, each reporting a continuous utility function u_i
+    : C → ℝ and an approval set τ_i ⊆ C over a candidate space C, forming an instance
+    𝓘 = (u, τ).'
+  unknown: The subset of candidates that should receive societal consent—a flexible-size
+    subset with no cardinality constraint, where each individual candidate's inclusion
+    or exclusion is independently defensible.
+  constraints: 'Three independent blocking principles must hold simultaneously: (1)
+    local—every consented candidate must have at least α fraction approval; (2) coalitional—any
+    coalition of size s can block a proportional fraction of the candidate space;
+    (3) relational—candidates dominated by a better alternative via the disapproval
+    Smith set are excluded. Every exclusion must be transparently attributable to
     specific voters or candidates.'
-  objective: Identify a solution concept (or family) that simultaneously satisfies all three blocking
-    principles while maintaining individual defensibility of each consent decision and transparency of
-    attribution.
-  regime: Finite electorates with continuous utility functions and well-behaved (convex) candidate spaces;
-    no asymptotic or large-sample regime assumed.
-  invariants: The three blocking principles are mutually independent—satisfying one does not imply satisfying
-    another. The α-approval threshold concept is uniquely characterized by sufficient support plus independence
-    of other candidates and unanimous approval consistency. Veto power v(s) is defined over worst-case
-    instances, making it invariant to specific profiles.
+  objective: Identify a solution concept (or family) that simultaneously satisfies
+    all three blocking principles while maintaining individual defensibility of each
+    consent decision and transparency of attribution.
+  regime: Finite electorates with continuous utility functions and well-behaved (convex)
+    candidate spaces; no asymptotic or large-sample regime assumed.
+  invariants: The three blocking principles are mutually independent—satisfying one
+    does not imply satisfying another. The α-approval threshold concept is uniquely
+    characterized by sufficient support plus independence of other candidates and
+    unanimous approval consistency. Veto power v(s) is defined over worst-case instances,
+    making it invariant to specific profiles.
 failed_attempts:
-- approach: Standard social choice theory (single-winner or fixed-size multi-winner voting)
+- approach: Standard social choice theory (single-winner or fixed-size multi-winner
+    voting)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard social choice theory aggregates preferences into a single winner or a fixed-size
-    committee, but collective consent requires selecting a flexible-size subset with no cardinality constraint,
-    which these methods cannot express.
+  why_it_failed: Standard social choice theory aggregates preferences into a single
+    winner or a fixed-size committee, but collective consent requires selecting a
+    flexible-size subset with no cardinality constraint, which these methods cannot
+    express.
   span: s:010
-- approach: Moulin's unmodified proportional veto core applied directly to the consent setting
+- approach: Moulin's unmodified proportional veto core applied directly to the consent
+    setting
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Applying Moulin's unmodified proportional veto core directly produces degenerate outcomes—almost
-    all candidates are approved by almost all voters, yet the only chosen candidate receives near-unanimous
-    approval, collapsing the output set.
+  why_it_failed: Applying Moulin's unmodified proportional veto core directly produces
+    degenerate outcomes—almost all candidates are approved by almost all voters, yet
+    the only chosen candidate receives near-unanimous approval, collapsing the output
+    set.
   span: s:016
 - approach: Satisfying a single blocking principle in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The three blocking principles—local, coalitional, and relational—are independent of each
-    other, so satisfying one does not guarantee satisfying another, and no existing concept addressed
-    all three simultaneously while maintaining transparency of exclusion attribution.
+  why_it_failed: The three blocking principles—local, coalitional, and relational—are
+    independent of each other, so satisfying one does not guarantee satisfying another,
+    and no existing concept addressed all three simultaneously while maintaining transparency
+    of exclusion attribution.
   span: s:036
 operator_interface:
   requires:
-  - Each agent reports a utility value and a binary approval set over a shared candidate space
-  - Candidate space is well-behaved (convex or halfspace-intersectable) for veto-power definition
-  - A blocking budget parameter (tokens per agent) and a price function mapping approval scores to blocking
-    costs are specified
+  - Each agent reports a utility value and a binary approval set over a shared candidate
+    space
+  - Candidate space is well-behaved (convex or halfspace-intersectable) for veto-power
+    definition
+  - A blocking budget parameter (tokens per agent) and a price function mapping approval
+    scores to blocking costs are specified
   produces:
-  - A consented subset where every exclusion is individually attributable to specific agents or candidates
+  - A consented subset where every exclusion is individually attributable to specific
+    agents or candidates
   - Simultaneous satisfaction of sufficient-support, minority-protection, and dominance-by-better-options
     principles
   conflicts_with:
   - Discrete or non-convex candidate spaces where veto-power measure is undefined
-  - Environments where approval scores are near-uniform, collapsing the price differentiation that separates
-    AWVC from the degenerate unmodified veto core
+  - Environments where approval scores are near-uniform, collapsing the price differentiation
+    that separates AWVC from the degenerate unmodified veto core
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Assign each agent a budget of blocking tokens, price each candidate proportional to
-    its approval score, and select the set of candidates that survives all coalition-blocking equilibria,
-    then intersect with a dominance-filtered subset to enforce multiple independent exclusion principles
-    simultaneously.
+  abstract_form: 'Assign each agent a budget of blocking tokens, price each candidate
+    proportional to its approval score, and select the set of candidates that survives
+    all coalition-blocking equilibria, then intersect with a dominance-filtered subset
+    to enforce multiple independent exclusion principles simultaneously.
 
     '
-  before_state: 'A set of agents each holding a utility value and an approval set over a shared candidate
-    space, with no principled mechanism to jointly enforce multiple independent reasons for exclusion
-    (insufficient support, cohesive minority harm, dominance by a better option).
+  before_state: 'A set of agents each holding a utility value and an approval set
+    over a shared candidate space, with no principled mechanism to jointly enforce
+    multiple independent reasons for exclusion (insufficient support, cohesive minority
+    harm, dominance by a better option).
 
     '
-  obstacle: 'The three blocking principles are formally independent—satisfying one does not guarantee
-    satisfying another—and applying a single unmodified veto-core rule in high-approval environments collapses
-    the output to near-unanimous candidates only, while no existing concept provides transparent, individually
-    attributable exclusions across all three principles.
+  obstacle: 'The three blocking principles are formally independent—satisfying one
+    does not guarantee satisfying another—and applying a single unmodified veto-core
+    rule in high-approval environments collapses the output to near-unanimous candidates
+    only, while no existing concept provides transparent, individually attributable
+    exclusions across all three principles.
 
     '
-  transformation: '(1) Filter candidates below an approval-fraction threshold (local blocking). (2) Model
-    a veto-budgeting game where each agent''s budget scales with coalition size and each candidate''s
-    blocking price scales with its approval score, yielding a core that interpolates between proportional
-    minority protection and majority-threshold support (coalitional blocking). (3) Intersect with a dominance-based
+  transformation: '(1) Filter candidates below an approval-fraction threshold (local
+    blocking). (2) Model a veto-budgeting game where each agent''s budget scales with
+    coalition size and each candidate''s blocking price scales with its approval score,
+    yielding a core that interpolates between proportional minority protection and
+    majority-threshold support (coalitional blocking). (3) Intersect with a dominance-based
     subset derived from pairwise disapproval comparisons (relational blocking).
 
     '
-  invariant_exploited: 'The monotone relationship between approval score and blocking price: higher-approval
-    candidates are strictly more expensive to block, ensuring that the equilibrium core naturally respects
-    both the intensity of minority disapproval and the breadth of majority support without conflating
-    the two signals.
+  invariant_exploited: 'The monotone relationship between approval score and blocking
+    price: higher-approval candidates are strictly more expensive to block, ensuring
+    that the equilibrium core naturally respects both the intensity of minority disapproval
+    and the breadth of majority support without conflating the two signals.
 
     '
-  cost_paid: 'Requires continuous utility functions and well-behaved (convex) candidate spaces for the
-    veto-power measure to be defined; the price-proportional-to-approval calibration is a design choice
-    that must be justified externally, and the composition of three filters increases computational overhead
-    relative to any single filter.
+  cost_paid: 'Requires continuous utility functions and well-behaved (convex) candidate
+    spaces for the veto-power measure to be defined; the price-proportional-to-approval
+    calibration is a design choice that must be justified externally, and the composition
+    of three filters increases computational overhead relative to any single filter.
 
     '
   preconditions:
-  - Each agent's approval set and utility function are well-defined over the candidate space
-  - Candidate space supports a measure (convex or halfspace-intersectable) for veto-power definition
-  - Approval scores are non-degenerate (not all near-uniform) so that price differentiation is meaningful
+  - Each agent's approval set and utility function are well-defined over the candidate
+    space
+  - Candidate space supports a measure (convex or halfspace-intersectable) for veto-power
+    definition
+  - Approval scores are non-degenerate (not all near-uniform) so that price differentiation
+    is meaningful
   failure_modes:
   - Discrete or non-convex candidate spaces where the veto-power measure is undefined
-  - Near-uniform approval profiles where price differentiation vanishes and the concept collapses toward
-    the degenerate unmodified veto core
-  - Environments where the three blocking principles are not all relevant, causing unnecessary over-filtering
+  - Near-uniform approval profiles where price differentiation vanishes and the concept
+    collapses toward the degenerate unmodified veto core
+  - Environments where the three blocking principles are not all relevant, causing
+    unnecessary over-filtering
 sources:
 - id: ARXIV-2609.10759
-  title: Where Should Society Draw the Line? A Social Choice Approach to Collective Consent
+  title: Where Should Society Draw the Line? A Social Choice Approach to Collective
+    Consent
   url: https://arxiv.org/abs/2609.10759
 solves:
 - P-where-should-society-draw-the-line-a-social-choice-appro
@@ -177,6 +202,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

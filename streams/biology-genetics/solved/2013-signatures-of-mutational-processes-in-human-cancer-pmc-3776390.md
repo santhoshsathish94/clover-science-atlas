@@ -12,161 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fa99bad49425eeeca0911e1360e769a9489f53cf24b959c3be971d76a1ffec98
-one_sentence_insight: Millions of passenger mutations across thousands of cancers, classified into 96
-  trinucleotide-context types, can be decomposed into distinct mutational signatures each revealing a
-  specific biological mechanism.
-the_trick: The key mechanism is exploiting passenger mutations—those unshaped by natural selection—whose
-  patterns faithfully record the mutational processes that generated them, combined with a 96-class trinucleotide-context
-  classification that separates mutations causing the same substitution type in different sequence contexts.
-  Applying non-negative matrix factorization to these high-resolution profiles across thousands of tumors
-  allows decomposition of composite mutation patterns into individual mutational signatures with quantifiable
-  per-sample exposures.
-counterfactual: Without the 96-class trinucleotide resolution, signatures producing the same substitution
-  type in different sequence contexts (e.g., UV-driven C>T at pyrimidine dimers versus 5-methyl-cytosine
-  deamination C>T at NpCpG) would be conflated into a single jumbled composite, making mechanistic attribution
-  impossible. Without passenger mutations, selection pressure on driver genes would contaminate the extracted
+one_sentence_insight: Millions of passenger mutations across thousands of cancers,
+  classified into 96 trinucleotide-context types, can be decomposed into distinct
+  mutational signatures each revealing a specific biological mechanism.
+the_trick: The key mechanism is exploiting passenger mutations—those unshaped by natural
+  selection—whose patterns faithfully record the mutational processes that generated
+  them, combined with a 96-class trinucleotide-context classification that separates
+  mutations causing the same substitution type in different sequence contexts. Applying
+  non-negative matrix factorization to these high-resolution profiles across thousands
+  of tumors allows decomposition of composite mutation patterns into individual mutational
+  signatures with quantifiable per-sample exposures.
+counterfactual: Without the 96-class trinucleotide resolution, signatures producing
+  the same substitution type in different sequence contexts (e.g., UV-driven C>T at
+  pyrimidine dimers versus 5-methyl-cytosine deamination C>T at NpCpG) would be conflated
+  into a single jumbled composite, making mechanistic attribution impossible. Without
+  passenger mutations, selection pressure on driver genes would contaminate the extracted
   patterns with fitness effects rather than pure mutational processes.
 enabling_conditions:
-- Massive data scale — 4,938,362 somatic mutations from 7,042 primary cancers across 30 classes providing
-  statistical power for decomposition
-- Trinucleotide-context classification yielding 96 mutation classes that distinguish signatures causing
-  identical substitution types in different sequence contexts
-- Availability of matched normal DNA to confirm somatic origin and extensive artifact filtering using
-  panels of 120+ normal genomes and 500+ normal exomes
-- Non-negative matrix factorization algorithm capable of separating composite mutation profiles into individual
-  signature contributions
-- Most somatic mutations being passengers unshaped by selection, so their patterns reflect mutational
-  processes rather than selective pressure
+- Massive data scale — 4,938,362 somatic mutations from 7,042 primary cancers across
+  30 classes providing statistical power for decomposition
+- Trinucleotide-context classification yielding 96 mutation classes that distinguish
+  signatures causing identical substitution types in different sequence contexts
+- Availability of matched normal DNA to confirm somatic origin and extensive artifact
+  filtering using panels of 120+ normal genomes and 500+ normal exomes
+- Non-negative matrix factorization algorithm capable of separating composite mutation
+  profiles into individual signature contributions
+- Most somatic mutations being passengers unshaped by selection, so their patterns
+  reflect mutational processes rather than selective pressure
 problem_structure:
-  objects: Mutation catalogues represented as matrices where each column is a 96-element non-negative
-    integer vector of somatic mutation counts (one per trinucleotide-context class) for a single cancer
-    sample, with thousands of such columns (samples) and a fixed 96-row dimension.
-  unknown: The signature matrix W (96 × K probability vectors, each column summing to 1) representing
-    K distinct mutational processes, and the exposure matrix H (K × N non-negative integers) quantifying
-    how many mutations each signature contributed to each sample.
-  constraints: All entries in W and H must be non-negative (mutations cannot be negative). Each column
-    of W must sum to 1 (probability vector). The product W·H must reconstruct the observed mutation catalogue
-    V. Signatures must be separable—mutually distinct enough in their 96-class profiles to be identifiable
-    from composites.
-  objective: Find the non-negative factorization V ≈ W·H that minimizes reconstruction error while yielding
-    signatures that are biologically interpretable, statistically robust, and validated through orthogonal
-    re-sequencing or visual curation.
-  regime: Large-sample regime with thousands of tumors and millions of mutations, where per-sample mutation
-    counts range from ~0.001/Mb to >400/Mb, providing sufficient statistical power to resolve multiple
-    simultaneous mutational processes.
-  invariants: Total mutation count per sample is preserved (sum of reconstructed counts equals observed
-    counts). Each signature's relative proportions across the 96 classes are invariant across samples
-    (a signature's profile does not change depending on which other signatures co-occur). Non-negativity
-    of all mutation counts and exposures is strictly maintained.
+  objects: Mutation catalogues represented as matrices where each column is a 96-element
+    non-negative integer vector of somatic mutation counts (one per trinucleotide-context
+    class) for a single cancer sample, with thousands of such columns (samples) and
+    a fixed 96-row dimension.
+  unknown: The signature matrix W (96 × K probability vectors, each column summing
+    to 1) representing K distinct mutational processes, and the exposure matrix H
+    (K × N non-negative integers) quantifying how many mutations each signature contributed
+    to each sample.
+  constraints: All entries in W and H must be non-negative (mutations cannot be negative).
+    Each column of W must sum to 1 (probability vector). The product W·H must reconstruct
+    the observed mutation catalogue V. Signatures must be separable—mutually distinct
+    enough in their 96-class profiles to be identifiable from composites.
+  objective: Find the non-negative factorization V ≈ W·H that minimizes reconstruction
+    error while yielding signatures that are biologically interpretable, statistically
+    robust, and validated through orthogonal re-sequencing or visual curation.
+  regime: Large-sample regime with thousands of tumors and millions of mutations,
+    where per-sample mutation counts range from ~0.001/Mb to >400/Mb, providing sufficient
+    statistical power to resolve multiple simultaneous mutational processes.
+  invariants: Total mutation count per sample is preserved (sum of reconstructed counts
+    equals observed counts). Each signature's relative proportions across the 96 classes
+    are invariant across samples (a signature's profile does not change depending
+    on which other signatures co-occur). Non-negativity of all mutation counts and
+    exposures is strictly maintained.
 failed_attempts:
-- approach: Studying mutations in a small number of driver genes (notably TP53) to infer mutational signatures
-    from hotspot mutation patterns.
+- approach: Studying mutations in a small number of driver genes (notably TP53) to
+    infer mutational signatures from hotspot mutation patterns.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Driver mutations are subject to strong selective pressure, so any signature extracted
-    from them was contaminated by selection effects rather than reflecting the pure mutational process,
-    making it impossible to cleanly separate cause from consequence.
+  why_it_failed: Driver mutations are subject to strong selective pressure, so any
+    signature extracted from them was contaminated by selection effects rather than
+    reflecting the pure mutational process, making it impossible to cleanly separate
+    cause from consequence.
   span: s:004
-- approach: Attempting to decompose composite mutation patterns from tumors with multiple simultaneous
-    mutational processes using only a handful of driver-gene mutations.
+- approach: Attempting to decompose composite mutation patterns from tumors with multiple
+    simultaneous mutational processes using only a handful of driver-gene mutations.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: When multiple mutational processes were operative—which is the norm—a composite signature
-    emerged that masked individual contributions, and the limited number of mutations available from driver
-    genes provided insufficient statistical power to disentangle the overlapping processes.
+  why_it_failed: When multiple mutational processes were operative—which is the norm—a
+    composite signature emerged that masked individual contributions, and the limited
+    number of mutations available from driver genes provided insufficient statistical
+    power to disentangle the overlapping processes.
   span: s:004
-- approach: Relying on sequencing technology of the era that could not generate enough somatic mutations
-    per sample for statistical decomposition.
+- approach: Relying on sequencing technology of the era that could not generate enough
+    somatic mutations per sample for statistical decomposition.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without thousands of mutations per genome, the signal from any single mutational process
-    would be drowned out by noise from others, requiring both a massive increase in data scale and a conceptual
-    shift toward using passenger mutations.
+  why_it_failed: Without thousands of mutations per genome, the signal from any single
+    mutational process would be drowned out by noise from others, requiring both a
+    massive increase in data scale and a conceptual shift toward using passenger mutations.
   span: s:005
 operator_interface:
   requires:
-  - A large catalogue of observations (thousands+) per sample, each classified into a fine-grained categorical
-    context space (≥96 classes) that resolves the generating process
-  - Observations must be predominantly unshaped by downstream selection (i.e., neutral/passenger), so
-    that their distribution reflects the generative process rather than selective filtering
+  - A large catalogue of observations (thousands+) per sample, each classified into
+    a fine-grained categorical context space (≥96 classes) that resolves the generating
+    process
+  - Observations must be predominantly unshaped by downstream selection (i.e., neutral/passenger),
+    so that their distribution reflects the generative process rather than selective
+    filtering
   - Non-negativity of all observed counts (no negative or signed contributions)
-  - Sufficient sample diversity so that at least some samples are dominated by individual processes, enabling
-    identifiability of the factorization
+  - Sufficient sample diversity so that at least some samples are dominated by individual
+    processes, enabling identifiability of the factorization
   produces:
-  - A set of K pure signature profiles (each a probability vector over the categorical context space)
-    and per-sample exposure weights, such that the composite observation profile is reconstructed as a
-    non-negative linear combination of pure profiles
-  - '{''Mechanistic attribution'': ''each extracted signature can be matched to a known or hypothesized
-    generative process via orthogonal validation''}'
+  - A set of K pure signature profiles (each a probability vector over the categorical
+    context space) and per-sample exposure weights, such that the composite observation
+    profile is reconstructed as a non-negative linear combination of pure profiles
+  - '{''Mechanistic attribution'': ''each extracted signature can be matched to a
+    known or hypothesized generative process via orthogonal validation''}'
   conflicts_with:
-  - When the number of simultaneously active processes K exceeds the identifiability bound given by the
-    dimensionality of the context space, signatures become non-identifiable
-  - When selection pressure is strong on the observed mutations, the extracted signatures reflect selective
-    filtering rather than the generative process
-  - When per-sample observation counts are too low, statistical noise overwhelms the decomposition and
-    spurious signatures are extracted
+  - When the number of simultaneously active processes K exceeds the identifiability
+    bound given by the dimensionality of the context space, signatures become non-identifiable
+  - When selection pressure is strong on the observed mutations, the extracted signatures
+    reflect selective filtering rather than the generative process
+  - When per-sample observation counts are too low, statistical noise overwhelms the
+    decomposition and spurious signatures are extracted
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A high-dimensional composite observation matrix is factored into a product of a low-rank
-    non-negative basis matrix (pure process profiles) and a non-negative coefficient matrix (per-sample
-    exposures), recovering latent generative components from mixed observations.
+  abstract_form: 'A high-dimensional composite observation matrix is factored into
+    a product of a low-rank non-negative basis matrix (pure process profiles) and
+    a non-negative coefficient matrix (per-sample exposures), recovering latent generative
+    components from mixed observations.
 
     '
-  before_state: 'A matrix V of shape (D × N) where D is the dimensionality of a fine-grained categorical
-    context space (e.g., 96 trinucleotide mutation classes) and N is the number of samples, each column
-    being a non-negative count vector representing a composite mixture of K unknown latent processes.
+  before_state: 'A matrix V of shape (D × N) where D is the dimensionality of a fine-grained
+    categorical context space (e.g., 96 trinucleotide mutation classes) and N is the
+    number of samples, each column being a non-negative count vector representing
+    a composite mixture of K unknown latent processes.
 
     '
-  obstacle: 'Multiple latent generative processes operate simultaneously on each sample, producing a composite
-    observation that conflates their individual contributions; additionally, the observation channel is
-    contaminated by selective pressure that distorts the pure process signal, making direct inspection
-    of individual samples unable to isolate any single process.
+  obstacle: 'Multiple latent generative processes operate simultaneously on each sample,
+    producing a composite observation that conflates their individual contributions;
+    additionally, the observation channel is contaminated by selective pressure that
+    distorts the pure process signal, making direct inspection of individual samples
+    unable to isolate any single process.
 
     '
-  transformation: 'Non-negative matrix factorization (NMF) decomposes V ≈ W · H, where W (D × K) is a
-    basis matrix whose columns are probability vectors (pure signature profiles) and H (K × N) is a coefficient
-    matrix whose entries are non-negative exposures, such that each sample''s composite profile is reconstructed
-    as a non-negative linear combination of K pure profiles. The factorization is constrained to be non-negative,
-    enforcing an additive generative model.
+  transformation: 'Non-negative matrix factorization (NMF) decomposes V ≈ W · H, where
+    W (D × K) is a basis matrix whose columns are probability vectors (pure signature
+    profiles) and H (K × N) is a coefficient matrix whose entries are non-negative
+    exposures, such that each sample''s composite profile is reconstructed as a non-negative
+    linear combination of K pure profiles. The factorization is constrained to be
+    non-negative, enforcing an additive generative model.
 
     '
-  invariant_exploited: 'Additive linearity of mutational processes: the composite mutation profile is
-    the sum of independent process-specific profiles, each contributing a fixed probability distribution
-    over the context space. The non-negativity constraint ensures a physically meaningful decomposition
-    (no cancellation of opposing processes). The key statistical invariant is that passenger mutations
-    are unshaped by selection, so their context distribution faithfully reflects the underlying generative
-    process.
+  invariant_exploited: 'Additive linearity of mutational processes: the composite
+    mutation profile is the sum of independent process-specific profiles, each contributing
+    a fixed probability distribution over the context space. The non-negativity constraint
+    ensures a physically meaningful decomposition (no cancellation of opposing processes).
+    The key statistical invariant is that passenger mutations are unshaped by selection,
+    so their context distribution faithfully reflects the underlying generative process.
 
     '
-  cost_paid: '(1) Requires a large number of observations per sample (thousands of mutations) to achieve
-    statistical power for decomposition; (2) the number of extractable signatures K is bounded by the
-    dimensionality D of the context space and the sample diversity; (3) signatures with cryptic or unknown
-    mechanisms cannot be mechanistically attributed; (4) spatially localized phenomena (e.g., clustered
-    hypermutation) are not captured by genome-wide decomposition; (5) some originally identified signatures
-    fail orthogonal validation (6 of 27 in the original study).
+  cost_paid: '(1) Requires a large number of observations per sample (thousands of
+    mutations) to achieve statistical power for decomposition; (2) the number of extractable
+    signatures K is bounded by the dimensionality D of the context space and the sample
+    diversity; (3) signatures with cryptic or unknown mechanisms cannot be mechanistically
+    attributed; (4) spatially localized phenomena (e.g., clustered hypermutation)
+    are not captured by genome-wide decomposition; (5) some originally identified
+    signatures fail orthogonal validation (6 of 27 in the original study).
 
     '
   preconditions:
-  - Observations are predominantly neutral (passenger) mutations unshaped by selective pressure, ensuring
-    the observed distribution reflects the generative process
-  - The categorical context space (D ≥ 96) is fine-grained enough to resolve distinct processes that produce
-    the same substitution type in different contexts
-  - Each sample has a sufficient number of observations (hundreds to thousands) for statistical decomposition
-  - The number of simultaneously active processes K is small relative to D and the sample diversity is
-    sufficient for identifiability
-  - Non-negativity holds: all contributions are additive and non-negative (no destructive interference
-      between processes)
+  - Observations are predominantly neutral (passenger) mutations unshaped by selective
+    pressure, ensuring the observed distribution reflects the generative process
+  - The categorical context space (D ≥ 96) is fine-grained enough to resolve distinct
+    processes that produce the same substitution type in different contexts
+  - Each sample has a sufficient number of observations (hundreds to thousands) for
+    statistical decomposition
+  - The number of simultaneously active processes K is small relative to D and the
+    sample diversity is sufficient for identifiability
+  - Non-negativity holds: all contributions are additive and non-negative (no destructive
+      interference between processes)
   failure_modes:
-  - When K approaches or exceeds D, the factorization becomes non-identifiable and signatures are not
-    uniquely recoverable
-  - When selection pressure is strong on observed mutations, extracted signatures reflect selective filtering
-    rather than the generative mutational process
-  - When per-sample observation counts are too low, noise dominates and spurious or unstable signatures
-    are extracted
-  - Spatially clustered mutations (localized hypermutation) violate the assumption of homogeneous process
-    distribution across the genome
-  - Processes with nearly identical context profiles are conflated into a single signature, losing mechanistic
-    resolution
+  - When K approaches or exceeds D, the factorization becomes non-identifiable and
+    signatures are not uniquely recoverable
+  - When selection pressure is strong on observed mutations, extracted signatures
+    reflect selective filtering rather than the generative mutational process
+  - When per-sample observation counts are too low, noise dominates and spurious or
+    unstable signatures are extracted
+  - Spatially clustered mutations (localized hypermutation) violate the assumption
+    of homogeneous process distribution across the genome
+  - Processes with nearly identical context profiles are conflated into a single signature,
+    losing mechanistic resolution
 sources:
 - id: PMC-3776390
   title: Signatures of mutational processes in human cancer
@@ -212,6 +227,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 42657fd12ff7f1ada9f34f04000ea5def67a738b028f25990ac041f6e4ef9545
-one_sentence_insight: A scanning capacitance tip held ~1 nm above a δ-doped silicon surface resolves individual
-  subsurface boron acceptors and extracts their quantum binding energies via voltage-position lever-arm
-  calibration.
-the_trick: Each dopant's capacitance peak appears at a distinct tip voltage because the electrostatic
-  lever arm between tip and dopant depends on the dopant's depth and lateral offset from the tip apex.
-  By fitting C-V curves with superpositions of single-electron capacitance models and extracting lever-arm
-  ratios, one converts voltage separations into lateral distances, enabling correlation of each acceptor's
+one_sentence_insight: A scanning capacitance tip held ~1 nm above a δ-doped silicon
+  surface resolves individual subsurface boron acceptors and extracts their quantum
+  binding energies via voltage-position lever-arm calibration.
+the_trick: Each dopant's capacitance peak appears at a distinct tip voltage because
+  the electrostatic lever arm between tip and dopant depends on the dopant's depth
+  and lateral offset from the tip apex. By fitting C-V curves with superpositions
+  of single-electron capacitance models and extracting lever-arm ratios, one converts
+  voltage separations into lateral distances, enabling correlation of each acceptor's
   binding energy with its nearest-neighbor spacing.
-counterfactual: Without lever-arm calibration, one could image dopant positions spatially but could not
-  extract individual binding energies or test how dopant-dopant proximity shifts quantum levels, leaving
-  the molecular-orbital-like interaction mechanism unverified.
+counterfactual: Without lever-arm calibration, one could image dopant positions spatially
+  but could not extract individual binding energies or test how dopant-dopant proximity
+  shifts quantum levels, leaving the molecular-orbital-like interaction mechanism
+  unverified.
 enabling_conditions:
-- δ-doped boron layer at precisely controlled 15 nm depth with areal density (1.7×10¹¹ cm⁻²) yielding
-  mean nearest-neighbor spacing (~12.1 nm) near the resolution limit
-- Bridge circuit subtracting ~20 fF background mutual capacitance to isolate single-hole charging signals
-- Tip maintained at ~1 nm standoff for sufficient capacitive coupling to individual dopants
-- Single-electron capacitance peak model (convolution of semi-elliptical peaks with Fermi-function derivative)
-  enabling quantitative lever-arm extraction
+- δ-doped boron layer at precisely controlled 15 nm depth with areal density (1.7×10¹¹
+  cm⁻²) yielding mean nearest-neighbor spacing (~12.1 nm) near the resolution limit
+- Bridge circuit subtracting ~20 fF background mutual capacitance to isolate single-hole
+  charging signals
+- Tip maintained at ~1 nm standoff for sufficient capacitive coupling to individual
+  dopants
+- Single-electron capacitance peak model (convolution of semi-elliptical peaks with
+  Fermi-function derivative) enabling quantitative lever-arm extraction
 problem_structure:
-  objects: Individual substitutional boron acceptor atoms in a silicon crystal, each characterized by
-    depth z, lateral position (x,y), charge state (neutral B⁰ or ionized B⁻ after capturing a hole), and
-    binding energy E_B⁺ for the neutral-to-ionized transition. A metallic scanning probe tip at variable
-    height h above the surface couples capacitively to each dopant.
-  unknown: The lateral position and binding energy of each individual subsurface acceptor, and how binding
-    energy shifts as a function of nearest-neighbor dopant distance.
-  constraints: Dopant layer depth fixed at 15 nm; mean nearest-neighbor spacing ~12.1 nm comparable to
-    the ~15 nm lateral resolution limit; background capacitance ~20 fF must be subtracted; tip drift between
-    measurements introduces lever-arm uncertainty; squared-Lorentzian spatial profile (not simple Lorentzian)
-    governs peak shape.
-  objective: Resolve individual dopants spatially, extract each dopant's binding energy from C-V peak
-    positions, and establish the quantitative relationship between binding energy and nearest-neighbor
-    distance.
-  regime: Single-dopant, few-dopant regime in a highly doped δ-layer at cryogenic temperatures; lateral
-    dimensions ~10–30 nm; energies ~meV; silicon with boron acceptors at 15 nm depth.
-  invariants: Each dopant produces exactly one charging event (single hole) visible as one C-V peak; the
-    lever arm α is a deterministic function of tip-dopant geometry (depth and lateral offset); binding
-    energy is a monotonic function of nearest-neighbor distance following a two-acceptor molecular model.
+  objects: Individual substitutional boron acceptor atoms in a silicon crystal, each
+    characterized by depth z, lateral position (x,y), charge state (neutral B⁰ or
+    ionized B⁻ after capturing a hole), and binding energy E_B⁺ for the neutral-to-ionized
+    transition. A metallic scanning probe tip at variable height h above the surface
+    couples capacitively to each dopant.
+  unknown: The lateral position and binding energy of each individual subsurface acceptor,
+    and how binding energy shifts as a function of nearest-neighbor dopant distance.
+  constraints: Dopant layer depth fixed at 15 nm; mean nearest-neighbor spacing ~12.1
+    nm comparable to the ~15 nm lateral resolution limit; background capacitance ~20
+    fF must be subtracted; tip drift between measurements introduces lever-arm uncertainty;
+    squared-Lorentzian spatial profile (not simple Lorentzian) governs peak shape.
+  objective: Resolve individual dopants spatially, extract each dopant's binding energy
+    from C-V peak positions, and establish the quantitative relationship between binding
+    energy and nearest-neighbor distance.
+  regime: Single-dopant, few-dopant regime in a highly doped δ-layer at cryogenic
+    temperatures; lateral dimensions ~10–30 nm; energies ~meV; silicon with boron
+    acceptors at 15 nm depth.
+  invariants: Each dopant produces exactly one charging event (single hole) visible
+    as one C-V peak; the lever arm α is a deterministic function of tip-dopant geometry
+    (depth and lateral offset); binding energy is a monotonic function of nearest-neighbor
+    distance following a two-acceptor molecular model.
 failed_attempts:
 - approach: Subsurface Charge Accumulation (SCA) imaging of donor clusters in GaAs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: SCA imaging successfully probed quantum states of clusters of subsurface donors in GaAs
-    but lacked sufficient spatial resolution to resolve charging of individual subsurface dopants, because
-    the 15 nm depth set a fundamental lateral resolution limit of ~15 nm while the mean nearest-neighbor
-    spacing was only 12.1 nm, making individual dopants indistinguishable.
+  why_it_failed: SCA imaging successfully probed quantum states of clusters of subsurface
+    donors in GaAs but lacked sufficient spatial resolution to resolve charging of
+    individual subsurface dopants, because the 15 nm depth set a fundamental lateral
+    resolution limit of ~15 nm while the mean nearest-neighbor spacing was only 12.1
+    nm, making individual dopants indistinguishable.
   span: s:004
 - approach: Resonant tunneling spectroscopy applied to boron acceptors in silicon
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Resonant tunneling spectroscopy showed a clear conductance resonance from boron acceptors
-    but could not spatially resolve individual dopants or directly measure their energy levels with position-dependent
-    precision, leaving the dopant-dopant interaction mechanism untested.
+  why_it_failed: Resonant tunneling spectroscopy showed a clear conductance resonance
+    from boron acceptors but could not spatially resolve individual dopants or directly
+    measure their energy levels with position-dependent precision, leaving the dopant-dopant
+    interaction mechanism untested.
   span: s:004
 operator_interface:
   requires:
-  - A spatially localized probe tip within tunneling distance (~1 nm) of a planar surface hosting discrete
-    charge-trapping sites at fixed depth
-  - A background capacitance bridge or equivalent common-mode rejection to isolate single-charge charging
-    signals from bulk dielectric response
-  - A known or calibratable electrostatic geometry (tip-dopant voltage divider) mapping lever-arm ratios
-    to lateral distances
-  - Discrete charging events producing sharp, resolvable peaks in the swept-voltage capacitance curve
-    (single-electron regime)
+  - A spatially localized probe tip within tunneling distance (~1 nm) of a planar
+    surface hosting discrete charge-trapping sites at fixed depth
+  - A background capacitance bridge or equivalent common-mode rejection to isolate
+    single-charge charging signals from bulk dielectric response
+  - A known or calibratable electrostatic geometry (tip-dopant voltage divider) mapping
+    lever-arm ratios to lateral distances
+  - Discrete charging events producing sharp, resolvable peaks in the swept-voltage
+    capacitance curve (single-electron regime)
   produces:
-  - Per-site lever-arm parameters encoding depth and lateral offset from the probe axis
-  - Per-site binding energies extracted from peak voltages via the calibrated lever arm
+  - Per-site lever-arm parameters encoding depth and lateral offset from the probe
+    axis
+  - Per-site binding energies extracted from peak voltages via the calibrated lever
+    arm
   - Pairwise lateral distances between individual sites derived from lever-arm ratios
-  - A binding-energy-versus-distance correlation revealing inter-site interaction potentials
+  - A binding-energy-versus-distance correlation revealing inter-site interaction
+    potentials
   conflicts_with:
-  - Tip drift between successive measurements alters lever arms, corrupting absolute energy calibration
-  - Sites closer than the lateral resolution limit (~depth) cannot be individually resolved; peak overlap
-    prevents single-electron fitting
-  - The electrostatic voltage-divider model assumes a specific geometry; deviations (surface roughness,
-    dielectric inhomogeneity) break the lever-arm-to-distance mapping
+  - Tip drift between successive measurements alters lever arms, corrupting absolute
+    energy calibration
+  - Sites closer than the lateral resolution limit (~depth) cannot be individually
+    resolved; peak overlap prevents single-electron fitting
+  - The electrostatic voltage-divider model assumes a specific geometry; deviations
+    (surface roughness, dielectric inhomogeneity) break the lever-arm-to-distance
+    mapping
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A spatially localized probe sweeps a control parameter (voltage) while held at fixed
-    position above a planar system containing discrete localized states at known depth; each state produces
-    a distinct spectral peak whose position encodes a geometric lever arm determined by lateral offset,
-    and fitting these peaks with a single-event model plus a calibrated voltage-divider relation simultaneously
+  abstract_form: 'A spatially localized probe sweeps a control parameter (voltage)
+    while held at fixed position above a planar system containing discrete localized
+    states at known depth; each state produces a distinct spectral peak whose position
+    encodes a geometric lever arm determined by lateral offset, and fitting these
+    peaks with a single-event model plus a calibrated voltage-divider relation simultaneously
     extracts per-state energy levels and pairwise spatial distances.
 
     '
-  before_state: 'A planar substrate with a dense layer of discrete charge-trapping sites at fixed depth
-    below the surface, where the mean inter-site spacing is comparable to or smaller than the depth, making
-    individual sites unresolvable by direct imaging alone.
+  before_state: 'A planar substrate with a dense layer of discrete charge-trapping
+    sites at fixed depth below the surface, where the mean inter-site spacing is comparable
+    to or smaller than the depth, making individual sites unresolvable by direct imaging
+    alone.
 
     '
-  obstacle: 'The lateral resolution of the probe is fundamentally limited by the depth of the site layer,
-    which is comparable to or larger than the mean inter-site spacing; prior methods could detect clusters
-    of sites but could not disentangle individual contributions or extract per-site energy parameters
-    with positional precision.
+  obstacle: 'The lateral resolution of the probe is fundamentally limited by the depth
+    of the site layer, which is comparable to or larger than the mean inter-site spacing;
+    prior methods could detect clusters of sites but could not disentangle individual
+    contributions or extract per-site energy parameters with positional precision.
 
     '
-  transformation: 'Sweep a control voltage at fixed tip position to produce capacitance peaks corresponding
-    to single charge events at individual sites; fit each peak with a single-event capacitance model parameterized
-    by a lever arm α(z,r) that encodes the fraction of applied voltage dropping across the probe-site
-    path; extract lever-arm ratios between peaks to map lateral distances via an electrostatic voltage-divider
+  transformation: 'Sweep a control voltage at fixed tip position to produce capacitance
+    peaks corresponding to single charge events at individual sites; fit each peak
+    with a single-event capacitance model parameterized by a lever arm α(z,r) that
+    encodes the fraction of applied voltage dropping across the probe-site path; extract
+    lever-arm ratios between peaks to map lateral distances via an electrostatic voltage-divider
     calibration; correlate extracted binding energies with nearest-neighbor distances.
 
     '
-  invariant_exploited: 'The electrostatic voltage-divider geometry provides a deterministic, monotonic
-    mapping from lever-arm ratio to lateral distance, exploiting the fact that the fraction of voltage
-    coupled to a buried site depends only on its depth and lateral offset from the probe—this geometric
-    invariant is stable under changes in absolute voltage and allows relative distances to be extracted
-    without independent spatial calibration.
+  invariant_exploited: 'The electrostatic voltage-divider geometry provides a deterministic,
+    monotonic mapping from lever-arm ratio to lateral distance, exploiting the fact
+    that the fraction of voltage coupled to a buried site depends only on its depth
+    and lateral offset from the probe—this geometric invariant is stable under changes
+    in absolute voltage and allows relative distances to be extracted without independent
+    spatial calibration.
 
     '
-  cost_paid: 'Requires a bridge circuit to subtract ~20 fF background capacitance; peak fitting assumes
-    a specific semi-elliptical lineshape convolved with the Fermi derivative; the squared-Lorentzian spatial
-    profile is empirical rather than first-principles; tip drift between measurements introduces ±1 meV
-    uncertainty in absolute energies; the method resolves sites only down to the depth-limited lateral
-    resolution (~15 nm).
+  cost_paid: 'Requires a bridge circuit to subtract ~20 fF background capacitance;
+    peak fitting assumes a specific semi-elliptical lineshape convolved with the Fermi
+    derivative; the squared-Lorentzian spatial profile is empirical rather than first-principles;
+    tip drift between measurements introduces ±1 meV uncertainty in absolute energies;
+    the method resolves sites only down to the depth-limited lateral resolution (~15
+    nm).
 
     '
   preconditions:
-  - Discrete charge-trapping sites must be dilute enough (or deep enough) that individual charging events
-    produce resolvable spectral peaks rather than a continuous density-of-states background
-  - The probe must maintain sub-nanometer standoff distance to achieve sufficient capacitive coupling
-    to buried sites
-  - The electrostatic geometry (planar surface, point-like probe apex, homogeneous dielectric) must be
-    approximately satisfied for the voltage-divider calibration to hold
-  - The control-parameter sweep range must encompass the charging energies of all targeted sites
+  - Discrete charge-trapping sites must be dilute enough (or deep enough) that individual
+    charging events produce resolvable spectral peaks rather than a continuous density-of-states
+    background
+  - The probe must maintain sub-nanometer standoff distance to achieve sufficient
+    capacitive coupling to buried sites
+  - The electrostatic geometry (planar surface, point-like probe apex, homogeneous
+    dielectric) must be approximately satisfied for the voltage-divider calibration
+    to hold
+  - The control-parameter sweep range must encompass the charging energies of all
+    targeted sites
   failure_modes:
-  - At inter-site distances below the depth-limited resolution, peaks overlap and single-event fitting
-    becomes degenerate
-  - Tip drift or repositioning changes the lever arm for each site, invalidating cross-measurement energy
-    comparisons
-  - If the dielectric environment is inhomogeneous or the surface is non-planar, the voltage-divider model
-    breaks and lever-arm-to-distance mapping becomes unreliable
-  - At very close inter-site separations where the two-site molecular picture fails, the extracted binding
-    energies lose physical meaning within the assumed model
+  - At inter-site distances below the depth-limited resolution, peaks overlap and
+    single-event fitting becomes degenerate
+  - Tip drift or repositioning changes the lever arm for each site, invalidating cross-measurement
+    energy comparisons
+  - If the dielectric environment is inhomogeneous or the surface is non-planar, the
+    voltage-divider model breaks and lever-arm-to-distance mapping becomes unreliable
+  - At very close inter-site separations where the two-site molecular picture fails,
+    the extracted binding energies lose physical meaning within the assumed model
 sources:
 - id: ARXIV-0904.2617
   title: Single-Electron Capacitance Spectroscopy of Individual Dopants in Silicon
@@ -189,6 +211,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

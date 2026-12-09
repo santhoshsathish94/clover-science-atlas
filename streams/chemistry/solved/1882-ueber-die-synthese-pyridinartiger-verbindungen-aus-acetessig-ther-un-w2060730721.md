@@ -12,154 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 95963247426bdbfd033de11241ff5940dc882b93577a42a3d0e8daa8b9f500bf
-one_sentence_insight: Hantzsch condensed two molecules of acetoacetic ester with one of aldehydeammonia
-  in a single clean step to build a dihydropyridine skeleton, whose oxidation yields genuine pyridine-ring
-  derivatives for the first time.
-the_trick: Instead of attacking the stable pyridine ring directly or relying on destructive distillation,
-  Hantzsch exploited the reactive active-methylene group of acetoacetic ester alongside the nucleophilic
-  nitrogen of aldehydeammonia, letting a three-molecule condensation (2 ester + 1 aldehydeammoniak → 1
-  product + 3 H₂O) assemble a dihydropyridine ring in one high-yield, easily crystallised step. The resulting
-  Hydrocollidindicarbonsaureäther is a single well-defined crystalline body (68–70 % yield, mp 131 °C)
-  whose nitric-acid oxidation cleanly removes two hydrogens to deliver a genuine pyridine derivative.
-counterfactual: Without this condensation route, pyridine bases could only be obtained in extremely small
-  quantities from destructive distillation or from complicated multi-step syntheses whose intermediate
-  products were poorly understood, making systematic study of pyridine chemistry practically impossible.
+one_sentence_insight: Hantzsch condensed two molecules of acetoacetic ester with one
+  of aldehydeammonia in a single clean step to build a dihydropyridine skeleton, whose
+  oxidation yields genuine pyridine-ring derivatives for the first time.
+the_trick: Instead of attacking the stable pyridine ring directly or relying on destructive
+  distillation, Hantzsch exploited the reactive active-methylene group of acetoacetic
+  ester alongside the nucleophilic nitrogen of aldehydeammonia, letting a three-molecule
+  condensation (2 ester + 1 aldehydeammoniak → 1 product + 3 H₂O) assemble a dihydropyridine
+  ring in one high-yield, easily crystallised step. The resulting Hydrocollidindicarbonsaureäther
+  is a single well-defined crystalline body (68–70 % yield, mp 131 °C) whose nitric-acid
+  oxidation cleanly removes two hydrogens to deliver a genuine pyridine derivative.
+counterfactual: Without this condensation route, pyridine bases could only be obtained
+  in extremely small quantities from destructive distillation or from complicated
+  multi-step syntheses whose intermediate products were poorly understood, making
+  systematic study of pyridine chemistry practically impossible.
 enabling_conditions:
-- Acetoacetic ester possesses an active-methylene group reactive enough to undergo condensation under
-  mild conditions, unlike acetone which yields unseparable mixtures.
-- Aldehydeammonia provides a nucleophilic nitrogen that can bridge two ester fragments in a single condensation
-  event.
-- The dihydropyridine product is sufficiently stable and crystalline to be isolated, purified by recrystallisation
-  from hot alcohol, and characterised by elemental analysis and bromine-uptake stoichiometry.
-- Concentrated nitric acid can selectively remove two hydrogen atoms from the dihydro ring to aromatise
-  it into a genuine pyridine derivative without destroying the ester substituents.
+- Acetoacetic ester possesses an active-methylene group reactive enough to undergo
+  condensation under mild conditions, unlike acetone which yields unseparable mixtures.
+- Aldehydeammonia provides a nucleophilic nitrogen that can bridge two ester fragments
+  in a single condensation event.
+- The dihydropyridine product is sufficiently stable and crystalline to be isolated,
+  purified by recrystallisation from hot alcohol, and characterised by elemental analysis
+  and bromine-uptake stoichiometry.
+- Concentrated nitric acid can selectively remove two hydrogen atoms from the dihydro
+  ring to aromatise it into a genuine pyridine derivative without destroying the ester
+  substituents.
 problem_structure:
-  objects: Pyridine-base derivatives (pyridine, picolin, lutidin, collidin) — six-membered aromatic nitrogen
-    heterocycles with methyl substituents at various ring positions, plus their carboxylic-acid oxidation
-    products.
-  unknown: A general, high-yield synthetic route that assembles the pyridine ring from simple, constitutionally
-    known starting materials and yields a single well-defined crystalline intermediate whose structure
-    can be verified and whose oxidation confirms the ring skeleton.
-  constraints: The pyridine ring is extraordinarily stable and resists all decomposition into simpler
-    constitutionally known fragments; prior synthetic routes produce only mixtures or extremely small
-    quantities; intermediates must be trackable and characterisable by elemental analysis, melting point,
-    and halogen-uptake stoichiometry.
-  objective: Produce a single, pure, crystalline condensation product from acetoacetic ester and aldehydeammonia
-    in high yield, then oxidise it to a genuine pyridine derivative whose structure is confirmed by downstream
-    oxidation to known pyridine-polycarboxylic acids.
-  regime: Bulk organic synthesis at gram-to-hundred-gram scale (260 g and 104 g batches reported), using
-    classical wet-chemistry techniques — recrystallisation, fractional distillation, elemental analysis,
-    and halogenation stoichiometry.
-  invariants: Atom conservation in the condensation (2 C₆H₁₀O₃ + C₂H₇ON → C₁₄H₂₁NO₄ + 3 H₂O); the nitrogen
-    atom from aldehydeammonia is incorporated into the ring; the two ester groups remain pendant on the
-    dihydropyridine core; bromine uptake stoichiometry (6 Br atoms, not 8) is invariant across batches.
+  objects: Pyridine-base derivatives (pyridine, picolin, lutidin, collidin) — six-membered
+    aromatic nitrogen heterocycles with methyl substituents at various ring positions,
+    plus their carboxylic-acid oxidation products.
+  unknown: A general, high-yield synthetic route that assembles the pyridine ring
+    from simple, constitutionally known starting materials and yields a single well-defined
+    crystalline intermediate whose structure can be verified and whose oxidation confirms
+    the ring skeleton.
+  constraints: The pyridine ring is extraordinarily stable and resists all decomposition
+    into simpler constitutionally known fragments; prior synthetic routes produce
+    only mixtures or extremely small quantities; intermediates must be trackable and
+    characterisable by elemental analysis, melting point, and halogen-uptake stoichiometry.
+  objective: Produce a single, pure, crystalline condensation product from acetoacetic
+    ester and aldehydeammonia in high yield, then oxidise it to a genuine pyridine
+    derivative whose structure is confirmed by downstream oxidation to known pyridine-polycarboxylic
+    acids.
+  regime: Bulk organic synthesis at gram-to-hundred-gram scale (260 g and 104 g batches
+    reported), using classical wet-chemistry techniques — recrystallisation, fractional
+    distillation, elemental analysis, and halogenation stoichiometry.
+  invariants: Atom conservation in the condensation (2 C₆H₁₀O₃ + C₂H₇ON → C₁₄H₂₁NO₄
+    + 3 H₂O); the nitrogen atom from aldehydeammonia is incorporated into the ring;
+    the two ester groups remain pendant on the dihydropyridine core; bromine uptake
+    stoichiometry (6 Br atoms, not 8) is invariant across batches.
 failed_attempts:
-- approach: Zeayer's synthesis of Collidin by heating aldehydeammoniak, and later from Aldoldammoniak
+- approach: Zeayer's synthesis of Collidin by heating aldehydeammoniak, and later
+    from Aldoldammoniak
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Zeayer's route produced Collidin but in quantities described as "nur sehr untergeordneter
-    Natur" — only very subordinate amounts — and the process was too complicated to be general or scalable.
+  why_it_failed: Zeayer's route produced Collidin but in quantities described as "nur
+    sehr untergeordneter Natur" — only very subordinate amounts — and the process
+    was too complicated to be general or scalable.
   span: s:002
 - approach: Kraimer's synthesis of Collidin from ammonia acting on Aethglyiderichlorid
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Kraimer's route from ammonia and Aethglyiderichlorid yielded Collidin only in "äusserst
-    geringen Quantitäten" — extremely small quantities — making it impractical for systematic study.
+  why_it_failed: Kraimer's route from ammonia and Aethglyiderichlorid yielded Collidin
+    only in "äusserst geringen Quantitäten" — extremely small quantities — making
+    it impractical for systematic study.
   span: s:002
-- approach: Smith's production of picolinic acid from Amylnitrat via Phosphorpentoxyd dehydration
+- approach: Smith's production of picolinic acid from Amylnitrat via Phosphorpentoxyd
+    dehydration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Smith's dehydration of Amylnitrat with Phosphorpentoxyd produced picolinic acid only
-    in extremely small quantities, offering no general or scalable route to pyridine derivatives.
+  why_it_failed: Smith's dehydration of Amylnitrat with Phosphorpentoxyd produced
+    picolinic acid only in extremely small quantities, offering no general or scalable
+    route to pyridine derivatives.
   span: s:002
 - approach: Ranney's synthesis of picolinic acid from Cyanwasserstoff and Aethoxylessigsäure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Ranney's route from hydrogen cyanide and Aethoxylessigsäure also yielded picolinic acid
-    only in "äusserst geringen Quantitäten," suffering the same fundamental limitation of extremely low
-    yield.
+  why_it_failed: Ranney's route from hydrogen cyanide and Aethoxylessigsäure also
+    yielded picolinic acid only in "äusserst geringen Quantitäten," suffering the
+    same fundamental limitation of extremely low yield.
   span: s:002
-- approach: Bottinger's synthesis of Picolindicarbonsäure from ammonia derivatives of Brenztraubensäure
+- approach: Bottinger's synthesis of Picolindicarbonsäure from ammonia derivatives
+    of Brenztraubensäure
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bottinger obtained a Picolindicarbonsäure but could explain its formation only by assuming
-    "ziemlich complicirler Zwischenreactionen" — considerably complicated intermediate reactions — whose
-    products could not be tracked or identified, leaving the mechanism opaque.
+  why_it_failed: Bottinger obtained a Picolindicarbonsäure but could explain its formation
+    only by assuming "ziemlich complicirler Zwischenreactionen" — considerably complicated
+    intermediate reactions — whose products could not be tracked or identified, leaving
+    the mechanism opaque.
   span: s:005
 - approach: Hantzsch's own trial with acetone and aldehydeammoniak
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Hantzsch's own trial with acetone and aldehydeammoniak did produce pyridine-like bases
-    in "reichlicher Menge," but the product was a mixture of such diverse substances that even repeated
-    fractional distillation could not separate them — only bases with fewer than eight carbon atoms could
-    be confirmed with certainty.
+  why_it_failed: Hantzsch's own trial with acetone and aldehydeammoniak did produce
+    pyridine-like bases in "reichlicher Menge," but the product was a mixture of such
+    diverse substances that even repeated fractional distillation could not separate
+    them — only bases with fewer than eight carbon atoms could be confirmed with certainty.
   span: s:006
 operator_interface:
   requires:
-  - A nucleophilic nitrogen source bearing at least one condensable C=N or C=O electrophilic site
-  - A nucleophilic carbon partner with an activated methylene flanked by at least two electron-withdrawing
-    groups
-  - Reaction conditions permitting elimination of small-molecule byproducts (e.g. water) to drive condensation
-    forward
+  - A nucleophilic nitrogen source bearing at least one condensable C=N or C=O electrophilic
+    site
+  - A nucleophilic carbon partner with an activated methylene flanked by at least
+    two electron-withdrawing groups
+  - Reaction conditions permitting elimination of small-molecule byproducts (e.g.
+    water) to drive condensation forward
   produces:
-  - A single crystalline cyclic product from multiple open-chain precursors in one convergent step
-  - A partially saturated ring scaffold amenable to downstream oxidation to a fully aromatic system
+  - A single crystalline cyclic product from multiple open-chain precursors in one
+    convergent step
+  - A partially saturated ring scaffold amenable to downstream oxidation to a fully
+    aromatic system
   conflicts_with:
-  - When the carbon partner lacks sufficient methylene activation, the condensation yields inseparable
-    mixtures rather than a single product
-  - When the ring environment sterically or electronically locks ester groups, saponification and certain
-    cleavage pathways are blocked
+  - When the carbon partner lacks sufficient methylene activation, the condensation
+    yields inseparable mixtures rather than a single product
+  - When the ring environment sterically or electronically locks ester groups, saponification
+    and certain cleavage pathways are blocked
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: convergent_multicomponent_ring_closure
-  abstract_form: 'Multiple simple open-chain molecules bearing complementary reactive sites (nucleophilic
-    carbon and electrophilic carbon–nitrogen) undergo a single convergent condensation with elimination
-    of small-molecule byproducts, assembling a cyclic scaffold in one step from three or more precursors.
+  abstract_form: 'Multiple simple open-chain molecules bearing complementary reactive
+    sites (nucleophilic carbon and electrophilic carbon–nitrogen) undergo a single
+    convergent condensation with elimination of small-molecule byproducts, assembling
+    a cyclic scaffold in one step from three or more precursors.
 
     '
-  before_state: 'A set of simple, well-characterised open-chain molecules each possessing one type of
-    reactive functional group; no cyclic structure exists; the target ring topology is inaccessible by
-    any single-step route.
+  before_state: 'A set of simple, well-characterised open-chain molecules each possessing
+    one type of reactive functional group; no cyclic structure exists; the target
+    ring topology is inaccessible by any single-step route.
 
     '
-  obstacle: 'Direct construction of the target ring requires either destructive degradation of stable
-    precursors or a multi-step sequence whose intermediates are opaque and whose yields are negligible;
-    alternative single-step routes from a different partner produce inseparable mixtures.
+  obstacle: 'Direct construction of the target ring requires either destructive degradation
+    of stable precursors or a multi-step sequence whose intermediates are opaque and
+    whose yields are negligible; alternative single-step routes from a different partner
+    produce inseparable mixtures.
 
     '
-  transformation: 'Select a partner molecule whose activated methylene (flanked by two electron-withdrawing
-    groups) provides controlled nucleophilic reactivity, and combine it stoichiometrically with a bifunctional
-    electrophile–nucleophile molecule so that a multi-bond condensation with small-molecule elimination
-    closes a ring in a single high-yield crystallisation step.
+  transformation: 'Select a partner molecule whose activated methylene (flanked by
+    two electron-withdrawing groups) provides controlled nucleophilic reactivity,
+    and combine it stoichiometrically with a bifunctional electrophile–nucleophile
+    molecule so that a multi-bond condensation with small-molecule elimination closes
+    a ring in a single high-yield crystallisation step.
 
     '
-  invariant_exploited: 'Stoichiometric atom-count conservation across the condensation: the exact molecular
-    formula of the cyclic product is fixed by the sum of precursor atoms minus the eliminated byproduct
-    atoms, enabling unambiguous structural verification by elemental analysis and selective reagent uptake
-    (e.g. halogen addition stoichiometry).
+  invariant_exploited: 'Stoichiometric atom-count conservation across the condensation:
+    the exact molecular formula of the cyclic product is fixed by the sum of precursor
+    atoms minus the eliminated byproduct atoms, enabling unambiguous structural verification
+    by elemental analysis and selective reagent uptake (e.g. halogen addition stoichiometry).
 
     '
-  cost_paid: 'The ring environment created by the condensation locks certain functional groups (esters)
-    against standard cleavage (saponification fails); downstream oxidation is required to reach the fully
-    aromatic target; the partner selection is critical — substituting a less-activated methylene donor
-    yields mixtures instead of a single product.
+  cost_paid: 'The ring environment created by the condensation locks certain functional
+    groups (esters) against standard cleavage (saponification fails); downstream oxidation
+    is required to reach the fully aromatic target; the partner selection is critical
+    — substituting a less-activated methylene donor yields mixtures instead of a single
+    product.
 
     '
   preconditions:
-  - At least one precursor must contain an activated methylene group (C–H flanked by two or more electron-withdrawing
-    substituents) enabling controlled nucleophilic addition
-  - At least one precursor must contain a bifunctional electrophilic–nucleophilic motif (e.g. imine +
-    amine) enabling multi-point attachment
-  - Reaction conditions must permit elimination of small-molecule byproducts to shift equilibrium toward
-    the cyclic product
+  - At least one precursor must contain an activated methylene group (C–H flanked
+    by two or more electron-withdrawing substituents) enabling controlled nucleophilic
+    addition
+  - At least one precursor must contain a bifunctional electrophilic–nucleophilic
+    motif (e.g. imine + amine) enabling multi-point attachment
+  - Reaction conditions must permit elimination of small-molecule byproducts to shift
+    equilibrium toward the cyclic product
   failure_modes:
-  - If the carbon partner lacks sufficient methylene activation (e.g. a simple ketone instead of a β-keto
-    ester), the condensation produces a mixture of inseparable products rather than a single crystalline
-    body
-  - The locked ring environment can block standard functional-group transformations (saponification, certain
-    acid cleavages), requiring alternative deprotection or oxidation strategies
-  - Halogen-substituted vs. hydrogen-substituted ring variants can exhibit divergent reactivity, so the
-    specific substitution pattern must be verified before proceeding to downstream steps
+  - If the carbon partner lacks sufficient methylene activation (e.g. a simple ketone
+    instead of a β-keto ester), the condensation produces a mixture of inseparable
+    products rather than a single crystalline body
+  - The locked ring environment can block standard functional-group transformations
+    (saponification, certain acid cleavages), requiring alternative deprotection or
+    oxidation strategies
+  - Halogen-substituted vs. hydrogen-substituted ring variants can exhibit divergent
+    reactivity, so the specific substitution pattern must be verified before proceeding
+    to downstream steps
 sources:
 - id: W2060730721
   title: Ueber die Synthese pyridinartiger Verbindungen aus Acetessigäther und Aldehydammoniak
@@ -205,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

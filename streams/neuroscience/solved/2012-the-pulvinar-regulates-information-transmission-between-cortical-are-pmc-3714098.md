@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3714098
 kind: solved_problem
-title: The Pulvinar Regulates Information Transmission Between Cortical Areas Based on Attention Demands
+title: The Pulvinar Regulates Information Transmission Between Cortical Areas Based
+  on Attention Demands
 year: 2012
 streams:
 - neuroscience
@@ -12,156 +13,183 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9ec01ccea32ba0bf8be144a4e7db4ce84bd22c197dfa7236eaa5af9a88d88e55
-one_sentence_insight: The pulvinar dynamically gates synchrony between cortical areas V4 and TEO according
-  to the locus of spatial attention, routing information across the visual hierarchy.
-the_trick: Researchers used individual-animal diffusion tensor imaging tractography to map each monkey's
-  unique pulvino-cortical connectivity, ensuring electrodes landed in the overlap zone where pulvinar
-  neurons project to both V4 and TEO simultaneously. They then recorded spikes and local field potentials
-  from all three areas during an attention task and applied conditional Granger causality to isolate pulvinar-driven
+one_sentence_insight: The pulvinar dynamically gates synchrony between cortical areas
+  V4 and TEO according to the locus of spatial attention, routing information across
+  the visual hierarchy.
+the_trick: Researchers used individual-animal diffusion tensor imaging tractography
+  to map each monkey's unique pulvino-cortical connectivity, ensuring electrodes landed
+  in the overlap zone where pulvinar neurons project to both V4 and TEO simultaneously.
+  They then recorded spikes and local field potentials from all three areas during
+  an attention task and applied conditional Granger causality to isolate pulvinar-driven
   directional influence from direct cortico-cortical effects.
-counterfactual: Without pulvinar-mediated synchronization, direct cortico-cortical influences during the
-  attention delay period were too weak to maintain inter-areal coherence, so attention-dependent routing
-  of visual information between cortical stages would fail. Without individual-animal tractography, electrodes
-  could not be reliably placed in the functionally relevant interconnected pulvinar zones, making the
-  entire measurement impossible.
+counterfactual: Without pulvinar-mediated synchronization, direct cortico-cortical
+  influences during the attention delay period were too weak to maintain inter-areal
+  coherence, so attention-dependent routing of visual information between cortical
+  stages would fail. Without individual-animal tractography, electrodes could not
+  be reliably placed in the functionally relevant interconnected pulvinar zones, making
+  the entire measurement impossible.
 enabling_conditions:
-- Individual-animal DTI probabilistic tractography to map each monkey's unique pulvino-cortical projection
-  zones and their V4-TEO overlap region
-- Simultaneous multi-area recording of spikes and local field potentials from pulvinar, V4, and TEO during
-  a controlled visuo-spatial attention flanker task
-- Conditional Granger causality analysis in the frequency domain to disentangle pulvino-cortical from
-  cortico-cortical directional influences
+- Individual-animal DTI probabilistic tractography to map each monkey's unique pulvino-cortical
+  projection zones and their V4-TEO overlap region
+- Simultaneous multi-area recording of spikes and local field potentials from pulvinar,
+  V4, and TEO during a controlled visuo-spatial attention flanker task
+- Conditional Granger causality analysis in the frequency domain to disentangle pulvino-cortical
+  from cortico-cortical directional influences
 - Post-hoc structural verification of electrode tracks via imaging scans
 problem_structure:
-  objects: Three simultaneously recorded neural populations (pulvinar, V4, TEO) in a macaque visual system,
-    each yielding spike trains and local field potentials during an attention task with cued spatial focus.
-  unknown: Whether and how the pulvinar mediates attention-dependent directional influence and synchrony
-    between two cortical areas, relative to direct cortico-cortical pathways.
-  constraints: V4 and TEO connect only with restricted but overlapping zones in the pulvinar, requiring
-    precise individual-animal anatomical mapping. Attention effects must be distinguished from visual
-    stimulation effects by isolating the delay period. Direct cortico-cortical and pulvino-cortical pathways
-    are anatomically entangled and must be statistically disentangled.
-  objective: Identify the dominant pathway (pulvino-cortical vs. cortico-cortical) that establishes and
-    maintains inter-areal cortical synchrony during spatial attention, and characterize the frequency
-    bands and coupling mechanisms involved.
-  regime: In vivo macaque visual cortex during the delay period of a visuo-spatial attention task, where
-    attention is maintained internally without ongoing visual stimulation.
-  invariants: Alpha-band (8-15 Hz) oscillations serve as the primary carrier of pulvinar-cortical synchrony.
-    Cross-frequency coupling between alpha phase and gamma power is a stable signature of attention-modulated
-    inter-areal communication. The anatomical overlap zone in the pulvinar receiving both V4 and TEO projections
-    is fixed per animal.
+  objects: Three simultaneously recorded neural populations (pulvinar, V4, TEO) in
+    a macaque visual system, each yielding spike trains and local field potentials
+    during an attention task with cued spatial focus.
+  unknown: Whether and how the pulvinar mediates attention-dependent directional influence
+    and synchrony between two cortical areas, relative to direct cortico-cortical
+    pathways.
+  constraints: V4 and TEO connect only with restricted but overlapping zones in the
+    pulvinar, requiring precise individual-animal anatomical mapping. Attention effects
+    must be distinguished from visual stimulation effects by isolating the delay period.
+    Direct cortico-cortical and pulvino-cortical pathways are anatomically entangled
+    and must be statistically disentangled.
+  objective: Identify the dominant pathway (pulvino-cortical vs. cortico-cortical)
+    that establishes and maintains inter-areal cortical synchrony during spatial attention,
+    and characterize the frequency bands and coupling mechanisms involved.
+  regime: In vivo macaque visual cortex during the delay period of a visuo-spatial
+    attention task, where attention is maintained internally without ongoing visual
+    stimulation.
+  invariants: Alpha-band (8-15 Hz) oscillations serve as the primary carrier of pulvinar-cortical
+    synchrony. Cross-frequency coupling between alpha phase and gamma power is a stable
+    signature of attention-modulated inter-areal communication. The anatomical overlap
+    zone in the pulvinar receiving both V4 and TEO projections is fixed per animal.
 failed_attempts:
-- approach: Prior studies showing attention modulates pulvinar neuron response magnitude and that pulvinar
-    lesions cause attentional deficits, without establishing active coordination of inter-areal synchrony.
+- approach: Prior studies showing attention modulates pulvinar neuron response magnitude
+    and that pulvinar lesions cause attentional deficits, without establishing active
+    coordination of inter-areal synchrony.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These studies demonstrated that the pulvinar is involved in attention but did not establish
-    whether it actively coordinates synchrony between cortical areas, leaving the mechanistic role of
-    cortico-pulvino-cortical loops during attention unmeasured.
+  why_it_failed: These studies demonstrated that the pulvinar is involved in attention
+    but did not establish whether it actively coordinates synchrony between cortical
+    areas, leaving the mechanistic role of cortico-pulvino-cortical loops during attention
+    unmeasured.
   span: s:004
-- approach: Using published tracer data for electrode placement without individual-animal anatomical mapping.
+- approach: Using published tracer data for electrode placement without individual-animal
+    anatomical mapping.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Directly connected cortical areas like V4 and TEO connect only with restricted but overlapping
-    zones in the pulvinar, and published tracer data could not delineate projection zones specific to
-    individual monkeys, making precise electrode placement impossible without individual-animal tractography.
+  why_it_failed: Directly connected cortical areas like V4 and TEO connect only with
+    restricted but overlapping zones in the pulvinar, and published tracer data could
+    not delineate projection zones specific to individual monkeys, making precise
+    electrode placement impossible without individual-animal tractography.
   span: s:006
-- approach: Measuring only direct cortico-cortical coherence without a method to dissect three-way directional
-    influences among pulvinar, V4, and TEO.
+- approach: Measuring only direct cortico-cortical coherence without a method to dissect
+    three-way directional influences among pulvinar, V4, and TEO.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Distinguishing whether pulvino-cortical interactions or direct cortico-cortical connections
-    dominated during attention required a method to dissect directional influences among three simultaneously
-    recorded areas, which standard pairwise coherence measures could not provide.
+  why_it_failed: Distinguishing whether pulvino-cortical interactions or direct cortico-cortical
+    connections dominated during attention required a method to dissect directional
+    influences among three simultaneously recorded areas, which standard pairwise
+    coherence measures could not provide.
   span: s:012
 operator_interface:
   requires:
-  - A network of at least three nodes where two peripheral nodes share overlapping but non-identical projection
-    zones onto a central hub node
-  - Individual-level anatomical mapping (tractography or equivalent) to identify hub projection zones
-    for each peripheral node and their overlap
-  - Simultaneous multi-node recording or measurement capability (spikes + LFP or equivalent) across all
-    three nodes
-  - A task or condition that orthogonally modulates the hub's influence on each peripheral node (e.g.,
-    attention at vs. away from receptive field)
+  - A network of at least three nodes where two peripheral nodes share overlapping
+    but non-identical projection zones onto a central hub node
+  - Individual-level anatomical mapping (tractography or equivalent) to identify hub
+    projection zones for each peripheral node and their overlap
+  - Simultaneous multi-node recording or measurement capability (spikes + LFP or equivalent)
+    across all three nodes
+  - A task or condition that orthogonally modulates the hub's influence on each peripheral
+    node (e.g., attention at vs. away from receptive field)
   produces:
-  - Directional influence estimates from hub to each peripheral node, conditioned on the third node's
-    activity, isolating hub-mediated from direct peripheral-peripheral coupling
-  - Frequency-resolved coherence and cross-frequency coupling measures quantifying the spectral regime
-    of hub-mediated synchronization
-  - Evidence that hub-mediated synchronization dominates over direct peripheral-peripheral coupling under
-    specific task conditions
+  - Directional influence estimates from hub to each peripheral node, conditioned
+    on the third node's activity, isolating hub-mediated from direct peripheral-peripheral
+    coupling
+  - Frequency-resolved coherence and cross-frequency coupling measures quantifying
+    the spectral regime of hub-mediated synchronization
+  - Evidence that hub-mediated synchronization dominates over direct peripheral-peripheral
+    coupling under specific task conditions
   conflicts_with:
-  - When direct peripheral-peripheral coupling is the dominant pathway (e.g., during feedforward sensory
-    processing), hub-mediated influence is weak and the operator's output is uninformative
-  - When individual-animal anatomical mapping is unavailable, electrode placement cannot be verified and
-    coherence measurements may reflect non-overlapping projection zones
+  - When direct peripheral-peripheral coupling is the dominant pathway (e.g., during
+    feedforward sensory processing), hub-mediated influence is weak and the operator's
+    output is uninformative
+  - When individual-animal anatomical mapping is unavailable, electrode placement
+    cannot be verified and coherence measurements may reflect non-overlapping projection
+    zones
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A central hub node, receiving predominantly input from two peripheral nodes and projecting
-    back to both, is identified as the dominant directional driver of inter-peripheral synchronization
-    under specific task conditions by conditioning out the third node''s influence via frequency-domain
-    conditional Granger causality, while individual-animal anatomical mapping ensures the hub''s projection
-    zones to each peripheral node genuinely overlap.
+  abstract_form: 'A central hub node, receiving predominantly input from two peripheral
+    nodes and projecting back to both, is identified as the dominant directional driver
+    of inter-peripheral synchronization under specific task conditions by conditioning
+    out the third node''s influence via frequency-domain conditional Granger causality,
+    while individual-animal anatomical mapping ensures the hub''s projection zones
+    to each peripheral node genuinely overlap.
 
     '
-  before_state: 'Two peripheral nodes (A, B) are each connected to a central hub node (H). Direct A↔B
-    coupling exists but its strength and directionality are unknown. H receives input from both A and
-    B and projects to both, but whether H actively coordinates A–B synchrony or merely reflects it is
-    undetermined.
+  before_state: 'Two peripheral nodes (A, B) are each connected to a central hub node
+    (H). Direct A↔B coupling exists but its strength and directionality are unknown.
+    H receives input from both A and B and projects to both, but whether H actively
+    coordinates A–B synchrony or merely reflects it is undetermined.
 
     '
-  obstacle: '(1) Direct peripheral-peripheral coupling may be too weak to sustain inter-areal coherence
-    on its own, yet distinguishing hub-mediated from direct coupling requires a method that accounts for
-    all three nodes'' mutual influences simultaneously. (2) The hub''s projection zones to each peripheral
-    node are individually restricted and only partially overlapping, and this overlap varies across individuals,
-    making it impossible to guarantee that measurements sample the functionally relevant shared projection
-    territory without individual-level anatomical mapping.
+  obstacle: '(1) Direct peripheral-peripheral coupling may be too weak to sustain
+    inter-areal coherence on its own, yet distinguishing hub-mediated from direct
+    coupling requires a method that accounts for all three nodes'' mutual influences
+    simultaneously. (2) The hub''s projection zones to each peripheral node are individually
+    restricted and only partially overlapping, and this overlap varies across individuals,
+    making it impossible to guarantee that measurements sample the functionally relevant
+    shared projection territory without individual-level anatomical mapping.
 
     '
-  transformation: 'Apply conditional Granger causality in the frequency domain: for each frequency band,
-    estimate the influence of H on A while conditioning on B''s activity (and vice versa), and the influence
-    of A on B while conditioning on H''s activity. This partialling-out of the third node''s signal isolates
-    the unique directional contribution of each pathway. Simultaneously, use individual-animal probabilistic
-    tractography to map hub projection zones to each peripheral node, identify their overlap, and restrict
-    electrode placement to this overlap region, ensuring that recorded signals reflect the shared hub-mediated
-    pathway rather than non-overlapping projections.
+  transformation: 'Apply conditional Granger causality in the frequency domain: for
+    each frequency band, estimate the influence of H on A while conditioning on B''s
+    activity (and vice versa), and the influence of A on B while conditioning on H''s
+    activity. This partialling-out of the third node''s signal isolates the unique
+    directional contribution of each pathway. Simultaneously, use individual-animal
+    probabilistic tractography to map hub projection zones to each peripheral node,
+    identify their overlap, and restrict electrode placement to this overlap region,
+    ensuring that recorded signals reflect the shared hub-mediated pathway rather
+    than non-overlapping projections.
 
     '
-  invariant_exploited: 'Conditional Granger causality exploits the algebraic identity that the predictive
-    power of H''s past on A''s future, after residualizing out B''s past, isolates the H→A pathway from
-    the confounding influence of B. The tractography step exploits the anatomical constraint that only
-    the overlap zone of H''s projections to A and B can mediate simultaneous H→A and H→B influence, so
-    restricting to this zone is a necessary (though not sufficient) condition for hub-mediated coordination.
+  invariant_exploited: 'Conditional Granger causality exploits the algebraic identity
+    that the predictive power of H''s past on A''s future, after residualizing out
+    B''s past, isolates the H→A pathway from the confounding influence of B. The tractography
+    step exploits the anatomical constraint that only the overlap zone of H''s projections
+    to A and B can mediate simultaneous H→A and H→B influence, so restricting to this
+    zone is a necessary (though not sufficient) condition for hub-mediated coordination.
 
     '
-  cost_paid: '(1) Individual-animal DTI tractography is expensive and probabilistic, yielding uncertainty
-    in projection zone boundaries rather than deterministic anatomical maps. (2) Conditional Granger causality
-    assumes stationarity within analysis windows and linear autoregressive dynamics, potentially missing
-    nonlinear or non-stationary hub-mediated effects. (3) Simultaneous multi-node recording with spike
-    and LFP resolution requires specialized electrode configurations, limiting the number of nodes that
-    can be recorded simultaneously.
+  cost_paid: '(1) Individual-animal DTI tractography is expensive and probabilistic,
+    yielding uncertainty in projection zone boundaries rather than deterministic anatomical
+    maps. (2) Conditional Granger causality assumes stationarity within analysis windows
+    and linear autoregressive dynamics, potentially missing nonlinear or non-stationary
+    hub-mediated effects. (3) Simultaneous multi-node recording with spike and LFP
+    resolution requires specialized electrode configurations, limiting the number
+    of nodes that can be recorded simultaneously.
 
     '
   preconditions:
-  - At least three nodes with known or mappable anatomical connectivity forming a hub-and-spoke topology
-  - Individual-level anatomical mapping available to identify overlapping hub projection zones
-  - Simultaneous recording capability across all three nodes with sufficient spectral resolution
-  - A task or experimental condition that orthogonally modulates hub influence relative to direct peripheral
-    coupling
+  - At least three nodes with known or mappable anatomical connectivity forming a
+    hub-and-spoke topology
+  - Individual-level anatomical mapping available to identify overlapping hub projection
+    zones
+  - Simultaneous recording capability across all three nodes with sufficient spectral
+    resolution
+  - A task or experimental condition that orthogonally modulates hub influence relative
+    to direct peripheral coupling
   failure_modes:
-  - If direct peripheral-peripheral coupling dominates (e.g., during strong feedforward sensory drive),
-    hub-mediated influence is negligible and conditional Granger causality will not detect a significant
-    hub effect
-  - If individual-animal tractography is unavailable or inaccurate, electrodes may land in non-overlapping
-    projection zones, producing spurious coherence or missing genuine hub-mediated synchronization
-  - If the hub's projections to the two peripheral nodes do not overlap at all, hub-mediated inter-peripheral
-    synchronization is anatomically impossible regardless of functional measurements
-  - If the system is strongly nonlinear or non-stationary within the analysis window, linear conditional
-    Granger causality may misattribute or miss directional influences
+  - If direct peripheral-peripheral coupling dominates (e.g., during strong feedforward
+    sensory drive), hub-mediated influence is negligible and conditional Granger causality
+    will not detect a significant hub effect
+  - If individual-animal tractography is unavailable or inaccurate, electrodes may
+    land in non-overlapping projection zones, producing spurious coherence or missing
+    genuine hub-mediated synchronization
+  - If the hub's projections to the two peripheral nodes do not overlap at all, hub-mediated
+    inter-peripheral synchronization is anatomically impossible regardless of functional
+    measurements
+  - If the system is strongly nonlinear or non-stationary within the analysis window,
+    linear conditional Granger causality may misattribute or miss directional influences
 sources:
 - id: PMC-3714098
-  title: The Pulvinar Regulates Information Transmission Between Cortical Areas Based on Attention Demands
+  title: The Pulvinar Regulates Information Transmission Between Cortical Areas Based
+    on Attention Demands
   url: https://doi.org/10.1126/science.1223082
 solves:
 - P-the-pulvinar-regulates-information-transmission-between-
@@ -205,6 +233,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

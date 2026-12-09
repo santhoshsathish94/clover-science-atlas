@@ -12,137 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: aa5a1122eb12a3dbf8aeecbd18202324865c588e5eb144c84a9afc704bd4086d
-one_sentence_insight: Financial connectedness varies dramatically across frequency bands, and measuring
-  it only in aggregate hides which channels transmit systemic risk.
-the_trick: Apply a spectral (Fourier) decomposition to the generalized forecast error variance decomposition
-  matrix, re-expressing each entry as a weighted integral of a generalized causation spectrum over a chosen
-  frequency band. Because the integral is a linear operator, restricting it to disjoint sub-bands that
-  partition the full frequency range recovers the original total connectedness exactly, yielding additive
+one_sentence_insight: Financial connectedness varies dramatically across frequency
+  bands, and measuring it only in aggregate hides which channels transmit systemic
+  risk.
+the_trick: Apply a spectral (Fourier) decomposition to the generalized forecast error
+  variance decomposition matrix, re-expressing each entry as a weighted integral of
+  a generalized causation spectrum over a chosen frequency band. Because the integral
+  is a linear operator, restricting it to disjoint sub-bands that partition the full
+  frequency range recovers the original total connectedness exactly, yielding additive
   frequency-band-specific connectedness measures.
-counterfactual: Without the frequency decomposition, standard variance-decomposition connectedness aggregates
-  all frequency responses into one number, making it impossible to distinguish whether a shock propagates
-  as a brief high-frequency spike or as a persistent, dangerous low-frequency structural shift.
+counterfactual: Without the frequency decomposition, standard variance-decomposition
+  connectedness aggregates all frequency responses into one number, making it impossible
+  to distinguish whether a shock propagates as a brief high-frequency spike or as
+  a persistent, dangerous low-frequency structural shift.
 enabling_conditions:
-- Covariance-stationary multivariate VAR model with estimable coefficient matrices and residual covariance
-- Generalized (Pesaran-Shin) identification that makes variance decompositions invariant to variable ordering
-- Linearity of the spectral integral, guaranteeing exact additivity over disjoint frequency bands
-- Sufficiently large truncation horizon H to approximate the frequency response function accurately at
-  low frequencies
+- Covariance-stationary multivariate VAR model with estimable coefficient matrices
+  and residual covariance
+- Generalized (Pesaran-Shin) identification that makes variance decompositions invariant
+  to variable ordering
+- Linearity of the spectral integral, guaranteeing exact additivity over disjoint
+  frequency bands
+- Sufficiently large truncation horizon H to approximate the frequency response function
+  accurately at low frequencies
 problem_structure:
-  objects: N-variate covariance-stationary time series, VAR(p) coefficient matrices, MA(infinity) impulse
-    response coefficients, generalized forecast error variance decomposition matrix, generalized causation
-    spectrum, and frequency response functions obtained via discrete Fourier transform.
-  unknown: Frequency-band-specific variance decomposition entries and the corresponding within-connectedness
-    and frequency-connectedness measures that partition total connectedness additively across disjoint
-    frequency bands.
-  constraints: Row-normalized variance decomposition entries must sum to one; frequency bands must partition
-    the full interval (-pi, pi) for exact additivity; variable ordering must not affect results (generalized
-    identification); residual covariance may require diagonal-only treatment to avoid correlation-induced
-    bias.
-  objective: Recover a spectral representation of the GFEVD such that total connectedness decomposes into
-    additive, economically interpretable frequency-band components that sum back to the original aggregate
-    measure.
-  regime: Finite-sample VAR estimation with moderate dimensionality; truncation horizon H acts as an approximation
-    factor in the frequency domain, with low-frequency accuracy sensitive to H.
-  invariants: The total connectedness measure C_infinity is exactly preserved when frequency-band components
-    are summed over a complete partition of (-pi, pi), guaranteed by the linearity of the spectral integral.
+  objects: N-variate covariance-stationary time series, VAR(p) coefficient matrices,
+    MA(infinity) impulse response coefficients, generalized forecast error variance
+    decomposition matrix, generalized causation spectrum, and frequency response functions
+    obtained via discrete Fourier transform.
+  unknown: Frequency-band-specific variance decomposition entries and the corresponding
+    within-connectedness and frequency-connectedness measures that partition total
+    connectedness additively across disjoint frequency bands.
+  constraints: Row-normalized variance decomposition entries must sum to one; frequency
+    bands must partition the full interval (-pi, pi) for exact additivity; variable
+    ordering must not affect results (generalized identification); residual covariance
+    may require diagonal-only treatment to avoid correlation-induced bias.
+  objective: Recover a spectral representation of the GFEVD such that total connectedness
+    decomposes into additive, economically interpretable frequency-band components
+    that sum back to the original aggregate measure.
+  regime: Finite-sample VAR estimation with moderate dimensionality; truncation horizon
+    H acts as an approximation factor in the frequency domain, with low-frequency
+    accuracy sensitive to H.
+  invariants: The total connectedness measure C_infinity is exactly preserved when
+    frequency-band components are summed over a complete partition of (-pi, pi), guaranteed
+    by the linearity of the spectral integral.
 failed_attempts:
-- approach: Standard Diebold-Yilmaz variance decomposition connectedness aggregating all horizons into
-    a single total
+- approach: Standard Diebold-Yilmaz variance decomposition connectedness aggregating
+    all horizons into a single total
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The standard framework silently averages over heterogeneous frequency responses, collapsing
-    all frequency channels into one aggregate number and making it impossible to identify whether connectedness
-    is driven by short-term noise or long-run structural transmission.
+  why_it_failed: The standard framework silently averages over heterogeneous frequency
+    responses, collapsing all frequency channels into one aggregate number and making
+    it impossible to identify whether connectedness is driven by short-term noise
+    or long-run structural transmission.
   span: s:008
-- approach: Geweke (1982, 1984) frequency-domain decompositions of Granger causality via partial cross-spectra
+- approach: Geweke (1982, 1984) frequency-domain decompositions of Granger causality
+    via partial cross-spectra
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Geweke's approach relied on partial cross-spectra and was therefore silent on indirect
-    causality chains, unable to capture the full multivariate transmission structure that the generalized
-    causation spectrum was designed to recover.
+  why_it_failed: Geweke's approach relied on partial cross-spectra and was therefore
+    silent on indirect causality chains, unable to capture the full multivariate transmission
+    structure that the generalized causation spectrum was designed to recover.
   span: s:014
 - approach: Stiassny (1996) first notion of spectral representation for variance decompositions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Stiassny's spectral representation was constructed only in a restrictive setting, lacking
-    the generality to handle full multivariate systems with indirect transmission chains and clean additive
-    partitioning of total connectedness.
+  why_it_failed: Stiassny's spectral representation was constructed only in a restrictive
+    setting, lacking the generality to handle full multivariate systems with indirect
+    transmission chains and clean additive partitioning of total connectedness.
   span: s:013
-- approach: Co-integration analysis and common stochastic trend decompositions for disentangling short-term
-    from long-term movements
+- approach: Co-integration analysis and common stochastic trend decompositions for
+    disentangling short-term from long-term movements
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods provided only preliminary notions of frequency separation and could not
-    offer a general spectral decomposition of the full variance decomposition matrix across arbitrary
-    frequency bands.
+  why_it_failed: These methods provided only preliminary notions of frequency separation
+    and could not offer a general spectral decomposition of the full variance decomposition
+    matrix across arbitrary frequency bands.
   span: s:006
 operator_interface:
   requires:
-  - A covariance-stationary multivariate process estimable as a finite-order linear autoregression
-  - Impulse response coefficients computed to sufficient horizon for the target frequency resolution
-  - A generalized (ordering-invariant) variance decomposition framework already in place
+  - A covariance-stationary multivariate process estimable as a finite-order linear
+    autoregression
+  - Impulse response coefficients computed to sufficient horizon for the target frequency
+    resolution
+  - A generalized (ordering-invariant) variance decomposition framework already in
+    place
   produces:
-  - Additive partition of total connectedness into disjoint frequency-band components that sum exactly
-    to the full-band total
-  - Frequency-resolved pairwise transmission shares between any two variables in the system
+  - Additive partition of total connectedness into disjoint frequency-band components
+    that sum exactly to the full-band total
+  - Frequency-resolved pairwise transmission shares between any two variables in the
+    system
   conflicts_with:
-  - Non-stationary or structurally unstable processes where the VAR/MA representation is invalid
-  - Very high-dimensional systems where VAR coefficient estimation is too noisy without shrinkage
+  - Non-stationary or structurally unstable processes where the VAR/MA representation
+    is invalid
+  - Very high-dimensional systems where VAR coefficient estimation is too noisy without
+    shrinkage
 operator_card:
   operator_class: fourier_or_ntt_transform
-  abstract_form: 'Apply a spectral (Fourier) decomposition to a normalized variance-decomposition matrix
-    so that each entry is re-expressed as a weighted integral of a frequency-domain causation spectrum
-    over a chosen sub-band, recovering the original total exactly when sub-bands partition the full frequency
-    domain.
+  abstract_form: 'Apply a spectral (Fourier) decomposition to a normalized variance-decomposition
+    matrix so that each entry is re-expressed as a weighted integral of a frequency-domain
+    causation spectrum over a chosen sub-band, recovering the original total exactly
+    when sub-bands partition the full frequency domain.
 
     '
-  before_state: 'A multivariate linear system with estimated impulse response functions whose forecast-error
-    variance decomposition aggregates all frequency responses into a single scalar per variable pair,
-    making it impossible to distinguish whether transmission occurs at high or low frequencies.
+  before_state: 'A multivariate linear system with estimated impulse response functions
+    whose forecast-error variance decomposition aggregates all frequency responses
+    into a single scalar per variable pair, making it impossible to distinguish whether
+    transmission occurs at high or low frequencies.
 
     '
-  obstacle: 'The aggregation operator that sums squared impulse response contributions over all horizons
-    is a single integral over the full frequency domain; without a spectral decomposition of the integrand,
-    heterogeneous frequency responses are silently averaged, and prior frequency-domain approaches (partial
-    cross-spectra) cannot capture indirect multi-step transmission chains in the full system.
+  obstacle: 'The aggregation operator that sums squared impulse response contributions
+    over all horizons is a single integral over the full frequency domain; without
+    a spectral decomposition of the integrand, heterogeneous frequency responses are
+    silently averaged, and prior frequency-domain approaches (partial cross-spectra)
+    cannot capture indirect multi-step transmission chains in the full system.
 
     '
-  transformation: 'Compute the discrete Fourier transform of the MA(∞) impulse response coefficients to
-    obtain the frequency response function Ψ(ω), construct the generalized causation spectrum as the normalized
-    squared modulus of the weighted complex frequency response, and integrate this spectrum over a chosen
-    frequency sub-band d = (a,b) to yield band-specific variance decomposition entries; summing over disjoint
-    bands that partition (−π, π) recovers the full-band total by linearity of the integral.
+  transformation: 'Compute the discrete Fourier transform of the MA(∞) impulse response
+    coefficients to obtain the frequency response function Ψ(ω), construct the generalized
+    causation spectrum as the normalized squared modulus of the weighted complex frequency
+    response, and integrate this spectrum over a chosen frequency sub-band d = (a,b)
+    to yield band-specific variance decomposition entries; summing over disjoint bands
+    that partition (−π, π) recovers the full-band total by linearity of the integral.
 
     '
-  invariant_exploited: 'Linearity of the spectral integral: the total variance decomposition entry equals
-    the integral of the causation spectrum over the full frequency domain, so any partition of that domain
-    yields additive sub-components that sum exactly to the total (Proposition 2.1 additivity identity).
+  invariant_exploited: 'Linearity of the spectral integral: the total variance decomposition
+    entry equals the integral of the causation spectrum over the full frequency domain,
+    so any partition of that domain yields additive sub-components that sum exactly
+    to the total (Proposition 2.1 additivity identity).
 
     '
-  cost_paid: 'Truncation of the impulse response at a finite horizon H introduces approximation error
-    that degrades low-frequency resolution; high cross-sectional correlations in the residual covariance
-    can inflate all frequency bands simultaneously, requiring diagonal-only covariance as a corrective;
-    computational cost scales with the number of frequency grid points and the system dimension N.
+  cost_paid: 'Truncation of the impulse response at a finite horizon H introduces
+    approximation error that degrades low-frequency resolution; high cross-sectional
+    correlations in the residual covariance can inflate all frequency bands simultaneously,
+    requiring diagonal-only covariance as a corrective; computational cost scales
+    with the number of frequency grid points and the system dimension N.
 
     '
   preconditions:
-  - The multivariate process must be covariance-stationary and well-approximated by a finite-order VAR
-    model
-  - Impulse response coefficients must be computed to a horizon H large enough that truncation error is
-    negligible at the target frequency resolution
-  - A generalized (ordering-invariant) variance decomposition must already be defined so that the spectral
-    integrand is well-specified
+  - The multivariate process must be covariance-stationary and well-approximated by
+    a finite-order VAR model
+  - Impulse response coefficients must be computed to a horizon H large enough that
+    truncation error is negligible at the target frequency resolution
+  - A generalized (ordering-invariant) variance decomposition must already be defined
+    so that the spectral integrand is well-specified
   failure_modes:
-  - In large-dimensional systems, noisy VAR coefficient estimates propagate into the causation spectrum,
-    biasing band-specific measures unless shrinkage or Bayesian regularization is applied
-  - Setting the truncation horizon H too low causes spectral leakage that particularly corrupts low-frequency
-    band estimates
-  - Within-connectedness and frequency-connectedness measures diverge for sub-bands, so choosing the wrong
-    measure for the analytical question yields misleading conclusions
+  - In large-dimensional systems, noisy VAR coefficient estimates propagate into the
+    causation spectrum, biasing band-specific measures unless shrinkage or Bayesian
+    regularization is applied
+  - Setting the truncation horizon H too low causes spectral leakage that particularly
+    corrupts low-frequency band estimates
+  - Within-connectedness and frequency-connectedness measures diverge for sub-bands,
+    so choosing the wrong measure for the analytical question yields misleading conclusions
 sources:
 - id: ARXIV-1507.01729
-  title: Measuring the Frequency Dynamics of Financial Connectedness and Systemic Risk*
+  title: Measuring the Frequency Dynamics of Financial Connectedness and Systemic
+    Risk*
   url: https://doi.org/10.1093/jjfinec/nby001
 solves:
 - P-measuring-the-frequency-dynamics-of-financial-connectedn
@@ -185,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

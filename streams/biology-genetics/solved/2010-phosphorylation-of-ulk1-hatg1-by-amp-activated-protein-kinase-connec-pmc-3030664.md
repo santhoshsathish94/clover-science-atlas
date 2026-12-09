@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3030664
 kind: solved_problem
-title: Phosphorylation of ULK1 (hATG1) by AMP-Activated Protein Kinase Connects Energy Sensing to Mitophagy
+title: Phosphorylation of ULK1 (hATG1) by AMP-Activated Protein Kinase Connects Energy
+  Sensing to Mitophagy
 year: 2010
 streams:
 - biology-genetics
@@ -12,56 +13,67 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6934205059160003d12e8ef448b23b2afaabf213b882198f156acc84c902b617
-one_sentence_insight: AMPK directly phosphorylates ULK1 at four conserved sites, creating a two-pronged
-  activation gate that couples cellular energy sensing to autophagy and mitophagy initiation.
-the_trick: Rather than relying solely on TORC1 de-repression to unleash ULK1 during starvation, the authors
-  discovered that AMPK provides a direct activating phosphorylation signal on ULK1 itself at four conserved
-  serine/threonine residues. This creates a two-pronged control where AMPK simultaneously suppresses mTOR
-  (removing TORC1-mediated inhibition) and directly phosphorylates ULK1 to activate it, ensuring autophagy
-  fires only under genuine energy deficit. The identification was enabled by a motif-based substrate screen
-  combined with a 14-3-3 phospho-binding interaction assay.
-counterfactual: Without AMPK phosphorylation of ULK1, cells cannot initiate autophagy or clear damaged
-  mitochondria during starvation, leading to aberrant p62 accumulation, defective mitophagy, and accelerated
-  cell death—phenocopying complete loss of ULK1/2 or the central autophagy gene Atg5.
+one_sentence_insight: AMPK directly phosphorylates ULK1 at four conserved sites, creating
+  a two-pronged activation gate that couples cellular energy sensing to autophagy
+  and mitophagy initiation.
+the_trick: Rather than relying solely on TORC1 de-repression to unleash ULK1 during
+  starvation, the authors discovered that AMPK provides a direct activating phosphorylation
+  signal on ULK1 itself at four conserved serine/threonine residues. This creates
+  a two-pronged control where AMPK simultaneously suppresses mTOR (removing TORC1-mediated
+  inhibition) and directly phosphorylates ULK1 to activate it, ensuring autophagy
+  fires only under genuine energy deficit. The identification was enabled by a motif-based
+  substrate screen combined with a 14-3-3 phospho-binding interaction assay.
+counterfactual: Without AMPK phosphorylation of ULK1, cells cannot initiate autophagy
+  or clear damaged mitochondria during starvation, leading to aberrant p62 accumulation,
+  defective mitophagy, and accelerated cell death—phenocopying complete loss of ULK1/2
+  or the central autophagy gene Atg5.
 enabling_conditions:
-- ULK1 contains four conserved AMPK substrate motif sites (Ser467, Ser555, Thr574, Ser637) conserved across
-  mammals and C. elegans
-- 14-3-3 phospho-binding protein serves as a detectable readout for AMPK-dependent phosphorylation events
-- AMPK-deficient and ULK1-deficient mouse and worm models are available for genetic epistasis
-- Phenformin (AMPK activator) enables controlled energy stress experiments in cultured cells
+- ULK1 contains four conserved AMPK substrate motif sites (Ser467, Ser555, Thr574,
+  Ser637) conserved across mammals and C. elegans
+- 14-3-3 phospho-binding protein serves as a detectable readout for AMPK-dependent
+  phosphorylation events
+- AMPK-deficient and ULK1-deficient mouse and worm models are available for genetic
+  epistasis
+- Phenformin (AMPK activator) enables controlled energy stress experiments in cultured
+  cells
 - Purified AMPK and ULK1 permit cell-free in vitro kinase reconstitution
 problem_structure:
-  objects: A conserved kinase cascade (LKB1 → AMPK → ULK1/Atg1 complex with Atg13 and FIP200) operating
-    within a nutrient-sensing network that also includes TORC1/mTOR as an inhibitory input.
-  unknown: The direct biochemical substrate relationship between AMPK (energy sensor) and ULK1 (autophagy
-    initiator), and the specific phosphorylation sites required for ULK1 activation during energy stress.
-  constraints: ULK1 is constitutively suppressed by TORC1 under nutrient-rich conditions; any activating
-    signal must override this suppression only under genuine energy deficit. The four AMPK sites must
-    be conserved across species for the mechanism to be biologically meaningful.
-  objective: Identify and validate the direct activating phosphorylation of ULK1 by AMPK that couples
-    energy sensing to autophagy initiation, establishing a two-pronged activation gate (AMPK phosphorylation
-    AND TORC1 de-repression).
-  regime: Mammalian cellular physiology under energy stress (ATP depletion); conserved across metazoan
-    evolution from C. elegans to humans.
-  invariants: The four AMPK consensus motif sites on ULK1 are conserved across mammals and C. elegans;
-    two sites (Ser555, Thr574) are conserved in ULK2 as well. The two-pronged logic (AMPK-on AND TORC1-off)
-    is invariant regardless of upstream stressor type.
+  objects: A conserved kinase cascade (LKB1 → AMPK → ULK1/Atg1 complex with Atg13
+    and FIP200) operating within a nutrient-sensing network that also includes TORC1/mTOR
+    as an inhibitory input.
+  unknown: The direct biochemical substrate relationship between AMPK (energy sensor)
+    and ULK1 (autophagy initiator), and the specific phosphorylation sites required
+    for ULK1 activation during energy stress.
+  constraints: ULK1 is constitutively suppressed by TORC1 under nutrient-rich conditions;
+    any activating signal must override this suppression only under genuine energy
+    deficit. The four AMPK sites must be conserved across species for the mechanism
+    to be biologically meaningful.
+  objective: Identify and validate the direct activating phosphorylation of ULK1 by
+    AMPK that couples energy sensing to autophagy initiation, establishing a two-pronged
+    activation gate (AMPK phosphorylation AND TORC1 de-repression).
+  regime: Mammalian cellular physiology under energy stress (ATP depletion); conserved
+    across metazoan evolution from C. elegans to humans.
+  invariants: The four AMPK consensus motif sites on ULK1 are conserved across mammals
+    and C. elegans; two sites (Ser555, Thr574) are conserved in ULK2 as well. The
+    two-pronged logic (AMPK-on AND TORC1-off) is invariant regardless of upstream
+    stressor type.
 failed_attempts:
 - approach: Reliance on TORC1 inhibition alone to explain ULK1 activation during starvation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Researchers understood that autophagy is suppressed by TORC1 under nutrient-rich conditions,
-    but no activating signal had been identified; the positive regulatory input that actually turns ULK1
-    on during starvation was completely unknown, leaving the mechanistic link between metabolic stress
-    and autophagy purely correlative with no direct biochemical substrate relationship established.
+  why_it_failed: Researchers understood that autophagy is suppressed by TORC1 under
+    nutrient-rich conditions, but no activating signal had been identified; the positive
+    regulatory input that actually turns ULK1 on during starvation was completely
+    unknown, leaving the mechanistic link between metabolic stress and autophagy purely
+    correlative with no direct biochemical substrate relationship established.
   span: s:004
 - approach: Downstream autophagy effector analysis without upstream kinase identification
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The bottleneck was not downstream autophagy effectors or TORC1 inhibition but rather
-    the missing upstream signal that couples AMPK energy sensing to ULK1 activation; without identifying
-    an activating kinase, it was impossible to explain how cells sense energy status and translate that
-    into autophagy initiation.
+  why_it_failed: The bottleneck was not downstream autophagy effectors or TORC1 inhibition
+    but rather the missing upstream signal that couples AMPK energy sensing to ULK1
+    activation; without identifying an activating kinase, it was impossible to explain
+    how cells sense energy status and translate that into autophagy initiation.
   span: s:010
 operator_interface:
   requires:
@@ -71,66 +83,75 @@ operator_interface:
   - A non-phosphorylatable mutant construct to test necessity of each site
   produces:
   - A direct biochemical substrate link between sensor kinase and effector
-  - A two-pronged activation gate (direct phosphorylation + de-repression) ensuring activation only under
-    genuine stress
-  - A validated set of essential phosphorylation sites whose mutation phenocopies complete effector loss
+  - A two-pronged activation gate (direct phosphorylation + de-repression) ensuring
+    activation only under genuine stress
+  - A validated set of essential phosphorylation sites whose mutation phenocopies
+    complete effector loss
   conflicts_with:
   - Upstream sensor kinase is itself inactivated (e.g., loss of its activating kinase)
   - Inhibitory regulator remains constitutively active, overriding sensor phosphorylation
   - Redundant parallel kinases partially compensate, masking individual site necessity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A conserved-motif screen identifies a direct substrate of a sensor kinase; site-directed
-    mutagenesis of the identified phosphorylation sites proves that direct activating phosphorylation—combined
-    with removal of an inhibitory gate—is strictly necessary for effector activation under stress.
+  abstract_form: 'A conserved-motif screen identifies a direct substrate of a sensor
+    kinase; site-directed mutagenesis of the identified phosphorylation sites proves
+    that direct activating phosphorylation—combined with removal of an inhibitory
+    gate—is strictly necessary for effector activation under stress.
 
     '
-  before_state: 'An effector complex whose activation is known to require removal of an inhibitory signal,
-    but no direct activating input from the upstream sensor has been identified; the link between sensor
-    activity and effector activation remains purely correlative.
+  before_state: 'An effector complex whose activation is known to require removal
+    of an inhibitory signal, but no direct activating input from the upstream sensor
+    has been identified; the link between sensor activity and effector activation
+    remains purely correlative.
 
     '
-  obstacle: 'The activating signal that turns the effector ON during stress is unknown; only the inhibitory
-    brake (whose removal permits activation) has been characterized, leaving the positive regulatory input
-    as a missing causal link.
+  obstacle: 'The activating signal that turns the effector ON during stress is unknown;
+    only the inhibitory brake (whose removal permits activation) has been characterized,
+    leaving the positive regulatory input as a missing causal link.
 
     '
-  transformation: '(1) Search for effector proteins containing the sensor kinase''s optimal substrate
-    motif. (2) Confirm sensor-dependent phosphorylation via a phospho-binding interaction assay. (3) Validate
-    direct substrate relationship in vitro. (4) Construct a non-phosphorylatable mutant (all candidate
-    sites → non-phosphorylatable residues) and show it phenocopies complete effector loss under stress,
-    proving the identified sites are necessary and sufficient for sensor-driven activation.
+  transformation: '(1) Search for effector proteins containing the sensor kinase''s
+    optimal substrate motif. (2) Confirm sensor-dependent phosphorylation via a phospho-binding
+    interaction assay. (3) Validate direct substrate relationship in vitro. (4) Construct
+    a non-phosphorylatable mutant (all candidate sites → non-phosphorylatable residues)
+    and show it phenocopies complete effector loss under stress, proving the identified
+    sites are necessary and sufficient for sensor-driven activation.
 
     '
-  invariant_exploited: 'Conservation of the sensor kinase''s substrate recognition motif across species
-    and paralogs ensures that identified phosphorylation sites are functionally relevant; the two-pronged
-    logic (direct activation AND de-repression) creates a Boolean AND gate that prevents spurious activation.
+  invariant_exploited: 'Conservation of the sensor kinase''s substrate recognition
+    motif across species and paralogs ensures that identified phosphorylation sites
+    are functionally relevant; the two-pronged logic (direct activation AND de-repression)
+    creates a Boolean AND gate that prevents spurious activation.
 
     '
-  cost_paid: 'Requires identification of all functionally critical phosphorylation sites (incomplete site
-    identification may leave residual activity); dependence on a single upstream sensor means loss of
-    that sensor breaks the activation route entirely; does not reveal relative contribution of individual
-    sites or compensatory kinases.
+  cost_paid: 'Requires identification of all functionally critical phosphorylation
+    sites (incomplete site identification may leave residual activity); dependence
+    on a single upstream sensor means loss of that sensor breaks the activation route
+    entirely; does not reveal relative contribution of individual sites or compensatory
+    kinases.
 
     '
   preconditions:
   - Sensor kinase is active and its substrate motif is conserved in the target
-  - An inhibitory regulator exists whose suppression is necessary but not sufficient for effector activation
-  - A phospho-dependent binding partner or antibody is available to detect sensor-dependent phosphorylation
-    in cells
-  - The effector can be depleted and reconstituted with mutant alleles in a cellular system
+  - An inhibitory regulator exists whose suppression is necessary but not sufficient
+    for effector activation
+  - A phospho-dependent binding partner or antibody is available to detect sensor-dependent
+    phosphorylation in cells
+  - The effector can be depleted and reconstituted with mutant alleles in a cellular
+    system
   failure_modes:
-  - Upstream sensor kinase is inactivated (e.g., loss of its own activating kinase), breaking the chain
-    before the effector
-  - Inhibitory regulator remains constitutively active under stress, overriding direct phosphorylation
-    and keeping the effector off
-  - Redundant parallel kinases phosphorylate the same sites, masking the necessity of the identified sensor
-    in some contexts
-  - Incomplete identification of critical phosphorylation sites leads to a mutant that retains partial
-    function, underestimating the sensor's contribution
+  - Upstream sensor kinase is inactivated (e.g., loss of its own activating kinase),
+    breaking the chain before the effector
+  - Inhibitory regulator remains constitutively active under stress, overriding direct
+    phosphorylation and keeping the effector off
+  - Redundant parallel kinases phosphorylate the same sites, masking the necessity
+    of the identified sensor in some contexts
+  - Incomplete identification of critical phosphorylation sites leads to a mutant
+    that retains partial function, underestimating the sensor's contribution
 sources:
 - id: PMC-3030664
-  title: Phosphorylation of ULK1 (hATG1) by AMP-Activated Protein Kinase Connects Energy Sensing to Mitophagy
+  title: Phosphorylation of ULK1 (hATG1) by AMP-Activated Protein Kinase Connects
+    Energy Sensing to Mitophagy
   url: https://doi.org/10.1126/science.1196371
 solves:
 - P-phosphorylation-of-ulk1-hatg1-by-amp-activated-protein-k
@@ -171,6 +192,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

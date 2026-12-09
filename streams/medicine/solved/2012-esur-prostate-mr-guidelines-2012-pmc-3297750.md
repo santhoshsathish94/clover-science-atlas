@@ -12,150 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: fa78320d9d5416ee2326d8bdc69b670dfde059b94547f348cc07c308e9f30946
-one_sentence_insight: ESUR 2012 standardized prostate MRI by combining complementary sequences—T2WI, DWI,
-  DCE-MRI, and MRSI—under a unified PI-RADS scoring framework to overcome single-modality blind spots.
-the_trick: No single MRI sequence can simultaneously deliver anatomical detail, functional aggressiveness
-  data, and metabolic confirmation, so the guidelines mandate at least two functional techniques alongside
-  T2WI, exploiting their complementary contrasts. T2WI maps zonal anatomy, DWI quantifies cellularity
-  via ADC, DCE-MRI captures tumour vascularity, and MRSI measures choline-to-citrate ratios—each covering
-  the others' blind spots. A structured PI-RADS five-point score then translates multi-sequence findings
-  into a standardized probability of clinically significant cancer.
-counterfactual: Without multi-parametric fusion, clinicians fall back on TRUS-guided biopsy where the
-  lesion is mostly invisible, PSA with only 36% specificity, and DRE—tools that systematically underestimate
-  tumour extent and grade. Single-sequence MRI leaves transition-zone cancers hidden behind benign prostatic
-  hyperplasia signal mimicry.
+one_sentence_insight: ESUR 2012 standardized prostate MRI by combining complementary
+  sequences—T2WI, DWI, DCE-MRI, and MRSI—under a unified PI-RADS scoring framework
+  to overcome single-modality blind spots.
+the_trick: No single MRI sequence can simultaneously deliver anatomical detail, functional
+  aggressiveness data, and metabolic confirmation, so the guidelines mandate at least
+  two functional techniques alongside T2WI, exploiting their complementary contrasts.
+  T2WI maps zonal anatomy, DWI quantifies cellularity via ADC, DCE-MRI captures tumour
+  vascularity, and MRSI measures choline-to-citrate ratios—each covering the others'
+  blind spots. A structured PI-RADS five-point score then translates multi-sequence
+  findings into a standardized probability of clinically significant cancer.
+counterfactual: Without multi-parametric fusion, clinicians fall back on TRUS-guided
+  biopsy where the lesion is mostly invisible, PSA with only 36% specificity, and
+  DRE—tools that systematically underestimate tumour extent and grade. Single-sequence
+  MRI leaves transition-zone cancers hidden behind benign prostatic hyperplasia signal
+  mimicry.
 enabling_conditions:
-- High-resolution T2-weighted imaging (4 mm at 1.5T, 3 mm at 3T) covering the entire prostate and seminal
-  vesicles in 2–3 planes
-- Diffusion-weighted imaging with at least three b-values (0, 100, 800–1000 s/mm²) enabling ADC quantification
-  correlated with Gleason score
-- Dynamic contrast-enhanced MRI with temporal resolution ≤15 s after gadolinium injection at 2–4 mL/s
+- High-resolution T2-weighted imaging (4 mm at 1.5T, 3 mm at 3T) covering the entire
+  prostate and seminal vesicles in 2–3 planes
+- Diffusion-weighted imaging with at least three b-values (0, 100, 800–1000 s/mm²)
+  enabling ADC quantification correlated with Gleason score
+- Dynamic contrast-enhanced MRI with temporal resolution ≤15 s after gadolinium injection
+  at 2–4 mL/s
 - An 8- to 16-channel pelvic phased array coil at 1.5T or above
-- A structured PI-RADS five-point scoring system applied per sequence and per lesion with a defined overall
-  aggregation rule
+- A structured PI-RADS five-point scoring system applied per sequence and per lesion
+  with a defined overall aggregation rule
 problem_structure:
-  objects: Multi-sequence MRI volumes (T2WI, DWI, DCE-MRI, MRSI) of the prostate gland, each producing
-    voxel-level signal maps with distinct tissue contrasts; a structured report mapping findings to PI-RADS
-    scores.
-  unknown: The probability that a detected prostate lesion harbors clinically significant cancer, its
-    zonal location, Gleason-equivalent aggressiveness, and extent of extra-prostatic spread (capsular
-    abutment, seminal vesicle invasion, nodal involvement).
-  constraints: T2WI alone cannot distinguish cancer from BPH, prostatitis, haemorrhage, or atrophy; PSA
-    specificity is only 36%; TRUS renders the target mostly invisible; 70% of metastatic lymph nodes are
-    <8 mm and undetectable by conventional MRI; ADC values vary across field strengths and fitting models;
-    MRSI requires endorectal coil expertise at 1.5T.
-  objective: Maximize sensitivity and specificity for clinically significant prostate cancer detection
-    while standardizing localization, aggressiveness grading, and staging into a reproducible multi-sequence
-    scoring protocol.
-  regime: Clinical diagnostic imaging at 1.5T or 3T field strength in symptomatic or screening-detected
-    male patients; sample regime is individual-patient cross-sectional or longitudinal MRI with histopathological
-    (biopsy) ground truth.
-  invariants: Prostate zonal anatomy (peripheral zone, transition zone, central zone) is fixed; cancer
-    consistently shows low T2 signal in peripheral zone and high signal on high b-value DWI with low ADC;
-    malignant tissue consistently shows elevated choline and reduced citrate relative to benign tissue;
-    the PI-RADS score is monotonic in cancer probability.
+  objects: Multi-sequence MRI volumes (T2WI, DWI, DCE-MRI, MRSI) of the prostate gland,
+    each producing voxel-level signal maps with distinct tissue contrasts; a structured
+    report mapping findings to PI-RADS scores.
+  unknown: The probability that a detected prostate lesion harbors clinically significant
+    cancer, its zonal location, Gleason-equivalent aggressiveness, and extent of extra-prostatic
+    spread (capsular abutment, seminal vesicle invasion, nodal involvement).
+  constraints: T2WI alone cannot distinguish cancer from BPH, prostatitis, haemorrhage,
+    or atrophy; PSA specificity is only 36%; TRUS renders the target mostly invisible;
+    70% of metastatic lymph nodes are <8 mm and undetectable by conventional MRI;
+    ADC values vary across field strengths and fitting models; MRSI requires endorectal
+    coil expertise at 1.5T.
+  objective: Maximize sensitivity and specificity for clinically significant prostate
+    cancer detection while standardizing localization, aggressiveness grading, and
+    staging into a reproducible multi-sequence scoring protocol.
+  regime: Clinical diagnostic imaging at 1.5T or 3T field strength in symptomatic
+    or screening-detected male patients; sample regime is individual-patient cross-sectional
+    or longitudinal MRI with histopathological (biopsy) ground truth.
+  invariants: Prostate zonal anatomy (peripheral zone, transition zone, central zone)
+    is fixed; cancer consistently shows low T2 signal in peripheral zone and high
+    signal on high b-value DWI with low ADC; malignant tissue consistently shows elevated
+    choline and reduced citrate relative to benign tissue; the PI-RADS score is monotonic
+    in cancer probability.
 failed_attempts:
 - approach: T2-weighted imaging alone for prostate cancer detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: T2WI is sensitive but not specific because benign prostatic hyperplasia in the transition
-    zone mimics cancer signal, and prostatitis, haemorrhage, atrophy, and scars all produce confounding
-    low-signal appearances that cannot be reliably distinguished from malignancy on T2WI alone.
+  why_it_failed: T2WI is sensitive but not specific because benign prostatic hyperplasia
+    in the transition zone mimics cancer signal, and prostatitis, haemorrhage, atrophy,
+    and scars all produce confounding low-signal appearances that cannot be reliably
+    distinguished from malignancy on T2WI alone.
   span: s:019
 - approach: Serum PSA screening as a standalone diagnostic marker
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PSA has only 36% specificity, meaning elevated PSA is not equivalent to tumour and normal
-    PSA does not exclude tumour, making it an unreliable standalone discriminator between cancer and benign
-    conditions.
+  why_it_failed: PSA has only 36% specificity, meaning elevated PSA is not equivalent
+    to tumour and normal PSA does not exclude tumour, making it an unreliable standalone
+    discriminator between cancer and benign conditions.
   span: s:006
 - approach: TRUS-guided systematic biopsy as the primary diagnostic pathway
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: TRUS biopsy systematically underestimates tumour extent and grade because the target
-    lesion is mostly invisible under ultrasound, leaving clinicians sampling blind rather than targeting
-    confirmed suspicious regions.
+  why_it_failed: TRUS biopsy systematically underestimates tumour extent and grade
+    because the target lesion is mostly invisible under ultrasound, leaving clinicians
+    sampling blind rather than targeting confirmed suspicious regions.
   span: s:003
 - approach: Conventional MRI for lymph node staging
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Lymph node staging by conventional MRI is unreliable because 70% of metastatic lymph
-    nodes are smaller than 8 mm, below the spatial resolution threshold at which MRI can reliably distinguish
-    reactive from metastatic nodes.
+  why_it_failed: Lymph node staging by conventional MRI is unreliable because 70%
+    of metastatic lymph nodes are smaller than 8 mm, below the spatial resolution
+    threshold at which MRI can reliably distinguish reactive from metastatic nodes.
   span: s:011
 operator_interface:
   requires:
-  - A target region whose pathological signal is confounded by benign mimics in at least one single imaging
-    contrast
-  - Access to ≥2 complementary acquisition modalities probing distinct physical or metabolic properties
-    of the same region
-  - A standardized structured-reporting schema (ordinal scoring rubric) agreed upon by domain experts
-  - Minimum hardware specifications (field strength, channel count, temporal resolution) sufficient to
-    resolve the target at required spatial scale
+  - A target region whose pathological signal is confounded by benign mimics in at
+    least one single imaging contrast
+  - Access to ≥2 complementary acquisition modalities probing distinct physical or
+    metabolic properties of the same region
+  - A standardized structured-reporting schema (ordinal scoring rubric) agreed upon
+    by domain experts
+  - Minimum hardware specifications (field strength, channel count, temporal resolution)
+    sufficient to resolve the target at required spatial scale
   produces:
-  - A composite ordinal probability score (1–5) for clinical significance of a detected lesion, integrating
-    complementary contrasts
+  - A composite ordinal probability score (1–5) for clinical significance of a detected
+    lesion, integrating complementary contrasts
   - A standardized cross-site reporting vocabulary enabling reproducible interpretation
-  - Separate staging scores for extra-target disease extent on an independent ordinal scale
+  - Separate staging scores for extra-target disease extent on an independent ordinal
+    scale
   conflicts_with:
-  - When only a single imaging modality is available, complementary contrast fusion degenerates and specificity
-    reverts to single-modality baseline
-  - When post-procedural artefacts (e.g., haemorrhage) persist in the target region, mimicking signal
-    overwhelms true contrast differences
-  - When quantitative thresholds (e.g., ADC cutoffs) are not calibrated to the specific acquisition hardware,
-    inter-site variability invalidates the ordinal mapping
+  - When only a single imaging modality is available, complementary contrast fusion
+    degenerates and specificity reverts to single-modality baseline
+  - When post-procedural artefacts (e.g., haemorrhage) persist in the target region,
+    mimicking signal overwhelms true contrast differences
+  - When quantitative thresholds (e.g., ADC cutoffs) are not calibrated to the specific
+    acquisition hardware, inter-site variability invalidates the ordinal mapping
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Fuse ≥2 complementary noisy signal channels probing distinct physical properties of
-    the same target into a single standardized ordinal probability score via a consensus-defined piecewise
-    scoring rubric, reducing a heterogeneous multi-modal detection problem to a unified interpretable
-    output scale.
+  abstract_form: 'Fuse ≥2 complementary noisy signal channels probing distinct physical
+    properties of the same target into a single standardized ordinal probability score
+    via a consensus-defined piecewise scoring rubric, reducing a heterogeneous multi-modal
+    detection problem to a unified interpretable output scale.
 
     '
-  before_state: 'A target region is probed by multiple independent sensing modalities, each with partial
-    sensitivity but high false-positive rates from benign confounders; no agreed protocol exists for combining
-    their outputs, and each modality alone underperforms as a standalone detector.
+  before_state: 'A target region is probed by multiple independent sensing modalities,
+    each with partial sensitivity but high false-positive rates from benign confounders;
+    no agreed protocol exists for combining their outputs, and each modality alone
+    underperforms as a standalone detector.
 
     '
-  obstacle: 'Each individual sensing channel is confounded by benign mimics that produce overlapping signal
-    distributions with the target, and the absence of a standardized combination protocol leads to irreproducible,
-    site-dependent interpretations.
+  obstacle: 'Each individual sensing channel is confounded by benign mimics that produce
+    overlapping signal distributions with the target, and the absence of a standardized
+    combination protocol leads to irreproducible, site-dependent interpretations.
 
     '
-  transformation: '(1) Mandate acquisition of ≥2 complementary channels probing orthogonal physical properties
-    of the target. (2) Apply a consensus-defined piecewise ordinal scoring function to each channel independently,
-    mapping continuous signal features (e.g., standard deviations above baseline) to discrete integer
-    scores. (3) Combine per-channel scores into an overall ordinal probability via a predefined decision
+  transformation: '(1) Mandate acquisition of ≥2 complementary channels probing orthogonal
+    physical properties of the target. (2) Apply a consensus-defined piecewise ordinal
+    scoring function to each channel independently, mapping continuous signal features
+    (e.g., standard deviations above baseline) to discrete integer scores. (3) Combine
+    per-channel scores into an overall ordinal probability via a predefined decision
     rule, producing a single standardized output interpretable across sites.
 
     '
-  invariant_exploited: 'Complementary contrast orthogonality: distinct physical or metabolic properties
-    of the target produce partially independent signal perturbations, so the joint likelihood of a true
-    positive across ≥2 channels is multiplicatively higher than any single channel alone, while benign
-    mimics are less likely to simultaneously mimic all channels.
+  invariant_exploited: 'Complementary contrast orthogonality: distinct physical or
+    metabolic properties of the target produce partially independent signal perturbations,
+    so the joint likelihood of a true positive across ≥2 channels is multiplicatively
+    higher than any single channel alone, while benign mimics are less likely to simultaneously
+    mimic all channels.
 
     '
-  cost_paid: 'Increased acquisition time (multiple sequences), higher hardware requirements (multi-channel
-    coils, higher field strength), expert-dependent protocol execution, and residual inter-site variability
-    in quantitative thresholds that are not fully hardware-independent.
+  cost_paid: 'Increased acquisition time (multiple sequences), higher hardware requirements
+    (multi-channel coils, higher field strength), expert-dependent protocol execution,
+    and residual inter-site variability in quantitative thresholds that are not fully
+    hardware-independent.
 
     '
   preconditions:
-  - At least two sensing modalities must probe physically or metabolically distinct properties of the
-    target with partially independent noise structures
-  - A consensus expert panel must define the piecewise ordinal scoring thresholds and the combination
-    rule
-  - Post-procedural waiting periods must be observed to avoid artefact contamination of the target signal
-  - Minimum hardware resolution (spatial, temporal, SNR) must be met for each mandated modality
+  - At least two sensing modalities must probe physically or metabolically distinct
+    properties of the target with partially independent noise structures
+  - A consensus expert panel must define the piecewise ordinal scoring thresholds
+    and the combination rule
+  - Post-procedural waiting periods must be observed to avoid artefact contamination
+    of the target signal
+  - Minimum hardware resolution (spatial, temporal, SNR) must be met for each mandated
+    modality
   failure_modes:
-  - When only one modality is available, the fusion degenerates to single-channel detection with no specificity
-    gain
-  - When a benign condition mimics the target across ALL modalities simultaneously (e.g., aggressive inflammation
-    mimicking malignancy on every sequence), the orthogonality assumption fails
-  - When quantitative thresholds are not recalibrated for the specific hardware (field strength, b-values,
-    temporal resolution), the ordinal mapping becomes site-dependent and irreproducible
-  - When the target is below the spatial resolution floor of the mandated modalities, no channel can resolve
-    it regardless of fusion
+  - When only one modality is available, the fusion degenerates to single-channel
+    detection with no specificity gain
+  - When a benign condition mimics the target across ALL modalities simultaneously
+    (e.g., aggressive inflammation mimicking malignancy on every sequence), the orthogonality
+    assumption fails
+  - When quantitative thresholds are not recalibrated for the specific hardware (field
+    strength, b-values, temporal resolution), the ordinal mapping becomes site-dependent
+    and irreproducible
+  - When the target is below the spatial resolution floor of the mandated modalities,
+    no channel can resolve it regardless of fusion
 sources:
 - id: PMC-3297750
   title: ESUR prostate MR guidelines 2012
@@ -200,6 +217,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

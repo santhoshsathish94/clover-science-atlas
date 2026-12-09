@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2103.01497
 kind: solved_problem
-title: Mean field limit of point vortices with environmental noises to deterministic 2D Navier-Stokes
-  equations
+title: Mean field limit of point vortices with environmental noises to deterministic
+  2D Navier-Stokes equations
 year: 2021
 streams:
 - mathematics
@@ -13,133 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8b3c453262c0bd69ffb8538f62950f957c74409e82af564682e50897bea4f329
-one_sentence_insight: Point vortices on the 2D torus driven by shared environmental noise, with amplitude
-  scaled as 2√ν/‖θᴺ‖, converge to deterministic 2D Navier-Stokes weak solutions in the mean-field limit.
-the_trick: 'A rescaled relative entropy functional h_N(F) = (1/N)∫F log F is shown to be non-increasing
-  in time because both the drift and noise vector fields are divergence-free on the product torus, yielding
-  a uniform-in-N entropy bound. This single bound is then used twice: to kill the off-diagonal cross-terms
-  in the martingale''s quadratic variation (preventing the stochastic remainder from blowing up), and
-  via Young''s inequality to bound the expected Hamiltonian, which prevents particle concentration and
-  ensures the nonlinear interaction converges.'
-counterfactual: Without the entropy estimate, the two-particle joint density can concentrate on the diagonal,
-  making the nonlinear interaction term diverge and the martingale's off-diagonal contribution fail to
-  vanish. No Fisher information estimate is available in the environmental-noise setting, so the entropy
-  bound is the only handle on particle proximity.
+one_sentence_insight: Point vortices on the 2D torus driven by shared environmental
+  noise, with amplitude scaled as 2√ν/‖θᴺ‖, converge to deterministic 2D Navier-Stokes
+  weak solutions in the mean-field limit.
+the_trick: 'A rescaled relative entropy functional h_N(F) = (1/N)∫F log F is shown
+  to be non-increasing in time because both the drift and noise vector fields are
+  divergence-free on the product torus, yielding a uniform-in-N entropy bound. This
+  single bound is then used twice: to kill the off-diagonal cross-terms in the martingale''s
+  quadratic variation (preventing the stochastic remainder from blowing up), and via
+  Young''s inequality to bound the expected Hamiltonian, which prevents particle concentration
+  and ensures the nonlinear interaction converges.'
+counterfactual: Without the entropy estimate, the two-particle joint density can concentrate
+  on the diagonal, making the nonlinear interaction term diverge and the martingale's
+  off-diagonal contribution fail to vanish. No Fisher information estimate is available
+  in the environmental-noise setting, so the entropy bound is the only handle on particle
+  proximity.
 enabling_conditions:
 - Initial vorticity data has a density f₀ with finite relative entropy h₁(f₀) < ∞.
-- Noise scaling satisfies ε_N² Q_N(x) → 0 for all x ≠ 0 on 𝕋², ensuring off-diagonal martingale terms
-  vanish.
-- Noise amplitudes satisfy the symmetry θ_k = θ_j whenever |k| = |j|, making the Itô correction isotropic
-  (proportional to I₂).
-- The drift and noise vector fields are divergence-free on 𝕋²ᴺ, guaranteeing the entropy is non-increasing.
+- Noise scaling satisfies ε_N² Q_N(x) → 0 for all x ≠ 0 on 𝕋², ensuring off-diagonal
+  martingale terms vanish.
+- Noise amplitudes satisfy the symmetry θ_k = θ_j whenever |k| = |j|, making the Itô
+  correction isotropic (proportional to I₂).
+- The drift and noise vector fields are divergence-free on 𝕋²ᴺ, guaranteeing the entropy
+  is non-increasing.
 problem_structure:
-  objects: N point vortices on the 2D torus 𝕋² interacting via the singular Biot-Savart kernel K (|K(x)|
-    ~ 1/(2π|x|)), perturbed by a shared space-time environmental noise field W(t,x). The macroscopic state
-    is the empirical measure Sᴺₜ = (1/N)Σ δ_{Xᵢ}.
-  unknown: Whether the empirical measure Sᴺₜ converges weakly, as N → ∞, to a weak solution of the deterministic
-    2D Navier-Stokes equations in vorticity form ∂ₜξ + (K*ξ)·∇ξ = νΔξ.
-  constraints: The noise is environmental (same field evaluated at each particle's position), so martingale
-    cross-terms are correlated across all N particles. The noise amplitude ε_N must be scaled so that
-    ε_N² Q_N(0) = 2νI₂, producing exactly the viscosity term. No Fisher information estimate is available.
-  objective: Prove weak convergence of Sᴺₜ to a deterministic viscous PDE solution in C([0,T]; H⁻ˢ(𝕋²))
-    for s > 1, with the stochastic martingale term vanishing in the limit.
-  regime: Mean-field limit N → ∞ on the 2D torus, with noise amplitude ε_N → 0 at a rate calibrated to
-    produce finite viscosity ν. The solution is weak (L²(0,T; H⁻¹)), which is below the uniqueness threshold.
-  invariants: The rescaled relative entropy h_N(Fᴺₜ) ≤ h₁(f₀) is non-increasing in time. The expected
-    Hamiltonian ℋ_N is uniformly bounded in N and t. The identity Σₖ θₖ² (σₖ⊗σₖ) = ½‖θᴺ‖²I₂ holds pointwise,
-    encoding isotropy of the noise correction.
+  objects: N point vortices on the 2D torus 𝕋² interacting via the singular Biot-Savart
+    kernel K (|K(x)| ~ 1/(2π|x|)), perturbed by a shared space-time environmental
+    noise field W(t,x). The macroscopic state is the empirical measure Sᴺₜ = (1/N)Σ
+    δ_{Xᵢ}.
+  unknown: Whether the empirical measure Sᴺₜ converges weakly, as N → ∞, to a weak
+    solution of the deterministic 2D Navier-Stokes equations in vorticity form ∂ₜξ
+    + (K*ξ)·∇ξ = νΔξ.
+  constraints: The noise is environmental (same field evaluated at each particle's
+    position), so martingale cross-terms are correlated across all N particles. The
+    noise amplitude ε_N must be scaled so that ε_N² Q_N(0) = 2νI₂, producing exactly
+    the viscosity term. No Fisher information estimate is available.
+  objective: Prove weak convergence of Sᴺₜ to a deterministic viscous PDE solution
+    in C([0,T]; H⁻ˢ(𝕋²)) for s > 1, with the stochastic martingale term vanishing
+    in the limit.
+  regime: Mean-field limit N → ∞ on the 2D torus, with noise amplitude ε_N → 0 at
+    a rate calibrated to produce finite viscosity ν. The solution is weak (L²(0,T;
+    H⁻¹)), which is below the uniqueness threshold.
+  invariants: The rescaled relative entropy h_N(Fᴺₜ) ≤ h₁(f₀) is non-increasing in
+    time. The expected Hamiltonian ℋ_N is uniformly bounded in N and t. The identity
+    Σₖ θₖ² (σₖ⊗σₖ) = ½‖θᴺ‖²I₂ holds pointwise, encoding isotropy of the noise correction.
 failed_attempts:
 - approach: Standard mean-field limit with independent additive noise per particle
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When each particle carries its own independent noise, the martingale term in the empirical
-    measure equation has independent contributions whose quadratic variation scales as 1/N and vanishes
-    by standard arguments. This argument breaks completely for environmental noise, where the same space-time
-    field acts on all particles, creating correlated cross-terms in the martingale that do not decouple
-    and whose quadratic variation involves the two-particle joint density, which could concentrate and
-    blow up.
+  why_it_failed: When each particle carries its own independent noise, the martingale
+    term in the empirical measure equation has independent contributions whose quadratic
+    variation scales as 1/N and vanishes by standard arguments. This argument breaks
+    completely for environmental noise, where the same space-time field acts on all
+    particles, creating correlated cross-terms in the martingale that do not decouple
+    and whose quadratic variation involves the two-particle joint density, which could
+    concentrate and blow up.
   span: s:006
-- approach: Fisher information estimate to control particle proximity (as in independent-noise case)
+- approach: Fisher information estimate to control particle proximity (as in independent-noise
+    case)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In the independent-noise setting, a Fisher information bound was available to directly
-    control how close particles get to each other, preventing diagonal concentration of the two-particle
-    density. In the environmental-noise setting, no such Fisher information estimate exists, leaving the
-    off-diagonal martingale terms and the nonlinear interaction uncontrolled without an alternative tool.
+  why_it_failed: In the independent-noise setting, a Fisher information bound was
+    available to directly control how close particles get to each other, preventing
+    diagonal concentration of the two-particle density. In the environmental-noise
+    setting, no such Fisher information estimate exists, leaving the off-diagonal
+    martingale terms and the nonlinear interaction uncontrolled without an alternative
+    tool.
   span: s:028
 operator_interface:
   requires:
-  - A many-particle system whose empirical measure tracks a macroscopic field on a compact domain
+  - A many-particle system whose empirical measure tracks a macroscopic field on a
+    compact domain
   - A divergence-free drift and noise structure on the joint configuration space
-  - Finite initial relative entropy of the joint density with respect to the reference measure
-  - A noise amplitude scaling calibrated so the Itô correction reproduces the target dissipation coefficient
+  - Finite initial relative entropy of the joint density with respect to the reference
+    measure
+  - A noise amplitude scaling calibrated so the Itô correction reproduces the target
+    dissipation coefficient
   produces:
-  - Weak solutions of a deterministic viscous PDE in vorticity (or analogous) form as the particle number
-    diverges
-  - Uniform-in-N entropy bound preventing macroscopic concentration of the empirical measure
+  - Weak solutions of a deterministic viscous PDE in vorticity (or analogous) form
+    as the particle number diverges
+  - Uniform-in-N entropy bound preventing macroscopic concentration of the empirical
+    measure
   - Tightness of the empirical measure sequence in a negative-order Sobolev space
   conflicts_with:
-  - Noise structures lacking divergence-free symmetry on the joint configuration space (entropy bound
-    fails)
-  - Regimes requiring strong uniqueness of the limiting PDE solution (weak solutions in the produced regularity
-    class are non-unique)
+  - Noise structures lacking divergence-free symmetry on the joint configuration space
+    (entropy bound fails)
+  - Regimes requiring strong uniqueness of the limiting PDE solution (weak solutions
+    in the produced regularity class are non-unique)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A many-particle stochastic system with correlated environmental noise, calibrated so
-    that the noise amplitude scales inversely with the square root of particle count, converges in the
-    mean-field limit to a deterministic dissipative PDE by exploiting a uniform entropy bound to suppress
-    both the stochastic martingale and the singular interaction concentration.
+  abstract_form: 'A many-particle stochastic system with correlated environmental
+    noise, calibrated so that the noise amplitude scales inversely with the square
+    root of particle count, converges in the mean-field limit to a deterministic dissipative
+    PDE by exploiting a uniform entropy bound to suppress both the stochastic martingale
+    and the singular interaction concentration.
 
     '
-  before_state: 'N interacting particles on a compact domain, each driven by a singular pairwise interaction
-    kernel plus a shared (correlated) space-time noise field, with empirical measure tracking the macroscopic
-    state.
+  before_state: 'N interacting particles on a compact domain, each driven by a singular
+    pairwise interaction kernel plus a shared (correlated) space-time noise field,
+    with empirical measure tracking the macroscopic state.
 
     '
-  obstacle: 'The shared noise produces correlated martingale contributions across all N particles whose
-    quadratic variation involves the two-particle joint density, which can concentrate on the diagonal
-    and prevent the stochastic term from vanishing in the large-N limit; no Fisher information estimate
-    is available to control particle proximity.
+  obstacle: 'The shared noise produces correlated martingale contributions across
+    all N particles whose quadratic variation involves the two-particle joint density,
+    which can concentrate on the diagonal and prevent the stochastic term from vanishing
+    in the large-N limit; no Fisher information estimate is available to control particle
+    proximity.
 
     '
-  transformation: '(1) Calibrate the noise amplitude as epsilon_N = C / ||theta^N|| so the Itô correction
-    yields exactly the target viscosity coefficient. (2) Prove a uniform-in-N relative entropy bound h_N(F^N_t)
-    <= h_1(f_0) using divergence-free structure of drift and noise on the joint space. (3) Use the entropy
-    bound to control off-diagonal cross-terms in the martingale''s quadratic variation and to bound the
-    expected interaction energy, preventing concentration. (4) Pass to the N-to-infinity limit via tightness
-    in a negative Sobolev space.
+  transformation: '(1) Calibrate the noise amplitude as epsilon_N = C / ||theta^N||
+    so the Itô correction yields exactly the target viscosity coefficient. (2) Prove
+    a uniform-in-N relative entropy bound h_N(F^N_t) <= h_1(f_0) using divergence-free
+    structure of drift and noise on the joint space. (3) Use the entropy bound to
+    control off-diagonal cross-terms in the martingale''s quadratic variation and
+    to bound the expected interaction energy, preventing concentration. (4) Pass to
+    the N-to-infinity limit via tightness in a negative Sobolev space.
 
     '
-  invariant_exploited: 'Divergence-free structure of both the drift vector field and the noise vector
-    fields on the joint configuration space T^{2N}, which makes the relative entropy (Boltzmann H-functional)
-    monotonically non-increasing in time, providing a uniform-in-N a priori bound without requiring Fisher
-    information.
+  invariant_exploited: 'Divergence-free structure of both the drift vector field and
+    the noise vector fields on the joint configuration space T^{2N}, which makes the
+    relative entropy (Boltzmann H-functional) monotonically non-increasing in time,
+    providing a uniform-in-N a priori bound without requiring Fisher information.
 
     '
-  cost_paid: 'The result is only a weak solution in L^2(0,T; H^{-1}), which is too rough for uniqueness;
-    the entropy bound controls macroscopic concentration but cannot provide fine-scale particle repulsion
-    estimates; the noise must satisfy a specific off-diagonal decay condition (epsilon_N^2 Q_N(x) -> 0
-    for x != 0).
+  cost_paid: 'The result is only a weak solution in L^2(0,T; H^{-1}), which is too
+    rough for uniqueness; the entropy bound controls macroscopic concentration but
+    cannot provide fine-scale particle repulsion estimates; the noise must satisfy
+    a specific off-diagonal decay condition (epsilon_N^2 Q_N(x) -> 0 for x != 0).
 
     '
   preconditions:
-  - Initial joint density has finite relative entropy with respect to the product reference measure
+  - Initial joint density has finite relative entropy with respect to the product
+    reference measure
   - Drift and noise vector fields are divergence-free on the joint configuration space
-  - Noise amplitude scaling satisfies the off-diagonal decay condition epsilon_N^2 Q_N(x) -> 0 for all
-    x != 0
-  - Interaction kernel is singular but locally integrable (e.g., Biot-Savart type with |K(x)| ~ 1/|x|)
+  - Noise amplitude scaling satisfies the off-diagonal decay condition epsilon_N^2
+    Q_N(x) -> 0 for all x != 0
+  - Interaction kernel is singular but locally integrable (e.g., Biot-Savart type
+    with |K(x)| ~ 1/|x|)
   failure_modes:
-  - If the noise lacks divergence-free symmetry on the joint space, the entropy bound fails and the martingale
-    may not vanish
-  - If the noise scaling does not satisfy the off-diagonal decay condition, correlated cross-terms in
-    the quadratic variation do not vanish
-  - The limiting solution is weak and non-unique; the method cannot resolve selection among weak solutions
-  - Without Fisher information control, fine-scale particle clustering (diagonal concentration of the
-    two-particle density) is not ruled out at the microscopic level
+  - If the noise lacks divergence-free symmetry on the joint space, the entropy bound
+    fails and the martingale may not vanish
+  - If the noise scaling does not satisfy the off-diagonal decay condition, correlated
+    cross-terms in the quadratic variation do not vanish
+  - The limiting solution is weak and non-unique; the method cannot resolve selection
+    among weak solutions
+  - Without Fisher information control, fine-scale particle clustering (diagonal concentration
+    of the two-particle density) is not ruled out at the microscopic level
 sources:
 - id: ARXIV-2103.01497
-  title: Mean field limit of point vortices with environmental noises to deterministic 2D Navier-Stokes
-    equations
+  title: Mean field limit of point vortices with environmental noises to deterministic
+    2D Navier-Stokes equations
   url: https://arxiv.org/abs/2103.01497
 solves:
 - P-mean-field-limit-of-point-vortices-with-environmental-no
@@ -182,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

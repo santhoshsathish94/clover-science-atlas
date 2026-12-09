@@ -12,132 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dc58da4fe5b0154f8d45a15118bfee57b03d87076f765a46eddffd55ba1e81f6
-one_sentence_insight: Visual search efficiency depends on a two-stage architecture where parallel preattentive
-  feature maps guide serial attention, and search slope reflects how well activation ranks the target
-  above distractors.
-the_trick: Wolfe builds a weighted-sum Activation Map from bottom-up local-difference signals and top-down
-  task-demand signals, then deploys attention serially in order of decreasing activation with an adjustable
-  threshold. This converts search difficulty into a signal-detection problem where a single set of parameters
-  predicts target-present slopes, blank-trial slopes, and error rates simultaneously.
-counterfactual: Without the activation-threshold mechanism, the model could not decide when to stop searching,
-  making it impossible to jointly predict target-present slopes, blank-trial slopes, and error rates from
-  one parameter set. There would be no principled stopping rule connecting parallel feature processing
-  to serial attention deployment.
+one_sentence_insight: Visual search efficiency depends on a two-stage architecture
+  where parallel preattentive feature maps guide serial attention, and search slope
+  reflects how well activation ranks the target above distractors.
+the_trick: Wolfe builds a weighted-sum Activation Map from bottom-up local-difference
+  signals and top-down task-demand signals, then deploys attention serially in order
+  of decreasing activation with an adjustable threshold. This converts search difficulty
+  into a signal-detection problem where a single set of parameters predicts target-present
+  slopes, blank-trial slopes, and error rates simultaneously.
+counterfactual: Without the activation-threshold mechanism, the model could not decide
+  when to stop searching, making it impossible to jointly predict target-present slopes,
+  blank-trial slopes, and error rates from one parameter set. There would be no principled
+  stopping rule connecting parallel feature processing to serial attention deployment.
 enabling_conditions:
-- Broadly tuned categorical feature channels (e.g., steep, shallow, right, left for orientation) that
-  produce dense feature maps in parallel
-- Bottom-up activation computed via local-difference thresholding against a preattentive just-noticeable-difference
-  in a 5×5 neighborhood
-- Top-down activation selecting the channel where target response most exceeds average distractor response,
-  rescaled to a fixed maximum
-- Weighted-sum combination of bottom-up and top-down activations with rules for irrelevant or shared features
+- Broadly tuned categorical feature channels (e.g., steep, shallow, right, left for
+  orientation) that produce dense feature maps in parallel
+- Bottom-up activation computed via local-difference thresholding against a preattentive
+  just-noticeable-difference in a 5×5 neighborhood
+- Top-down activation selecting the channel where target response most exceeds average
+  distractor response, rescaled to a fixed maximum
+- Weighted-sum combination of bottom-up and top-down activations with rules for irrelevant
+  or shared features
 - Staircase-adjusted activation threshold that determines when serial search stops
 problem_structure:
-  objects: Sets of visual stimuli (targets and distractors) each characterized by feature values (color,
-    orientation) passed through broadly tuned categorical channels, producing per-item activation values
-    on a spatial map.
-  unknown: The reaction time as a function of set size (search slope), error rate, and blank-trial reaction
-    time, all determined by the distribution of activation values across items relative to a threshold.
-  constraints: Preattentive stage is massively parallel with fixed broadly tuned channels; attentional
-    stage is strictly serial at roughly 50 ms per item with 400 ms baseline overhead; bottom-up activation
-    uses a 5×5 local neighborhood with a preattentive JND threshold; top-down weight is zero for irrelevant
-    features and reduced when distractors share an attribute with the target.
-  objective: Predict search slopes, blank-trial slopes, and error rates across the full spectrum from
-    parallel to serial search using a single quantitative architecture with a fixed parameter set.
-  regime: Conjunction and feature searches with set sizes typically ranging from small to moderate displays;
-    the model operates in a regime where some features pop out in parallel while others require serial
-    scanning.
-  invariants: The activation ordering of items is fixed by the feature maps and task demands before attention
-    deploys; the threshold-staircase mechanism ensures that the same parameters govern both correct rejections
-    and false alarms across set sizes.
+  objects: Sets of visual stimuli (targets and distractors) each characterized by
+    feature values (color, orientation) passed through broadly tuned categorical channels,
+    producing per-item activation values on a spatial map.
+  unknown: The reaction time as a function of set size (search slope), error rate,
+    and blank-trial reaction time, all determined by the distribution of activation
+    values across items relative to a threshold.
+  constraints: Preattentive stage is massively parallel with fixed broadly tuned channels;
+    attentional stage is strictly serial at roughly 50 ms per item with 400 ms baseline
+    overhead; bottom-up activation uses a 5×5 local neighborhood with a preattentive
+    JND threshold; top-down weight is zero for irrelevant features and reduced when
+    distractors share an attribute with the target.
+  objective: Predict search slopes, blank-trial slopes, and error rates across the
+    full spectrum from parallel to serial search using a single quantitative architecture
+    with a fixed parameter set.
+  regime: Conjunction and feature searches with set sizes typically ranging from small
+    to moderate displays; the model operates in a regime where some features pop out
+    in parallel while others require serial scanning.
+  invariants: The activation ordering of items is fixed by the feature maps and task
+    demands before attention deploys; the threshold-staircase mechanism ensures that
+    the same parameters govern both correct rejections and false alarms across set
+    sizes.
 failed_attempts:
 - approach: Duncan and Humphreys's attentional engagement theory
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The theory remained verbal and qualitative with no computational simulation, making it
-    impossible to derive quantitative predictions about slope ratios or blank-trial reaction times.
+  why_it_failed: The theory remained verbal and qualitative with no computational
+    simulation, making it impossible to derive quantitative predictions about slope
+    ratios or blank-trial reaction times.
   span: s:012
 - approach: Cohen's model of visual search
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Like other family-resemblance models, it was never described in enough detail to be simulated,
-    so no strong quantitative predictions about search slopes or error rates could be generated.
+  why_it_failed: Like other family-resemblance models, it was never described in enough
+    detail to be simulated, so no strong quantitative predictions about search slopes
+    or error rates could be generated.
   span: s:012
 - approach: Treisman and Sato's feature integration theory
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The theory was qualitative and un-simulated; without a runnable architecture combining
-    bottom-up guidance, top-down control, and a stopping threshold, it could not predict blank-trial reaction
-    times or slope ratios.
+  why_it_failed: The theory was qualitative and un-simulated; without a runnable architecture
+    combining bottom-up guidance, top-down control, and a stopping threshold, it could
+    not predict blank-trial reaction times or slope ratios.
   span: s:012
 operator_interface:
   requires:
-  - Items representable as multi-dimensional feature vectors with broadly tuned channel responses
+  - Items representable as multi-dimensional feature vectors with broadly tuned channel
+    responses
   - A target-defining task specification that identifies which channel(s) to up-weight
   - A neighborhood structure (spatial or otherwise) enabling local-difference computation
   produces:
   - A ranked priority list of items ordered by combined bottom-up and top-down activation
-  - A stopping decision (target found / abort) governed by an adaptively calibrated activation threshold
+  - A stopping decision (target found / abort) governed by an adaptively calibrated
+    activation threshold
   - Predicted reaction-time distributions and error rates as functions of set size
   conflicts_with:
-  - Tasks where no feature dimension uniquely distinguishes target from distractors (conjunctive search
-    with shared features in all channels)
+  - Tasks where no feature dimension uniquely distinguishes target from distractors
+    (conjunctive search with shared features in all channels)
   - Domains where items lack a local neighborhood structure for difference-based activation
-  - Scenarios requiring learned or adaptive feature weights (model uses fixed weighting rules)
+  - Scenarios requiring learned or adaptive feature weights (model uses fixed weighting
+    rules)
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A two-stage search operator combines a massively parallel bottom-up salience map with
-    a top-down task-relevance map via weighted summation, then deploys a limited-capacity serial selector
-    in order of decreasing activation, with an adaptive threshold that adjusts upward on success and downward
-    on error to govern stopping.
+  abstract_form: 'A two-stage search operator combines a massively parallel bottom-up
+    salience map with a top-down task-relevance map via weighted summation, then deploys
+    a limited-capacity serial selector in order of decreasing activation, with an
+    adaptive threshold that adjusts upward on success and downward on error to govern
+    stopping.
 
     '
-  before_state: 'A set of N items, each described by multiple feature dimensions, with one target item
-    to locate among distractors; no prior ranking or ordering of items exists.
+  before_state: 'A set of N items, each described by multiple feature dimensions,
+    with one target item to locate among distractors; no prior ranking or ordering
+    of items exists.
 
     '
-  obstacle: 'Purely serial search scales linearly with N (too slow for large sets); purely parallel search
-    cannot resolve conjunctions or provide a stopping criterion; qualitative models of the parallel/serial
-    trade-off lack quantitative predictions because they omit a mechanism for deciding when to stop.
+  obstacle: 'Purely serial search scales linearly with N (too slow for large sets);
+    purely parallel search cannot resolve conjunctions or provide a stopping criterion;
+    qualitative models of the parallel/serial trade-off lack quantitative predictions
+    because they omit a mechanism for deciding when to stop.
 
     '
-  transformation: '(1) Filter each item through broadly tuned channels to produce feature maps. (2) Compute
-    bottom-up activation as the thresholded sum of local differences between each item''s channel outputs
-    and its neighbors''. (3) Compute top-down activation by selecting the channel where target response
-    most exceeds mean distractor response and rescaling to a fixed maximum. (4) Combine both activations
-    via a weighted sum into a single activation map. (5) Deploy attention serially in decreasing activation
-    order. (6) Apply an adaptive staircase threshold: raise on correct detection, lower on error, so items
-    below threshold are never visited.
+  transformation: '(1) Filter each item through broadly tuned channels to produce
+    feature maps. (2) Compute bottom-up activation as the thresholded sum of local
+    differences between each item''s channel outputs and its neighbors''. (3) Compute
+    top-down activation by selecting the channel where target response most exceeds
+    mean distractor response and rescaling to a fixed maximum. (4) Combine both activations
+    via a weighted sum into a single activation map. (5) Deploy attention serially
+    in decreasing activation order. (6) Apply an adaptive staircase threshold: raise
+    on correct detection, lower on error, so items below threshold are never visited.
 
     '
-  invariant_exploited: 'The separability of parallel feature extraction (which is fast but cannot resolve
-    conjunctions or decide stopping) from serial item identification (which is slow but definitive) —
-    by using the parallel stage only to rank and the serial stage only to confirm, the model exploits
-    the fact that a well-ranked activation map makes the expected number of serial checks sublinear in
-    N for most search configurations.
+  invariant_exploited: 'The separability of parallel feature extraction (which is
+    fast but cannot resolve conjunctions or decide stopping) from serial item identification
+    (which is slow but definitive) — by using the parallel stage only to rank and
+    the serial stage only to confirm, the model exploits the fact that a well-ranked
+    activation map makes the expected number of serial checks sublinear in N for most
+    search configurations.
 
     '
-  cost_paid: 'Fixed computational overhead of computing feature maps for all N items in parallel (O(N)
-    parallel operations), plus the approximation cost of broadly tuned channels that cannot perfectly
-    separate all feature combinations, plus the fixed ~50 ms per attended item and ~400 ms baseline overhead
-    in the serial stage.
+  cost_paid: 'Fixed computational overhead of computing feature maps for all N items
+    in parallel (O(N) parallel operations), plus the approximation cost of broadly
+    tuned channels that cannot perfectly separate all feature combinations, plus the
+    fixed ~50 ms per attended item and ~400 ms baseline overhead in the serial stage.
 
     '
   preconditions:
-  - Each item must be decomposable into a set of feature dimensions with broadly tuned channel responses
-  - A task specification must identify at least one feature dimension where the target's response differs
-    from the average distractor response (for top-down guidance to work)
+  - Each item must be decomposable into a set of feature dimensions with broadly tuned
+    channel responses
+  - A task specification must identify at least one feature dimension where the target's
+    response differs from the average distractor response (for top-down guidance to
+    work)
   - A neighborhood structure must exist so that local-difference computation is well-defined
-  - The activation threshold must be calibratable via a feedback loop (success/error signal available)
+  - The activation threshold must be calibratable via a feedback loop (success/error
+    signal available)
   failure_modes:
-  - When no feature dimension uniquely distinguishes target from distractors (e.g., all features shared),
-    top-down activation is zero and search degenerates to exhaustive serial scanning
-  - When the activation threshold is set too high, the target is missed (false negatives increase); when
-    too low, all items are checked (search becomes fully serial)
-  - Features that cannot be decomposed into broadly tuned channels (e.g., certain depth or disparity cues)
-    are invisible to the parallel stage and cannot guide search
-  - The model uses fixed weighting rules and cannot adapt to learned statistics across trials, so it represents
-    a single idealized observer rather than one who improves with practice
+  - When no feature dimension uniquely distinguishes target from distractors (e.g.,
+    all features shared), top-down activation is zero and search degenerates to exhaustive
+    serial scanning
+  - When the activation threshold is set too high, the target is missed (false negatives
+    increase); when too low, all items are checked (search becomes fully serial)
+  - Features that cannot be decomposed into broadly tuned channels (e.g., certain
+    depth or disparity cues) are invisible to the parallel stage and cannot guide
+    search
+  - The model uses fixed weighting rules and cannot adapt to learned statistics across
+    trials, so it represents a single idealized observer rather than one who improves
+    with practice
 sources:
 - id: W2093353037
   title: Guided Search 2.0 A revised model of visual search
@@ -184,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

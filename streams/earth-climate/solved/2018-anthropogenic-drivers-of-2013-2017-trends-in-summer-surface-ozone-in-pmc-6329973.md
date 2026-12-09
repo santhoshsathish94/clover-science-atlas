@@ -12,151 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 46a2382b4656196e40c29862d5781f775bb557cdadda816e5292bda34b9bb3eb
-one_sentence_insight: China's 40% PM2.5 cut freed hydroperoxy radicals from aerosol sinks, accelerating
-  ozone production despite NOₓ emission reductions.
-the_trick: The authors applied a stepwise multiple linear regression using the top three locally dominant
-  MERRA-2 meteorological predictors per grid cell to strip out weather-driven ozone variability, isolating
-  a residual trend attributable to anthropogenic emission changes. They then ran GEOS-Chem sensitivity
-  simulations that separately toggled NOₓ/VOC emission changes, PM2.5 aerosol chemistry (HO₂ uptake),
-  and AOD photolysis effects, revealing that the HO₂ uptake sink on aerosol surfaces—whose rate scales
-  linearly with aerosol surface area—was the dominant driver, not precursor emission changes alone.
-counterfactual: Without the MLR detrending step, meteorological variability (temperature, humidity, boundary-layer
-  depth) would have swamped the 1–3 ppbv a⁻¹ anthropogenic signal, making trend attribution impossible.
-  Without isolating the HO₂ uptake pathway, one would have incorrectly attributed ozone increases solely
-  to NOₓ/VOC emission changes, missing the dominant aerosol-chemistry mechanism.
+one_sentence_insight: China's 40% PM2.5 cut freed hydroperoxy radicals from aerosol
+  sinks, accelerating ozone production despite NOₓ emission reductions.
+the_trick: The authors applied a stepwise multiple linear regression using the top
+  three locally dominant MERRA-2 meteorological predictors per grid cell to strip
+  out weather-driven ozone variability, isolating a residual trend attributable to
+  anthropogenic emission changes. They then ran GEOS-Chem sensitivity simulations
+  that separately toggled NOₓ/VOC emission changes, PM2.5 aerosol chemistry (HO₂ uptake),
+  and AOD photolysis effects, revealing that the HO₂ uptake sink on aerosol surfaces—whose
+  rate scales linearly with aerosol surface area—was the dominant driver, not precursor
+  emission changes alone.
+counterfactual: Without the MLR detrending step, meteorological variability (temperature,
+  humidity, boundary-layer depth) would have swamped the 1–3 ppbv a⁻¹ anthropogenic
+  signal, making trend attribution impossible. Without isolating the HO₂ uptake pathway,
+  one would have incorrectly attributed ozone increases solely to NOₓ/VOC emission
+  changes, missing the dominant aerosol-chemistry mechanism.
 enabling_conditions:
-- Dense surface monitoring network growing from 450 to 1500 stations (2013–2017) providing sufficient
-  spatial coverage for grid-cell regression
-- MERRA-2 reanalysis supplying nine candidate meteorological predictors at 0.5° × 0.625° resolution for
-  detrending
-- GEOS-Chem model capable of toggling individual chemical pathways (NOₓ/VOC emissions, HO₂ aerosol uptake,
-  AOD photolysis) in controlled sensitivity runs
-- Laboratory-measured HO₂ uptake coefficient γ ≈ 0.2 from two eastern China mountain sites constraining
-  the aerosol chemistry parameterization
-- MEIC emission inventory quantifying the 21% NOₓ decrease and 2% VOC increase over 2013–2017
+- Dense surface monitoring network growing from 450 to 1500 stations (2013–2017) providing
+  sufficient spatial coverage for grid-cell regression
+- MERRA-2 reanalysis supplying nine candidate meteorological predictors at 0.5° ×
+  0.625° resolution for detrending
+- GEOS-Chem model capable of toggling individual chemical pathways (NOₓ/VOC emissions,
+  HO₂ aerosol uptake, AOD photolysis) in controlled sensitivity runs
+- Laboratory-measured HO₂ uptake coefficient γ ≈ 0.2 from two eastern China mountain
+  sites constraining the aerosol chemistry parameterization
+- MEIC emission inventory quantifying the 21% NOₓ decrease and 2% VOC increase over
+  2013–2017
 problem_structure:
-  objects: Daily maximum 8-hour average (MDA8) surface ozone concentrations on a 0.5° × 0.625° grid; nine
-    MERRA-2 meteorological predictor fields (temperature, winds, relative humidity, PBLH, cloud cover,
-    rainfall, sea level pressure, 850-hPa meridional wind); anthropogenic emission fields for NOₓ and
-    VOCs; PM2.5 mass concentrations and aerosol surface area density; HOₓ radical concentrations governed
-    by HO₂ uptake kinetics.
-  unknown: The residual ozone trend attributable to anthropogenic drivers after removing meteorological
-    variability, and the relative contribution of each anthropogenic pathway (NOₓ/VOC emission changes
-    vs. PM2.5 aerosol chemistry vs. AOD photolysis changes) to that residual trend.
-  constraints: 'Ozone chemistry is nonlinear and regime-dependent: VOC-limited in urban cores, NOₓ-limited
-    in rural areas, producing spatially mixed responses to emission cuts. The HO₂ uptake sink rate scales
-    linearly with aerosol surface area (first-order in γ). Meteorological variability dominates interannual
-    ozone fluctuations, requiring statistical detrending before emission attribution is possible.'
-  objective: Identify and quantify the dominant anthropogenic driver of observed summer ozone trends (1–3
-    ppbv a⁻¹) in eastern China megacity clusters during 2013–2017, separating meteorological noise from
-    emission-driven signals.
-  regime: Summer (JJA) surface layer over eastern China, 2013–2017, at 0.5° × 0.625° horizontal resolution;
-    VOC-limited photochemical regime in urban cores; moderate aerosol loading with PM2.5 decreasing 12–41%
-    across four megacity clusters.
-  invariants: Total anthropogenic NOₓ + VOC emissions are the only changing precursor inputs; the HO₂
-    uptake coefficient γ remains constant at 0.2; the chemical mechanism HO₂ + NO → NO₂ + OH (ozone-producing)
-    competes with HO₂ aerosol uptake (ozone-suppressing) for the same HO₂ pool; meteorological predictors
-    are exogenous to emission changes.
+  objects: Daily maximum 8-hour average (MDA8) surface ozone concentrations on a 0.5°
+    × 0.625° grid; nine MERRA-2 meteorological predictor fields (temperature, winds,
+    relative humidity, PBLH, cloud cover, rainfall, sea level pressure, 850-hPa meridional
+    wind); anthropogenic emission fields for NOₓ and VOCs; PM2.5 mass concentrations
+    and aerosol surface area density; HOₓ radical concentrations governed by HO₂ uptake
+    kinetics.
+  unknown: The residual ozone trend attributable to anthropogenic drivers after removing
+    meteorological variability, and the relative contribution of each anthropogenic
+    pathway (NOₓ/VOC emission changes vs. PM2.5 aerosol chemistry vs. AOD photolysis
+    changes) to that residual trend.
+  constraints: 'Ozone chemistry is nonlinear and regime-dependent: VOC-limited in
+    urban cores, NOₓ-limited in rural areas, producing spatially mixed responses to
+    emission cuts. The HO₂ uptake sink rate scales linearly with aerosol surface area
+    (first-order in γ). Meteorological variability dominates interannual ozone fluctuations,
+    requiring statistical detrending before emission attribution is possible.'
+  objective: Identify and quantify the dominant anthropogenic driver of observed summer
+    ozone trends (1–3 ppbv a⁻¹) in eastern China megacity clusters during 2013–2017,
+    separating meteorological noise from emission-driven signals.
+  regime: Summer (JJA) surface layer over eastern China, 2013–2017, at 0.5° × 0.625°
+    horizontal resolution; VOC-limited photochemical regime in urban cores; moderate
+    aerosol loading with PM2.5 decreasing 12–41% across four megacity clusters.
+  invariants: Total anthropogenic NOₓ + VOC emissions are the only changing precursor
+    inputs; the HO₂ uptake coefficient γ remains constant at 0.2; the chemical mechanism
+    HO₂ + NO → NO₂ + OH (ozone-producing) competes with HO₂ aerosol uptake (ozone-suppressing)
+    for the same HO₂ pool; meteorological predictors are exogenous to emission changes.
 failed_attempts:
-- approach: Attributing ozone trends solely to NOₓ and VOC emission changes without accounting for aerosol
-    chemistry
+- approach: Attributing ozone trends solely to NOₓ and VOC emission changes without
+    accounting for aerosol chemistry
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Decreasing NOₓ increases ozone under VOC-limited urban conditions but decreases ozone
-    under NOₓ-limited rural conditions, producing spatially mixed signals that cannot be explained by
-    precursor emission trends alone; the confounding effect of PM2.5 reduction on HO₂ radical sinks was
-    not isolated.
+  why_it_failed: Decreasing NOₓ increases ozone under VOC-limited urban conditions
+    but decreases ozone under NOₓ-limited rural conditions, producing spatially mixed
+    signals that cannot be explained by precursor emission trends alone; the confounding
+    effect of PM2.5 reduction on HO₂ radical sinks was not isolated.
   span: s:003
 - approach: Relying on pre-2013 surface ozone data for robust trend attribution
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Surface ozone data were very sparse before 2013, limiting robust trend attribution; prior
-    studies reported 1–2 ppbv a⁻¹ trends over 2001–2015 but lacked the dense monitoring network (450→1500
-    stations) needed to resolve spatial patterns.
+  why_it_failed: Surface ozone data were very sparse before 2013, limiting robust
+    trend attribution; prior studies reported 1–2 ppbv a⁻¹ trends over 2001–2015 but
+    lacked the dense monitoring network (450→1500 stations) needed to resolve spatial
+    patterns.
   span: s:006
-- approach: Attributing the dominant PM2.5 effect to reactive uptake of nitrogen oxides (N₂O₅ hydrolysis)
+- approach: Attributing the dominant PM2.5 effect to reactive uptake of nitrogen oxides
+    (N₂O₅ hydrolysis)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A prior model study found the dominant aerosol effect to be reactive uptake of nitrogen
-    oxides, but this pathway is small in summer because VOC-limited conditions suppress it and summertime
-    conditions are not conducive to nighttime NO₃/N₂O₅ chemistry, making the HO₂ uptake pathway the correct
-    dominant mechanism instead.
+  why_it_failed: A prior model study found the dominant aerosol effect to be reactive
+    uptake of nitrogen oxides, but this pathway is small in summer because VOC-limited
+    conditions suppress it and summertime conditions are not conducive to nighttime
+    NO₃/N₂O₅ chemistry, making the HO₂ uptake pathway the correct dominant mechanism
+    instead.
   span: s:021
 operator_interface:
   requires:
-  - A noisy observed signal contaminated by a strong exogenous driver whose time series is independently
-    measurable
-  - A secondary physical or chemical pathway linking a third variable to the observed signal through a
-    nonlinear sink or source term
-  - Sufficient spatial or temporal resolution to separate the confounding driver from the target signal
+  - A noisy observed signal contaminated by a strong exogenous driver whose time series
+    is independently measurable
+  - A secondary physical or chemical pathway linking a third variable to the observed
+    signal through a nonlinear sink or source term
+  - Sufficient spatial or temporal resolution to separate the confounding driver from
+    the target signal
   produces:
-  - A residual trend free of the dominant exogenous driver, attributable to remaining factors
+  - A residual trend free of the dominant exogenous driver, attributable to remaining
+    factors
   - A mechanistic decomposition isolating which secondary pathway dominates the residual
   conflicts_with:
-  - When the exogenous driver is unmeasurable or its time series is collinear with the target signal
-  - When the grid or sampling resolution is too coarse to resolve sharply localized regimes (e.g., urban
-    VOC-limited cores)
-  - When background or boundary-driven trends dominate and overwhelm the local anthropogenic signal
+  - When the exogenous driver is unmeasurable or its time series is collinear with
+    the target signal
+  - When the grid or sampling resolution is too coarse to resolve sharply localized
+    regimes (e.g., urban VOC-limited cores)
+  - When background or boundary-driven trends dominate and overwhelm the local anthropogenic
+    signal
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Regress out a dominant exogenous covariate from an observed signal via stepwise multivariate
-    linear regression on a subset of measured predictors, then attribute the residual trend to a secondary
-    mechanistic pathway identified through controlled sensitivity simulations that isolate individual
-    forcing factors.
+  abstract_form: 'Regress out a dominant exogenous covariate from an observed signal
+    via stepwise multivariate linear regression on a subset of measured predictors,
+    then attribute the residual trend to a secondary mechanistic pathway identified
+    through controlled sensitivity simulations that isolate individual forcing factors.
 
     '
-  before_state: 'An observed time-varying signal (e.g., concentration, rate, or level) that exhibits a
-    non-trivial trend, where the trend is simultaneously driven by a strong exogenous covariate (meteorological
-    or environmental variability) and by slower-changing structural factors (emissions, composition, or
-    policy-driven changes), making direct attribution impossible.
+  before_state: 'An observed time-varying signal (e.g., concentration, rate, or level)
+    that exhibits a non-trivial trend, where the trend is simultaneously driven by
+    a strong exogenous covariate (meteorological or environmental variability) and
+    by slower-changing structural factors (emissions, composition, or policy-driven
+    changes), making direct attribution impossible.
 
     '
-  obstacle: 'The exogenous covariate and the structural factors are temporally correlated or their effects
-    are superimposed in the observed signal, so that naive differencing or univariate trend analysis conflates
-    the two sources. Additionally, a nonlinear secondary pathway (e.g., a surface-uptake sink whose rate
-    scales with a third variable) couples the structural factors to the signal in a way that cannot be
+  obstacle: 'The exogenous covariate and the structural factors are temporally correlated
+    or their effects are superimposed in the observed signal, so that naive differencing
+    or univariate trend analysis conflates the two sources. Additionally, a nonlinear
+    secondary pathway (e.g., a surface-uptake sink whose rate scales with a third
+    variable) couples the structural factors to the signal in a way that cannot be
     captured by linear precursor-trend reasoning alone.
 
     '
-  transformation: 'Step 1 — Partialling out: For each spatial or temporal unit, select the top-k dominant
-    predictors of the exogenous covariate from a candidate set via stepwise regression, fit a linear model,
-    and extract the residual as the detrended signal. Step 2 — Mechanistic isolation: Run controlled sensitivity
-    simulations where each structural factor (including nonlinear secondary pathways) is perturbed independently
-    while all others are held fixed, decomposing the residual into additive contributions from each factor.
+  transformation: 'Step 1 — Partialling out: For each spatial or temporal unit, select
+    the top-k dominant predictors of the exogenous covariate from a candidate set
+    via stepwise regression, fit a linear model, and extract the residual as the detrended
+    signal. Step 2 — Mechanistic isolation: Run controlled sensitivity simulations
+    where each structural factor (including nonlinear secondary pathways) is perturbed
+    independently while all others are held fixed, decomposing the residual into additive
+    contributions from each factor.
 
     '
-  invariant_exploited: 'The linear additivity of the exogenous covariate''s effect on the observed signal
-    (valid to first order in the regression), combined with the proportionality of the nonlinear secondary
-    pathway''s sink rate to a measurable physical quantity (e.g., aerosol surface area density), allowing
-    the pathway''s contribution to be isolated by scaling that quantity in controlled simulations.
+  invariant_exploited: 'The linear additivity of the exogenous covariate''s effect
+    on the observed signal (valid to first order in the regression), combined with
+    the proportionality of the nonlinear secondary pathway''s sink rate to a measurable
+    physical quantity (e.g., aerosol surface area density), allowing the pathway''s
+    contribution to be isolated by scaling that quantity in controlled simulations.
 
     '
-  cost_paid: 'Variance inflation from the Frisch–Waugh–Lovell theorem: the residual variance is inflated
-    by 1/(1 − R²_partial) relative to the univariate case, where R²_partial is the fraction of signal
-    variance explained by the partialled-out covariates. Additionally, the stepwise selection of top-k
-    predictors introduces a model-selection bias, and the linear detrending assumes stationarity of the
+  cost_paid: 'Variance inflation from the Frisch–Waugh–Lovell theorem: the residual
+    variance is inflated by 1/(1 − R²_partial) relative to the univariate case, where
+    R²_partial is the fraction of signal variance explained by the partialled-out
+    covariates. Additionally, the stepwise selection of top-k predictors introduces
+    a model-selection bias, and the linear detrending assumes stationarity of the
     meteorological–signal relationship over the study period.
 
     '
   preconditions:
-  - The dominant exogenous covariate must be independently measurable with sufficient accuracy (e.g.,
-    reanalysis data)
-  - The exogenous covariate's effect on the signal must be approximately linear and additive over the
-    study window
-  - The secondary mechanistic pathway must involve a sink or source whose rate is proportional to a quantifiable
-    physical parameter that can be independently varied in simulations
-  - Spatial or temporal resolution must be fine enough to resolve the regimes where the secondary pathway
-    operates
+  - The dominant exogenous covariate must be independently measurable with sufficient
+    accuracy (e.g., reanalysis data)
+  - The exogenous covariate's effect on the signal must be approximately linear and
+    additive over the study window
+  - The secondary mechanistic pathway must involve a sink or source whose rate is
+    proportional to a quantifiable physical parameter that can be independently varied
+    in simulations
+  - Spatial or temporal resolution must be fine enough to resolve the regimes where
+    the secondary pathway operates
   failure_modes:
-  - When the exogenous covariate is unmeasured or its reanalysis product has large biases, the residual
-    retains spurious trends
-  - When the signal is in a regime where the linear meteorological–signal relationship breaks down (e.g.,
-    extreme events, regime transitions), the detrending is invalid
-  - When the secondary pathway is nonlinear in a way that cannot be captured by a single scaling parameter
-    (e.g., threshold behavior, competitive inhibition), the sensitivity decomposition underestimates or
-    misattributes the effect
-  - When the spatial grid is too coarse to resolve sharply localized regimes (e.g., urban VOC-limited
-    cores), the model underestimates the magnitude of the residual trend
+  - When the exogenous covariate is unmeasured or its reanalysis product has large
+    biases, the residual retains spurious trends
+  - When the signal is in a regime where the linear meteorological–signal relationship
+    breaks down (e.g., extreme events, regime transitions), the detrending is invalid
+  - When the secondary pathway is nonlinear in a way that cannot be captured by a
+    single scaling parameter (e.g., threshold behavior, competitive inhibition), the
+    sensitivity decomposition underestimates or misattributes the effect
+  - When the spatial grid is too coarse to resolve sharply localized regimes (e.g.,
+    urban VOC-limited cores), the model underestimates the magnitude of the residual
+    trend
 sources:
 - id: PMC-6329973
   title: Anthropogenic drivers of 2013–2017 trends in summer surface ozone in China
@@ -201,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

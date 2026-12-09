@@ -12,129 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 81b0fd9f2972123057b1ee4f5becfdce181bd307d1ee71c2bcc2b9c5cff6fe99
-one_sentence_insight: Quantum encoding of classical data inherently blurs neighbouring datasets, providing
-  a free privacy budget that shrinks the noise needed for differential privacy guarantees.
-the_trick: Map the classical dataset to a quantum state via a feature map, then exploit the fact that
-  the trace distance between encodings of neighbouring datasets is bounded by sqrt(1 − κ̂_φ), which is
-  strictly less than 1 for basis and amplitude encodings. This means the encoding itself already provides
-  (0, √(1−κ̂_φ))-DP before any noise is added, so the subsequent Laplace or Gaussian mechanism only needs
-  to cover the residual sensitivity, not the full classical sensitivity.
-counterfactual: Without quantum encoding, a classical algorithm must add full Laplace or Gaussian noise
-  calibrated to the global sensitivity Δ of the query, paying the entire privacy cost in noise and destroying
-  utility for high-sensitivity queries. The encoding step is what creates the trace-distance gap that
-  absorbs part of that cost.
+one_sentence_insight: Quantum encoding of classical data inherently blurs neighbouring
+  datasets, providing a free privacy budget that shrinks the noise needed for differential
+  privacy guarantees.
+the_trick: Map the classical dataset to a quantum state via a feature map, then exploit
+  the fact that the trace distance between encodings of neighbouring datasets is bounded
+  by sqrt(1 − κ̂_φ), which is strictly less than 1 for basis and amplitude encodings.
+  This means the encoding itself already provides (0, √(1−κ̂_φ))-DP before any noise
+  is added, so the subsequent Laplace or Gaussian mechanism only needs to cover the
+  residual sensitivity, not the full classical sensitivity.
+counterfactual: Without quantum encoding, a classical algorithm must add full Laplace
+  or Gaussian noise calibrated to the global sensitivity Δ of the query, paying the
+  entire privacy cost in noise and destroying utility for high-sensitivity queries.
+  The encoding step is what creates the trace-distance gap that absorbs part of that
+  cost.
 enabling_conditions:
-- The encoding feature map must yield κ̂_φ > 0 (basis and amplitude encodings satisfy this; rotation encoding
-  does not).
-- The algorithm must access only the quantum encoding ρ(x) with no classical side information about x.
-- Sufficient measurement repetitions m must be available so that concentration (Chernoff-Hoeffding) drives
-  the failure probability 4e^{−mt²} to negligible levels.
+- The encoding feature map must yield κ̂_φ > 0 (basis and amplitude encodings satisfy
+  this; rotation encoding does not).
+- The algorithm must access only the quantum encoding ρ(x) with no classical side
+  information about x.
+- Sufficient measurement repetitions m must be available so that concentration (Chernoff-Hoeffding)
+  drives the failure probability 4e^{−mt²} to negligible levels.
 problem_structure:
-  objects: Classical datasets x ∈ {0,1}^n, their quantum encodings ρ(x) = |φ(x)⟩⟨φ(x)| via feature maps
-    φ, neighbouring dataset pairs x ∼ x' differing in one entry, quantum channels 𝓔, and classical noise
-    mechanisms (Laplace, Gaussian).
-  unknown: The tightest achievable (ε, δ)-DP guarantee for a quantum-encoded query, expressed as a reduced
-    noise scale relative to the classical sensitivity Δ.
-  constraints: 'Neighbouring datasets differ in exactly one entry (Hamming distance 1). The trace distance
-    between neighbouring quantum states is bounded by √(1 − κ̂_φ). The algorithm is post-processing-immune:
-    it only sees ρ(x), never x directly.'
-  objective: Minimize the noise scale added by classical mechanisms while maintaining a rigorous (ε, δ)-DP
-    guarantee, by exploiting the inherent privacy already provided by quantum encoding.
-  regime: Finite n (dataset size), arbitrary ε > 0, δ ∈ (0,1), with concentration quality controlled by
-    measurement repetitions m and slack parameter t.
-  invariants: The minimum adjacent kernel κ̂_φ is a fixed property of the encoding map and dataset size
-    n. The trace distance bound √(1 − κ̂_φ) is invariant under any post-processing quantum operation.
-    The composition of Dobrushin-contracting channels preserves the QDP parameter structure.
+  objects: Classical datasets x ∈ {0,1}^n, their quantum encodings ρ(x) = |φ(x)⟩⟨φ(x)|
+    via feature maps φ, neighbouring dataset pairs x ∼ x' differing in one entry,
+    quantum channels 𝓔, and classical noise mechanisms (Laplace, Gaussian).
+  unknown: The tightest achievable (ε, δ)-DP guarantee for a quantum-encoded query,
+    expressed as a reduced noise scale relative to the classical sensitivity Δ.
+  constraints: 'Neighbouring datasets differ in exactly one entry (Hamming distance
+    1). The trace distance between neighbouring quantum states is bounded by √(1 −
+    κ̂_φ). The algorithm is post-processing-immune: it only sees ρ(x), never x directly.'
+  objective: Minimize the noise scale added by classical mechanisms while maintaining
+    a rigorous (ε, δ)-DP guarantee, by exploiting the inherent privacy already provided
+    by quantum encoding.
+  regime: Finite n (dataset size), arbitrary ε > 0, δ ∈ (0,1), with concentration
+    quality controlled by measurement repetitions m and slack parameter t.
+  invariants: The minimum adjacent kernel κ̂_φ is a fixed property of the encoding
+    map and dataset size n. The trace distance bound √(1 − κ̂_φ) is invariant under
+    any post-processing quantum operation. The composition of Dobrushin-contracting
+    channels preserves the QDP parameter structure.
 failed_attempts:
-- approach: Classical Laplace or Gaussian noise addition calibrated to global sensitivity Δ
+- approach: Classical Laplace or Gaussian noise addition calibrated to global sensitivity
+    Δ
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Classical mechanisms add noise proportional to the ℓ₁-sensitivity Δ, which is an inherent
-    property of the query function that cannot be reduced without changing the function itself, so high-sensitivity
-    queries demand disproportionately large noise that destroys utility.
+  why_it_failed: Classical mechanisms add noise proportional to the ℓ₁-sensitivity
+    Δ, which is an inherent property of the query function that cannot be reduced
+    without changing the function itself, so high-sensitivity queries demand disproportionately
+    large noise that destroys utility.
   span: s:026
 - approach: Randomized response in the local differential privacy model
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: In the local model where each user must privatize their own bit before submission, randomized
-    response requires substantial noise to mask individual contributions because no trusted curator exists
-    to absorb part of the privacy cost.
+  why_it_failed: In the local model where each user must privatize their own bit before
+    submission, randomized response requires substantial noise to mask individual
+    contributions because no trusted curator exists to absorb part of the privacy
+    cost.
   span: s:029
-- approach: Quantum differential privacy defined via trace-distance contraction of quantum operations
-    in isolation
+- approach: Quantum differential privacy defined via trace-distance contraction of
+    quantum operations in isolation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work defined QDP via trace-distance contraction but treated quantum mechanisms
-    in isolation without connecting them to classical DP guarantees on encoded datasets, leaving no rigorous
-    bridge to compose with practical classical noise mechanisms like Laplace or Gaussian addition.
+  why_it_failed: Prior work defined QDP via trace-distance contraction but treated
+    quantum mechanisms in isolation without connecting them to classical DP guarantees
+    on encoded datasets, leaving no rigorous bridge to compose with practical classical
+    noise mechanisms like Laplace or Gaussian addition.
   span: s:031
 operator_interface:
   requires:
-  - A classical dataset x that can be mapped to a quantum state rho(x) via a feature map phi with minimum
-    adjacent kernel kappa_hat > 0
-  - Neighbouring datasets x ~ x' differing in at most one entry (bounded adjacency relation)
-  - No classical side information about x accessible to the algorithm beyond the quantum encoding
+  - A classical dataset x that can be mapped to a quantum state rho(x) via a feature
+    map phi with minimum adjacent kernel kappa_hat > 0
+  - Neighbouring datasets x ~ x' differing in at most one entry (bounded adjacency
+    relation)
+  - No classical side information about x accessible to the algorithm beyond the quantum
+    encoding
   - m repetitions of quantum measurement available for concentration
   produces:
-  - A (epsilon, delta)-DP guarantee on the output of any post-processed quantum algorithm with noise scale
-    reduced by factor sqrt(1 - kappa_hat) relative to full classical sensitivity
-  - A calibrated Laplace or Gaussian noise scale (t + sqrt(1 - kappa_hat))/epsilon achieving the DP bound
-    with exponentially high probability in m and t^2
+  - A (epsilon, delta)-DP guarantee on the output of any post-processed quantum algorithm
+    with noise scale reduced by factor sqrt(1 - kappa_hat) relative to full classical
+    sensitivity
+  - A calibrated Laplace or Gaussian noise scale (t + sqrt(1 - kappa_hat))/epsilon
+    achieving the DP bound with exponentially high probability in m and t^2
   conflicts_with:
-  - Encoding schemes where kappa_hat = 0 (e.g., rotation encoding) yielding zero inherent privacy amplification
-  - Quantum channels that do not satisfy the gamma-Dobrushin trace-distance contraction property
-  - Algorithms that receive classical side information about x, which invalidates the trace-distance bound
+  - Encoding schemes where kappa_hat = 0 (e.g., rotation encoding) yielding zero inherent
+    privacy amplification
+  - Quantum channels that do not satisfy the gamma-Dobrushin trace-distance contraction
+    property
+  - Algorithms that receive classical side information about x, which invalidates
+    the trace-distance bound
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Map a discrete input into a representation whose pairwise distinguishability is strictly
-    bounded below 1, then exploit the residual indistinguishability as a free budget that shrinks the
-    noise scale required by a classical stochastic mechanism, with concentration of measure tightening
-    the effective sensitivity over repeated queries.
+  abstract_form: 'Map a discrete input into a representation whose pairwise distinguishability
+    is strictly bounded below 1, then exploit the residual indistinguishability as
+    a free budget that shrinks the noise scale required by a classical stochastic
+    mechanism, with concentration of measure tightening the effective sensitivity
+    over repeated queries.
 
     '
-  before_state: 'A classical query function f with global sensitivity Delta, requiring noise of magnitude
-    Delta/epsilon to achieve (epsilon, delta)-DP when applied to raw inputs.
+  before_state: 'A classical query function f with global sensitivity Delta, requiring
+    noise of magnitude Delta/epsilon to achieve (epsilon, delta)-DP when applied to
+    raw inputs.
 
     '
-  obstacle: 'The sensitivity Delta is an inherent property of the query function and cannot be reduced
-    by post-processing or composition alone; any classical mechanism must pay the full noise cost proportional
-    to Delta.
+  obstacle: 'The sensitivity Delta is an inherent property of the query function and
+    cannot be reduced by post-processing or composition alone; any classical mechanism
+    must pay the full noise cost proportional to Delta.
 
     '
-  transformation: 'Encode the input via a feature map phi into a representation where the trace distance
-    between neighbouring inputs is bounded by sqrt(1 - kappa_hat) < 1, then compose with m repeated measurements
-    whose empirical mean concentrates (Chernoff-Hoeffding) around the true expectation, reducing the effective
-    sensitivity from Delta to (t + sqrt(1 - kappa_hat)). Calibrate Laplace or Gaussian noise to this reduced
-    sensitivity.
+  transformation: 'Encode the input via a feature map phi into a representation where
+    the trace distance between neighbouring inputs is bounded by sqrt(1 - kappa_hat)
+    < 1, then compose with m repeated measurements whose empirical mean concentrates
+    (Chernoff-Hoeffding) around the true expectation, reducing the effective sensitivity
+    from Delta to (t + sqrt(1 - kappa_hat)). Calibrate Laplace or Gaussian noise to
+    this reduced sensitivity.
 
     '
-  invariant_exploited: 'The minimum adjacent kernel kappa_hat = min_{x~x''} |<phi(x)|phi(x'')>|^2 is strictly
-    positive for the chosen encoding, guaranteeing that the trace distance between neighbouring representations
-    is strictly less than 1 — an information-theoretic indistinguishability that acts as a free privacy
-    budget before any noise is added.
+  invariant_exploited: 'The minimum adjacent kernel kappa_hat = min_{x~x''} |<phi(x)|phi(x'')>|^2
+    is strictly positive for the chosen encoding, guaranteeing that the trace distance
+    between neighbouring representations is strictly less than 1 — an information-theoretic
+    indistinguishability that acts as a free privacy budget before any noise is added.
 
     '
-  cost_paid: 'm repeated quantum measurements (sample complexity cost), with failure probability 4*exp(-m*t^2)
-    decaying exponentially in m and t^2; additionally the encoding dimension scales with dataset size
-    n, and the concentration slack t adds a residual to the noise scale.
+  cost_paid: 'm repeated quantum measurements (sample complexity cost), with failure
+    probability 4*exp(-m*t^2) decaying exponentially in m and t^2; additionally the
+    encoding dimension scales with dataset size n, and the concentration slack t adds
+    a residual to the noise scale.
 
     '
   preconditions:
-  - The encoding feature map phi must satisfy kappa_hat > 0 for all neighbouring pairs (strictly bounded
-    overlap)
-  - The algorithm must access only the encoded representation, with no classical side information about
-    the raw input
-  - Neighbouring inputs must differ in at most a bounded number of entries (standard adjacency relation)
-  - Sufficient measurement repetitions m must be available to achieve the desired concentration probability
+  - The encoding feature map phi must satisfy kappa_hat > 0 for all neighbouring pairs
+    (strictly bounded overlap)
+  - The algorithm must access only the encoded representation, with no classical side
+    information about the raw input
+  - Neighbouring inputs must differ in at most a bounded number of entries (standard
+    adjacency relation)
+  - Sufficient measurement repetitions m must be available to achieve the desired
+    concentration probability
   failure_modes:
-  - If kappa_hat = 0 (encoding produces perfectly distinguishable states for neighbouring inputs), the
-    inherent privacy vanishes and noise scale reverts to full classical sensitivity
-  - If the algorithm receives classical side information about the raw input, the trace-distance bound
-    is invalidated and no privacy amplification holds
-  - If m is too small, the concentration bound 4*exp(-m*t^2) is weak and the effective sensitivity reduction
-    is unreliable
-  - Quantum channels lacking the gamma-Dobrushin contraction property provide no additional amplification
-    beyond the encoding step
+  - If kappa_hat = 0 (encoding produces perfectly distinguishable states for neighbouring
+    inputs), the inherent privacy vanishes and noise scale reverts to full classical
+    sensitivity
+  - If the algorithm receives classical side information about the raw input, the
+    trace-distance bound is invalidated and no privacy amplification holds
+  - If m is too small, the concentration bound 4*exp(-m*t^2) is weak and the effective
+    sensitivity reduction is unreliable
+  - Quantum channels lacking the gamma-Dobrushin contraction property provide no additional
+    amplification beyond the encoding step
 sources:
 - id: ARXIV-2203.03604
   title: Differential Privacy Amplification in Quantum and Quantum-inspired Algorithms
@@ -182,6 +205,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

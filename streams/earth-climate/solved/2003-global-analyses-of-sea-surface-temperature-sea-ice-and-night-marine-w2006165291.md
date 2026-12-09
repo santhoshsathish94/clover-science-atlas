@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2006165291
 kind: solved_problem
-title: Global analyses of sea surface temperature, sea ice, and night marine air temperature since the
-  late nineteenth century
+title: Global analyses of sea surface temperature, sea ice, and night marine air temperature
+  since the late nineteenth century
 year: 2003
 streams:
 - earth-climate
@@ -13,64 +13,72 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a8dc6e93ac91afa5e81040ac1c88541c276977ded2b360723954e55196fb8cf2
-one_sentence_insight: HadISST1 preserves century-scale warming in data-sparse ocean regions by removing
-  the global-mean trend before interpolation, then adding it back after reconstruction.
-the_trick: Optimal interpolation mathematically reverts to its first-guess field (zero anomaly) wherever
-  observations are sparse, which would erase real long-term trends in poorly sampled regions. HadISST1
-  strips the global-mean warming trend from the anomaly field before running RSOI, reconstructs only the
-  spatial pattern of interannual variability, then re-adds the extracted trend—so even data-void grid
-  cells inherit the correct secular warming signal rather than collapsing to climatology.
-counterfactual: Without the detrend-then-re-add step, RSOI would pull every data-sparse region toward
-  zero anomaly, systematically flattening the observed century-scale warming trend in the global and regional
-  mean SST series. The reconstructed fields would show artificially muted trends, especially in the Southern
-  Hemisphere where pre-satellite coverage was thinnest.
+one_sentence_insight: HadISST1 preserves century-scale warming in data-sparse ocean
+  regions by removing the global-mean trend before interpolation, then adding it back
+  after reconstruction.
+the_trick: Optimal interpolation mathematically reverts to its first-guess field (zero
+  anomaly) wherever observations are sparse, which would erase real long-term trends
+  in poorly sampled regions. HadISST1 strips the global-mean warming trend from the
+  anomaly field before running RSOI, reconstructs only the spatial pattern of interannual
+  variability, then re-adds the extracted trend—so even data-void grid cells inherit
+  the correct secular warming signal rather than collapsing to climatology.
+counterfactual: Without the detrend-then-re-add step, RSOI would pull every data-sparse
+  region toward zero anomaly, systematically flattening the observed century-scale
+  warming trend in the global and regional mean SST series. The reconstructed fields
+  would show artificially muted trends, especially in the Southern Hemisphere where
+  pre-satellite coverage was thinnest.
 enabling_conditions:
-- A well-defined global-mean SST trend can be cleanly separated from spatially varying interannual anomalies.
-- Bias-adjusted, quality-controlled in-situ observations exist in sufficient density to derive reliable
-  EOFs from well-sampled regions.
-- A reduced-space optimal interpolation scheme (RSOI) with data-error variance estimates is available
-  to project sparse observations onto a low-dimensional EOF basis.
-- Statistical relationships between sea-ice concentration and SST can be calibrated from collocated in-situ
-  and satellite observations.
+- A well-defined global-mean SST trend can be cleanly separated from spatially varying
+  interannual anomalies.
+- Bias-adjusted, quality-controlled in-situ observations exist in sufficient density
+  to derive reliable EOFs from well-sampled regions.
+- A reduced-space optimal interpolation scheme (RSOI) with data-error variance estimates
+  is available to project sparse observations onto a low-dimensional EOF basis.
+- Statistical relationships between sea-ice concentration and SST can be calibrated
+  from collocated in-situ and satellite observations.
 problem_structure:
-  objects: Monthly 1°×1° latitude-longitude grids of sea surface temperature (SST) anomalies and sea-ice
-    concentration spanning 1871–present, derived from heterogeneous sources (ship intake, bucket, AVHRR
-    satellite, passive microwave).
-  unknown: A globally complete, internally homogeneous monthly SST and sea-ice-concentration field on
-    a 1° grid for every month from 1871 onward, including regions with zero direct observations.
-  constraints: Observations are spatially and temporally sparse (especially Southern Hemisphere pre-1973);
-    measurement biases differ across eras (ship vs. bucket vs. satellite); optimal interpolation reverts
-    to zero anomaly in data-void regions; the analysis must be free of artificial discontinuities at measurement-era
-    transitions; fine-scale variance (~50 km) must be preserved where data exist.
-  objective: Produce a single, gap-free, trend-consistent SST and sea-ice data set suitable for forcing
-    atmospheric general circulation models, maximizing fidelity to both real climate variability and long-term
-    trends.
-  regime: Century-scale record (1871–present) with highly non-uniform spatial and temporal sampling density;
-    pre-satellite era dominated by sparse in-situ data, post-1982 era augmented by satellite retrievals
-    with residual calibration biases.
-  invariants: The global-mean warming trend extracted from well-sampled regions must be preserved in the
-    final reconstruction at every grid cell; bias-adjusted observations must remain internally consistent
-    across measurement-era boundaries; sea-ice concentration and SST must be physically compatible in
-    marginal ice zones.
+  objects: Monthly 1°×1° latitude-longitude grids of sea surface temperature (SST)
+    anomalies and sea-ice concentration spanning 1871–present, derived from heterogeneous
+    sources (ship intake, bucket, AVHRR satellite, passive microwave).
+  unknown: A globally complete, internally homogeneous monthly SST and sea-ice-concentration
+    field on a 1° grid for every month from 1871 onward, including regions with zero
+    direct observations.
+  constraints: Observations are spatially and temporally sparse (especially Southern
+    Hemisphere pre-1973); measurement biases differ across eras (ship vs. bucket vs.
+    satellite); optimal interpolation reverts to zero anomaly in data-void regions;
+    the analysis must be free of artificial discontinuities at measurement-era transitions;
+    fine-scale variance (~50 km) must be preserved where data exist.
+  objective: Produce a single, gap-free, trend-consistent SST and sea-ice data set
+    suitable for forcing atmospheric general circulation models, maximizing fidelity
+    to both real climate variability and long-term trends.
+  regime: Century-scale record (1871–present) with highly non-uniform spatial and
+    temporal sampling density; pre-satellite era dominated by sparse in-situ data,
+    post-1982 era augmented by satellite retrievals with residual calibration biases.
+  invariants: The global-mean warming trend extracted from well-sampled regions must
+    be preserved in the final reconstruction at every grid cell; bias-adjusted observations
+    must remain internally consistent across measurement-era boundaries; sea-ice concentration
+    and SST must be physically compatible in marginal ice zones.
 failed_attempts:
-- approach: EOF-projection reconstruction used in GISST2 and GISST3 to fill globally complete SST fields
-    from sparse in-situ observations.
+- approach: EOF-projection reconstruction used in GISST2 and GISST3 to fill globally
+    complete SST fields from sparse in-situ observations.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The EOF-projection technique was described as "less stable" compared to optimal interpolation,
-    and the resulting analyses lacked an equatorially centered grid that could properly resolve features
-    like the eastern Pacific cold tongue, while also producing very little variability in the Southern
-    Ocean and removing the signal of the Antarctic Circumpolar Wave.
+  why_it_failed: The EOF-projection technique was described as "less stable" compared
+    to optimal interpolation, and the resulting analyses lacked an equatorially centered
+    grid that could properly resolve features like the eastern Pacific cold tongue,
+    while also producing very little variability in the Southern Ocean and removing
+    the signal of the Antarctic Circumpolar Wave.
   span: s:022
-- approach: Straightforward application of optimal interpolation without trend preservation (the implicit
-    failure mode that motivated the detrend-re-add trick).
+- approach: Straightforward application of optimal interpolation without trend preservation
+    (the implicit failure mode that motivated the detrend-re-add trick).
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Optimal interpolation schemes, by their mathematical nature, tend toward the first-guess
-    value (zero anomaly, i.e., the 1961–1990 climatology) wherever observational data are sparse; in the
-    pre-satellite era, vast ocean regions—especially the Southern Hemisphere—had very few observations,
-    so a straightforward application would have systematically erased real temperature anomalies and trends
-    in those regions.
+  why_it_failed: Optimal interpolation schemes, by their mathematical nature, tend
+    toward the first-guess value (zero anomaly, i.e., the 1961–1990 climatology) wherever
+    observational data are sparse; in the pre-satellite era, vast ocean regions—especially
+    the Southern Hemisphere—had very few observations, so a straightforward application
+    would have systematically erased real temperature anomalies and trends in those
+    regions.
   span: s:009
 operator_interface:
   requires:
@@ -81,57 +89,65 @@ operator_interface:
   - A globally complete, trend-preserving reconstructed field on a regular grid
   - Restored fine-scale variance via blending with original gridded data where available
   conflicts_with:
-  - Regions where the global-mean trend is not representative of local trends (spatially heterogeneous
-    forcing)
+  - Regions where the global-mean trend is not representative of local trends (spatially
+    heterogeneous forcing)
   - Periods where data density is so low that the basis functions themselves are unconstrained
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Extract a global-mean signal from a field, apply a data-reverting interpolator to the
-    residual (detrended) anomalies, then re-add the extracted signal, so that data-sparse regions retain
-    the global signal rather than collapsing to the interpolator''s zero-anomaly first guess.
+  abstract_form: 'Extract a global-mean signal from a field, apply a data-reverting
+    interpolator to the residual (detrended) anomalies, then re-add the extracted
+    signal, so that data-sparse regions retain the global signal rather than collapsing
+    to the interpolator''s zero-anomaly first guess.
 
     '
-  before_state: 'A sparse, heterogeneous observational field spanning a long time period, where a direct
-    application of optimal interpolation would revert data-sparse regions to a climatological zero-anomaly
-    baseline, erasing any long-term trend in those regions.
+  before_state: 'A sparse, heterogeneous observational field spanning a long time
+    period, where a direct application of optimal interpolation would revert data-sparse
+    regions to a climatological zero-anomaly baseline, erasing any long-term trend
+    in those regions.
 
     '
-  obstacle: 'The interpolator''s mathematical structure guarantees convergence to its first-guess (zero
-    anomaly) wherever data are absent, systematically flattening century-scale trends in under-sampled
-    regions.
+  obstacle: 'The interpolator''s mathematical structure guarantees convergence to
+    its first-guess (zero anomaly) wherever data are absent, systematically flattening
+    century-scale trends in under-sampled regions.
 
     '
-  transformation: '(1) Extract and remove the global-mean trend from the anomaly field. (2) Apply optimal
-    interpolation (projected onto a low-rank empirical basis with error-variance weighting) to the detrended
-    anomalies, producing a globally complete but trend-free reconstruction. (3) Add the extracted global-mean
-    trend back to the reconstruction. (4) Blend with original gridded data to restore fine-scale variance.
+  transformation: '(1) Extract and remove the global-mean trend from the anomaly field.
+    (2) Apply optimal interpolation (projected onto a low-rank empirical basis with
+    error-variance weighting) to the detrended anomalies, producing a globally complete
+    but trend-free reconstruction. (3) Add the extracted global-mean trend back to
+    the reconstruction. (4) Blend with original gridded data to restore fine-scale
+    variance.
 
     '
-  invariant_exploited: 'Additive separability of the field into a spatially uniform secular trend and
-    spatially varying interannual anomalies; the interpolator acts only on the anomaly component, leaving
-    the trend invariant under its reversion-to-first-guess behavior.
+  invariant_exploited: 'Additive separability of the field into a spatially uniform
+    secular trend and spatially varying interannual anomalies; the interpolator acts
+    only on the anomaly component, leaving the trend invariant under its reversion-to-first-guess
+    behavior.
 
     '
-  cost_paid: 'Assumes the global-mean trend is spatially uniform (or at least slowly varying); fine-scale
-    variance below the basis resolution is lost unless blended back from original data; computational
-    cost of deriving and projecting onto the empirical basis from well-sampled regions.
+  cost_paid: 'Assumes the global-mean trend is spatially uniform (or at least slowly
+    varying); fine-scale variance below the basis resolution is lost unless blended
+    back from original data; computational cost of deriving and projecting onto the
+    empirical basis from well-sampled regions.
 
     '
   preconditions:
-  - A global-mean (or domain-mean) secular trend exists and is separable from interannual anomalies
+  - A global-mean (or domain-mean) secular trend exists and is separable from interannual
+    anomalies
   - A low-rank basis (e.g., EOFs) can be reliably estimated from well-sampled sub-regions
-  - Per-observation or per-grid-cell error variance estimates are available for the interpolation step
+  - Per-observation or per-grid-cell error variance estimates are available for the
+    interpolation step
   failure_modes:
-  - If the true local trend differs strongly from the global-mean trend, re-addition imposes a spatially
-    uniform warming/cooling that misrepresents regional change
-  - If data sparsity is so extreme that the empirical basis itself is poorly constrained, the reconstruction
-    is unreliable everywhere
-  - If the secular signal is non-stationary or non-monotonic, a single global-mean trend extraction may
-    not capture its full temporal structure
+  - If the true local trend differs strongly from the global-mean trend, re-addition
+    imposes a spatially uniform warming/cooling that misrepresents regional change
+  - If data sparsity is so extreme that the empirical basis itself is poorly constrained,
+    the reconstruction is unreliable everywhere
+  - If the secular signal is non-stationary or non-monotonic, a single global-mean
+    trend extraction may not capture its full temporal structure
 sources:
 - id: W2006165291
-  title: Global analyses of sea surface temperature, sea ice, and night marine air temperature since the
-    late nineteenth century
+  title: Global analyses of sea surface temperature, sea ice, and night marine air
+    temperature since the late nineteenth century
   url: https://doi.org/10.1029/2002jd002670
 solves:
 - P-global-analyses-of-sea-surface-temperature-sea-ice-and-n
@@ -176,6 +192,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

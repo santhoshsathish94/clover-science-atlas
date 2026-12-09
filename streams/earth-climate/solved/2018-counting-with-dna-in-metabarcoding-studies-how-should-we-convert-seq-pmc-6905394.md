@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6905394
 kind: solved_problem
-title: 'Counting with DNA in metabarcoding studies: How should we convert sequence reads to dietary data?'
+title: 'Counting with DNA in metabarcoding studies: How should we convert sequence
+  reads to dietary data?'
 year: 2018
 streams:
 - earth-climate
@@ -12,130 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 547ee590919d6cb3b3516408e58b83f73106f628039034d34b470b50df1adff9
-one_sentence_insight: Converting DNA read counts to binary presence/absence in dietary metabarcoding systematically
-  inflates rare taxa and contaminants while flattening true diet rank-abundance curves.
-the_trick: Relative read abundance (RRA) preserves the proportional structure of sequencing counts by
-  converting each sample's taxon counts into within-sample percentages and averaging across samples, rather
-  than collapsing counts to binary presence/absence. Simulations with known ground-truth diets showed
-  RRA yields lower Bray–Curtis dissimilarity to true diet than occurrence-based metrics, even under moderate
-  taxa-specific recovery biases up to 20×.
-counterfactual: Without RRA, population diet estimates consistently overestimate minor prey items and
-  contaminants at the expense of dominant food sources, as demonstrated in killer whale and harbour seal
-  case studies where occurrence-based metrics dramatically reshuffled diet importance rankings. The field
-  would have continued treating a biased, threshold-sensitive summary as the conservative default.
+one_sentence_insight: Converting DNA read counts to binary presence/absence in dietary
+  metabarcoding systematically inflates rare taxa and contaminants while flattening
+  true diet rank-abundance curves.
+the_trick: Relative read abundance (RRA) preserves the proportional structure of sequencing
+  counts by converting each sample's taxon counts into within-sample percentages and
+  averaging across samples, rather than collapsing counts to binary presence/absence.
+  Simulations with known ground-truth diets showed RRA yields lower Bray–Curtis dissimilarity
+  to true diet than occurrence-based metrics, even under moderate taxa-specific recovery
+  biases up to 20×.
+counterfactual: Without RRA, population diet estimates consistently overestimate minor
+  prey items and contaminants at the expense of dominant food sources, as demonstrated
+  in killer whale and harbour seal case studies where occurrence-based metrics dramatically
+  reshuffled diet importance rankings. The field would have continued treating a biased,
+  threshold-sensitive summary as the conservative default.
 enabling_conditions:
-- Taxa-specific sequence recovery biases are moderate (within roughly 5% for controlled mixtures, up to
-  4×–20× tolerable for RRA accuracy)
+- Taxa-specific sequence recovery biases are moderate (within roughly 5% for controlled
+  mixtures, up to 4×–20× tolerable for RRA accuracy)
 - Faecal samples contain a manageable number of food taxa (fewer than ~20 per sample)
-- A minimum sequence percentage threshold (e.g., 1%) is applied when occurrence data is unavoidable, to
-  suppress contamination artifacts
-- Mock community or captive feeding experiments are available to characterize taxa-specific recovery biases
-  for the study system
+- A minimum sequence percentage threshold (e.g., 1%) is applied when occurrence data
+  is unavoidable, to suppress contamination artifacts
+- Mock community or captive feeding experiments are available to characterize taxa-specific
+  recovery biases for the study system
 problem_structure:
-  objects: Sets of DNA sequence read counts assigned to food taxa per faecal or stomach sample, forming
-    a count matrix of samples × taxa; each row is a sample's observed sequence distribution across detected
-    taxa.
-  unknown: The true population-level diet composition (proportional biomass or numerical contribution
-    of each food taxon) that the consumer population actually consumed.
-  constraints: Sequence recovery varies by taxon due to PCR primer mismatches, genome size, and tissue
-    density; sequencing depth varies across samples; digestion introduces additional post-ingestion biases;
-    contaminants and secondary predation add spurious low-level signals.
-  objective: Minimize dissimilarity (e.g., Bray–Curtis) between the estimated diet summary and the true
-    population diet, choosing the summary metric (RRA vs. occurrence) that best preserves proportional
-    information under realistic bias conditions.
-  regime: Finite-sample regime with moderate taxa-specific recovery biases (up to ~20×) and sample sizes
-    of 50–100+ scat samples per population; breaks down when per-sample taxon richness exceeds ~20 or
-    recovery biases exceed ~100×.
-  invariants: RRA preserves the ratio structure of input counts within each sample; the total proportion
-    across taxa sums to 1 by construction; averaging sample-level percentages gives each sample equal
-    population weight regardless of sequencing depth.
+  objects: Sets of DNA sequence read counts assigned to food taxa per faecal or stomach
+    sample, forming a count matrix of samples × taxa; each row is a sample's observed
+    sequence distribution across detected taxa.
+  unknown: The true population-level diet composition (proportional biomass or numerical
+    contribution of each food taxon) that the consumer population actually consumed.
+  constraints: Sequence recovery varies by taxon due to PCR primer mismatches, genome
+    size, and tissue density; sequencing depth varies across samples; digestion introduces
+    additional post-ingestion biases; contaminants and secondary predation add spurious
+    low-level signals.
+  objective: Minimize dissimilarity (e.g., Bray–Curtis) between the estimated diet
+    summary and the true population diet, choosing the summary metric (RRA vs. occurrence)
+    that best preserves proportional information under realistic bias conditions.
+  regime: Finite-sample regime with moderate taxa-specific recovery biases (up to
+    ~20×) and sample sizes of 50–100+ scat samples per population; breaks down when
+    per-sample taxon richness exceeds ~20 or recovery biases exceed ~100×.
+  invariants: RRA preserves the ratio structure of input counts within each sample;
+    the total proportion across taxa sums to 1 by construction; averaging sample-level
+    percentages gives each sample equal population weight regardless of sequencing
+    depth.
 failed_attempts:
-- approach: Frequency of occurrence (presence/absence) as the default diet summary metric
+- approach: Frequency of occurrence (presence/absence) as the default diet summary
+    metric
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Collapsing continuous sequence counts to binary presence/absence destroys proportional
-    information and creates a discontinuous jump at the detection threshold, causing rare taxa and contaminants
-    to receive equal weight with dominant prey items; this artificially flattens rank-abundance curves
-    and inflates minor taxa regardless of actual consumption quantity.
+  why_it_failed: Collapsing continuous sequence counts to binary presence/absence
+    destroys proportional information and creates a discontinuous jump at the detection
+    threshold, causing rare taxa and contaminants to receive equal weight with dominant
+    prey items; this artificially flattens rank-abundance curves and inflates minor
+    taxa regardless of actual consumption quantity.
   span: s:019
-- approach: Uncritical adoption of occurrence data as inherently conservative and bias-neutralizing
+- approach: Uncritical adoption of occurrence data as inherently conservative and
+    bias-neutralizing
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The field assumed occurrence summaries neutralized taxa-specific PCR and sequencing biases,
-    but this ignored that occurrence metrics are highly sensitive to arbitrary count thresholds (0.1%
-    vs. 1%), making diet estimates non-identifiable without documenting threshold choices and their distortion
-    of rare taxa.
+  why_it_failed: The field assumed occurrence summaries neutralized taxa-specific
+    PCR and sequencing biases, but this ignored that occurrence metrics are highly
+    sensitive to arbitrary count thresholds (0.1% vs. 1%), making diet estimates non-identifiable
+    without documenting threshold choices and their distortion of rare taxa.
   span: s:008
 - approach: Dismissal of RRA due to uncharacterized taxa-specific recovery biases
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: RRA was rejected because taxa-specific sequence recovery biases were considered unmeasurable,
-    yet mock community and captive feeding experiments demonstrated these biases are often moderate (within
-    5% for fish mixtures) and that RRA correlates well with known diet proportions in controlled settings,
-    making the bias observable and correctable.
+  why_it_failed: RRA was rejected because taxa-specific sequence recovery biases were
+    considered unmeasurable, yet mock community and captive feeding experiments demonstrated
+    these biases are often moderate (within 5% for fish mixtures) and that RRA correlates
+    well with known diet proportions in controlled settings, making the bias observable
+    and correctable.
   span: s:032
 operator_interface:
   requires:
   - Raw count vector per sample with known total (denominator for normalization)
   - Moderate taxa-specific recovery bias (within ~5× of uniform) across categories
-  - Sample size large enough that per-sample proportional estimates average to stable population estimate
+  - Sample size large enough that per-sample proportional estimates average to stable
+    population estimate
   produces:
-  - Proportional diet/composition estimate preserving rank-abundance structure of true underlying distribution
-  - Per-sample normalized weight vector summing to unity, amenable to cross-sample averaging
+  - Proportional diet/composition estimate preserving rank-abundance structure of
+    true underlying distribution
+  - Per-sample normalized weight vector summing to unity, amenable to cross-sample
+    averaging
   conflicts_with:
   - Taxa-specific recovery bias exceeds ~20× or is uncharacterized
-  - Number of categories per sample is very high (20+), causing bias interactions across taxa
-  - Downstream method requires binary presence/absence input (e.g., species richness estimators)
+  - Number of categories per sample is very high (20+), causing bias interactions
+    across taxa
+  - Downstream method requires binary presence/absence input (e.g., species richness
+    estimators)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: ratio_preserving_projection
-  abstract_form: 'Replace a many-to-one binarization (count → presence/absence) with a proportional normalization
-    (count → within-sample fraction), preserving the ratio structure of the original measurement while
-    discarding absolute scale.
+  abstract_form: 'Replace a many-to-one binarization (count → presence/absence) with
+    a proportional normalization (count → within-sample fraction), preserving the
+    ratio structure of the original measurement while discarding absolute scale.
 
     '
-  before_state: 'A vector of non-negative integer counts per category per sample, where categories span
-    several orders of magnitude in abundance, and a choice must be made about how to summarize across
-    samples into a population-level composition estimate.
+  before_state: 'A vector of non-negative integer counts per category per sample,
+    where categories span several orders of magnitude in abundance, and a choice must
+    be made about how to summarize across samples into a population-level composition
+    estimate.
 
     '
-  obstacle: 'Binarizing counts to presence/absence destroys proportional information, assigning equal
-    weight to dominant and rare categories, thereby systematically inflating rare-category importance
-    and flattening the true rank-abundance distribution; the resulting estimate is highly sensitive to
-    arbitrary detection thresholds.
+  obstacle: 'Binarizing counts to presence/absence destroys proportional information,
+    assigning equal weight to dominant and rare categories, thereby systematically
+    inflating rare-category importance and flattening the true rank-abundance distribution;
+    the resulting estimate is highly sensitive to arbitrary detection thresholds.
 
     '
-  transformation: 'For each sample, divide each category''s count by the sample''s total count to obtain
-    a normalized proportion vector; then average proportion vectors across samples with equal per-sample
-    weight to produce the population-level composition estimate.
+  transformation: 'For each sample, divide each category''s count by the sample''s
+    total count to obtain a normalized proportion vector; then average proportion
+    vectors across samples with equal per-sample weight to produce the population-level
+    composition estimate.
 
     '
-  invariant_exploited: 'The ratio structure of the count vector is invariant under uniform scaling (sequencing
-    depth normalization) and is preserved under proportional normalization, whereas binarization is not
-    a ratio-preserving map and destroys the ordering information encoded in relative magnitudes.
+  invariant_exploited: 'The ratio structure of the count vector is invariant under
+    uniform scaling (sequencing depth normalization) and is preserved under proportional
+    normalization, whereas binarization is not a ratio-preserving map and destroys
+    the ordering information encoded in relative magnitudes.
 
     '
-  cost_paid: 'Higher variance in the proportional estimate when taxa-specific recovery biases are large
-    (bias is multiplicative rather than eliminated); requires assumption that biases are moderate or characterized,
-    and does not protect against contamination artifacts without additional thresholding.
+  cost_paid: 'Higher variance in the proportional estimate when taxa-specific recovery
+    biases are large (bias is multiplicative rather than eliminated); requires assumption
+    that biases are moderate or characterized, and does not protect against contamination
+    artifacts without additional thresholding.
 
     '
   preconditions:
   - Each sample must have a nonzero total count to normalize
-  - Taxa-specific recovery biases must be moderate (within ~5×) or at least bounded and characterized
-  - Categories per sample should be moderate in number (few to ~10) for proportional estimates to remain
-    informative
+  - Taxa-specific recovery biases must be moderate (within ~5×) or at least bounded
+    and characterized
+  - Categories per sample should be moderate in number (few to ~10) for proportional
+    estimates to remain informative
   failure_modes:
-  - When recovery bias exceeds ~20× for some categories, proportional estimates become dominated by bias
-    rather than true abundance
-  - When categories per sample is very high (20+), rare-category biases interact with the proportional
-    normalization context, degrading accuracy
-  - When contamination or secondary signals are present at low levels, proportional normalization still
-    assigns them nonzero weight, though far less than binarization would
+  - When recovery bias exceeds ~20× for some categories, proportional estimates become
+    dominated by bias rather than true abundance
+  - When categories per sample is very high (20+), rare-category biases interact with
+    the proportional normalization context, degrading accuracy
+  - When contamination or secondary signals are present at low levels, proportional
+    normalization still assigns them nonzero weight, though far less than binarization
+    would
 sources:
 - id: PMC-6905394
-  title: 'Counting with DNA in metabarcoding studies: How should we convert sequence reads to dietary
-    data?'
+  title: 'Counting with DNA in metabarcoding studies: How should we convert sequence
+    reads to dietary data?'
   url: https://doi.org/10.1111/mec.14734
 solves:
 - P-counting-with-dna-in-metabarcoding-studies-how-should-we
@@ -177,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

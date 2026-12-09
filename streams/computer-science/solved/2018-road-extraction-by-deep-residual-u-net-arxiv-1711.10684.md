@@ -12,134 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: dc6c213c8b03a1ca2776cf24b202c424bd4db7b0ad362b42810301c72317a21b
-one_sentence_insight: Replacing plain convolutional units with residual units in U-Net eases deep-network
-  training and yields a compact architecture that outperforms the original on road extraction with one-quarter
-  the parameters.
-the_trick: Each residual unit adds an identity-mapping shortcut so the output equals the residual function
-  plus the input, which prevents vanishing gradients and the degradation problem in deep plain networks.
-  Combined with skip connections between encoding and decoding paths, these identity shortcuts propagate
-  low-level spatial detail directly to high-level semantic features, eliminating U-Net's cropping operation
+one_sentence_insight: Replacing plain convolutional units with residual units in U-Net
+  eases deep-network training and yields a compact architecture that outperforms the
+  original on road extraction with one-quarter the parameters.
+the_trick: Each residual unit adds an identity-mapping shortcut so the output equals
+  the residual function plus the input, which prevents vanishing gradients and the
+  degradation problem in deep plain networks. Combined with skip connections between
+  encoding and decoding paths, these identity shortcuts propagate low-level spatial
+  detail directly to high-level semantic features, eliminating U-Net's cropping operation
   and reducing the network from 23 to 15 convolutional layers.
-counterfactual: Without residual units, stacking more layers to capture richer features would trigger
-  the degradation problem and vanishing gradients, making it very difficult to train a deeper architecture
-  on the limited 1,108-image dataset. The cropping operation required by plain U-Net to align feature
-  maps would also remain, keeping the architecture heavier and harder to optimize.
+counterfactual: Without residual units, stacking more layers to capture richer features
+  would trigger the degradation problem and vanishing gradients, making it very difficult
+  to train a deeper architecture on the limited 1,108-image dataset. The cropping
+  operation required by plain U-Net to align feature maps would also remain, keeping
+  the architecture heavier and harder to optimize.
 enabling_conditions:
-- Identity mapping in each residual unit preserves signal integrity across layers, preventing gradient
-  degradation.
-- Skip connections between encoding and decoding paths compensate for information loss during downsampling.
+- Identity mapping in each residual unit preserves signal integrity across layers,
+  preventing gradient degradation.
+- Skip connections between encoding and decoding paths compensate for information
+  loss during downsampling.
 - Stride-2 convolution replaces separate pooling, reducing architectural complexity.
-- Overlap tiling with averaged predictions mitigates zero-padding boundary artifacts on large images.
+- Overlap tiling with averaged predictions mitigates zero-padding boundary artifacts
+  on large images.
 problem_structure:
-  objects: High-resolution aerial or remote-sensing images represented as pixel grids (1500×1500 at 1.2
-    m/pixel), multi-channel feature maps at multiple spatial scales, and binary segmentation masks labeling
-    road versus background pixels.
-  unknown: A pixel-level binary segmentation map assigning each pixel in the input image to road or non-road
-    class.
-  constraints: Limited training data (1,108 images); roads share visual features with building roofs,
-    runways, and vehicles; tree occlusions hide road surfaces; ground-truth labeling biases exist (e.g.,
-    parking-lot roads unlabeled); network depth is bounded by trainability on small datasets.
-  objective: Maximize the break-even point on relaxed precision-recall curves (with slack ρ=3), balancing
-    pixel-level recall and precision for road detection.
-  regime: Small-sample regime with limited labeled aerial imagery; high-resolution pixel-level segmentation
-    requiring both low-level spatial detail and high-level semantic context simultaneously.
-  invariants: Road pixels form elongated, connected structures with characteristic width and curvature;
-    spatial resolution and pixel-level labeling semantics are fixed across train and test sets; the identity
-    mapping in residual units guarantees exact signal preservation regardless of residual function output.
+  objects: High-resolution aerial or remote-sensing images represented as pixel grids
+    (1500×1500 at 1.2 m/pixel), multi-channel feature maps at multiple spatial scales,
+    and binary segmentation masks labeling road versus background pixels.
+  unknown: A pixel-level binary segmentation map assigning each pixel in the input
+    image to road or non-road class.
+  constraints: Limited training data (1,108 images); roads share visual features with
+    building roofs, runways, and vehicles; tree occlusions hide road surfaces; ground-truth
+    labeling biases exist (e.g., parking-lot roads unlabeled); network depth is bounded
+    by trainability on small datasets.
+  objective: Maximize the break-even point on relaxed precision-recall curves (with
+    slack ρ=3), balancing pixel-level recall and precision for road detection.
+  regime: Small-sample regime with limited labeled aerial imagery; high-resolution
+    pixel-level segmentation requiring both low-level spatial detail and high-level
+    semantic context simultaneously.
+  invariants: Road pixels form elongated, connected structures with characteristic
+    width and curvature; spatial resolution and pixel-level labeling semantics are
+    fixed across train and test sets; the identity mapping in residual units guarantees
+    exact signal preservation regardless of residual function output.
 failed_attempts:
-- approach: Mnih and Hinton's restricted Boltzmann machine method with separate pre-processing and post-processing
-    steps
+- approach: Mnih and Hinton's restricted Boltzmann machine method with separate pre-processing
+    and post-processing steps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The method required separate pre-processing to reduce input dimensionality and post-processing
-    to remove disconnected blotches and fill holes in roads, limiting its ability to learn end-to-end
-    representations directly from raw imagery.
+  why_it_failed: The method required separate pre-processing to reduce input dimensionality
+    and post-processing to remove disconnected blotches and fill holes in roads, limiting
+    its ability to learn end-to-end representations directly from raw imagery.
   span: s:007
 - approach: Saito et al.'s CNN applied directly to raw remote-sensing imagery
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Although the CNN operated on raw imagery without pre-processing, it still could not detect
-    roads under tree occlusions, indicating insufficient capacity to leverage contextual information for
-    inferring occluded road segments.
+  why_it_failed: Although the CNN operated on raw imagery without pre-processing,
+    it still could not detect roads under tree occlusions, indicating insufficient
+    capacity to leverage contextual information for inferring occluded road segments.
   span: s:007
 - approach: U-Net with plain convolutional units and cropping-based skip connections
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: U-Net's plain neural units made training of deeper networks difficult due to vanishing
-    gradients and the degradation problem, and its architecture required an indispensable cropping operation
-    to align feature maps, resulting in 30.6 million parameters that were heavy relative to the limited
-    1,108 training images.
+  why_it_failed: U-Net's plain neural units made training of deeper networks difficult
+    due to vanishing gradients and the degradation problem, and its architecture required
+    an indispensable cropping operation to align feature maps, resulting in 30.6 million
+    parameters that were heavy relative to the limited 1,108 training images.
   span: s:008
 operator_interface:
   requires:
-  - A multi-scale encoder-decoder architecture where skip connections concatenate features across levels
-  - Input spatial dimensions divisible by the cumulative downsampling factor so that encoder and decoder
-    feature maps align without cropping
-  - Sufficient training data or regularization to prevent overfitting given the reduced parameter budget
+  - A multi-scale encoder-decoder architecture where skip connections concatenate
+    features across levels
+  - Input spatial dimensions divisible by the cumulative downsampling factor so that
+    encoder and decoder feature maps align without cropping
+  - Sufficient training data or regularization to prevent overfitting given the reduced
+    parameter budget
   produces:
-  - A compact deep network (fewer convolutional layers) with trainable gradient flow via identity shortcuts
-    at every unit
+  - A compact deep network (fewer convolutional layers) with trainable gradient flow
+    via identity shortcuts at every unit
   - Pixel-level dense prediction output with spatial resolution matching the input
   conflicts_with:
-  - Tasks where ground-truth labels are systematically biased against visually similar classes, causing
-    context-aware features to reinforce labeling errors
-  - Architectures where encoder and decoder feature maps cannot be aligned by stride-2 convolution alone
-    (e.g., odd spatial dimensions requiring explicit cropping)
+  - Tasks where ground-truth labels are systematically biased against visually similar
+    classes, causing context-aware features to reinforce labeling errors
+  - Architectures where encoder and decoder feature maps cannot be aligned by stride-2
+    convolution alone (e.g., odd spatial dimensions requiring explicit cropping)
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Replace each plain transformation unit in a multi-scale encoder-decoder network with
-    a residual unit that adds an identity shortcut to the learned mapping, simultaneously easing optimization
-    of deep stacks and eliminating the cropping operation needed to align skip-connected feature maps.
+  abstract_form: 'Replace each plain transformation unit in a multi-scale encoder-decoder
+    network with a residual unit that adds an identity shortcut to the learned mapping,
+    simultaneously easing optimization of deep stacks and eliminating the cropping
+    operation needed to align skip-connected feature maps.
 
     '
-  before_state: 'A deep encoder-decoder network composed of plain (non-residual) convolutional units,
-    where each unit must learn a full transformation from scratch, gradient flow degrades with depth,
-    and skip connections between encoding and decoding paths require an explicit cropping step to align
-    spatial dimensions before concatenation.
+  before_state: 'A deep encoder-decoder network composed of plain (non-residual) convolutional
+    units, where each unit must learn a full transformation from scratch, gradient
+    flow degrades with depth, and skip connections between encoding and decoding paths
+    require an explicit cropping step to align spatial dimensions before concatenation.
 
     '
-  obstacle: 'Stacking plain convolutional units to sufficient depth triggers the degradation problem and
-    vanishing gradients, making deeper networks harder to train; additionally, the cropping operation
-    required to align encoder-decoder feature maps adds architectural complexity and parameter overhead,
-    and the resulting network is too large relative to the limited training data.
+  obstacle: 'Stacking plain convolutional units to sufficient depth triggers the degradation
+    problem and vanishing gradients, making deeper networks harder to train; additionally,
+    the cropping operation required to align encoder-decoder feature maps adds architectural
+    complexity and parameter overhead, and the resulting network is too large relative
+    to the limited training data.
 
     '
-  transformation: '(1) Replace every plain unit with a full pre-activation residual unit x_{l+1} = F(y_l)
-    + x_l, where F is a two-block convolution stack and the identity mapping h(x_l) = x_l provides a direct
-    gradient highway. (2) Replace separate max-pooling downsampling with stride-2 convolution inside the
-    first block of each encoding residual unit. (3) Because the identity mapping preserves spatial dimensions,
-    encoder and decoder feature maps are already aligned, eliminating the cropping operation entirely.
+  transformation: '(1) Replace every plain unit with a full pre-activation residual
+    unit x_{l+1} = F(y_l) + x_l, where F is a two-block convolution stack and the
+    identity mapping h(x_l) = x_l provides a direct gradient highway. (2) Replace
+    separate max-pooling downsampling with stride-2 convolution inside the first block
+    of each encoding residual unit. (3) Because the identity mapping preserves spatial
+    dimensions, encoder and decoder feature maps are already aligned, eliminating
+    the cropping operation entirely.
 
     '
-  invariant_exploited: 'The identity mapping h(x_l) = x_l is an exact algebraic invariant: it guarantees
-    that the gradient of the loss with respect to earlier layers receives a non-vanishing additive component
-    (∂L/∂x_l = ∂L/∂x_{l+1} · (∂F/∂x_l + I)), preventing signal attenuation through depth. This same identity
-    property ensures spatial-dimension preservation, making explicit cropping unnecessary.
+  invariant_exploited: 'The identity mapping h(x_l) = x_l is an exact algebraic invariant:
+    it guarantees that the gradient of the loss with respect to earlier layers receives
+    a non-vanishing additive component (∂L/∂x_l = ∂L/∂x_{l+1} · (∂F/∂x_l + I)), preventing
+    signal attenuation through depth. This same identity property ensures spatial-dimension
+    preservation, making explicit cropping unnecessary.
 
     '
-  cost_paid: 'Each residual unit adds one element-wise addition (negligible compute) but constrains the
-    learned function to the residual subspace F(x) = target(x) − x; if the optimal mapping is far from
-    the identity, the residual function must learn a large correction, potentially slowing convergence.
-    The reduction from 23 to 15 convolutional layers and from 30.6M to 7.8M parameters trades representational
-    capacity for trainability, which is beneficial only when the plain network is optimization-limited
-    rather than capacity-limited.
+  cost_paid: 'Each residual unit adds one element-wise addition (negligible compute)
+    but constrains the learned function to the residual subspace F(x) = target(x)
+    − x; if the optimal mapping is far from the identity, the residual function must
+    learn a large correction, potentially slowing convergence. The reduction from
+    23 to 15 convolutional layers and from 30.6M to 7.8M parameters trades representational
+    capacity for trainability, which is beneficial only when the plain network is
+    optimization-limited rather than capacity-limited.
 
     '
   preconditions:
-  - The network must be optimization-limited (deeper plain networks degrade in training performance),
-    not capacity-limited
-  - Encoder and decoder feature maps must have compatible spatial dimensions after stride-2 convolution
-    downsampling (input dimensions divisible by the cumulative stride product)
-  - The task must benefit from multi-scale feature fusion via skip connections between encoding and decoding
-    paths
+  - The network must be optimization-limited (deeper plain networks degrade in training
+    performance), not capacity-limited
+  - Encoder and decoder feature maps must have compatible spatial dimensions after
+    stride-2 convolution downsampling (input dimensions divisible by the cumulative
+    stride product)
+  - The task must benefit from multi-scale feature fusion via skip connections between
+    encoding and decoding paths
   failure_modes:
-  - When ground-truth labels are systematically incomplete or biased, the context-rich features enabled
-    by deep residual encoding reinforce the labeling bias, causing visually similar but unlabeled instances
-    to be misclassified as background
-  - If the network is already capacity-limited rather than optimization-limited, reducing parameters via
-    residual reparameterization may underfit
-  - When input spatial dimensions are not divisible by the cumulative downsampling factor, feature map
-    misalignment reintroduces the need for cropping, partially negating the architectural simplification
+  - When ground-truth labels are systematically incomplete or biased, the context-rich
+    features enabled by deep residual encoding reinforce the labeling bias, causing
+    visually similar but unlabeled instances to be misclassified as background
+  - If the network is already capacity-limited rather than optimization-limited, reducing
+    parameters via residual reparameterization may underfit
+  - When input spatial dimensions are not divisible by the cumulative downsampling
+    factor, feature map misalignment reintroduces the need for cropping, partially
+    negating the architectural simplification
 sources:
 - id: ARXIV-1711.10684
   title: Road Extraction by Deep Residual U-Net
@@ -154,9 +171,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1608.03981
   span: s:012
-  reason: '[s:012] adopts the residual-function-plus-identity-mapping formulation x_{l+1} = F(y_l) + h(x_l)
-    from He et al. to replace plain convolutional units, directly building on the residual learning principle
-    established in that paper.'
+  reason: '[s:012] adopts the residual-function-plus-identity-mapping formulation
+    x_{l+1} = F(y_l) + h(x_l) from He et al. to replace plain convolutional units,
+    directly building on the residual learning principle established in that paper.'
 combines_with: []
 provenance:
   memory_snapshot_sha: 7dc8fe9b068e
@@ -188,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

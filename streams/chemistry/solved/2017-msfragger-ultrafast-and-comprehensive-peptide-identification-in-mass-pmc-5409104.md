@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5409104
 kind: solved_problem
-title: 'MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry–based proteomics'
+title: 'MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry–based
+  proteomics'
 year: 2017
 streams:
 - chemistry
@@ -12,142 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4b628251f02cf013e8b843d23e985f2ecf15e86fa7b0806f5bdb9ca529c2a9a3
-one_sentence_insight: MSFragger replaces brute-force spectrum comparison with a pre-built theoretical
-  fragment index, enabling open-database searches over hundreds of Daltons at over 100-fold speed improvement.
-the_trick: MSFragger bins all theoretical b- and y-ions by mass into pre-computed arrays, so for each
-  experimental fragment ion the algorithm directly looks up only those theoretical fragments whose mass
-  falls within the tolerance window via binary search. This bypasses all non-matching candidate peptides
-  at near-zero cost, reducing the average number of comparisons per candidate to roughly 1.5 even in open
-  searches spanning hundreds of Daltons.
-counterfactual: Without the fragment-index lookup, open searches over hundreds of Daltons of precursor
-  mass tolerance would require days or weeks on a single workstation, because conventional tools must
-  perform tens or hundreds of operations per candidate peptide even when no fragments are shared.
+one_sentence_insight: MSFragger replaces brute-force spectrum comparison with a pre-built
+  theoretical fragment index, enabling open-database searches over hundreds of Daltons
+  at over 100-fold speed improvement.
+the_trick: MSFragger bins all theoretical b- and y-ions by mass into pre-computed
+  arrays, so for each experimental fragment ion the algorithm directly looks up only
+  those theoretical fragments whose mass falls within the tolerance window via binary
+  search. This bypasses all non-matching candidate peptides at near-zero cost, reducing
+  the average number of comparisons per candidate to roughly 1.5 even in open searches
+  spanning hundreds of Daltons.
+counterfactual: Without the fragment-index lookup, open searches over hundreds of
+  Daltons of precursor mass tolerance would require days or weeks on a single workstation,
+  because conventional tools must perform tens or hundreds of operations per candidate
+  peptide even when no fragments are shared.
 enabling_conditions:
-- Pre-computed theoretical fragment index binned by mass with dynamically computed bin widths proportional
-  to fragment tolerance and expected candidate density
-- 32-bit integer peptide ID scheme enabling compact 8-byte fragment-index entries and cache-friendly traversal
-- Multi-core parallel digestion and simultaneous fragment traversal optimized for modern CPU cache sizes
-- Extended mass model enabling mass-shift-dependent false discovery rate estimation for open-search results
+- Pre-computed theoretical fragment index binned by mass with dynamically computed
+  bin widths proportional to fragment tolerance and expected candidate density
+- 32-bit integer peptide ID scheme enabling compact 8-byte fragment-index entries
+  and cache-friendly traversal
+- Multi-core parallel digestion and simultaneous fragment traversal optimized for
+  modern CPU cache sizes
+- Extended mass model enabling mass-shift-dependent false discovery rate estimation
+  for open-search results
 problem_structure:
-  objects: Experimental tandem mass spectra (lists of fragment ion masses and intensities), theoretical
-    peptide fragment spectra (b- and y-ion masses derived from protein sequences with variable modifications),
-    and a protein sequence database concatenated into a searchable peptide index.
-  unknown: The mapping from each experimental MS/MS spectrum to its most likely peptide sequence and set
-    of post-translational modifications, along with a confidence score (hyperscore and expectation value)
-    for each candidate assignment.
-  constraints: Fragment mass tolerance is narrow (typically 1-2 Da), but precursor mass tolerance in open
-    searches spans hundreds of Daltons. The number of candidate peptides scales with the width of the
-    precursor window. Each peptide may carry a combinatorial set of variable modifications encoded as
-    bitmasks. False discovery rate must be controlled at a target level (e.g., 1%) using a target-decoy
-    framework.
-  objective: Maximize the number of correctly identified peptide-spectrum matches at a fixed false discovery
-    rate threshold while minimizing wall-clock search time on a single workstation.
-  regime: Large-scale shotgun proteomics datasets containing millions of MS/MS spectra per experiment,
-    searched against whole-proteome databases yielding tens of millions of candidate peptides, on commodity
-    multi-core workstations.
-  invariants: The mass of each theoretical fragment ion is determined solely by the peptide sequence and
-    modification state, independent of the experimental spectrum. The fragment index is constructed once
-    and reused across all spectra. The peptide-to-fragment mapping is deterministic and lossless within
-    the specified mass tolerance.
+  objects: Experimental tandem mass spectra (lists of fragment ion masses and intensities),
+    theoretical peptide fragment spectra (b- and y-ion masses derived from protein
+    sequences with variable modifications), and a protein sequence database concatenated
+    into a searchable peptide index.
+  unknown: The mapping from each experimental MS/MS spectrum to its most likely peptide
+    sequence and set of post-translational modifications, along with a confidence
+    score (hyperscore and expectation value) for each candidate assignment.
+  constraints: Fragment mass tolerance is narrow (typically 1-2 Da), but precursor
+    mass tolerance in open searches spans hundreds of Daltons. The number of candidate
+    peptides scales with the width of the precursor window. Each peptide may carry
+    a combinatorial set of variable modifications encoded as bitmasks. False discovery
+    rate must be controlled at a target level (e.g., 1%) using a target-decoy framework.
+  objective: Maximize the number of correctly identified peptide-spectrum matches
+    at a fixed false discovery rate threshold while minimizing wall-clock search time
+    on a single workstation.
+  regime: Large-scale shotgun proteomics datasets containing millions of MS/MS spectra
+    per experiment, searched against whole-proteome databases yielding tens of millions
+    of candidate peptides, on commodity multi-core workstations.
+  invariants: The mass of each theoretical fragment ion is determined solely by the
+    peptide sequence and modification state, independent of the experimental spectrum.
+    The fragment index is constructed once and reused across all spectra. The peptide-to-fragment
+    mapping is deterministic and lossless within the specified mass tolerance.
 failed_attempts:
-- approach: Brute-force spectrum-to-spectrum comparison (Comet, X! Tandem, SEQUEST HT)
+- approach: Brute-force spectrum-to-spectrum comparison (Comet, X! Tandem, SEQUEST
+    HT)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Conventional tools compare each experimental spectrum against every candidate peptide's
-    theoretical spectrum, performing tens or hundreds of operations per candidate even when they share
-    zero common fragments, making open searches over hundreds of Daltons intractable on realistic datasets.
+  why_it_failed: Conventional tools compare each experimental spectrum against every
+    candidate peptide's theoretical spectrum, performing tens or hundreds of operations
+    per candidate even when they share zero common fragments, making open searches
+    over hundreds of Daltons intractable on realistic datasets.
   span: s:009
 - approach: Peptide-index-based search with limited window (Tide)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Tide uses peptide indexing but restricts precursor windows to 100 Da and does not exploit
-    multiple processor cores, still requiring 176.7 minutes for a single LC-MS/MS run and unable to scale
-    to the full open-search window.
+  why_it_failed: Tide uses peptide indexing but restricts precursor windows to 100
+    Da and does not exploit multiple processor cores, still requiring 176.7 minutes
+    for a single LC-MS/MS run and unable to scale to the full open-search window.
   span: s:009
-- approach: Narrow-window database search (standard SEQUEST, Comet, X! Tandem with few-Da tolerance)
+- approach: Narrow-window database search (standard SEQUEST, Comet, X! Tandem with
+    few-Da tolerance)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Narrow precursor mass tolerances of a few Daltons exclude any peptide carrying an unexpected
-    post-translational modification from the search space entirely, leaving a very significant fraction
-    of spectra unexplained—the so-called dark matter of proteomics.
+  why_it_failed: Narrow precursor mass tolerances of a few Daltons exclude any peptide
+    carrying an unexpected post-translational modification from the search space entirely,
+    leaving a very significant fraction of spectra unexplained—the so-called dark
+    matter of proteomics.
   span: s:004
 operator_interface:
   requires:
-  - A finite enumerable set of candidate objects, each decomposable into a set of discrete elements with
-    known scalar coordinates
-  - A query set of observed elements, each with a known scalar coordinate and a bounded tolerance window
-  - A scoring function that is additive over matched element pairs (i.e., score = sum of per-match contributions)
-  - Candidate elements are addressable by scalar coordinate (mass, frequency, position) for binning
+  - A finite enumerable set of candidate objects, each decomposable into a set of
+    discrete elements with known scalar coordinates
+  - A query set of observed elements, each with a known scalar coordinate and a bounded
+    tolerance window
+  - A scoring function that is additive over matched element pairs (i.e., score =
+    sum of per-match contributions)
+  - Candidate elements are addressable by scalar coordinate (mass, frequency, position)
+    for binning
   produces:
-  - A sparse match table mapping each candidate to its count of matched elements, with non-matching candidates
-    bypassed at near-zero cost
-  - Average comparisons per candidate reduced to O(1) with respect to candidate-set size, proportional
-    to the density of matching elements within the tolerance window
-  - A scored ranking of candidates by accumulated match evidence, with expectation-value estimation for
-    statistical calibration
+  - A sparse match table mapping each candidate to its count of matched elements,
+    with non-matching candidates bypassed at near-zero cost
+  - Average comparisons per candidate reduced to O(1) with respect to candidate-set
+    size, proportional to the density of matching elements within the tolerance window
+  - A scored ranking of candidates by accumulated match evidence, with expectation-value
+    estimation for statistical calibration
   conflicts_with:
-  - Scoring functions that are non-additive or require full pairwise evaluation of all candidate-query
-    element pairs (e.g., global spectral alignment)
-  - Cases where the majority of candidate elements fall within the tolerance window, collapsing the sparsity
-    advantage
-  - When modified or transformed elements are not represented in the index, causing systematic false-negative
-    bias
+  - Scoring functions that are non-additive or require full pairwise evaluation of
+    all candidate-query element pairs (e.g., global spectral alignment)
+  - Cases where the majority of candidate elements fall within the tolerance window,
+    collapsing the sparsity advantage
+  - When modified or transformed elements are not represented in the index, causing
+    systematic false-negative bias
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Replace brute-force pairwise similarity scoring between a query set and a candidate
-    set by pre-indexing all candidate elements into scalar-coordinate bins, then performing direct bin-lookup
-    for each query element so that only candidates with at least one coordinate-matching element within
-    tolerance are scored, reducing average comparisons per candidate to O(1).
+  abstract_form: 'Replace brute-force pairwise similarity scoring between a query
+    set and a candidate set by pre-indexing all candidate elements into scalar-coordinate
+    bins, then performing direct bin-lookup for each query element so that only candidates
+    with at least one coordinate-matching element within tolerance are scored, reducing
+    average comparisons per candidate to O(1).
 
     '
-  before_state: 'A candidate set of N objects, each decomposable into discrete elements with known scalar
-    coordinates, and a query set of M observed elements. Scoring requires evaluating all N × M element
-    pairs, yielding O(N·M) complexity per query.
+  before_state: 'A candidate set of N objects, each decomposable into discrete elements
+    with known scalar coordinates, and a query set of M observed elements. Scoring
+    requires evaluating all N × M element pairs, yielding O(N·M) complexity per query.
 
     '
-  obstacle: 'When N is very large (e.g., combinatorial enumeration of modified candidates), the O(N·M)
-    brute-force scoring loop becomes computationally intractable even though the vast majority of candidate-query
-    pairs share zero matching elements within tolerance.
+  obstacle: 'When N is very large (e.g., combinatorial enumeration of modified candidates),
+    the O(N·M) brute-force scoring loop becomes computationally intractable even though
+    the vast majority of candidate-query pairs share zero matching elements within
+    tolerance.
 
     '
-  transformation: '(1) Pre-index all candidate elements into mass-binned arrays sorted by scalar coordinate,
-    where bin width is proportional to the tolerance window. (2) For each query element at coordinate
-    q, compute the range of bins that could contain a matching candidate element (|c − q| ≤ tolerance).
-    (3) Within each candidate bin, binary-search for entries whose parent object''s aggregate coordinate
-    falls within the query''s aggregate tolerance window. (4) Increment the parent object''s score only
-    for matched pairs; all non-matching candidates are bypassed at near-zero cost.
+  transformation: '(1) Pre-index all candidate elements into mass-binned arrays sorted
+    by scalar coordinate, where bin width is proportional to the tolerance window.
+    (2) For each query element at coordinate q, compute the range of bins that could
+    contain a matching candidate element (|c − q| ≤ tolerance). (3) Within each candidate
+    bin, binary-search for entries whose parent object''s aggregate coordinate falls
+    within the query''s aggregate tolerance window. (4) Increment the parent object''s
+    score only for matched pairs; all non-matching candidates are bypassed at near-zero
+    cost.
 
     '
-  invariant_exploited: 'Sparsity of the match relation: for any given query element, only a small fraction
-    of candidate elements fall within the tolerance window, so the binned index acts as a spatial hash
-    that projects the dense N × M comparison matrix onto a sparse set of O(1)-per-query lookups.
+  invariant_exploited: 'Sparsity of the match relation: for any given query element,
+    only a small fraction of candidate elements fall within the tolerance window,
+    so the binned index acts as a spatial hash that projects the dense N × M comparison
+    matrix onto a sparse set of O(1)-per-query lookups.
 
     '
-  cost_paid: 'One-time O(N · K) preprocessing cost to build the fragment index (K = average number of
-    elements per candidate), plus O(M · B) runtime per query where B is the average number of candidate
-    entries per traversed bin. Memory overhead of the index (~8 bytes per candidate element). The 32-bit
-    integer ID scheme caps the candidate set at ~2 billion entries.
+  cost_paid: 'One-time O(N · K) preprocessing cost to build the fragment index (K
+    = average number of elements per candidate), plus O(M · B) runtime per query where
+    B is the average number of candidate entries per traversed bin. Memory overhead
+    of the index (~8 bytes per candidate element). The 32-bit integer ID scheme caps
+    the candidate set at ~2 billion entries.
 
     '
   preconditions:
-  - Candidate elements must be enumerable and their scalar coordinates computable in advance (closed-form
-    or tabulated)
-  - The scoring function must be additive over matched element pairs (score = Σ per-pair contributions)
-  - The tolerance window must be small relative to the density of candidate element coordinates, ensuring
-    sparsity
-  - Each candidate element must carry a reference to its parent candidate object for score aggregation
+  - Candidate elements must be enumerable and their scalar coordinates computable
+    in advance (closed-form or tabulated)
+  - The scoring function must be additive over matched element pairs (score = Σ per-pair
+    contributions)
+  - The tolerance window must be small relative to the density of candidate element
+    coordinates, ensuring sparsity
+  - Each candidate element must carry a reference to its parent candidate object for
+    score aggregation
   failure_modes:
-  - If the tolerance window is too wide relative to element density, bins become saturated and the lookup
-    degenerates toward brute-force O(N·M)
-  - If the true match involves transformed or modified elements not present in the pre-built index, those
-    matches are systematically missed (false-negative bias)
-  - If the candidate set exceeds the addressing capacity (e.g., 2^32 entries), the index cannot represent
-    all candidates
-  - If co-isolation or contamination introduces query elements that do not correspond to any single candidate,
-    artefactual matches inflate scores for incorrect candidates
+  - If the tolerance window is too wide relative to element density, bins become saturated
+    and the lookup degenerates toward brute-force O(N·M)
+  - If the true match involves transformed or modified elements not present in the
+    pre-built index, those matches are systematically missed (false-negative bias)
+  - If the candidate set exceeds the addressing capacity (e.g., 2^32 entries), the
+    index cannot represent all candidates
+  - If co-isolation or contamination introduces query elements that do not correspond
+    to any single candidate, artefactual matches inflate scores for incorrect candidates
 sources:
 - id: PMC-5409104
-  title: 'MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry–based proteomics'
+  title: 'MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry–based
+    proteomics'
   url: https://doi.org/10.1038/nmeth.4256
 solves:
 - P-msfragger-ultrafast-and-comprehensive-peptide-identifica
@@ -188,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

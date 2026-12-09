@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1711.05324
 kind: solved_problem
-title: Unified Approach to Convex Robust Distributed Control given Arbitrary Information Structures
+title: Unified Approach to Convex Robust Distributed Control given Arbitrary Information
+  Structures
 year: 2017
 streams:
 - engineering
@@ -12,17 +13,19 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0b1c25b30c24b03b709a1d4d8aefda51ea07f23b16395671f56082d958d8e106
-one_sentence_insight: A sparsity pattern on distributed controllers preserves convexity exactly when it
-  is quadratically invariant under the closed-loop map, testable via finitely many binary matrix products.
-the_trick: Encode any arbitrary information structure—delays, time-varying sensing, forgetting—as a single
-  stacked binary matrix S, then reparametrize the output-feedback controller into disturbance-feedback
-  coordinates so that cost and constraints become convex in the new variables. The remaining bottleneck
-  is whether the sparsity set is closed under the nonlinear closed-loop map, and this reduces to a finite
-  combinatorial QI test on binary matrix products rather than an infinite-dimensional operator condition.
-counterfactual: Without the unified binary-matrix QI test, each new information structure would demand
-  a bespoke convexity proof, and no single framework could handle polytopic state/input constraints alongside
-  arbitrary sparsity patterns. The problem would fragment into isolated special cases with no tractable
-  path forward.
+one_sentence_insight: A sparsity pattern on distributed controllers preserves convexity
+  exactly when it is quadratically invariant under the closed-loop map, testable via
+  finitely many binary matrix products.
+the_trick: Encode any arbitrary information structure—delays, time-varying sensing,
+  forgetting—as a single stacked binary matrix S, then reparametrize the output-feedback
+  controller into disturbance-feedback coordinates so that cost and constraints become
+  convex in the new variables. The remaining bottleneck is whether the sparsity set
+  is closed under the nonlinear closed-loop map, and this reduces to a finite combinatorial
+  QI test on binary matrix products rather than an infinite-dimensional operator condition.
+counterfactual: Without the unified binary-matrix QI test, each new information structure
+  would demand a bespoke convexity proof, and no single framework could handle polytopic
+  state/input constraints alongside arbitrary sparsity patterns. The problem would
+  fragment into isolated special cases with no tractable path forward.
 enabling_conditions:
 - Finite-horizon linear system dynamics expressible as block-stacked matrices
 - Information structure encodable as a binary sparsity matrix S
@@ -30,110 +33,127 @@ enabling_conditions:
 - Constraint sets are polytopes (states, inputs, terminal)
 - Closed-loop map h(S, CB) admits finite-dimensional QI characterization
 problem_structure:
-  objects: Block-structured system matrices (A, B, C, E_D, H) over a finite horizon; binary sparsity matrix
-    S encoding which controller entries may access which past outputs; disturbance-feedback operator Q
-    and affine offset v obtained via reparametrization of the output-feedback gain L and offset g.
-  unknown: The optimal disturbance-feedback policy (Q, v) subject to the sparsity constraint Q ∈ Sparse(S),
-    or equivalently the optimal output-feedback gain L ∈ Sparse(S) and offset g.
-  constraints: Each controller entry u_k^a may only use a specified subset of past outputs y_j^b, encoded
-    by binary matrix S. States and inputs must remain inside polytopic safety sets despite unknown bounded
-    disturbances. The sparsity pattern must be preserved under closed-loop reparametrization.
-  objective: Determine whether the resulting constrained optimization problem is convex (and hence tractable)
-    for a given information structure, and if so, compute the optimal distributed control policy.
-  regime: Finite-horizon discrete-time linear systems with arbitrary (possibly time-varying) information
-    structures and polytopic constraints; no asymptotic or large-sample regime.
-  invariants: 'The sparsity pattern S is invariant under the QI condition: for all L, L'' ∈ Sparse(S),
-    the product LCBL'' remains in Sparse(S). The causal structure of CB (strict lower-triangularity) is
-    preserved. The disturbance set W need not be convex; constraint tightening via row-wise maximization
-    preserves convexity of the feasible set in (Q, v).'
+  objects: Block-structured system matrices (A, B, C, E_D, H) over a finite horizon;
+    binary sparsity matrix S encoding which controller entries may access which past
+    outputs; disturbance-feedback operator Q and affine offset v obtained via reparametrization
+    of the output-feedback gain L and offset g.
+  unknown: The optimal disturbance-feedback policy (Q, v) subject to the sparsity
+    constraint Q ∈ Sparse(S), or equivalently the optimal output-feedback gain L ∈
+    Sparse(S) and offset g.
+  constraints: Each controller entry u_k^a may only use a specified subset of past
+    outputs y_j^b, encoded by binary matrix S. States and inputs must remain inside
+    polytopic safety sets despite unknown bounded disturbances. The sparsity pattern
+    must be preserved under closed-loop reparametrization.
+  objective: Determine whether the resulting constrained optimization problem is convex
+    (and hence tractable) for a given information structure, and if so, compute the
+    optimal distributed control policy.
+  regime: Finite-horizon discrete-time linear systems with arbitrary (possibly time-varying)
+    information structures and polytopic constraints; no asymptotic or large-sample
+    regime.
+  invariants: 'The sparsity pattern S is invariant under the QI condition: for all
+    L, L'' ∈ Sparse(S), the product LCBL'' remains in Sparse(S). The causal structure
+    of CB (strict lower-triangularity) is preserved. The disturbance set W need not
+    be convex; constraint tightening via row-wise maximization preserves convexity
+    of the feasible set in (Q, v).'
 failed_attempts:
 - approach: Poset-causal dynamic programming for partially ordered information structures
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Dynamic programming was tailored to poset-causal systems and could not be extended to
-    handle hard polytopic constraints on states and inputs alongside sparsity, nor to arbitrary time-varying
-    information structures.
+  why_it_failed: Dynamic programming was tailored to poset-causal systems and could
+    not be extended to handle hard polytopic constraints on states and inputs alongside
+    sparsity, nor to arbitrary time-varying information structures.
   span: s:009
 - approach: Funnel causality for spatially invariant systems
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Funnel causality addressed only spatially invariant systems under a specific causality
-    structure and did not generalize to arbitrary time-varying sensing topologies or combined polytopic
-    constraints.
+  why_it_failed: Funnel causality addressed only spatially invariant systems under
+    a specific causality structure and did not generalize to arbitrary time-varying
+    sensing topologies or combined polytopic constraints.
   span: s:006
 - approach: Fixed-delay communication network analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work on time-invariant communication networks with fixed delays treated only one
-    specific delay structure and could not accommodate time-varying delays, forgetting mechanisms, or
-    polytopic state/input constraints simultaneously.
+  why_it_failed: Prior work on time-invariant communication networks with fixed delays
+    treated only one specific delay structure and could not accommodate time-varying
+    delays, forgetting mechanisms, or polytopic state/input constraints simultaneously.
   span: s:008
 - approach: Infinite-dimensional QI characterization over Banach space operators
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The original QI condition was formulated over infinite-dimensional operators in Banach
-    spaces, making it difficult to apply to finite-horizon problems with arbitrary time-varying information
-    structures where a concrete finite combinatorial test was needed.
+  why_it_failed: The original QI condition was formulated over infinite-dimensional
+    operators in Banach spaces, making it difficult to apply to finite-horizon problems
+    with arbitrary time-varying information structures where a concrete finite combinatorial
+    test was needed.
   span: s:041
 - approach: Closed-loop prediction via nonlinear map h(L, CB) without QI characterization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The nonlinear map h(L, CB) from output-feedback to disturbance-feedback controllers produces
-    a non-convex constraint set in general, and characterizing when this set equals S for arbitrary S
-    remained an open problem without the QI equivalence.
+  why_it_failed: The nonlinear map h(L, CB) from output-feedback to disturbance-feedback
+    controllers produces a non-convex constraint set in general, and characterizing
+    when this set equals S for arbitrary S remained an open problem without the QI
+    equivalence.
   span: s:038
 operator_interface:
   requires:
-  - A finite-horizon linear system with block-stacked dynamics matrices (A, B, C, E_D, H)
-  - An information structure expressible as a binary sparsity pattern matrix S over input-output time-indexed
-    entries
+  - A finite-horizon linear system with block-stacked dynamics matrices (A, B, C,
+    E_D, H)
+  - An information structure expressible as a binary sparsity pattern matrix S over
+    input-output time-indexed entries
   - A known closed-loop interconnection matrix CB with identifiable sparsity structure
   - Convex cost function J and polytopic constraint sets on states/inputs
   produces:
   - A convex feasibility/optimization problem in (Q, v) whenever S is QI w.r.t. CB
-  - A finite combinatorial QI test (Boolean matrix products) certifying tractability or intractability
-  - Robust constraint-tightened polytopic feasible sets valid for arbitrary (possibly non-convex) disturbance
-    sets
+  - A finite combinatorial QI test (Boolean matrix products) certifying tractability
+    or intractability
+  - Robust constraint-tightened polytopic feasible sets valid for arbitrary (possibly
+    non-convex) disturbance sets
   conflicts_with:
-  - Information structures where S is not QI w.r.t. CB (h(S,CB) is strictly larger and non-convex)
+  - Information structures where S is not QI w.r.t. CB (h(S,CB) is strictly larger
+    and non-convex)
   - Non-polytopic constraint sets on states/inputs
   - Non-convex cost functions in the disturbance-free trajectory
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'An arbitrary information structure encoded as a binary sparsity pattern is tested for
-    algebraic quadratic invariance under a known interconnection operator, reducing the question of whether
-    a constrained distributed optimization is convex to a finite Boolean matrix-product check.
+  abstract_form: 'An arbitrary information structure encoded as a binary sparsity
+    pattern is tested for algebraic quadratic invariance under a known interconnection
+    operator, reducing the question of whether a constrained distributed optimization
+    is convex to a finite Boolean matrix-product check.
 
     '
-  before_state: 'A constrained optimization problem over distributed decision variables, where each variable''s
-    admissible information set is encoded by an arbitrary sparsity pattern S, and the closed-loop map
-    from one parametrization to another is a nonlinear function h(S, CB) whose convexity is unknown.
+  before_state: 'A constrained optimization problem over distributed decision variables,
+    where each variable''s admissible information set is encoded by an arbitrary sparsity
+    pattern S, and the closed-loop map from one parametrization to another is a nonlinear
+    function h(S, CB) whose convexity is unknown.
 
     '
-  obstacle: 'The set h(S, CB) produced by the nonlinear reparametrization map is non-convex in general,
-    making the optimization intractable; prior work required bespoke convexity proofs for each specific
-    information structure, and the QI condition was formulated over infinite-dimensional operators, preventing
-    direct application to finite-horizon time-varying structures.
+  obstacle: 'The set h(S, CB) produced by the nonlinear reparametrization map is non-convex
+    in general, making the optimization intractable; prior work required bespoke convexity
+    proofs for each specific information structure, and the QI condition was formulated
+    over infinite-dimensional operators, preventing direct application to finite-horizon
+    time-varying structures.
 
     '
-  transformation: '(1) Stack all finite-horizon dynamics and controller parameters into block matrices.
-    (2) Reparametrize from output-feedback (L, g) to disturbance-feedback (Q, v) so cost is convex in
-    v and constraints are affine in (Q, v). (3) Prove that h(S, CB) is convex iff h(S, CB) = S, which
-    holds iff S is QI w.r.t. CB (i.e., LCB L'' ∈ S for all L, L'' ∈ S). (4) Reduce the QI test to finitely
-    many Boolean-semiring matrix products on the binary pattern S and the known sparsity of CB.
+  transformation: '(1) Stack all finite-horizon dynamics and controller parameters
+    into block matrices. (2) Reparametrize from output-feedback (L, g) to disturbance-feedback
+    (Q, v) so cost is convex in v and constraints are affine in (Q, v). (3) Prove
+    that h(S, CB) is convex iff h(S, CB) = S, which holds iff S is QI w.r.t. CB (i.e.,
+    LCB L'' ∈ S for all L, L'' ∈ S). (4) Reduce the QI test to finitely many Boolean-semiring
+    matrix products on the binary pattern S and the known sparsity of CB.
 
     '
-  invariant_exploited: 'The Boolean semiring structure of binary sparsity patterns: entrywise support
-    containment (product ≤ S) is closed under Boolean matrix multiplication, so the QI condition—which
-    a priori quantifies over all real-valued matrices in Sparse(S)—reduces to checking support patterns
-    alone, exploiting the fact that the support of a Boolean product depends only on the supports of the
-    factors, not their values.
+  invariant_exploited: 'The Boolean semiring structure of binary sparsity patterns:
+    entrywise support containment (product ≤ S) is closed under Boolean matrix multiplication,
+    so the QI condition—which a priori quantifies over all real-valued matrices in
+    Sparse(S)—reduces to checking support patterns alone, exploiting the fact that
+    the support of a Boolean product depends only on the supports of the factors,
+    not their values.
 
     '
-  cost_paid: 'The QI test requires enumerating Boolean products LCB L'' over all binary matrices L, L''
-    supported on S; for dense S this is exponential in the number of ones in S, though for sparse structures
-    (the typical case) it remains tractable. Additionally, the framework requires the interconnection
-    matrix CB to have known sparsity and the constraint sets to be polytopes.
+  cost_paid: 'The QI test requires enumerating Boolean products LCB L'' over all binary
+    matrices L, L'' supported on S; for dense S this is exponential in the number
+    of ones in S, though for sparse structures (the typical case) it remains tractable.
+    Additionally, the framework requires the interconnection matrix CB to have known
+    sparsity and the constraint sets to be polytopes.
 
     '
   preconditions:
@@ -142,14 +162,16 @@ operator_card:
   - Closed-loop interconnection matrix CB with known sparsity pattern
   - Convex cost function and polytopic constraint sets on states and inputs
   failure_modes:
-  - When S is not QI w.r.t. CB, the reparametrized constraint set is strictly larger and non-convex, leaving
-    the problem intractable with no known convex relaxation
-  - Non-polytopic constraint sets break the affine-constraint structure needed for tractability after
-    reparametrization
-  - Exponential blowup of the Boolean QI test when S has many nonzero entries (dense information structures)
+  - When S is not QI w.r.t. CB, the reparametrized constraint set is strictly larger
+    and non-convex, leaving the problem intractable with no known convex relaxation
+  - Non-polytopic constraint sets break the affine-constraint structure needed for
+    tractability after reparametrization
+  - Exponential blowup of the Boolean QI test when S has many nonzero entries (dense
+    information structures)
 sources:
 - id: ARXIV-1711.05324
-  title: Unified Approach to Convex Robust Distributed Control given Arbitrary Information Structures
+  title: Unified Approach to Convex Robust Distributed Control given Arbitrary Information
+    Structures
   url: https://arxiv.org/abs/1711.05324
 solves:
 - P-unified-approach-to-convex-robust-distributed-control-gi
@@ -192,6 +214,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

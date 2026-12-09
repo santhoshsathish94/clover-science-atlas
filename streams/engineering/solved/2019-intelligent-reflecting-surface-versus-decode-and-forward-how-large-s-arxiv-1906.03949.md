@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1906.03949
 kind: solved_problem
-title: 'Intelligent Reflecting Surface Versus Decode-and-Forward: How Large Surfaces are Needed to Beat
-  Relaying?'
+title: 'Intelligent Reflecting Surface Versus Decode-and-Forward: How Large Surfaces
+  are Needed to Beat Relaying?'
 year: 2019
 streams:
 - engineering
@@ -13,127 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3bf0e6a685d5647590f36f487ffe1d086a4457c54e2a5fa7bd0f11b365fb40b4
-one_sentence_insight: An IRS needs hundreds of passive elements just to match a simple decode-and-forward
-  relay because its per-element double path loss is negligibly small.
-the_trick: Derive closed-form optimal transmit powers and achievable rates for both IRS and DF relaying
-  under identical average power constraints, then compare them analytically to find the exact crossover
-  number of IRS elements N. Extend the comparison to total energy efficiency by including hardware dissipation
-  terms, yielding a closed-form optimal N from Proposition 3.
-counterfactual: Without this fair analytical comparison against DF relaying, the field might have assumed
-  IRS trivially outperforms all relaying, wasting resources on massive surfaces when a compact relay would
-  suffice for most practical rates.
+one_sentence_insight: An IRS needs hundreds of passive elements just to match a simple
+  decode-and-forward relay because its per-element double path loss is negligibly
+  small.
+the_trick: Derive closed-form optimal transmit powers and achievable rates for both
+  IRS and DF relaying under identical average power constraints, then compare them
+  analytically to find the exact crossover number of IRS elements N. Extend the comparison
+  to total energy efficiency by including hardware dissipation terms, yielding a closed-form
+  optimal N from Proposition 3.
+counterfactual: Without this fair analytical comparison against DF relaying, the field
+  might have assumed IRS trivially outperforms all relaying, wasting resources on
+  massive surfaces when a compact relay would suffice for most practical rates.
 enabling_conditions:
-- Single-antenna source and destination with deterministic flat-fading channels enabling closed-form rate
-  expressions
-- Identical average transmit power constraint applied to both IRS and DF relay systems for fair comparison
-- Known channel state information at the transmitter for optimal phase alignment at the IRS
-- Hardware power dissipation models (P_e per IRS element, P_r for relay) available for energy-efficiency
-  optimization
+- Single-antenna source and destination with deterministic flat-fading channels enabling
+  closed-form rate expressions
+- Identical average transmit power constraint applied to both IRS and DF relay systems
+  for fair comparison
+- Known channel state information at the transmitter for optimal phase alignment at
+  the IRS
+- Hardware power dissipation models (P_e per IRS element, P_r for relay) available
+  for energy-efficiency optimization
 problem_structure:
-  objects: Passive IRS with N sub-wavelength reconfigurable elements applying phase shifts; half-duplex
-    decode-and-forward relay; direct source-destination link; three deterministic flat-fading channel
-    gains (beta_sd, beta_sr, beta_rd).
-  unknown: The minimum number of IRS elements N required to achieve a target rate or energy efficiency
-    exceeding that of an optimally power-allocated DF relay.
-  constraints: Identical average transmit power p for both systems; half-duplex pre-log penalty of 1/2
-    for DF; per-element IRS gain bounded by beta_sr * beta_rd; hardware dissipation P_s, P_d, P_r, P_e
-    with power amplifier efficiency nu.
-  objective: Minimize total power consumption P_total (or equivalently maximize energy efficiency) over
-    transmit power and N, then find the crossover N where IRS matches or exceeds DF performance.
-  regime: Finite-SNR regime with practical channel gains ranging from -70 to -110 dB; low-SNR regime demands
-    very large N (e.g., N > 963 at -110 dB direct link), while high-SNR regime favors IRS for any N >=
-    1.
-  invariants: Optimal IRS phase alignment sums all element contributions coherently (constructive interference);
-    DF optimal power allocation balances two-hop SNRs; total average power constraint p = (p1 + p2)/2
-    is preserved across both systems.
+  objects: Passive IRS with N sub-wavelength reconfigurable elements applying phase
+    shifts; half-duplex decode-and-forward relay; direct source-destination link;
+    three deterministic flat-fading channel gains (beta_sd, beta_sr, beta_rd).
+  unknown: The minimum number of IRS elements N required to achieve a target rate
+    or energy efficiency exceeding that of an optimally power-allocated DF relay.
+  constraints: Identical average transmit power p for both systems; half-duplex pre-log
+    penalty of 1/2 for DF; per-element IRS gain bounded by beta_sr * beta_rd; hardware
+    dissipation P_s, P_d, P_r, P_e with power amplifier efficiency nu.
+  objective: Minimize total power consumption P_total (or equivalently maximize energy
+    efficiency) over transmit power and N, then find the crossover N where IRS matches
+    or exceeds DF performance.
+  regime: Finite-SNR regime with practical channel gains ranging from -70 to -110
+    dB; low-SNR regime demands very large N (e.g., N > 963 at -110 dB direct link),
+    while high-SNR regime favors IRS for any N >= 1.
+  invariants: Optimal IRS phase alignment sums all element contributions coherently
+    (constructive interference); DF optimal power allocation balances two-hop SNRs;
+    total average power constraint p = (p1 + p2)/2 is preserved across both systems.
 failed_attempts:
-- approach: Comparing IRS against amplify-and-forward (AF) relaying instead of decode-and-forward (DF)
-    relaying
+- approach: Comparing IRS against amplify-and-forward (AF) relaying instead of decode-and-forward
+    (DF) relaying
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work compared IRS only against AF relays, which are known to underperform DF relaying
-    in achievable rates, making the comparison misleading and overstating IRS advantages in energy efficiency.
+  why_it_failed: Prior work compared IRS only against AF relays, which are known to
+    underperform DF relaying in achievable rates, making the comparison misleading
+    and overstating IRS advantages in energy efficiency.
   span: s:004
-- approach: Optimizing IRS reflections without accounting for the fundamental double path loss penalty
-    per element
+- approach: Optimizing IRS reflections without accounting for the fundamental double
+    path loss penalty per element
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The source signal must traverse two wireless channels (source-to-IRS and IRS-to-destination)
-    to reach the destination, yielding a per-element channel gain beta_sr * beta_rd that is extremely
-    small (e.g., -130 to -170 dB), making the IRS SNR almost identical to AF without amplification.
+  why_it_failed: The source signal must traverse two wireless channels (source-to-IRS
+    and IRS-to-destination) to reach the destination, yielding a per-element channel
+    gain beta_sr * beta_rd that is extremely small (e.g., -130 to -170 dB), making
+    the IRS SNR almost identical to AF without amplification.
   span: s:035
 operator_interface:
   requires:
-  - Two competing transmission architectures sharing identical average power constraint and channel model
-  - Closed-form or tractable rate expressions for both architectures as functions of their respective
-    design parameters
+  - Two competing transmission architectures sharing identical average power constraint
+    and channel model
+  - Closed-form or tractable rate expressions for both architectures as functions
+    of their respective design parameters
   - Known channel gains for all relevant links (direct and indirect)
   produces:
-  - Exact crossover threshold in the design parameter (e.g., number of passive elements) above which one
-    architecture dominates the other
-  - Closed-form optimal resource allocation (power, element count) for each architecture under the shared
-    constraint
+  - Exact crossover threshold in the design parameter (e.g., number of passive elements)
+    above which one architecture dominates the other
+  - Closed-form optimal resource allocation (power, element count) for each architecture
+    under the shared constraint
   - Energy-efficiency-optimal operating point including hardware dissipation costs
   conflicts_with:
-  - When the direct link gain dominates both indirect paths, neither architecture outperforms direct transmission
-  - When channel state information is unavailable or highly uncertain, the deterministic optimization
-    framework loses validity
+  - When the direct link gain dominates both indirect paths, neither architecture
+    outperforms direct transmission
+  - When channel state information is unavailable or highly uncertain, the deterministic
+    optimization framework loses validity
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Two competing resource-allocation architectures are jointly optimized under an identical
-    average-power constraint via Lagrangian duality, yielding closed-form optimal allocations and an exact
-    crossover threshold in a structural scaling parameter that separates their performance regimes.
+  abstract_form: 'Two competing resource-allocation architectures are jointly optimized
+    under an identical average-power constraint via Lagrangian duality, yielding closed-form
+    optimal allocations and an exact crossover threshold in a structural scaling parameter
+    that separates their performance regimes.
 
     '
-  before_state: 'Two distinct system architectures (one passive, one active) competing to deliver information
-    over a shared set of links, each with its own design parameter (element count vs. relay power split),
-    but previously compared only against weaker baselines or under unequal constraints.
+  before_state: 'Two distinct system architectures (one passive, one active) competing
+    to deliver information over a shared set of links, each with its own design parameter
+    (element count vs. relay power split), but previously compared only against weaker
+    baselines or under unequal constraints.
 
     '
-  obstacle: 'The passive architecture suffers a multiplicative double-hop path-loss penalty per element,
-    making its per-element gain negligibly small; prior comparisons used a weaker active baseline (amplify-and-forward)
-    that also suffers noise amplification, masking the true performance gap and preventing identification
-    of the exact structural parameter threshold where the passive architecture becomes competitive.
+  obstacle: 'The passive architecture suffers a multiplicative double-hop path-loss
+    penalty per element, making its per-element gain negligibly small; prior comparisons
+    used a weaker active baseline (amplify-and-forward) that also suffers noise amplification,
+    masking the true performance gap and preventing identification of the exact structural
+    parameter threshold where the passive architecture becomes competitive.
 
     '
-  transformation: 'Formulate both architectures'' achievable rates as explicit functions of their design
-    parameters under a shared average-power constraint; apply Lagrangian optimization (balance two-hop
-    SNRs for the active architecture; coherent phase alignment for the passive architecture) to obtain
-    closed-form optimal allocations; then analytically invert the rate-equality condition to extract the
-    exact crossover threshold in the passive architecture''s scaling parameter.
+  transformation: 'Formulate both architectures'' achievable rates as explicit functions
+    of their design parameters under a shared average-power constraint; apply Lagrangian
+    optimization (balance two-hop SNRs for the active architecture; coherent phase
+    alignment for the passive architecture) to obtain closed-form optimal allocations;
+    then analytically invert the rate-equality condition to extract the exact crossover
+    threshold in the passive architecture''s scaling parameter.
 
     '
-  invariant_exploited: 'Under optimal phase alignment, the coherent array gain scales as $N^2$ (not $N$),
-    exploiting the algebraic identity that the square of a sum of $N$ aligned phasors equals $N^2$ times
-    the individual phasor magnitude squared—this quadratic scaling is what eventually overcomes the multiplicative
-    path-loss penalty.
+  invariant_exploited: 'Under optimal phase alignment, the coherent array gain scales
+    as $N^2$ (not $N$), exploiting the algebraic identity that the square of a sum
+    of $N$ aligned phasors equals $N^2$ times the individual phasor magnitude squared—this
+    quadratic scaling is what eventually overcomes the multiplicative path-loss penalty.
 
     '
-  cost_paid: 'The passive architecture must deploy $O(1/\sqrt{\beta_{\text{indirect}}})$ elements to compensate
-    for the double-hop path loss, which at practical gain levels ($-70$ to $-110$ dB) requires hundreds
-    of elements; additionally, the active architecture pays a factor-of-2 pre-log penalty from half-duplex
-    two-hop transmission, which is the fundamental cost that the passive architecture avoids but compensates
-    for only through massive element counts.
+  cost_paid: 'The passive architecture must deploy $O(1/\sqrt{\beta_{\text{indirect}}})$
+    elements to compensate for the double-hop path loss, which at practical gain levels
+    ($-70$ to $-110$ dB) requires hundreds of elements; additionally, the active architecture
+    pays a factor-of-2 pre-log penalty from half-duplex two-hop transmission, which
+    is the fundamental cost that the passive architecture avoids but compensates for
+    only through massive element counts.
 
     '
   preconditions:
-  - Deterministic or slowly-varying flat-fading channel model with known gains on all links
+  - Deterministic or slowly-varying flat-fading channel model with known gains on
+    all links
   - Identical average transmit power constraint applied to both architectures
-  - Passive architecture elements are sub-wavelength and individually controllable in phase
-  - Direct link gain is not dominant over both indirect paths (otherwise direct transmission is optimal)
+  - Passive architecture elements are sub-wavelength and individually controllable
+    in phase
+  - Direct link gain is not dominant over both indirect paths (otherwise direct transmission
+    is optimal)
   failure_modes:
-  - When the direct link gain exceeds both indirect path gains, both architectures are suboptimal relative
-    to direct transmission
-  - At very low transmit power, the required element count for the passive architecture diverges, making
-    it impractical
-  - The deterministic channel assumption breaks under fast fading or when channel estimation error is
-    significant, particularly for the passive architecture which is more sensitive to estimation overhead
-  - The quadratic array gain scaling assumes i.i.d. or deterministic element gains; correlated or random
-    element gains reduce the effective gain and shift the crossover threshold upward
+  - When the direct link gain exceeds both indirect path gains, both architectures
+    are suboptimal relative to direct transmission
+  - At very low transmit power, the required element count for the passive architecture
+    diverges, making it impractical
+  - The deterministic channel assumption breaks under fast fading or when channel
+    estimation error is significant, particularly for the passive architecture which
+    is more sensitive to estimation overhead
+  - The quadratic array gain scaling assumes i.i.d. or deterministic element gains;
+    correlated or random element gains reduce the effective gain and shift the crossover
+    threshold upward
 sources:
 - id: ARXIV-1906.03949
-  title: 'Intelligent Reflecting Surface Versus Decode-and-Forward: How Large Surfaces are Needed to Beat
-    Relaying?'
+  title: 'Intelligent Reflecting Surface Versus Decode-and-Forward: How Large Surfaces
+    are Needed to Beat Relaying?'
   url: https://doi.org/10.1109/lwc.2019.2950624
 solves:
 - P-intelligent-reflecting-surface-versus-decode-and-forward
@@ -175,6 +194,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

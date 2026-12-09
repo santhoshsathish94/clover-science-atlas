@@ -12,137 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c64f2ad40dc08481ed8b6ccbd4b76342c3308d3f501c1262eaf82726bfc698ba
-one_sentence_insight: Robots adapt to unforeseen damage in under two minutes by exploiting a pre-computed
-  behavior-performance map, just as animals use prior experience to select compensatory gaits without
-  self-diagnosis.
-the_trick: The algorithm decouples a high-dimensional controller parameter space from a low-dimensional
-  behavior space defined by the designer, using MAP-Elites to fill a behavior-performance map in simulation
-  once per robot design. After damage, M-BOA seeds a Gaussian process with this map as prior knowledge
-  and selects which behavior to physically test by maximizing an acquisition function that balances exploration
-  of uncertain regions against exploitation of high-performance predictions, updating after each trial
-  until a satisfactory compensatory gait is found.
-counterfactual: Without the pre-computed behavior-performance map, the robot would start with no structured
-  knowledge of the behavior space, requiring hours of unconstrained trial-and-error or human demonstrations
-  to find compensatory behaviors, making real-time damage recovery impractical for complex robots.
+one_sentence_insight: Robots adapt to unforeseen damage in under two minutes by exploiting
+  a pre-computed behavior-performance map, just as animals use prior experience to
+  select compensatory gaits without self-diagnosis.
+the_trick: The algorithm decouples a high-dimensional controller parameter space from
+  a low-dimensional behavior space defined by the designer, using MAP-Elites to fill
+  a behavior-performance map in simulation once per robot design. After damage, M-BOA
+  seeds a Gaussian process with this map as prior knowledge and selects which behavior
+  to physically test by maximizing an acquisition function that balances exploration
+  of uncertain regions against exploitation of high-performance predictions, updating
+  after each trial until a satisfactory compensatory gait is found.
+counterfactual: Without the pre-computed behavior-performance map, the robot would
+  start with no structured knowledge of the behavior space, requiring hours of unconstrained
+  trial-and-error or human demonstrations to find compensatory behaviors, making real-time
+  damage recovery impractical for complex robots.
 enabling_conditions:
-- A low-dimensional behavior space (e.g., 6D duty factors) that meaningfully captures behavioral variation
-  and aligns with how damage affects performance
-- A pre-computed behavior-performance map generated via MAP-Elites over millions of simulated iterations,
-  performed once per robot design
-- Smooth performance variation across the behavior space so the Gaussian process kernel can interpolate
-  between tested and untested behaviors
-- A measurable performance signal (e.g., forward speed) available in real time from the physical robot
-  to update the model after each trial
+- A low-dimensional behavior space (e.g., 6D duty factors) that meaningfully captures
+  behavioral variation and aligns with how damage affects performance
+- A pre-computed behavior-performance map generated via MAP-Elites over millions of
+  simulated iterations, performed once per robot design
+- Smooth performance variation across the behavior space so the Gaussian process kernel
+  can interpolate between tested and untested behaviors
+- A measurable performance signal (e.g., forward speed) available in real time from
+  the physical robot to update the model after each trial
 problem_structure:
-  objects: A high-dimensional controller parameter vector (e.g., 36 parameters for a hexapod) mapping
-    to a low-dimensional behavior descriptor (e.g., 6D duty factors), a behavior-performance map storing
-    the best controller at each behavior-space grid point, and a Gaussian process model over the behavior
-    space parameterized by a kernel function and observed performance values.
-  unknown: A compensatory controller parameter vector (or equivalently a behavior-space point) whose physical
-    performance on the damaged robot exceeds a threshold, identified through a small number of physical
-    trials.
-  constraints: The behavior space is fixed and low-dimensional by designer choice; physical trials are
-    expensive and limited; the Gaussian process assumes smooth performance variation; the pre-computed
-    map carries low confidence since it was built in simulation, not on the physical robot.
-  objective: Minimize the number of physical trial-and-error iterations needed to find a compensatory
-    behavior whose measured performance exceeds 90% of the best performance predicted by the model.
-  regime: High-dimensional controller space (tens of parameters) projected onto a low-dimensional behavior
-    space (roughly 6 dimensions, ~13,000 grid points), with a small number of physical trials (typically
-    under 16) available for adaptation.
-  invariants: The behavior-performance map structure and grid resolution remain fixed across damage scenarios;
-    the Gaussian process kernel and acquisition function are unchanged; the robot's physical morphology
-    (number of joints, leg configuration) is constant, so only the mapping from controller parameters
-    to effective behavior shifts with damage.
+  objects: A high-dimensional controller parameter vector (e.g., 36 parameters for
+    a hexapod) mapping to a low-dimensional behavior descriptor (e.g., 6D duty factors),
+    a behavior-performance map storing the best controller at each behavior-space
+    grid point, and a Gaussian process model over the behavior space parameterized
+    by a kernel function and observed performance values.
+  unknown: A compensatory controller parameter vector (or equivalently a behavior-space
+    point) whose physical performance on the damaged robot exceeds a threshold, identified
+    through a small number of physical trials.
+  constraints: The behavior space is fixed and low-dimensional by designer choice;
+    physical trials are expensive and limited; the Gaussian process assumes smooth
+    performance variation; the pre-computed map carries low confidence since it was
+    built in simulation, not on the physical robot.
+  objective: Minimize the number of physical trial-and-error iterations needed to
+    find a compensatory behavior whose measured performance exceeds 90% of the best
+    performance predicted by the model.
+  regime: High-dimensional controller space (tens of parameters) projected onto a
+    low-dimensional behavior space (roughly 6 dimensions, ~13,000 grid points), with
+    a small number of physical trials (typically under 16) available for adaptation.
+  invariants: The behavior-performance map structure and grid resolution remain fixed
+    across damage scenarios; the Gaussian process kernel and acquisition function
+    are unchanged; the robot's physical morphology (number of joints, leg configuration)
+    is constant, so only the mapping from controller parameters to effective behavior
+    shifts with damage.
 failed_attempts:
 - approach: Self-diagnosing robots with pre-designed contingency plans
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Self-diagnosing robots require expensive sensors and cannot foresee every damage scenario,
-    leading to failures when diagnosis is wrong or no appropriate contingency plan exists for the specific
-    failure mode.
+  why_it_failed: Self-diagnosing robots require expensive sensors and cannot foresee
+    every damage scenario, leading to failures when diagnosis is wrong or no appropriate
+    contingency plan exists for the specific failure mode.
   span: s:005
 - approach: Constrained trial-and-error learning over a few tunable parameters
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Trial-and-error learning algorithms that constrain search to a few parameters take 5-10
-    minutes and cannot discover creative compensatory behaviors, while unconstrained algorithms suffer
-    from the curse of dimensionality and require several hours of computation.
+  why_it_failed: Trial-and-error learning algorithms that constrain search to a few
+    parameters take 5-10 minutes and cannot discover creative compensatory behaviors,
+    while unconstrained algorithms suffer from the curse of dimensionality and require
+    several hours of computation.
   span: s:006
 - approach: Learning algorithms starting with no prior knowledge of the behavior space
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Algorithms without a structured representation of possible behaviors and their expected
-    performance cannot intelligently select which behaviors to test, unlike animals who leverage previous
-    experience to validate or invalidate whole families of compensatory behaviors, making rapid adaptation
-    infeasible.
+  why_it_failed: Algorithms without a structured representation of possible behaviors
+    and their expected performance cannot intelligently select which behaviors to
+    test, unlike animals who leverage previous experience to validate or invalidate
+    whole families of compensatory behaviors, making rapid adaptation infeasible.
   span: s:007
 operator_interface:
   requires:
-  - A low-dimensional behavior space (dimension chosen by designer) that meaningfully parameterizes the
-    solution manifold
-  - A pre-computed behavior-performance map over that space, populated via simulation or prior trials
-  - A smoothness assumption on performance variation across the behavior space (kernel-based GP prior)
+  - A low-dimensional behavior space (dimension chosen by designer) that meaningfully
+    parameterizes the solution manifold
+  - A pre-computed behavior-performance map over that space, populated via simulation
+    or prior trials
+  - A smoothness assumption on performance variation across the behavior space (kernel-based
+    GP prior)
   - A scalar performance metric computable from a single trial execution
   produces:
-  - A compensatory solution found in O(10) physical trials from a map of O(10^4) simulated solutions
-  - Updated GP posterior (mean and variance) over the behavior space reflecting post-damage performance
-    landscape
+  - A compensatory solution found in O(10) physical trials from a map of O(10^4) simulated
+    solutions
+  - Updated GP posterior (mean and variance) over the behavior space reflecting post-damage
+    performance landscape
   conflicts_with:
-  - Performance landscapes with discontinuous cliffs or non-smooth structure that violate GP smoothness
-    assumptions
+  - Performance landscapes with discontinuous cliffs or non-smooth structure that
+    violate GP smoothness assumptions
   - Behavior spaces too low-dimensional to capture the compensatory solution manifold
-  - Damage modes that shift the entire performance landscape beyond the range encoded in the pre-computed
-    map
+  - Damage modes that shift the entire performance landscape beyond the range encoded
+    in the pre-computed map
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dimension_reducing_search_space_projection
-  abstract_form: 'A high-dimensional controller parameterization is re-represented into a low-dimensional
-    behavior space via a pre-computed quality-diversity map, then a Gaussian-process-guided Bayesian search
-    over that behavior space finds a compensatory solution in O(10) trials after an unforeseen perturbation,
-    without self-diagnosis or re-planning.
+  abstract_form: 'A high-dimensional controller parameterization is re-represented
+    into a low-dimensional behavior space via a pre-computed quality-diversity map,
+    then a Gaussian-process-guided Bayesian search over that behavior space finds
+    a compensatory solution in O(10) trials after an unforeseen perturbation, without
+    self-diagnosis or re-planning.
 
     '
-  before_state: 'A high-dimensional parameterized system operating under nominal conditions, with a pre-computed
-    map of best-performing configurations indexed by a low-dimensional behavior descriptor, but no knowledge
-    of how to respond to an unforeseen perturbation.
+  before_state: 'A high-dimensional parameterized system operating under nominal conditions,
+    with a pre-computed map of best-performing configurations indexed by a low-dimensional
+    behavior descriptor, but no knowledge of how to respond to an unforeseen perturbation.
 
     '
-  obstacle: 'The perturbation creates a novel high-dimensional search landscape; direct trial-and-error
-    in the full parameter space suffers from the curse of dimensionality, requiring hours of exploration,
-    while pre-programmed contingency plans cannot cover all unforeseen failure modes.
+  obstacle: 'The perturbation creates a novel high-dimensional search landscape; direct
+    trial-and-error in the full parameter space suffers from the curse of dimensionality,
+    requiring hours of exploration, while pre-programmed contingency plans cannot
+    cover all unforeseen failure modes.
 
     '
-  transformation: '(1) Re-represent the solution space from high-dimensional controller parameters to
-    a low-dimensional behavior space using MAP-Elites, storing the best controller at each behavior-space
-    cell. (2) On perturbation, initialize a GP prior from the stored map (low confidence). (3) Iteratively
-    select the next behavior to test by maximizing an acquisition function over the GP posterior, execute,
+  transformation: '(1) Re-represent the solution space from high-dimensional controller
+    parameters to a low-dimensional behavior space using MAP-Elites, storing the best
+    controller at each behavior-space cell. (2) On perturbation, initialize a GP prior
+    from the stored map (low confidence). (3) Iteratively select the next behavior
+    to test by maximizing an acquisition function over the GP posterior, execute,
     observe, and update the posterior, converging in O(10) trials.
 
     '
-  invariant_exploited: 'Smoothness of the performance landscape over the behavior space: nearby behaviors
-    yield correlated performance, enabling the GP kernel to interpolate from few observations and the
-    acquisition function to balance exploration and exploitation efficiently.
+  invariant_exploited: 'Smoothness of the performance landscape over the behavior
+    space: nearby behaviors yield correlated performance, enabling the GP kernel to
+    interpolate from few observations and the acquisition function to balance exploration
+    and exploitation efficiently.
 
     '
-  cost_paid: 'Offline cost of ~40 million simulation iterations (~2 weeks of multi-core compute) to build
-    the behavior-performance map per system design; online cost of O(10) physical trials (~1–2 minutes)
-    per perturbation event; dependence on a well-chosen low-dimensional behavior space.
+  cost_paid: 'Offline cost of ~40 million simulation iterations (~2 weeks of multi-core
+    compute) to build the behavior-performance map per system design; online cost
+    of O(10) physical trials (~1–2 minutes) per perturbation event; dependence on
+    a well-chosen low-dimensional behavior space.
 
     '
   preconditions:
-  - A designer-chosen low-dimensional behavior space that captures meaningful variation in the solution
-    manifold
-  - A pre-computed behavior-performance map (via simulation or prior experience) covering the behavior
-    space
-  - Smooth performance variation across the behavior space (justifying a GP kernel prior)
+  - A designer-chosen low-dimensional behavior space that captures meaningful variation
+    in the solution manifold
+  - A pre-computed behavior-performance map (via simulation or prior experience) covering
+    the behavior space
+  - Smooth performance variation across the behavior space (justifying a GP kernel
+    prior)
   - A scalar performance metric obtainable from a single trial
   failure_modes:
-  - The chosen behavior space does not align with how the perturbation affects performance, so the map
-    contains no useful compensatory region
-  - The perturbation creates a discontinuous performance cliff that violates GP smoothness assumptions,
-    causing the acquisition function to misguide search
-  - The behavior space is too low-dimensional to contain any viable compensatory solution, making the
-    problem infeasible within the map
+  - The chosen behavior space does not align with how the perturbation affects performance,
+    so the map contains no useful compensatory region
+  - The perturbation creates a discontinuous performance cliff that violates GP smoothness
+    assumptions, causing the acquisition function to misguide search
+  - The behavior space is too low-dimensional to contain any viable compensatory solution,
+    making the problem infeasible within the map
 sources:
 - id: ARXIV-1407.3501
   title: Robots that can adapt like animals
@@ -189,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

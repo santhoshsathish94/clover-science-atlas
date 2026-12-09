@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0905.2685
 kind: solved_problem
-title: Theoretical Study of Atomic Structure and Elastic Properties of Branched Silicon Nanowires
+title: Theoretical Study of Atomic Structure and Elastic Properties of Branched Silicon
+  Nanowires
 year: 2009
 streams:
 - materials
@@ -12,139 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4291ee82818cf9ad833771d2bf2f60a9a0eb468c831ae9cb50081abd11e11aff
-one_sentence_insight: Tersoff-potential BFGS relaxation on ~10,000-atom branched silicon nanowire clusters
-  reveals critical strain thresholds for bond reformation and yields effective Young's moduli scaling
-  inversely with branch length.
-the_trick: Replace ab initio quantum methods with the Tersoff empirical interatomic potential, which reduces
-  the computational cost enough to fully relax branched Si nanowire clusters up to 10,000 atoms under
-  mechanical load. Drive bending by pushing a frozen atomic plane fragment (200 Å²) toward the branches
-  in small discrete steps, performing full BFGS geometry optimization at each step to map strain energy
-  versus strain and extract critical deformation thresholds.
-counterfactual: Without the Tersoff potential, the ~10³–10⁴ atom system sizes of realistic branched junctions
-  would make full geometry optimization under strain intractable with first-principles methods. Without
-  the driven atomic-plane loading protocol, there would be no controlled, comparable way to extract quantitative
-  Young's modulus from bending simulations.
+one_sentence_insight: Tersoff-potential BFGS relaxation on ~10,000-atom branched silicon
+  nanowire clusters reveals critical strain thresholds for bond reformation and yields
+  effective Young's moduli scaling inversely with branch length.
+the_trick: Replace ab initio quantum methods with the Tersoff empirical interatomic
+  potential, which reduces the computational cost enough to fully relax branched Si
+  nanowire clusters up to 10,000 atoms under mechanical load. Drive bending by pushing
+  a frozen atomic plane fragment (200 Å²) toward the branches in small discrete steps,
+  performing full BFGS geometry optimization at each step to map strain energy versus
+  strain and extract critical deformation thresholds.
+counterfactual: Without the Tersoff potential, the ~10³–10⁴ atom system sizes of realistic
+  branched junctions would make full geometry optimization under strain intractable
+  with first-principles methods. Without the driven atomic-plane loading protocol,
+  there would be no controlled, comparable way to extract quantitative Young's modulus
+  from bending simulations.
 enabling_conditions:
-- Tersoff interatomic potential provides accurate Si-Si bonding at ~10,000-atom scale where ab initio
-  is prohibitive
+- Tersoff interatomic potential provides accurate Si-Si bonding at ~10,000-atom scale
+  where ab initio is prohibitive
 - BFGS quasi-Newton optimizer enables full geometry relaxation at each loading step
-- Frozen atomic plane fragment (200 Å²) provides a controlled, repeatable bending load
-- Two canonical junction geometries (fork-type [110]/[100] and bough-type [111]) capture the essential
-  structural diversity
-- Hydrogen passivation option allows systematic study of surface-termination effects on elasticity
+- Frozen atomic plane fragment (200 Å²) provides a controlled, repeatable bending
+  load
+- Two canonical junction geometries (fork-type [110]/[100] and bough-type [111]) capture
+  the essential structural diversity
+- Hydrogen passivation option allows systematic study of surface-termination effects
+  on elasticity
 problem_structure:
-  objects: Branched silicon nanowire clusters (fork-type and bough-type Y-junctions) built from perfect
-    diamond-cubic Si lattice, containing up to ~10,000 atoms, with optional hydrogen surface passivation.
-  unknown: Critical strain thresholds for bond reformation and new bond formation at junctions; effective
-    Young's modulus as a function of branch length, wire diameter, and surface passivation.
-  constraints: Crystal lattice orientations fixed by construction ([110] stem / [100] branches for fork;
-    [111] stem for bough). Wire fixed transversally during loading. Tersoff potential governs all interatomic
-    forces. System must remain charge-neutral Si cluster.
-  objective: Map strain energy E(ε) during bending to identify elastic regime, critical strain for bond
-    reformation, and extract Y_eff from quadratic curvature of E(ε).
-  regime: Nanoscale crystalline silicon (diameters ~17 Å, branch lengths ~25–110 Å) at finite temperature
-    zero (0 K relaxation), strains up to ε ≈ 0.87, system sizes 10³–10⁴ atoms.
-  invariants: Total atom count conserved during elastic deformation. Crystal lattice topology preserved
-    until critical strain thresholds are crossed. Surface passivation state (H-terminated or bare) is
-    fixed per simulation.
+  objects: Branched silicon nanowire clusters (fork-type and bough-type Y-junctions)
+    built from perfect diamond-cubic Si lattice, containing up to ~10,000 atoms, with
+    optional hydrogen surface passivation.
+  unknown: Critical strain thresholds for bond reformation and new bond formation
+    at junctions; effective Young's modulus as a function of branch length, wire diameter,
+    and surface passivation.
+  constraints: Crystal lattice orientations fixed by construction ([110] stem / [100]
+    branches for fork; [111] stem for bough). Wire fixed transversally during loading.
+    Tersoff potential governs all interatomic forces. System must remain charge-neutral
+    Si cluster.
+  objective: Map strain energy E(ε) during bending to identify elastic regime, critical
+    strain for bond reformation, and extract Y_eff from quadratic curvature of E(ε).
+  regime: Nanoscale crystalline silicon (diameters ~17 Å, branch lengths ~25–110 Å)
+    at finite temperature zero (0 K relaxation), strains up to ε ≈ 0.87, system sizes
+    10³–10⁴ atoms.
+  invariants: Total atom count conserved during elastic deformation. Crystal lattice
+    topology preserved until critical strain thresholds are crossed. Surface passivation
+    state (H-terminated or bare) is fixed per simulation.
 failed_attempts:
 - approach: Ab initio quantum chemistry methods applied to branched Si nanostructures
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Realistic branched nanowire models require ~10³–10⁴ atoms, and the computational cost
-    of first-principles methods scales prohibitively with system size, making full geometry optimization
-    under mechanical strain intractable.
+  why_it_failed: Realistic branched nanowire models require ~10³–10⁴ atoms, and the
+    computational cost of first-principles methods scales prohibitively with system
+    size, making full geometry optimization under mechanical strain intractable.
   span: s:007
 - approach: Menon et al. study of electronic properties of clathrate-like nanotrees
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This work addressed only electronic properties of hypothetical branched Si structures
-    and did not investigate elastic behavior, deformation mechanisms, or Young's modulus under mechanical
-    stress.
+  why_it_failed: This work addressed only electronic properties of hypothetical branched
+    Si structures and did not investigate elastic behavior, deformation mechanisms,
+    or Young's modulus under mechanical stress.
   span: s:006
 - approach: Avramov et al. study of electronic properties of Si-nanoflowers
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This work focused exclusively on electronic properties of branched Si nanostructures,
-    leaving the mechanical response, critical strain thresholds, and elastic moduli completely uncharacterized.
+  why_it_failed: This work focused exclusively on electronic properties of branched
+    Si nanostructures, leaving the mechanical response, critical strain thresholds,
+    and elastic moduli completely uncharacterized.
   span: s:007
 operator_interface:
   requires:
-  - A many-body system of 10^3–10^4 atoms whose interatomic energy landscape can be approximated by a
-    classical empirical pair/many-body potential
-  - A well-defined equilibrium geometry reachable by local quasi-Newton relaxation from a physically motivated
-    initial configuration
-  - A controlled external loading protocol (e.g., driven boundary plane) that imposes a scalar strain
-    parameter on the system
+  - A many-body system of 10^3–10^4 atoms whose interatomic energy landscape can be
+    approximated by a classical empirical pair/many-body potential
+  - A well-defined equilibrium geometry reachable by local quasi-Newton relaxation
+    from a physically motivated initial configuration
+  - A controlled external loading protocol (e.g., driven boundary plane) that imposes
+    a scalar strain parameter on the system
   produces:
-  - Scalar strain-energy curve E(ε) with identified elastic regime, critical strain thresholds, and post-critical
-    bond reorganization events
-  - Effective Young's modulus Y_eff as a function of geometric parameters (branch length, wire diameter,
-    surface termination)
-  - Qualitative and quantitative deformation mechanism classification (elastic bending vs. buckling vs.
-    bond reformation)
+  - Scalar strain-energy curve E(ε) with identified elastic regime, critical strain
+    thresholds, and post-critical bond reorganization events
+  - Effective Young's modulus Y_eff as a function of geometric parameters (branch
+    length, wire diameter, surface termination)
+  - Qualitative and quantitative deformation mechanism classification (elastic bending
+    vs. buckling vs. bond reformation)
   conflicts_with:
-  - Systems where electronic degrees of freedom (charge transfer, bond-order changes at quantum level)
-    dominate mechanical response and cannot be captured by empirical potentials
-  - Geometries whose crystallographic orientation is unknown or polymorphic, since the loading protocol
-    assumes specific lattice directions
-  - Ultra-small systems (<100 atoms) where ab initio methods are tractable and empirical potentials may
-    lack accuracy
+  - Systems where electronic degrees of freedom (charge transfer, bond-order changes
+    at quantum level) dominate mechanical response and cannot be captured by empirical
+    potentials
+  - Geometries whose crystallographic orientation is unknown or polymorphic, since
+    the loading protocol assumes specific lattice directions
+  - Ultra-small systems (<100 atoms) where ab initio methods are tractable and empirical
+    potentials may lack accuracy
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Minimize a parameterized many-body energy surface over atomic coordinates at each incremental
-    strain step using quasi-Newton optimization with an empirical interatomic potential, extracting mechanical
-    response (stiffness, critical thresholds, post-critical topology changes) from the strain-energy curvature.
+  abstract_form: 'Minimize a parameterized many-body energy surface over atomic coordinates
+    at each incremental strain step using quasi-Newton optimization with an empirical
+    interatomic potential, extracting mechanical response (stiffness, critical thresholds,
+    post-critical topology changes) from the strain-energy curvature.
 
     '
-  before_state: 'A many-body system of ~10^3–10^4 interacting units at an equilibrium geometry, with no
-    characterized mechanical response under external loading; the energy landscape is defined by an empirical
-    potential but has not been explored along a controlled deformation path.
+  before_state: 'A many-body system of ~10^3–10^4 interacting units at an equilibrium
+    geometry, with no characterized mechanical response under external loading; the
+    energy landscape is defined by an empirical potential but has not been explored
+    along a controlled deformation path.
 
     '
-  obstacle: 'First-principles quantum methods are computationally prohibitive at the required system size
-    (10^3–10^4 atoms), leaving the elastic behavior and critical deformation thresholds of the system
-    entirely uncharacterized despite experimental synthesis of the structure.
+  obstacle: 'First-principles quantum methods are computationally prohibitive at the
+    required system size (10^3–10^4 atoms), leaving the elastic behavior and critical
+    deformation thresholds of the system entirely uncharacterized despite experimental
+    synthesis of the structure.
 
     '
-  transformation: 'Apply a classical empirical many-body potential to define a tractable energy surface;
-    drive a frozen boundary fragment to impose incremental strain; at each strain step, fully relax all
-    internal degrees of freedom via BFGS quasi-Newton minimization; extract the strain-energy curve E(ε)
-    and its curvature to obtain effective stiffness and identify critical strain thresholds where bond
-    reorganization occurs.
+  transformation: 'Apply a classical empirical many-body potential to define a tractable
+    energy surface; drive a frozen boundary fragment to impose incremental strain;
+    at each strain step, fully relax all internal degrees of freedom via BFGS quasi-Newton
+    minimization; extract the strain-energy curve E(ε) and its curvature to obtain
+    effective stiffness and identify critical strain thresholds where bond reorganization
+    occurs.
 
     '
-  invariant_exploited: 'The quadratic scaling of strain energy in the elastic regime (E ∝ ε²) is the hallmark
-    of harmonic response around a local energy minimum; the BFGS optimizer exploits local smoothness of
-    the empirical potential energy surface to converge without Hessian computation, and the frozen-boundary
-    protocol enforces a well-defined strain parameter that decouples loading from relaxation.
+  invariant_exploited: 'The quadratic scaling of strain energy in the elastic regime
+    (E ∝ ε²) is the hallmark of harmonic response around a local energy minimum; the
+    BFGS optimizer exploits local smoothness of the empirical potential energy surface
+    to converge without Hessian computation, and the frozen-boundary protocol enforces
+    a well-defined strain parameter that decouples loading from relaxation.
 
     '
-  cost_paid: 'Replaces quantum-mechanical accuracy with classical empirical potential accuracy (no electronic
-    degrees of freedom, approximate bond-breaking/reformation); requires ~10^3–10^4 atom cluster construction
-    with assumed crystallographic orientations; each strain step requires full BFGS relaxation, making
-    the total cost O(N_steps × N_atoms × iterations_per_step).
+  cost_paid: 'Replaces quantum-mechanical accuracy with classical empirical potential
+    accuracy (no electronic degrees of freedom, approximate bond-breaking/reformation);
+    requires ~10^3–10^4 atom cluster construction with assumed crystallographic orientations;
+    each strain step requires full BFGS relaxation, making the total cost O(N_steps
+    × N_atoms × iterations_per_step).
 
     '
   preconditions:
-  - The system's interatomic interactions are dominated by short-range covalent bonding that an empirical
-    many-body potential can approximate
-  - A physically motivated initial geometry exists (e.g., perfect crystal lattice with known orientation)
-  - The deformation path can be parameterized by a single scalar strain variable with a well-defined loading
-    boundary
-  - System size exceeds the reach of ab initio methods but remains tractable for classical potentials
-    (10^2–10^5 atoms)
+  - The system's interatomic interactions are dominated by short-range covalent bonding
+    that an empirical many-body potential can approximate
+  - A physically motivated initial geometry exists (e.g., perfect crystal lattice
+    with known orientation)
+  - The deformation path can be parameterized by a single scalar strain variable with
+    a well-defined loading boundary
+  - System size exceeds the reach of ab initio methods but remains tractable for classical
+    potentials (10^2–10^5 atoms)
   failure_modes:
-  - Empirical potential does not capture bond-breaking or electronic reorganization accurately at critical
-    strain thresholds, yielding qualitatively wrong post-critical behavior
-  - Assumed crystallographic orientation is incorrect or polymorphic, leading to wrong deformation mechanism
-  - Surface termination (passivated vs. unpassivated) qualitatively changes the deformation pathway, so
-    results are termination-dependent and not transferable without re-simulation
-  - At very large branch lengths, the effective stiffness approaches zero and numerical noise in BFGS
-    relaxation dominates the strain-energy curvature extraction
+  - Empirical potential does not capture bond-breaking or electronic reorganization
+    accurately at critical strain thresholds, yielding qualitatively wrong post-critical
+    behavior
+  - Assumed crystallographic orientation is incorrect or polymorphic, leading to wrong
+    deformation mechanism
+  - Surface termination (passivated vs. unpassivated) qualitatively changes the deformation
+    pathway, so results are termination-dependent and not transferable without re-simulation
+  - At very large branch lengths, the effective stiffness approaches zero and numerical
+    noise in BFGS relaxation dominates the strain-energy curvature extraction
 sources:
 - id: ARXIV-0905.2685
-  title: Theoretical Study of Atomic Structure and Elastic Properties of Branched Silicon Nanowires
+  title: Theoretical Study of Atomic Structure and Elastic Properties of Branched
+    Silicon Nanowires
   url: https://arxiv.org/abs/0905.2685
 solves:
 - P-theoretical-study-of-atomic-structure-and-elastic-proper
@@ -189,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

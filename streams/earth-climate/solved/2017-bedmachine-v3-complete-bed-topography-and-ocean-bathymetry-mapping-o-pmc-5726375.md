@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5726375
 kind: solved_problem
-title: 'BedMachine v3: Complete Bed Topography and Ocean Bathymetry Mapping of Greenland From Multibeam
-  Echo Sounding Combined With Mass Conservation'
+title: 'BedMachine v3: Complete Bed Topography and Ocean Bathymetry Mapping of Greenland
+  From Multibeam Echo Sounding Combined With Mass Conservation'
 year: 2017
 streams:
 - earth-climate
@@ -13,152 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a19e7832ed7a27d4fb35ed4323a087d6390154f85e4d39f15ecc5ec38ca93d1e
-one_sentence_insight: Adding multibeam bathymetry as a boundary constraint in a mass conservation inversion
-  produces seamless 150 m bed topography of Greenland, revealing 2–4× more marine-based glaciers and raising
-  sea level rise potential to 7.42 m.
-the_trick: The key mechanism is injecting real multibeam echo sounding bathymetry directly into the mass
-  conservation cost function as a boundary condition at glacier calving fronts, forcing the modeled ice
-  thickness to match the terminus geometry derived from surface elevation minus seafloor depth. This anchors
-  the inversion precisely where radar cannot penetrate—crevasse-cluttered, warm-ice, deep-valley termini—propagating
-  accurate bed depths upstream into regions with no radar coverage. The constraint exploits the simple
-  identity H_front = surface_elevation − bathymetry, turning an otherwise unconstrained boundary into
-  a hard data point.
-counterfactual: Without bathymetry constraints at calving fronts, the mass conservation inversion remains
-  poorly constrained near glacier termini where radar cannot reach, leaving 30–100% of marine-terminating
-  glaciers' exposure to warm Atlantic Water unknown. The inversion drifts freely at exactly the locations
-  that control grounding line stability and retreat risk.
+one_sentence_insight: Adding multibeam bathymetry as a boundary constraint in a mass
+  conservation inversion produces seamless 150 m bed topography of Greenland, revealing
+  2–4× more marine-based glaciers and raising sea level rise potential to 7.42 m.
+the_trick: The key mechanism is injecting real multibeam echo sounding bathymetry
+  directly into the mass conservation cost function as a boundary condition at glacier
+  calving fronts, forcing the modeled ice thickness to match the terminus geometry
+  derived from surface elevation minus seafloor depth. This anchors the inversion
+  precisely where radar cannot penetrate—crevasse-cluttered, warm-ice, deep-valley
+  termini—propagating accurate bed depths upstream into regions with no radar coverage.
+  The constraint exploits the simple identity H_front = surface_elevation − bathymetry,
+  turning an otherwise unconstrained boundary into a hard data point.
+counterfactual: Without bathymetry constraints at calving fronts, the mass conservation
+  inversion remains poorly constrained near glacier termini where radar cannot reach,
+  leaving 30–100% of marine-terminating glaciers' exposure to warm Atlantic Water
+  unknown. The inversion drifts freely at exactly the locations that control grounding
+  line stability and retreat risk.
 enabling_conditions:
-- Newly collected multibeam echo sounding bathymetry from 30 sources including NASA OMG mission covering
-  west and southeast Greenland fjords
-- Dense radar ice thickness compilations (>580,000 km flight tracks from CReSIS/Operation IceBridge and
-  five other surveys) providing interior constraints
-- High-resolution 150 m satellite velocity vectors (2008–2009) enabling mass conservation inversion in
-  fast-flowing coastal regions
-- RACMO 2.3 surface mass balance and altimetry-derived thickening/thinning rates supplying the remaining
-  mass conservation terms
-- Simple geometric identity (H_front = surface_elev − bathymetry) converting ocean depth into an ice thickness
-  boundary condition
+- Newly collected multibeam echo sounding bathymetry from 30 sources including NASA
+  OMG mission covering west and southeast Greenland fjords
+- Dense radar ice thickness compilations (>580,000 km flight tracks from CReSIS/Operation
+  IceBridge and five other surveys) providing interior constraints
+- High-resolution 150 m satellite velocity vectors (2008–2009) enabling mass conservation
+  inversion in fast-flowing coastal regions
+- RACMO 2.3 surface mass balance and altimetry-derived thickening/thinning rates supplying
+  the remaining mass conservation terms
+- Simple geometric identity (H_front = surface_elev − bathymetry) converting ocean
+  depth into an ice thickness boundary condition
 problem_structure:
-  objects: A 2D/3D scalar field of ice thickness H(x,y) over Greenland's bed and fjord floor, constrained
-    by sparse point measurements (radar flight lines), boundary observations (multibeam bathymetry at
-    calving fronts), and physical laws (mass conservation linking thickness, velocity, accumulation, and
-    elevation change).
-  unknown: The complete bed topography and ocean bathymetry map at 150 m horizontal resolution, i.e.,
-    the subglacial and submarine elevation field B(x,y) = S(x,y) − H(x,y) everywhere around Greenland's
-    margins.
-  constraints: Ice thickness must satisfy the mass conservation equation ∂H/∂t = accumulation − divergence
-    of flux (where flux depends on H, velocity, and slope). Radar thickness observations are available
-    only along flight lines. Bathymetry observations exist only in surveyed fjords. The ice/ocean interface
-    must be seamless. Surface elevation is known from satellite DEMs.
-  objective: Minimize a cost function combining misfit to observed radar thickness along flight lines,
-    misfit to bathymetry-constrained terminus thickness at calving fronts, and a regularization penalty,
-    then interpolate to fill gaps.
-  regime: Continental-scale (~1.7 million km²) with 150 m grid resolution, combining sparse point data
-    (radar lines, bathymetry casts) with dense areal data (satellite velocity, DEM, mass balance) in a
-    regime where direct observation covers less than 10% of the domain.
-  invariants: Total ice volume (integrated thickness) is conserved under mass conservation. The bed elevation
-    is continuous across the grounding line. Mass conservation must hold along flow paths connecting interior
-    radar lines to terminus boundaries.
+  objects: A 2D/3D scalar field of ice thickness H(x,y) over Greenland's bed and fjord
+    floor, constrained by sparse point measurements (radar flight lines), boundary
+    observations (multibeam bathymetry at calving fronts), and physical laws (mass
+    conservation linking thickness, velocity, accumulation, and elevation change).
+  unknown: The complete bed topography and ocean bathymetry map at 150 m horizontal
+    resolution, i.e., the subglacial and submarine elevation field B(x,y) = S(x,y)
+    − H(x,y) everywhere around Greenland's margins.
+  constraints: Ice thickness must satisfy the mass conservation equation ∂H/∂t = accumulation
+    − divergence of flux (where flux depends on H, velocity, and slope). Radar thickness
+    observations are available only along flight lines. Bathymetry observations exist
+    only in surveyed fjords. The ice/ocean interface must be seamless. Surface elevation
+    is known from satellite DEMs.
+  objective: Minimize a cost function combining misfit to observed radar thickness
+    along flight lines, misfit to bathymetry-constrained terminus thickness at calving
+    fronts, and a regularization penalty, then interpolate to fill gaps.
+  regime: Continental-scale (~1.7 million km²) with 150 m grid resolution, combining
+    sparse point data (radar lines, bathymetry casts) with dense areal data (satellite
+    velocity, DEM, mass balance) in a regime where direct observation covers less
+    than 10% of the domain.
+  invariants: Total ice volume (integrated thickness) is conserved under mass conservation.
+    The bed elevation is continuous across the grounding line. Mass conservation must
+    hold along flow paths connecting interior radar lines to terminus boundaries.
 failed_attempts:
-- approach: Kriging-only interpolation of radar ice thickness (Bamber et al. 2013) with IBCAO v3 for ocean
-    bathymetry
+- approach: Kriging-only interpolation of radar ice thickness (Bamber et al. 2013)
+    with IBCAO v3 for ocean bathymetry
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Kriging relies entirely on radar flight lines as point measurements, but no radar-derived
-    ice thickness measurement was available within 50 km of many glacier termini due to crevasse clutter,
-    warm ice preventing signal penetration, and sidewall reflectors in deep valleys, leaving the most
-    critical ocean-ice interaction zones completely unconstrained.
+  why_it_failed: Kriging relies entirely on radar flight lines as point measurements,
+    but no radar-derived ice thickness measurement was available within 50 km of many
+    glacier termini due to crevasse clutter, warm ice preventing signal penetration,
+    and sidewall reflectors in deep valleys, leaving the most critical ocean-ice interaction
+    zones completely unconstrained.
   span: s:007
-- approach: Mass conservation inversion without bathymetry boundary constraints (BedMachine v2)
+- approach: Mass conservation inversion without bathymetry boundary constraints (BedMachine
+    v2)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The mass conservation inversion's accuracy degrades along flow away from radar lines,
-    and without bathymetry data at calving fronts the inversion was poorly constrained in exactly the
-    regions that matter most for ocean-ice interaction, making terminus bed depths non-identifiable from
-    interior radar data alone.
+  why_it_failed: The mass conservation inversion's accuracy degrades along flow away
+    from radar lines, and without bathymetry data at calving fronts the inversion
+    was poorly constrained in exactly the regions that matter most for ocean-ice interaction,
+    making terminus bed depths non-identifiable from interior radar data alone.
   span: s:013
-- approach: RTopo-2 using BedMachine v2 mass conservation for grounded ice but IBCAO for ocean bathymetry
+- approach: RTopo-2 using BedMachine v2 mass conservation for grounded ice but IBCAO
+    for ocean bathymetry
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: RTopo-2 inherited the unconstrained terminus problem from BedMachine v2 for grounded
-    ice and relied on the coarse IBCAO global bathymetry grid for ocean regions, providing no fjord-scale
-    bathymetry constraints at calving fronts where warm Atlantic Water penetration determines glacier
-    stability.
+  why_it_failed: RTopo-2 inherited the unconstrained terminus problem from BedMachine
+    v2 for grounded ice and relied on the coarse IBCAO global bathymetry grid for
+    ocean regions, providing no fjord-scale bathymetry constraints at calving fronts
+    where warm Atlantic Water penetration determines glacier stability.
   span: s:021
 operator_interface:
   requires:
   - A sparse set of direct observations along known flight/measurement lines
-  - A physical conservation law (mass, momentum, etc.) that relates the unobserved interior to boundary
-    conditions
-  - At least one independent boundary measurement type (e.g., bathymetry) that constrains the field where
-    direct observations are absent
-  - A secondary interpolation method (kriging, spline) for regions too far from any constraint
+  - A physical conservation law (mass, momentum, etc.) that relates the unobserved
+    interior to boundary conditions
+  - At least one independent boundary measurement type (e.g., bathymetry) that constrains
+    the field where direct observations are absent
+  - A secondary interpolation method (kriging, spline) for regions too far from any
+    constraint
   produces:
-  - A seamless, gap-free field estimate at uniform resolution spanning observed and unobserved regions
+  - A seamless, gap-free field estimate at uniform resolution spanning observed and
+    unobserved regions
   - Quantified uncertainty bounds derived from residual misfit between model and observations
-  - Boundary-anchored interior estimates whose accuracy degrades with distance from nearest constraint
+  - Boundary-anchored interior estimates whose accuracy degrades with distance from
+    nearest constraint
   conflicts_with:
-  - Regions where both direct observations and boundary constraints are simultaneously absent (interior
-    remains unconstrained)
-  - Regions where the physical conservation law is violated by unmodeled processes (e.g., basal sliding
-    regime shifts)
+  - Regions where both direct observations and boundary constraints are simultaneously
+    absent (interior remains unconstrained)
+  - Regions where the physical conservation law is violated by unmodeled processes
+    (e.g., basal sliding regime shifts)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A variational cost function minimizes misfit between a physics-constrained model field
-    and sparse direct observations, augmented by a boundary-constraint penalty term that anchors the solution
-    at locations where direct observations are structurally impossible but an independent measurement
-    type provides a proxy constraint.
+  abstract_form: 'A variational cost function minimizes misfit between a physics-constrained
+    model field and sparse direct observations, augmented by a boundary-constraint
+    penalty term that anchors the solution at locations where direct observations
+    are structurally impossible but an independent measurement type provides a proxy
+    constraint.
 
     '
-  before_state: 'A spatial field governed by a known conservation law, with sparse direct observations
-    along measurement lines and a structural data gap at boundaries where the direct measurement modality
-    cannot penetrate (due to clutter, attenuation, or geometric obstruction).
+  before_state: 'A spatial field governed by a known conservation law, with sparse
+    direct observations along measurement lines and a structural data gap at boundaries
+    where the direct measurement modality cannot penetrate (due to clutter, attenuation,
+    or geometric obstruction).
 
     '
-  obstacle: 'The direct measurement modality is physically blocked at the domain boundary (e.g., surface
-    crevasses scatter radar, warm ice attenuates signal, sidewall geometry confuses interpretation), leaving
-    the conservation-law inversion underdetermined precisely at the boundary where it most strongly constrains
-    the interior.
+  obstacle: 'The direct measurement modality is physically blocked at the domain boundary
+    (e.g., surface crevasses scatter radar, warm ice attenuates signal, sidewall geometry
+    confuses interpretation), leaving the conservation-law inversion underdetermined
+    precisely at the boundary where it most strongly constrains the interior.
 
     '
-  transformation: 'Augment the standard variational cost function J = ||H_model − H_obs||² + λ·regularization
-    with an additional penalty term λ_b·||H_model − H_boundary||² evaluated at the structurally unobservable
-    boundary, where H_boundary is derived from an independent measurement modality (e.g., bathymetry subtracted
-    from surface elevation). The combined cost function is then minimized over the full domain, propagating
-    boundary information upstream into the data-gap region.
+  transformation: 'Augment the standard variational cost function J = ||H_model −
+    H_obs||² + λ·regularization with an additional penalty term λ_b·||H_model − H_boundary||²
+    evaluated at the structurally unobservable boundary, where H_boundary is derived
+    from an independent measurement modality (e.g., bathymetry subtracted from surface
+    elevation). The combined cost function is then minimized over the full domain,
+    propagating boundary information upstream into the data-gap region.
 
     '
-  invariant_exploited: 'Mass (or equivalent scalar) conservation provides a deterministic relationship
-    between the field at the boundary and the field throughout the interior along flow paths; the boundary
-    value therefore carries non-redundant information about the entire upstream domain.
+  invariant_exploited: 'Mass (or equivalent scalar) conservation provides a deterministic
+    relationship between the field at the boundary and the field throughout the interior
+    along flow paths; the boundary value therefore carries non-redundant information
+    about the entire upstream domain.
 
     '
-  cost_paid: 'Requires an independent second measurement modality at the boundary (e.g., multibeam bathymetry)
-    that is itself spatially sparse; regions lacking both modalities remain unconstrained. The regularization
-    weight λ_b must be tuned, and the method degrades gracefully (not catastrophically) when boundary
-    data are absent, reverting to the unconstrained inversion.
+  cost_paid: 'Requires an independent second measurement modality at the boundary
+    (e.g., multibeam bathymetry) that is itself spatially sparse; regions lacking
+    both modalities remain unconstrained. The regularization weight λ_b must be tuned,
+    and the method degrades gracefully (not catastrophically) when boundary data are
+    absent, reverting to the unconstrained inversion.
 
     '
   preconditions:
-  - A conservation law (mass, momentum, charge) that deterministically relates boundary values to interior
-    values along known transport pathways
-  - At least one independent, spatially sparse measurement modality available at the structurally unobservable
-    boundary
-  - Direct observations (of any quality) available in the interior to anchor the conservation-law inversion
-    away from the boundary
-  - A secondary interpolation scheme (kriging, spline, natural neighbor) to fill regions beyond the reach
-    of both direct and boundary constraints
+  - A conservation law (mass, momentum, charge) that deterministically relates boundary
+    values to interior values along known transport pathways
+  - At least one independent, spatially sparse measurement modality available at the
+    structurally unobservable boundary
+  - Direct observations (of any quality) available in the interior to anchor the conservation-law
+    inversion away from the boundary
+  - A secondary interpolation scheme (kriging, spline, natural neighbor) to fill regions
+    beyond the reach of both direct and boundary constraints
   failure_modes:
-  - Both direct observations and boundary measurements are simultaneously absent in a region, leaving
-    the conservation-law inversion unconstrained and the field purely interpolated
-  - The conservation law is locally violated by unmodeled physics (e.g., sudden basal lubrication, geothermal
-    melt), causing the boundary constraint to propagate incorrect interior values
-  - The independent boundary measurement modality has systematic bias (e.g., acoustic shadow in bathymetry),
-    which is amplified by the penalty term into the interior solution
+  - Both direct observations and boundary measurements are simultaneously absent in
+    a region, leaving the conservation-law inversion unconstrained and the field purely
+    interpolated
+  - The conservation law is locally violated by unmodeled physics (e.g., sudden basal
+    lubrication, geothermal melt), causing the boundary constraint to propagate incorrect
+    interior values
+  - The independent boundary measurement modality has systematic bias (e.g., acoustic
+    shadow in bathymetry), which is amplified by the penalty term into the interior
+    solution
 sources:
 - id: PMC-5726375
-  title: 'BedMachine v3: Complete Bed Topography and Ocean Bathymetry Mapping of Greenland From Multibeam
-    Echo Sounding Combined With Mass Conservation'
+  title: 'BedMachine v3: Complete Bed Topography and Ocean Bathymetry Mapping of Greenland
+    From Multibeam Echo Sounding Combined With Mass Conservation'
   url: https://doi.org/10.1002/2017gl074954
 solves:
 - P-bedmachine-v3-complete-bed-topography-and-ocean-bathymet
@@ -203,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

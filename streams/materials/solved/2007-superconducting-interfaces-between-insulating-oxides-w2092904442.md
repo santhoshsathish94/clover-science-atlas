@@ -12,137 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 805b0aea72d4216525a4d02453cf9ef3f8077feb9ed041b13698ee22f97af39f
-one_sentence_insight: A two-dimensional superconductor emerges at the interface between two insulating
-  oxides, LaAlO₃ and SrTiO₃, without any bulk doping.
-the_trick: Grow a thin LaAlO₃ film (8–15 unit cells) on a SrTiO₃ substrate by pulsed laser deposition,
-  then pattern bridge structures without ever exposing the delicate interface to chemicals or ambient
-  air. Measure a sharp superconducting transition at 30 mK with resistance dropping at least four orders
-  of magnitude below the normal-state value, and use HAADF STEM and EELS to confirm the conducting layer
-  is genuinely interfacial rather than a doped SrTiO₃₋ₓ sheet.
-counterfactual: If the conducting layer were merely oxygen-deficient SrTiO₃₋ₓ, a sheet carrier density
-  exceeding 5 × 10¹⁴/cm² would be required, but the measured densities are only 1.5–4 × 10¹³/cm², ruling
-  out that explanation. Without chemical-free fabrication, exposure would degrade the electron gas and
-  make device patterning impossible.
+one_sentence_insight: A two-dimensional superconductor emerges at the interface between
+  two insulating oxides, LaAlO₃ and SrTiO₃, without any bulk doping.
+the_trick: Grow a thin LaAlO₃ film (8–15 unit cells) on a SrTiO₃ substrate by pulsed
+  laser deposition, then pattern bridge structures without ever exposing the delicate
+  interface to chemicals or ambient air. Measure a sharp superconducting transition
+  at 30 mK with resistance dropping at least four orders of magnitude below the normal-state
+  value, and use HAADF STEM and EELS to confirm the conducting layer is genuinely
+  interfacial rather than a doped SrTiO₃₋ₓ sheet.
+counterfactual: If the conducting layer were merely oxygen-deficient SrTiO₃₋ₓ, a sheet
+  carrier density exceeding 5 × 10¹⁴/cm² would be required, but the measured densities
+  are only 1.5–4 × 10¹³/cm², ruling out that explanation. Without chemical-free fabrication,
+  exposure would degrade the electron gas and make device patterning impossible.
 enabling_conditions:
-- Pulsed laser deposition producing atomically sharp, coherent LaAlO₃/SrTiO₃ interfaces with no interdiffusion
+- Pulsed laser deposition producing atomically sharp, coherent LaAlO₃/SrTiO₃ interfaces
+  with no interdiffusion
 - Chemical-free ion-milling fabrication that preserves the delicate 2D electron gas
 - Minimum LaAlO₃ film thickness of 8 unit cells to trigger electronic reconstruction
-- Dark-storage protocol (≥20 hours) to eliminate photoconduction artifacts before transport measurements
+- Dark-storage protocol (≥20 hours) to eliminate photoconduction artifacts before
+  transport measurements
 - HAADF STEM and EELS at sub-nanometer resolution to characterize interface chemistry
 problem_structure:
-  objects: A heterostructure consisting of a crystalline SrTiO₃ substrate and a thin-film LaAlO₃ overlayer
-    of controlled unit-cell thickness, forming a 2D electron gas confined at their interface.
-  unknown: Whether the interface electron gas hosts superconductivity, and whether the conducting layer
-    is intrinsically interfacial or extrinsically due to oxygen vacancies in SrTiO₃.
-  constraints: The interface must remain chemically pristine (no exposure to solvents or ambient). Film
-    thickness must exceed a critical value (~4 unit cells) to trigger conductivity. Carrier density is
-    bounded by Poisson's equation with field-dependent SrTiO₃ susceptibility to a sheet thickness ≲10
-    nm.
-  objective: Demonstrate a superconducting transition at the LaAlO₃/SrTiO₃ interface and identify the
-    microscopic origin of the conducting electron gas.
-  regime: Two-dimensional, ultra-low temperature (30 mK–300 K), dilute carrier densities (10¹³–10¹⁴/cm²),
-    nanometer-scale confinement at an oxide heterointerface.
-  invariants: Epitaxial coherence and commensurability of the interface are preserved during fabrication.
-    The sheet carrier density and mobility measured by Hall effect remain stable after dark storage. The
-    superconducting transition temperature and BKT behavior are reproducible across independent measurement
-    protocols.
+  objects: A heterostructure consisting of a crystalline SrTiO₃ substrate and a thin-film
+    LaAlO₃ overlayer of controlled unit-cell thickness, forming a 2D electron gas
+    confined at their interface.
+  unknown: Whether the interface electron gas hosts superconductivity, and whether
+    the conducting layer is intrinsically interfacial or extrinsically due to oxygen
+    vacancies in SrTiO₃.
+  constraints: The interface must remain chemically pristine (no exposure to solvents
+    or ambient). Film thickness must exceed a critical value (~4 unit cells) to trigger
+    conductivity. Carrier density is bounded by Poisson's equation with field-dependent
+    SrTiO₃ susceptibility to a sheet thickness ≲10 nm.
+  objective: Demonstrate a superconducting transition at the LaAlO₃/SrTiO₃ interface
+    and identify the microscopic origin of the conducting electron gas.
+  regime: Two-dimensional, ultra-low temperature (30 mK–300 K), dilute carrier densities
+    (10¹³–10¹⁴/cm²), nanometer-scale confinement at an oxide heterointerface.
+  invariants: Epitaxial coherence and commensurability of the interface are preserved
+    during fabrication. The sheet carrier density and mobility measured by Hall effect
+    remain stable after dark storage. The superconducting transition temperature and
+    BKT behavior are reproducible across independent measurement protocols.
 failed_attempts:
-- approach: Attributing conductivity solely to oxygen vacancies in SrTiO₃ (extrinsic doping model)
+- approach: Attributing conductivity solely to oxygen vacancies in SrTiO₃ (extrinsic
+    doping model)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The measured carrier densities (1.5–4 × 10¹³/cm²) were far below the > 5 × 10¹⁴/cm² required
-    for a doped SrTiO₃₋ₓ explanation, and EELS showed Ti³⁺ concentration fell below detection limit by
-    6 nm from the interface, ruling out bulk oxygen vacancies as the dominant mechanism.
+  why_it_failed: The measured carrier densities (1.5–4 × 10¹³/cm²) were far below
+    the > 5 × 10¹⁴/cm² required for a doped SrTiO₃₋ₓ explanation, and EELS showed
+    Ti³⁺ concentration fell below detection limit by 6 nm from the interface, ruling
+    out bulk oxygen vacancies as the dominant mechanism.
   span: s:007
 - approach: Conventional chemical or environmental device fabrication on the interface
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Exposure of the delicate electron gas to chemicals or ambient environment degraded the
-    interface, destroying the conducting state and making it impossible to pattern transport devices without
-    specialized chemical-free techniques.
+  why_it_failed: Exposure of the delicate electron gas to chemicals or ambient environment
+    degraded the interface, destroying the conducting state and making it impossible
+    to pattern transport devices without specialized chemical-free techniques.
   span: s:004
-- approach: Assuming superconductivity could exist in a 2D electron gas confined between two band insulators
+- approach: Assuming superconductivity could exist in a 2D electron gas confined between
+    two band insulators
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior to this work it was unclear whether superconductivity could even exist in such
-    a dilute 2D electron gas, and no theoretical or experimental framework guaranteed that pairing interactions
-    would survive the extreme confinement and low carrier density at an oxide heterointerface.
+  why_it_failed: Prior to this work it was unclear whether superconductivity could
+    even exist in such a dilute 2D electron gas, and no theoretical or experimental
+    framework guaranteed that pairing interactions would survive the extreme confinement
+    and low carrier density at an oxide heterointerface.
   span: s:002
 operator_interface:
   requires:
-  - Two insulating bulk phases whose interface hosts a polar or charge discontinuity generating a confined
-    2D carrier gas above a critical film thickness
+  - Two insulating bulk phases whose interface hosts a polar or charge discontinuity
+    generating a confined 2D carrier gas above a critical film thickness
   - Epitaxial, coherent, commensurate growth with no interdiffusion at the heterojunction
-  - Chemical-free fabrication pathway (e.g., ion milling) that preserves the delicate 2D electron gas
-    without environmental or solvent exposure
-  - Sub-nanometer spatial-resolution spectroscopic probes (STEM/EELS) to verify interface sharpness and
-    exclude bulk defect explanations
+  - Chemical-free fabrication pathway (e.g., ion milling) that preserves the delicate
+    2D electron gas without environmental or solvent exposure
+  - Sub-nanometer spatial-resolution spectroscopic probes (STEM/EELS) to verify interface
+    sharpness and exclude bulk defect explanations
   produces:
-  - A genuinely 2D superconducting electron gas confined to a ≲10 nm interfacial sheet between two insulators,
-    with BKT-type transition behavior and resistance dropping ≥4 orders of magnitude
-  - Quantitative exclusion of competing bulk-defect (oxygen-vacancy) explanations via carrier-density
-    upper-bound modeling and depth-resolved spectroscopy
+  - A genuinely 2D superconducting electron gas confined to a ≲10 nm interfacial sheet
+    between two insulators, with BKT-type transition behavior and resistance dropping
+    ≥4 orders of magnitude
+  - Quantitative exclusion of competing bulk-defect (oxygen-vacancy) explanations
+    via carrier-density upper-bound modeling and depth-resolved spectroscopy
   conflicts_with:
-  - Film thickness below the critical threshold (e.g., ≤2 unit cells) where the polar discontinuity is
-    insufficient to trigger electronic reconstruction and the interface remains insulating
-  - Any fabrication step that exposes the interface to chemicals, ambient atmosphere, or light, degrading
-    the 2D electron gas
-  - Systems where the superconducting T_c falls within the range of competing bulk-defect phases, leaving
-    the interfacial origin experimentally ambiguous
+  - Film thickness below the critical threshold (e.g., ≤2 unit cells) where the polar
+    discontinuity is insufficient to trigger electronic reconstruction and the interface
+    remains insulating
+  - Any fabrication step that exposes the interface to chemicals, ambient atmosphere,
+    or light, degrading the 2D electron gas
+  - Systems where the superconducting T_c falls within the range of competing bulk-defect
+    phases, leaving the interfacial origin experimentally ambiguous
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A polar discontinuity at the boundary of two insulating bulk phases confines mobile
-    charge carriers into a quasi-two-dimensional sheet of thickness ≲10 nm, enabling a phase transition
-    (superconductivity) that is forbidden in the bulk insulators.
+  abstract_form: 'A polar discontinuity at the boundary of two insulating bulk phases
+    confines mobile charge carriers into a quasi-two-dimensional sheet of thickness
+    ≲10 nm, enabling a phase transition (superconductivity) that is forbidden in the
+    bulk insulators.
 
     '
-  before_state: 'Two semi-infinite insulating bulk phases in epitaxial contact, with no mobile carriers
-    in either bulk and no known conducting or superconducting ground state at the interface.
+  before_state: 'Two semi-infinite insulating bulk phases in epitaxial contact, with
+    no mobile carriers in either bulk and no known conducting or superconducting ground
+    state at the interface.
 
     '
-  obstacle: 'The conducting channel is confined to a sub-nanometer-to-nanometer-thick interfacial region
-    that cannot be probed or patterned by conventional lithography without chemical or environmental degradation;
-    additionally, competing bulk-defect mechanisms (e.g., oxygen vacancies) can mimic interfacial conductivity,
-    making it impossible to confirm the confinement origin without depth-resolved spectroscopy and carrier-density
-    modeling.
+  obstacle: 'The conducting channel is confined to a sub-nanometer-to-nanometer-thick
+    interfacial region that cannot be probed or patterned by conventional lithography
+    without chemical or environmental degradation; additionally, competing bulk-defect
+    mechanisms (e.g., oxygen vacancies) can mimic interfacial conductivity, making
+    it impossible to confirm the confinement origin without depth-resolved spectroscopy
+    and carrier-density modeling.
 
     '
-  transformation: 'Grow a thin film of phase A (thickness above a critical number of unit cells) epitaxially
-    on phase B, exploiting the polar or charge discontinuity at the A/B interface to drive electronic
-    reconstruction that localizes mobile carriers into a 2D sheet; pattern devices by physical sputtering
-    (ion milling) through the carrier layer without chemical exposure; verify confinement by depth-resolved
+  transformation: 'Grow a thin film of phase A (thickness above a critical number
+    of unit cells) epitaxially on phase B, exploiting the polar or charge discontinuity
+    at the A/B interface to drive electronic reconstruction that localizes mobile
+    carriers into a 2D sheet; pattern devices by physical sputtering (ion milling)
+    through the carrier layer without chemical exposure; verify confinement by depth-resolved
     spectroscopy and Poisson-equation modeling of the electrostatic screening length.
 
     '
-  invariant_exploited: 'The polar discontinuity (alternating charged planes in the thin-film phase) creates
-    a diverging electrostatic potential in the ideal bulk, which is terminated by electronic reconstruction
-    at a critical thickness—confining exactly 0.5 electrons per 2D unit cell into the interfacial sheet,
-    a quantity fixed by the charge per unit cell and independent of bulk doping.
+  invariant_exploited: 'The polar discontinuity (alternating charged planes in the
+    thin-film phase) creates a diverging electrostatic potential in the ideal bulk,
+    which is terminated by electronic reconstruction at a critical thickness—confining
+    exactly 0.5 electrons per 2D unit cell into the interfacial sheet, a quantity
+    fixed by the charge per unit cell and independent of bulk doping.
 
     '
-  cost_paid: 'Requires epitaxial coherent growth with sub-unit-cell interface sharpness; device fabrication
-    must avoid all chemical exposure (ion milling only); carrier mobility is limited to ~350–1000 cm²/Vs
-    (far below bulk single-crystal values); the superconducting sheet thickness is bounded above by ~10
-    nm via electrostatic screening, capping the total supercurrent; and the experimental T_c range overlaps
-    with competing bulk-defect phases, leaving the microscopic pairing mechanism experimentally unresolved.
+  cost_paid: 'Requires epitaxial coherent growth with sub-unit-cell interface sharpness;
+    device fabrication must avoid all chemical exposure (ion milling only); carrier
+    mobility is limited to ~350–1000 cm²/Vs (far below bulk single-crystal values);
+    the superconducting sheet thickness is bounded above by ~10 nm via electrostatic
+    screening, capping the total supercurrent; and the experimental T_c range overlaps
+    with competing bulk-defect phases, leaving the microscopic pairing mechanism experimentally
+    unresolved.
 
     '
   preconditions:
-  - Two insulating phases must be lattice-matched to within a few percent for coherent epitaxial growth
-  - The thin-film phase must possess a polar (or formally charged) layer sequence that generates a macroscopic
-    potential divergence in the bulk
-  - Film thickness must exceed a material-specific critical value (here ~4 unit cells) to trigger electronic
-    reconstruction
-  - Sub-nanometer-resolution spectroscopic probes (STEM/EELS) must be available to verify interface coherence
-    and exclude bulk-defect conduction
+  - Two insulating phases must be lattice-matched to within a few percent for coherent
+    epitaxial growth
+  - The thin-film phase must possess a polar (or formally charged) layer sequence
+    that generates a macroscopic potential divergence in the bulk
+  - Film thickness must exceed a material-specific critical value (here ~4 unit cells)
+    to trigger electronic reconstruction
+  - Sub-nanometer-resolution spectroscopic probes (STEM/EELS) must be available to
+    verify interface coherence and exclude bulk-defect conduction
   failure_modes:
-  - Film thickness below the critical threshold yields an insulating interface (no electronic reconstruction)
-  - Lattice mismatch or interdiffusion at the interface destroys the coherent polar discontinuity, eliminating
-    the confined carrier gas
-  - Chemical or environmental exposure of the interface introduces defect states that mask or degrade
-    the 2D electron gas
-  - Competing bulk-defect conductivity (e.g., oxygen vacancies) produces carrier densities in the same
-    range, making the interfacial origin experimentally ambiguous without depth-resolved exclusion
+  - Film thickness below the critical threshold yields an insulating interface (no
+    electronic reconstruction)
+  - Lattice mismatch or interdiffusion at the interface destroys the coherent polar
+    discontinuity, eliminating the confined carrier gas
+  - Chemical or environmental exposure of the interface introduces defect states that
+    mask or degrade the 2D electron gas
+  - Competing bulk-defect conductivity (e.g., oxygen vacancies) produces carrier densities
+    in the same range, making the interfacial origin experimentally ambiguous without
+    depth-resolved exclusion
 sources:
 - id: W2092904442
   title: Superconducting Interfaces Between Insulating Oxides
@@ -186,6 +207,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

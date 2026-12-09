@@ -12,146 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a228e6a1e0b20ed4ee265fedf541685b449d71c61094e1cc44eaef597da4f87f
-one_sentence_insight: Droplet microfluidics encapsulates single cells with barcoded gel beads into emulsions,
-  enabling massively parallel 3′ mRNA counting of tens of thousands of cells in about six minutes.
-the_trick: Each hydrogel bead carries a 14 bp cell barcode, a 10 bp random UMI, and an anchored 30 bp
-  oligo-dT primer, so every cDNA molecule synthesized inside a droplet is simultaneously tagged with its
-  cell-of-origin and a unique molecular identifier. This allows all barcoded cDNAs from thousands of cells
-  to be pooled, amplified, and sequenced in bulk without losing single-cell resolution, because computational
+one_sentence_insight: Droplet microfluidics encapsulates single cells with barcoded
+  gel beads into emulsions, enabling massively parallel 3′ mRNA counting of tens of
+  thousands of cells in about six minutes.
+the_trick: Each hydrogel bead carries a 14 bp cell barcode, a 10 bp random UMI, and
+  an anchored 30 bp oligo-dT primer, so every cDNA molecule synthesized inside a droplet
+  is simultaneously tagged with its cell-of-origin and a unique molecular identifier.
+  This allows all barcoded cDNAs from thousands of cells to be pooled, amplified,
+  and sequenced in bulk without losing single-cell resolution, because computational
   demultiplexing recovers each cell's transcriptome from its shared barcode.
-counterfactual: Without droplet-based barcoding, scaling to tens of thousands of cells would require either
-  low-throughput microfluidic devices or plate-based methods demanding time-consuming FACS sorting into
-  many plates processed separately, both of which are impractical at scale and destructive to fragile
-  clinical samples.
+counterfactual: Without droplet-based barcoding, scaling to tens of thousands of cells
+  would require either low-throughput microfluidic devices or plate-based methods
+  demanding time-consuming FACS sorting into many plates processed separately, both
+  of which are impractical at scale and destructive to fragile clinical samples.
 enabling_conditions:
-- Gel beads functionalized with three distinct oligonucleotide elements (cell barcode, UMI randomer, oligo-dT
-  primer) enabling simultaneous cell tagging and molecule counting within a single bead
-- Microfluidic chip generating approximately 100,000 GEMs per channel per 6-minute run at approximately
-  80% bead fill rate, providing sufficient barcode diversity from approximately 750,000 designed sequences
-- Limiting-dilution cell loading strategy that keeps the Poisson multiplet rate low (approximately 1.6%
-  at moderate loading) while achieving approximately 50% cell capture efficiency
-- Bulk PCR amplification and standard next-generation sequencing compatibility after emulsion breaking,
-  eliminating the need for per-cell library preparation
+- Gel beads functionalized with three distinct oligonucleotide elements (cell barcode,
+  UMI randomer, oligo-dT primer) enabling simultaneous cell tagging and molecule counting
+  within a single bead
+- Microfluidic chip generating approximately 100,000 GEMs per channel per 6-minute
+  run at approximately 80% bead fill rate, providing sufficient barcode diversity
+  from approximately 750,000 designed sequences
+- Limiting-dilution cell loading strategy that keeps the Poisson multiplet rate low
+  (approximately 1.6% at moderate loading) while achieving approximately 50% cell
+  capture efficiency
+- Bulk PCR amplification and standard next-generation sequencing compatibility after
+  emulsion breaking, eliminating the need for per-cell library preparation
 problem_structure:
-  objects: Individual cells suspended in aqueous buffer, hydrogel beads carrying barcoded oligo-dT primers,
-    oil-surfactant emulsion droplets (GEMs), polyadenylated mRNA transcripts, and reverse-transcription
-    reagents.
-  unknown: The gene-expression profile (gene-barcode matrix) of each individual cell, mapping each detected
-    transcript to its cell-of-origin barcode and unique molecular identifier.
-  constraints: Cells must be loaded at limiting dilution to minimize multiplets (Poisson loading constraint).
-    Each GEM contains at most one bead (approximately 80% fill rate). Only polyadenylated 3′-end transcripts
-    are captured by the oligo-dT primer. cDNA conversion efficiency is approximately 6.7–8.1%, limiting
-    sensitivity. Fragile clinical samples degrade if processing time is long.
-  objective: Maximize the number of single cells profiled per experiment while maintaining low multiplet
-    rate, high cell capture efficiency, and sufficient transcriptome coverage per cell for downstream
-    clustering and classification.
-  regime: Throughput regime of 10^4–10^5 cells per experiment with approximately 20k–100k sequencing reads
-    per cell, operating on mammalian cells with RNA content ranging from approximately 1 pg (PBMCs) to
-    approximately 15 pg (293T/3T3).
-  invariants: Each cDNA molecule retains the cell barcode of its originating GEM throughout bulk amplification
-    and sequencing. The UMI provides a molecule-level count invariant to PCR duplication. The barcode-to-cell
-    mapping is established at encapsulation and preserved through library construction.
+  objects: Individual cells suspended in aqueous buffer, hydrogel beads carrying barcoded
+    oligo-dT primers, oil-surfactant emulsion droplets (GEMs), polyadenylated mRNA
+    transcripts, and reverse-transcription reagents.
+  unknown: The gene-expression profile (gene-barcode matrix) of each individual cell,
+    mapping each detected transcript to its cell-of-origin barcode and unique molecular
+    identifier.
+  constraints: Cells must be loaded at limiting dilution to minimize multiplets (Poisson
+    loading constraint). Each GEM contains at most one bead (approximately 80% fill
+    rate). Only polyadenylated 3′-end transcripts are captured by the oligo-dT primer.
+    cDNA conversion efficiency is approximately 6.7–8.1%, limiting sensitivity. Fragile
+    clinical samples degrade if processing time is long.
+  objective: Maximize the number of single cells profiled per experiment while maintaining
+    low multiplet rate, high cell capture efficiency, and sufficient transcriptome
+    coverage per cell for downstream clustering and classification.
+  regime: Throughput regime of 10^4–10^5 cells per experiment with approximately 20k–100k
+    sequencing reads per cell, operating on mammalian cells with RNA content ranging
+    from approximately 1 pg (PBMCs) to approximately 15 pg (293T/3T3).
+  invariants: Each cDNA molecule retains the cell barcode of its originating GEM throughout
+    bulk amplification and sequencing. The UMI provides a molecule-level count invariant
+    to PCR duplication. The barcode-to-cell mapping is established at encapsulation
+    and preserved through library construction.
 failed_attempts:
 - approach: Commercially available microfluidic-based scRNA-seq approaches
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These approaches had inherently limited throughput, making it impossible to process tens
-    of thousands of cells in a single experiment because each cell required individual handling through
-    the microfluidic channel.
+  why_it_failed: These approaches had inherently limited throughput, making it impossible
+    to process tens of thousands of cells in a single experiment because each cell
+    required individual handling through the microfluidic channel.
   span: s:004
 - approach: Plate-based scRNA-seq methods requiring FACS sorting into many plates
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Plate-based methods demanded time-consuming fluorescence-activated cell sorting into
-    many plates that must be processed separately, creating a bottleneck in both sample preparation and
-    library construction that scaled linearly with cell number.
+  why_it_failed: Plate-based methods demanded time-consuming fluorescence-activated
+    cell sorting into many plates that must be processed separately, creating a bottleneck
+    in both sample preparation and library construction that scaled linearly with
+    cell number.
   span: s:004
 - approach: Droplet-based techniques requiring custom microfluidic devices and reagents
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing droplet-based approaches required generation of custom microfluidic devices
-    and reagents, limiting accessibility and reproducibility across laboratories and preventing standardized
-    large-scale adoption.
+  why_it_failed: Existing droplet-based approaches required generation of custom microfluidic
+    devices and reagents, limiting accessibility and reproducibility across laboratories
+    and preventing standardized large-scale adoption.
   span: s:004
-- approach: Processing fragile clinical samples (e.g., post-chemotherapy bone marrow) with slow protocols
+- approach: Processing fragile clinical samples (e.g., post-chemotherapy bone marrow)
+    with slow protocols
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Fragile bone marrow mononuclear cells from patients who underwent multiple rounds of
-    high-intensity chemotherapy and transplant conditioning would suffer RNA degradation and vast cell
-    lysis if processing took significantly more time, breaking down the assumption of intact cellular
-    transcriptomes.
+  why_it_failed: Fragile bone marrow mononuclear cells from patients who underwent
+    multiple rounds of high-intensity chemotherapy and transplant conditioning would
+    suffer RNA degradation and vast cell lysis if processing took significantly more
+    time, breaking down the assumption of intact cellular transcriptomes.
   span: s:036
 operator_interface:
   requires:
-  - A population of individually addressable discrete units (cells, particles, or molecules) that can
-    be stably suspended at limiting dilution
-  - Each unit carries a distinguishable molecular signature (e.g., surface markers, polyadenylated tails,
-    or genotype) enabling post-hoc identity assignment
-  - A shared reagent pool exists in which per-unit identity can be encoded via a unique molecular tag
-    before bulk processing
+  - A population of individually addressable discrete units (cells, particles, or
+    molecules) that can be stably suspended at limiting dilution
+  - Each unit carries a distinguishable molecular signature (e.g., surface markers,
+    polyadenylated tails, or genotype) enabling post-hoc identity assignment
+  - A shared reagent pool exists in which per-unit identity can be encoded via a unique
+    molecular tag before bulk processing
   produces:
-  - A per-unit resolved measurement matrix (units × features) with known identity provenance, generated
-    from a single bulk amplification step
-  - Poisson-governed multiplet rate that is analytically predictable from loading density and correctable
-    post hoc
-  - Scalable throughput (10^4–10^5 units per run) with quantifiable capture efficiency (~50%)
+  - A per-unit resolved measurement matrix (units × features) with known identity
+    provenance, generated from a single bulk amplification step
+  - Poisson-governed multiplet rate that is analytically predictable from loading
+    density and correctable post hoc
+  - Scalable throughput (10^4–10^5 units per run) with quantifiable capture efficiency
+    (~50%)
   conflicts_with:
-  - When units of interest are present at frequencies below the Poisson multiplet detection floor (~3%
-    minor population), identity deconvolution fails
-  - When units have very low molecular content (e.g., low-RNA cell types), per-unit signal falls below
-    the stochastic sampling floor and per-unit resolution collapses toward population averaging
+  - When units of interest are present at frequencies below the Poisson multiplet
+    detection floor (~3% minor population), identity deconvolution fails
+  - When units have very low molecular content (e.g., low-RNA cell types), per-unit
+    signal falls below the stochastic sampling floor and per-unit resolution collapses
+    toward population averaging
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a many-to-one parallel measurement problem (N independent units, each requiring
-    M feature measurements) to a single bulk processing step by encoding each unit''s identity into its
-    measurements via a unique molecular tag at the point of isolation, then demultiplexing post hoc.
+  abstract_form: 'Reduce a many-to-one parallel measurement problem (N independent
+    units, each requiring M feature measurements) to a single bulk processing step
+    by encoding each unit''s identity into its measurements via a unique molecular
+    tag at the point of isolation, then demultiplexing post hoc.
 
     '
-  before_state: 'A heterogeneous population of N discrete units, each requiring independent characterization
-    across M feature dimensions, where direct per-unit processing scales as O(N) in time and resources,
-    making large-N characterization infeasible.
+  before_state: 'A heterogeneous population of N discrete units, each requiring independent
+    characterization across M feature dimensions, where direct per-unit processing
+    scales as O(N) in time and resources, making large-N characterization infeasible.
 
     '
-  obstacle: 'Per-unit processing requires physically isolating each unit into a separate reaction compartment,
-    creating an O(N) bottleneck in both preparation time and resource cost; existing isolation methods
-    either cap throughput or demand unit-specific handling incompatible with bulk amplification.
+  obstacle: 'Per-unit processing requires physically isolating each unit into a separate
+    reaction compartment, creating an O(N) bottleneck in both preparation time and
+    resource cost; existing isolation methods either cap throughput or demand unit-specific
+    handling incompatible with bulk amplification.
 
     '
-  transformation: 'Stochastically co-encapsulate each unit with a uniquely tagged reagent bead inside
-    a compartmentalized microenvironment, such that all molecular products generated within a compartment
-    inherit the bead''s identity tag; pool all compartments, amplify bulk, and computationally demultiplex
-    by tag to recover per-unit resolution from a single library.
+  transformation: 'Stochastically co-encapsulate each unit with a uniquely tagged
+    reagent bead inside a compartmentalized microenvironment, such that all molecular
+    products generated within a compartment inherit the bead''s identity tag; pool
+    all compartments, amplify bulk, and computationally demultiplex by tag to recover
+    per-unit resolution from a single library.
 
     '
-  invariant_exploited: 'Poisson occupancy statistics at limiting dilution guarantee that most occupied
-    compartments contain exactly one unit, making the identity-tag-to-unit mapping approximately bijective;
-    the molecular tag is covalently or kinetically coupled to every product molecule generated within
-    the compartment, preserving the identity invariant through bulk amplification.
+  invariant_exploited: 'Poisson occupancy statistics at limiting dilution guarantee
+    that most occupied compartments contain exactly one unit, making the identity-tag-to-unit
+    mapping approximately bijective; the molecular tag is covalently or kinetically
+    coupled to every product molecule generated within the compartment, preserving
+    the identity invariant through bulk amplification.
 
     '
-  cost_paid: 'Approximately 50% capture efficiency (half the units are never encapsulated); a Poisson-distributed
-    multiplet rate that grows with loading density (1.6% at low density, ~9% at high density); low per-unit
-    molecular conversion efficiency (2.5–25.5%) requiring deep sequencing to compensate; stochastic undersampling
+  cost_paid: 'Approximately 50% capture efficiency (half the units are never encapsulated);
+    a Poisson-distributed multiplet rate that grows with loading density (1.6% at
+    low density, ~9% at high density); low per-unit molecular conversion efficiency
+    (2.5–25.5%) requiring deep sequencing to compensate; stochastic undersampling
     of low-abundance features within each unit.
 
     '
   preconditions:
-  - Units must be individually suspendable and stably distributed at limiting dilution in a carrier fluid
-  - Each unit must release or expose molecular targets that can be captured by a shared primer or probe
-    released from the tag reagent
-  - The identity tag must be chemically stable through the amplification and sequencing pipeline (no tag
-    swapping or cross-contamination between compartments)
-  - Downstream computational demultiplexing must have sufficient tag diversity (e.g., ~750k unique barcodes)
-    to resolve all units without collision
+  - Units must be individually suspendable and stably distributed at limiting dilution
+    in a carrier fluid
+  - Each unit must release or expose molecular targets that can be captured by a shared
+    primer or probe released from the tag reagent
+  - The identity tag must be chemically stable through the amplification and sequencing
+    pipeline (no tag swapping or cross-contamination between compartments)
+  - Downstream computational demultiplexing must have sufficient tag diversity (e.g.,
+    ~750k unique barcodes) to resolve all units without collision
   failure_modes:
-  - When unit concentration is too high, multiplet rate increases and per-unit identity becomes ambiguous
-    (Poisson collision)
-  - When units have very low molecular content, stochastic sampling noise dominates and per-unit profiles
-    converge toward the population mean
-  - When tag diversity is insufficient relative to the number of units, barcode collisions merge distinct
-    units
-  - When units are fragile or heterogeneous in size, encapsulation efficiency varies widely, biasing the
-    recovered population toward robust units
+  - When unit concentration is too high, multiplet rate increases and per-unit identity
+    becomes ambiguous (Poisson collision)
+  - When units have very low molecular content, stochastic sampling noise dominates
+    and per-unit profiles converge toward the population mean
+  - When tag diversity is insufficient relative to the number of units, barcode collisions
+    merge distinct units
+  - When units are fragile or heterogeneous in size, encapsulation efficiency varies
+    widely, biasing the recovered population toward robust units
 sources:
 - id: PMC-5241818
   title: Massively parallel digital transcriptional profiling of single cells
@@ -197,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2158023121
 kind: solved_problem
-title: Deciphering the biology of Mycobacterium tuberculosis from the complete genome sequence
+title: Deciphering the biology of Mycobacterium tuberculosis from the complete genome
+  sequence
 year: 1998
 streams:
 - medicine
@@ -13,148 +14,177 @@ source_tier: A
 license: OA-Verified
 source_sha256: 3039d710bde7f5c7bc256c5084c3a3567af1af3491cdd733a15c798c41b86acf
 one_sentence_insight: The complete genome sequence of M. tuberculosis reveals a lipid-metabolism-dominated
-  bacterium with ~250 fatty acid enzymes and massive PE/PPE antigen families, reframing drug-target discovery.
-the_trick: The team produced a whole-genome shotgun composite assembly of 4,411,529 bp anchored at the
-  dnaA origin-of-replication locus, then systematically catalogued every open reading frame and mapped
-  them onto known biochemical pathways in a single pass. This turned raw sequence into a functional biological
-  atlas, exposing gene-family expansions (fatty acid enzymes, PE/PPE proteins) invisible to any prior
-  single-gene or partial-genome approach.
-counterfactual: Without the complete genome, the discovery of ~250 fatty acid catabolic enzymes, the PE/PPE
-  antigen families, and the absence of horizontally transferred pathogenicity islands would have remained
-  invisible. Tuberculosis drug discovery would have stayed reliant on the handful of genes accessible
-  by classical forward genetics.
+  bacterium with ~250 fatty acid enzymes and massive PE/PPE antigen families, reframing
+  drug-target discovery.
+the_trick: The team produced a whole-genome shotgun composite assembly of 4,411,529
+  bp anchored at the dnaA origin-of-replication locus, then systematically catalogued
+  every open reading frame and mapped them onto known biochemical pathways in a single
+  pass. This turned raw sequence into a functional biological atlas, exposing gene-family
+  expansions (fatty acid enzymes, PE/PPE proteins) invisible to any prior single-gene
+  or partial-genome approach.
+counterfactual: Without the complete genome, the discovery of ~250 fatty acid catabolic
+  enzymes, the PE/PPE antigen families, and the absence of horizontally transferred
+  pathogenicity islands would have remained invisible. Tuberculosis drug discovery
+  would have stayed reliant on the handful of genes accessible by classical forward
+  genetics.
 enabling_conditions:
-- Whole-genome shotgun library from random small-insert clones enabling composite assembly of the full
-  4.4 Mb chromosome
-- dnaA initiation codon used as fixed coordinate anchor to resolve circular-chromosome numbering
-- Systematic computational ORF identification covering ~91% of coding capacity (3,924 ORFs)
+- Whole-genome shotgun library from random small-insert clones enabling composite
+  assembly of the full 4.4 Mb chromosome
+- dnaA initiation codon used as fixed coordinate anchor to resolve circular-chromosome
+  numbering
+- Systematic computational ORF identification covering ~91% of coding capacity (3,924
+  ORFs)
 - Comparative homology mapping against E. coli and B. subtilis metabolic pathway databases
-- High G+C content (65.6%) providing a distinctive genomic signature for assembly validation and island
-  detection
+- High G+C content (65.6%) providing a distinctive genomic signature for assembly
+  validation and island detection
 problem_structure:
-  objects: A circular bacterial chromosome of 4,411,529 bp with 65.6% G+C content, containing ~3,924 open
-    reading frames, insertion sequences, polymorphic G+C-rich sequences, and duplicated housekeeping genes.
-  unknown: 'The complete functional annotation of every gene: metabolic pathway membership, enzymatic
-    capabilities, antigen families, drug-target candidates, and the total architecture of lipid biosynthesis
-    and degradation.'
-  constraints: High G+C content and repetitive DNA (insertion sequences, PGRSs) cause assembly fragmentation;
-    slow growth and low transformation efficiency prevent functional complementation screens; phylogenetic
-    distance from model organisms limits homology-based gene prediction; some genes carry in-frame stop
-    codons or frameshifts complicating ORF assignment.
-  objective: Enumerate the full gene complement, map genes to metabolic pathways, identify gene-family
-    expansions, and produce a complete functional atlas enabling systematic drug-target and vaccine-antigen
-    discovery.
-  regime: First-complete-genome regime for a non-model, slow-growing pathogen with atypical base composition;
-    no prior comparative genomic framework existed for this organism.
-  invariants: The dnaA origin-of-replication locus provides a fixed coordinate anchor; G+C content is
-    relatively constant genome-wide (65.6%), implying absence of horizontally transferred islands of atypical
-    composition; the circular chromosome topology is preserved in the composite assembly.
+  objects: A circular bacterial chromosome of 4,411,529 bp with 65.6% G+C content,
+    containing ~3,924 open reading frames, insertion sequences, polymorphic G+C-rich
+    sequences, and duplicated housekeeping genes.
+  unknown: 'The complete functional annotation of every gene: metabolic pathway membership,
+    enzymatic capabilities, antigen families, drug-target candidates, and the total
+    architecture of lipid biosynthesis and degradation.'
+  constraints: High G+C content and repetitive DNA (insertion sequences, PGRSs) cause
+    assembly fragmentation; slow growth and low transformation efficiency prevent
+    functional complementation screens; phylogenetic distance from model organisms
+    limits homology-based gene prediction; some genes carry in-frame stop codons or
+    frameshifts complicating ORF assignment.
+  objective: Enumerate the full gene complement, map genes to metabolic pathways,
+    identify gene-family expansions, and produce a complete functional atlas enabling
+    systematic drug-target and vaccine-antigen discovery.
+  regime: First-complete-genome regime for a non-model, slow-growing pathogen with
+    atypical base composition; no prior comparative genomic framework existed for
+    this organism.
+  invariants: The dnaA origin-of-replication locus provides a fixed coordinate anchor;
+    G+C content is relatively constant genome-wide (65.6%), implying absence of horizontally
+    transferred islands of atypical composition; the circular chromosome topology
+    is preserved in the composite assembly.
 failed_attempts:
-- approach: Classical bacterial genetics via single-gene mutant phenotypes and biochemical purification
+- approach: Classical bacterial genetics via single-gene mutant phenotypes and biochemical
+    purification
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Identifying single genes through mutant phenotypes scales poorly when the organism has
-    nearly 4,000 open reading frames and very few forward-genetics tools, making systematic enumeration
-    of metabolic architecture or gene-family expansions impossible.
+  why_it_failed: Identifying single genes through mutant phenotypes scales poorly
+    when the organism has nearly 4,000 open reading frames and very few forward-genetics
+    tools, making systematic enumeration of metabolic architecture or gene-family
+    expansions impossible.
   span: s:006
-- approach: Homology-based gene prediction from E. coli or B. subtilis comparative frameworks
+- approach: Homology-based gene prediction from E. coli or B. subtilis comparative
+    frameworks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: M. tuberculosis is phylogenetically distant and physiologically alien; its lipid-dominated
-    metabolism and 65.6% G+C content meant homology-based prediction from model organisms would miss mycobacterium-specific
-    pathways entirely.
+  why_it_failed: M. tuberculosis is phylogenetically distant and physiologically alien;
+    its lipid-dominated metabolism and 65.6% G+C content meant homology-based prediction
+    from model organisms would miss mycobacterium-specific pathways entirely.
   span: s:005
 - approach: Functional complementation screens for assigning gene function
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The organism's slow growth and low transformation efficiency made functional complementation
-    screens — the standard shortcut for assigning gene function — impractical at genome scale.
+  why_it_failed: The organism's slow growth and low transformation efficiency made
+    functional complementation screens — the standard shortcut for assigning gene
+    function — impractical at genome scale.
   span: s:004
 - approach: Standard shotgun assembly without oriC anchoring
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The genome's repetitive DNA, especially insertion sequences and polymorphic G+C-rich
-    sequences, caused assembly fragmentation and mis-anchoring in unanchored shotgun approaches.
+  why_it_failed: The genome's repetitive DNA, especially insertion sequences and polymorphic
+    G+C-rich sequences, caused assembly fragmentation and mis-anchoring in unanchored
+    shotgun approaches.
   span: s:005
 operator_interface:
   requires:
-  - A complete or near-complete enumeration of all discrete functional units (genes, enzymes, modules)
-    in a complex system
+  - A complete or near-complete enumeration of all discrete functional units (genes,
+    enzymes, modules) in a complex system
   - A fixed coordinate or anchor system enabling unambiguous indexing of every unit
-  - A known reference framework (even a distant one) sufficient to assign preliminary functional labels
-    to each unit
-  - Sufficient resolution to distinguish genuine family expansions from annotation artifacts or pseudogenes
+  - A known reference framework (even a distant one) sufficient to assign preliminary
+    functional labels to each unit
+  - Sufficient resolution to distinguish genuine family expansions from annotation
+    artifacts or pseudogenes
   produces:
-  - A complete, indexed catalogue of all functional units with preliminary functional assignments
-  - Quantified expansion or contraction ratios of each functional family relative to a reference system
-  - A map of which known biochemical or computational pathways are fully represented, partially represented,
-    or absent
-  - Identification of previously unenumerated families whose scale was invisible under partial study
+  - A complete, indexed catalogue of all functional units with preliminary functional
+    assignments
+  - Quantified expansion or contraction ratios of each functional family relative
+    to a reference system
+  - A map of which known biochemical or computational pathways are fully represented,
+    partially represented, or absent
+  - Identification of previously unenumerated families whose scale was invisible under
+    partial study
   conflicts_with:
-  - Systems where functional units are not discrete or enumerable (e.g., continuous dynamical systems
-    without natural decomposition)
-  - Systems where the dominant functional modules are horizontally transferred or acquired de novo such
-    that reference-based annotation systematically misses them
-  - Cases where the assembly or enumeration step introduces systematic bias (e.g., GC-content or expression-level
-    bias) that distorts the apparent family sizes
+  - Systems where functional units are not discrete or enumerable (e.g., continuous
+    dynamical systems without natural decomposition)
+  - Systems where the dominant functional modules are horizontally transferred or
+    acquired de novo such that reference-based annotation systematically misses them
+  - Cases where the assembly or enumeration step introduces systematic bias (e.g.,
+    GC-content or expression-level bias) that distorts the apparent family sizes
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a combinatorially intractable search over a complex system''s unknown functional
-    units with a single exhaustive enumeration pass that converts every unit into an indexed, preliminarily
-    annotated entry in a unified catalogue, thereby reducing all downstream questions (pathway mapping,
-    target identification, family comparison) to queries against the catalogue rather than further discovery.
+  abstract_form: 'Replace a combinatorially intractable search over a complex system''s
+    unknown functional units with a single exhaustive enumeration pass that converts
+    every unit into an indexed, preliminarily annotated entry in a unified catalogue,
+    thereby reducing all downstream questions (pathway mapping, target identification,
+    family comparison) to queries against the catalogue rather than further discovery.
 
     '
-  before_state: 'A complex system with thousands of interacting functional units, where each unit can
-    only be studied in isolation through slow, laborious, unit-specific experimental methods; the total
-    number of units, their full repertoire of functions, and the architecture of their interconnections
-    are all unknown.
+  before_state: 'A complex system with thousands of interacting functional units,
+    where each unit can only be studied in isolation through slow, laborious, unit-specific
+    experimental methods; the total number of units, their full repertoire of functions,
+    and the architecture of their interconnections are all unknown.
 
     '
-  obstacle: 'The number of functional units is too large for exhaustive individual study, and the system
-    is phylogenetically or structurally distant enough from known reference systems that homology-based
-    inference from those references systematically misses system-specific units and families, leaving
-    the full functional architecture invisible.
+  obstacle: 'The number of functional units is too large for exhaustive individual
+    study, and the system is phylogenetically or structurally distant enough from
+    known reference systems that homology-based inference from those references systematically
+    misses system-specific units and families, leaving the full functional architecture
+    invisible.
 
     '
-  transformation: '(1) Produce a complete, anchored enumeration of all discrete functional units in the
-    system. (2) Systematically assign each unit a preliminary functional label by mapping it onto known
-    pathway templates from reference systems. (3) Enumerate family sizes by counting units sharing structural
-    or sequence motifs, revealing expansions and contractions relative to references. (4) Map which known
-    pathways are fully, partially, or not represented, and identify novel families with no reference counterpart.
+  transformation: '(1) Produce a complete, anchored enumeration of all discrete functional
+    units in the system. (2) Systematically assign each unit a preliminary functional
+    label by mapping it onto known pathway templates from reference systems. (3) Enumerate
+    family sizes by counting units sharing structural or sequence motifs, revealing
+    expansions and contractions relative to references. (4) Map which known pathways
+    are fully, partially, or not represented, and identify novel families with no
+    reference counterpart.
 
     '
-  invariant_exploited: 'The assumption that the set of functional units is finite and enumerable, and
-    that each unit''s function is at least partially conserved enough to permit preliminary assignment
-    via homology or motif matching — even when the system as a whole is too divergent for direct transfer
-    of full pathway knowledge.
+  invariant_exploited: 'The assumption that the set of functional units is finite
+    and enumerable, and that each unit''s function is at least partially conserved
+    enough to permit preliminary assignment via homology or motif matching — even
+    when the system as a whole is too divergent for direct transfer of full pathway
+    knowledge.
 
     '
-  cost_paid: 'A large one-time investment in complete enumeration (analogous to full-genome sequencing
-    effort); annotation accuracy is bounded by the quality and distance of reference frameworks, so system-specific
-    units lacking any reference counterpart receive only structural (not functional) labels; some enumerated
-    units may be non-functional duplicates or artifacts that inflate family counts.
+  cost_paid: 'A large one-time investment in complete enumeration (analogous to full-genome
+    sequencing effort); annotation accuracy is bounded by the quality and distance
+    of reference frameworks, so system-specific units lacking any reference counterpart
+    receive only structural (not functional) labels; some enumerated units may be
+    non-functional duplicates or artifacts that inflate family counts.
 
     '
   preconditions:
   - The system's functional units are discrete and enumerable (not a continuum)
   - A fixed coordinate or anchor exists to index every unit unambiguously
-  - At least one reference system exists whose pathway templates can be partially mapped, even if coverage
-    is incomplete
-  - The enumeration method has sufficient resolution to distinguish genuine units from noise or artifacts
+  - At least one reference system exists whose pathway templates can be partially
+    mapped, even if coverage is incomplete
+  - The enumeration method has sufficient resolution to distinguish genuine units
+    from noise or artifacts
   failure_modes:
-  - If the dominant functional modules are acquired de novo or transferred from highly divergent sources,
-    reference-based annotation misses them entirely, producing a catalogue that is complete in enumeration
-    but systematically wrong in functional assignment
-  - If the system contains a large fraction of non-functional duplicates or pseudogenes, family expansion
-    counts are inflated and the apparent functional richness is overstated
-  - If the system's functional units interact through emergent properties not predictable from individual
-    unit functions, the catalogue reveals components but not system-level behavior
-  - If the enumeration method has systematic bias (e.g., favoring certain unit types over others), the
-    catalogue underrepresents certain functional classes, creating blind spots in downstream analysis
+  - If the dominant functional modules are acquired de novo or transferred from highly
+    divergent sources, reference-based annotation misses them entirely, producing
+    a catalogue that is complete in enumeration but systematically wrong in functional
+    assignment
+  - If the system contains a large fraction of non-functional duplicates or pseudogenes,
+    family expansion counts are inflated and the apparent functional richness is overstated
+  - If the system's functional units interact through emergent properties not predictable
+    from individual unit functions, the catalogue reveals components but not system-level
+    behavior
+  - If the enumeration method has systematic bias (e.g., favoring certain unit types
+    over others), the catalogue underrepresents certain functional classes, creating
+    blind spots in downstream analysis
 sources:
 - id: W2158023121
-  title: Deciphering the biology of Mycobacterium tuberculosis from the complete genome sequence
+  title: Deciphering the biology of Mycobacterium tuberculosis from the complete genome
+    sequence
   url: https://doi.org/10.1038/31159
 solves:
 - P-deciphering-the-biology-of-mycobacterium-tuberculosis-fr
@@ -199,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

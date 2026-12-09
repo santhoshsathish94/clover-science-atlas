@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1509.01187
 kind: solved_problem
-title: 'Unmanned Aerial Vehicle With Underlaid Device-to-Device Communications: Performance and Tradeoffs'
+title: 'Unmanned Aerial Vehicle With Underlaid Device-to-Device Communications: Performance
+  and Tradeoffs'
 year: 2016
 streams:
 - engineering
@@ -12,159 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0db842d48cff10830b7b1ba72bc214051776c55e4be4556a192ebd8ec91aed4b
-one_sentence_insight: Raising a UAV base station improves its line-of-sight link but increases path loss
-  and D2D interference geometry, creating a non-monotonic altitude tradeoff with no universally optimal
-  height.
-the_trick: Model the air-to-ground channel as a probabilistic mixture of LoS and NLoS components whose
-  weights depend on elevation angle (and thus altitude), then overlay a homogeneous Poisson point process
-  for D2D transmitters so that stochastic geometry yields closed-form coverage probabilities for both
-  downlink and D2D users as explicit functions of UAV altitude h and D2D density λ_d. This lets the competing
-  effects of LoS probability gain and path-loss penalty be read directly off the same formula, revealing
-  the non-monotonic tradeoff.
-counterfactual: Without the probabilistic LoS/NLoS mixture, altitude enters only through deterministic
-  path loss, which monotonically degrades signal — hiding the fact that higher altitude also raises LoS
-  probability and can improve coverage in certain regimes. The key design insight (that neither very low
-  nor very high altitude is universally best) would remain invisible.
+one_sentence_insight: Raising a UAV base station improves its line-of-sight link but
+  increases path loss and D2D interference geometry, creating a non-monotonic altitude
+  tradeoff with no universally optimal height.
+the_trick: Model the air-to-ground channel as a probabilistic mixture of LoS and NLoS
+  components whose weights depend on elevation angle (and thus altitude), then overlay
+  a homogeneous Poisson point process for D2D transmitters so that stochastic geometry
+  yields closed-form coverage probabilities for both downlink and D2D users as explicit
+  functions of UAV altitude h and D2D density λ_d. This lets the competing effects
+  of LoS probability gain and path-loss penalty be read directly off the same formula,
+  revealing the non-monotonic tradeoff.
+counterfactual: Without the probabilistic LoS/NLoS mixture, altitude enters only through
+  deterministic path loss, which monotonically degrades signal — hiding the fact that
+  higher altitude also raises LoS probability and can improve coverage in certain
+  regimes. The key design insight (that neither very low nor very high altitude is
+  universally best) would remain invisible.
 enabling_conditions:
-- Air-to-ground channel admits a tractable probabilistic LoS/NLoS model parameterized by elevation angle
-  and environment constants C and B.
-- D2D transmitter locations can be modeled as a homogeneous Poisson point process, enabling Laplace-transform-based
-  interference analysis.
-- D2D pair distance d0 is fixed and known, decoupling D2D link quality from stochastic geometry of other
-  pairs.
-- UAV altitude h is a free design parameter that continuously tunes the LoS probability and path loss
-  simultaneously.
+- Air-to-ground channel admits a tractable probabilistic LoS/NLoS model parameterized
+  by elevation angle and environment constants C and B.
+- D2D transmitter locations can be modeled as a homogeneous Poisson point process,
+  enabling Laplace-transform-based interference analysis.
+- D2D pair distance d0 is fixed and known, decoupling D2D link quality from stochastic
+  geometry of other pairs.
+- UAV altitude h is a free design parameter that continuously tunes the LoS probability
+  and path loss simultaneously.
 problem_structure:
-  objects: A UAV base station at altitude h above the center of a circular coverage area of radius R_c;
-    ground downlink users distributed uniformly; D2D transmitter-receiver pairs whose locations follow
-    a homogeneous PPP with density λ_d; probabilistic LoS/NLoS air-to-ground channel with elevation-angle-dependent
-    LoS probability; aggregate interference from D2D and UAV links.
-  unknown: Closed-form coverage probability and average rate for both downlink users and D2D users as
-    functions of UAV altitude h, D2D density λ_d, transmit powers, and SINR threshold β; plus the minimum
-    number of stop points M for a mobile UAV to cover the full area.
-  constraints: UAV link follows probabilistic LoS/NLoS model (not Rayleigh fading); D2D users reuse the
-    same licensed spectrum as the UAV downlink; D2D pair distance d0 is fixed; D2D user locations are
-    static across time slots (correlated interference); FDMA access with fixed residence time per stop
-    point for the mobile case.
-  objective: Maximize or characterize coverage probability and sum-rate for both downlink and D2D users
-    as explicit functions of altitude and D2D density, identifying optimal operating points and the delay-outage
-    tradeoff for mobile UAV deployment.
-  regime: Finite-density PPP regime with fixed path-loss exponents; interference-limited or noise-limited
-    depending on transmit powers; static or slow-moving UAV with discrete stop points; urban/suburban
-    environment where LoS probability varies with elevation angle.
-  invariants: Total D2D density λ_d and pair distance d0 are fixed across the coverage area; the LoS/NLoS
-    channel model parameters C and B are environment constants; the UAV altitude h is the single scalar
-    design variable controlling both LoS probability and distance-dependent path loss.
+  objects: A UAV base station at altitude h above the center of a circular coverage
+    area of radius R_c; ground downlink users distributed uniformly; D2D transmitter-receiver
+    pairs whose locations follow a homogeneous PPP with density λ_d; probabilistic
+    LoS/NLoS air-to-ground channel with elevation-angle-dependent LoS probability;
+    aggregate interference from D2D and UAV links.
+  unknown: Closed-form coverage probability and average rate for both downlink users
+    and D2D users as functions of UAV altitude h, D2D density λ_d, transmit powers,
+    and SINR threshold β; plus the minimum number of stop points M for a mobile UAV
+    to cover the full area.
+  constraints: UAV link follows probabilistic LoS/NLoS model (not Rayleigh fading);
+    D2D users reuse the same licensed spectrum as the UAV downlink; D2D pair distance
+    d0 is fixed; D2D user locations are static across time slots (correlated interference);
+    FDMA access with fixed residence time per stop point for the mobile case.
+  objective: Maximize or characterize coverage probability and sum-rate for both downlink
+    and D2D users as explicit functions of altitude and D2D density, identifying optimal
+    operating points and the delay-outage tradeoff for mobile UAV deployment.
+  regime: Finite-density PPP regime with fixed path-loss exponents; interference-limited
+    or noise-limited depending on transmit powers; static or slow-moving UAV with
+    discrete stop points; urban/suburban environment where LoS probability varies
+    with elevation angle.
+  invariants: Total D2D density λ_d and pair distance d0 are fixed across the coverage
+    area; the LoS/NLoS channel model parameters C and B are environment constants;
+    the UAV altitude h is the single scalar design variable controlling both LoS probability
+    and distance-dependent path loss.
 failed_attempts:
 - approach: Pure air-to-ground channel modeling without coverage probability analysis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work derived LoS probability as a function of elevation angle and characterized
-    path loss, but never computed coverage probability as a stochastic metric, leaving the key performance
-    question unanswered.
+  why_it_failed: Prior work derived LoS probability as a function of elevation angle
+    and characterized path loss, but never computed coverage probability as a stochastic
+    metric, leaving the key performance question unanswered.
   span: s:004
 - approach: Deterministic coverage analysis for optimal UAV altitude
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Studies on optimal UAV altitude compared deterministic path loss to a threshold to find
-    maximum coverage radius, which cannot capture the probabilistic nature of LoS/NLoS transitions or
-    the stochastic interference from co-channel D2D users.
+  why_it_failed: Studies on optimal UAV altitude compared deterministic path loss
+    to a threshold to find maximum coverage radius, which cannot capture the probabilistic
+    nature of LoS/NLoS transitions or the stochastic interference from co-channel
+    D2D users.
   span: s:005
-- approach: D2D coexistence analysis assuming Rayleigh fading for the base station link
+- approach: D2D coexistence analysis assuming Rayleigh fading for the base station
+    link
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing D2D coexistence work assumed classical Rayleigh fading for the base station
-    link, which does not capture the probabilistic LoS/NLoS nature of air-to-ground channels and therefore
-    misrepresents the interference landscape seen by D2D users.
+  why_it_failed: Existing D2D coexistence work assumed classical Rayleigh fading for
+    the base station link, which does not capture the probabilistic LoS/NLoS nature
+    of air-to-ground channels and therefore misrepresents the interference landscape
+    seen by D2D users.
   span: s:007
 - approach: UAV deployment analysis ignoring D2D underlay interference
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No prior work simultaneously addressed the probabilistic LoS/NLoS UAV channel, adjustable
-    altitude as a design parameter, and the interplay between UAV downlink and underlaid D2D interference,
-    making it impossible to isolate the altitude-D2D density tradeoff.
+  why_it_failed: No prior work simultaneously addressed the probabilistic LoS/NLoS
+    UAV channel, adjustable altitude as a design parameter, and the interplay between
+    UAV downlink and underlaid D2D interference, making it impossible to isolate the
+    altitude-D2D density tradeoff.
   span: s:007
 operator_interface:
   requires:
-  - A spatially distributed set of interfering nodes modeled as a homogeneous Poisson point process with
-    known density
-  - A two-component (LoS/NLoS) channel model whose mixing probability depends on a tunable geometric parameter
-    (e.g., altitude) via an elevation-angle-dependent logistic function
-  - SINR threshold-based coverage criterion with additive Gaussian noise and power-law path loss
+  - A spatially distributed set of interfering nodes modeled as a homogeneous Poisson
+    point process with known density
+  - A two-component (LoS/NLoS) channel model whose mixing probability depends on a
+    tunable geometric parameter (e.g., altitude) via an elevation-angle-dependent
+    logistic function
+  - SINR threshold-based coverage criterion with additive Gaussian noise and power-law
+    path loss
   - Fixed or bounded pair distance for the desired link in the underlaid network
   produces:
-  - Closed-form coverage probability for each network tier as an explicit function of the tunable geometric
-    parameter and interferer density
+  - Closed-form coverage probability for each network tier as an explicit function
+    of the tunable geometric parameter and interferer density
   - Identification of non-monotonic tradeoff curves revealing optimal parameter settings
   - Upper and lower bounds on coverage probability when exact closed-form is intractable
   - Minimum number of relay stop-points for full-area coverage via disk-covering reduction
   conflicts_with:
-  - When interferer density approaches infinity, coverage collapses to zero and the framework provides
-    no useful operating point
-  - When the LoS/NLoS logistic model parameters do not reflect the actual propagation environment, coverage
-    predictions become unreliable
-  - When the desired-link distance is not fixed or isotropic, the closed-form Laplace-transform expressions
-    lose tractability
+  - When interferer density approaches infinity, coverage collapses to zero and the
+    framework provides no useful operating point
+  - When the LoS/NLoS logistic model parameters do not reflect the actual propagation
+    environment, coverage predictions become unreliable
+  - When the desired-link distance is not fixed or isotropic, the closed-form Laplace-transform
+    expressions lose tractability
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Model a spatially distributed interference field as a homogeneous Poisson point process,
-    combine it with a two-component probabilistic channel model whose mixing weight depends on a tunable
-    geometric parameter, and derive closed-form coverage probabilities via the Laplace functional of the
-    PPP, revealing non-monotonic tradeoffs in the tunable parameter.
+  abstract_form: 'Model a spatially distributed interference field as a homogeneous
+    Poisson point process, combine it with a two-component probabilistic channel model
+    whose mixing weight depends on a tunable geometric parameter, and derive closed-form
+    coverage probabilities via the Laplace functional of the PPP, revealing non-monotonic
+    tradeoffs in the tunable parameter.
 
     '
-  before_state: 'A network with a central transmitter at a tunable height above a planar region, ground
-    receivers distributed randomly, and a co-channel underlaid network of short-range transmitters also
-    distributed randomly. Channel quality depends on both distance and a probabilistic LoS/NLoS mixture
-    governed by elevation angle. No tractable joint performance metric exists.
+  before_state: 'A network with a central transmitter at a tunable height above a
+    planar region, ground receivers distributed randomly, and a co-channel underlaid
+    network of short-range transmitters also distributed randomly. Channel quality
+    depends on both distance and a probabilistic LoS/NLoS mixture governed by elevation
+    angle. No tractable joint performance metric exists.
 
     '
-  obstacle: 'The air-to-ground channel is a probabilistic mixture (LoS vs. NLoS) whose mixing probability
-    varies with the tunable geometric parameter, while the underlaid network introduces PPP-distributed
-    interference that also depends on the same parameter. Deterministic coverage analysis cannot capture
-    the stochastic interaction, and prior Rayleigh-fading assumptions for the central link are invalid.
+  obstacle: 'The air-to-ground channel is a probabilistic mixture (LoS vs. NLoS) whose
+    mixing probability varies with the tunable geometric parameter, while the underlaid
+    network introduces PPP-distributed interference that also depends on the same
+    parameter. Deterministic coverage analysis cannot capture the stochastic interaction,
+    and prior Rayleigh-fading assumptions for the central link are invalid.
 
     '
-  transformation: '(1) Express the received power as a two-component mixture with elevation-angle-dependent
-    LoS probability. (2) Model underlaid transmitters as a homogeneous PPP. (3) Compute the Laplace transform
-    of the aggregate interference from the PPP, conditioning on the LoS/NLoS state. (4) Integrate over
-    the mixture to obtain closed-form (or bounded) coverage probabilities as explicit functions of the
-    tunable parameter and interferer density. (5) For the mobile case, reduce full-area coverage to a
-    disk-covering problem to determine the minimum number of stop-points.
+  transformation: '(1) Express the received power as a two-component mixture with
+    elevation-angle-dependent LoS probability. (2) Model underlaid transmitters as
+    a homogeneous PPP. (3) Compute the Laplace transform of the aggregate interference
+    from the PPP, conditioning on the LoS/NLoS state. (4) Integrate over the mixture
+    to obtain closed-form (or bounded) coverage probabilities as explicit functions
+    of the tunable parameter and interferer density. (5) For the mobile case, reduce
+    full-area coverage to a disk-covering problem to determine the minimum number
+    of stop-points.
 
     '
-  invariant_exploited: 'The Laplace functional of a homogeneous PPP factorizes over independent points,
-    enabling a closed-form expression for the interference distribution despite random node positions.
-    The two-component channel mixture is conditionally independent given the LoS state, allowing decomposition
-    into tractable sub-problems.
+  invariant_exploited: 'The Laplace functional of a homogeneous PPP factorizes over
+    independent points, enabling a closed-form expression for the interference distribution
+    despite random node positions. The two-component channel mixture is conditionally
+    independent given the LoS state, allowing decomposition into tractable sub-problems.
 
     '
-  cost_paid: 'The LoS/NLoS logistic model introduces two environment-dependent constants that must be
-    calibrated; the closed-form coverage expressions are only exact for the D2D tier and yield bounds
-    for the downlink tier; the fixed isotropic pair-distance assumption for the underlaid network is a
-    simplification that may not hold in practice; the mobile-UAV extension assumes FDMA with fixed residence
-    time, which breaks under TDMA scheduling.
+  cost_paid: 'The LoS/NLoS logistic model introduces two environment-dependent constants
+    that must be calibrated; the closed-form coverage expressions are only exact for
+    the D2D tier and yield bounds for the downlink tier; the fixed isotropic pair-distance
+    assumption for the underlaid network is a simplification that may not hold in
+    practice; the mobile-UAV extension assumes FDMA with fixed residence time, which
+    breaks under TDMA scheduling.
 
     '
   preconditions:
-  - Interferer nodes are sufficiently dense and randomly distributed to be modeled as a homogeneous PPP
-  - The LoS/NLoS channel mixture follows a logistic function of elevation angle with known or calibrated
-    parameters
+  - Interferer nodes are sufficiently dense and randomly distributed to be modeled
+    as a homogeneous PPP
+  - The LoS/NLoS channel mixture follows a logistic function of elevation angle with
+    known or calibrated parameters
   - Path loss follows a power-law model with distinct exponents for LoS and NLoS components
-  - The desired-link distance in the underlaid network is fixed or has a known distribution independent
-    of interferer positions
+  - The desired-link distance in the underlaid network is fixed or has a known distribution
+    independent of interferer positions
   failure_modes:
-  - Interferer density approaching infinity causes coverage to collapse to zero, eliminating any useful
-    operating regime
-  - Miscalibration of the LoS/NLoS logistic parameters leads to incorrect coverage predictions and suboptimal
-    altitude selection
-  - Non-isotropic or distance-dependent pairing in the underlaid network invalidates the fixed-distance
-    assumption, breaking closed-form tractability
-  - The disk-covering reduction for the mobile case assumes uniform user density and FDMA access; TDMA
-    or clustered deployments require a different covering strategy
+  - Interferer density approaching infinity causes coverage to collapse to zero, eliminating
+    any useful operating regime
+  - Miscalibration of the LoS/NLoS logistic parameters leads to incorrect coverage
+    predictions and suboptimal altitude selection
+  - Non-isotropic or distance-dependent pairing in the underlaid network invalidates
+    the fixed-distance assumption, breaking closed-form tractability
+  - The disk-covering reduction for the mobile case assumes uniform user density and
+    FDMA access; TDMA or clustered deployments require a different covering strategy
 sources:
 - id: ARXIV-1509.01187
-  title: 'Unmanned Aerial Vehicle With Underlaid Device-to-Device Communications: Performance and Tradeoffs'
+  title: 'Unmanned Aerial Vehicle With Underlaid Device-to-Device Communications:
+    Performance and Tradeoffs'
   url: https://doi.org/10.1109/twc.2016.2531652
 solves:
 - P-unmanned-aerial-vehicle-with-underlaid-device-to-device-
@@ -209,6 +230,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

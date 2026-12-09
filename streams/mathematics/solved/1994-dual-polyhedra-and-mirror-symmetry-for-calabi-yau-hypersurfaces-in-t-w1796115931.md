@@ -12,131 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ced50fc2c1a363eb09a1f29ad98634dd6e60674eb5ab94cdde544b5857fb2e7a
-one_sentence_insight: Every reflexive lattice polyhedron has a dual that is also reflexive, creating a
-  purely combinatorial involution that maps families of Calabi-Yau hypersurfaces to their mirror partners.
-the_trick: Encode the Calabi-Yau condition as a lattice-point constraint—every facet hyperplane sits at
-  integral distance exactly 1 from the origin—then exploit the polarity identity (Δ*)* = Δ to obtain an
-  exact, algorithmic mirror map. This converts a deep geometric symmetry into a finite combinatorial involution
-  on polyhedra, making mirror pairs enumerable and Hodge-number transpositions predictable.
-counterfactual: Without the reflexive-polyhedron framework, mirror symmetry was limited to ad-hoc constructions
-  on weighted projective spaces with no systematic way to enumerate candidates or predict Hodge-number
-  transpositions. There would be no combinatorial bridge connecting ambient toric geometry to hypersurface
-  topology.
+one_sentence_insight: Every reflexive lattice polyhedron has a dual that is also reflexive,
+  creating a purely combinatorial involution that maps families of Calabi-Yau hypersurfaces
+  to their mirror partners.
+the_trick: Encode the Calabi-Yau condition as a lattice-point constraint—every facet
+  hyperplane sits at integral distance exactly 1 from the origin—then exploit the
+  polarity identity (Δ*)* = Δ to obtain an exact, algorithmic mirror map. This converts
+  a deep geometric symmetry into a finite combinatorial involution on polyhedra, making
+  mirror pairs enumerable and Hodge-number transpositions predictable.
+counterfactual: Without the reflexive-polyhedron framework, mirror symmetry was limited
+  to ad-hoc constructions on weighted projective spaces with no systematic way to
+  enumerate candidates or predict Hodge-number transpositions. There would be no combinatorial
+  bridge connecting ambient toric geometry to hypersurface topology.
 enabling_conditions:
-- Existence of a natural duality (polarity) on convex lattice polyhedra that preserves the reflexive property
-- Toric variety machinery translating combinatorics of Δ into geometry of the ambient space P_Δ
-- MPCP-desingularization technique resolving singularities of toric Fano varieties via triangulations
-  of Δ*
+- Existence of a natural duality (polarity) on convex lattice polyhedra that preserves
+  the reflexive property
+- Toric variety machinery translating combinatorics of Δ into geometry of the ambient
+  space P_Δ
+- MPCP-desingularization technique resolving singularities of toric Fano varieties
+  via triangulations of Δ*
 - Danilov–Khovanskii formulas connecting mixed Hodge structures to polyhedral data
 problem_structure:
-  objects: Convex lattice polyhedra Δ ⊂ M_ℚ containing the origin, their duals Δ* ⊂ N_ℚ, associated toric
-    varieties P_Δ, and families F(Δ) of Δ-regular affine hypersurfaces (Calabi-Yau varieties with canonical
-    singularities).
-  unknown: A combinatorial involution on the set of all n-dimensional reflexive polyhedra that induces
-    a mirror map between families of Calabi-Yau hypersurfaces, swapping Hodge numbers h^{1,1} ↔ h^{n-1,1}.
-  constraints: The polyhedron must be reflexive (every facet at integral distance 1 from origin) for the
-    hypersurface family to be Calabi-Yau. Singularities of the ambient toric variety must be resolvable
-    via crepant partial desingularization. The hypersurface must be Δ-regular to ensure singularities
-    are controlled by the ambient toric singularities.
-  objective: Prove that the polarity involution Δ ↦ Δ* on reflexive polyhedra induces a mirror symmetry
-    involution on families of Calabi-Yau hypersurfaces, with Hodge numbers transposing under the map.
-  regime: Dimension n ≥ 2 with full smoothness guaranteed for n ≤ 4; higher dimensions retain partial
-    results with codimension-≥4 residual singularities. The framework operates over arbitrary lattices
-    M and N in duality.
-  invariants: 'Normalized volume d_M(Δ) determines the Euler characteristic χ(Z_f) = (-1)^{n-1} d_M(Δ).
-    The face lattice of Δ* is the reverse-incidence dual of Δ''s face lattice. Polarity is an involution:
-    (Δ*)* = Δ.'
+  objects: Convex lattice polyhedra Δ ⊂ M_ℚ containing the origin, their duals Δ*
+    ⊂ N_ℚ, associated toric varieties P_Δ, and families F(Δ) of Δ-regular affine hypersurfaces
+    (Calabi-Yau varieties with canonical singularities).
+  unknown: A combinatorial involution on the set of all n-dimensional reflexive polyhedra
+    that induces a mirror map between families of Calabi-Yau hypersurfaces, swapping
+    Hodge numbers h^{1,1} ↔ h^{n-1,1}.
+  constraints: The polyhedron must be reflexive (every facet at integral distance
+    1 from origin) for the hypersurface family to be Calabi-Yau. Singularities of
+    the ambient toric variety must be resolvable via crepant partial desingularization.
+    The hypersurface must be Δ-regular to ensure singularities are controlled by the
+    ambient toric singularities.
+  objective: Prove that the polarity involution Δ ↦ Δ* on reflexive polyhedra induces
+    a mirror symmetry involution on families of Calabi-Yau hypersurfaces, with Hodge
+    numbers transposing under the map.
+  regime: Dimension n ≥ 2 with full smoothness guaranteed for n ≤ 4; higher dimensions
+    retain partial results with codimension-≥4 residual singularities. The framework
+    operates over arbitrary lattices M and N in duality.
+  invariants: 'Normalized volume d_M(Δ) determines the Euler characteristic χ(Z_f)
+    = (-1)^{n-1} d_M(Δ). The face lattice of Δ* is the reverse-incidence dual of Δ''s
+    face lattice. Polarity is an involution: (Δ*)* = Δ.'
 failed_attempts:
 - approach: Greene–Plesser orbifold construction of mirror pairs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Greene–Plesser construction produced mirror pairs only for Calabi-Yau 3-folds arising
-    as hypersurfaces in 4-dimensional weighted projective spaces, a narrow class that could not be systematically
-    extended to the vast landscape of Calabi-Yau varieties.
+  why_it_failed: The Greene–Plesser construction produced mirror pairs only for Calabi-Yau
+    3-folds arising as hypersurfaces in 4-dimensional weighted projective spaces,
+    a narrow class that could not be systematically extended to the vast landscape
+    of Calabi-Yau varieties.
   span: s:002
 - approach: S.-S. Roan's proof of the Greene–Plesser property
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Roan proved the Greene–Plesser property for that specific construction, but the result
-    did not generalize beyond weighted projective spaces, leaving no unified combinatorial language connecting
-    ambient geometry to hypersurface topology.
+  why_it_failed: Roan proved the Greene–Plesser property for that specific construction,
+    but the result did not generalize beyond weighted projective spaces, leaving no
+    unified combinatorial language connecting ambient geometry to hypersurface topology.
   span: s:004
 - approach: Direct cohomological computation on singular toric ambient spaces
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Calabi-Yau hypersurfaces live inside ambient toric varieties that typically carry singularities,
-    making cohomological computations—especially Hodge numbers—extremely difficult without a simultaneous
-    resolution technique that resolves all members of the family at once.
+  why_it_failed: Calabi-Yau hypersurfaces live inside ambient toric varieties that
+    typically carry singularities, making cohomological computations—especially Hodge
+    numbers—extremely difficult without a simultaneous resolution technique that resolves
+    all members of the family at once.
   span: s:015
 operator_interface:
   requires:
-  - A convex lattice polytope containing the origin in its interior with every facet hyperplane at integral
-    distance exactly 1 from the origin (reflexivity condition)
-  - '{''A full-rank lattice M with its dual lattice N, providing the pairing <.,.>'': ''M x N -> Z''}'
-  - Dimension n <= 4 if smooth Calabi-Yau output is required (MPCP-desingularization resolves singularities
-    only up to codimension 3 in low dimensions)
+  - A convex lattice polytope containing the origin in its interior with every facet
+    hyperplane at integral distance exactly 1 from the origin (reflexivity condition)
+  - '{''A full-rank lattice M with its dual lattice N, providing the pairing <.,.>'':
+    ''M x N -> Z''}'
+  - Dimension n <= 4 if smooth Calabi-Yau output is required (MPCP-desingularization
+    resolves singularities only up to codimension 3 in low dimensions)
   produces:
-  - A dual reflexive polytope Delta* in N_Q such that (Delta*)* = Delta, yielding an involution on the
-    set of reflexive polytopes
-  - A bijection between l-dimensional faces of Delta and (n-l-1)-dimensional faces of Delta*, reversing
-    incidence relations
-  - A mirror family of Calabi-Yau hypersurfaces with Hodge numbers transposed (h^{p,q} -> h^{n-p,q})
-  - Combinatorial Euler characteristic and Hodge-Deligne numbers computable from lattice-point counts
-    alone
+  - A dual reflexive polytope Delta* in N_Q such that (Delta*)* = Delta, yielding
+    an involution on the set of reflexive polytopes
+  - A bijection between l-dimensional faces of Delta and (n-l-1)-dimensional faces
+    of Delta*, reversing incidence relations
+  - A mirror family of Calabi-Yau hypersurfaces with Hodge numbers transposed (h^{p,q}
+    -> h^{n-p,q})
+  - Combinatorial Euler characteristic and Hodge-Deligne numbers computable from lattice-point
+    counts alone
   conflicts_with:
-  - Non-reflexive polytopes (origin not interior or facet distances not integral) produce hypersurfaces
-    with nontrivial canonical bundle, breaking the Calabi-Yau condition
-  - Dimensions n >= 5 where MPCP-desingularization cannot fully resolve all singularities, leaving codimension
-    >= 4 singularities
-  - Complete intersections in ambient spaces not arising from a single reflexive polytope (requires extension
-    via quotient relations in category C_n)
+  - Non-reflexive polytopes (origin not interior or facet distances not integral)
+    produce hypersurfaces with nontrivial canonical bundle, breaking the Calabi-Yau
+    condition
+  - Dimensions n >= 5 where MPCP-desingularization cannot fully resolve all singularities,
+    leaving codimension >= 4 singularities
+  - Complete intersections in ambient spaces not arising from a single reflexive polytope
+    (requires extension via quotient relations in category C_n)
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A polarity involution on convex lattice polytopes containing the origin maps each polytope
-    to a dual polytope whose face lattice is order-reversed, and the involution is an exact symmetry when
-    the polytope satisfies a self-dual integrality condition on facet distances.
+  abstract_form: 'A polarity involution on convex lattice polytopes containing the
+    origin maps each polytope to a dual polytope whose face lattice is order-reversed,
+    and the involution is an exact symmetry when the polytope satisfies a self-dual
+    integrality condition on facet distances.
 
     '
-  before_state: 'A convex lattice polytope Delta in M_Q with origin in its interior, encoding a family
-    of hypersurfaces in a toric variety whose singularities and cohomological invariants are inaccessible
-    by direct computation.
+  before_state: 'A convex lattice polytope Delta in M_Q with origin in its interior,
+    encoding a family of hypersurfaces in a toric variety whose singularities and
+    cohomological invariants are inaccessible by direct computation.
 
     '
-  obstacle: 'The ambient space carries singularities that prevent simultaneous resolution across the entire
-    family, and no combinatorial involution exists to systematically pair families with transposed topological
-    invariants.
+  obstacle: 'The ambient space carries singularities that prevent simultaneous resolution
+    across the entire family, and no combinatorial involution exists to systematically
+    pair families with transposed topological invariants.
 
     '
-  transformation: 'Apply the polar dual operation Delta* = {y in N_Q : <x,y> >= -1 for all x in Delta},
-    which is an involution (Delta*)* = Delta on the set of polytopes satisfying the reflexivity integrality
-    condition (every facet at integral distance exactly 1 from origin).
+  transformation: 'Apply the polar dual operation Delta* = {y in N_Q : <x,y> >= -1
+    for all x in Delta}, which is an involution (Delta*)* = Delta on the set of polytopes
+    satisfying the reflexivity integrality condition (every facet at integral distance
+    exactly 1 from origin).
 
     '
-  invariant_exploited: 'Self-duality of the integrality condition under polarity: the constraint that
-    every facet hyperplane is at integral distance 1 from the origin is preserved under the polar dual
-    operation, making the set of reflexive polytopes closed under Delta -> Delta*.
+  invariant_exploited: 'Self-duality of the integrality condition under polarity:
+    the constraint that every facet hyperplane is at integral distance 1 from the
+    origin is preserved under the polar dual operation, making the set of reflexive
+    polytopes closed under Delta -> Delta*.
 
     '
-  cost_paid: 'Combinatorial explosion in enumerating all reflexive polytopes in dimension n (473,800,776
-    in dimension 4); MPCP-desingularization requires choosing a maximal projective triangulation of Delta*,
-    which is non-canonical and may not yield a smooth output for n >= 5.
+  cost_paid: 'Combinatorial explosion in enumerating all reflexive polytopes in dimension
+    n (473,800,776 in dimension 4); MPCP-desingularization requires choosing a maximal
+    projective triangulation of Delta*, which is non-canonical and may not yield a
+    smooth output for n >= 5.
 
     '
   preconditions:
-  - Polytope Delta is convex, contains the origin in its interior, and every facet lies on an affine hyperplane
-    at integral distance exactly 1 from the origin
-  - A full-rank lattice M with dual lattice N and a nondegenerate pairing <.,.>: M x N -> Z are given
+  - Polytope Delta is convex, contains the origin in its interior, and every facet
+    lies on an affine hyperplane at integral distance exactly 1 from the origin
+  - A full-rank lattice M with dual lattice N and a nondegenerate pairing <.,.>: M
+      x N -> Z are given
   - Dimension n <= 4 if a smooth (fully desingularized) output is required
   failure_modes:
-  - If Delta is not reflexive (facet distances not integral or origin not interior), the dual Delta* is
-    not reflexive and the involution property breaks
-  - For n >= 5, MPCP-desingularization leaves unresolved singularities of codimension >= 4, so the output
-    is not a smooth manifold
-  - The construction applies only to hypersurfaces in toric varieties; complete intersections in non-toric
-    ambient spaces fall outside its scope
+  - If Delta is not reflexive (facet distances not integral or origin not interior),
+    the dual Delta* is not reflexive and the involution property breaks
+  - For n >= 5, MPCP-desingularization leaves unresolved singularities of codimension
+    >= 4, so the output is not a smooth manifold
+  - The construction applies only to hypersurfaces in toric varieties; complete intersections
+    in non-toric ambient spaces fall outside its scope
 sources:
 - id: W1796115931
-  title: Dual polyhedra and mirror symmetry for Calabi-Yau hypersurfaces in toric varieties
+  title: Dual polyhedra and mirror symmetry for Calabi-Yau hypersurfaces in toric
+    varieties
   url: https://doi.org/10.1090/jag/1269718
 solves:
 - P-dual-polyhedra-and-mirror-symmetry-for-calabi-yau-hypers
@@ -182,6 +200,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

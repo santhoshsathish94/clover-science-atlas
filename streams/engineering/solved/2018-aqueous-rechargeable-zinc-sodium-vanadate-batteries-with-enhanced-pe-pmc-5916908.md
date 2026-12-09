@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5916908
 kind: solved_problem
-title: Aqueous rechargeable zinc/sodium vanadate batteries with enhanced performance from simultaneous
-  insertion of dual carriers
+title: Aqueous rechargeable zinc/sodium vanadate batteries with enhanced performance
+  from simultaneous insertion of dual carriers
 year: 2018
 streams:
 - engineering
@@ -13,137 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e59a7984e8c793c87f6e1a388987678eda9c3bcd07ef85ca50d89d57ff4a98bb
-one_sentence_insight: Simultaneous H⁺ and Zn²⁺ insertion into a layered sodium vanadate hydrate cathode,
-  stabilized by a Na₂SO₄ electrolyte additive, yields a highly reversible aqueous zinc-ion battery with
-  380 mAh g⁻¹ capacity over 1000 cycles.
-the_trick: 'Adding Na₂SO₄ to the ZnSO₄ electrolyte exploits two effects at once: the excess Na⁺ shifts
-  the dissolution equilibrium of the NVO cathode (Le Chatelier), preventing it from dissolving into the
-  electrolyte, and Na⁺''s lower reduction potential than Zn²⁺ creates an electrostatic shield on the zinc
-  anode that suppresses dendrite nucleation. Simultaneously, the hydrated Na⁺ pillars between V₃O₈ layers
-  stabilize the host structure, enabling both H⁺ (83% of capacity) and Zn²⁺ (17%) to insert and extract
-  reversibly.'
-counterfactual: Without the Na₂SO₄ additive, NVO rapidly dissolves into the plain ZnSO₄ electrolyte and
-  harsh vertical Zn dendrites form on the anode, causing capacity to decay to only 33 mAh g⁻¹ after 300
-  cycles.
+one_sentence_insight: Simultaneous H⁺ and Zn²⁺ insertion into a layered sodium vanadate
+  hydrate cathode, stabilized by a Na₂SO₄ electrolyte additive, yields a highly reversible
+  aqueous zinc-ion battery with 380 mAh g⁻¹ capacity over 1000 cycles.
+the_trick: 'Adding Na₂SO₄ to the ZnSO₄ electrolyte exploits two effects at once: the
+  excess Na⁺ shifts the dissolution equilibrium of the NVO cathode (Le Chatelier),
+  preventing it from dissolving into the electrolyte, and Na⁺''s lower reduction potential
+  than Zn²⁺ creates an electrostatic shield on the zinc anode that suppresses dendrite
+  nucleation. Simultaneously, the hydrated Na⁺ pillars between V₃O₈ layers stabilize
+  the host structure, enabling both H⁺ (83% of capacity) and Zn²⁺ (17%) to insert
+  and extract reversibly.'
+counterfactual: Without the Na₂SO₄ additive, NVO rapidly dissolves into the plain
+  ZnSO₄ electrolyte and harsh vertical Zn dendrites form on the anode, causing capacity
+  to decay to only 33 mAh g⁻¹ after 300 cycles.
 enabling_conditions:
-- Layered V₃O₈ host with hydrated Na⁺ pillars (interlayer spacing large enough for dual H⁺/Zn²⁺ insertion)
-- Na₂SO₄ additive in ZnSO₄ electrolyte to shift dissolution equilibrium and shield against dendrites
-- Nanobelt morphology (50–200 nm width) enabling fast ion kinetics and flexible quasi-solid-state devices
-- Aqueous electrolyte compatibility with both cathode structural stability and anode dendrite suppression
+- Layered V₃O₈ host with hydrated Na⁺ pillars (interlayer spacing large enough for
+  dual H⁺/Zn²⁺ insertion)
+- Na₂SO₄ additive in ZnSO₄ electrolyte to shift dissolution equilibrium and shield
+  against dendrites
+- Nanobelt morphology (50–200 nm width) enabling fast ion kinetics and flexible quasi-solid-state
+  devices
+- Aqueous electrolyte compatibility with both cathode structural stability and anode
+  dendrite suppression
 problem_structure:
-  objects: Layered sodium vanadate hydrate (NaV₃O₈·1.5H₂O) cathode with hydrated Na⁺ interlayer pillars;
-    aqueous ZnSO₄ + Na₂SO₄ electrolyte; zinc metal anode; H⁺ and Zn²⁺ as dual charge carriers.
-  unknown: The reversible specific capacity (mAh g⁻¹), cycling retention over long-term operation, and
-    the quantitative partition of H⁺ vs. Zn²⁺ contributions to total charge storage.
-  constraints: Cathode must remain structurally stable in aqueous electrolyte without dissolution; anode
-    must avoid dendrite formation; dual-ion insertion must be electrochemically reversible; vanadium redox
-    (V⁵⁺ → V⁴⁺ → V³⁺) must be reversible on cycling.
-  objective: Maximize reversible capacity and cycling stability of an aqueous zinc-ion battery by identifying
-    and exploiting the true dual-carrier insertion mechanism while suppressing cathode dissolution and
-    anode dendrite growth.
-  regime: Aqueous rechargeable battery regime at near-ambient temperature; moderate C-rates (0.1–4 A g⁻¹);
-    long-term cycling (1000+ cycles); nanoscale layered cathode with interlayer spacing accommodating
-    small ionic carriers.
-  invariants: Total electron transfer per formula unit (4.9 e⁻ per NaV₃O₈·1.5H₂O on first discharge);
-    V₃O₈ layer framework topology (P2₁/m); Na⁺ pillar occupancy between layers; charge balance via combined
-    H⁺ and Zn²⁺ insertion.
+  objects: Layered sodium vanadate hydrate (NaV₃O₈·1.5H₂O) cathode with hydrated Na⁺
+    interlayer pillars; aqueous ZnSO₄ + Na₂SO₄ electrolyte; zinc metal anode; H⁺ and
+    Zn²⁺ as dual charge carriers.
+  unknown: The reversible specific capacity (mAh g⁻¹), cycling retention over long-term
+    operation, and the quantitative partition of H⁺ vs. Zn²⁺ contributions to total
+    charge storage.
+  constraints: Cathode must remain structurally stable in aqueous electrolyte without
+    dissolution; anode must avoid dendrite formation; dual-ion insertion must be electrochemically
+    reversible; vanadium redox (V⁵⁺ → V⁴⁺ → V³⁺) must be reversible on cycling.
+  objective: Maximize reversible capacity and cycling stability of an aqueous zinc-ion
+    battery by identifying and exploiting the true dual-carrier insertion mechanism
+    while suppressing cathode dissolution and anode dendrite growth.
+  regime: Aqueous rechargeable battery regime at near-ambient temperature; moderate
+    C-rates (0.1–4 A g⁻¹); long-term cycling (1000+ cycles); nanoscale layered cathode
+    with interlayer spacing accommodating small ionic carriers.
+  invariants: Total electron transfer per formula unit (4.9 e⁻ per NaV₃O₈·1.5H₂O on
+    first discharge); V₃O₈ layer framework topology (P2₁/m); Na⁺ pillar occupancy
+    between layers; charge balance via combined H⁺ and Zn²⁺ insertion.
 failed_attempts:
-- approach: Conventional single-carrier Zn²⁺-only insertion cathodes (MnO₂, Mo₆S₈, Prussian blue analogs,
-    Na₃V₂(PO₄)₃)
+- approach: Conventional single-carrier Zn²⁺-only insertion cathodes (MnO₂, Mo₆S₈,
+    Prussian blue analogs, Na₃V₂(PO₄)₃)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing cathode candidates assumed only Zn²⁺ insertion and typically exhibited capacities
-    below 300 mAh g⁻¹ with poor cycling stability, failing to exploit the additional H⁺ storage pathway
-    available in aqueous systems.
+  why_it_failed: Existing cathode candidates assumed only Zn²⁺ insertion and typically
+    exhibited capacities below 300 mAh g⁻¹ with poor cycling stability, failing to
+    exploit the additional H⁺ storage pathway available in aqueous systems.
   span: s:005
 - approach: Plain ZnSO₄ electrolyte without Na₂SO₄ additive paired with NVO cathode
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In plain ZnSO₄ electrolyte, NVO suffered from rapid dissolution and Zn dendrite formation
-    on the anode, causing capacity to plummet to 33 mAh g⁻¹ after 300 cycles due to unmitigated degradation
-    pathways.
+  why_it_failed: In plain ZnSO₄ electrolyte, NVO suffered from rapid dissolution and
+    Zn dendrite formation on the anode, causing capacity to plummet to 33 mAh g⁻¹
+    after 300 cycles due to unmitigated degradation pathways.
   span: s:013
-- approach: Ambiguous mechanism assignment across vanadate polymorphs and particle sizes
+- approach: Ambiguous mechanism assignment across vanadate polymorphs and particle
+    sizes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The variety of crystallographic polymorphs and particle sizes made it impossible to disentangle
-    whether H⁺ or Zn²⁺ dominated charge storage, and no prior work demonstrated a simultaneous H⁺/Zn²⁺
-    insertion mechanism in a vanadate system.
+  why_it_failed: The variety of crystallographic polymorphs and particle sizes made
+    it impossible to disentangle whether H⁺ or Zn²⁺ dominated charge storage, and
+    no prior work demonstrated a simultaneous H⁺/Zn²⁺ insertion mechanism in a vanadate
+    system.
   span: s:005
 operator_interface:
   requires:
-  - A host lattice with interlayer spacing exceeding the ionic diameter of at least two distinct carrier
-    species
-  - An electrolyte containing a common anion shared between the primary salt and the additive salt
-  - The additive cation must have a lower reduction potential than the primary depositing cation
+  - A host lattice with interlayer spacing exceeding the ionic diameter of at least
+    two distinct carrier species
+  - An electrolyte containing a common anion shared between the primary salt and the
+    additive salt
+  - The additive cation must have a lower reduction potential than the primary depositing
+    cation
   - Aqueous or protic medium enabling H+ availability for co-insertion
   produces:
-  - Simultaneous multi-species reversible insertion with quantifiable per-carrier capacity partitioning
+  - Simultaneous multi-species reversible insertion with quantifiable per-carrier
+    capacity partitioning
   - Suppressed dissolution of the host lattice via common-ion equilibrium shift
   - Suppressed dendritic electrodeposition via electrostatic shielding layer
   conflicts_with:
-  - Non-aqueous electrolytes where H+ co-insertion is unavailable and only single-carrier mechanism operates
-  - Electrolyte systems where the additive cation shares or exceeds the reduction potential of the primary
-    cation (shielding fails)
-  - Host lattices whose interlayer spacing is below the minimum carrier ionic diameter (no dual insertion
-    possible)
+  - Non-aqueous electrolytes where H+ co-insertion is unavailable and only single-carrier
+    mechanism operates
+  - Electrolyte systems where the additive cation shares or exceeds the reduction
+    potential of the primary cation (shielding fails)
+  - Host lattices whose interlayer spacing is below the minimum carrier ionic diameter
+    (no dual insertion possible)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: multi_carrier_co_insertion_with_equilibrium_shift_shielding
-  abstract_form: 'Introduce a secondary carrier species with a lower reduction potential than the primary
-    carrier into a shared-host insertion system, exploiting a common-ion equilibrium shift to suppress
-    host dissolution and an electrostatic shielding effect to suppress parasitic surface deposition, thereby
-    enabling simultaneous reversible insertion of multiple carrier types into a single host lattice.
+  abstract_form: 'Introduce a secondary carrier species with a lower reduction potential
+    than the primary carrier into a shared-host insertion system, exploiting a common-ion
+    equilibrium shift to suppress host dissolution and an electrostatic shielding
+    effect to suppress parasitic surface deposition, thereby enabling simultaneous
+    reversible insertion of multiple carrier types into a single host lattice.
 
     '
-  before_state: 'A host lattice with open interlayer channels immersed in an electrolyte containing only
-    one electroactive carrier species; the host is thermodynamically unstable in the electrolyte and the
-    primary carrier undergoes uncontrolled surface deposition (dendritic growth) on the counter electrode.
+  before_state: 'A host lattice with open interlayer channels immersed in an electrolyte
+    containing only one electroactive carrier species; the host is thermodynamically
+    unstable in the electrolyte and the primary carrier undergoes uncontrolled surface
+    deposition (dendritic growth) on the counter electrode.
 
     '
-  obstacle: 'Two coupled degradation pathways—host dissolution driven by solubility equilibrium and parasitic
-    dendritic deposition of the primary carrier—each independently cause rapid capacity fade, and neither
-    is addressed by optimizing the host alone or the primary carrier concentration alone.
+  obstacle: 'Two coupled degradation pathways—host dissolution driven by solubility
+    equilibrium and parasitic dendritic deposition of the primary carrier—each independently
+    cause rapid capacity fade, and neither is addressed by optimizing the host alone
+    or the primary carrier concentration alone.
 
     '
-  transformation: 'Add a secondary salt sharing a common anion with the primary electrolyte salt, where
-    the secondary cation (a) shifts the host dissolution equilibrium via common-ion effect and (b) forms
-    an electrostatic shield on the counter electrode surface due to its lower reduction potential, while
-    simultaneously enabling a second carrier species (H+) to co-insert into the host alongside the primary
-    carrier, multiplying the charge-storage channels.
+  transformation: 'Add a secondary salt sharing a common anion with the primary electrolyte
+    salt, where the secondary cation (a) shifts the host dissolution equilibrium via
+    common-ion effect and (b) forms an electrostatic shield on the counter electrode
+    surface due to its lower reduction potential, while simultaneously enabling a
+    second carrier species (H+) to co-insert into the host alongside the primary carrier,
+    multiplying the charge-storage channels.
 
     '
-  invariant_exploited: 'The difference in standard reduction potentials between the secondary and primary
-    cations (ΔE > 0) guarantees preferential adsorption of the secondary cation on the electrode surface
-    before the primary cation can nucleate, creating a repulsive electrostatic layer; additionally, the
-    common-ion solubility product constraint (Ksp = [host_cation]^a [anion]^b) ensures that increasing
-    the secondary cation concentration suppresses host dissolution.
+  invariant_exploited: 'The difference in standard reduction potentials between the
+    secondary and primary cations (ΔE > 0) guarantees preferential adsorption of the
+    secondary cation on the electrode surface before the primary cation can nucleate,
+    creating a repulsive electrostatic layer; additionally, the common-ion solubility
+    product constraint (Ksp = [host_cation]^a [anion]^b) ensures that increasing the
+    secondary cation concentration suppresses host dissolution.
 
     '
-  cost_paid: 'Partial irreversibility of the secondary carrier insertion (only partial extraction on charge,
-    leaving residual mass in the host); reduced energy density when accounting for full-cell mass including
-    electrolyte; slight capacity fading under mechanical deformation in quasi-solid-state configurations.
+  cost_paid: 'Partial irreversibility of the secondary carrier insertion (only partial
+    extraction on charge, leaving residual mass in the host); reduced energy density
+    when accounting for full-cell mass including electrolyte; slight capacity fading
+    under mechanical deformation in quasi-solid-state configurations.
 
     '
   preconditions:
-  - Host lattice interlayer spacing must exceed the ionic diameter of both carrier species
-  - Secondary salt must share a common anion with the primary salt to enable equilibrium shift
-  - Secondary cation reduction potential must be lower than primary cation reduction potential for shielding
-    to function
-  - Aqueous or protic medium must be available to supply the secondary carrier (H+) for co-insertion
+  - Host lattice interlayer spacing must exceed the ionic diameter of both carrier
+    species
+  - Secondary salt must share a common anion with the primary salt to enable equilibrium
+    shift
+  - Secondary cation reduction potential must be lower than primary cation reduction
+    potential for shielding to function
+  - Aqueous or protic medium must be available to supply the secondary carrier (H+)
+    for co-insertion
   failure_modes:
-  - If the secondary cation reduction potential is not lower than the primary cation's, the electrostatic
-    shield does not form and dendrites persist
-  - If no common anion is shared between primary and secondary salts, the equilibrium shift does not suppress
-    host dissolution
-  - If the host interlayer spacing is too small for the secondary carrier, only single-carrier insertion
-    occurs and the capacity multiplication is lost
-  - In non-aqueous electrolytes, H+ is unavailable and the dual-carrier mechanism collapses to single-carrier
-    operation
+  - If the secondary cation reduction potential is not lower than the primary cation's,
+    the electrostatic shield does not form and dendrites persist
+  - If no common anion is shared between primary and secondary salts, the equilibrium
+    shift does not suppress host dissolution
+  - If the host interlayer spacing is too small for the secondary carrier, only single-carrier
+    insertion occurs and the capacity multiplication is lost
+  - In non-aqueous electrolytes, H+ is unavailable and the dual-carrier mechanism
+    collapses to single-carrier operation
 sources:
 - id: PMC-5916908
-  title: Aqueous rechargeable zinc/sodium vanadate batteries with enhanced performance from simultaneous
-    insertion of dual carriers
+  title: Aqueous rechargeable zinc/sodium vanadate batteries with enhanced performance
+    from simultaneous insertion of dual carriers
   url: https://doi.org/10.1038/s41467-018-04060-8
 solves:
 - P-aqueous-rechargeable-zinc-sodium-vanadate-batteries-with
@@ -188,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

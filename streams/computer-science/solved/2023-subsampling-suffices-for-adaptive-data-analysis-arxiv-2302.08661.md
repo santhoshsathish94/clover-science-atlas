@@ -12,59 +12,68 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 98186c38743210105af1e311bba9a2da18da31aa30e65b89cfbb8b02d77a23a2
-one_sentence_insight: Subsampling queries in adaptive data analysis tolerate roughly n² queries without
-  differential privacy by replacing DP with average leave-many-out KL stability routed through mutual
-  information.
-the_trick: Generalize leave-one-out KL stability to leave-many-out KL (ALMOKL) stability, where m > 1
-  points are removed simultaneously, and prove that subsampling queries of size w are ALMOKL stable with
-  parameter ε = w(|Y|−1)/(n−m+1). At m = ⌈n/2⌉ this yields ε/m = O(w|Y|/n²), which—via a half-conditional
-  entropy amortized argument bounding mutual information—unlocks approximately n² adaptive queries instead
-  of the n-query cap imposed by differential privacy.
-counterfactual: Without ALMOKL stability, one is stuck with differential privacy, whose worst-case neighbor
-  model forces δ ≥ 1/n even for the simplest single-point query, capping adaptive queries at roughly n.
-  The averaging effect inherent in subsampling—where removing one point from a large sample barely shifts
-  the output distribution—goes entirely uncaptured, wasting the structural slack that subsampling provides.
+one_sentence_insight: Subsampling queries in adaptive data analysis tolerate roughly
+  n² queries without differential privacy by replacing DP with average leave-many-out
+  KL stability routed through mutual information.
+the_trick: Generalize leave-one-out KL stability to leave-many-out KL (ALMOKL) stability,
+  where m > 1 points are removed simultaneously, and prove that subsampling queries
+  of size w are ALMOKL stable with parameter ε = w(|Y|−1)/(n−m+1). At m = ⌈n/2⌉ this
+  yields ε/m = O(w|Y|/n²), which—via a half-conditional entropy amortized argument
+  bounding mutual information—unlocks approximately n² adaptive queries instead of
+  the n-query cap imposed by differential privacy.
+counterfactual: Without ALMOKL stability, one is stuck with differential privacy,
+  whose worst-case neighbor model forces δ ≥ 1/n even for the simplest single-point
+  query, capping adaptive queries at roughly n. The averaging effect inherent in subsampling—where
+  removing one point from a large sample barely shifts the output distribution—goes
+  entirely uncaptured, wasting the structural slack that subsampling provides.
 enabling_conditions:
-- Queries are subsampling queries (each inspects a fixed-size subset w of the sample), not arbitrary worst-case
-  neighbor queries.
-- The stability notion averages over random removal of m points, so the cost of a critical point is modulated
-  by its removal probability ~1/n rather than treated as worst-case.
-- A new Hoeffding-type reduction theorem for U-statistics exists to concentrate w-point subsampling stability
-  down to 1-point subsampling on a smaller effective dataset.
-- Mutual information between sample and responses can be bounded via a half-conditional entropy potential
-  that decreases by a controlled amount per ALMOKL-stable query.
+- Queries are subsampling queries (each inspects a fixed-size subset w of the sample),
+  not arbitrary worst-case neighbor queries.
+- The stability notion averages over random removal of m points, so the cost of a
+  critical point is modulated by its removal probability ~1/n rather than treated
+  as worst-case.
+- A new Hoeffding-type reduction theorem for U-statistics exists to concentrate w-point
+  subsampling stability down to 1-point subsampling on a smaller effective dataset.
+- Mutual information between sample and responses can be bounded via a half-conditional
+  entropy potential that decreases by a controlled amount per ALMOKL-stable query.
 problem_structure:
-  objects: 'A dataset S of n i.i.d. samples from distribution D, a family of T adaptively chosen subsampling
-    queries φ: X^w → Y, and a randomized mechanism M mapping the sample to output distributions over Y.'
-  unknown: A tight bound on the expected squared bias (generalization error) of each query answer as a
-    function of n, T, w, and |Y|, valid for adaptively chosen queries.
-  constraints: Queries are chosen adaptively (query t may depend on answers to queries 1..t−1). Each query
-    inspects exactly w points from S. The output space Y is finite. No differential privacy noise is added—the
-    mechanism must be the raw empirical answer.
-  objective: Minimize the expected squared bias between empirical and population answers across all T
-    adaptive queries, proving a bound that scales favorably in n (ideally O(1/n²) for the adaptive penalty
-    term).
-  regime: Large-sample regime n → ∞ with subsample size w fixed or growing slowly relative to n, number
-    of queries T polynomial in n, and finite output alphabet |Y|.
-  invariants: The ALMOKL stability parameter ε/m scales as O(w|Y|/n²) regardless of the specific query
-    structure, and the half-conditional entropy potential H_half(S) provides a monotone accounting resource
-    that decreases by at most (n/m)·ε_t per query.
+  objects: 'A dataset S of n i.i.d. samples from distribution D, a family of T adaptively
+    chosen subsampling queries φ: X^w → Y, and a randomized mechanism M mapping the
+    sample to output distributions over Y.'
+  unknown: A tight bound on the expected squared bias (generalization error) of each
+    query answer as a function of n, T, w, and |Y|, valid for adaptively chosen queries.
+  constraints: Queries are chosen adaptively (query t may depend on answers to queries
+    1..t−1). Each query inspects exactly w points from S. The output space Y is finite.
+    No differential privacy noise is added—the mechanism must be the raw empirical
+    answer.
+  objective: Minimize the expected squared bias between empirical and population answers
+    across all T adaptive queries, proving a bound that scales favorably in n (ideally
+    O(1/n²) for the adaptive penalty term).
+  regime: Large-sample regime n → ∞ with subsample size w fixed or growing slowly
+    relative to n, number of queries T polynomial in n, and finite output alphabet
+    |Y|.
+  invariants: The ALMOKL stability parameter ε/m scales as O(w|Y|/n²) regardless of
+    the specific query structure, and the half-conditional entropy potential H_half(S)
+    provides a monotone accounting resource that decreases by at most (n/m)·ε_t per
+    query.
 failed_attempts:
 - approach: Differential privacy (DP) with noise addition and adaptive composition
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: DP's worst-case neighbor model forces δ ≥ 1/n even for the simplest subsampling query
-    (one point, one bit output), because there exist neighboring datasets where the output distribution
-    shifts from Ber(0) to Ber(1/n). This δ floor caps the number of adaptively composable queries at approximately
-    n, yielding trivial generalization bounds for any n²-scale query budget.
+  why_it_failed: DP's worst-case neighbor model forces δ ≥ 1/n even for the simplest
+    subsampling query (one point, one bit output), because there exist neighboring
+    datasets where the output distribution shifts from Ber(0) to Ber(1/n). This δ
+    floor caps the number of adaptively composable queries at approximately n, yielding
+    trivial generalization bounds for any n²-scale query budget.
   span: s:002
 - approach: ALOOKL (leave-one-out KL) stability
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ALOOKL stability, which removes only a single point, gives stability ≈ 1/n² for w=1 queries
-    but does not extend cleanly to larger subsample sizes w > 1. Any stability notion based on removing
-    a single point cannot capture the combinatorial structure of multi-point subsampling queries, and
-    extending to removing many points requires new concentration tools for U-statistics that did not previously
+  why_it_failed: ALOOKL stability, which removes only a single point, gives stability
+    ≈ 1/n² for w=1 queries but does not extend cleanly to larger subsample sizes w
+    > 1. Any stability notion based on removing a single point cannot capture the
+    combinatorial structure of multi-point subsampling queries, and extending to removing
+    many points requires new concentration tools for U-statistics that did not previously
     exist.
   span: s:018
 operator_interface:
@@ -76,68 +85,77 @@ operator_interface:
   produces:
   - Expected squared bias O(w^2 T |Y| / n^2 + w log(T|Y|) / n) for T adaptive queries
   - Adaptive query tolerance of approximately n^2 (vs approximately n under DP)
-  - High-probability guarantee 2^{-Omega(k)} for w=1 queries via block direct-product reduction
+  - High-probability guarantee 2^{-Omega(k)} for w=1 queries via block direct-product
+    reduction
   conflicts_with:
   - Queries where w grows proportionally to n (inherent bias term dominates)
-  - High-probability boost for w >= 2 (requires reduction to w=1 or weaker Markov bound)
-  - Settings requiring worst-case per-neighbor guarantees (ALMOKL is average-case over removals)
+  - High-probability boost for w >= 2 (requires reduction to w=1 or weaker Markov
+    bound)
+  - Settings requiring worst-case per-neighbor guarantees (ALMOKL is average-case
+    over removals)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace a worst-case perturbation-stability constraint with an average-case multi-element-removal
-    KL stability notion, prove concentration of the resulting U-statistic via a generalized Hoeffding
-    reduction, and amortize mutual information through a half-conditional entropy potential to bound adaptive
-    overfitting bias.
+  abstract_form: 'Replace a worst-case perturbation-stability constraint with an average-case
+    multi-element-removal KL stability notion, prove concentration of the resulting
+    U-statistic via a generalized Hoeffding reduction, and amortize mutual information
+    through a half-conditional entropy potential to bound adaptive overfitting bias.
 
     '
-  before_state: 'A randomized algorithm answers T adaptively chosen queries on a sample of size n, where
-    each query inspects w points and returns a value in a finite alphabet. A worst-case stability constraint
-    (e.g., DP) is imposed, requiring output distributions to remain close for any single-element perturbation.
+  before_state: 'A randomized algorithm answers T adaptively chosen queries on a sample
+    of size n, where each query inspects w points and returns a value in a finite
+    alphabet. A worst-case stability constraint (e.g., DP) is imposed, requiring output
+    distributions to remain close for any single-element perturbation.
 
     '
-  obstacle: 'The worst-case single-element perturbation model is too strict for averaging-type queries:
-    even the simplest query forces a non-trivial relaxation parameter proportional to 1/n, exhausting
-    the stability budget after approximately n queries. Single-element removal stability cannot capture
-    the structure of multi-point subsampling, and no existing concentration tool handles the resulting
-    U-statistic dependency.
+  obstacle: 'The worst-case single-element perturbation model is too strict for averaging-type
+    queries: even the simplest query forces a non-trivial relaxation parameter proportional
+    to 1/n, exhausting the stability budget after approximately n queries. Single-element
+    removal stability cannot capture the structure of multi-point subsampling, and
+    no existing concentration tool handles the resulting U-statistic dependency.
 
     '
-  transformation: '(1) Define a new stability notion: expected KL divergence between the algorithm''s
-    output on the full sample and its output on a random subset of size n-m, bounded by epsilon. (2) Construct
-    a predictor that mixes a uniform guess (probability 1/n) with the query on a random sub-subset, absorbing
-    worst-case sensitivity. (3) Prove stability via a generalized Hoeffding reduction for U-statistics,
-    reducing w-point subsampling to 1-point subsampling on a smaller effective sample. (4) Track a half-conditional
-    entropy potential that decreases by at most (n/m)*epsilon_t per query, bounding total mutual information.
-    (5) Convert the MI bound to per-query squared bias.
+  transformation: '(1) Define a new stability notion: expected KL divergence between
+    the algorithm''s output on the full sample and its output on a random subset of
+    size n-m, bounded by epsilon. (2) Construct a predictor that mixes a uniform guess
+    (probability 1/n) with the query on a random sub-subset, absorbing worst-case
+    sensitivity. (3) Prove stability via a generalized Hoeffding reduction for U-statistics,
+    reducing w-point subsampling to 1-point subsampling on a smaller effective sample.
+    (4) Track a half-conditional entropy potential that decreases by at most (n/m)*epsilon_t
+    per query, bounding total mutual information. (5) Convert the MI bound to per-query
+    squared bias.
 
     '
-  invariant_exploited: 'The averaging structure of subsampling queries: removing m points from a sample
-    of size n changes the output distribution only in expectation, with the probability of encountering
-    a critical configuration scaling as m/n rather than 1. The convexity of KL divergence enables the
-    Hoeffding-type reduction from w-point to 1-point subsampling, and the half-conditional entropy potential
-    provides a telescoping decomposition of mutual information across adaptive queries.
+  invariant_exploited: 'The averaging structure of subsampling queries: removing m
+    points from a sample of size n changes the output distribution only in expectation,
+    with the probability of encountering a critical configuration scaling as m/n rather
+    than 1. The convexity of KL divergence enables the Hoeffding-type reduction from
+    w-point to 1-point subsampling, and the half-conditional entropy potential provides
+    a telescoping decomposition of mutual information across adaptive queries.
 
     '
-  cost_paid: 'The stability parameter scales as w|Y|/n rather than being query-independent; the final
-    bias bound carries a leading term O(w^2 T |Y| / n^2) that grows with subsample size w and alphabet
-    size |Y|; the high-probability boost is restricted to w=1 queries and requires a direct-product reduction
-    over independent blocks, multiplying the effective sample size requirement by a constant factor.
+  cost_paid: 'The stability parameter scales as w|Y|/n rather than being query-independent;
+    the final bias bound carries a leading term O(w^2 T |Y| / n^2) that grows with
+    subsample size w and alphabet size |Y|; the high-probability boost is restricted
+    to w=1 queries and requires a direct-product reduction over independent blocks,
+    multiplying the effective sample size requirement by a constant factor.
 
     '
   preconditions:
   - Sample size n must satisfy n >> w (subsample size much smaller than total sample)
   - Output alphabet Y must be finite with known bounded size |Y|
-  - Queries must be subsampling queries (each inspects at most w fixed-size subsets of the sample)
+  - Queries must be subsampling queries (each inspects at most w fixed-size subsets
+    of the sample)
   - Removal parameter m must satisfy w <= m <= n
   - For high-probability guarantee, all queries must have w = 1
   failure_modes:
-  - When w = Theta(n), the inherent non-adaptive bias term O(w log(T|Y|)/n) dominates and no adaptive
-    mechanism helps
-  - For w >= 2, only expectation (Markov) bounds are available; high-probability concentration fails without
-    reduction to w=1
-  - The ALMOKL stability parameter m must be at least w; if m < w the U-statistic concentration theorem
-    does not apply
-  - Queries that are not subsampling queries (e.g., queries that adaptively select which points to inspect
-    based on prior answers) fall outside the stability proof
+  - When w = Theta(n), the inherent non-adaptive bias term O(w log(T|Y|)/n) dominates
+    and no adaptive mechanism helps
+  - For w >= 2, only expectation (Markov) bounds are available; high-probability concentration
+    fails without reduction to w=1
+  - The ALMOKL stability parameter m must be at least w; if m < w the U-statistic
+    concentration theorem does not apply
+  - Queries that are not subsampling queries (e.g., queries that adaptively select
+    which points to inspect based on prior answers) fall outside the stability proof
 sources:
 - id: ARXIV-2302.08661
   title: Subsampling Suffices for Adaptive Data Analysis
@@ -185,6 +203,7 @@ provenance:
     exec_on: eng-18
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

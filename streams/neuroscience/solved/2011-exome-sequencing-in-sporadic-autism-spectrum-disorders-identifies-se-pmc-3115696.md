@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3115696
 kind: solved_problem
-title: Exome sequencing in sporadic autism spectrum disorders identifies severe de novo mutations
+title: Exome sequencing in sporadic autism spectrum disorders identifies severe de
+  novo mutations
 year: 2011
 streams:
 - neuroscience
@@ -12,175 +13,196 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: be9d1113f77383882fa4cc302c14adf68bf03f29e217e358629606bb9b863a8e
-one_sentence_insight: Trio-based exome sequencing with aggressive population filtering and conservation
-  scoring reveals that de novo protein-altering mutations at highly conserved residues drive severe sporadic
-  autism.
-the_trick: By sequencing all three members of a family trio, the team computationally subtracted inherited
-  variants to isolate true de novo events, then applied evolutionary conservation filters (GERP) and amino-acid
-  disruption scores (Grantham) against simulated null distributions to distinguish functionally impactful
-  mutations from background noise. This multi-layered strategy—population database filtering, Sanger confirmation,
-  and statistical enrichment testing—reduced a catastrophically low signal-to-noise ratio into a tractable
-  set of validated, functionally meaningful candidates.
-counterfactual: Without trio-based filtering, the expected rarity of true de novo events (fewer than one
-  per trio) would be swamped by false positives from parental undercalling, making it impossible to identify
-  the small number of genuinely disruptive mutations. Without conservation scoring, the resulting mutation
-  list would be indistinguishable from random sequencing noise, offering no functional prioritization.
+one_sentence_insight: Trio-based exome sequencing with aggressive population filtering
+  and conservation scoring reveals that de novo protein-altering mutations at highly
+  conserved residues drive severe sporadic autism.
+the_trick: By sequencing all three members of a family trio, the team computationally
+  subtracted inherited variants to isolate true de novo events, then applied evolutionary
+  conservation filters (GERP) and amino-acid disruption scores (Grantham) against
+  simulated null distributions to distinguish functionally impactful mutations from
+  background noise. This multi-layered strategy—population database filtering, Sanger
+  confirmation, and statistical enrichment testing—reduced a catastrophically low
+  signal-to-noise ratio into a tractable set of validated, functionally meaningful
+  candidates.
+counterfactual: Without trio-based filtering, the expected rarity of true de novo
+  events (fewer than one per trio) would be swamped by false positives from parental
+  undercalling, making it impossible to identify the small number of genuinely disruptive
+  mutations. Without conservation scoring, the resulting mutation list would be indistinguishable
+  from random sequencing noise, offering no functional prioritization.
 enabling_conditions:
 - Whole-exome sequencing with ~90% target coverage across all 60 trio members
-- Access to large population variant databases (dbSNP, 1000 Genomes, 1,490 in-house exomes) for aggressive
-  filtering
-- Evolutionary conservation metrics (GERP) and amino-acid substitution scores (Grantham) calibrated against
-  simulated null distributions
+- Access to large population variant databases (dbSNP, 1000 Genomes, 1,490 in-house
+  exomes) for aggressive filtering
+- Evolutionary conservation metrics (GERP) and amino-acid substitution scores (Grantham)
+  calibrated against simulated null distributions
 - Sanger sequencing for orthogonal validation of candidate de novo calls
-- Clinical phenotyping (IQ, calibrated severity scores) enabling dose-response correlation with mutation
-  impact
+- Clinical phenotyping (IQ, calibrated severity scores) enabling dose-response correlation
+  with mutation impact
 problem_structure:
-  objects: Protein-coding single-nucleotide variants in exomes of affected child and two unaffected parents,
-    annotated with evolutionary conservation (GERP) and amino-acid disruption (Grantham) scores.
-  unknown: The set of de novo mutations that are functionally impactful (protein-altering at conserved
-    residues) and potentially causative for sporadic ASD in each proband.
-  constraints: True de novo events are extremely rare (<1 per trio in the targeted exome), requiring subtraction
-    of inherited variants via trio genotyping. Locus heterogeneity means each causal mutation likely occurs
-    in a different gene, precluding per-gene statistical power. Population databases must be exhaustively
-    filtered to avoid false positives from common or undercalled variants.
-  objective: Identify and statistically validate de novo protein-altering mutations enriched at evolutionarily
-    conserved residues, then correlate their presence with clinical severity to establish a dose-response
-    relationship.
-  regime: Small-sample regime (20 trios) with extreme locus heterogeneity, where individual gene hits
-    cannot be assessed statistically in isolation but aggregate conservation enrichment can be tested
-    against simulated null distributions.
-  invariants: De novo mutations arise spontaneously (not inherited), are confirmed absent in both parental
-    genomes, and show a skewed transition-to-transversion ratio (18:2) with strong paternal-age bias,
-    consistent with known mutational processes.
+  objects: Protein-coding single-nucleotide variants in exomes of affected child and
+    two unaffected parents, annotated with evolutionary conservation (GERP) and amino-acid
+    disruption (Grantham) scores.
+  unknown: The set of de novo mutations that are functionally impactful (protein-altering
+    at conserved residues) and potentially causative for sporadic ASD in each proband.
+  constraints: True de novo events are extremely rare (<1 per trio in the targeted
+    exome), requiring subtraction of inherited variants via trio genotyping. Locus
+    heterogeneity means each causal mutation likely occurs in a different gene, precluding
+    per-gene statistical power. Population databases must be exhaustively filtered
+    to avoid false positives from common or undercalled variants.
+  objective: Identify and statistically validate de novo protein-altering mutations
+    enriched at evolutionarily conserved residues, then correlate their presence with
+    clinical severity to establish a dose-response relationship.
+  regime: Small-sample regime (20 trios) with extreme locus heterogeneity, where individual
+    gene hits cannot be assessed statistically in isolation but aggregate conservation
+    enrichment can be tested against simulated null distributions.
+  invariants: De novo mutations arise spontaneously (not inherited), are confirmed
+    absent in both parental genomes, and show a skewed transition-to-transversion
+    ratio (18:2) with strong paternal-age bias, consistent with known mutational processes.
 failed_attempts:
 - approach: Array-based CGH screening for large de novo copy number variants
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Array-based analysis could only detect large de novo CNVs (>250 kbp), leaving the much
-    larger class of coding-sequence point mutations completely invisible, which meant the majority of
-    potentially causative small variants were never observed.
+  why_it_failed: Array-based analysis could only detect large de novo CNVs (>250 kbp),
+    leaving the much larger class of coding-sequence point mutations completely invisible,
+    which meant the majority of potentially causative small variants were never observed.
   span: s:004
-- approach: Unfiltered exome sequencing without trio-based subtraction and population database filtering
+- approach: Unfiltered exome sequencing without trio-based subtraction and population
+    database filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without rigorous filtering against population databases and trio genotyping, the expected
-    rarity of true de novo events would be swamped by false positives from parental undercalling or systematic
-    errors, making it impossible to distinguish genuine de novo mutations from noise.
+  why_it_failed: Without rigorous filtering against population databases and trio
+    genotyping, the expected rarity of true de novo events would be swamped by false
+    positives from parental undercalling or systematic errors, making it impossible
+    to distinguish genuine de novo mutations from noise.
   span: s:005
 - approach: Per-gene statistical assessment of individual de novo mutation hits
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Locus heterogeneity meant that even if real de novo mutations were found, each would
-    occur in a different gene, precluding statistical assessment for any specific locus despite their
-    deleterious nature—each gene had too few observations for individual significance testing.
+  why_it_failed: Locus heterogeneity meant that even if real de novo mutations were
+    found, each would occur in a different gene, precluding statistical assessment
+    for any specific locus despite their deleterious nature—each gene had too few
+    observations for individual significance testing.
   span: s:007
 operator_interface:
   requires:
-  - A family-trio design (affected proband + two unaffected parents) enabling subtractive isolation of
-    de novo events
-  - A sufficiently large population variant database (or in-house cohort) to serve as a noise-filtering
-    reference
-  - An evolutionary conservation score (e.g., GERP) and an amino-acid disruption score (e.g., Grantham)
-    computable per variant
-  - Prior exclusion of large structural variants (CNVs) to narrow the search space to point mutations
+  - A family-trio design (affected proband + two unaffected parents) enabling subtractive
+    isolation of de novo events
+  - A sufficiently large population variant database (or in-house cohort) to serve
+    as a noise-filtering reference
+  - An evolutionary conservation score (e.g., GERP) and an amino-acid disruption score
+    (e.g., Grantham) computable per variant
+  - Prior exclusion of large structural variants (CNVs) to narrow the search space
+    to point mutations
   produces:
-  - A validated set of de novo protein-altering mutations per trio, filtered against population noise
-  - A statistical enrichment signal (conservation + disruption) distinguishing functional de novo mutations
-    from background
-  - Candidate gene-disease links with severity correlation, even when individual gene hits are too rare
-    for standalone significance
+  - A validated set of de novo protein-altering mutations per trio, filtered against
+    population noise
+  - A statistical enrichment signal (conservation + disruption) distinguishing functional
+    de novo mutations from background
+  - Candidate gene-disease links with severity correlation, even when individual gene
+    hits are too rare for standalone significance
   conflicts_with:
-  - Cases where the phenotype is driven by inherited (not de novo) variants, making trio subtraction remove
-    the true signal
-  - Loci so heterogeneous that even aggregated enrichment cannot reach statistical power without cohort
-    sizes far exceeding the study
-  - Genomic regions with poor sequencing coverage or high systematic error rates where parental undercalling
-    cannot be corrected by Sanger confirmation alone
+  - Cases where the phenotype is driven by inherited (not de novo) variants, making
+    trio subtraction remove the true signal
+  - Loci so heterogeneous that even aggregated enrichment cannot reach statistical
+    power without cohort sizes far exceeding the study
+  - Genomic regions with poor sequencing coverage or high systematic error rates where
+    parental undercalling cannot be corrected by Sanger confirmation alone
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Subtract a known inherited component from a noisy composite signal by differencing against
-    two clean reference
+  abstract_form: 'Subtract a known inherited component from a noisy composite signal
+    by differencing against two clean reference
 
-    channels, then apply a multi-layer population-noise filter and a conservation-based null-hypothesis
-    test to
+    channels, then apply a multi-layer population-noise filter and a conservation-based
+    null-hypothesis test to
 
-    isolate a rare, functionally meaningful residual signal from a high-background regime.
-
-    '
-  before_state: 'A composite genetic signal in a proband containing a mixture of inherited variants (high-frequency,
-
-    population-common), large structural variants (detectable by array), and a small number of rare
-
-    de novo point mutations (the signal of interest), all embedded in sequencing noise and false-positive
-    calls.
+    isolate a rare, functionally meaningful residual signal from a high-background
+    regime.
 
     '
-  obstacle: 'The signal of interest (de novo point mutations, expected <1 per sample) is orders of magnitude
-    rarer than
+  before_state: 'A composite genetic signal in a proband containing a mixture of inherited
+    variants (high-frequency,
 
-    the nuisance components (inherited variants, common polymorphisms, sequencing artifacts), so direct
-    detection
+    population-common), large structural variants (detectable by array), and a small
+    number of rare
 
-    is swamped by false positives; additionally, extreme locus heterogeneity means each true hit occurs
-    in a
+    de novo point mutations (the signal of interest), all embedded in sequencing noise
+    and false-positive calls.
+
+    '
+  obstacle: 'The signal of interest (de novo point mutations, expected <1 per sample)
+    is orders of magnitude rarer than
+
+    the nuisance components (inherited variants, common polymorphisms, sequencing
+    artifacts), so direct detection
+
+    is swamped by false positives; additionally, extreme locus heterogeneity means
+    each true hit occurs in a
 
     different gene, precluding single-locus statistical testing.
 
     '
-  transformation: '(1) Trio differencing: subtract both parental genomes from the proband genome to cancel
-    inherited variants,
+  transformation: '(1) Trio differencing: subtract both parental genomes from the
+    proband genome to cancel inherited variants,
 
-    isolating candidate de novo events. (2) Aggressive population filtering: remove any candidate found
-    in
+    isolating candidate de novo events. (2) Aggressive population filtering: remove
+    any candidate found in
 
-    population databases or in-house cohorts, orthogonalizing against common-variant nuisance. (3) Conservation
+    population databases or in-house cohorts, orthogonalizing against common-variant
+    nuisance. (3) Conservation
 
-    scoring: compare observed GERP/Grantham distributions against simulated null distributions from control
+    scoring: compare observed GERP/Grantham distributions against simulated null distributions
+    from control
 
-    samples, projecting the residual set onto a functional-impact axis that separates biologically meaningful
+    samples, projecting the residual set onto a functional-impact axis that separates
+    biologically meaningful
 
     mutations from neutral noise.
 
     '
-  invariant_exploited: 'Mendelian inheritance as an exact algebraic constraint: a true de novo mutation
-    is absent from both parental
+  invariant_exploited: 'Mendelian inheritance as an exact algebraic constraint: a
+    true de novo mutation is absent from both parental
 
-    genomes by definition, so trio subtraction is a clean (not approximate) cancellation of the inherited
-    component.
+    genomes by definition, so trio subtraction is a clean (not approximate) cancellation
+    of the inherited component.
 
-    Evolutionary conservation provides an independent axis orthogonal to frequency-based filtering, enabling
-    a
+    Evolutionary conservation provides an independent axis orthogonal to frequency-based
+    filtering, enabling a
 
     second-stage separation of functional from neutral residuals.
 
     '
-  cost_paid: 'Requires sequencing three individuals per case (3× cost multiplier). Aggressive population
-    filtering removes
+  cost_paid: 'Requires sequencing three individuals per case (3× cost multiplier).
+    Aggressive population filtering removes
 
-    true rare variants that happen to match database entries, introducing a small false-negative rate.
-    The small
+    true rare variants that happen to match database entries, introducing a small
+    false-negative rate. The small
 
-    sample size (20 trios) means individual gene hits cannot be statistically validated alone—only aggregate
+    sample size (20 trios) means individual gene hits cannot be statistically validated
+    alone—only aggregate
 
-    enrichment is achievable. Sanger confirmation adds per-candidate cost but is essential for noise control.
+    enrichment is achievable. Sanger confirmation adds per-candidate cost but is essential
+    for noise control.
 
     '
   preconditions:
   - A trio design (affected proband + two biological parents) is available
   - Large structural variants have been independently excluded (e.g., by array CGH)
-  - A sufficiently comprehensive population variant database exists to filter common polymorphisms
+  - A sufficiently comprehensive population variant database exists to filter common
+    polymorphisms
   - Evolutionary conservation scores are computable for the target genomic region
   failure_modes:
-  - If the causal variant is inherited rather than de novo, trio subtraction removes the true signal entirely
-  - If parental genotyping has systematic errors (e.g., allelic dropout), true de novo calls are misclassified
-    as inherited or vice versa
-  - If locus heterogeneity is extreme relative to sample size, aggregate enrichment may be the only detectable
-    signal, leaving individual causal genes unidentified
-  - If the target variants are non-coding or in poorly conserved regions, the conservation-based functional
-    filter loses power
+  - If the causal variant is inherited rather than de novo, trio subtraction removes
+    the true signal entirely
+  - If parental genotyping has systematic errors (e.g., allelic dropout), true de
+    novo calls are misclassified as inherited or vice versa
+  - If locus heterogeneity is extreme relative to sample size, aggregate enrichment
+    may be the only detectable signal, leaving individual causal genes unidentified
+  - If the target variants are non-coding or in poorly conserved regions, the conservation-based
+    functional filter loses power
 sources:
 - id: PMC-3115696
-  title: Exome sequencing in sporadic autism spectrum disorders identifies severe de novo mutations
+  title: Exome sequencing in sporadic autism spectrum disorders identifies severe
+    de novo mutations
   url: https://doi.org/10.1038/ng.835
 solves:
 - P-exome-sequencing-in-sporadic-autism-spectrum-disorders-i
@@ -224,6 +246,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

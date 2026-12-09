@@ -12,149 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 1b2e8b02fc960f31c4613720258c3dbdcdfaa494131ade60201f79386d5dea5b
-one_sentence_insight: A deep residual convolutional network fed raw I/Q samples classifies 24 radio modulation
-  types under severe channel impairments, outperforming hand-crafted feature extractors by 5–6 dB in sensitivity.
-the_trick: Replace all hand-crafted feature extraction with a deep residual CNN that consumes raw, unit-variance-normalized
-  I/Q time-series directly, learning every feature end-to-end from data. Skip connections allow features
-  to operate at multiple scales and depths, enabling very deep networks (up to 121 layers) to train stably,
-  while batch normalization and Alpha Dropout regularize the model. Training on synthetically impaired
-  data (random CFO, SRO, multipath) teaches robustness without explicit compensation.
-counterfactual: Without residual skip connections, a VGG-style CNN drops from 99.8% to 98.3% accuracy
-  at high SNR on the 11-class task. Under moderate local-oscillator offset, the baseline feature-based
-  method loses roughly 6 dB of sensitivity, degrading to about 45% accuracy in the worst case versus about
-  59% for the ResNet.
+one_sentence_insight: A deep residual convolutional network fed raw I/Q samples classifies
+  24 radio modulation types under severe channel impairments, outperforming hand-crafted
+  feature extractors by 5–6 dB in sensitivity.
+the_trick: Replace all hand-crafted feature extraction with a deep residual CNN that
+  consumes raw, unit-variance-normalized I/Q time-series directly, learning every
+  feature end-to-end from data. Skip connections allow features to operate at multiple
+  scales and depths, enabling very deep networks (up to 121 layers) to train stably,
+  while batch normalization and Alpha Dropout regularize the model. Training on synthetically
+  impaired data (random CFO, SRO, multipath) teaches robustness without explicit compensation.
+counterfactual: Without residual skip connections, a VGG-style CNN drops from 99.8%
+  to 98.3% accuracy at high SNR on the 11-class task. Under moderate local-oscillator
+  offset, the baseline feature-based method loses roughly 6 dB of sensitivity, degrading
+  to about 45% accuracy in the worst case versus about 59% for the ResNet.
 enabling_conditions:
-- Raw I/Q samples available as two-channel real-valued input normalized to unit variance (1024-sample
-  observation windows)
-- Deep residual architecture with VGG-style 3x3 filters and 2x2 max-pooling adapted to 1D convolutional
-  time-series processing
-- Synthetic channel impairments (CFO, SRO, multipath delay spread) applied during training to build robustness
-- Batch normalization on convolutional layers and Alpha Dropout on fully connected layers for regularization
-- Large-scale synthetic dataset covering 24 analog and digital modulations with 1 million training examples
-- Over-the-air validation via USRP B210 software-defined radios on the 900 MHz ISM band confirming sim-to-real
-  transfer
+- Raw I/Q samples available as two-channel real-valued input normalized to unit variance
+  (1024-sample observation windows)
+- Deep residual architecture with VGG-style 3x3 filters and 2x2 max-pooling adapted
+  to 1D convolutional time-series processing
+- Synthetic channel impairments (CFO, SRO, multipath delay spread) applied during
+  training to build robustness
+- Batch normalization on convolutional layers and Alpha Dropout on fully connected
+  layers for regularization
+- Large-scale synthetic dataset covering 24 analog and digital modulations with 1
+  million training examples
+- Over-the-air validation via USRP B210 software-defined radios on the 900 MHz ISM
+  band confirming sim-to-real transfer
 problem_structure:
-  objects: 'Raw I/Q time-series samples: each observation is a 1024-sample complex-valued signal represented
-    as a two-channel real-valued array of shape R^(1024 x 2), normalized to unit variance. The full dataset
-    spans 24 modulation types (analog and digital) corrupted by carrier frequency offset, symbol rate
-    offset, multipath delay spread, and additive white Gaussian noise.'
-  unknown: A mapping from each 1024-sample I/Q observation to one of 24 (or 11 in the easier task) discrete
-    modulation-type labels, learned end-to-end without hand-crafted feature engineering.
-  constraints: 'Observation windows are fixed at 1024 samples, limiting the information available per
-    classification. Signals are subject to simultaneous real-world impairments: carrier frequency offset,
-    symbol rate offset, multipath delay spread, and thermal noise at varying SNR levels. The classifier
-    must operate in real time on short windows without waiting to acquire more data.'
-  objective: Maximize classification accuracy (or equivalently minimize error rate) across all modulation
-    types at a given SNR, with secondary emphasis on sensitivity advantage (dB gain) over baseline methods
-    under varying impairment conditions.
-  regime: Finite-sample regime with 1024-sample observation windows and up to 1 million training examples.
-    Performance is evaluated across a range of SNR values (high and low) and under controlled impairment
-    severity (delay spread tau from 0 to 4.0). The problem lives in a moderate-dimensional input space
-    (R^(1024 x 2)) with a large discrete output space (11 or 24 classes).
-  invariants: Unit-variance normalization of I/Q samples is preserved across all inputs. The modulation
-    type label is invariant to carrier frequency offset, symbol rate offset, and multipath delay spread
-    — these are nuisance distortions, not signal-identity changes. The network's learned features must
-    be robust to these impairments without explicit compensation.
+  objects: 'Raw I/Q time-series samples: each observation is a 1024-sample complex-valued
+    signal represented as a two-channel real-valued array of shape R^(1024 x 2), normalized
+    to unit variance. The full dataset spans 24 modulation types (analog and digital)
+    corrupted by carrier frequency offset, symbol rate offset, multipath delay spread,
+    and additive white Gaussian noise.'
+  unknown: A mapping from each 1024-sample I/Q observation to one of 24 (or 11 in
+    the easier task) discrete modulation-type labels, learned end-to-end without hand-crafted
+    feature engineering.
+  constraints: 'Observation windows are fixed at 1024 samples, limiting the information
+    available per classification. Signals are subject to simultaneous real-world impairments:
+    carrier frequency offset, symbol rate offset, multipath delay spread, and thermal
+    noise at varying SNR levels. The classifier must operate in real time on short
+    windows without waiting to acquire more data.'
+  objective: Maximize classification accuracy (or equivalently minimize error rate)
+    across all modulation types at a given SNR, with secondary emphasis on sensitivity
+    advantage (dB gain) over baseline methods under varying impairment conditions.
+  regime: Finite-sample regime with 1024-sample observation windows and up to 1 million
+    training examples. Performance is evaluated across a range of SNR values (high
+    and low) and under controlled impairment severity (delay spread tau from 0 to
+    4.0). The problem lives in a moderate-dimensional input space (R^(1024 x 2)) with
+    a large discrete output space (11 or 24 classes).
+  invariants: Unit-variance normalization of I/Q samples is preserved across all inputs.
+    The modulation type label is invariant to carrier frequency offset, symbol rate
+    offset, and multipath delay spread — these are nuisance distortions, not signal-identity
+    changes. The network's learned features must be robust to these impairments without
+    explicit compensation.
 failed_attempts:
-- approach: Higher-order moment/cumulant feature extraction (HOMs/HOCs) compressing 1024x2 I/Q samples
-    to 28-dimensional statistics
+- approach: Higher-order moment/cumulant feature extraction (HOMs/HOCs) compressing
+    1024x2 I/Q samples to 28-dimensional statistics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The hand-crafted feature extractor compressed each 1024-sample I/Q example from R^(1024
-    x 2) down to R^28, discarding the vast majority of signal information that a learned representation
-    could exploit. The 28-dimensional bottleneck threw away structure needed to distinguish closely related
-    modulations, especially under real-world impairments.
+  why_it_failed: The hand-crafted feature extractor compressed each 1024-sample I/Q
+    example from R^(1024 x 2) down to R^28, discarding the vast majority of signal
+    information that a learned representation could exploit. The 28-dimensional bottleneck
+    threw away structure needed to distinguish closely related modulations, especially
+    under real-world impairments.
   span: s:024
-- approach: XGBoost gradient-boosted tree ensemble on the 28-dimensional compressed features
+- approach: XGBoost gradient-boosted tree ensemble on the 28-dimensional compressed
+    features
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While XGBoost outperformed single decision trees and SVMs on the compressed features,
-    it was fundamentally limited by the information lost in the upstream feature extraction step — no
-    downstream classifier can recover information that was already discarded during compression to 28
-    dimensions.
+  why_it_failed: While XGBoost outperformed single decision trees and SVMs on the
+    compressed features, it was fundamentally limited by the information lost in the
+    upstream feature extraction step — no downstream classifier can recover information
+    that was already discarded during compression to 28 dimensions.
   span: s:011
-- approach: Analytical/statistical decision boundaries derived from HOM/HOC features under idealized AWGN
-    assumptions
+- approach: Analytical/statistical decision boundaries derived from HOM/HOC features
+    under idealized AWGN assumptions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The hand-crafted statistics were derived under idealized AWGN channel assumptions and
-    could not adapt to real-world impairments like local-oscillator offset and multipath fading. Under
-    these conditions the baseline degraded severely, dropping to about 61% accuracy at high SNR in the
-    best impairment case and about 45% in the worst.
+  why_it_failed: The hand-crafted statistics were derived under idealized AWGN channel
+    assumptions and could not adapt to real-world impairments like local-oscillator
+    offset and multipath fading. Under these conditions the baseline degraded severely,
+    dropping to about 61% accuracy at high SNR in the best impairment case and about
+    45% in the worst.
   span: s:035
 operator_interface:
   requires:
-  - Raw high-dimensional input signal (e.g., time-series or spatial samples) that can be normalized to
-    unit variance
-  - Sufficient training data volume (>=10^5 examples) to learn features end-to-end without hand-crafted
-    priors
-  - Ability to generate or augment training data with realistic nuisance-parameter variations (synthetic
-    impairment augmentation)
+  - Raw high-dimensional input signal (e.g., time-series or spatial samples) that
+    can be normalized to unit variance
+  - Sufficient training data volume (>=10^5 examples) to learn features end-to-end
+    without hand-crafted priors
+  - Ability to generate or augment training data with realistic nuisance-parameter
+    variations (synthetic impairment augmentation)
   produces:
-  - Multi-class classification labels with learned hierarchical features directly from raw input, bypassing
-    explicit feature engineering
-  - Robustness to nuisance parameters (frequency offset, timing offset, multipath) without explicit compensation
-    modules
+  - Multi-class classification labels with learned hierarchical features directly
+    from raw input, bypassing explicit feature engineering
+  - Robustness to nuisance parameters (frequency offset, timing offset, multipath)
+    without explicit compensation modules
   conflicts_with:
-  - Regimes where observation windows are too short relative to signal period for any learned feature
-    extractor to capture discriminative structure
-  - Tasks requiring interpretable, hand-designed features for regulatory or analytical traceability
+  - Regimes where observation windows are too short relative to signal period for
+    any learned feature extractor to capture discriminative structure
+  - Tasks requiring interpretable, hand-designed features for regulatory or analytical
+    traceability
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Replace a hand-crafted dimensionality-reduction pipeline with a deep residual neural
-    network that maps raw high-dimensional input directly to class labels, using skip connections to enable
-    effective gradient flow through very deep architectures and learn all intermediate representations
-    end-to-end.
+  abstract_form: 'Replace a hand-crafted dimensionality-reduction pipeline with a
+    deep residual neural network that maps raw high-dimensional input directly to
+    class labels, using skip connections to enable effective gradient flow through
+    very deep architectures and learn all intermediate representations end-to-end.
 
     '
-  before_state: 'A high-dimensional input signal (e.g., 1024 × 2 real-valued samples) is compressed via
-    a fixed, hand-designed feature extractor into a low-dimensional summary (e.g., 28 dimensions) under
-    idealized noise assumptions, then classified by a simple model operating in that compressed space.
+  before_state: 'A high-dimensional input signal (e.g., 1024 × 2 real-valued samples)
+    is compressed via a fixed, hand-designed feature extractor into a low-dimensional
+    summary (e.g., 28 dimensions) under idealized noise assumptions, then classified
+    by a simple model operating in that compressed space.
 
     '
-  obstacle: 'The hand-crafted feature extractor discards the majority of input information during compression
-    and is derived under idealized assumptions (e.g., AWGN only), so it cannot adapt to real-world nuisance
-    parameters (frequency offset, timing offset, multipath) that were not anticipated in the feature design,
-    causing severe accuracy degradation when those parameters are present.
+  obstacle: 'The hand-crafted feature extractor discards the majority of input information
+    during compression and is derived under idealized assumptions (e.g., AWGN only),
+    so it cannot adapt to real-world nuisance parameters (frequency offset, timing
+    offset, multipath) that were not anticipated in the feature design, causing severe
+    accuracy degradation when those parameters are present.
 
     '
   transformation: 'Remove the fixed feature extractor entirely. Feed the raw, unit-variance-normalized
-    input directly into a deep convolutional network with residual skip connections (identity reparameterization
-    of intermediate layers as F(x) + x). The network learns a hierarchy of translation-invariant features
-    through stacked small-kernel convolutions and pooling, with batch normalization and dropout for regularization.
-    Nuisance-parameter robustness is acquired by augmenting training data with randomly drawn impairment
-    values rather than by explicit compensation.
+    input directly into a deep convolutional network with residual skip connections
+    (identity reparameterization of intermediate layers as F(x) + x). The network
+    learns a hierarchy of translation-invariant features through stacked small-kernel
+    convolutions and pooling, with batch normalization and dropout for regularization.
+    Nuisance-parameter robustness is acquired by augmenting training data with randomly
+    drawn impairment values rather than by explicit compensation.
 
     '
-  invariant_exploited: 'Translation-invariance of the signal structure along the input axis (exploited
-    via shared-weight small-kernel convolutions and max-pooling), and the identity-mapping property of
-    residual connections which preserves gradient magnitude through depth, enabling optimization of very
-    deep networks (up to 121 layers) without vanishing gradients.
+  invariant_exploited: 'Translation-invariance of the signal structure along the input
+    axis (exploited via shared-weight small-kernel convolutions and max-pooling),
+    and the identity-mapping property of residual connections which preserves gradient
+    magnitude through depth, enabling optimization of very deep networks (up to 121
+    layers) without vanishing gradients.
 
     '
-  cost_paid: 'Substantially higher computational cost during training (deep network with up to 121 layers,
-    10^6 training examples) and inference compared to a 28-dimensional feature extractor + shallow classifier;
-    requires large labeled datasets; learned features are opaque and non-interpretable; performance still
-    degrades under extreme nuisance-parameter values (e.g., severe multipath delay spread reduces accuracy
+  cost_paid: 'Substantially higher computational cost during training (deep network
+    with up to 121 layers, 10^6 training examples) and inference compared to a 28-dimensional
+    feature extractor + shallow classifier; requires large labeled datasets; learned
+    features are opaque and non-interpretable; performance still degrades under extreme
+    nuisance-parameter values (e.g., severe multipath delay spread reduces accuracy
     to ~59%).
 
     '
   preconditions:
-  - Input signal is representable as a fixed-length, multi-channel real-valued vector (e.g., I/Q samples)
-    that can be normalized to unit variance
-  - Sufficient training data (>=10^5 examples) spanning the range of expected nuisance parameters to enable
-    end-to-end learning
-  - Nuisance parameters can be randomized during training (synthetic augmentation) to induce robustness
-    without explicit compensation
+  - Input signal is representable as a fixed-length, multi-channel real-valued vector
+    (e.g., I/Q samples) that can be normalized to unit variance
+  - Sufficient training data (>=10^5 examples) spanning the range of expected nuisance
+    parameters to enable end-to-end learning
+  - Nuisance parameters can be randomized during training (synthetic augmentation)
+    to induce robustness without explicit compensation
   failure_modes:
-  - Observation window too short relative to signal period — learned features cannot capture discriminative
-    structure within insufficient samples
-  - Severe multipath delay spread beyond the range seen in training augmentation — accuracy drops to ~59%
-    in worst case
-  - Confusion between closely spaced classes (e.g., high-order PSK variants, high-order QAM variants)
-    when SNR is low and observation window is short
-  - Domain shift between training distribution and deployment environment if synthetic impairment model
-    does not cover real channel statistics
+  - Observation window too short relative to signal period — learned features cannot
+    capture discriminative structure within insufficient samples
+  - Severe multipath delay spread beyond the range seen in training augmentation —
+    accuracy drops to ~59% in worst case
+  - Confusion between closely spaced classes (e.g., high-order PSK variants, high-order
+    QAM variants) when SNR is low and observation window is short
+  - Domain shift between training distribution and deployment environment if synthetic
+    impairment model does not cover real channel statistics
 sources:
 - id: ARXIV-1712.04578
   title: Over-the-Air Deep Learning Based Radio Signal Classification
@@ -202,6 +221,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

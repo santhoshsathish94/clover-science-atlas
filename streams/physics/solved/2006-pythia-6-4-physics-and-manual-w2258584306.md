@@ -12,125 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a33c6bf1fc68517a5bddbe39817913c382c4f7132e46e204cf02dc42d474b051
-one_sentence_insight: Pythia factorizes high-energy multiparticle collisions into independently modelled
-  stages—hard scattering, parton showers, beam remnants, and hadronization—then stitches them into one
-  coherent event record.
-the_trick: 'Rather than computing the full multiparticle final state from first principles (which is impossible),
-  Pythia decomposes the collision into sequential stages, each handled by the most appropriate theoretical
-  tool: perturbative QCD matrix elements for hard scattering, parton showers for collinear and soft radiation,
-  and the Lund string model for hadronization. Each stage can be modelled reasonably accurately on its
-  own, and the modular design lets users swap components and tune parameters to specific physics questions.'
-counterfactual: Without factorization, direct comparison between theory and experiment would be "complicated
-  at best, and impossible at worst," because the original skeleton process would be buried under roughly
-  a hundred final-state particles with no way to disentangle the underlying physics. No single theoretical
-  framework could handle the full complexity of multiparticle production from first principles.
+one_sentence_insight: Pythia factorizes high-energy multiparticle collisions into
+  independently modelled stages—hard scattering, parton showers, beam remnants, and
+  hadronization—then stitches them into one coherent event record.
+the_trick: 'Rather than computing the full multiparticle final state from first principles
+  (which is impossible), Pythia decomposes the collision into sequential stages, each
+  handled by the most appropriate theoretical tool: perturbative QCD matrix elements
+  for hard scattering, parton showers for collinear and soft radiation, and the Lund
+  string model for hadronization. Each stage can be modelled reasonably accurately
+  on its own, and the modular design lets users swap components and tune parameters
+  to specific physics questions.'
+counterfactual: Without factorization, direct comparison between theory and experiment
+  would be "complicated at best, and impossible at worst," because the original skeleton
+  process would be buried under roughly a hundred final-state particles with no way
+  to disentangle the underlying physics. No single theoretical framework could handle
+  the full complexity of multiparticle production from first principles.
 enabling_conditions:
-- Perturbative QCD provides reliable matrix elements for hard subprocesses at high energy scales
-- Parton distribution functions encode the non-perturbative internal structure of incoming hadrons
+- Perturbative QCD provides reliable matrix elements for hard subprocesses at high
+  energy scales
+- Parton distribution functions encode the non-perturbative internal structure of
+  incoming hadrons
 - Splitting kernels P_{a→bc}(z) govern collinear and soft radiation in parton showers
 - The Lund string model offers a phenomenological but calibrated hadronization mechanism
 - Modular architecture allows independent tuning and swapping of each generation stage
 problem_structure:
-  objects: High-energy collision events consisting of incoming partons (from parton distribution functions),
-    hard subprocesses (from a library of ~240 coded processes), radiated partons (initial- and final-state
-    showers), beam remnants, and final-state hadrons produced by string fragmentation.
-  unknown: The complete multiparticle final state—typically ten to a hundred hadrons per collision—expressed
-    as a full event record including all stable particles and their decay products, ready for direct comparison
-    with detector data.
-  constraints: Full QCD multiparticle production is not tractable from first principles; non-perturbative
-    hadronization has no exact solution; the separation of radiation into initial- and final-state showers
-    is arbitrary; interference terms between jets are missed by the shower approximation; the hard-process
-    library is optimized for 2→1 and 2→2 topologies only.
-  objective: Generate complete, detailed collision events that account for all stages from initial parton
-    distributions through final-state hadron decays, enabling direct comparison between theoretical predictions
-    and experimental data at colliders.
-  regime: High-energy particle physics at collider experiments (LEP, PETRA/PEP, hadron machines), where
-    center-of-mass energies are large enough for perturbative QCD to apply to hard scattering but multiparticle
-    final states require non-perturbative modelling for hadronization.
-  invariants: Energy-momentum conservation across all stages; the factorized convolution structure σ =
-    ∫dx₁∫dx₂ f₁(x₁)f₂(x₂)σ̂ linking parton distributions to hard cross sections; the ordering of evolution
-    variables (decreasing virtuality in initial-state showers, increasing virtuality in final-state showers).
+  objects: High-energy collision events consisting of incoming partons (from parton
+    distribution functions), hard subprocesses (from a library of ~240 coded processes),
+    radiated partons (initial- and final-state showers), beam remnants, and final-state
+    hadrons produced by string fragmentation.
+  unknown: The complete multiparticle final state—typically ten to a hundred hadrons
+    per collision—expressed as a full event record including all stable particles
+    and their decay products, ready for direct comparison with detector data.
+  constraints: Full QCD multiparticle production is not tractable from first principles;
+    non-perturbative hadronization has no exact solution; the separation of radiation
+    into initial- and final-state showers is arbitrary; interference terms between
+    jets are missed by the shower approximation; the hard-process library is optimized
+    for 2→1 and 2→2 topologies only.
+  objective: Generate complete, detailed collision events that account for all stages
+    from initial parton distributions through final-state hadron decays, enabling
+    direct comparison between theoretical predictions and experimental data at colliders.
+  regime: High-energy particle physics at collider experiments (LEP, PETRA/PEP, hadron
+    machines), where center-of-mass energies are large enough for perturbative QCD
+    to apply to hard scattering but multiparticle final states require non-perturbative
+    modelling for hadronization.
+  invariants: Energy-momentum conservation across all stages; the factorized convolution
+    structure σ = ∫dx₁∫dx₂ f₁(x₁)f₂(x₂)σ̂ linking parton distributions to hard cross
+    sections; the ordering of evolution variables (decreasing virtuality in initial-state
+    showers, increasing virtuality in final-state showers).
 failed_attempts:
-- approach: Pure matrix-element approach computing Feynman diagrams order by order in perturbation theory
+- approach: Pure matrix-element approach computing Feynman diagrams order by order
+    in perturbation theory
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The matrix-element approach reached the limit of its usefulness because it could not
-    fully describe multijet topologies observed in data; phase-space complexity grows rapidly with each
-    additional final-state parton, and every higher-order correction requires new, increasingly complicated
-    diagram calculations.
+  why_it_failed: The matrix-element approach reached the limit of its usefulness because
+    it could not fully describe multijet topologies observed in data; phase-space
+    complexity grows rapidly with each additional final-state parton, and every higher-order
+    correction requires new, increasingly complicated diagram calculations.
   span: s:010
 - approach: Direct first-principles QCD calculation of full multiparticle production
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The full QCD calculation of multiparticle production is simply not tractable—the physics
-    is not understood well enough to give an exact description—so any useful generator had to combine
-    analytical results with phenomenological models in a carefully structured way.
+  why_it_failed: The full QCD calculation of multiparticle production is simply not
+    tractable—the physics is not understood well enough to give an exact description—so
+    any useful generator had to combine analytical results with phenomenological models
+    in a carefully structured way.
   span: s:002
 operator_interface:
   requires:
-  - A factorizable two-stage interaction (hard scale Q_hard ≫ soft scale Q_soft) so that perturbative
-    and non-perturbative regimes are separable
-  - A calculable hard subprocess cross section σ̂ at leading order in the coupling constant
-  - Known probability density functions (PDFs) for the incoming constituent momentum fractions
-  - A phenomenological model for the non-perturbative transition from partonic to detectable final states
+  - A factorizable two-stage interaction (hard scale Q_hard ≫ soft scale Q_soft) so
+    that perturbative and non-perturbative regimes are separable
+  - A calculable hard subprocess cross section σ̂ at leading order in the coupling
+    constant
+  - Known probability density functions (PDFs) for the incoming constituent momentum
+    fractions
+  - A phenomenological model for the non-perturbative transition from partonic to
+    detectable final states
   produces:
-  - A complete, weighted event record of detectable final-state particles with correct inclusive and differential
-    cross sections
-  - Modular, swappable stage interfaces allowing independent refinement of any single stage without re-deriving
-    others
+  - A complete, weighted event record of detectable final-state particles with correct
+    inclusive and differential cross sections
+  - Modular, swappable stage interfaces allowing independent refinement of any single
+    stage without re-deriving others
   conflicts_with:
-  - Processes where the hard scale is comparable to the non-perturbative scale (e.g., threshold production),
-    breaking the factorization assumption
-  - Observables dominated by wide-angle soft-gluon interference that the collinear-ordered shower approximation
-    cannot capture
-  - Final-state multiplicities requiring exact NLO+multi-jet matching beyond the 2→2 hard-process library
+  - Processes where the hard scale is comparable to the non-perturbative scale (e.g.,
+    threshold production), breaking the factorization assumption
+  - Observables dominated by wide-angle soft-gluon interference that the collinear-ordered
+    shower approximation cannot capture
+  - Final-state multiplicities requiring exact NLO+multi-jet matching beyond the 2→2
+    hard-process library
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an intractable many-body output into a sequential chain of independently modelled
-    stages, each operating at a distinct scale and using the most appropriate theoretical or phenomenological
-    tool, then compose the stages into a single coherent output record.
+  abstract_form: 'Decompose an intractable many-body output into a sequential chain
+    of independently modelled stages, each operating at a distinct scale and using
+    the most appropriate theoretical or phenomenological tool, then compose the stages
+    into a single coherent output record.
 
     '
-  before_state: 'A single high-complexity problem whose full solution space is too large for any one analytical
-    or computational method to handle end-to-end, with contributions spanning widely separated scales.
+  before_state: 'A single high-complexity problem whose full solution space is too
+    large for any one analytical or computational method to handle end-to-end, with
+    contributions spanning widely separated scales.
 
     '
-  obstacle: 'The combinatorial and computational complexity of the full problem grows super-polynomially
-    with the number of constituents, and no single theoretical framework covers all relevant scales simultaneously—perturbative
-    methods break down at low scales while non-perturbative methods lack predictive power at high scales.
+  obstacle: 'The combinatorial and computational complexity of the full problem grows
+    super-polynomially with the number of constituents, and no single theoretical
+    framework covers all relevant scales simultaneously—perturbative methods break
+    down at low scales while non-perturbative methods lack predictive power at high
+    scales.
 
     '
-  transformation: 'Factorize the problem into a sequential pipeline of stages ordered by scale: (1) convolve
-    input probability distributions with a leading-order hard kernel, (2) apply scale-ordered probabilistic
-    branching (shower) to radiate soft/collinear corrections, (3) add spectator and multi-interaction
-    corrections, (4) map partonic endpoints to observable outputs via a phenomenological fragmentation
-    model. Each stage is independently tunable and swappable.
+  transformation: 'Factorize the problem into a sequential pipeline of stages ordered
+    by scale: (1) convolve input probability distributions with a leading-order hard
+    kernel, (2) apply scale-ordered probabilistic branching (shower) to radiate soft/collinear
+    corrections, (3) add spectator and multi-interaction corrections, (4) map partonic
+    endpoints to observable outputs via a phenomenological fragmentation model. Each
+    stage is independently tunable and swappable.
 
     '
-  invariant_exploited: 'Scale separation (Q_hard ≫ Q_soft) ensures that corrections from different stages
-    factorize to leading power in the ratio of scales, so cross-stage interference terms are power-suppressed
-    and the sequential composition introduces only controlled, subleading errors.
+  invariant_exploited: 'Scale separation (Q_hard ≫ Q_soft) ensures that corrections
+    from different stages factorize to leading power in the ratio of scales, so cross-stage
+    interference terms are power-suppressed and the sequential composition introduces
+    only controlled, subleading errors.
 
     '
-  cost_paid: '(1) The arbitrary boundary between perturbative shower and non-perturbative hadronization
-    introduces a model-dependent systematic uncertainty; (2) wide-angle interference between initial-
-    and final-state radiation is missed by the collinear-ordered shower; (3) the hard-process library
-    is restricted to low-multiplicity topologies, requiring external matching for higher multiplicities;
-    (4) each stage''s approximation error compounds multiplicatively across the pipeline.
+  cost_paid: '(1) The arbitrary boundary between perturbative shower and non-perturbative
+    hadronization introduces a model-dependent systematic uncertainty; (2) wide-angle
+    interference between initial- and final-state radiation is missed by the collinear-ordered
+    shower; (3) the hard-process library is restricted to low-multiplicity topologies,
+    requiring external matching for higher multiplicities; (4) each stage''s approximation
+    error compounds multiplicatively across the pipeline.
 
     '
   preconditions:
-  - The problem admits a natural separation into at least two distinct scale regimes (hard vs. soft/collinear)
+  - The problem admits a natural separation into at least two distinct scale regimes
+    (hard vs. soft/collinear)
   - A leading-order hard kernel is calculable in closed form or via a tractable algorithm
   - The probability distributions governing the input constituents are known or parameterizable
-  - A phenomenological model exists for the non-perturbative stage that can be tuned to data
+  - A phenomenological model exists for the non-perturbative stage that can be tuned
+    to data
   failure_modes:
-  - When the hard scale approaches the non-perturbative scale, factorization breaks down and stage boundaries
-    become ambiguous
-  - When interference between stages dominates the observable (e.g., coherent soft radiation across widely
-    separated jets), the sequential composition misses critical cross-terms
-  - When the number of hard constituents exceeds the library's fixed-multiplicity hard kernel, no stage-1
-    input exists and the pipeline cannot proceed without external augmentation
+  - When the hard scale approaches the non-perturbative scale, factorization breaks
+    down and stage boundaries become ambiguous
+  - When interference between stages dominates the observable (e.g., coherent soft
+    radiation across widely separated jets), the sequential composition misses critical
+    cross-terms
+  - When the number of hard constituents exceeds the library's fixed-multiplicity
+    hard kernel, no stage-1 input exists and the pipeline cannot proceed without external
+    augmentation
 sources:
 - id: W2258584306
   title: PYTHIA 6.4 physics and manual
@@ -179,6 +205,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

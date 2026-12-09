@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2111817932
 kind: solved_problem
-title: Maps of Dust Infrared Emission for Use in Estimation of Reddening and Cosmic Microwave Background
-  Radiation Foregrounds
+title: Maps of Dust Infrared Emission for Use in Estimation of Reddening and Cosmic
+  Microwave Background Radiation Foregrounds
 year: 1998
 streams:
 - physics
@@ -13,186 +13,213 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 6784012ea8bbdba54c3e950349bce1289bc7d226089cb81123cbd9536ae8c420
-one_sentence_insight: Galactic dust column density can be mapped sky-wide by combining well-calibrated
-  coarse DIRBE data with higher-resolution IRAS data after removing zodiacal light, striping, and point
-  sources.
-the_trick: The ratio of DIRBE 100 μm to 240 μm emission yields a dust color temperature map, which is
-  then used to divide out the temperature-dependent color-correction factor from the 100 μm intensity,
-  converting raw brightness into a quantity proportional to true dust column density. This eliminates
-  the temperature-driven scatter that made single-band 100 μm estimates unreliable as reddening proxies.
-counterfactual: Without the temperature correction, the 100 μm map conflates column density with thermal
-  emission strength, producing a reddening estimate significantly worse than the corrected version—the
-  paper demonstrates the corrected map is roughly twice as good as the older Burstein & Heiles procedure.
+one_sentence_insight: Galactic dust column density can be mapped sky-wide by combining
+  well-calibrated coarse DIRBE data with higher-resolution IRAS data after removing
+  zodiacal light, striping, and point sources.
+the_trick: The ratio of DIRBE 100 μm to 240 μm emission yields a dust color temperature
+  map, which is then used to divide out the temperature-dependent color-correction
+  factor from the 100 μm intensity, converting raw brightness into a quantity proportional
+  to true dust column density. This eliminates the temperature-driven scatter that
+  made single-band 100 μm estimates unreliable as reddening proxies.
+counterfactual: Without the temperature correction, the 100 μm map conflates column
+  density with thermal emission strength, producing a reddening estimate significantly
+  worse than the corrected version—the paper demonstrates the corrected map is roughly
+  twice as good as the older Burstein & Heiles procedure.
 enabling_conditions:
-- COBE/DIRBE provides a well-calibrated, drift-corrected 100 μm and 240 μm baseline with absolute photometric
-  accuracy sufficient for large-scale zero-point anchoring.
-- IRAS/ISSA provides complementary higher angular resolution at 100 μm, enabling fine-scale filamentary
-  structure once scan-pattern striping is removed in the Fourier domain.
-- The DIRBE 24 μm channel is dominated by zodiacal emission, making it a clean empirical template for
-  modeling and subtracting the solar-system foreground from the 100 μm map.
-- Dust emissivity follows a power-law with index α ≈ 2, and the DIRBE passbands lie near the Wien tail,
-  rendering the final column density insensitive to the exact choice of α.
-- Confirmed point sources are identifiable primarily via the IRAS 60 μm Point Source Catalog, where cirrus
-  confusion is less severe, enabling clean subtraction.
+- COBE/DIRBE provides a well-calibrated, drift-corrected 100 μm and 240 μm baseline
+  with absolute photometric accuracy sufficient for large-scale zero-point anchoring.
+- IRAS/ISSA provides complementary higher angular resolution at 100 μm, enabling fine-scale
+  filamentary structure once scan-pattern striping is removed in the Fourier domain.
+- The DIRBE 24 μm channel is dominated by zodiacal emission, making it a clean empirical
+  template for modeling and subtracting the solar-system foreground from the 100 μm
+  map.
+- Dust emissivity follows a power-law with index α ≈ 2, and the DIRBE passbands lie
+  near the Wien tail, rendering the final column density insensitive to the exact
+  choice of α.
+- Confirmed point sources are identifiable primarily via the IRAS 60 μm Point Source
+  Catalog, where cirrus confusion is less severe, enabling clean subtraction.
 problem_structure:
-  objects: Full-sky far-infrared intensity maps at 100 μm and 240 μm from two satellite instruments (DIRBE,
-    IRAS/ISSA), HI 21 cm column density maps, zodiacal emission templates, and cataloged point sources.
-  unknown: A full-sky map of dust column density proportional to E(B−V) reddening, free of zodiacal contamination,
-    striping artifacts, and point sources, covering regions excluded by prior HI-based maps.
-  constraints: DIRBE has excellent calibration but coarse resolution (~0.7° FWHM); IRAS has fine resolution
-    but suffers scan-pattern striping and poor absolute photometry; zodiacal foreground varies with solar
-    elongation and latitude; dust temperature varies across the sky; HI is an imperfect dust proxy due
-    to ionized and molecular phases.
-  objective: Produce a single composite 100 μm map that inherits DIRBE's large-scale calibration accuracy
-    and IRAS's small-scale resolution, then convert it to a temperature-corrected column density map calibrated
-    to E(B−V) at ~10% precision.
-  regime: Full-sky, far-infrared (100–240 μm) diffuse Galactic cirrus emission at temperatures 10–32 K,
-    with column densities probed via HI 21 cm as a secondary tracer.
-  invariants: The dust color temperature derived from the 100/240 μm ratio is invariant under zodiacal
-    subtraction (since zodiacal light is negligible at 240 μm); the final column density is insensitive
-    to the assumed emissivity index α because both DIRBE passbands lie near the Wien tail where the spectral
-    shape is dominated by exponential temperature dependence.
+  objects: Full-sky far-infrared intensity maps at 100 μm and 240 μm from two satellite
+    instruments (DIRBE, IRAS/ISSA), HI 21 cm column density maps, zodiacal emission
+    templates, and cataloged point sources.
+  unknown: A full-sky map of dust column density proportional to E(B−V) reddening,
+    free of zodiacal contamination, striping artifacts, and point sources, covering
+    regions excluded by prior HI-based maps.
+  constraints: DIRBE has excellent calibration but coarse resolution (~0.7° FWHM);
+    IRAS has fine resolution but suffers scan-pattern striping and poor absolute photometry;
+    zodiacal foreground varies with solar elongation and latitude; dust temperature
+    varies across the sky; HI is an imperfect dust proxy due to ionized and molecular
+    phases.
+  objective: Produce a single composite 100 μm map that inherits DIRBE's large-scale
+    calibration accuracy and IRAS's small-scale resolution, then convert it to a temperature-corrected
+    column density map calibrated to E(B−V) at ~10% precision.
+  regime: Full-sky, far-infrared (100–240 μm) diffuse Galactic cirrus emission at
+    temperatures 10–32 K, with column densities probed via HI 21 cm as a secondary
+    tracer.
+  invariants: The dust color temperature derived from the 100/240 μm ratio is invariant
+    under zodiacal subtraction (since zodiacal light is negligible at 240 μm); the
+    final column density is insensitive to the assumed emissivity index α because
+    both DIRBE passbands lie near the Wien tail where the spectral shape is dominated
+    by exponential temperature dependence.
 failed_attempts:
 - approach: Burstein & Heiles (BH) HI 21 cm-based reddening map
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: HI 21 cm emission is an imperfect tracer of total dust column because some hydrogen is
-    ionized or molecular and invisible to the 21 cm line, and the dust-to-gas ratio varies across environments,
-    making HI a confounded proxy for reddening.
+  why_it_failed: HI 21 cm emission is an imperfect tracer of total dust column because
+    some hydrogen is ionized or molecular and invisible to the 21 cm line, and the
+    dust-to-gas ratio varies across environments, making HI a confounded proxy for
+    reddening.
   span: s:004
 - approach: BH map sky coverage gaps
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The BH map excluded all regions at |b| < 10° (17.4% of the sky) and a 1080 deg² region
-    near the south Galactic pole lacking 21 cm data, leaving large swaths of sky with no reddening correction
-    at all.
+  why_it_failed: The BH map excluded all regions at |b| < 10° (17.4% of the sky) and
+    a 1080 deg² region near the south Galactic pole lacking 21 cm data, leaving large
+    swaths of sky with no reddening correction at all.
   span: s:016
 - approach: Direct use of IRAS/ISSA 100 μm maps for diffuse emission
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The IRAS instrument was designed for differential point-source photometry, making it
-    far from optimal for absolute photometry of diffuse emission; its maps suffered from severe scan-pattern
-    striping artifacts that corrupted large-scale structure.
+  why_it_failed: The IRAS instrument was designed for differential point-source photometry,
+    making it far from optimal for absolute photometry of diffuse emission; its maps
+    suffered from severe scan-pattern striping artifacts that corrupted large-scale
+    structure.
   span: s:011
 - approach: Direct use of COBE/DIRBE 100 μm maps alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DIRBE's resolution of FWHM ≈ 0.7° utterly failed to resolve important filamentary details
-    in the Galactic cirrus, limiting its usefulness as a standalone reddening map despite excellent calibration.
+  why_it_failed: DIRBE's resolution of FWHM ≈ 0.7° utterly failed to resolve important
+    filamentary details in the Galactic cirrus, limiting its usefulness as a standalone
+    reddening map despite excellent calibration.
   span: s:011
 - approach: Single-band 100 μm intensity as direct column density proxy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Dust temperature varies across the sky, so 100 μm brightness conflates column density
-    with thermal emission strength; without a temperature correction the map cannot distinguish a cold
-    dense region from a warm diffuse one.
+  why_it_failed: Dust temperature varies across the sky, so 100 μm brightness conflates
+    column density with thermal emission strength; without a temperature correction
+    the map cannot distinguish a cold dense region from a warm diffuse one.
   span: s:008
 operator_interface:
   requires:
-  - Two or more overlapping signal channels spanning different spatial scales and calibration qualities
-    of the same underlying field
-  - At least one channel dominated by a separable nuisance component usable as a template for regression-based
-    subtraction
-  - A second channel whose spectral ratio to the first is sensitive to a confounding latent variable (e.g.,
-    temperature) but insensitive to the target quantity
+  - Two or more overlapping signal channels spanning different spatial scales and
+    calibration qualities of the same underlying field
+  - At least one channel dominated by a separable nuisance component usable as a template
+    for regression-based subtraction
+  - A second channel whose spectral ratio to the first is sensitive to a confounding
+    latent variable (e.g., temperature) but insensitive to the target quantity
   - A clean reference catalog of compact sources for point-source masking
   produces:
-  - A full-coverage composite map retaining the large-scale calibration of the well-calibrated coarse
-    channel and the fine-scale resolution of the high-resolution channel
-  - A latent-variable-corrected intensity map proportional to the target column quantity, free of the
-    confounding variable's spatial variation
-  - A calibrated linear conversion from corrected intensity to the physical target observable
+  - A full-coverage composite map retaining the large-scale calibration of the well-calibrated
+    coarse channel and the fine-scale resolution of the high-resolution channel
+  - A latent-variable-corrected intensity map proportional to the target column quantity,
+    free of the confounding variable's spatial variation
+  - A calibrated linear conversion from corrected intensity to the physical target
+    observable
   conflicts_with:
-  - When the confounding latent variable's effect on the spectral ratio is degenerate with the target
-    quantity (no band ratio can separate them)
-  - When the template channel is not dominated by the nuisance component, causing regression subtraction
-    to absorb real signal
-  - When the high-resolution channel has uncorrected systematic artifacts that survive Fourier-domain
-    destriping (e.g., non-stationary scan patterns)
+  - When the confounding latent variable's effect on the spectral ratio is degenerate
+    with the target quantity (no band ratio can separate them)
+  - When the template channel is not dominated by the nuisance component, causing
+    regression subtraction to absorb real signal
+  - When the high-resolution channel has uncorrected systematic artifacts that survive
+    Fourier-domain destriping (e.g., non-stationary scan patterns)
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A composite estimator is built by (1) regressing out a nuisance component from a well-calibrated
-    coarse channel using a nuisance-dominated template, (2) suppressing structured artifacts from a high-resolution
-    channel via Fourier-domain mode filtering, (3) constructing a latent-variable map from the spectral
-    ratio of two coarse channels, (4) dividing the nuisance-subtracted coarse channel by a color-correction
-    factor evaluated at the local latent variable to produce a latent-variable-corrected intensity, and
-    (5) gain-matching and merging the corrected coarse channel with the artifact-suppressed fine channel
-    to yield a full-coverage, resolution-enhanced, confound-free output.
+  abstract_form: 'A composite estimator is built by (1) regressing out a nuisance
+    component from a well-calibrated coarse channel using a nuisance-dominated template,
+    (2) suppressing structured artifacts from a high-resolution channel via Fourier-domain
+    mode filtering, (3) constructing a latent-variable map from the spectral ratio
+    of two coarse channels, (4) dividing the nuisance-subtracted coarse channel by
+    a color-correction factor evaluated at the local latent variable to produce a
+    latent-variable-corrected intensity, and (5) gain-matching and merging the corrected
+    coarse channel with the artifact-suppressed fine channel to yield a full-coverage,
+    resolution-enhanced, confound-free output.
 
     '
-  before_state: 'Two overlapping observational channels of the same underlying field: a coarse-resolution
-    channel with high calibration fidelity but insufficient angular detail, and a fine-resolution channel
-    with superior detail but corrupted by structured scan artifacts and lacking absolute calibration.
-    Both channels are contaminated by an additive nuisance component (foreground) and by compact sources.
-    A latent variable (e.g., temperature) varies spatially and multiplicatively modulates the observed
-    intensity, conflating it with the target column quantity.
+  before_state: 'Two overlapping observational channels of the same underlying field:
+    a coarse-resolution channel with high calibration fidelity but insufficient angular
+    detail, and a fine-resolution channel with superior detail but corrupted by structured
+    scan artifacts and lacking absolute calibration. Both channels are contaminated
+    by an additive nuisance component (foreground) and by compact sources. A latent
+    variable (e.g., temperature) varies spatially and multiplicatively modulates the
+    observed intensity, conflating it with the target column quantity.
 
     '
-  obstacle: 'No single channel simultaneously provides full-sky coverage, absolute calibration, fine resolution,
-    and immunity to both additive foreground contamination and multiplicative latent-variable confounding.
-    The coarse channel''s resolution is too low to resolve fine structure; the fine channel''s artifacts
-    corrupt large-scale modes; and single-band intensity conflates column density with latent-variable
+  obstacle: 'No single channel simultaneously provides full-sky coverage, absolute
+    calibration, fine resolution, and immunity to both additive foreground contamination
+    and multiplicative latent-variable confounding. The coarse channel''s resolution
+    is too low to resolve fine structure; the fine channel''s artifacts corrupt large-scale
+    modes; and single-band intensity conflates column density with latent-variable
     variation.
 
     '
-  transformation: 'Step 1 — Nuisance orthogonalization: regress the coarse channel against a nuisance-dominated
-    template channel over a clean training region to obtain nuisance-subtraction coefficients; subtract
-    the fitted nuisance model from the coarse channel. Step 2 — Artifact suppression: Fourier-transform
-    each tile of the fine channel, identify and remove modes whose power ratio exceeds a threshold (attributable
-    to scan-pattern artifacts), and inverse-transform. Step 3 — Latent-variable map: compute the ratio
-    of two coarse channels at different wavelengths, convert to a latent-variable map via fitted color-correction
-    polynomials. Step 4 — Latent-variable correction: divide the nuisance-subtracted coarse channel by
-    the color-correction factor evaluated at the local latent variable, yielding a map proportional to
-    the target column quantity. Step 5 — Scale-bridging merge: apply a constant gain factor to the fine
-    channel to match the coarse channel''s zero point, then merge on scales larger than the fine channel''s
-    resolution limit, retaining coarse-channel calibration at large scales and fine-channel detail at
-    small scales. Step 6 — Point-source masking: subtract identified compact sources from the merged map.
+  transformation: 'Step 1 — Nuisance orthogonalization: regress the coarse channel
+    against a nuisance-dominated template channel over a clean training region to
+    obtain nuisance-subtraction coefficients; subtract the fitted nuisance model from
+    the coarse channel. Step 2 — Artifact suppression: Fourier-transform each tile
+    of the fine channel, identify and remove modes whose power ratio exceeds a threshold
+    (attributable to scan-pattern artifacts), and inverse-transform. Step 3 — Latent-variable
+    map: compute the ratio of two coarse channels at different wavelengths, convert
+    to a latent-variable map via fitted color-correction polynomials. Step 4 — Latent-variable
+    correction: divide the nuisance-subtracted coarse channel by the color-correction
+    factor evaluated at the local latent variable, yielding a map proportional to
+    the target column quantity. Step 5 — Scale-bridging merge: apply a constant gain
+    factor to the fine channel to match the coarse channel''s zero point, then merge
+    on scales larger than the fine channel''s resolution limit, retaining coarse-channel
+    calibration at large scales and fine-channel detail at small scales. Step 6 —
+    Point-source masking: subtract identified compact sources from the merged map.
 
     '
-  invariant_exploited: 'The nuisance component is separable from the target signal in template-channel
-    space (the template channel is dominated by the nuisance, enabling regression-based orthogonalization).
-    The spectral ratio of two wavelength channels is sensitive to the latent variable but insensitive
-    to the target column quantity (because both channels scale linearly with column density, the ratio
-    cancels it), enabling latent-variable extraction. The color-correction factor is a known analytic
-    function of the latent variable, so division by it is an exact (not approximate) correction within
-    the assumed emissivity model.
+  invariant_exploited: 'The nuisance component is separable from the target signal
+    in template-channel space (the template channel is dominated by the nuisance,
+    enabling regression-based orthogonalization). The spectral ratio of two wavelength
+    channels is sensitive to the latent variable but insensitive to the target column
+    quantity (because both channels scale linearly with column density, the ratio
+    cancels it), enabling latent-variable extraction. The color-correction factor
+    is a known analytic function of the latent variable, so division by it is an exact
+    (not approximate) correction within the assumed emissivity model.
 
     '
-  cost_paid: 'The regression-based nuisance subtraction assumes a fixed functional form (linear or quadratic
-    in a reference tracer) and leaves residual scatter (~16% at intermediate latitudes) due to genuine
-    variations in the tracer-to-target ratio. The Fourier-domain destriping threshold introduces a trade-off:
-    aggressive thresholds remove real sky signal; conservative thresholds leave residual artifacts. The
-    gain-matching between channels assumes a constant multiplicative offset, which may not hold if the
-    fine channel has spatially varying calibration errors. The latent-variable correction assumes a fixed
-    emissivity spectral index, though the final result is insensitive to this choice because the operating
-    wavelengths lie near the Wien tail where the correction factor is nearly linear in the latent variable.
+  cost_paid: 'The regression-based nuisance subtraction assumes a fixed functional
+    form (linear or quadratic in a reference tracer) and leaves residual scatter (~16%
+    at intermediate latitudes) due to genuine variations in the tracer-to-target ratio.
+    The Fourier-domain destriping threshold introduces a trade-off: aggressive thresholds
+    remove real sky signal; conservative thresholds leave residual artifacts. The
+    gain-matching between channels assumes a constant multiplicative offset, which
+    may not hold if the fine channel has spatially varying calibration errors. The
+    latent-variable correction assumes a fixed emissivity spectral index, though the
+    final result is insensitive to this choice because the operating wavelengths lie
+    near the Wien tail where the correction factor is nearly linear in the latent
+    variable.
 
     '
   preconditions:
-  - Two or more coarse channels at different wavelengths exist, both linearly proportional to the target
-    column quantity, with a spectral ratio sensitive to the confounding latent variable
-  - A template channel exists that is dominated by the additive nuisance component and spatially correlated
-    with its contribution to the target channel
-  - The fine-resolution channel's artifacts are localized in Fourier space (scan-pattern modes) and separable
-    from real sky signal by a power-ratio threshold
+  - Two or more coarse channels at different wavelengths exist, both linearly proportional
+    to the target column quantity, with a spectral ratio sensitive to the confounding
+    latent variable
+  - A template channel exists that is dominated by the additive nuisance component
+    and spatially correlated with its contribution to the target channel
+  - The fine-resolution channel's artifacts are localized in Fourier space (scan-pattern
+    modes) and separable from real sky signal by a power-ratio threshold
   - A clean reference catalog of compact sources is available for masking
-  - The confounding latent variable varies over a range where the color-correction polynomial fits are
-    valid (within the fitted domain)
+  - The confounding latent variable varies over a range where the color-correction
+    polynomial fits are valid (within the fitted domain)
   failure_modes:
-  - If the template channel is not sufficiently dominated by the nuisance component, the regression absorbs
-    genuine target signal, biasing the subtraction
-  - If the latent variable's effect on the spectral ratio is degenerate with the target quantity (e.g.,
-    both channels saturate or become optically thick), the ratio no longer isolates the latent variable
-  - If the fine channel has non-stationary artifacts (e.g., time-varying scan patterns), Fourier-domain
-    filtering fails to capture them in fixed-mode thresholds
-  - If the gain between coarse and fine channels varies spatially (spatially varying calibration error),
-    the constant-gain merge introduces large-scale mismatches
-  - If the emissivity model is wrong outside the fitted latent-variable domain, the color-correction factor
-    becomes inaccurate and the corrected map inherits systematic errors
+  - If the template channel is not sufficiently dominated by the nuisance component,
+    the regression absorbs genuine target signal, biasing the subtraction
+  - If the latent variable's effect on the spectral ratio is degenerate with the target
+    quantity (e.g., both channels saturate or become optically thick), the ratio no
+    longer isolates the latent variable
+  - If the fine channel has non-stationary artifacts (e.g., time-varying scan patterns),
+    Fourier-domain filtering fails to capture them in fixed-mode thresholds
+  - If the gain between coarse and fine channels varies spatially (spatially varying
+    calibration error), the constant-gain merge introduces large-scale mismatches
+  - If the emissivity model is wrong outside the fitted latent-variable domain, the
+    color-correction factor becomes inaccurate and the corrected map inherits systematic
+    errors
 sources:
 - id: W2111817932
-  title: Maps of Dust Infrared Emission for Use in Estimation of Reddening and Cosmic Microwave Background
-    Radiation Foregrounds
+  title: Maps of Dust Infrared Emission for Use in Estimation of Reddening and Cosmic
+    Microwave Background Radiation Foregrounds
   url: https://doi.org/10.1086/305772
 solves:
 - P-maps-of-dust-infrared-emission-for-use-in-estimation-of-
@@ -238,6 +265,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

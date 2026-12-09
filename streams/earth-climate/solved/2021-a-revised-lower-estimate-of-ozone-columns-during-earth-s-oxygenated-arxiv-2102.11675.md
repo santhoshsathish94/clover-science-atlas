@@ -12,137 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 14b78a0f902c1f71db77644347c322e1851df395e38980060ea16d40f3586290
-one_sentence_insight: Three-dimensional chemistry-climate modeling reveals stratospheric ozone columns
-  during Earth's oxygenated history were up to 4.68 times lower than one-dimensional estimates, collapsing
-  the methane greenhouse hypothesis for the Proterozoic.
-the_trick: Replacing one-dimensional photochemical models with a full three-dimensional chemistry-climate
-  model (WACCM6) captures the Brewer–Dobson circulation and proper diurnal chemistry, which together redistribute
-  and deplete ozone far more efficiently than 1D models can represent. The critical cascade is that reduced
-  O₂ triggers less O₃, which lets more UV penetrate the troposphere, boosting OH and O(¹D) production,
-  which in turn shortens methane's chemical lifetime from years to days—creating a coupled photochemical
-  feedback loop that 1D models with fixed solar geometry cannot reproduce.
-counterfactual: Without three-dimensional transport and proper diurnal treatment, models systematically
-  overestimate ozone columns by 3–4.7×, leading to the false conclusion that elevated methane could have
-  sustained a Proterozoic greenhouse under a fainter young Sun. The crude 0.5 photolysis multiplier applied
-  to a fixed 45° solar zenith angle cannot capture the nonlinear UV–OH–CH₄ feedback that governs atmospheric
-  habitability.
+one_sentence_insight: Three-dimensional chemistry-climate modeling reveals stratospheric
+  ozone columns during Earth's oxygenated history were up to 4.68 times lower than
+  one-dimensional estimates, collapsing the methane greenhouse hypothesis for the
+  Proterozoic.
+the_trick: Replacing one-dimensional photochemical models with a full three-dimensional
+  chemistry-climate model (WACCM6) captures the Brewer–Dobson circulation and proper
+  diurnal chemistry, which together redistribute and deplete ozone far more efficiently
+  than 1D models can represent. The critical cascade is that reduced O₂ triggers less
+  O₃, which lets more UV penetrate the troposphere, boosting OH and O(¹D) production,
+  which in turn shortens methane's chemical lifetime from years to days—creating a
+  coupled photochemical feedback loop that 1D models with fixed solar geometry cannot
+  reproduce.
+counterfactual: Without three-dimensional transport and proper diurnal treatment,
+  models systematically overestimate ozone columns by 3–4.7×, leading to the false
+  conclusion that elevated methane could have sustained a Proterozoic greenhouse under
+  a fainter young Sun. The crude 0.5 photolysis multiplier applied to a fixed 45°
+  solar zenith angle cannot capture the nonlinear UV–OH–CH₄ feedback that governs
+  atmospheric habitability.
 enabling_conditions:
-- Full three-dimensional chemistry-climate model (WACCM6) with 70 atmospheric layers from 1000 hPa to
-  ~140 km
+- Full three-dimensional chemistry-climate model (WACCM6) with 70 atmospheric layers
+  from 1000 hPa to ~140 km
 - Proper diurnal cycle treatment replacing fixed solar zenith angle approximation
 - Captured Brewer–Dobson circulation for poleward ozone transport
 - Coupled photochemical feedback between O₃, OH, O(¹D), and CH₄ lifetimes
-- 12 simulations spanning O₂ from 0.1% to 150% PAL with varied methane, CO₂, and solar spectrum
+- 12 simulations spanning O₂ from 0.1% to 150% PAL with varied methane, CO₂, and solar
+  spectrum
 problem_structure:
-  objects: Atmospheric photochemical species (O₂, O₃, OH, O(¹D), CH₄, NOₓ, HOₓ) distributed over a three-dimensional
-    spherical domain with 70 vertical layers, coupled to radiative transfer and large-scale transport.
-  unknown: Steady-state ozone column (Dobson Units) as a function of atmospheric O₂ partial pressure,
-    and the resulting surface UV flux and methane chemical lifetime at each O₂ level.
-  constraints: Chapman production cycle for O₃, catalytic destruction by HOₓ and NOₓ families, photolysis
-    rates dependent on solar zenith angle and wavelength, Brewer–Dobson circulation redistributing ozone
-    vertically and meridionally, and conservation of surface pressure at 1000 hPa with N₂ as buffer gas.
-  objective: Determine the true stratospheric ozone column at each O₂ level and assess whether methane
-    greenhouse forcing could compensate for the fainter Proterozoic Sun (Faint Young Sun Paradox).
-  regime: Precambrian Earth atmospheres with O₂ ranging from 0.1% to 150% of present atmospheric level,
-    under a younger Sun with ~2.98× stronger extreme UV flux, at surface pressures of 1000 hPa.
-  invariants: Total atmospheric mass (surface pressure fixed at 1000 hPa), solar constant scaling with
-    evolutionary age, and the Chapman-cycle stoichiometry linking O₂ photolysis to O₃ production regardless
-    of O₂ concentration level.
+  objects: Atmospheric photochemical species (O₂, O₃, OH, O(¹D), CH₄, NOₓ, HOₓ) distributed
+    over a three-dimensional spherical domain with 70 vertical layers, coupled to
+    radiative transfer and large-scale transport.
+  unknown: Steady-state ozone column (Dobson Units) as a function of atmospheric O₂
+    partial pressure, and the resulting surface UV flux and methane chemical lifetime
+    at each O₂ level.
+  constraints: Chapman production cycle for O₃, catalytic destruction by HOₓ and NOₓ
+    families, photolysis rates dependent on solar zenith angle and wavelength, Brewer–Dobson
+    circulation redistributing ozone vertically and meridionally, and conservation
+    of surface pressure at 1000 hPa with N₂ as buffer gas.
+  objective: Determine the true stratospheric ozone column at each O₂ level and assess
+    whether methane greenhouse forcing could compensate for the fainter Proterozoic
+    Sun (Faint Young Sun Paradox).
+  regime: Precambrian Earth atmospheres with O₂ ranging from 0.1% to 150% of present
+    atmospheric level, under a younger Sun with ~2.98× stronger extreme UV flux, at
+    surface pressures of 1000 hPa.
+  invariants: Total atmospheric mass (surface pressure fixed at 1000 hPa), solar constant
+    scaling with evolutionary age, and the Chapman-cycle stoichiometry linking O₂
+    photolysis to O₃ production regardless of O₂ concentration level.
 failed_attempts:
-- approach: One-dimensional photochemical models with fixed 45° solar zenith angle and 0.5 photolysis
-    multiplier (Kasting & Donahue, Pavlov et al., Segura et al., Wang et al.)
+- approach: One-dimensional photochemical models with fixed 45° solar zenith angle
+    and 0.5 photolysis multiplier (Kasting & Donahue, Pavlov et al., Segura et al.,
+    Wang et al.)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: One-dimensional models cannot represent three-dimensional transport—particularly the
-    Brewer–Dobson circulation that upwells tropical air and moves it poleward before downwelling in the
-    extratropics—and their crude diurnal approximation (a single fixed solar angle with a blanket 0.5
-    multiplier) cannot capture the temporal and spatial variation of ozone throughout the atmosphere,
-    causing systematic overestimation of O₃ columns by 3–4.7×.
+  why_it_failed: One-dimensional models cannot represent three-dimensional transport—particularly
+    the Brewer–Dobson circulation that upwells tropical air and moves it poleward
+    before downwelling in the extratropics—and their crude diurnal approximation (a
+    single fixed solar angle with a blanket 0.5 multiplier) cannot capture the temporal
+    and spatial variation of ozone throughout the atmosphere, causing systematic overestimation
+    of O₃ columns by 3–4.7×.
   span: s:032
-- approach: One-dimensional models using outdated chemical schemes and reaction rates from the 1980s–1990s
+- approach: One-dimensional models using outdated chemical schemes and reaction rates
+    from the 1980s–1990s
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Each prior study used different chemical schemes and reaction rates, many of which have
-    been updated in the four decades since the foundational work, and the resulting O₃ profiles were acknowledged
-    by their own authors to represent an upper limit rather than a best estimate.
+  why_it_failed: Each prior study used different chemical schemes and reaction rates,
+    many of which have been updated in the four decades since the foundational work,
+    and the resulting O₃ profiles were acknowledged by their own authors to represent
+    an upper limit rather than a best estimate.
   span: s:032
-- approach: Methane greenhouse hypothesis as solution to the Proterozoic Faint Young Sun Paradox
+- approach: Methane greenhouse hypothesis as solution to the Proterozoic Faint Young
+    Sun Paradox
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Sustaining 0.8 ppmv CH₄ at low O₂ levels requires flux increases of 50–3500 times present-day
-    emissions because methane's chemical lifetime collapses from 3.8 years to 13 days as OH increases
-    with UV penetration, making the required fluxes geologically unrealistic.
+  why_it_failed: Sustaining 0.8 ppmv CH₄ at low O₂ levels requires flux increases
+    of 50–3500 times present-day emissions because methane's chemical lifetime collapses
+    from 3.8 years to 13 days as OH increases with UV penetration, making the required
+    fluxes geologically unrealistic.
   span: s:033
 operator_interface:
   requires:
-  - A coupled nonlinear system where reducing one species triggers cascading production/destruction of
-    others via shared photolytic intermediates
-  - A prior simplified model (lower-dimensional or with crude parameterizations) whose systematic bias
-    direction is suspected but unquantified
+  - A coupled nonlinear system where reducing one species triggers cascading production/destruction
+    of others via shared photolytic intermediates
+  - A prior simplified model (lower-dimensional or with crude parameterizations) whose
+    systematic bias direction is suspected but unquantified
   - Boundary conditions parameterizable over a wide range of the controlling variable
   produces:
-  - Corrected magnitude estimates of the controlled variable under the full coupled model
-  - Quantified feedback-loop gain showing how a single-parameter reduction amplifies through intermediate
-    species to collapse a downstream quantity
-  - Revised feasibility bounds on whether a hypothesized compensating mechanism can close an energy/mass
-    budget
+  - Corrected magnitude estimates of the controlled variable under the full coupled
+    model
+  - Quantified feedback-loop gain showing how a single-parameter reduction amplifies
+    through intermediate species to collapse a downstream quantity
+  - Revised feasibility bounds on whether a hypothesized compensating mechanism can
+    close an energy/mass budget
   conflicts_with:
-  - When the full model's boundary or upper-atmosphere conditions are unconstrained and dominate the solution
-  - When the feedback loop involves species whose reaction rates have large unresolved uncertainties that
-    compound multiplicatively
+  - When the full model's boundary or upper-atmosphere conditions are unconstrained
+    and dominate the solution
+  - When the feedback loop involves species whose reaction rates have large unresolved
+    uncertainties that compound multiplicatively
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Reducing a controlling variable in a coupled nonlinear system triggers a cascading feedback
-    loop through intermediate species, amplifying the initial perturbation and collapsing a downstream
-    equilibrium quantity far beyond the direct proportional effect.
+  abstract_form: 'Reducing a controlling variable in a coupled nonlinear system triggers
+    a cascading feedback loop through intermediate species, amplifying the initial
+    perturbation and collapsing a downstream equilibrium quantity far beyond the direct
+    proportional effect.
 
     '
-  before_state: 'A simplified (lower-dimensional or crudely parameterized) model produces systematically
-    inflated estimates of a shield/protective variable because it cannot capture spatial transport, diurnal
-    cycling, or coupled photochemical destruction pathways.
+  before_state: 'A simplified (lower-dimensional or crudely parameterized) model produces
+    systematically inflated estimates of a shield/protective variable because it cannot
+    capture spatial transport, diurnal cycling, or coupled photochemical destruction
+    pathways.
 
     '
-  obstacle: 'The simplified model''s dimensional reduction and fixed-parameter approximations prevent
-    it from representing the nonlinear feedback cascade—reducing the shield variable increases penetration
-    of a driving flux, which boosts intermediate reactive species, which further destroy the shield variable
-    and shorten the lifetime of a downstream compensating species, creating a self-reinforcing loop invisible
+  obstacle: 'The simplified model''s dimensional reduction and fixed-parameter approximations
+    prevent it from representing the nonlinear feedback cascade—reducing the shield
+    variable increases penetration of a driving flux, which boosts intermediate reactive
+    species, which further destroy the shield variable and shorten the lifetime of
+    a downstream compensating species, creating a self-reinforcing loop invisible
     to the reduced model.
 
     '
-  transformation: 'Replace the reduced model with a full-dimensional coupled simulation that resolves
-    spatial transport, diurnal cycles, and all catalytic destruction pathways simultaneously; sweep the
-    controlling variable across its plausible range; measure the emergent feedback gain (ratio of downstream
-    collapse to upstream perturbation) to determine whether any hypothesized compensating mechanism can
-    sustain the required flux.
+  transformation: 'Replace the reduced model with a full-dimensional coupled simulation
+    that resolves spatial transport, diurnal cycles, and all catalytic destruction
+    pathways simultaneously; sweep the controlling variable across its plausible range;
+    measure the emergent feedback gain (ratio of downstream collapse to upstream perturbation)
+    to determine whether any hypothesized compensating mechanism can sustain the required
+    flux.
 
     '
-  invariant_exploited: 'The photolytic production rate of the key intermediate (reactive hydroxyl radical)
-    scales with the square root of the penetrating UV flux, which itself scales inversely with the shield
-    column—creating a monotone negative feedback on the shield and a monotone negative feedback on the
-    lifetime of the downstream species, making the cascade direction unambiguous regardless of absolute
-    rate constants.
+  invariant_exploited: 'The photolytic production rate of the key intermediate (reactive
+    hydroxyl radical) scales with the square root of the penetrating UV flux, which
+    itself scales inversely with the shield column—creating a monotone negative feedback
+    on the shield and a monotone negative feedback on the lifetime of the downstream
+    species, making the cascade direction unambiguous regardless of absolute rate
+    constants.
 
     '
-  cost_paid: 'Full three-dimensional coupled chemistry-climate simulation is orders of magnitude more
-    expensive per run than a one-dimensional column model; 12 simulations spanning the parameter range
-    are required; exact attribution of discrepancies to specific model components (transport vs. diurnal
-    chemistry vs. updated rate constants) remains unresolved without a dedicated intercomparison.
+  cost_paid: 'Full three-dimensional coupled chemistry-climate simulation is orders
+    of magnitude more expensive per run than a one-dimensional column model; 12 simulations
+    spanning the parameter range are required; exact attribution of discrepancies
+    to specific model components (transport vs. diurnal chemistry vs. updated rate
+    constants) remains unresolved without a dedicated intercomparison.
 
     '
   preconditions:
-  - The system contains at least one nonlinear feedback loop where a reduction in the shield variable
-    amplifies destruction of itself via intermediate species
-  - A full-dimensional model with resolved transport and time-dependent forcing is available or constructible
-  - The controlling variable can be parameterized as a boundary condition without destabilizing the model's
-    other components
+  - The system contains at least one nonlinear feedback loop where a reduction in
+    the shield variable amplifies destruction of itself via intermediate species
+  - A full-dimensional model with resolved transport and time-dependent forcing is
+    available or constructible
+  - The controlling variable can be parameterized as a boundary condition without
+    destabilizing the model's other components
   failure_modes:
-  - If the full model's upper boundary or initial conditions are poorly constrained, the solution in the
-    region of interest may be contaminated by unphysical boundary effects
-  - If the feedback loop involves a species whose reaction rate has large multiplicative uncertainty,
-    the cascade gain becomes unbounded and the qualitative conclusion (direction of bias) may hold but
-    quantitative estimates become unreliable
-  - If the compensating mechanism's source flux is itself uncertain by orders of magnitude, the feasibility
-    conclusion becomes assumption-dependent rather than model-dependent
+  - If the full model's upper boundary or initial conditions are poorly constrained,
+    the solution in the region of interest may be contaminated by unphysical boundary
+    effects
+  - If the feedback loop involves a species whose reaction rate has large multiplicative
+    uncertainty, the cascade gain becomes unbounded and the qualitative conclusion
+    (direction of bias) may hold but quantitative estimates become unreliable
+  - If the compensating mechanism's source flux is itself uncertain by orders of magnitude,
+    the feasibility conclusion becomes assumption-dependent rather than model-dependent
 sources:
 - id: ARXIV-2102.11675
   title: A revised lower estimate of ozone columns during Earth's oxygenated history
@@ -188,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

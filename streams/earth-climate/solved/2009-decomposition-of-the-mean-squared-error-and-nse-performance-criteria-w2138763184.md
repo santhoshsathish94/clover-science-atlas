@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2138763184
 kind: solved_problem
-title: 'Decomposition of the mean squared error and NSE performance criteria: Implications for improving
-  hydrological modelling'
+title: 'Decomposition of the mean squared error and NSE performance criteria: Implications
+  for improving hydrological modelling'
 year: 2009
 streams:
 - earth-climate
@@ -13,125 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 190f7ecac95cb16fedc5366da5c3e10d327b6af21c3f9389a9d07cec7411b4fa
-one_sentence_insight: The Nash-Sutcliffe efficiency can be decomposed into correlation, variability, and
-  bias terms, revealing a built-in incentive that rewards under-dispersed simulations.
-the_trick: Gupta et al. apply the Murphy/Weglarczyk algebraic identity to rewrite NSE as r² minus a conditional-bias
-  term B and an unconditional-bias term C, exposing that maximizing NSE drives the variability ratio α
-  toward r (always < 1) rather than toward 1. They then construct KGE as the Euclidean distance from the
-  ideal point (r=1, α=1, β=1), decoupling α from r and eliminating the perverse incentive toward under-dispersed
-  flow simulations.
-counterfactual: Without the decomposition, practitioners continued treating NSE as a single opaque scalar,
-  unable to diagnose which component drove poor performance or whether calibration was producing hydrologically
-  unrealistic parameter sets that merely exploited the α–r interaction. Modelers could not distinguish
-  genuine predictive skill from spurious smoothness artifacts.
+one_sentence_insight: The Nash-Sutcliffe efficiency can be decomposed into correlation,
+  variability, and bias terms, revealing a built-in incentive that rewards under-dispersed
+  simulations.
+the_trick: Gupta et al. apply the Murphy/Weglarczyk algebraic identity to rewrite
+  NSE as r² minus a conditional-bias term B and an unconditional-bias term C, exposing
+  that maximizing NSE drives the variability ratio α toward r (always < 1) rather
+  than toward 1. They then construct KGE as the Euclidean distance from the ideal
+  point (r=1, α=1, β=1), decoupling α from r and eliminating the perverse incentive
+  toward under-dispersed flow simulations.
+counterfactual: Without the decomposition, practitioners continued treating NSE as
+  a single opaque scalar, unable to diagnose which component drove poor performance
+  or whether calibration was producing hydrologically unrealistic parameter sets that
+  merely exploited the α–r interaction. Modelers could not distinguish genuine predictive
+  skill from spurious smoothness artifacts.
 enabling_conditions:
-- Availability of the Murphy (1988) and Weglarczyk (1998) algebraic decomposition identity linking MSE
-  to correlation, variability, and bias moments
-- Access to sufficiently long daily discharge records across many basins (49 Austrian mesoscale basins,
-  1990–2000) to calibrate and compare NSE vs KGE objectively
-- A conceptual precipitation-runoff model flexible enough to produce different α values under different
-  objective functions, making the incentive effect observable
+- Availability of the Murphy (1988) and Weglarczyk (1998) algebraic decomposition
+  identity linking MSE to correlation, variability, and bias moments
+- Access to sufficiently long daily discharge records across many basins (49 Austrian
+  mesoscale basins, 1990–2000) to calibrate and compare NSE vs KGE objectively
+- A conceptual precipitation-runoff model flexible enough to produce different α values
+  under different objective functions, making the incentive effect observable
 problem_structure:
-  objects: Observed and simulated daily discharge time series; their first and second moments (mean, variance,
-    covariance); the correlation coefficient r, variability ratio α = σ_s/σ_o, and bias ratio β = (μ_s
-    − μ_o)/σ_o derived from those moments.
-  unknown: The optimal value of the variability ratio α under NSE maximization, and a revised performance
-    criterion whose optimum simultaneously drives r, α, and β toward unity.
-  constraints: NSE is bounded above by 1 and below by −∞; the decomposition NSE = r² − B − C is an exact
-    algebraic identity (not an approximation); α and r are coupled through the cross-term in B, making
-    α = r the NSE-optimal variability ratio whenever r < 1.
-  objective: Maximize a scalar goodness-of-fit criterion (originally NSE, proposed replacement KGE) that
-    simultaneously rewards high correlation, correct flow variability, and zero mean bias.
-  regime: Finite daily-sample regime (5–8 years of daily data per basin) across mesoscale catchments (112–689
-    km²) with mixed hydro-climatic regimes; population moments (ddof=0) are used throughout.
-  invariants: The algebraic identity NSE = r² − B − C holds exactly for any dataset regardless of distributional
-    assumptions; the sum of fractional contributions F₁ + F₂ + F₃ always equals 1 by construction of Eq.
-    6.
+  objects: Observed and simulated daily discharge time series; their first and second
+    moments (mean, variance, covariance); the correlation coefficient r, variability
+    ratio α = σ_s/σ_o, and bias ratio β = (μ_s − μ_o)/σ_o derived from those moments.
+  unknown: The optimal value of the variability ratio α under NSE maximization, and
+    a revised performance criterion whose optimum simultaneously drives r, α, and
+    β toward unity.
+  constraints: NSE is bounded above by 1 and below by −∞; the decomposition NSE =
+    r² − B − C is an exact algebraic identity (not an approximation); α and r are
+    coupled through the cross-term in B, making α = r the NSE-optimal variability
+    ratio whenever r < 1.
+  objective: Maximize a scalar goodness-of-fit criterion (originally NSE, proposed
+    replacement KGE) that simultaneously rewards high correlation, correct flow variability,
+    and zero mean bias.
+  regime: Finite daily-sample regime (5–8 years of daily data per basin) across mesoscale
+    catchments (112–689 km²) with mixed hydro-climatic regimes; population moments
+    (ddof=0) are used throughout.
+  invariants: The algebraic identity NSE = r² − B − C holds exactly for any dataset
+    regardless of distributional assumptions; the sum of fractional contributions
+    F₁ + F₂ + F₃ always equals 1 by construction of Eq. 6.
 failed_attempts:
-- approach: Use of NSE as a single aggregate scalar for calibration, often embedded in multi-criteria
-    weighted-sum objective functions optimized by automated search algorithms such as SCE or DDS.
+- approach: Use of NSE as a single aggregate scalar for calibration, often embedded
+    in multi-criteria weighted-sum objective functions optimized by automated search
+    algorithms such as SCE or DDS.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Many different combinations of correlation, variability error, and bias error produce
-    the same overall NSE value, making it impossible to diagnose which aspect of model behaviour drives
-    poor performance or spurious success; the α–r coupling further ensures that NSE-optimal parameter
-    sets systematically under-disperse simulated flows without any visible warning in the aggregate score.
+  why_it_failed: Many different combinations of correlation, variability error, and
+    bias error produce the same overall NSE value, making it impossible to diagnose
+    which aspect of model behaviour drives poor performance or spurious success; the
+    α–r coupling further ensures that NSE-optimal parameter sets systematically under-disperse
+    simulated flows without any visible warning in the aggregate score.
   span: s:008
-- approach: Prior algebraic decompositions by Murphy (1988) and Weglarczyk (1998) noted but not exploited
-    for calibration diagnostics.
+- approach: Prior algebraic decompositions by Murphy (1988) and Weglarczyk (1998)
+    noted but not exploited for calibration diagnostics.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The decomposition existed mathematically but its practical implications for calibration
-    were not fully exploited; practitioners did not recognize that the interplay between r and α creates
-    a built-in bias toward under-dispersed simulations, so the decomposition remained a theoretical curiosity
-    rather than a diagnostic or design tool.
+  why_it_failed: The decomposition existed mathematically but its practical implications
+    for calibration were not fully exploited; practitioners did not recognize that
+    the interplay between r and α creates a built-in bias toward under-dispersed simulations,
+    so the decomposition remained a theoretical curiosity rather than a diagnostic
+    or design tool.
   span: s:008
 operator_interface:
   requires:
-  - Paired simulated and observed vectors with well-defined first and second moments (mean, variance)
-  - A single aggregate scalar criterion whose value conflates at least two distinct error sources
-  - Ability to compute correlation, variability ratio, and bias ratio between the two vectors
+  - Paired simulated and observed vectors with well-defined first and second moments
+    (mean, variance)
+  - A single aggregate scalar criterion whose value conflates at least two distinct
+    error sources
+  - Ability to compute correlation, variability ratio, and bias ratio between the
+    two vectors
   produces:
-  - Exact additive decomposition of the aggregate scalar into interpretable component terms
+  - Exact additive decomposition of the aggregate scalar into interpretable component
+    terms
   - Diagnostic attribution of each component's relative contribution to total error
   - An alternative distance-based criterion with decoupled ideal values for each component
   conflicts_with:
-  - Datasets where the observed mean is a poor baseline (e.g., highly seasonal or non-stationary signals)
-  - Cases where the relationship between simulated and observed vectors is strongly nonlinear, making
-    the correlation-based decomposition misleading
+  - Datasets where the observed mean is a poor baseline (e.g., highly seasonal or
+    non-stationary signals)
+  - Cases where the relationship between simulated and observed vectors is strongly
+    nonlinear, making the correlation-based decomposition misleading
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: aggregate_scalar_orthogonal_decomposition
-  abstract_form: 'An aggregate scalar performance criterion is algebraically decomposed into a sum of
-    independent, interpretable component terms, and a new criterion is constructed as the Euclidean distance
-    from the ideal point in the component space, thereby decoupling components that were implicitly coupled
-    in the original aggregate.
+  abstract_form: 'An aggregate scalar performance criterion is algebraically decomposed
+    into a sum of independent, interpretable component terms, and a new criterion
+    is constructed as the Euclidean distance from the ideal point in the component
+    space, thereby decoupling components that were implicitly coupled in the original
+    aggregate.
 
     '
-  before_state: 'A single scalar score S computed from paired vectors (x, y) that aggregates multiple
-    error sources (correlation, variability mismatch, bias) into one opaque number, where different combinations
-    of the underlying components can yield identical scores.
+  before_state: 'A single scalar score S computed from paired vectors (x, y) that
+    aggregates multiple error sources (correlation, variability mismatch, bias) into
+    one opaque number, where different combinations of the underlying components can
+    yield identical scores.
 
     '
-  obstacle: 'The aggregate scalar has a built-in perverse optimum: maximizing S drives one component (variability
-    ratio α) toward the correlation coefficient r rather than toward its ideal value of 1, because a cross-term
-    in the algebraic expansion couples α and r. This coupling is invisible when only the aggregate score
-    is examined, leading to systematically under-dispersed outputs.
+  obstacle: 'The aggregate scalar has a built-in perverse optimum: maximizing S drives
+    one component (variability ratio α) toward the correlation coefficient r rather
+    than toward its ideal value of 1, because a cross-term in the algebraic expansion
+    couples α and r. This coupling is invisible when only the aggregate score is examined,
+    leading to systematically under-dispersed outputs.
 
     '
-  transformation: '(1) Rewrite S as an exact algebraic sum A − B − C where A = r², B = (α − 1)² + (1 −
-    r)², C = β², with r = correlation, α = σ_sim/σ_obs, β = (μ_sim − μ_obs)/σ_obs. (2) Construct a new
-    criterion KGE = 1 − √[(r−1)² + (α−1)² + (β−1)²], placing all three ideal values at unity and eliminating
-    the α–r coupling.
+  transformation: '(1) Rewrite S as an exact algebraic sum A − B − C where A = r²,
+    B = (α − 1)² + (1 − r)², C = β², with r = correlation, α = σ_sim/σ_obs, β = (μ_sim
+    − μ_obs)/σ_obs. (2) Construct a new criterion KGE = 1 − √[(r−1)² + (α−1)² + (β−1)²],
+    placing all three ideal values at unity and eliminating the α–r coupling.
 
     '
-  invariant_exploited: 'The algebraic identity (Murphy/Weglarczyk decomposition) that expresses MSE as
-    a sum of three mutually interpretable terms in (r, α, β) space, exploiting the orthogonality of the
-    mean-shift, variance-ratio, and correlation components in the second-moment expansion.
+  invariant_exploited: 'The algebraic identity (Murphy/Weglarczyk decomposition) that
+    expresses MSE as a sum of three mutually interpretable terms in (r, α, β) space,
+    exploiting the orthogonality of the mean-shift, variance-ratio, and correlation
+    components in the second-moment expansion.
 
     '
-  cost_paid: 'The decomposition assumes Gaussian-like moment structure and linearity via r; for non-Gaussian
-    or strongly nonlinear relationships the component attribution may be misleading. The new criterion
-    KGE still exhibits a residual tendency to underestimate high values (since optimal slope = r < 1),
-    though this is weaker than the original coupling.
+  cost_paid: 'The decomposition assumes Gaussian-like moment structure and linearity
+    via r; for non-Gaussian or strongly nonlinear relationships the component attribution
+    may be misleading. The new criterion KGE still exhibits a residual tendency to
+    underestimate high values (since optimal slope = r < 1), though this is weaker
+    than the original coupling.
 
     '
   preconditions:
   - Paired vectors with finite, nonzero variance in the observed set
-  - The aggregate criterion must be expressible as a function of at most three second-order moment statistics
-    (correlation, variance ratio, mean ratio)
-  - The observed mean (or a suitable climatological baseline) must be a meaningful reference point
+  - The aggregate criterion must be expressible as a function of at most three second-order
+    moment statistics (correlation, variance ratio, mean ratio)
+  - The observed mean (or a suitable climatological baseline) must be a meaningful
+    reference point
   failure_modes:
-  - For highly seasonal or non-stationary signals where the observed mean is a poor baseline, the unconditional
-    bias term C becomes misleading
-  - For strongly nonlinear or non-Gaussian relationships, the correlation-based decomposition does not
-    capture the full error structure
-  - The new criterion KGE still couples slope to r, so it does not fully eliminate the tendency toward
-    under-dispersion, only mitigates it
+  - For highly seasonal or non-stationary signals where the observed mean is a poor
+    baseline, the unconditional bias term C becomes misleading
+  - For strongly nonlinear or non-Gaussian relationships, the correlation-based decomposition
+    does not capture the full error structure
+  - The new criterion KGE still couples slope to r, so it does not fully eliminate
+    the tendency toward under-dispersion, only mitigates it
 sources:
 - id: W2138763184
-  title: 'Decomposition of the mean squared error and NSE performance criteria: Implications for improving
-    hydrological modelling'
+  title: 'Decomposition of the mean squared error and NSE performance criteria: Implications
+    for improving hydrological modelling'
   url: https://doi.org/10.1016/j.jhydrol.2009.08.003
 solves:
 - P-decomposition-of-the-mean-squared-error-and-nse-performa
@@ -173,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

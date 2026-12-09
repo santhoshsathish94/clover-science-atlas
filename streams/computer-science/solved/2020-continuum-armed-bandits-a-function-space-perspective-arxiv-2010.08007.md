@@ -12,133 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 81721e20e50b7c20f9f0018c54d871a2e4032e2c2e675c52693938df5a103145
-one_sentence_insight: Besov smoothness gives no advantage over Hölder smoothness for continuum-armed bandit
-  optimization, because the minimax regret rates are identical.
-the_trick: Construct a worst-case family of 2^(d·j) Besov functions with disjoint supports at resolution
-  level j, each a rescaled wavelet normalized to lie in the Besov ball. Any algorithm sampling T points
-  must miss at least one function's support, forcing regret proportional to the function height. The continuous
-  embedding theorem then transfers known Hölder upper bounds to Besov classes, proving the lower bound
+one_sentence_insight: Besov smoothness gives no advantage over Hölder smoothness for
+  continuum-armed bandit optimization, because the minimax regret rates are identical.
+the_trick: Construct a worst-case family of 2^(d·j) Besov functions with disjoint
+  supports at resolution level j, each a rescaled wavelet normalized to lie in the
+  Besov ball. Any algorithm sampling T points must miss at least one function's support,
+  forcing regret proportional to the function height. The continuous embedding theorem
+  then transfers known Hölder upper bounds to Besov classes, proving the lower bound
   is tight.
-counterfactual: Without the embedding theorem, one cannot transfer Hölder-space upper bounds to Besov
-  classes, leaving no known algorithm to match the lower bound. Without the disjoint-support construction,
-  the information-theoretic lower bound via Fano's lemma cannot be established, making it impossible to
-  prove that Besov smoothness provides no optimization advantage.
+counterfactual: Without the embedding theorem, one cannot transfer Hölder-space upper
+  bounds to Besov classes, leaving no known algorithm to match the lower bound. Without
+  the disjoint-support construction, the information-theoretic lower bound via Fano's
+  lemma cannot be established, making it impossible to prove that Besov smoothness
+  provides no optimization advantage.
 enabling_conditions:
-- Smoothness parameter satisfies σ > d/p so the Besov space continuously embeds into a Hölder space
+- Smoothness parameter satisfies σ > d/p so the Besov space continuously embeds into
+  a Hölder space
 - Wavelet basis with r-regularity exists for the target Besov space
-- Domain is compact (e.g., [0,1]^d) enabling wavelet decomposition at discrete resolution levels
+- Domain is compact (e.g., [0,1]^d) enabling wavelet decomposition at discrete resolution
+  levels
 - Noise (if present) is sub-Gaussian with known variance proxy for Fano's lemma application
 problem_structure:
-  objects: Unknown function f defined on a compact domain X = [0,1]^d, belonging to a Besov ball B_{p,q}^σ(X,
-    L). The function is accessed only through point evaluations (or noisy point evaluations). A family
-    of worst-case wavelet basis functions Θ_j with disjoint supports at resolution level j serves as the
-    hard instance.
-  unknown: The minimax optimal rates for simple regret M_{S,T} and cumulative regret M_{C,T} over Besov
-    balls, and whether these rates differ from those over the embedded Hölder space C^{σ - d/p}(X).
-  constraints: The function must lie in the Besov ball B_{p,q}^σ(X, L) with σ > d/p. Only T point evaluations
-    are available. In the noisy setting, observations carry sub-Gaussian noise with variance proxy η².
-    No shape constraints (e.g., convexity) are assumed.
-  objective: Determine the minimax regret rates (both simple and cumulative) as functions of T, d, p,
-    σ, and η, and prove they match across Besov and Hölder smoothness classes.
-  regime: Asymptotic regime T → ∞ with fixed dimension d, smoothness σ ∈ (d/p, d/p + 1], and integrability
-    parameters p, q. The noisy regime adds a signal-to-noise threshold depending on η² log(T/η²) / T.
-  invariants: The embedding exponent σ - d/p is invariant across the Besov-to-Hölder transfer. The minimax
-    rate exponent 1/p - σ/d is invariant to the choice of p and q in the Besov space, depending only on
-    the ratio σ/d and p. The disjoint-support structure of the worst-case family is preserved across all
-    resolution levels j.
+  objects: Unknown function f defined on a compact domain X = [0,1]^d, belonging to
+    a Besov ball B_{p,q}^σ(X, L). The function is accessed only through point evaluations
+    (or noisy point evaluations). A family of worst-case wavelet basis functions Θ_j
+    with disjoint supports at resolution level j serves as the hard instance.
+  unknown: The minimax optimal rates for simple regret M_{S,T} and cumulative regret
+    M_{C,T} over Besov balls, and whether these rates differ from those over the embedded
+    Hölder space C^{σ - d/p}(X).
+  constraints: The function must lie in the Besov ball B_{p,q}^σ(X, L) with σ > d/p.
+    Only T point evaluations are available. In the noisy setting, observations carry
+    sub-Gaussian noise with variance proxy η². No shape constraints (e.g., convexity)
+    are assumed.
+  objective: Determine the minimax regret rates (both simple and cumulative) as functions
+    of T, d, p, σ, and η, and prove they match across Besov and Hölder smoothness
+    classes.
+  regime: Asymptotic regime T → ∞ with fixed dimension d, smoothness σ ∈ (d/p, d/p
+    + 1], and integrability parameters p, q. The noisy regime adds a signal-to-noise
+    threshold depending on η² log(T/η²) / T.
+  invariants: The embedding exponent σ - d/p is invariant across the Besov-to-Hölder
+    transfer. The minimax rate exponent 1/p - σ/d is invariant to the choice of p
+    and q in the Besov space, depending only on the ratio σ/d and p. The disjoint-support
+    structure of the worst-case family is preserved across all resolution levels j.
 failed_attempts:
-- approach: Direct application of spatially adaptive methods (wavelet thresholding, adaptive splines)
-    from nonparametric regression to optimization
+- approach: Direct application of spatially adaptive methods (wavelet thresholding,
+    adaptive splines) from nonparametric regression to optimization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: In nonparametric regression, Besov spaces yield faster minimax rates than Hölder spaces
-    via wavelet thresholding, but this advantage does not transfer to optimization because the optimization
-    problem only requires locating a peak, not reconstructing the full function, making the integrated-smoothness
-    advantage of Besov norms irrelevant.
+  why_it_failed: In nonparametric regression, Besov spaces yield faster minimax rates
+    than Hölder spaces via wavelet thresholding, but this advantage does not transfer
+    to optimization because the optimization problem only requires locating a peak,
+    not reconstructing the full function, making the integrated-smoothness advantage
+    of Besov norms irrelevant.
   span: s:005
-- approach: Existing bandit literature restricted to Hölder or RKHS (Matérn kernel) smoothness assumptions
+- approach: Existing bandit literature restricted to Hölder or RKHS (Matérn kernel)
+    smoothness assumptions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior bandit work focused almost exclusively on Hölder or RKHS settings with no lower
-    bounds characterizing fundamental difficulty under Besov smoothness, making it impossible to determine
-    whether Besov-based algorithms could achieve better rates or whether Hölder-based algorithms were
-    already minimax optimal.
+  why_it_failed: Prior bandit work focused almost exclusively on Hölder or RKHS settings
+    with no lower bounds characterizing fundamental difficulty under Besov smoothness,
+    making it impossible to determine whether Besov-based algorithms could achieve
+    better rates or whether Hölder-based algorithms were already minimax optimal.
   span: s:021
-- approach: Attempting to prove impossibility results over Besov classes using existing information-theoretic
-    tools
+- approach: Attempting to prove impossibility results over Besov classes using existing
+    information-theoretic tools
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without a construction of a sufficiently large family of Besov functions with disjoint
-    supports, the information-theoretic lower bound via Fano's lemma could not be applied, as the existing
-    tools were designed for Hölder or parametric classes and did not account for the wavelet-coefficient
-    structure of Besov spaces.
+  why_it_failed: Without a construction of a sufficiently large family of Besov functions
+    with disjoint supports, the information-theoretic lower bound via Fano's lemma
+    could not be applied, as the existing tools were designed for Hölder or parametric
+    classes and did not account for the wavelet-coefficient structure of Besov spaces.
   span: s:026
 operator_interface:
   requires:
-  - A continuous embedding theorem between the source function space and a target function space with
-    known minimax rates
-  - A basis (e.g., wavelet) with r-regularity and compact support enabling disjoint-support constructions
-    at resolution level j
-  - A resolution parameter j controlling family cardinality 2^(d·j) relative to query budget T
+  - A continuous embedding theorem between the source function space and a target
+    function space with known minimax rates
+  - A basis (e.g., wavelet) with r-regularity and compact support enabling disjoint-support
+    constructions at resolution level j
+  - A resolution parameter j controlling family cardinality 2^(d·j) relative to query
+    budget T
   produces:
-  - Matching upper and lower minimax regret rates for optimization over the source function space
-  - Proof that the source smoothness class offers no rate advantage over the target class
+  - Matching upper and lower minimax regret rates for optimization over the source
+    function space
+  - Proof that the source smoothness class offers no rate advantage over the target
+    class
   conflicts_with:
-  - Source smoothness parameter at or below the embedding threshold (σ ≤ d/p), where the embedding fails
-    and optimization is impossible
-  - Noise models with heavier-than-sub-Gaussian tails, where the Fano-based extension does not apply
+  - Source smoothness parameter at or below the embedding threshold (σ ≤ d/p), where
+    the embedding fails and optimization is impossible
+  - Noise models with heavier-than-sub-Gaussian tails, where the Fano-based extension
+    does not apply
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A continuous embedding between two function spaces transfers known minimax optimization
-    rates from the target space to the source space, and a disjoint-support family construction at a critical
-    resolution level proves these transferred rates are tight, collapsing the source space''s optimization
-    difficulty to that of the target space.
+  abstract_form: 'A continuous embedding between two function spaces transfers known
+    minimax optimization rates from the target space to the source space, and a disjoint-support
+    family construction at a critical resolution level proves these transferred rates
+    are tight, collapsing the source space''s optimization difficulty to that of the
+    target space.
 
     '
-  before_state: 'An optimization problem over a function class characterized by integrated (averaged)
-    smoothness parameters, with no known relationship between its minimax rates and those of any simpler,
-    worst-case-local smoothness class.
+  before_state: 'An optimization problem over a function class characterized by integrated
+    (averaged) smoothness parameters, with no known relationship between its minimax
+    rates and those of any simpler, worst-case-local smoothness class.
 
     '
-  obstacle: 'The integrated smoothness class is strictly larger than the worst-case-local smoothness class,
-    creating the possibility that spatially adaptive methods could exploit the extra structure to achieve
-    faster rates—but no information-theoretic lower bound exists to confirm or deny this.
+  obstacle: 'The integrated smoothness class is strictly larger than the worst-case-local
+    smoothness class, creating the possibility that spatially adaptive methods could
+    exploit the extra structure to achieve faster rates—but no information-theoretic
+    lower bound exists to confirm or deny this.
 
     '
-  transformation: '(1) Apply a continuous embedding theorem to show every function in the source class
-    also belongs to the target class with controlled norm, yielding an upper bound on minimax regret.
-    (2) Construct a family of 2^(d·j) basis functions at resolution level j with disjoint supports, each
-    normalized to lie in the source ball, and choose j so the family size exceeds the query budget T.
-    (3) Conclude that any algorithm must miss at least one function''s support, incurring regret proportional
-    to the function height, which matches the upper bound.
+  transformation: '(1) Apply a continuous embedding theorem to show every function
+    in the source class also belongs to the target class with controlled norm, yielding
+    an upper bound on minimax regret. (2) Construct a family of 2^(d·j) basis functions
+    at resolution level j with disjoint supports, each normalized to lie in the source
+    ball, and choose j so the family size exceeds the query budget T. (3) Conclude
+    that any algorithm must miss at least one function''s support, incurring regret
+    proportional to the function height, which matches the upper bound.
 
     '
-  invariant_exploited: 'The disjointness of supports at a fixed resolution level: sampling T points cannot
-    intersect all 2^(d·j) supports when 2^(d·j) > T, making the missed function''s peak height an unavoidable
-    regret lower bound regardless of the algorithm''s strategy.
+  invariant_exploited: 'The disjointness of supports at a fixed resolution level:
+    sampling T points cannot intersect all 2^(d·j) supports when 2^(d·j) > T, making
+    the missed function''s peak height an unavoidable regret lower bound regardless
+    of the algorithm''s strategy.
 
     '
-  cost_paid: 'The embedding discards the integrated-smoothness structure, reducing the problem to worst-case-local
-    smoothness; the lower bound construction requires a specific wavelet basis with r-regularity and compact
-    support; the argument covers only the regime σ > d/p where the embedding holds, leaving a gap for
-    σ > d/p + 1 in cumulative regret.
+  cost_paid: 'The embedding discards the integrated-smoothness structure, reducing
+    the problem to worst-case-local smoothness; the lower bound construction requires
+    a specific wavelet basis with r-regularity and compact support; the argument covers
+    only the regime σ > d/p where the embedding holds, leaving a gap for σ > d/p +
+    1 in cumulative regret.
 
     '
   preconditions:
-  - A continuous embedding theorem exists between the source and target function spaces (σ > d/p for Besov
-    → Hölder)
-  - A wavelet (or similar) basis with compact support and sufficient regularity is available for the disjoint-support
-    construction
-  - The query budget T is finite and the resolution level j is chosen so that 2^(d·j) ≥ 2T
+  - A continuous embedding theorem exists between the source and target function spaces
+    (σ > d/p for Besov → Hölder)
+  - A wavelet (or similar) basis with compact support and sufficient regularity is
+    available for the disjoint-support construction
+  - The query budget T is finite and the resolution level j is chosen so that 2^(d·j)
+    ≥ 2T
   failure_modes:
-  - When σ ≤ d/p the embedding fails; the source ball contains functions with unbounded singularities
-    and consistent optimization is impossible (infinite regret)
-  - For cumulative regret with σ > d/p + 1, upper bounds are unknown or loose, leaving a gap between lower
-    and upper rates
-  - Under heavier-than-sub-Gaussian noise, the Fano-based extension to noisy observations does not apply
-  - The construction assumes no additional shape constraints (e.g., convexity); with such constraints,
-    fundamentally different (polynomial-in-d) rates are achievable, invalidating the exponential-in-d
-    lower bound
+  - When σ ≤ d/p the embedding fails; the source ball contains functions with unbounded
+    singularities and consistent optimization is impossible (infinite regret)
+  - For cumulative regret with σ > d/p + 1, upper bounds are unknown or loose, leaving
+    a gap between lower and upper rates
+  - Under heavier-than-sub-Gaussian noise, the Fano-based extension to noisy observations
+    does not apply
+  - The construction assumes no additional shape constraints (e.g., convexity); with
+    such constraints, fundamentally different (polynomial-in-d) rates are achievable,
+    invalidating the exponential-in-d lower bound
 sources:
 - id: ARXIV-2010.08007
   title: 'Continuum-Armed Bandits: A Function Space Perspective'
@@ -184,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

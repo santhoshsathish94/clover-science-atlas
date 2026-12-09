@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2008.08991
 kind: solved_problem
-title: 'The Vigilant Eating Rule: A General Approach for Probabilistic Economic Design with Constraints'
+title: 'The Vigilant Eating Rule: A General Approach for Probabilistic Economic Design
+  with Constraints'
 year: 2020
 streams:
 - economics
@@ -12,73 +13,80 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bf5995855973ad4c1fc7db477e608d942f294f6a510841a8334c0eae1706e253
-one_sentence_insight: The Vigilant Eating Rule extends the probabilistic serial rule to handle nearly
-  arbitrary feasibility constraints on probabilistic allocations while preserving stochastic-dominance
-  efficiency and polynomial-time computability.
-the_trick: Instead of letting agents eat greedily until a constraint is violated, VER checks at every
-  step whether the current partial allocation can still be extended to a complete feasible allocation;
-  agents only eat from equivalence classes that remain "available" under this feasibility guarantee. This
-  vigilance check is formulated as a linear program at each step, computing the maximum simultaneous increase
-  all active agents can receive without killing any feasible completion.
-counterfactual: Without the vigilance check, a naive greedy eating approach can paint itself into a corner—agents
-  consume too much of a preferred object, making it impossible to complete the allocation within constraints,
-  as demonstrated by a two-agent, two-object example with a diagonal constraint.
+one_sentence_insight: The Vigilant Eating Rule extends the probabilistic serial rule
+  to handle nearly arbitrary feasibility constraints on probabilistic allocations
+  while preserving stochastic-dominance efficiency and polynomial-time computability.
+the_trick: Instead of letting agents eat greedily until a constraint is violated,
+  VER checks at every step whether the current partial allocation can still be extended
+  to a complete feasible allocation; agents only eat from equivalence classes that
+  remain "available" under this feasibility guarantee. This vigilance check is formulated
+  as a linear program at each step, computing the maximum simultaneous increase all
+  active agents can receive without killing any feasible completion.
+counterfactual: Without the vigilance check, a naive greedy eating approach can paint
+  itself into a corner—agents consume too much of a preferred object, making it impossible
+  to complete the allocation within constraints, as demonstrated by a two-agent, two-object
+  example with a diagonal constraint.
 enabling_conditions:
 - Feasible set X must be non-empty and closed for constrained sd-efficiency guarantee
 - Convexity of X ensures ordinal egalitarianism and priority-order independence
 - Polytope description of X enables polynomial-time computation
-- Equivalence classes of objects under ordinal preferences provide the granularity for eating steps
+- Equivalence classes of objects under ordinal preferences provide the granularity
+  for eating steps
 problem_structure:
-  objects: A set of indivisible objects, a set of agents with strict ordinal preferences over objects,
-    and a feasible set X of probabilistic allocation matrices (doubly-stochastic-like assignments) defined
-    by linear constraints.
-  unknown: A probabilistic allocation matrix p in X that is constrained stochastic-dominance efficient,
-    ideally also ordinally egalitarian and envy-free under constraints.
-  constraints: Row sums equal 1 (each agent fully allocated), column sums equal 1 (each object fully consumed),
-    plus arbitrary additional linear constraints on the allocation matrix (quotas, stability, compatibility,
-    or non-bi-hierarchical structures).
-  objective: Produce an allocation that is constrained sd-efficient (no feasible reallocation stochastically
-    dominates it), with additional fairness guarantees (equal treatment, envy-freeness) when the feasible
-    set is convex.
-  regime: Finite agents and finite objects with polytope-described constraint sets; polynomial time in
-    the number of constraint inequalities.
-  invariants: Each agent's total probability mass sums to 1; each object's total allocation sums to 1;
-    at every step the partial allocation remains extendable to some feasible complete allocation in X.
+  objects: A set of indivisible objects, a set of agents with strict ordinal preferences
+    over objects, and a feasible set X of probabilistic allocation matrices (doubly-stochastic-like
+    assignments) defined by linear constraints.
+  unknown: A probabilistic allocation matrix p in X that is constrained stochastic-dominance
+    efficient, ideally also ordinally egalitarian and envy-free under constraints.
+  constraints: Row sums equal 1 (each agent fully allocated), column sums equal 1
+    (each object fully consumed), plus arbitrary additional linear constraints on
+    the allocation matrix (quotas, stability, compatibility, or non-bi-hierarchical
+    structures).
+  objective: Produce an allocation that is constrained sd-efficient (no feasible reallocation
+    stochastically dominates it), with additional fairness guarantees (equal treatment,
+    envy-freeness) when the feasible set is convex.
+  regime: Finite agents and finite objects with polytope-described constraint sets;
+    polynomial time in the number of constraint inequalities.
+  invariants: Each agent's total probability mass sums to 1; each object's total allocation
+    sums to 1; at every step the partial allocation remains extendable to some feasible
+    complete allocation in X.
 failed_attempts:
-- approach: Generalized PS rule requiring bi-hierarchical constraint structures (Budish, Cantillon, Kominers
-    et al.)
+- approach: Generalized PS rule requiring bi-hierarchical constraint structures (Budish,
+    Cantillon, Kominers et al.)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The generalized PS rule required bi-hierarchical constraint structures—constraints whose
-    agent-object groups form a nested or disjoint hierarchy—making it inapplicable to arbitrary or non-hierarchical
-    constraint sets.
+  why_it_failed: The generalized PS rule required bi-hierarchical constraint structures—constraints
+    whose agent-object groups form a nested or disjoint hierarchy—making it inapplicable
+    to arbitrary or non-hierarchical constraint sets.
   span: s:026
 - approach: Extensions handling lower and upper quotas (Ashlagi, Sonmez et al.)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These extensions handled specific quota structures (lower and upper quotas) but could
-    not accommodate arbitrary constraint sets such as stability requirements or non-bi-hierarchical structures.
+  why_it_failed: These extensions handled specific quota structures (lower and upper
+    quotas) but could not accommodate arbitrary constraint sets such as stability
+    requirements or non-bi-hierarchical structures.
   span: s:026
-- approach: Egalitarian simultaneous reservation rule requiring enumeration of all feasible deterministic
-    allocations
+- approach: Egalitarian simultaneous reservation rule requiring enumeration of all
+    feasible deterministic allocations
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: This rule handled constraints on ex-post allocations but required enumerating all feasible
-    deterministic allocations, which is computationally infeasible in many domains due to exponential
-    blowup.
+  why_it_failed: This rule handled constraints on ex-post allocations but required
+    enumerating all feasible deterministic allocations, which is computationally infeasible
+    in many domains due to exponential blowup.
   span: s:027
 - approach: Naive greedy eating (direct application of unconstrained PS rule)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: 'Naive greedy eating can violate feasibility mid-process: if agents eat their favorite
-    objects until a constraint binds, the resulting partial allocation may be impossible to complete into
-    any feasible full allocation, representing a fundamental structural failure of the eating metaphor
-    under non-bi-hierarchical constraints.'
+  why_it_failed: 'Naive greedy eating can violate feasibility mid-process: if agents
+    eat their favorite objects until a constraint binds, the resulting partial allocation
+    may be impossible to complete into any feasible full allocation, representing
+    a fundamental structural failure of the eating metaphor under non-bi-hierarchical
+    constraints.'
   span: s:035
 operator_interface:
   requires:
-  - A non-empty closed feasible set X of probabilistic allocations described by linear constraints (polytope
-    or union of polytopes)
+  - A non-empty closed feasible set X of probabilistic allocations described by linear
+    constraints (polytope or union of polytopes)
   - Ordinal preference rankings over equivalence classes for each agent
   - A priority ordering (or convexity of X for priority-independence)
   produces:
@@ -87,58 +95,68 @@ operator_interface:
   - Polynomial-time computability when X is polytope-described
   conflicts_with:
   - Non-closed feasible sets where constrained sd-efficient allocations may not exist
-  - Settings requiring simultaneous stability and sd-efficiency (the two sets can be disjoint)
-  - Settings requiring strategyproofness (impossibility results apply under general constraints)
+  - Settings requiring simultaneous stability and sd-efficiency (the two sets can
+    be disjoint)
+  - Settings requiring strategyproofness (impossibility results apply under general
+    constraints)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A priority-ordered simultaneous consumption process on a constrained feasible set, where
-    at each step agents consume from their most-preferred equivalence class only if a feasible completion
-    of the allocation still exists, computed via linear programming at each increment.
+  abstract_form: 'A priority-ordered simultaneous consumption process on a constrained
+    feasible set, where at each step agents consume from their most-preferred equivalence
+    class only if a feasible completion of the allocation still exists, computed via
+    linear programming at each increment.
 
     '
-  before_state: 'A set of agents with ordinal preferences over equivalence classes of indivisible items,
-    and a feasible set X of probabilistic allocations defined by linear constraints that may be non-bi-hierarchical,
-    non-convex, or otherwise structurally complex.
+  before_state: 'A set of agents with ordinal preferences over equivalence classes
+    of indivisible items, and a feasible set X of probabilistic allocations defined
+    by linear constraints that may be non-bi-hierarchical, non-convex, or otherwise
+    structurally complex.
 
     '
-  obstacle: 'Naive greedy consumption (each agent eats their favorite item until a constraint binds) can
-    reach a partial allocation from which no feasible completion exists—the process paints itself into
-    a corner because local optimality is incompatible with global feasibility under general constraints.
+  obstacle: 'Naive greedy consumption (each agent eats their favorite item until a
+    constraint binds) can reach a partial allocation from which no feasible completion
+    exists—the process paints itself into a corner because local optimality is incompatible
+    with global feasibility under general constraints.
 
     '
-  transformation: 'At each step, maintain a "guarantee" vector tracking minimum allocations. An agent
-    may consume from a class only if there exists a feasible allocation in X that meets all prior guarantees
-    and gives the agent strictly more of that class. The maximum simultaneous increase δ* across all active
-    agents is computed by solving a linear program, ensuring the partial allocation always remains extendable
-    to a feasible completion.
+  transformation: 'At each step, maintain a "guarantee" vector tracking minimum allocations.
+    An agent may consume from a class only if there exists a feasible allocation in
+    X that meets all prior guarantees and gives the agent strictly more of that class.
+    The maximum simultaneous increase δ* across all active agents is computed by solving
+    a linear program, ensuring the partial allocation always remains extendable to
+    a feasible completion.
 
     '
-  invariant_exploited: 'The feasibility invariant: the current partial allocation (encoded as guarantee
-    levels) is always extendable to some point in the closed feasible set X. This invariant is maintained
-    by construction at every step via the LP-based availability check, which is the key departure from
-    unconstrained greedy eating.
+  invariant_exploited: 'The feasibility invariant: the current partial allocation
+    (encoded as guarantee levels) is always extendable to some point in the closed
+    feasible set X. This invariant is maintained by construction at every step via
+    the LP-based availability check, which is the key departure from unconstrained
+    greedy eating.
 
     '
-  cost_paid: 'One linear program solved per agent per round (O(n) LPs per round, O(n·m) rounds in the
-    worst case where m is the number of constraint boundaries), yielding polynomial-time complexity in
-    the number of agents and constraint inequalities for polytope-described X.
+  cost_paid: 'One linear program solved per agent per round (O(n) LPs per round, O(n·m)
+    rounds in the worst case where m is the number of constraint boundaries), yielding
+    polynomial-time complexity in the number of agents and constraint inequalities
+    for polytope-described X.
 
     '
   preconditions:
   - The feasible set X must be non-empty and closed (topologically)
   - Preferences must be expressible as ordinal rankings over equivalence classes
-  - Constraints must be expressible as linear inequalities (or a union of polytopes) for polynomial-time
-    execution
+  - Constraints must be expressible as linear inequalities (or a union of polytopes)
+    for polynomial-time execution
   failure_modes:
-  - Non-closed feasible sets where constrained sd-efficient allocations may fail to exist
-  - Incompatibility with stability requirements—the set of stable probabilistic allocations can be disjoint
-    from the sd-efficient set
+  - Non-closed feasible sets where constrained sd-efficient allocations may fail to
+    exist
+  - Incompatibility with stability requirements—the set of stable probabilistic allocations
+    can be disjoint from the sd-efficient set
   - Strategyproofness is not guaranteed under general constraint structures
-  - Computational cost grows with the number of constraint inequalities; non-polytope constraint sets
-    may require exponential enumeration
+  - Computational cost grows with the number of constraint inequalities; non-polytope
+    constraint sets may require exponential enumeration
 sources:
 - id: ARXIV-2008.08991
-  title: 'The Vigilant Eating Rule: A General Approach for Probabilistic Economic Design with Constraints'
+  title: 'The Vigilant Eating Rule: A General Approach for Probabilistic Economic
+    Design with Constraints'
   url: https://arxiv.org/abs/2008.08991
 solves:
 - P-the-vigilant-eating-rule-a-general-approach-for-probabil
@@ -181,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

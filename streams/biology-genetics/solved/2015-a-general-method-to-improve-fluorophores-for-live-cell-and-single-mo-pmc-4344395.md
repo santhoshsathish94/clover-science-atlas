@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4344395
 kind: solved_problem
-title: A general method to improve fluorophores for live-cell and single-molecule microscopy
+title: A general method to improve fluorophores for live-cell and single-molecule
+  microscopy
 year: 2015
 streams:
 - biology-genetics
@@ -12,129 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 18a475406d6518ddb93509f4e14a88cc85e101f54f0c1635e9bb9c6fc0e3bd98
-one_sentence_insight: Replacing N,N-dimethylamino groups with four-membered azetidine rings doubles fluorophore
-  quantum yield and photostability while preserving spectra and cell permeability.
-the_trick: The azetidine ring sterically restricts the twisted internal charge transfer (TICT) pathway
-  that causes nonradiative decay in tetraalkylrhodamines, forcing the excited state to relax radiatively
-  instead. This minimal structural change—adding only two carbon atoms—suppresses the C_aryl–N bond twisting
-  that enables electron transfer from nitrogen to the xanthene ring, eliminating the dominant nonradiative
+one_sentence_insight: Replacing N,N-dimethylamino groups with four-membered azetidine
+  rings doubles fluorophore quantum yield and photostability while preserving spectra
+  and cell permeability.
+the_trick: The azetidine ring sterically restricts the twisted internal charge transfer
+  (TICT) pathway that causes nonradiative decay in tetraalkylrhodamines, forcing the
+  excited state to relax radiatively instead. This minimal structural change—adding
+  only two carbon atoms—suppresses the C_aryl–N bond twisting that enables electron
+  transfer from nitrogen to the xanthene ring, eliminating the dominant nonradiative
   decay channel without altering spectral properties or membrane permeability.
-counterfactual: Without azetidine ring strain, the C_aryl–N bond freely twists after photoexcitation,
-  enabling electron transfer from nitrogen to the xanthene ring and rapid nonradiative decay via the TICT
-  state, yielding a quantum efficiency of only Φ = 0.41 for TMR instead of Φ = 0.88 for the azetidinyl
-  analog. The diradical TICT intermediate may also undergo irreversible bleaching reactions, destroying
-  photostability needed for single-molecule tracking.
+counterfactual: Without azetidine ring strain, the C_aryl–N bond freely twists after
+  photoexcitation, enabling electron transfer from nitrogen to the xanthene ring and
+  rapid nonradiative decay via the TICT state, yielding a quantum efficiency of only
+  Φ = 0.41 for TMR instead of Φ = 0.88 for the azetidinyl analog. The diradical TICT
+  intermediate may also undergo irreversible bleaching reactions, destroying photostability
+  needed for single-molecule tracking.
 enabling_conditions:
-- Parent fluorophore must contain N,N-dialkylamino groups susceptible to TICT-mediated nonradiative decay
-- Azetidine ring size must be optimal—four-membered ring provides sufficient steric restriction without
-  forcing nonfluorescent lactone formation (aziridine) or allowing excessive flexibility (piperidine,
-  azepane)
-- Spectral properties must remain nearly identical to parent fluorophore to preserve cell permeability
-  and labeling kinetics
-- Quantum mechanical calculations must predict ring-size dependence of TICT suppression before synthesis
+- Parent fluorophore must contain N,N-dialkylamino groups susceptible to TICT-mediated
+  nonradiative decay
+- Azetidine ring size must be optimal—four-membered ring provides sufficient steric
+  restriction without forcing nonfluorescent lactone formation (aziridine) or allowing
+  excessive flexibility (piperidine, azepane)
+- Spectral properties must remain nearly identical to parent fluorophore to preserve
+  cell permeability and labeling kinetics
+- Quantum mechanical calculations must predict ring-size dependence of TICT suppression
+  before synthesis
 problem_structure:
-  objects: Fluorophore molecules based on xanthene, coumarin, and related scaffolds with N,N-dialkylamino
-    substituents, characterized by quantum yield, extinction coefficient, fluorescence lifetime, and spectral
-    properties.
-  unknown: Optimal ring size and substitution pattern to maximize quantum yield while preserving spectral
-    properties, cell permeability, and photostability for live-cell imaging.
-  constraints: Structural modifications must preserve cell membrane permeability (no highly polar sulfonate
-    groups), maintain spectral properties compatible with existing microscopy setups, and avoid forcing
-    the fluorophore into nonfluorescent forms through excessive ring strain.
-  objective: Maximize fluorescence brightness (B = ε × Φ) and photostability for single-molecule and super-resolution
-    imaging while maintaining genetic encoding compatibility and rapid labeling kinetics.
-  regime: Live-cell and single-molecule fluorescence microscopy regime where high photon emission rates,
-    long track lengths, and photostability under continuous illumination are required for spatial localization
-    precision below 20 nm.
-  invariants: Spectral properties (absorption and emission maxima) remain nearly identical between parent
-    and azetidine-substituted fluorophores, preserving compatibility with existing filter sets and labeling
-    kinetics.
+  objects: Fluorophore molecules based on xanthene, coumarin, and related scaffolds
+    with N,N-dialkylamino substituents, characterized by quantum yield, extinction
+    coefficient, fluorescence lifetime, and spectral properties.
+  unknown: Optimal ring size and substitution pattern to maximize quantum yield while
+    preserving spectral properties, cell permeability, and photostability for live-cell
+    imaging.
+  constraints: Structural modifications must preserve cell membrane permeability (no
+    highly polar sulfonate groups), maintain spectral properties compatible with existing
+    microscopy setups, and avoid forcing the fluorophore into nonfluorescent forms
+    through excessive ring strain.
+  objective: Maximize fluorescence brightness (B = ε × Φ) and photostability for single-molecule
+    and super-resolution imaging while maintaining genetic encoding compatibility
+    and rapid labeling kinetics.
+  regime: Live-cell and single-molecule fluorescence microscopy regime where high
+    photon emission rates, long track lengths, and photostability under continuous
+    illumination are required for spatial localization precision below 20 nm.
+  invariants: Spectral properties (absorption and emission maxima) remain nearly identical
+    between parent and azetidine-substituted fluorophores, preserving compatibility
+    with existing filter sets and labeling kinetics.
 failed_attempts:
-- approach: Substantial structural modifications including rigidification and addition of sulfonate groups
-    (Cy and Alexa Fluor modifications)
+- approach: Substantial structural modifications including rigidification and addition
+    of sulfonate groups (Cy and Alexa Fluor modifications)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These modifications produced highly polar, cell-impermeant dyes useful only in vitro
-    or on the cell exterior, incompatible with live-cell intracellular applications. The structural changes
-    disrupted membrane permeability while not specifically addressing the TICT mechanism responsible for
-    nonradiative decay.
+  why_it_failed: These modifications produced highly polar, cell-impermeant dyes useful
+    only in vitro or on the cell exterior, incompatible with live-cell intracellular
+    applications. The structural changes disrupted membrane permeability while not
+    specifically addressing the TICT mechanism responsible for nonradiative decay.
   span: s:004
 operator_interface:
   requires:
-  - A molecular scaffold containing a donor–acceptor pair whose excited-state decay is dominated by a
-    torsional nonradiative pathway (TICT or equivalent)
-  - A substituent family spanning a range of ring sizes (or equivalent steric constraints) to identify
-    the optimal conformational lock
-  - The scaffold must tolerate minimal peripheral substitution without large spectral or functional perturbation
+  - A molecular scaffold containing a donor–acceptor pair whose excited-state decay
+    is dominated by a torsional nonradiative pathway (TICT or equivalent)
+  - A substituent family spanning a range of ring sizes (or equivalent steric constraints)
+    to identify the optimal conformational lock
+  - The scaffold must tolerate minimal peripheral substitution without large spectral
+    or functional perturbation
   produces:
-  - A modified scaffold with suppressed nonradiative decay, yielding higher quantum yield and photostability
-    while preserving spectral and transport properties
-  - A generalizable design rule (optimal ring size / steric constraint) transferable to other scaffolds
-    sharing the same decay mechanism
+  - A modified scaffold with suppressed nonradiative decay, yielding higher quantum
+    yield and photostability while preserving spectral and transport properties
+  - A generalizable design rule (optimal ring size / steric constraint) transferable
+    to other scaffolds sharing the same decay mechanism
   conflicts_with:
   - Scaffolds whose nonradiative decay is not dominated by a torsional (TICT) pathway
-  - Applications requiring ring sizes outside the optimal window (too strained or too flexible)
+  - Applications requiring ring sizes outside the optimal window (too strained or
+    too flexible)
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Constrain a flexible internal degree of freedom (torsional rotation) by enclosing it
-    within a ring of optimally tuned size, suppressing a nonradiative decay channel and increasing the
-    radiative branching ratio while leaving the electronic spectrum and transport properties nearly unchanged.
+  abstract_form: 'Constrain a flexible internal degree of freedom (torsional rotation)
+    by enclosing it within a ring of optimally tuned size, suppressing a nonradiative
+    decay channel and increasing the radiative branching ratio while leaving the electronic
+    spectrum and transport properties nearly unchanged.
 
     '
-  before_state: 'A molecular system with a donor–acceptor architecture where photoexcitation triggers
-    a torsional twist along a critical bond, opening a low-energy nonradiative decay pathway (twisted
-    intramolecular charge transfer) that dissipates excitation energy without photon emission and may
-    also drive irreversible chemical degradation.
+  before_state: 'A molecular system with a donor–acceptor architecture where photoexcitation
+    triggers a torsional twist along a critical bond, opening a low-energy nonradiative
+    decay pathway (twisted intramolecular charge transfer) that dissipates excitation
+    energy without photon emission and may also drive irreversible chemical degradation.
 
     '
-  obstacle: 'The torsional degree of freedom provides an energetically favorable nonradiative relaxation
-    channel that dominates over radiative decay, capping quantum yield at ~0.4 and accelerating photobleaching.
-    Prior strategies to rigidify the scaffold (fused rings, bulky substituents) alter the electronic structure
-    or polarity so drastically that the system loses its ability to cross a functional barrier (e.g.,
+  obstacle: 'The torsional degree of freedom provides an energetically favorable nonradiative
+    relaxation channel that dominates over radiative decay, capping quantum yield
+    at ~0.4 and accelerating photobleaching. Prior strategies to rigidify the scaffold
+    (fused rings, bulky substituents) alter the electronic structure or polarity so
+    drastically that the system loses its ability to cross a functional barrier (e.g.,
     membrane permeability) or shifts its spectral window outside the usable range.
 
     '
-  transformation: 'Replace each flexible dialkylamine substituent with a cyclic amine of a specific ring
-    size (four-membered ring chosen as optimum), adding only two atoms per substituent. The ring geometry
-    sterically restricts the torsional twist required for the nonradiative pathway, forcing the excited
-    state to relax radiatively. The ring size is selected by scanning a homologous series (three- through
-    seven-membered rings) and identifying the size at which conformational restriction is maximal without
-    introducing a competing ground-state destabilization.
+  transformation: 'Replace each flexible dialkylamine substituent with a cyclic amine
+    of a specific ring size (four-membered ring chosen as optimum), adding only two
+    atoms per substituent. The ring geometry sterically restricts the torsional twist
+    required for the nonradiative pathway, forcing the excited state to relax radiatively.
+    The ring size is selected by scanning a homologous series (three- through seven-membered
+    rings) and identifying the size at which conformational restriction is maximal
+    without introducing a competing ground-state destabilization.
 
     '
-  invariant_exploited: 'The radiative and nonradiative decay pathways compete from the same excited-state
-    manifold; suppressing only the nonradiative channel (by raising its activation barrier through steric
-    locking) increases the radiative branching ratio without altering the electronic transition energies
-    (spectral position) or the molecular size/polarity (transport properties). The minimal perturbation
+  invariant_exploited: 'The radiative and nonradiative decay pathways compete from
+    the same excited-state manifold; suppressing only the nonradiative channel (by
+    raising its activation barrier through steric locking) increases the radiative
+    branching ratio without altering the electronic transition energies (spectral
+    position) or the molecular size/polarity (transport properties). The minimal perturbation
     preserves the donor–acceptor electronic structure that defines the spectrum.
 
     '
-  cost_paid: 'The ring size must be precisely tuned: one ring size smaller introduces excessive strain
-    that shifts the ground-state equilibrium to a nonfluorescent form; one ring size larger provides insufficient
-    torsional restriction, leaving the nonradiative channel largely open. The approach is limited to scaffolds
-    whose dominant loss mechanism is torsional; scaffolds with other nonradiative channels (e.g., energy-gap
-    law, photoinduced electron transfer without twist) are unaffected.
+  cost_paid: 'The ring size must be precisely tuned: one ring size smaller introduces
+    excessive strain that shifts the ground-state equilibrium to a nonfluorescent
+    form; one ring size larger provides insufficient torsional restriction, leaving
+    the nonradiative channel largely open. The approach is limited to scaffolds whose
+    dominant loss mechanism is torsional; scaffolds with other nonradiative channels
+    (e.g., energy-gap law, photoinduced electron transfer without twist) are unaffected.
 
     '
   preconditions:
-  - The scaffold must possess at least one torsional degree of freedom whose rotation drives a nonradiative
-    decay pathway (TICT or equivalent twisted state).
-  - The substituent attachment points must be synthetically accessible for ring-closure without disrupting
-    the conjugated core.
-  - A homologous series of ring sizes must be synthesizable to empirically identify the optimal confinement
-    geometry.
+  - The scaffold must possess at least one torsional degree of freedom whose rotation
+    drives a nonradiative decay pathway (TICT or equivalent twisted state).
+  - The substituent attachment points must be synthetically accessible for ring-closure
+    without disrupting the conjugated core.
+  - A homologous series of ring sizes must be synthesizable to empirically identify
+    the optimal confinement geometry.
   failure_modes:
-  - Ring too small (three-membered): excessive strain shifts ground-state equilibrium to a nonfluorescent
-      isomer, yielding zero quantum yield.
-  - Ring too large (six- or seven-membered): insufficient steric restriction, torsional twist remains
-      facile, quantum yield barely improves over the unconstrained parent.
-  - Scaffold lacks a torsional nonradiative pathway: the operator has no decay channel to suppress and
-      provides no brightness gain.
-  - Substitution alters solubility or membrane permeability beyond the application's tolerance (not observed
-    in this paper but a general risk for larger rings or additional functionalization).
+  - Ring too small (three-membered): excessive strain shifts ground-state equilibrium
+      to a nonfluorescent isomer, yielding zero quantum yield.
+  - Ring too large (six- or seven-membered): insufficient steric restriction, torsional
+      twist remains facile, quantum yield barely improves over the unconstrained parent.
+  - Scaffold lacks a torsional nonradiative pathway: the operator has no decay channel
+      to suppress and provides no brightness gain.
+  - Substitution alters solubility or membrane permeability beyond the application's
+    tolerance (not observed in this paper but a general risk for larger rings or additional
+    functionalization).
 sources:
 - id: PMC-4344395
-  title: A general method to improve fluorophores for live-cell and single-molecule microscopy
+  title: A general method to improve fluorophores for live-cell and single-molecule
+    microscopy
   url: https://doi.org/10.1038/nmeth.3256
 solves:
 - P-a-general-method-to-improve-fluorophores-for-live-cell-a
@@ -177,6 +195,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

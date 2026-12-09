@@ -12,136 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: ed84e32f7316a7e4013db4d9272f0180343d801cdfab11660fd1984f06fb1756
-one_sentence_insight: CDD annotates protein sequences by clustering redundant domain models from multiple
-  databases into superfamilies, delivering concise, non-redundant functional annotations at scale.
-the_trick: Redundant and homologous domain models imported from Pfam, SMART, COG, TIGRFAM, and NCBI Protein
-  Clusters are collapsed into superfamily groupings, so each query region receives a single default superfamily
-  annotation rather than a noisy pile of overlapping model hits. On top of this default, high-confidence
-  specific hits are assigned to NCBI-curated models whose alignment scores exceed model-specific thresholds,
-  preserving fine-grained functional resolution without redundancy.
-counterfactual: Without superfamily clustering, users face a partially redundant collection of 37,632
-  alignment models with overlapping and conflicting annotations per domain region, making automated large-scale
-  annotation impractical and manual curation of functional site transfer nearly impossible.
+one_sentence_insight: CDD annotates protein sequences by clustering redundant domain
+  models from multiple databases into superfamilies, delivering concise, non-redundant
+  functional annotations at scale.
+the_trick: Redundant and homologous domain models imported from Pfam, SMART, COG,
+  TIGRFAM, and NCBI Protein Clusters are collapsed into superfamily groupings, so
+  each query region receives a single default superfamily annotation rather than a
+  noisy pile of overlapping model hits. On top of this default, high-confidence specific
+  hits are assigned to NCBI-curated models whose alignment scores exceed model-specific
+  thresholds, preserving fine-grained functional resolution without redundancy.
+counterfactual: Without superfamily clustering, users face a partially redundant collection
+  of 37,632 alignment models with overlapping and conflicting annotations per domain
+  region, making automated large-scale annotation impractical and manual curation
+  of functional site transfer nearly impossible.
 enabling_conditions:
 - Manually curated domain models refined using protein 3D structural information
-- Hierarchical organization of domain families by common descent enabling superfamily grouping
-- RPS-BLAST algorithm providing rapid position-specific scoring against the domain model database
+- Hierarchical organization of domain families by common descent enabling superfamily
+  grouping
+- RPS-BLAST algorithm providing rapid position-specific scoring against the domain
+  model database
 - Batch CD-Search interface scaling annotation to up to 100,000 queries per run
-- Pre-computed domain annotation for Entrez/Protein dataset proteins enabling immediate availability
+- Pre-computed domain annotation for Entrez/Protein dataset proteins enabling immediate
+  availability
 problem_structure:
-  objects: Multiple sequence alignment models (position-specific scoring matrices) representing conserved
-    protein domains, imported from Pfam, SMART, COG, TIGRFAM, and NCBI Protein Clusters, plus query protein
-    sequences to be annotated.
-  unknown: The mapping from each query protein sequence to its conserved domain footprints, superfamily
-    assignments, specific model hits, and transferred functional sites (active sites, binding sites).
-  constraints: Models from different source databases are partially redundant by design; multi-domain
-    models tend to group non-homologous fragments and must be excluded from superfamily clustering; functional
-    site transfer requires evidence from experimental 3D structures or published literature.
-  objective: Produce a concise, non-redundant, interpretable annotation of each query protein region with
-    a single default superfamily designation and optional high-confidence specific hit, scalable to large
-    query sets.
-  regime: Large-scale protein annotation regime with tens of thousands of domain models and potentially
-    hundreds of thousands of query sequences, operating on pre-computed Entrez/Protein data plus live
-    search.
-  invariants: Each query region maps to exactly one highest-ranking superfamily in the default concise
-    view; specific hits require score thresholds calibrated per NCBI-curated model; functional sites are
-    only transferred when they map onto a majority of family members.
+  objects: Multiple sequence alignment models (position-specific scoring matrices)
+    representing conserved protein domains, imported from Pfam, SMART, COG, TIGRFAM,
+    and NCBI Protein Clusters, plus query protein sequences to be annotated.
+  unknown: The mapping from each query protein sequence to its conserved domain footprints,
+    superfamily assignments, specific model hits, and transferred functional sites
+    (active sites, binding sites).
+  constraints: Models from different source databases are partially redundant by design;
+    multi-domain models tend to group non-homologous fragments and must be excluded
+    from superfamily clustering; functional site transfer requires evidence from experimental
+    3D structures or published literature.
+  objective: Produce a concise, non-redundant, interpretable annotation of each query
+    protein region with a single default superfamily designation and optional high-confidence
+    specific hit, scalable to large query sets.
+  regime: Large-scale protein annotation regime with tens of thousands of domain models
+    and potentially hundreds of thousands of query sequences, operating on pre-computed
+    Entrez/Protein data plus live search.
+  invariants: Each query region maps to exactly one highest-ranking superfamily in
+    the default concise view; specific hits require score thresholds calibrated per
+    NCBI-curated model; functional sites are only transferred when they map onto a
+    majority of family members.
 failed_attempts:
-- approach: Direct enumeration of all individual domain model hits from all source databases without redundancy
-    resolution
+- approach: Direct enumeration of all individual domain model hits from all source
+    databases without redundancy resolution
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Multiple models from different databases (Pfam, SMART, COG, TIGRFAM) often describe homologous
-    protein fragments, leading to overlapping and sometimes conflicting annotations on the same query
-    sequence, producing a partially redundant collection of 37,632 alignment models that is impractical
-    for automated annotation.
+  why_it_failed: Multiple models from different databases (Pfam, SMART, COG, TIGRFAM)
+    often describe homologous protein fragments, leading to overlapping and sometimes
+    conflicting annotations on the same query sequence, producing a partially redundant
+    collection of 37,632 alignment models that is impractical for automated annotation.
   span: s:002
-- approach: Naive clustering of all domain models including multi-domain models into superfamilies
+- approach: Naive clustering of all domain models including multi-domain models into
+    superfamilies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multi-domain models tend to group non-homologous fragments into the same cluster, which
-    would corrupt any naive clustering approach and produce misleading superfamily assignments.
+  why_it_failed: Multi-domain models tend to group non-homologous fragments into the
+    same cluster, which would corrupt any naive clustering approach and produce misleading
+    superfamily assignments.
   span: s:006
-- approach: Manual curation of functional site transfer across the full Entrez/Protein dataset without
-    batch processing
+- approach: Manual curation of functional site transfer across the full Entrez/Protein
+    dataset without batch processing
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Without a batch processing interface, manual curation of functional site transfer across
-    the Entrez/Protein dataset was impractical at scale, motivating the introduction of Batch CD-Search
-    capable of handling up to 100,000 queries at once.
+  why_it_failed: Without a batch processing interface, manual curation of functional
+    site transfer across the Entrez/Protein dataset was impractical at scale, motivating
+    the introduction of Batch CD-Search capable of handling up to 100,000 queries
+    at once.
   span: s:012
 operator_interface:
   requires:
-  - A heterogeneous collection of alignment models from multiple sources, where some models describe homologous
-    or overlapping fragments of the same underlying relationship
-  - A scoring function (e.g., position-specific scoring matrix alignment) that yields a comparable score
-    for each model-query pair
-  - A curated subset of models with manually assigned thresholds and functional-site annotations
+  - A heterogeneous collection of alignment models from multiple sources, where some
+    models describe homologous or overlapping fragments of the same underlying relationship
+  - A scoring function (e.g., position-specific scoring matrix alignment) that yields
+    a comparable score for each model-query pair
+  - A curated subset of models with manually assigned thresholds and functional-site
+    annotations
   produces:
-  - A non-redundant superfamily-level annotation per query region, with optional high-confidence specific-hit
-    assignments to curated models
-  - Transferred functional-site annotations mapped onto query sequences via alignment correspondence
+  - A non-redundant superfamily-level annotation per query region, with optional high-confidence
+    specific-hit assignments to curated models
+  - Transferred functional-site annotations mapped onto query sequences via alignment
+    correspondence
   - Scalable batch annotation results compiled into a queryable temporary database
   conflicts_with:
-  - Multi-domain models that group non-homologous fragments into a single cluster, corrupting superfamily
-    assignments
-  - Query sequences from source populations excluded from pre-computed annotation (e.g., metagenome-associated
-    sequences)
-  - Downstream tasks requiring full per-model resolution rather than superfamily-level summaries
+  - Multi-domain models that group non-homologous fragments into a single cluster,
+    corrupting superfamily assignments
+  - Query sequences from source populations excluded from pre-computed annotation
+    (e.g., metagenome-associated sequences)
+  - Downstream tasks requiring full per-model resolution rather than superfamily-level
+    summaries
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous, partially redundant collection of scoring models is collapsed into
-    a hierarchical superfamily taxonomy via clustering of homologous models, then a three-tier thresholded
-    annotation pipeline (specific-hit, superfamily-default, multi-domain-conditional) reduces noisy multi-source
-    model hits to a single concise, interpretable annotation per query region, while a batch compilation
-    interface unifies large-scale query processing into one pipeline.
+  abstract_form: 'A heterogeneous, partially redundant collection of scoring models
+    is collapsed into a hierarchical superfamily taxonomy via clustering of homologous
+    models, then a three-tier thresholded annotation pipeline (specific-hit, superfamily-default,
+    multi-domain-conditional) reduces noisy multi-source model hits to a single concise,
+    interpretable annotation per query region, while a batch compilation interface
+    unifies large-scale query processing into one pipeline.
 
     '
-  before_state: 'A partially redundant collection of alignment models imported from multiple independent
-    sources, where multiple models describe homologous or overlapping fragments of the same underlying
-    relationship, yielding noisy, conflicting, and redundant annotations per query region.
+  before_state: 'A partially redundant collection of alignment models imported from
+    multiple independent sources, where multiple models describe homologous or overlapping
+    fragments of the same underlying relationship, yielding noisy, conflicting, and
+    redundant annotations per query region.
 
     '
-  obstacle: 'Redundant and overlapping models from heterogeneous sources produce a combinatorial explosion
-    of conflicting annotations per query region, making automated large-scale annotation impractical and
-    manual curation of functional-site transfer infeasible.
+  obstacle: 'Redundant and overlapping models from heterogeneous sources produce a
+    combinatorial explosion of conflicting annotations per query region, making automated
+    large-scale annotation impractical and manual curation of functional-site transfer
+    infeasible.
 
     '
-  transformation: '(1) Cluster redundant and homologous single-domain models into superfamilies, excluding
-    multi-domain models that group non-homologous fragments. (2) Apply a three-tier annotation rule: retain
-    specific hits only when a curated model''s score exceeds its model-specific threshold; assign a single
-    highest-ranking superfamily per query region by default; show multi-domain model hits only when alignment
-    is nearly complete. (3) Transfer curated functional sites onto query sequences via alignment correspondence.
-    (4) Compile batch query results into a temporary database for flexible subset extraction.
+  transformation: '(1) Cluster redundant and homologous single-domain models into
+    superfamilies, excluding multi-domain models that group non-homologous fragments.
+    (2) Apply a three-tier annotation rule: retain specific hits only when a curated
+    model''s score exceeds its model-specific threshold; assign a single highest-ranking
+    superfamily per query region by default; show multi-domain model hits only when
+    alignment is nearly complete. (3) Transfer curated functional sites onto query
+    sequences via alignment correspondence. (4) Compile batch query results into a
+    temporary database for flexible subset extraction.
 
     '
-  invariant_exploited: 'Homologous models share a common evolutionary or structural relationship, so clustering
-    by homology preserves the underlying biological signal while collapsing source-specific redundancy;
-    model-specific score thresholds calibrated on curated models provide a principled boundary between
-    confident and uncertain assignments.
+  invariant_exploited: 'Homologous models share a common evolutionary or structural
+    relationship, so clustering by homology preserves the underlying biological signal
+    while collapsing source-specific redundancy; model-specific score thresholds calibrated
+    on curated models provide a principled boundary between confident and uncertain
+    assignments.
 
     '
-  cost_paid: 'Multi-domain models are excluded from superfamily clustering (losing their grouping signal
-    in the default view); full per-model results remain redundant and must be consulted separately for
-    multi-domain architecture analysis; annotation coverage is bounded by the completeness of the imported
-    source databases at the time of mirroring; pre-computed annotation excludes certain sequence populations
+  cost_paid: 'Multi-domain models are excluded from superfamily clustering (losing
+    their grouping signal in the default view); full per-model results remain redundant
+    and must be consulted separately for multi-domain architecture analysis; annotation
+    coverage is bounded by the completeness of the imported source databases at the
+    time of mirroring; pre-computed annotation excludes certain sequence populations
     (e.g., metagenome-associated sequences).
 
     '
   preconditions:
-  - A heterogeneous collection of alignment models from multiple sources with at least a curated subset
-    having manually assigned thresholds
-  - A scoring function yielding comparable scores across models for each query-model pair
-  - Models are partitionable into single-domain and multi-domain categories, with multi-domain models
-    identifiable and excludable from clustering
+  - A heterogeneous collection of alignment models from multiple sources with at least
+    a curated subset having manually assigned thresholds
+  - A scoring function yielding comparable scores across models for each query-model
+    pair
+  - Models are partitionable into single-domain and multi-domain categories, with
+    multi-domain models identifiable and excludable from clustering
   failure_modes:
-  - Multi-domain models that group non-homologous fragments corrupt superfamily clustering if not excluded
-  - Newly discovered domain families absent from all imported source databases are invisible to the annotation
-    pipeline
-  - Downstream tasks requiring full per-model resolution (not superfamily-level) must bypass the concise
-    default view and parse redundant full results
-  - Query sequences from populations excluded from pre-computed annotation require live search, breaking
-    batch throughput guarantees
+  - Multi-domain models that group non-homologous fragments corrupt superfamily clustering
+    if not excluded
+  - Newly discovered domain families absent from all imported source databases are
+    invisible to the annotation pipeline
+  - Downstream tasks requiring full per-model resolution (not superfamily-level) must
+    bypass the concise default view and parse redundant full results
+  - Query sequences from populations excluded from pre-computed annotation require
+    live search, breaking batch throughput guarantees
 sources:
 - id: PMC-3013737
   title: 'CDD: a Conserved Domain Database for the functional annotation of proteins'
@@ -187,6 +211,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

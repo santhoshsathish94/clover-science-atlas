@@ -12,159 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 12b5e540c683ad8bc9cf1657c29cfd4113c095d507d7fec891f9ab53938c6f9b
-one_sentence_insight: Cortical surface area hyper-expansion between 6–12 months precedes total brain volume
-  overgrowth between 12–24 months in infants later diagnosed with ASD, and this early expansion predicts
-  subsequent social deficits.
-the_trick: The study used a prospective longitudinal design with three MRI timepoints (6, 12, and 24 months)
-  in high-familial-risk infants, fitting a piecewise linear mixed model with separate growth-rate slopes
-  for the first and second years. This two-piece growth model cleanly disentangled the timing of surface
-  area expansion from later volume overgrowth, establishing a temporal cascade rather than a mere concurrent
-  correlation.
-counterfactual: Without the three-timepoint longitudinal design and the two-piece growth model, one could
-  not distinguish whether surface area hyper-expansion is an early event preceding volume overgrowth or
-  merely a concurrent correlate. A cross-sectional snapshot at 24 months alone would miss the critical
-  6–12 month window entirely.
+one_sentence_insight: Cortical surface area hyper-expansion between 6–12 months precedes
+  total brain volume overgrowth between 12–24 months in infants later diagnosed with
+  ASD, and this early expansion predicts subsequent social deficits.
+the_trick: The study used a prospective longitudinal design with three MRI timepoints
+  (6, 12, and 24 months) in high-familial-risk infants, fitting a piecewise linear
+  mixed model with separate growth-rate slopes for the first and second years. This
+  two-piece growth model cleanly disentangled the timing of surface area expansion
+  from later volume overgrowth, establishing a temporal cascade rather than a mere
+  concurrent correlation.
+counterfactual: Without the three-timepoint longitudinal design and the two-piece
+  growth model, one could not distinguish whether surface area hyper-expansion is
+  an early event preceding volume overgrowth or merely a concurrent correlate. A cross-sectional
+  snapshot at 24 months alone would miss the critical 6–12 month window entirely.
 enabling_conditions:
-- Prospective longitudinal design with three MRI timepoints at 6, 12, and 24 months in high-familial-risk
-  infants
-- Piecewise linear mixed model with random coefficients for first-year growth rate and second-year growth-rate
-  change
-- Strict exclusion criteria (no genetic syndromes, neurological conditions, sensory impairments, prematurity,
-  or in-utero exposures) ensuring clean group comparison
-- Sex-specific WHO height norms used as growth variable to normalize brain measures for body size
-- High-resolution 3T MRI with rigorous cross-site quality control (monthly geometry phantoms, annual human
-  phantoms)
-- Blind extraction of cortical measures (AutoSeg for volumes, CIVET for surface) to diagnosis
+- Prospective longitudinal design with three MRI timepoints at 6, 12, and 24 months
+  in high-familial-risk infants
+- Piecewise linear mixed model with random coefficients for first-year growth rate
+  and second-year growth-rate change
+- Strict exclusion criteria (no genetic syndromes, neurological conditions, sensory
+  impairments, prematurity, or in-utero exposures) ensuring clean group comparison
+- Sex-specific WHO height norms used as growth variable to normalize brain measures
+  for body size
+- High-resolution 3T MRI with rigorous cross-site quality control (monthly geometry
+  phantoms, annual human phantoms)
+- Blind extraction of cortical measures (AutoSeg for volumes, CIVET for surface) to
+  diagnosis
 problem_structure:
-  objects: Longitudinal brain MRI measurements (total brain volume, cortical surface area, cortical thickness)
-    tracked across three timepoints in two risk groups (high-familial-risk and low-familial-risk infants),
-    modeled as growth-rate trajectories with sex-specific body-size normalization.
-  unknown: The temporal ordering and growth-rate parameters (β₁ for first-year slope, β₂ for second-year
-    slope change) of cortical surface area expansion versus total brain volume overgrowth, and their predictive
-    relationship to later-emerging social deficits.
-  constraints: Small high-risk ASD sample (n=15 with complete data), infant MRI requires natural sleep
-    (no motion correction possible), DSM-IV-TR diagnostic criteria used, LR group confounded by higher
-    maternal education, and HR-ASD group had lower scan completion rate (69% vs 78%).
-  objective: Identify whether structural brain changes (surface area, volume) precede or co-occur with
-    the emergence of ASD-typical social behaviors, and determine whether early growth-rate differences
-    can serve as predictive biomarkers before diagnosis.
-  regime: Small-sample prospective longitudinal neuroimaging regime (n=148 total, n=15 HR-ASD) spanning
-    the first two postnatal years, where typical brain overgrowth windows overlap with the emergence of
-    behavioral ASD symptoms.
-  invariants: Sex-specific normalization via WHO height norms preserves body-size independence; blind
-    extraction ensures measurement independence from diagnostic status; the piecewise model structure
-    enforces a single slope change at 12 months, making the two growth-rate parameters identifiable.
+  objects: Longitudinal brain MRI measurements (total brain volume, cortical surface
+    area, cortical thickness) tracked across three timepoints in two risk groups (high-familial-risk
+    and low-familial-risk infants), modeled as growth-rate trajectories with sex-specific
+    body-size normalization.
+  unknown: The temporal ordering and growth-rate parameters (β₁ for first-year slope,
+    β₂ for second-year slope change) of cortical surface area expansion versus total
+    brain volume overgrowth, and their predictive relationship to later-emerging social
+    deficits.
+  constraints: Small high-risk ASD sample (n=15 with complete data), infant MRI requires
+    natural sleep (no motion correction possible), DSM-IV-TR diagnostic criteria used,
+    LR group confounded by higher maternal education, and HR-ASD group had lower scan
+    completion rate (69% vs 78%).
+  objective: Identify whether structural brain changes (surface area, volume) precede
+    or co-occur with the emergence of ASD-typical social behaviors, and determine
+    whether early growth-rate differences can serve as predictive biomarkers before
+    diagnosis.
+  regime: Small-sample prospective longitudinal neuroimaging regime (n=148 total,
+    n=15 HR-ASD) spanning the first two postnatal years, where typical brain overgrowth
+    windows overlap with the emergence of behavioral ASD symptoms.
+  invariants: Sex-specific normalization via WHO height norms preserves body-size
+    independence; blind extraction ensures measurement independence from diagnostic
+    status; the piecewise model structure enforces a single slope change at 12 months,
+    making the two growth-rate parameters identifiable.
 failed_attempts:
 - approach: Retrospective head circumference measurement studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Retrospective head circumference studies could only suggest that brain overgrowth "may
-    emerge early" without establishing temporal ordering relative to symptom onset, because they lacked
-    prospective imaging timepoints and could not disentangle surface area from volume changes.
+  why_it_failed: Retrospective head circumference studies could only suggest that
+    brain overgrowth "may emerge early" without establishing temporal ordering relative
+    to symptom onset, because they lacked prospective imaging timepoints and could
+    not disentangle surface area from volume changes.
   span: s:002
 - approach: Longitudinal study of 2-year-olds followed to age 4
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This design started observations at 24 months, entirely missing the critical 6–12 month
-    window where surface area hyper-expansion begins, making it impossible to detect the earliest structural
-    deviation preceding symptom emergence.
+  why_it_failed: This design started observations at 24 months, entirely missing the
+    critical 6–12 month window where surface area hyper-expansion begins, making it
+    impossible to detect the earliest structural deviation preceding symptom emergence.
   span: s:002
-- approach: Smaller prior study of 33 high-risk and 22 low-risk infants scanned from 6 to 24 months
+- approach: Smaller prior study of 33 high-risk and 22 low-risk infants scanned from
+    6 to 24 months
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: With only ten infants later diagnosed with autism, the study lacked statistical power
-    and temporal resolution to distinguish growth-rate trajectories, finding enlarged volume at 12 and
-    24 months but unable to isolate the cascade timing.
+  why_it_failed: With only ten infants later diagnosed with autism, the study lacked
+    statistical power and temporal resolution to distinguish growth-rate trajectories,
+    finding enlarged volume at 12 and 24 months but unable to isolate the cascade
+    timing.
   span: s:003
 - approach: Cross-sectional or single-slope growth models without piecewise structure
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a growth-rate model distinguishing the first-year slope from the second-year
-    slope, the cascade hypothesis—that surface area hyper-expansion precedes and drives volume overgrowth—could
-    not be tested, as a single slope conflates two distinct temporal phases.
+  why_it_failed: Without a growth-rate model distinguishing the first-year slope from
+    the second-year slope, the cascade hypothesis—that surface area hyper-expansion
+    precedes and drives volume overgrowth—could not be tested, as a single slope conflates
+    two distinct temporal phases.
   span: s:013
 operator_interface:
   requires:
-  - At least three longitudinal timepoints spanning the period of interest with sufficient inter-timepoint
-    spacing to estimate separate growth-rate slopes
-  - An external normative growth variable (e.g., sex-specific height norms) to normalize the measured
-    quantity against body-size confounds
-  - A binary or multi-group categorical label (e.g., high-risk vs. low-risk) available at enrollment prior
-    to outcome manifestation
-  - Region-level or component-level measurements (not only global aggregates) to enable downstream feature-importance
-    attribution
+  - At least three longitudinal timepoints spanning the period of interest with sufficient
+    inter-timepoint spacing to estimate separate growth-rate slopes
+  - An external normative growth variable (e.g., sex-specific height norms) to normalize
+    the measured quantity against body-size confounds
+  - A binary or multi-group categorical label (e.g., high-risk vs. low-risk) available
+    at enrollment prior to outcome manifestation
+  - Region-level or component-level measurements (not only global aggregates) to enable
+    downstream feature-importance attribution
   produces:
-  - Piecewise growth-rate decomposition yielding separate first-period and second-period slope parameters
-    per group, with statistical tests on each slope and on the change-of-slope parameter
-  - Temporal ordering of trajectory divergence between two or more measured quantities (e.g., which quantity
-    diverges first)
-  - A ranked feature-importance list identifying which regional components contribute most to group discrimination
-    at early timepoints
+  - Piecewise growth-rate decomposition yielding separate first-period and second-period
+    slope parameters per group, with statistical tests on each slope and on the change-of-slope
+    parameter
+  - Temporal ordering of trajectory divergence between two or more measured quantities
+    (e.g., which quantity diverges first)
+  - A ranked feature-importance list identifying which regional components contribute
+    most to group discrimination at early timepoints
   conflicts_with:
-  - When fewer than three timepoints are available, the piecewise model is unidentifiable and degenerates
-    to a simple two-slope linear model indistinguishable from a single-slope model
-  - When the external normative growth variable is unavailable or inappropriate for the population, body-size
-    confounding remains uncorrected
-  - When group labels are assigned post-hoc based on the same outcome being modeled, circularity invalidates
-    the predictive claim
+  - When fewer than three timepoints are available, the piecewise model is unidentifiable
+    and degenerates to a simple two-slope linear model indistinguishable from a single-slope
+    model
+  - When the external normative growth variable is unavailable or inappropriate for
+    the population, body-size confounding remains uncorrected
+  - When group labels are assigned post-hoc based on the same outcome being modeled,
+    circularity invalidates the predictive claim
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: piecewise_temporal_trajectory_decomposition
-  abstract_form: 'Fit a piecewise linear mixed-effects model with separate growth-rate parameters for
-    consecutive time intervals to a multi-component measured quantity, then test whether different components
-    diverge at different intervals, establishing a temporal cascade ordering.
+  abstract_form: 'Fit a piecewise linear mixed-effects model with separate growth-rate
+    parameters for consecutive time intervals to a multi-component measured quantity,
+    then test whether different components diverge at different intervals, establishing
+    a temporal cascade ordering.
 
     '
-  before_state: 'A multi-component quantity (e.g., several correlated brain measures) is tracked over
-    multiple timepoints in two or more groups, but the temporal ordering of divergence between components
-    is unknown; cross-sectional or two-timepoint data cannot distinguish whether component A diverges
-    before component B or whether they diverge simultaneously.
+  before_state: 'A multi-component quantity (e.g., several correlated brain measures)
+    is tracked over multiple timepoints in two or more groups, but the temporal ordering
+    of divergence between components is unknown; cross-sectional or two-timepoint
+    data cannot distinguish whether component A diverges before component B or whether
+    they diverge simultaneously.
 
     '
-  obstacle: 'With fewer than three timepoints or a single-slope model, the growth-rate change parameter
-    (second derivative of the trajectory) is unidentifiable, making it impossible to test whether one
-    component''s trajectory diverges earlier than another''s; retrospective or cross-sectional designs
-    cannot establish temporal precedence at all.
+  obstacle: 'With fewer than three timepoints or a single-slope model, the growth-rate
+    change parameter (second derivative of the trajectory) is unidentifiable, making
+    it impossible to test whether one component''s trajectory diverges earlier than
+    another''s; retrospective or cross-sectional designs cannot establish temporal
+    precedence at all.
 
     '
-  transformation: '(1) Normalize each measured component by an external normative growth variable to remove
-    body-size confounding. (2) Fit a piecewise linear mixed model with random intercepts, a random first-period
-    growth-rate coefficient, and a random change-of-slope coefficient per group. (3) Test group × time
-    interactions separately for each interval to identify which component diverges in which interval.
-    (4) Correlate early-interval growth rates of one component with later-interval growth rates of another
-    to establish a cascade ordering. (5) Optionally feed early-timepoint regional features into a classifier
-    to test predictive validity of the earliest divergence.
+  transformation: '(1) Normalize each measured component by an external normative
+    growth variable to remove body-size confounding. (2) Fit a piecewise linear mixed
+    model with random intercepts, a random first-period growth-rate coefficient, and
+    a random change-of-slope coefficient per group. (3) Test group × time interactions
+    separately for each interval to identify which component diverges in which interval.
+    (4) Correlate early-interval growth rates of one component with later-interval
+    growth rates of another to establish a cascade ordering. (5) Optionally feed early-timepoint
+    regional features into a classifier to test predictive validity of the earliest
+    divergence.
 
     '
-  invariant_exploited: 'The additivity of piecewise linear slopes: total change over the full interval
-    equals slope₁ × Δt₁ + (slope₁ + slope₂) × Δt₂, so the change-of-slope parameter β₂ isolates the second-period
-    acceleration from the first-period baseline, enabling interval-specific group comparisons without
-    confounding the two periods.
+  invariant_exploited: 'The additivity of piecewise linear slopes: total change over
+    the full interval equals slope₁ × Δt₁ + (slope₁ + slope₂) × Δt₂, so the change-of-slope
+    parameter β₂ isolates the second-period acceleration from the first-period baseline,
+    enabling interval-specific group comparisons without confounding the two periods.
 
     '
-  cost_paid: 'Requires three or more measurement timepoints (increasing longitudinal burden and attrition
-    risk); the HR subgroup with complete data is typically small (n ≈ 15), limiting statistical power;
-    the piecewise model assumes linear growth within each interval, which may miss non-linear trajectories
-    within intervals; external norm normalization assumes the normative variable is independent of group
+  cost_paid: 'Requires three or more measurement timepoints (increasing longitudinal
+    burden and attrition risk); the HR subgroup with complete data is typically small
+    (n ≈ 15), limiting statistical power; the piecewise model assumes linear growth
+    within each interval, which may miss non-linear trajectories within intervals;
+    external norm normalization assumes the normative variable is independent of group
     membership.
 
     '
   preconditions:
-  - At least three longitudinal timepoints with sufficient spacing to estimate separate growth-rate slopes
-    per interval
+  - At least three longitudinal timepoints with sufficient spacing to estimate separate
+    growth-rate slopes per interval
   - An external normative growth variable uncorrelated with group assignment for normalization
-  - Group assignment available at baseline, prior to outcome manifestation, to avoid circularity
-  - Region-level or component-level measurements available (not only global aggregates) for feature attribution
+  - Group assignment available at baseline, prior to outcome manifestation, to avoid
+    circularity
+  - Region-level or component-level measurements available (not only global aggregates)
+    for feature attribution
   failure_modes:
-  - With only two timepoints the change-of-slope parameter is unidentifiable and the model collapses to
-    a simple linear model
-  - High attrition in the critical subgroup reduces power below the threshold needed to detect slope differences
-  - If the external normative variable is itself affected by group membership, normalization introduces
-    rather than removes confounding
-  - Linear-within-interval assumption fails if growth is non-linear within a single interval, biasing
-    slope estimates
-  - Classifier accuracy does not generalize externally if the training sample is small and the feature
-    space is high-dimensional relative to sample size
+  - With only two timepoints the change-of-slope parameter is unidentifiable and the
+    model collapses to a simple linear model
+  - High attrition in the critical subgroup reduces power below the threshold needed
+    to detect slope differences
+  - If the external normative variable is itself affected by group membership, normalization
+    introduces rather than removes confounding
+  - Linear-within-interval assumption fails if growth is non-linear within a single
+    interval, biasing slope estimates
+  - Classifier accuracy does not generalize externally if the training sample is small
+    and the feature space is high-dimensional relative to sample size
 sources:
 - id: PMC-5336143
   title: Early brain development in infants at high risk for autism spectrum disorder
@@ -212,6 +235,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,134 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6377a673a4212470249df69b54a4f66f2adeea229ddd46915dd8e7d19754a0ee
-one_sentence_insight: Network protocol stacks can be analyzed and designed as distributed solutions to
-  a single global optimization problem, replacing ad hoc layer-by-layer heuristics with a unified decomposition
-  framework.
-the_trick: Model the entire network as a generalized Network Utility Maximization (NUM) problem, then
-  apply primal or dual decomposition theory so that each protocol layer solves only its own subproblem
-  using limited local variables and inter-layer signaling. This exactly mirrors the distributed nature
-  of network control, turning architectural choices into mathematically tractable decomposition decisions
-  with provable optimality and stability guarantees.
-counterfactual: Without LOD, cross-layer designs remain piecemeal and functionality allocations between
-  layers are chosen without quantitative comparison tools, leaving architects unable to systematically
-  evaluate whether a given decomposition is optimal or near-optimal.
+one_sentence_insight: Network protocol stacks can be analyzed and designed as distributed
+  solutions to a single global optimization problem, replacing ad hoc layer-by-layer
+  heuristics with a unified decomposition framework.
+the_trick: Model the entire network as a generalized Network Utility Maximization
+  (NUM) problem, then apply primal or dual decomposition theory so that each protocol
+  layer solves only its own subproblem using limited local variables and inter-layer
+  signaling. This exactly mirrors the distributed nature of network control, turning
+  architectural choices into mathematically tractable decomposition decisions with
+  provable optimality and stability guarantees.
+counterfactual: Without LOD, cross-layer designs remain piecemeal and functionality
+  allocations between layers are chosen without quantitative comparison tools, leaving
+  architects unable to systematically evaluate whether a given decomposition is optimal
+  or near-optimal.
 enabling_conditions:
-- Convexity of the NUM problem with zero duality gap under Slater's condition (strict feasibility of nonlinear
-  inequality constraints)
-- Decomposability of the global objective into subproblems whose variable subsets and local observations
-  match the information available at each protocol layer
-- Existence of a price-mapping mechanism (dual variables or signaling) that coordinates subproblems and
-  carries marginal-cost information across layers
-- Sufficiently small algorithmic stepsize enabling dual objective to serve as a discrete-time Lyapunov
-  function for stability proofs
+- Convexity of the NUM problem with zero duality gap under Slater's condition (strict
+  feasibility of nonlinear inequality constraints)
+- Decomposability of the global objective into subproblems whose variable subsets
+  and local observations match the information available at each protocol layer
+- Existence of a price-mapping mechanism (dual variables or signaling) that coordinates
+  subproblems and carries marginal-cost information across layers
+- Sufficiently small algorithmic stepsize enabling dual objective to serve as a discrete-time
+  Lyapunov function for stability proofs
 problem_structure:
-  objects: Network sources with utility functions, communication links with capacity constraints, routing
-    paths, physical-layer resource allocations, and protocol-layer subproblems connected by inter-layer
-    signaling variables.
-  unknown: Optimal source rates, routing assignments, physical-layer resource allocations, and the decomposition
-    structure (which functionality belongs to which layer) that jointly maximize the global network utility.
-  constraints: Link capacity constraints, feasibility sets for physical-layer parameters, decoding error
-    probability targets, and the requirement that each subproblem uses only locally available variables
-    and observations.
-  objective: Maximize the sum of source utilities plus physical-layer resource utilities subject to all
-    constraints, while proving equilibrium existence, uniqueness, stability, and bounding loss of optimality
-    under protocol heterogeneity.
-  regime: Finite-dimensional convex optimization regime where constraint qualification holds and the duality
-    gap is zero; stability analysis operates in the small-stepsize asymptotic regime for dual-driven algorithms.
-  invariants: At optimality, the KKT conditions enforce that each source's marginal utility equals the
-    dual price (link congestion measure), and the demand function identity x_s = (U'_s)^{-1}(gamma) holds
-    at equilibrium for all sources sharing a link.
+  objects: Network sources with utility functions, communication links with capacity
+    constraints, routing paths, physical-layer resource allocations, and protocol-layer
+    subproblems connected by inter-layer signaling variables.
+  unknown: Optimal source rates, routing assignments, physical-layer resource allocations,
+    and the decomposition structure (which functionality belongs to which layer) that
+    jointly maximize the global network utility.
+  constraints: Link capacity constraints, feasibility sets for physical-layer parameters,
+    decoding error probability targets, and the requirement that each subproblem uses
+    only locally available variables and observations.
+  objective: Maximize the sum of source utilities plus physical-layer resource utilities
+    subject to all constraints, while proving equilibrium existence, uniqueness, stability,
+    and bounding loss of optimality under protocol heterogeneity.
+  regime: Finite-dimensional convex optimization regime where constraint qualification
+    holds and the duality gap is zero; stability analysis operates in the small-stepsize
+    asymptotic regime for dual-driven algorithms.
+  invariants: At optimality, the KKT conditions enforce that each source's marginal
+    utility equals the dual price (link congestion measure), and the demand function
+    identity x_s = (U'_s)^{-1}(gamma) holds at equilibrium for all sources sharing
+    a link.
 failed_attempts:
-- approach: Ad hoc layer-by-layer protocol design based on engineering intuition without a unifying optimization
-    framework
+- approach: Ad hoc layer-by-layer protocol design based on engineering intuition without
+    a unifying optimization framework
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each layer was designed independently through engineering intuition rather than principled
-    optimization, making it impossible to prove optimality, systematically improve protocols, or quantitatively
-    compare alternative architectures.
+  why_it_failed: Each layer was designed independently through engineering intuition
+    rather than principled optimization, making it impossible to prove optimality,
+    systematically improve protocols, or quantitatively compare alternative architectures.
   span: s:001
 - approach: Piecemeal cross-layer designs lacking a common mathematical language
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a global objective function, researchers could not quantitatively compare alternative
-    functionality allocations across layers, nor determine whether a given architecture achieved Pareto
-    efficiency or fairness.
+  why_it_failed: Without a global objective function, researchers could not quantitatively
+    compare alternative functionality allocations across layers, nor determine whether
+    a given architecture achieved Pareto efficiency or fairness.
   span: s:002
 - approach: Heterogeneous protocol analysis without equilibrium characterization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Heterogeneous protocols introduced multiple equilibria whose properties—existence, uniqueness,
-    and stability—remained uncharacterized, and the loss of optimality from protocol heterogeneity had
-    no known bound.
+  why_it_failed: Heterogeneous protocols introduced multiple equilibria whose properties—existence,
+    uniqueness, and stability—remained uncharacterized, and the loss of optimality
+    from protocol heterogeneity had no known bound.
   span: s:016
 operator_interface:
   requires:
-  - A global objective function expressible as a sum of per-agent utility terms coupled through shared
-    resource constraints
-  - Convexity (or near-convexity) of the feasible set and objective, or at minimum constraint qualification
-    (Slater's condition) for zero duality gap
-  - Each subproblem must be solvable with only local variables and limited inter-agent signaling
+  - A global objective function expressible as a sum of per-agent utility terms coupled
+    through shared resource constraints
+  - Convexity (or near-convexity) of the feasible set and objective, or at minimum
+    constraint qualification (Slater's condition) for zero duality gap
+  - Each subproblem must be solvable with only local variables and limited inter-agent
+    signaling
   produces:
-  - A distributed algorithm where each subproblem solves independently and coordinates via dual prices
-    (Lagrange multipliers)
-  - Provable equilibrium existence, local uniqueness (Lebesgue-measure-zero exception set), and bounded
-    loss-of-optimality for heterogeneous subproblems
+  - A distributed algorithm where each subproblem solves independently and coordinates
+    via dual prices (Lagrange multipliers)
+  - Provable equilibrium existence, local uniqueness (Lebesgue-measure-zero exception
+    set), and bounded loss-of-optimality for heterogeneous subproblems
   - Stability certificate via Lyapunov or passivity argument on the dual objective
   conflicts_with:
-  - Nonconvex feasible sets where duality gap is nonzero and decomposition loses global optimality guarantee
-  - Heterogeneous subproblems with substantially different price-mapping slopes where the loss-of-optimality
-    bound becomes vacuous
-  - Systems where inter-agent coupling cannot be expressed through a shared constraint set (no Lagrangian
-    decomposition structure)
+  - Nonconvex feasible sets where duality gap is nonzero and decomposition loses global
+    optimality guarantee
+  - Heterogeneous subproblems with substantially different price-mapping slopes where
+    the loss-of-optimality bound becomes vacuous
+  - Systems where inter-agent coupling cannot be expressed through a shared constraint
+    set (no Lagrangian decomposition structure)
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Decompose a coupled global optimization problem into independent subproblems by introducing
-    dual prices (Lagrange multipliers) on shared constraints, solve each subproblem locally, and coordinate
-    through price updates that converge to the global optimum.
+  abstract_form: 'Decompose a coupled global optimization problem into independent
+    subproblems by introducing dual prices (Lagrange multipliers) on shared constraints,
+    solve each subproblem locally, and coordinate through price updates that converge
+    to the global optimum.
 
     '
-  before_state: 'A monolithic optimization problem with a global objective coupling all decision variables
-    through shared constraints, with no principled way to distribute computation or compare alternative
-    decompositions.
+  before_state: 'A monolithic optimization problem with a global objective coupling
+    all decision variables through shared constraints, with no principled way to distribute
+    computation or compare alternative decompositions.
 
     '
-  obstacle: 'The global objective couples all variables, making direct centralized solution infeasible
-    at scale; ad hoc decomposition lacks a common objective function, so alternative decompositions cannot
-    be quantitatively compared for optimality or fairness.
+  obstacle: 'The global objective couples all variables, making direct centralized
+    solution infeasible at scale; ad hoc decomposition lacks a common objective function,
+    so alternative decompositions cannot be quantitatively compared for optimality
+    or fairness.
 
     '
-  transformation: 'Form the Lagrangian by attaching dual multipliers to the coupling constraints, then
-    split into (i) a master problem updating dual prices and (ii) per-agent subproblems minimizing local
-    objective minus price-weighted constraint contributions. Each subproblem uses only local variables;
-    coordination occurs solely through the dual price signal.
+  transformation: 'Form the Lagrangian by attaching dual multipliers to the coupling
+    constraints, then split into (i) a master problem updating dual prices and (ii)
+    per-agent subproblems minimizing local objective minus price-weighted constraint
+    contributions. Each subproblem uses only local variables; coordination occurs
+    solely through the dual price signal.
 
     '
-  invariant_exploited: 'KKT stationarity conditions: at the saddle point of the Lagrangian, the gradient
-    of each local objective equals the dual price times the local constraint gradient, so the dual price
-    acts as a universal coordination signal equalizing marginal utilities across all coupled subproblems.
+  invariant_exploited: 'KKT stationarity conditions: at the saddle point of the Lagrangian,
+    the gradient of each local objective equals the dual price times the local constraint
+    gradient, so the dual price acts as a universal coordination signal equalizing
+    marginal utilities across all coupled subproblems.
 
     '
-  cost_paid: 'Convergence rate depends on stepsize (must be sufficiently small for Lyapunov stability);
-    zero duality gap requires convexity and constraint qualification; for heterogeneous subproblems the
-    loss-of-optimality bound scales with the ratio of extreme price-mapping slopes and can be loose.
+  cost_paid: 'Convergence rate depends on stepsize (must be sufficiently small for
+    Lyapunov stability); zero duality gap requires convexity and constraint qualification;
+    for heterogeneous subproblems the loss-of-optimality bound scales with the ratio
+    of extreme price-mapping slopes and can be loose.
 
     '
   preconditions:
   - Global objective is a sum of concave (or convex) per-agent utilities
   - Coupling constraints are convex (or satisfy Slater's condition for strong duality)
-  - Each subproblem is solvable in closed form or by a fast local algorithm given the dual price
+  - Each subproblem is solvable in closed form or by a fast local algorithm given
+    the dual price
   - Inter-agent communication is limited to scalar or low-dimensional dual price signals
   failure_modes:
-  - Nonconvex feasible set produces nonzero duality gap; decomposition converges to a local rather than
-    global optimum
-  - Heterogeneous subproblems with incompatible price-mapping functions yield multiple equilibria whose
-    stability is uncharacterized
-  - Dual price oscillation under large stepsize destabilizes the iterative coordination (Lyapunov function
-    fails to decrease)
-  - Coupling structure that cannot be expressed as shared constraints admits no Lagrangian decomposition
+  - Nonconvex feasible set produces nonzero duality gap; decomposition converges to
+    a local rather than global optimum
+  - Heterogeneous subproblems with incompatible price-mapping functions yield multiple
+    equilibria whose stability is uncharacterized
+  - Dual price oscillation under large stepsize destabilizes the iterative coordination
+    (Lyapunov function fails to decrease)
+  - Coupling structure that cannot be expressed as shared constraints admits no Lagrangian
+    decomposition
 sources:
 - id: W2158893758
-  title: 'Layering as Optimization Decomposition: A Mathematical Theory of Network Architectures'
+  title: 'Layering as Optimization Decomposition: A Mathematical Theory of Network
+    Architectures'
   url: https://doi.org/10.1109/jproc.2006.887322
 solves:
 - P-layering-as-optimization-decomposition-a-mathematical-th
@@ -181,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

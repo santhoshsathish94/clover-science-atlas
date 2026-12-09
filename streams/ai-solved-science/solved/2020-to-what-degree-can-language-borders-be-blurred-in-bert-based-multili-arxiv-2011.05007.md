@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2011.05007
 kind: solved_problem
-title: To What Degree Can Language Borders Be Blurred In BERT-based Multilingual Spoken Language Understanding?
+title: To What Degree Can Language Borders Be Blurred In BERT-based Multilingual Spoken
+  Language Understanding?
 year: 2020
 streams:
 - ai-solved-science
@@ -12,119 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 19e61134737cbdf4248d0a67d32a4e826d1f8e0dff2660a3cad296d0116b19e6
-one_sentence_insight: A single BERT encoder learns language-shared representations for multilingual SLU,
-  but combining them with language-specific CNN branches via adversarial training narrows the gap to ideal
-  cross-language performance.
-the_trick: Use one BERT encoder for language-shared representations plus N separate 1-layer CNN encoders
-  for language-specific representations, concatenate both before the intent and slot decoders, and train
-  adversarially so a language discriminator is confused about which language an utterance belongs to.
-  Training alternates between maximizing the discriminator loss and minimizing a combined loss of intent,
-  slot, language prediction, and negative discriminator losses.
-counterfactual: Without the adversarial language-specific branch, a model relying solely on language-shared
-  representations from mBERT may be insufficient to reach optimal performance in all target languages
-  because languages differ in various aspects. The naive multilingual model's performance in any given
-  language cannot be improved by adding more training utterances from other languages.
+one_sentence_insight: A single BERT encoder learns language-shared representations
+  for multilingual SLU, but combining them with language-specific CNN branches via
+  adversarial training narrows the gap to ideal cross-language performance.
+the_trick: Use one BERT encoder for language-shared representations plus N separate
+  1-layer CNN encoders for language-specific representations, concatenate both before
+  the intent and slot decoders, and train adversarially so a language discriminator
+  is confused about which language an utterance belongs to. Training alternates between
+  maximizing the discriminator loss and minimizing a combined loss of intent, slot,
+  language prediction, and negative discriminator losses.
+counterfactual: Without the adversarial language-specific branch, a model relying
+  solely on language-shared representations from mBERT may be insufficient to reach
+  optimal performance in all target languages because languages differ in various
+  aspects. The naive multilingual model's performance in any given language cannot
+  be improved by adding more training utterances from other languages.
 enabling_conditions:
-- Pre-trained multilingual BERT (mBERT) provides a shared token embedding space across languages
-- Language labels are available for training data to supervise the language predictor and discriminator
-- A 1-layer CNN encoder is expressive enough to capture language-specific patterns from BERT hidden states
-- Adversarial training hyperparameters (α_d, β_d) are tuned to balance discriminator confusion against
-  task performance
+- Pre-trained multilingual BERT (mBERT) provides a shared token embedding space across
+  languages
+- Language labels are available for training data to supervise the language predictor
+  and discriminator
+- A 1-layer CNN encoder is expressive enough to capture language-specific patterns
+  from BERT hidden states
+- Adversarial training hyperparameters (α_d, β_d) are tuned to balance discriminator
+  confusion against task performance
 problem_structure:
-  objects: Token hidden states from a BERT encoder, per-language CNN encoder outputs, a language predictor
-    probability distribution, a language discriminator, intent classifier (FFN + softmax), and slot labeler
-    (FFN + CRF).
-  unknown: The optimal mapping from multilingual utterances to intent labels and slot labels that maximizes
-    cross-language knowledge transfer while preserving per-language performance.
-  constraints: A single BERT encoder must serve all languages; language-specific representations are a
-    convex combination weighted by a language predictor's softmax distribution; the shared representation
-    must be adversarially language-agnostic; training alternates between discriminator maximization and
-    task-loss minimization.
-  objective: Minimize intent and slot prediction error across all languages simultaneously, pushing multilingual
-    performance above the naive monolingual baseline toward the ideal monolingual-on-full-data baseline.
-  regime: Multilingual supervised SLU with a finite set of N languages, each with its own labeled intent
-    and slot data, operating in the regime where cross-lingual transfer is partial rather than complete.
-  invariants: Language predictor probabilities sum to 1 (convex combination); the concatenation of language-specific
-    and shared representations preserves both subspaces; the BERT encoder parameters are shared across
-    all languages.
+  objects: Token hidden states from a BERT encoder, per-language CNN encoder outputs,
+    a language predictor probability distribution, a language discriminator, intent
+    classifier (FFN + softmax), and slot labeler (FFN + CRF).
+  unknown: The optimal mapping from multilingual utterances to intent labels and slot
+    labels that maximizes cross-language knowledge transfer while preserving per-language
+    performance.
+  constraints: A single BERT encoder must serve all languages; language-specific representations
+    are a convex combination weighted by a language predictor's softmax distribution;
+    the shared representation must be adversarially language-agnostic; training alternates
+    between discriminator maximization and task-loss minimization.
+  objective: Minimize intent and slot prediction error across all languages simultaneously,
+    pushing multilingual performance above the naive monolingual baseline toward the
+    ideal monolingual-on-full-data baseline.
+  regime: Multilingual supervised SLU with a finite set of N languages, each with
+    its own labeled intent and slot data, operating in the regime where cross-lingual
+    transfer is partial rather than complete.
+  invariants: Language predictor probabilities sum to 1 (convex combination); the
+    concatenation of language-specific and shared representations preserves both subspaces;
+    the BERT encoder parameters are shared across all languages.
 failed_attempts:
 - approach: Direct mBERT with language-shared representations only
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Using only language-shared representations from a single mBERT encoder forces all languages
-    into the same feature space, losing language-specific patterns that are critical for optimal per-language
-    performance, so the model cannot outperform a monolingual model trained only on that language's subset.
+  why_it_failed: Using only language-shared representations from a single mBERT encoder
+    forces all languages into the same feature space, losing language-specific patterns
+    that are critical for optimal per-language performance, so the model cannot outperform
+    a monolingual model trained only on that language's subset.
   span: s:007
-- approach: Naive multilingual training on mixed-language data without language-specific branches
+- approach: Naive multilingual training on mixed-language data without language-specific
+    branches
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In the naive multilingual case, adding more training utterances from other languages
-    does not improve performance in any given language, meaning the language border is effectively closed
-    and knowledge does not transfer across languages.
+  why_it_failed: In the naive multilingual case, adding more training utterances from
+    other languages does not improve performance in any given language, meaning the
+    language border is effectively closed and knowledge does not transfer across languages.
   span: s:020
 operator_interface:
   requires:
   - A shared encoder producing a common latent representation from heterogeneous inputs
-  - N known discrete sub-domains (labels) for the input distribution, with labeled training data
+  - N known discrete sub-domains (labels) for the input distribution, with labeled
+    training data
   - A discriminator module capable of predicting sub-domain from the shared representation
   produces:
-  - A concatenated representation decomposed into sub-domain-specific and sub-domain-agnostic components
-  - Sub-domain-agnostic features that are adversarially purged of sub-domain discriminative signal
-  - A soft-routing mechanism (probability-weighted mixture) that adapts per-sample sub-domain emphasis
+  - A concatenated representation decomposed into sub-domain-specific and sub-domain-agnostic
+    components
+  - Sub-domain-agnostic features that are adversarially purged of sub-domain discriminative
+    signal
+  - A soft-routing mechanism (probability-weighted mixture) that adapts per-sample
+    sub-domain emphasis
   conflicts_with:
-  - Sub-domains so dissimilar that no shared latent space exists regardless of adversarial pressure
+  - Sub-domains so dissimilar that no shared latent space exists regardless of adversarial
+    pressure
   - Sub-domain labels unavailable or unreliable at training time
   - Adversarial hyperparameters poorly tuned causing discriminator collapse or domination
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose a shared latent representation into a nuisance-orthogonalized component (adversarially
-    stripped of sub-domain discriminative signal) and a sub-domain-specific component (probability-weighted
-    mixture of per-sub-domain projections), then concatenate both for downstream use.
+  abstract_form: 'Decompose a shared latent representation into a nuisance-orthogonalized
+    component (adversarially stripped of sub-domain discriminative signal) and a sub-domain-specific
+    component (probability-weighted mixture of per-sub-domain projections), then concatenate
+    both for downstream use.
 
     '
-  before_state: 'A single shared encoder maps heterogeneous inputs from N sub-domains into one latent
-    space, but the shared space entangles sub-domain-specific patterns with transferable patterns, so
-    performance on any given sub-domain is bottlenecked by the others.
+  before_state: 'A single shared encoder maps heterogeneous inputs from N sub-domains
+    into one latent space, but the shared space entangles sub-domain-specific patterns
+    with transferable patterns, so performance on any given sub-domain is bottlenecked
+    by the others.
 
     '
-  obstacle: 'A monolithic shared representation forces all sub-domains into the same feature geometry,
-    preventing both maximal cross-domain transfer and maximal per-domain specialization simultaneously—the
-    shared space cannot be both domain-agnostic and domain-specific at once.
+  obstacle: 'A monolithic shared representation forces all sub-domains into the same
+    feature geometry, preventing both maximal cross-domain transfer and maximal per-domain
+    specialization simultaneously—the shared space cannot be both domain-agnostic
+    and domain-specific at once.
 
     '
-  transformation: '(1) Train a discriminator to predict sub-domain identity from the shared representation.
-    (2) Apply adversarial training so the shared encoder maximally confuses the discriminator, orthogonalizing
-    the shared component against sub-domain identity. (3) In parallel, compute a soft sub-domain-specific
-    representation as a probability-weighted sum of N per-sub-domain projection heads, where weights come
-    from a sub-domain predictor. (4) Concatenate the orthogonalized shared component with the soft-specific
-    component before downstream decoders.
+  transformation: '(1) Train a discriminator to predict sub-domain identity from the
+    shared representation. (2) Apply adversarial training so the shared encoder maximally
+    confuses the discriminator, orthogonalizing the shared component against sub-domain
+    identity. (3) In parallel, compute a soft sub-domain-specific representation as
+    a probability-weighted sum of N per-sub-domain projection heads, where weights
+    come from a sub-domain predictor. (4) Concatenate the orthogonalized shared component
+    with the soft-specific component before downstream decoders.
 
     '
-  invariant_exploited: 'The adversarial min-max game drives the shared representation toward a subspace
-    that is invariant (orthogonal) to sub-domain identity, exploiting the fact that transferable features
-    are precisely those that carry no sub-domain discriminative information.
+  invariant_exploited: 'The adversarial min-max game drives the shared representation
+    toward a subspace that is invariant (orthogonal) to sub-domain identity, exploiting
+    the fact that transferable features are precisely those that carry no sub-domain
+    discriminative information.
 
     '
-  cost_paid: 'N additional projection heads (one per sub-domain) plus a discriminator and a sub-domain
-    predictor; adversarial training requires alternating optimization with careful hyperparameter balancing
-    (α_d, β_d), increasing training complexity and sensitivity to tuning.
+  cost_paid: 'N additional projection heads (one per sub-domain) plus a discriminator
+    and a sub-domain predictor; adversarial training requires alternating optimization
+    with careful hyperparameter balancing (α_d, β_d), increasing training complexity
+    and sensitivity to tuning.
 
     '
   preconditions:
-  - Inputs belong to a finite, known set of N discrete sub-domains with labeled training data
-  - A shared encoder exists that can produce a common latent representation across sub-domains
-  - Sub-domain-specific patterns are non-trivial (i.e., purely shared representation is insufficient)
+  - Inputs belong to a finite, known set of N discrete sub-domains with labeled training
+    data
+  - A shared encoder exists that can produce a common latent representation across
+    sub-domains
+  - Sub-domain-specific patterns are non-trivial (i.e., purely shared representation
+    is insufficient)
   failure_modes:
-  - Sub-domains are so dissimilar that no shared latent space can be learned, making adversarial orthogonalization
-    vacuous
-  - The sub-domain predictor is inaccurate, causing incorrect soft-routing weights and degraded specific
-    representations
-  - Adversarial hyperparameters are poorly tuned: discriminator dominates (shared representation collapses)
-      or vanishes (no orthogonalization pressure)
-  - Sub-domain labels are unavailable or noisy at training time, breaking both the predictor and the discriminator
+  - Sub-domains are so dissimilar that no shared latent space can be learned, making
+    adversarial orthogonalization vacuous
+  - The sub-domain predictor is inaccurate, causing incorrect soft-routing weights
+    and degraded specific representations
+  - Adversarial hyperparameters are poorly tuned: discriminator dominates (shared
+      representation collapses) or vanishes (no orthogonalization pressure)
+  - Sub-domain labels are unavailable or noisy at training time, breaking both the
+    predictor and the discriminator
 sources:
 - id: ARXIV-2011.05007
-  title: To What Degree Can Language Borders Be Blurred In BERT-based Multilingual Spoken Language Understanding?
+  title: To What Degree Can Language Borders Be Blurred In BERT-based Multilingual
+    Spoken Language Understanding?
   url: https://arxiv.org/abs/2011.05007
 solves:
 - P-to-what-degree-can-language-borders-be-blurred-in-bert-b
@@ -166,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

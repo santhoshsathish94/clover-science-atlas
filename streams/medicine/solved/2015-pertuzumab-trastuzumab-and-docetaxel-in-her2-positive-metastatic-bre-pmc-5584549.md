@@ -12,126 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 53f0c938eb160ef8e1f1285b1f1470fb24ea10cbe539f17b8c1cfbe88bbd0af0
-one_sentence_insight: Adding pertuzumab to trastuzumab and docetaxel extended median overall survival
-  in HER2-positive metastatic breast cancer by 15.7 months to 56.5 months.
-the_trick: Two antibodies bind different epitopes on the same HER2 receptor, producing a more comprehensive
-  signaling blockade than either antibody alone. This dual-epitope strategy converts a partial receptor
-  block into a near-complete shutdown of HER2-driven proliferative signaling, which preclinical and neoadjuvant
-  data showed yielded higher response rates than any single-antibody or single-antibody-plus-chemotherapy
-  regimen.
-counterfactual: Without pertuzumab, patients received only trastuzumab plus docetaxel and achieved a median
-  overall survival of 40.8 months, leaving a 15.7-month gap. Single-antibody blockade left enough HER2
-  signaling intact that tumors continued to progress, and earlier trastuzumab-plus-chemotherapy regimens
-  had plateaued at 25–38 months median survival.
+one_sentence_insight: Adding pertuzumab to trastuzumab and docetaxel extended median
+  overall survival in HER2-positive metastatic breast cancer by 15.7 months to 56.5
+  months.
+the_trick: Two antibodies bind different epitopes on the same HER2 receptor, producing
+  a more comprehensive signaling blockade than either antibody alone. This dual-epitope
+  strategy converts a partial receptor block into a near-complete shutdown of HER2-driven
+  proliferative signaling, which preclinical and neoadjuvant data showed yielded higher
+  response rates than any single-antibody or single-antibody-plus-chemotherapy regimen.
+counterfactual: Without pertuzumab, patients received only trastuzumab plus docetaxel
+  and achieved a median overall survival of 40.8 months, leaving a 15.7-month gap.
+  Single-antibody blockade left enough HER2 signaling intact that tumors continued
+  to progress, and earlier trastuzumab-plus-chemotherapy regimens had plateaued at
+  25–38 months median survival.
 enabling_conditions:
-- Centrally confirmed HER2-positive disease with adequate cardiac function (LVEF ≥ 50%) and good performance
-  status (ECOG 0–1)
-- Preclinical evidence that pertuzumab and trastuzumab bind distinct, non-overlapping HER2 epitopes enabling
-  dual blockade
-- Randomized double-blind placebo-controlled phase 3 design with intention-to-treat analysis and prespecified
-  overall survival endpoint
-- No prior chemotherapy or anti-HER2 therapy for metastatic disease, ensuring a clean first-line comparison
+- Centrally confirmed HER2-positive disease with adequate cardiac function (LVEF ≥
+  50%) and good performance status (ECOG 0–1)
+- Preclinical evidence that pertuzumab and trastuzumab bind distinct, non-overlapping
+  HER2 epitopes enabling dual blockade
+- Randomized double-blind placebo-controlled phase 3 design with intention-to-treat
+  analysis and prespecified overall survival endpoint
+- No prior chemotherapy or anti-HER2 therapy for metastatic disease, ensuring a clean
+  first-line comparison
 problem_structure:
-  objects: HER2 receptor on breast cancer cell surfaces; two monoclonal antibodies (pertuzumab, trastuzumab)
-    targeting distinct epitopes; chemotherapy agent (docetaxel); patient population with centrally confirmed
-    HER2-positive metastatic breast cancer.
-  unknown: Whether adding pertuzumab to the existing trastuzumab-plus-docetaxel backbone improves overall
-    survival, progression-free survival, and duration of response in first-line HER2-positive metastatic
-    breast cancer.
-  constraints: Patients must have LVEF ≥ 50%, ECOG performance status 0 or 1, age ≥ 18, and no more than
-    one prior hormonal treatment for metastatic disease. Cardiac safety is a hard constraint because both
-    antibodies and docetaxel carry cardiotoxicity risk.
-  objective: Demonstrate a statistically significant improvement in overall survival (primary endpoint)
-    with a hazard ratio favoring the pertuzumab combination, confirmed by log-rank test and Cox proportional-hazards
-    model.
-  regime: Phase 3 randomized controlled trial with approximately 800 patients, median follow-up of 50
-    months, and 389 deaths at data cutoff, designed for 80% power to detect a 33% improvement after 385
-    events.
-  invariants: HER2 positivity is centrally confirmed and fixed per patient. Randomization ensures balanced
-    baseline covariates. The control arm receives the identical trastuzumab and docetaxel backbone, isolating
-    pertuzumab as the sole variable. Cardiac function monitoring remains consistent across arms.
+  objects: HER2 receptor on breast cancer cell surfaces; two monoclonal antibodies
+    (pertuzumab, trastuzumab) targeting distinct epitopes; chemotherapy agent (docetaxel);
+    patient population with centrally confirmed HER2-positive metastatic breast cancer.
+  unknown: Whether adding pertuzumab to the existing trastuzumab-plus-docetaxel backbone
+    improves overall survival, progression-free survival, and duration of response
+    in first-line HER2-positive metastatic breast cancer.
+  constraints: Patients must have LVEF ≥ 50%, ECOG performance status 0 or 1, age
+    ≥ 18, and no more than one prior hormonal treatment for metastatic disease. Cardiac
+    safety is a hard constraint because both antibodies and docetaxel carry cardiotoxicity
+    risk.
+  objective: Demonstrate a statistically significant improvement in overall survival
+    (primary endpoint) with a hazard ratio favoring the pertuzumab combination, confirmed
+    by log-rank test and Cox proportional-hazards model.
+  regime: Phase 3 randomized controlled trial with approximately 800 patients, median
+    follow-up of 50 months, and 389 deaths at data cutoff, designed for 80% power
+    to detect a 33% improvement after 385 events.
+  invariants: HER2 positivity is centrally confirmed and fixed per patient. Randomization
+    ensures balanced baseline covariates. The control arm receives the identical trastuzumab
+    and docetaxel backbone, isolating pertuzumab as the sole variable. Cardiac function
+    monitoring remains consistent across arms.
 failed_attempts:
 - approach: Single anti-HER2 antibody (trastuzumab) combined with chemotherapy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Trastuzumab alone blocks only one HER2 epitope, leaving residual HER2 signaling that
-    drives tumor progression. Earlier prospective studies of first-line trastuzumab plus chemotherapy
-    in HER2-positive metastatic breast cancer had median overall survival ranging from 25.1 to 38.1 months,
-    indicating a ceiling on single-antibody blockade.
+  why_it_failed: Trastuzumab alone blocks only one HER2 epitope, leaving residual
+    HER2 signaling that drives tumor progression. Earlier prospective studies of first-line
+    trastuzumab plus chemotherapy in HER2-positive metastatic breast cancer had median
+    overall survival ranging from 25.1 to 38.1 months, indicating a ceiling on single-antibody
+    blockade.
   span: s:026
 - approach: Pertuzumab monotherapy (without trastuzumab)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The BO17929 study later indicated that the combination of pertuzumab and trastuzumab,
-    rather than pertuzumab alone, was responsible for the observed activity, meaning single-agent pertuzumab
-    could not achieve sufficient HER2 pathway suppression.
+  why_it_failed: The BO17929 study later indicated that the combination of pertuzumab
+    and trastuzumab, rather than pertuzumab alone, was responsible for the observed
+    activity, meaning single-agent pertuzumab could not achieve sufficient HER2 pathway
+    suppression.
   span: s:028
 - approach: Incomplete HER2 signaling blockade via any single-epitope strategy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: HER2 overexpression drives aggressive disease and poor prognosis, and blocking only one
-    epitope on the receptor left enough downstream signaling intact that the therapeutic effect was insufficient
-    to substantially extend survival beyond existing trastuzumab-based regimens.
+  why_it_failed: HER2 overexpression drives aggressive disease and poor prognosis,
+    and blocking only one epitope on the receptor left enough downstream signaling
+    intact that the therapeutic effect was insufficient to substantially extend survival
+    beyond existing trastuzumab-based regimens.
   span: s:005
 operator_interface:
   requires:
-  - A single molecular target whose signaling can be partially blocked by one agent but not fully suppressed
-  - At least two structurally non-overlapping binding sites on or around the same target, each addressable
-    by a distinct agent
+  - A single molecular target whose signaling can be partially blocked by one agent
+    but not fully suppressed
+  - At least two structurally non-overlapping binding sites on or around the same
+    target, each addressable by a distinct agent
   - A shared downstream pathway that remains active when only one site is blocked
   produces:
-  - More comprehensive pathway signaling blockade than any single agent achieves alone, yielding additive
-    or synergistic survival benefit
+  - More comprehensive pathway signaling blockade than any single agent achieves alone,
+    yielding additive or synergistic survival benefit
   - A validated combination regimen with quantified incremental benefit over the single-agent-plus-backbone
     baseline
   conflicts_with:
-  - Targets with only a single dominant binding epitope where a second agent has no distinct site to engage
-  - Pathways where compensatory bypass signaling renders dual blockade of the primary target irrelevant
+  - Targets with only a single dominant binding epitope where a second agent has no
+    distinct site to engage
+  - Pathways where compensatory bypass signaling renders dual blockade of the primary
+    target irrelevant
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Two structurally distinct inhibitors are applied simultaneously to non-overlapping sites
-    on the same molecular target, achieving more complete suppression of a shared downstream pathway than
-    either inhibitor alone.
+  abstract_form: 'Two structurally distinct inhibitors are applied simultaneously
+    to non-overlapping sites on the same molecular target, achieving more complete
+    suppression of a shared downstream pathway than either inhibitor alone.
 
     '
-  before_state: 'A single molecular target drives a pathological signaling cascade; one inhibitor blocks
-    one epitope but leaves residual pathway activity through an unblocked site, limiting therapeutic efficacy.
+  before_state: 'A single molecular target drives a pathological signaling cascade;
+    one inhibitor blocks one epitope but leaves residual pathway activity through
+    an unblocked site, limiting therapeutic efficacy.
 
     '
-  obstacle: 'Single-site blockade of a multi-site target leaves the downstream pathway partially active,
-    producing incomplete suppression and suboptimal outcomes.
+  obstacle: 'Single-site blockade of a multi-site target leaves the downstream pathway
+    partially active, producing incomplete suppression and suboptimal outcomes.
 
     '
-  transformation: 'Apply a second inhibitor that binds a structurally distinct, non-overlapping epitope
-    on the same target, so that both sites are simultaneously occupied and the shared downstream signaling
-    output is more comprehensively suppressed.
+  transformation: 'Apply a second inhibitor that binds a structurally distinct, non-overlapping
+    epitope on the same target, so that both sites are simultaneously occupied and
+    the shared downstream signaling output is more comprehensively suppressed.
 
     '
-  invariant_exploited: 'Non-overlapping epitope geometry: the two binding sites are structurally independent,
-    so simultaneous occupancy by two distinct agents does not cause steric competition and each agent''s
-    binding is preserved in the presence of the other.
+  invariant_exploited: 'Non-overlapping epitope geometry: the two binding sites are
+    structurally independent, so simultaneous occupancy by two distinct agents does
+    not cause steric competition and each agent''s binding is preserved in the presence
+    of the other.
 
     '
-  cost_paid: 'Added cost of a second biologic agent (increased treatment complexity, cost, and monitoring
-    burden); cardiac toxicity risk from dual targeting of a receptor with known cardiotoxic potential,
-    though long-term safety was maintained in the trial.
+  cost_paid: 'Added cost of a second biologic agent (increased treatment complexity,
+    cost, and monitoring burden); cardiac toxicity risk from dual targeting of a receptor
+    with known cardiotoxic potential, though long-term safety was maintained in the
+    trial.
 
     '
   preconditions:
-  - The target possesses at least two structurally distinct, non-competing binding epitopes
-  - Preclinical evidence demonstrates that dual-site engagement produces greater pathway suppression than
-    single-site engagement
+  - The target possesses at least two structurally distinct, non-competing binding
+    epitopes
+  - Preclinical evidence demonstrates that dual-site engagement produces greater pathway
+    suppression than single-site engagement
   - Both agents share a compatible dosing schedule and toxicity profile
   failure_modes:
-  - The second agent's epitope overlaps or is conformationally occluded by the first agent, yielding no
-    incremental blockade
-  - The target activates a bypass pathway that is independent of the dual-blocked sites, rendering dual
-    blockade moot
-  - Compounding toxicity from dual targeting exceeds the therapeutic window, forcing dose reduction that
-    negates the incremental benefit
+  - The second agent's epitope overlaps or is conformationally occluded by the first
+    agent, yielding no incremental blockade
+  - The target activates a bypass pathway that is independent of the dual-blocked
+    sites, rendering dual blockade moot
+  - Compounding toxicity from dual targeting exceeds the therapeutic window, forcing
+    dose reduction that negates the incremental benefit
 sources:
 - id: PMC-5584549
-  title: Pertuzumab, Trastuzumab, and Docetaxel in HER2-Positive Metastatic Breast Cancer
+  title: Pertuzumab, Trastuzumab, and Docetaxel in HER2-Positive Metastatic Breast
+    Cancer
   url: https://doi.org/10.1056/nejmoa1413513
 solves:
 - P-pertuzumab-trastuzumab-and-docetaxel-in-her2-positive-me
@@ -172,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

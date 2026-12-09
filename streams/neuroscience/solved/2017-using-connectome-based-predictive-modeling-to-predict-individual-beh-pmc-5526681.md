@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5526681
 kind: solved_problem
-title: Using connectome-based predictive modeling to predict individual behavior from brain connectivity
+title: Using connectome-based predictive modeling to predict individual behavior from
+  brain connectivity
 year: 2017
 streams:
 - neuroscience
@@ -12,144 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4cfc1e82902e180808aa77d793fa42e687156b418f3d957ff709b08976eb5ec3
-one_sentence_insight: Connectome-based predictive modeling replaces loose brain-behavior correlations
-  with a cross-validated, data-driven linear protocol that builds generalizable predictions from whole-brain
-  connectivity matrices in novel subjects.
-the_trick: CPM selects the most relevant edges across the entire connectome by correlating each edge with
-  behavior, sums the selected edges into a single per-subject statistic, and fits a simple linear model
-  (y = mx + b) — all wrapped inside a strict cross-validation loop so that feature selection and prediction
-  are computed independently on held-out data.
-counterfactual: Without cross-validation, the vast majority of brain-behavior studies risk overfitting
-  and circularity, leading to completely erroneous results and spurious population-level inferences as
-  demonstrated by Kriegeskorte et al.
+one_sentence_insight: Connectome-based predictive modeling replaces loose brain-behavior
+  correlations with a cross-validated, data-driven linear protocol that builds generalizable
+  predictions from whole-brain connectivity matrices in novel subjects.
+the_trick: CPM selects the most relevant edges across the entire connectome by correlating
+  each edge with behavior, sums the selected edges into a single per-subject statistic,
+  and fits a simple linear model (y = mx + b) — all wrapped inside a strict cross-validation
+  loop so that feature selection and prediction are computed independently on held-out
+  data.
+counterfactual: Without cross-validation, the vast majority of brain-behavior studies
+  risk overfitting and circularity, leading to completely erroneous results and spurious
+  population-level inferences as demonstrated by Kriegeskorte et al.
 enabling_conditions:
-- Whole-brain connectivity matrices (M × M) with a corresponding continuous behavioral variable per subject
-- Strict cross-validation (leave-one-subject-out or K-fold) with no information leakage between training
-  and test sets
-- Head-motion exclusion (mean framewise displacement > 0.15 mm) and behavioral measure uncorrelated with
-  motion
-- Permutation testing to generate an empirical null distribution for significance assessment
+- Whole-brain connectivity matrices (M × M) with a corresponding continuous behavioral
+  variable per subject
+- Strict cross-validation (leave-one-subject-out or K-fold) with no information leakage
+  between training and test sets
+- Head-motion exclusion (mean framewise displacement > 0.15 mm) and behavioral measure
+  uncorrelated with motion
+- Permutation testing to generate an empirical null distribution for significance
+  assessment
 problem_structure:
-  objects: M × M functional connectivity matrices per subject (one row/column per brain region), a continuous
-    behavioral score vector, and a set of candidate edges (features) derived from pairwise region-to-region
-    connectivity values.
-  unknown: A linear mapping from a summarized connectivity statistic to a continuous behavioral measure
-    that generalizes to novel, unseen subjects.
-  constraints: Feature selection and model fitting must occur exclusively on training data; all free parameters
-    (thresholds, normalization) are fixed before applying to held-out test subjects; the model is restricted
-    to linear relationships (y = mx + b).
-  objective: Maximize the correlation between predicted and true behavioral scores on held-out subjects,
-    assessed via permutation-based significance testing.
-  regime: Moderate sample sizes (tens to hundreds of subjects) with high-dimensional feature spaces (thousands
-    of edges from whole-brain parcellation); behavioral variation among healthy individuals has substantially
-    lower effect sizes than pathology-driven differences.
-  invariants: The set of selected edges and the linear model coefficients (m, b) are invariant to test-subject
-    data; positive and negative edge tails are summarized separately; edges selected across a high fraction
-    of cross-validation iterations (≥ 90%) are retained for visualization.
+  objects: M × M functional connectivity matrices per subject (one row/column per
+    brain region), a continuous behavioral score vector, and a set of candidate edges
+    (features) derived from pairwise region-to-region connectivity values.
+  unknown: A linear mapping from a summarized connectivity statistic to a continuous
+    behavioral measure that generalizes to novel, unseen subjects.
+  constraints: Feature selection and model fitting must occur exclusively on training
+    data; all free parameters (thresholds, normalization) are fixed before applying
+    to held-out test subjects; the model is restricted to linear relationships (y
+    = mx + b).
+  objective: Maximize the correlation between predicted and true behavioral scores
+    on held-out subjects, assessed via permutation-based significance testing.
+  regime: Moderate sample sizes (tens to hundreds of subjects) with high-dimensional
+    feature spaces (thousands of edges from whole-brain parcellation); behavioral
+    variation among healthy individuals has substantially lower effect sizes than
+    pathology-driven differences.
+  invariants: The set of selected edges and the linear model coefficients (m, b) are
+    invariant to test-subject data; positive and negative edge tails are summarized
+    separately; edges selected across a high fraction of cross-validation iterations
+    (≥ 90%) are retained for visualization.
 failed_attempts:
-- approach: Simple correlation or regression between brain measurements and behavior without cross-validation
+- approach: Simple correlation or regression between brain measurements and behavior
+    without cross-validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Correlation or regression models tend to overfit the data and fail to generalize to novel
-    subjects; the vast majority of brain-behavior studies did not perform cross-validation, making it
-    impossible to evaluate generalizability and risking circularity in selection and selective analyses.
+  why_it_failed: Correlation or regression models tend to overfit the data and fail
+    to generalize to novel subjects; the vast majority of brain-behavior studies did
+    not perform cross-validation, making it impossible to evaluate generalizability
+    and risking circularity in selection and selective analyses.
   span: s:005
-- approach: Hypothesis-driven analysis restricted to a single edge, region, or network of interest
+- approach: Hypothesis-driven analysis restricted to a single edge, region, or network
+    of interest
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Focusing on a single edge, region, or network of interest ignores a large number of connections
-    across the connectome and potentially limits predictive power by excluding relevant features outside
-    the a priori region.
+  why_it_failed: Focusing on a single edge, region, or network of interest ignores
+    a large number of connections across the connectome and potentially limits predictive
+    power by excluding relevant features outside the a priori region.
   span: s:011
-- approach: Multivariate methods (SVR, elastic-net) with group-wise ICA and partial correlation (e.g.,
-    HCP Netmats MegaTrawl)
+- approach: Multivariate methods (SVR, elastic-net) with group-wise ICA and partial
+    correlation (e.g., HCP Netmats MegaTrawl)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Interpreting weights generated by multivariate regression models was not straightforward,
-    and researchers often erroneously equated large weights with greater importance; these methods also
-    differed substantially from CPM in feature selection and prediction strategy, reducing accessibility
-    and interpretability.
+  why_it_failed: Interpreting weights generated by multivariate regression models
+    was not straightforward, and researchers often erroneously equated large weights
+    with greater importance; these methods also differed substantially from CPM in
+    feature selection and prediction strategy, reducing accessibility and interpretability.
   span: s:014
-- approach: Prediction of continuous behavioral variables across healthy samples using binary classification
-    paradigms
+- approach: Prediction of continuous behavioral variables across healthy samples using
+    binary classification paradigms
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Variations in behavior among healthy participants generally have substantially lower
-    effect sizes than differences due to pathology, making continuous prediction across a healthy sample
-    considerably more challenging than binary classification of disease state.
+  why_it_failed: Variations in behavior among healthy participants generally have
+    substantially lower effect sizes than differences due to pathology, making continuous
+    prediction across a healthy sample considerably more challenging than binary classification
+    of disease state.
   span: s:015
 operator_interface:
   requires:
-  - A symmetric M×M connectivity matrix per subject (or equivalent pairwise interaction matrix)
+  - A symmetric M×M connectivity matrix per subject (or equivalent pairwise interaction
+    matrix)
   - A continuous behavioral or outcome variable per subject
-  - A held-out data split (cross-validation fold assignment) fixed before any feature selection
+  - A held-out data split (cross-validation fold assignment) fixed before any feature
+    selection
   - Confound variables (if any) measured and available for partial-correlation control
   produces:
   - A single per-subject scalar summary statistic (sum of selected features)
   - A linear model (slope + intercept) mapping the summary to the target variable
   - A permutation-test p-value for the prediction correlation
-  - A set of selected features with one-to-one mapping back to the original feature space
+  - A set of selected features with one-to-one mapping back to the original feature
+    space
   conflicts_with:
-  - When the true relationship between features and target is strongly nonlinear (linear model underfits)
-  - When a confound variable correlates with both the features and the target and is not controlled for
-    (spurious prediction)
-  - When sample size is too small relative to feature dimensionality for stable correlation estimates
+  - When the true relationship between features and target is strongly nonlinear (linear
+    model underfits)
+  - When a confound variable correlates with both the features and the target and
+    is not controlled for (spurious prediction)
+  - When sample size is too small relative to feature dimensionality for stable correlation
+    estimates
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Select a sparse subset of high-dimensional features via univariate correlation screening,
-    collapse them into a single scalar summary per sample, and fit a simple linear model on that summary
-    — all within a strict cross-validation loop to guarantee out-of-sample generalizability.
+  abstract_form: 'Select a sparse subset of high-dimensional features via univariate
+    correlation screening, collapse them into a single scalar summary per sample,
+    and fit a simple linear model on that summary — all within a strict cross-validation
+    loop to guarantee out-of-sample generalizability.
 
     '
-  before_state: 'A high-dimensional feature matrix (N samples × M features) and a continuous target vector,
-    with no prior knowledge of which features are relevant; naive full-model fitting risks overfitting
-    in the N ≪ M regime.
+  before_state: 'A high-dimensional feature matrix (N samples × M features) and a
+    continuous target vector, with no prior knowledge of which features are relevant;
+    naive full-model fitting risks overfitting in the N ≪ M regime.
 
     '
-  obstacle: 'The feature space is vastly larger than the sample size, hypothesis-driven single-feature
-    analysis misses distributed signal, and multivariate models (e.g., SVR) overfit and lose interpretability;
-    without cross-validation, feature selection and model fitting on the same data produce circular, non-generalizable
-    results.
+  obstacle: 'The feature space is vastly larger than the sample size, hypothesis-driven
+    single-feature analysis misses distributed signal, and multivariate models (e.g.,
+    SVR) overfit and lose interpretability; without cross-validation, feature selection
+    and model fitting on the same data produce circular, non-generalizable results.
 
     '
-  transformation: '(1) Compute univariate correlation between each feature and the target within the training
-    fold only. (2) Threshold to select a sparse subset of features (positive and negative tails separately).
-    (3) Sum selected feature values per sample into a single scalar summary. (4) Fit a simple linear model
-    (y = mx + b) on the summary within the training fold. (5) Apply the model to held-out samples. (6)
-    Assess significance via permutation test.
+  transformation: '(1) Compute univariate correlation between each feature and the
+    target within the training fold only. (2) Threshold to select a sparse subset
+    of features (positive and negative tails separately). (3) Sum selected feature
+    values per sample into a single scalar summary. (4) Fit a simple linear model
+    (y = mx + b) on the summary within the training fold. (5) Apply the model to held-out
+    samples. (6) Assess significance via permutation test.
 
     '
-  invariant_exploited: 'Additive separability of the linear model: the sum of selected features is a sufficient
-    statistic for the linear prediction, so the high-dimensional problem reduces to a one-dimensional
-    regression without loss of the linear signal component. Cross-validation enforces statistical independence
-    between feature selection and model fitting, eliminating circularity.
+  invariant_exploited: 'Additive separability of the linear model: the sum of selected
+    features is a sufficient statistic for the linear prediction, so the high-dimensional
+    problem reduces to a one-dimensional regression without loss of the linear signal
+    component. Cross-validation enforces statistical independence between feature
+    selection and model fitting, eliminating circularity.
 
     '
-  cost_paid: 'Only the linear component of the feature-target relationship is captured; nonlinear interactions
-    are discarded. Predicted values are shrunk toward the mean (regression to the mean), underestimating
-    extremes. The correlation threshold is a free parameter that must be tuned within an inner loop to
-    avoid data leakage. Computational cost is low (O(N·M) for correlations, O(N) for summarization), but
-    the interpretability-accuracy trade-off means multivariate methods may achieve higher raw accuracy
-    at the cost of transparency.
+  cost_paid: 'Only the linear component of the feature-target relationship is captured;
+    nonlinear interactions are discarded. Predicted values are shrunk toward the mean
+    (regression to the mean), underestimating extremes. The correlation threshold
+    is a free parameter that must be tuned within an inner loop to avoid data leakage.
+    Computational cost is low (O(N·M) for correlations, O(N) for summarization), but
+    the interpretability-accuracy trade-off means multivariate methods may achieve
+    higher raw accuracy at the cost of transparency.
 
     '
   preconditions:
-  - Features must be real-valued and on a comparable scale (or normalized within the training fold)
+  - Features must be real-valued and on a comparable scale (or normalized within the
+    training fold)
   - The target variable must be continuous (not categorical)
-  - Sample size must be sufficient for stable univariate correlation estimates (N ≫ threshold)
+  - Sample size must be sufficient for stable univariate correlation estimates (N
+    ≫ threshold)
   - No unmeasured confound should correlate with both features and target
-  - Cross-validation fold assignment must be fixed before any feature selection or normalization
+  - Cross-validation fold assignment must be fixed before any feature selection or
+    normalization
   failure_modes:
-  - Strongly nonlinear feature-target relationships are missed because only linear signal is captured
-  - A confound variable correlated with both features and target produces spurious predictive power
-  - When the true signal is concentrated in a few features with complex interactions, the additive summary
-    loses information
-  - Extreme values of the target are systematically underestimated (regression to the mean shrinkage)
-  - If the correlation threshold is tuned on the full dataset rather than within an inner CV loop, the
-    reported accuracy is inflated by data leakage
+  - Strongly nonlinear feature-target relationships are missed because only linear
+    signal is captured
+  - A confound variable correlated with both features and target produces spurious
+    predictive power
+  - When the true signal is concentrated in a few features with complex interactions,
+    the additive summary loses information
+  - Extreme values of the target are systematically underestimated (regression to
+    the mean shrinkage)
+  - If the correlation threshold is tuned on the full dataset rather than within an
+    inner CV loop, the reported accuracy is inflated by data leakage
 sources:
 - id: PMC-5526681
-  title: Using connectome-based predictive modeling to predict individual behavior from brain connectivity
+  title: Using connectome-based predictive modeling to predict individual behavior
+    from brain connectivity
   url: https://doi.org/10.1038/nprot.2016.178
 solves:
 - P-using-connectome-based-predictive-modeling-to-predict-in
@@ -192,6 +219,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

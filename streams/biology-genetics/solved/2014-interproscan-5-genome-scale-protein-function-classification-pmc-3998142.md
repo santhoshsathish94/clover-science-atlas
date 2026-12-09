@@ -12,133 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5c7601746d233eb98a088110e9bed3d1c157b223f901dede5df5a47828bce16c
-one_sentence_insight: InterProScan 5 replaced a monolithic pipeline with a modular Java architecture using
-  a tiered hub/spoke message bus to distribute heterogeneous protein-function analyses across thousands
-  of worker JVMs.
-the_trick: The architecture achieves three-level parallelism—sequence chunking, application-level threading,
-  and binary-level parallelism—combined with a hub/spoke JMS queue where Workers dynamically spawn, expire,
-  and even spawn sub-tiers of Workers to avoid connection bottlenecks. This allows tens of thousands of
-  worker JVMs to be controlled by a single Master JVM, decoupling analysis logic from compute infrastructure.
-counterfactual: Without this redesign, InterProScan 4.x's difficulty to install, poor scalability for
-  large sequence sets, and inflexibility to extend would have continued to block high-throughput functional
-  annotation of newly sequenced proteomes.
+one_sentence_insight: InterProScan 5 replaced a monolithic pipeline with a modular
+  Java architecture using a tiered hub/spoke message bus to distribute heterogeneous
+  protein-function analyses across thousands of worker JVMs.
+the_trick: The architecture achieves three-level parallelism—sequence chunking, application-level
+  threading, and binary-level parallelism—combined with a hub/spoke JMS queue where
+  Workers dynamically spawn, expire, and even spawn sub-tiers of Workers to avoid
+  connection bottlenecks. This allows tens of thousands of worker JVMs to be controlled
+  by a single Master JVM, decoupling analysis logic from compute infrastructure.
+counterfactual: Without this redesign, InterProScan 4.x's difficulty to install, poor
+  scalability for large sequence sets, and inflexibility to extend would have continued
+  to block high-throughput functional annotation of newly sequenced proteomes.
 enabling_conditions:
 - Java Message Service (Apache ActiveMQ) for decoupled inter-component communication
-- Rich Java data model mapped to both relational database (Hibernate) and XML schema (JAXB)
+- Rich Java data model mapped to both relational database (Hibernate) and XML schema
+  (JAXB)
 - XML-based job definitions with dependency-wired steps allowing merging and branching
-- Checksum-based Oracle Berkeley DB web service for precomputed lookup of already-characterized sequences
+- Checksum-based Oracle Berkeley DB web service for precomputed lookup of already-characterized
+  sequences
 - Shared file system across all participating machines
 problem_structure:
-  objects: Millions of protein sequences, heterogeneous search applications (single-algorithm predictors
-    and multi-model HMMER/BLAST-based tools), signature databases, and Gene Ontology cross-references.
-  unknown: A coherent functional profile for each protein sequence, mapping it to protein families, functional
-    domains, active sites, and pathway associations.
-  constraints: Heterogeneous analysis applications with different algorithms, input formats, and post-processing
-    logic; computational expense of algorithms like HMMER3 requiring parallelization; shared file system
-    requirement across cluster nodes.
-  objective: Maximize throughput of genome-scale protein function classification while maintaining robustness
-    to node failures and flexibility to add new analysis applications.
-  regime: Genome-scale regime where proteomes contain thousands to millions of sequences, requiring distribution
-    across clusters or supercomputers with many cores.
-  invariants: Each sequence must be analyzed by all configured applications; match results must be mapped
-    consistently to InterPro entries; pathway associations require >80% of matched proteins carrying pathway
-    annotations in UniProtKB.
+  objects: Millions of protein sequences, heterogeneous search applications (single-algorithm
+    predictors and multi-model HMMER/BLAST-based tools), signature databases, and
+    Gene Ontology cross-references.
+  unknown: A coherent functional profile for each protein sequence, mapping it to
+    protein families, functional domains, active sites, and pathway associations.
+  constraints: Heterogeneous analysis applications with different algorithms, input
+    formats, and post-processing logic; computational expense of algorithms like HMMER3
+    requiring parallelization; shared file system requirement across cluster nodes.
+  objective: Maximize throughput of genome-scale protein function classification while
+    maintaining robustness to node failures and flexibility to add new analysis applications.
+  regime: Genome-scale regime where proteomes contain thousands to millions of sequences,
+    requiring distribution across clusters or supercomputers with many cores.
+  invariants: Each sequence must be analyzed by all configured applications; match
+    results must be mapped consistently to InterPro entries; pathway associations
+    require >80% of matched proteins carrying pathway annotations in UniProtKB.
 failed_attempts:
 - approach: Monolithic InterProScan 4.x pipeline with complex multi-file installation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Installation involved downloading multiple files and running a script that frequently
-    frustrated users, while the monolithic codebase made it difficult to extend functionality or add new
-    analysis applications and output formats.
+  why_it_failed: Installation involved downloading multiple files and running a script
+    that frequently frustrated users, while the monolithic codebase made it difficult
+    to extend functionality or add new analysis applications and output formats.
   span: s:005
 - approach: Sequential processing of large sequence sets without distributed parallelism
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The software did not scale appropriately for the analysis of large numbers of sequences,
-    making genome-scale annotation of proteomes frequently characterized by millions of sequences impractical.
+  why_it_failed: The software did not scale appropriately for the analysis of large
+    numbers of sequences, making genome-scale annotation of proteomes frequently characterized
+    by millions of sequences impractical.
   span: s:005
-- approach: Rigid pipeline architecture unable to represent heterogeneous analysis diversity
+- approach: Rigid pipeline architecture unable to represent heterogeneous analysis
+    diversity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The heterogeneous nature of different search applications—each with its own algorithm,
-    input format, and post-processing logic—demanded a highly configurable framework that the old architecture
-    could not provide.
+  why_it_failed: The heterogeneous nature of different search applications—each with
+    its own algorithm, input format, and post-processing logic—demanded a highly configurable
+    framework that the old architecture could not provide.
   span: s:005
 operator_interface:
   requires:
-  - A heterogeneous set of analysis tasks that are mutually independent at the per-item level (no inter-item
-    data dependencies)
+  - A heterogeneous set of analysis tasks that are mutually independent at the per-item
+    level (no inter-item data dependencies)
   - A shared or reachable filesystem accessible to all worker nodes
-  - A single Master process capable of orchestrating dynamic Worker lifecycle (spawn, expire, sub-tier
-    creation)
-  - Each analysis application must be expressible as a composable job graph with explicit step dependencies
-    (merge/branch)
+  - A single Master process capable of orchestrating dynamic Worker lifecycle (spawn,
+    expire, sub-tier creation)
+  - Each analysis application must be expressible as a composable job graph with explicit
+    step dependencies (merge/branch)
   produces:
-  - A coherent per-item functional profile assembled from heterogeneous analysis outputs, regardless of
-    the number of analyses or items
-  - Linear wall-clock scaling with respect to worker count under perfect chunk balance (wall_clock × workers
-    = total_work)
-  - Graceful degradation under node failure (JMS bus tolerates lost workers without corrupting results)
+  - A coherent per-item functional profile assembled from heterogeneous analysis outputs,
+    regardless of the number of analyses or items
+  - Linear wall-clock scaling with respect to worker count under perfect chunk balance
+    (wall_clock × workers = total_work)
+  - Graceful degradation under node failure (JMS bus tolerates lost workers without
+    corrupting results)
   conflicts_with:
   - Geographically distributed or cloud-native environments lacking a shared filesystem
-  - Analyses requiring inter-item state (e.g., all-vs-all comparison) that break per-item chunk independence
+  - Analyses requiring inter-item state (e.g., all-vs-all comparison) that break per-item
+    chunk independence
   - Single-item queries where orchestration overhead exceeds serial execution cost
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A monolithic, tightly coupled analysis pipeline is decomposed into a modular job-graph
-    architecture where heterogeneous analysis tasks are expressed as composable steps connected by dependency
-    edges, orchestrated through a tiered hub/spoke message bus that dynamically scales worker count to
-    match workload, reducing a single intractable large-scale computation to many independent per-item
+  abstract_form: 'A monolithic, tightly coupled analysis pipeline is decomposed into
+    a modular job-graph architecture where heterogeneous analysis tasks are expressed
+    as composable steps connected by dependency edges, orchestrated through a tiered
+    hub/spoke message bus that dynamically scales worker count to match workload,
+    reducing a single intractable large-scale computation to many independent per-item
     sub-problems dispatched across an elastic worker fleet.
 
     '
-  before_state: 'A monolithic pipeline where all analysis applications are hard-wired into a single process,
-    installation is fragile, adding a new analysis requires modifying the core codebase, and throughput
-    is bounded by single-machine serial execution.
+  before_state: 'A monolithic pipeline where all analysis applications are hard-wired
+    into a single process, installation is fragile, adding a new analysis requires
+    modifying the core codebase, and throughput is bounded by single-machine serial
+    execution.
 
     '
-  obstacle: 'Heterogeneous analysis tasks (each with distinct algorithms, input formats, and post-processing
-    logic) cannot be composed into a single monolithic process that scales to millions of items; the combinatorial
-    explosion of task × item pairs exceeds any single-machine capacity, and the tight coupling makes the
-    system brittle to both scale-up and extension.
+  obstacle: 'Heterogeneous analysis tasks (each with distinct algorithms, input formats,
+    and post-processing logic) cannot be composed into a single monolithic process
+    that scales to millions of items; the combinatorial explosion of task × item pairs
+    exceeds any single-machine capacity, and the tight coupling makes the system brittle
+    to both scale-up and extension.
 
     '
-  transformation: '(1) Define a rich data model with dual serialization (relational + XML) as a single
-    source of truth. (2) Express each analysis as a job graph in XML with steps wired by dependency edges
-    allowing merge and branch. (3) Route all inter-component communication through a JMS message bus decoupling
-    analysis logic from compute infrastructure. (4) Deploy a tiered hub/spoke topology where a Master
-    JVM dynamically spawns Worker JVMs that poll a RequestQueue, spawn sub-tiers under connection pressure,
-    and expire on task completion. (5) Apply three-level parallelism: sequence-level chunking, application-level
-    threading, and binary-level internal parallelism.
+  transformation: '(1) Define a rich data model with dual serialization (relational
+    + XML) as a single source of truth. (2) Express each analysis as a job graph in
+    XML with steps wired by dependency edges allowing merge and branch. (3) Route
+    all inter-component communication through a JMS message bus decoupling analysis
+    logic from compute infrastructure. (4) Deploy a tiered hub/spoke topology where
+    a Master JVM dynamically spawns Worker JVMs that poll a RequestQueue, spawn sub-tiers
+    under connection pressure, and expire on task completion. (5) Apply three-level
+    parallelism: sequence-level chunking, application-level threading, and binary-level
+    internal parallelism.
 
     '
-  invariant_exploited: 'Per-item independence: each input item''s analysis is fully determined by its
-    own data and the analysis definitions, with no cross-item data dependencies, so chunking the input
-    set preserves correctness exactly. The hub/spoke topology exploits the fact that a single message
-    broker can arbitrate access to an unbounded number of workers without centralized scheduling bottlenecks,
-    as long as sub-tier spawning is permitted.
+  invariant_exploited: 'Per-item independence: each input item''s analysis is fully
+    determined by its own data and the analysis definitions, with no cross-item data
+    dependencies, so chunking the input set preserves correctness exactly. The hub/spoke
+    topology exploits the fact that a single message broker can arbitrate access to
+    an unbounded number of workers without centralized scheduling bottlenecks, as
+    long as sub-tier spawning is permitted.
 
     '
-  cost_paid: '(1) Shared filesystem requirement: all worker nodes must access the same storage, precluding
-    fully decentralized or ephemeral-storage deployments. (2) Orchestration overhead: the Master JVM and
-    JMS broker introduce latency and a single point of coordination failure (mitigated but not eliminated
-    by sub-tier spawning). (3) Precomputed-lookup service adds a network round-trip per item, though it
-    avoids redundant computation for already-characterized items. (4) The XML job-graph definition adds
-    a declarative specification burden for each new analysis application.
+  cost_paid: '(1) Shared filesystem requirement: all worker nodes must access the
+    same storage, precluding fully decentralized or ephemeral-storage deployments.
+    (2) Orchestration overhead: the Master JVM and JMS broker introduce latency and
+    a single point of coordination failure (mitigated but not eliminated by sub-tier
+    spawning). (3) Precomputed-lookup service adds a network round-trip per item,
+    though it avoids redundant computation for already-characterized items. (4) The
+    XML job-graph definition adds a declarative specification burden for each new
+    analysis application.
 
     '
   preconditions:
-  - Input items are mutually independent (no inter-item data dependencies in any analysis step)
+  - Input items are mutually independent (no inter-item data dependencies in any analysis
+    step)
   - All compute nodes share a common filesystem or can access a common storage layer
-  - Each analysis application can be decomposed into discrete steps with well-defined input/output interfaces
+  - Each analysis application can be decomposed into discrete steps with well-defined
+    input/output interfaces
   - A JMS-compatible message broker (e.g., Apache ActiveMQ) is available or embeddable
   failure_modes:
-  - Geographically distributed environments without shared filesystem cause worker failures on data access
-  - Analyses requiring global state across items (e.g., all-vs-all alignment) violate the per-item independence
-    invariant and cannot be correctly chunked
-  - Pathway-association thresholds (e.g., >80% coverage) produce false negatives for poorly annotated
-    or novel item categories
-  - Extremely small item sets where orchestration overhead dominates serial execution time
+  - Geographically distributed environments without shared filesystem cause worker
+    failures on data access
+  - Analyses requiring global state across items (e.g., all-vs-all alignment) violate
+    the per-item independence invariant and cannot be correctly chunked
+  - Pathway-association thresholds (e.g., >80% coverage) produce false negatives for
+    poorly annotated or novel item categories
+  - Extremely small item sets where orchestration overhead dominates serial execution
+    time
 sources:
 - id: PMC-3998142
   title: 'InterProScan 5: genome-scale protein function classification'
@@ -182,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

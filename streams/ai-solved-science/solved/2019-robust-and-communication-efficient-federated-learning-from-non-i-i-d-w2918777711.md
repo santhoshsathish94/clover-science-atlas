@@ -12,133 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9a38b3b2b45de9ec5f99fdcf8a56f90e2846123ecb73199b08bad6d7723719e3
-one_sentence_insight: Combining top-k sparsification, ternary quantization, and residual accumulation
-  compresses federated learning updates in both directions while preserving convergence on non-i.i.d.
-  data.
-the_trick: Select only the k largest-magnitude entries from each weight update, quantize them to ternary
-  values {-1, 0, +1}, and accumulate the residual (the difference between the true update and its compressed
-  version) locally so no information is permanently lost. Apply the same compression to the server's aggregated
-  update before broadcasting, solving the bidirectional bottleneck, and use Golomb encoding on sparse
+one_sentence_insight: Combining top-k sparsification, ternary quantization, and residual
+  accumulation compresses federated learning updates in both directions while preserving
+  convergence on non-i.i.d. data.
+the_trick: Select only the k largest-magnitude entries from each weight update, quantize
+  them to ternary values {-1, 0, +1}, and accumulate the residual (the difference
+  between the true update and its compressed version) locally so no information is
+  permanently lost. Apply the same compression to the server's aggregated update before
+  broadcasting, solving the bidirectional bottleneck, and use Golomb encoding on sparse
   positions and values to further shrink the bit footprint.
-counterfactual: Without STC, existing compression methods either compress only upstream traffic (leaving
-  downstream bandwidth as a bottleneck) or achieve good compression only under i.i.d. data assumptions,
-  causing degraded or divergent convergence when client data is non-i.i.d.
+counterfactual: Without STC, existing compression methods either compress only upstream
+  traffic (leaving downstream bandwidth as a bottleneck) or achieve good compression
+  only under i.i.d. data assumptions, causing degraded or divergent convergence when
+  client data is non-i.i.d.
 enabling_conditions:
-- The top-k sparsification operator is proven to be a k-contraction with factor k̃ ≤ √(k/d), guaranteeing
-  convergence at the same O(G²/μT) rate as vanilla SGD for L-smooth, μ-strongly convex objectives.
-- Residual accumulation ensures that quantization error from ternary compression is not discarded but
-  carried forward and eventually applied, preventing systematic bias.
-- Downstream compression is applied to the aggregated server update using the same STC operator, making
-  both client-to-server and server-to-client communication compressed.
-- Optimal Golomb encoding of sparse index positions and ternary values reduces the raw bit cost beyond
-  what sparsification alone achieves.
+- The top-k sparsification operator is proven to be a k-contraction with factor k̃
+  ≤ √(k/d), guaranteeing convergence at the same O(G²/μT) rate as vanilla SGD for
+  L-smooth, μ-strongly convex objectives.
+- Residual accumulation ensures that quantization error from ternary compression is
+  not discarded but carried forward and eventually applied, preventing systematic
+  bias.
+- Downstream compression is applied to the aggregated server update using the same
+  STC operator, making both client-to-server and server-to-client communication compressed.
+- Optimal Golomb encoding of sparse index positions and ternary values reduces the
+  raw bit cost beyond what sparsification alone achieves.
 problem_structure:
-  objects: High-dimensional weight-update vectors ΔWᵢ ∈ ℝᵈ from N distributed clients, each holding a
-    local data distribution that may differ from others (non-i.i.d.). The server aggregates compressed
-    updates and broadcasts a compressed model back.
-  unknown: A compressed representation of each client's weight update that (a) uses minimal communication
-    bits, (b) preserves convergence guarantees, and (c) works in both upstream and downstream directions.
-  constraints: Client data is non-i.i.d. (e.g., each client holds only 1–2 of 10 classes). Communication
-    bandwidth is severely limited in both directions. Compression ratio must exceed ×32. Partial client
-    participation is allowed but complicates residual dynamics.
-  objective: Minimize total communicated bits to reach a target model accuracy, subject to maintaining
-    convergence rate O(G²/μT) for strongly convex objectives — matching uncompressed SGD.
-  regime: Federated learning with many clients (e.g., 100), low participation fraction (e.g., 10%), high-dimensional
-    models (e.g., VGG11*), and non-i.i.d. client data distributions.
-  invariants: 'The residual accumulator Aᵢ(t) = Aᵢ(t-1) + ΔWᵢ(t) - STC(ΔWᵢ(t)) conserves total information:
-    the sum of compressed updates and accumulated residuals always equals the sum of true updates. The
-    contraction factor k̃ ∈ (0, 1] is bounded by √(k/d).'
+  objects: High-dimensional weight-update vectors ΔWᵢ ∈ ℝᵈ from N distributed clients,
+    each holding a local data distribution that may differ from others (non-i.i.d.).
+    The server aggregates compressed updates and broadcasts a compressed model back.
+  unknown: A compressed representation of each client's weight update that (a) uses
+    minimal communication bits, (b) preserves convergence guarantees, and (c) works
+    in both upstream and downstream directions.
+  constraints: Client data is non-i.i.d. (e.g., each client holds only 1–2 of 10 classes).
+    Communication bandwidth is severely limited in both directions. Compression ratio
+    must exceed ×32. Partial client participation is allowed but complicates residual
+    dynamics.
+  objective: Minimize total communicated bits to reach a target model accuracy, subject
+    to maintaining convergence rate O(G²/μT) for strongly convex objectives — matching
+    uncompressed SGD.
+  regime: Federated learning with many clients (e.g., 100), low participation fraction
+    (e.g., 10%), high-dimensional models (e.g., VGG11*), and non-i.i.d. client data
+    distributions.
+  invariants: 'The residual accumulator Aᵢ(t) = Aᵢ(t-1) + ΔWᵢ(t) - STC(ΔWᵢ(t)) conserves
+    total information: the sum of compressed updates and accumulated residuals always
+    equals the sum of true updates. The contraction factor k̃ ∈ (0, 1] is bounded
+    by √(k/d).'
 failed_attempts:
-- approach: Sparsification methods from distributed data-center training (e.g., random sparsification,
-    threshold sparsification)
+- approach: Sparsification methods from distributed data-center training (e.g., random
+    sparsification, threshold sparsification)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods were designed for parallel training in data centers and their convergence
-    properties in federated learning environments had not been investigated; they primarily compress upstream
-    communication because sparsity patterns differ across clients, and if the number of participating
-    clients exceeds the inverse sparsity rate, the downstream update is not compressed at all.
+  why_it_failed: These methods were designed for parallel training in data centers
+    and their convergence properties in federated learning environments had not been
+    investigated; they primarily compress upstream communication because sparsity
+    patterns differ across clients, and if the number of participating clients exceeds
+    the inverse sparsity rate, the downstream update is not compressed at all.
   span: s:004
-- approach: Dense quantization methods such as signSGD (quantizing every gradient to its binary sign)
+- approach: Dense quantization methods such as signSGD (quantizing every gradient
+    to its binary sign)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: signSGD reduces bit size by a factor of ×32 but has theoretical convergence guarantees
-    only on i.i.d. data; when tested on non-i.i.d. data where each client holds examples from only one
-    or two classes, convergence degrades significantly.
+  why_it_failed: signSGD reduces bit size by a factor of ×32 but has theoretical convergence
+    guarantees only on i.i.d. data; when tested on non-i.i.d. data where each client
+    holds examples from only one or two classes, convergence degrades significantly.
   span: s:004
-- approach: Existing compression methods that compress only upstream (client-to-server) communication
+- approach: Existing compression methods that compress only upstream (client-to-server)
+    communication
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods leave downstream (server-to-client) communication uncompressed, so the
-    downlink bandwidth remains a bottleneck; no existing method simultaneously supports both-direction
-    compression and proper operation under non-i.i.d. data.
+  why_it_failed: These methods leave downstream (server-to-client) communication uncompressed,
+    so the downlink bandwidth remains a bottleneck; no existing method simultaneously
+    supports both-direction compression and proper operation under non-i.i.d. data.
   span: s:006
 operator_interface:
   requires:
   - A d-dimensional weight-update vector or gradient signal per participating agent
-  - A strongly convex (or at least smooth) objective with known smoothness constant L and strong convexity
-    μ
+  - A strongly convex (or at least smooth) objective with known smoothness constant
+    L and strong convexity μ
   - A sparsity budget k < d chosen a priori
   - A local residual accumulator per agent to track quantization error
   produces:
-  - A compressed ternary sparse update with at most k nonzero entries in {-1, 0, +1} per agent
+  - A compressed ternary sparse update with at most k nonzero entries in {-1, 0, +1}
+    per agent
   - A k-contraction guarantee with factor k̃ ≤ √(k/d) ensuring O(G²/μT) convergence
   - Bidirectional compression (both upstream and downstream) at >×32 bit reduction
   conflicts_with:
   - Very low participation rates where residual accumulation dynamics degrade convergence
-  - Objectives that are non-smooth or non-strongly-convex where contraction guarantee does not hold
-  - Regimes where downstream bandwidth is the sole bottleneck and partial participation causes linear
-    update-size growth
+  - Objectives that are non-smooth or non-strongly-convex where contraction guarantee
+    does not hold
+  - Regimes where downstream bandwidth is the sole bottleneck and partial participation
+    causes linear update-size growth
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Project a high-dimensional update vector onto a sparse ternary subspace via top-k magnitude
-    selection and sign quantization, while accumulating the residual error locally to recover full-rank
-    information over time.
+  abstract_form: 'Project a high-dimensional update vector onto a sparse ternary subspace
+    via top-k magnitude selection and sign quantization, while accumulating the residual
+    error locally to recover full-rank information over time.
 
     '
-  before_state: 'A dense d-dimensional weight-update vector ΔW computed by each agent, where communication
-    bandwidth is limited in both directions and agent data distributions are heterogeneous (non-i.i.d.).
+  before_state: 'A dense d-dimensional weight-update vector ΔW computed by each agent,
+    where communication bandwidth is limited in both directions and agent data distributions
+    are heterogeneous (non-i.i.d.).
 
     '
-  obstacle: 'Existing compression methods either compress only one communication direction or fail to
-    converge under heterogeneous data distributions; no single method simultaneously achieves bidirectional
-    compression, robustness to distributional heterogeneity, and >×32 bit reduction.
+  obstacle: 'Existing compression methods either compress only one communication direction
+    or fail to converge under heterogeneous data distributions; no single method simultaneously
+    achieves bidirectional compression, robustness to distributional heterogeneity,
+    and >×32 bit reduction.
 
     '
-  transformation: '(1) Select the k entries of ΔW with largest absolute values (top-k sparsification).
-    (2) Quantize each selected entry to its sign in {-1, 0, +1} (ternary quantization). (3) Accumulate
-    the difference between the true update and its compressed version in a local residual accumulator,
-    so that unselected or misquantized components are recovered in subsequent rounds. Apply the same procedure
-    to the aggregated server update for downstream compression.
+  transformation: '(1) Select the k entries of ΔW with largest absolute values (top-k
+    sparsification). (2) Quantize each selected entry to its sign in {-1, 0, +1} (ternary
+    quantization). (3) Accumulate the difference between the true update and its compressed
+    version in a local residual accumulator, so that unselected or misquantized components
+    are recovered in subsequent rounds. Apply the same procedure to the aggregated
+    server update for downstream compression.
 
     '
-  invariant_exploited: 'The top-k projection is a k-contraction operator: ||top_k(x)||₂ / ||x||₂ ≤ √(k/d),
-    which preserves a sufficient fraction of the update energy to guarantee convergence at the same O(G²/μT)
-    rate as uncompressed SGD on L-smooth, μ-strongly convex objectives.
+  invariant_exploited: 'The top-k projection is a k-contraction operator: ||top_k(x)||₂
+    / ||x||₂ ≤ √(k/d), which preserves a sufficient fraction of the update energy
+    to guarantee convergence at the same O(G²/μT) rate as uncompressed SGD on L-smooth,
+    μ-strongly convex objectives.
 
     '
-  cost_paid: 'Information loss from discarding (d−k) entries and quantizing k entries to ternary values;
-    this loss is deferred rather than eliminated via residual accumulation, which introduces a lag in
-    information delivery. The contraction factor k̃ > √(k/d) for concentrated vectors, meaning the effective
-    convergence rate degrades when energy is not uniformly distributed. Partial participation causes the
-    downstream update to grow linearly with skipped rounds.
+  cost_paid: 'Information loss from discarding (d−k) entries and quantizing k entries
+    to ternary values; this loss is deferred rather than eliminated via residual accumulation,
+    which introduces a lag in information delivery. The contraction factor k̃ > √(k/d)
+    for concentrated vectors, meaning the effective convergence rate degrades when
+    energy is not uniformly distributed. Partial participation causes the downstream
+    update to grow linearly with skipped rounds.
 
     '
   preconditions:
-  - The objective must be L-smooth and μ-strongly convex for the contraction-based convergence guarantee
-    to hold
-  - The sparsity parameter k must satisfy k < d and be chosen to balance compression ratio against contraction
-    factor
+  - The objective must be L-smooth and μ-strongly convex for the contraction-based
+    convergence guarantee to hold
+  - The sparsity parameter k must satisfy k < d and be chosen to balance compression
+    ratio against contraction factor
   - Each agent must maintain a local residual accumulator across rounds
   - The communication protocol must support both upstream and downstream compression
   failure_modes:
-  - Under very low participation rates, residual accumulation dynamics degrade and convergence slows for
-    reasons distinct from the averaging bias in uncompressed methods
-  - For non-convex or non-smooth objectives, the k-contraction guarantee does not apply and convergence
-    is not assured
-  - When the weight-update energy is highly concentrated in a few entries, the contraction factor k̃ approaches
-    1 and compression provides minimal effective reduction in gradient noise
-  - Downstream update size grows linearly with the number of skipped rounds under partial participation,
-    potentially overwhelming the bandwidth advantage
+  - Under very low participation rates, residual accumulation dynamics degrade and
+    convergence slows for reasons distinct from the averaging bias in uncompressed
+    methods
+  - For non-convex or non-smooth objectives, the k-contraction guarantee does not
+    apply and convergence is not assured
+  - When the weight-update energy is highly concentrated in a few entries, the contraction
+    factor k̃ approaches 1 and compression provides minimal effective reduction in
+    gradient noise
+  - Downstream update size grows linearly with the number of skipped rounds under
+    partial participation, potentially overwhelming the bandwidth advantage
 sources:
 - id: W2918777711
   title: Robust and Communication-Efficient Federated Learning From Non-i.i.d. Data
@@ -183,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

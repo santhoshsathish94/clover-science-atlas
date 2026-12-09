@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1986717625
 kind: solved_problem
-title: Solvent Annealing of Perovskite‐Induced Crystal Growth for Photovoltaic‐Device Efficiency Enhancement
+title: Solvent Annealing of Perovskite‐Induced Crystal Growth for Photovoltaic‐Device
+  Efficiency Enhancement
 year: 2014
 streams:
 - engineering
@@ -12,140 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 42d01b2495b0a2e513fdcc571633268138211b9488c17bcab5adb173822760bf
-one_sentence_insight: Exposing perovskite films to DMF vapor during thermal annealing lets grain size
-  scale linearly with film thickness, eliminating grain-boundary recombination and boosting efficiency
-  above 14.5% across 250–1,015 nm.
-the_trick: Introducing DMF vapor into the 100 °C annealing environment slows crystallization kinetics,
-  allowing crystal domains to dissolve and reprecipitate rather than freeze in place, which permits sustained
-  grain coarsening proportional to film thickness. This means a 1,015 nm film grows grains ≥1,015 nm wide,
-  so photogenerated charges traverse the entire film thickness without crossing a single grain boundary.
-counterfactual: Without solvent annealing, thermal-annealed grain size saturates at roughly 260 nm regardless
-  of film thickness, so a 1,015 nm film would contain about four grain boundaries along the charge-transport
-  path, each acting as a recombination center that severely limits photocurrent and fill factor.
+one_sentence_insight: Exposing perovskite films to DMF vapor during thermal annealing
+  lets grain size scale linearly with film thickness, eliminating grain-boundary recombination
+  and boosting efficiency above 14.5% across 250–1,015 nm.
+the_trick: Introducing DMF vapor into the 100 °C annealing environment slows crystallization
+  kinetics, allowing crystal domains to dissolve and reprecipitate rather than freeze
+  in place, which permits sustained grain coarsening proportional to film thickness.
+  This means a 1,015 nm film grows grains ≥1,015 nm wide, so photogenerated charges
+  traverse the entire film thickness without crossing a single grain boundary.
+counterfactual: Without solvent annealing, thermal-annealed grain size saturates at
+  roughly 260 nm regardless of film thickness, so a 1,015 nm film would contain about
+  four grain boundaries along the charge-transport path, each acting as a recombination
+  center that severely limits photocurrent and fill factor.
 enabling_conditions:
-- DMF (or DMSO) vapor must have sufficient solubility for both MAI and PbI₂ precursors to dissolve and
-  reprecipitate crystal domains during annealing.
-- Annealing temperature must remain at 100 °C; higher temperatures decompose the perovskite phase rather
-  than improving crystallinity.
-- The double-layer precursor stack (PbI₂ on PEDOT:PSS/ITO, then MAI in 2-propanol) must interdiffuse properly
-  before vapor exposure to form a uniform MAPbI₃ film.
+- DMF (or DMSO) vapor must have sufficient solubility for both MAI and PbI₂ precursors
+  to dissolve and reprecipitate crystal domains during annealing.
+- Annealing temperature must remain at 100 °C; higher temperatures decompose the perovskite
+  phase rather than improving crystallinity.
+- The double-layer precursor stack (PbI₂ on PEDOT:PSS/ITO, then MAI in 2-propanol)
+  must interdiffuse properly before vapor exposure to form a uniform MAPbI₃ film.
 problem_structure:
-  objects: Polycrystalline thin films of hybrid perovskite (CH₃NH₃PbX₃) deposited on PEDOT:PSS/ITO substrates,
-    characterized by grain size, film thickness, trap density of states, carrier mobility, and carrier
-    diffusion length.
-  unknown: The maximum film thickness at which grain size equals or exceeds film thickness (eliminating
-    grain-boundary recombination), and the resulting device efficiency as a function of thickness.
-  constraints: Grain size must scale with film thickness (G ≥ d) to achieve zero grain boundaries along
-    the out-of-plane transport direction; annealing temperature is capped at 100 °C to avoid perovskite
-    decomposition; crystallization kinetics must be slowed sufficiently to permit sustained coarsening.
-  objective: Maximize power conversion efficiency across a wide thickness range (250–1,015 nm) by minimizing
-    grain-boundary trap density through grain-size-to-thickness scaling.
-  regime: Thin-film polycrystalline semiconductor regime with film thicknesses from 160 nm to 1,015 nm,
-    where grain-boundary density dominates recombination losses and carrier diffusion length (~886 nm)
-    is comparable to film thickness.
-  invariants: Crystal phase (MAPbI₃ perovskite structure) and crystal orientation are preserved during
-    solvent annealing; the intrinsic bandgap and absorption spectrum of the perovskite remain unchanged—only
-    grain morphology and trap density are modified.
+  objects: Polycrystalline thin films of hybrid perovskite (CH₃NH₃PbX₃) deposited
+    on PEDOT:PSS/ITO substrates, characterized by grain size, film thickness, trap
+    density of states, carrier mobility, and carrier diffusion length.
+  unknown: The maximum film thickness at which grain size equals or exceeds film thickness
+    (eliminating grain-boundary recombination), and the resulting device efficiency
+    as a function of thickness.
+  constraints: Grain size must scale with film thickness (G ≥ d) to achieve zero grain
+    boundaries along the out-of-plane transport direction; annealing temperature is
+    capped at 100 °C to avoid perovskite decomposition; crystallization kinetics must
+    be slowed sufficiently to permit sustained coarsening.
+  objective: Maximize power conversion efficiency across a wide thickness range (250–1,015
+    nm) by minimizing grain-boundary trap density through grain-size-to-thickness
+    scaling.
+  regime: Thin-film polycrystalline semiconductor regime with film thicknesses from
+    160 nm to 1,015 nm, where grain-boundary density dominates recombination losses
+    and carrier diffusion length (~886 nm) is comparable to film thickness.
+  invariants: Crystal phase (MAPbI₃ perovskite structure) and crystal orientation
+    are preserved during solvent annealing; the intrinsic bandgap and absorption spectrum
+    of the perovskite remain unchanged—only grain morphology and trap density are
+    modified.
 failed_attempts:
 - approach: Thermal annealing alone at 100 °C
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Grain size in thermal-annealed films saturated at approximately 260 nm regardless of
-    whether the film was 250 nm or 1,015 nm thick, meaning any film thicker than 260 nm inevitably contained
-    multiple grain boundaries along the vertical charge-transport direction, capping charge collection
-    efficiency.
+  why_it_failed: Grain size in thermal-annealed films saturated at approximately 260
+    nm regardless of whether the film was 250 nm or 1,015 nm thick, meaning any film
+    thicker than 260 nm inevitably contained multiple grain boundaries along the vertical
+    charge-transport direction, capping charge collection efficiency.
   span: s:005
 - approach: High-temperature or prolonged thermal annealing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Increasing temperature or extending annealing duration beyond standard conditions actually
-    decomposed the perovskite films, degrading device efficiency rather than improving crystallinity—a
-    hard ceiling with no smooth path to larger grains.
+  why_it_failed: Increasing temperature or extending annealing duration beyond standard
+    conditions actually decomposed the perovskite films, degrading device efficiency
+    rather than improving crystallinity—a hard ceiling with no smooth path to larger
+    grains.
   span: s:003
 - approach: Spin-coating alone without any post-deposition annealing
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Rapid solvent evaporation during spin-coating locked in small grains with an average
-    size of only 125 nm, producing polycrystalline films with poor crystallinity and high grain-boundary
-    density that severely limited photocurrent and fill factor.
+  why_it_failed: Rapid solvent evaporation during spin-coating locked in small grains
+    with an average size of only 125 nm, producing polycrystalline films with poor
+    crystallinity and high grain-boundary density that severely limited photocurrent
+    and fill factor.
   span: s:005
 operator_interface:
   requires:
-  - A polycrystalline film whose grain size saturates below the system thickness under the baseline processing
-    route
-  - A vapor-phase agent with sufficient solubility for the film's constituent precursors or product phases
-  - A thermal annealing step whose temperature alone cannot sustain grain coarsening proportional to film
-    thickness
+  - A polycrystalline film whose grain size saturates below the system thickness under
+    the baseline processing route
+  - A vapor-phase agent with sufficient solubility for the film's constituent precursors
+    or product phases
+  - A thermal annealing step whose temperature alone cannot sustain grain coarsening
+    proportional to film thickness
   produces:
-  - A polycrystalline film in which average grain size scales linearly with system thickness, yielding
-    zero grain boundaries along the transport direction when grain size >= thickness
-  - A reduced trap density of states proportional to the inverse of the grain-size ratio (area scaling)
+  - A polycrystalline film in which average grain size scales linearly with system
+    thickness, yielding zero grain boundaries along the transport direction when grain
+    size >= thickness
+  - A reduced trap density of states proportional to the inverse of the grain-size
+    ratio (area scaling)
   conflicts_with:
-  - System thickness far exceeding the maximum grain size achievable within the solvent-annealing duration
-    or vapor concentration window
-  - Film compositions whose decomposition temperature is below the annealing temperature, causing thermal
-    degradation before grain coarsening completes
+  - System thickness far exceeding the maximum grain size achievable within the solvent-annealing
+    duration or vapor concentration window
+  - Film compositions whose decomposition temperature is below the annealing temperature,
+    causing thermal degradation before grain coarsening completes
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Introduce a slow-dissolution medium into the processing environment of a polycrystalline
-    system so that the characteristic domain size scales linearly with system extent rather than saturating
-    at a fixed value, thereby reducing the number of internal interfaces (defect boundaries) along the
-    transport path to zero when domain size >= system extent.
+  abstract_form: 'Introduce a slow-dissolution medium into the processing environment
+    of a polycrystalline system so that the characteristic domain size scales linearly
+    with system extent rather than saturating at a fixed value, thereby reducing the
+    number of internal interfaces (defect boundaries) along the transport path to
+    zero when domain size >= system extent.
 
     '
-  before_state: 'A polycrystalline film of thickness d processed by a fast-quench route (e.g., rapid solvent
-    evaporation plus thermal annealing) in which the average grain size G saturates at a constant G_max
-    << d, so the film contains floor(d / G_max) >= 1 internal grain boundaries along the out-of-plane
-    transport direction, each acting as a recombination or scattering center.
+  before_state: 'A polycrystalline film of thickness d processed by a fast-quench
+    route (e.g., rapid solvent evaporation plus thermal annealing) in which the average
+    grain size G saturates at a constant G_max << d, so the film contains floor(d
+    / G_max) >= 1 internal grain boundaries along the out-of-plane transport direction,
+    each acting as a recombination or scattering center.
 
     '
-  obstacle: 'The baseline processing kinetics are too fast: crystallization completes before domains can
-    coarsen proportionally to film thickness, capping grain size at a fixed value regardless of how thick
-    the film is. This creates a hard floor on the number of internal defect boundaries, which cannot be
-    reduced by extending the baseline processing time (which instead triggers decomposition).
+  obstacle: 'The baseline processing kinetics are too fast: crystallization completes
+    before domains can coarsen proportionally to film thickness, capping grain size
+    at a fixed value regardless of how thick the film is. This creates a hard floor
+    on the number of internal defect boundaries, which cannot be reduced by extending
+    the baseline processing time (which instead triggers decomposition).
 
     '
-  transformation: 'Expose the film to a vapor-phase agent that partially dissolves and reprecipitates
-    the crystalline domains during annealing, effectively slowing the crystallization kinetics. This shifts
-    the growth regime from kinetically-limited (fixed grain size) to thermodynamically-limited (grain
-    size proportional to available material volume, hence to film thickness), so that G scales linearly
-    with d and eventually satisfies G >= d, eliminating all internal grain boundaries along the transport
-    direction.
+  transformation: 'Expose the film to a vapor-phase agent that partially dissolves
+    and reprecipitates the crystalline domains during annealing, effectively slowing
+    the crystallization kinetics. This shifts the growth regime from kinetically-limited
+    (fixed grain size) to thermodynamically-limited (grain size proportional to available
+    material volume, hence to film thickness), so that G scales linearly with d and
+    eventually satisfies G >= d, eliminating all internal grain boundaries along the
+    transport direction.
 
     '
-  invariant_exploited: 'The number of grain boundaries crossed by a carrier along the transport direction
-    is floor(d / G). When G >= d this count is identically zero, so the recombination rate from grain-boundary
-    traps drops by a factor proportional to (G_SA / G_TA)^2 (area scaling of total boundary area). The
-    transformation exploits the geometric identity that a single domain spanning the full system extent
-    presents zero internal interfaces.
+  invariant_exploited: 'The number of grain boundaries crossed by a carrier along
+    the transport direction is floor(d / G). When G >= d this count is identically
+    zero, so the recombination rate from grain-boundary traps drops by a factor proportional
+    to (G_SA / G_TA)^2 (area scaling of total boundary area). The transformation exploits
+    the geometric identity that a single domain spanning the full system extent presents
+    zero internal interfaces.
 
     '
-  cost_paid: 'Additional processing time (one hour of solvent annealing vs. thermal annealing alone),
-    introduction of a chemical vapor that must be carefully controlled to avoid decomposition, and the
-    requirement that the vapor agent has sufficient solubility for the film constituents. For system thicknesses
-    beyond ~1 µm the required vapor exposure or annealing duration may need further optimization, and
+  cost_paid: 'Additional processing time (one hour of solvent annealing vs. thermal
+    annealing alone), introduction of a chemical vapor that must be carefully controlled
+    to avoid decomposition, and the requirement that the vapor agent has sufficient
+    solubility for the film constituents. For system thicknesses beyond ~1 µm the
+    required vapor exposure or annealing duration may need further optimization, and
     optical losses (e.g., reflection) remain unaddressed by this operator alone.
 
     '
   preconditions:
-  - The film must be composed of a material whose crystalline phase is partially soluble in the chosen
-    vapor agent without chemical decomposition at the annealing temperature
-  - The baseline grain-size saturation value G_max must be strictly less than the target film thickness
-    d, so that the obstacle (multiple grain boundaries) is actually present before the transformation
-  - The annealing temperature must be below the decomposition threshold of the crystalline phase
+  - The film must be composed of a material whose crystalline phase is partially soluble
+    in the chosen vapor agent without chemical decomposition at the annealing temperature
+  - The baseline grain-size saturation value G_max must be strictly less than the
+    target film thickness d, so that the obstacle (multiple grain boundaries) is actually
+    present before the transformation
+  - The annealing temperature must be below the decomposition threshold of the crystalline
+    phase
   failure_modes:
   - If the vapor agent has insufficient solubility for the film constituents, no dissolution-reprecipitation
     occurs and grain size remains at the thermal-annealing saturation value
-  - If the annealing temperature exceeds the decomposition threshold, the crystalline phase degrades before
-    grain coarsening completes, destroying the film
-  - For very large system thicknesses (>> 1 µm), the solvent-annealing duration or vapor concentration
-    may be insufficient to sustain linear grain-size scaling, causing grain size to saturate below the
-    film thickness and reintroducing grain-boundary recombination
-  - If the vapor penetrates non-uniformly (e.g., due to geometry or edge effects), grain-size scaling
-    becomes spatially non-uniform, leaving residual grain boundaries in poorly penetrated regions
+  - If the annealing temperature exceeds the decomposition threshold, the crystalline
+    phase degrades before grain coarsening completes, destroying the film
+  - For very large system thicknesses (>> 1 µm), the solvent-annealing duration or
+    vapor concentration may be insufficient to sustain linear grain-size scaling,
+    causing grain size to saturate below the film thickness and reintroducing grain-boundary
+    recombination
+  - If the vapor penetrates non-uniformly (e.g., due to geometry or edge effects),
+    grain-size scaling becomes spatially non-uniform, leaving residual grain boundaries
+    in poorly penetrated regions
 sources:
 - id: W1986717625
-  title: Solvent Annealing of Perovskite‐Induced Crystal Growth for Photovoltaic‐Device Efficiency Enhancement
+  title: Solvent Annealing of Perovskite‐Induced Crystal Growth for Photovoltaic‐Device
+    Efficiency Enhancement
   url: https://doi.org/10.1002/adma.201401685
 solves:
 - P-solvent-annealing-of-perovskite-induced-crystal-growth-f
@@ -187,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

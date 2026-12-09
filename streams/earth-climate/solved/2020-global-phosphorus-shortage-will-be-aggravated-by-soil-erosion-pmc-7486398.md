@@ -12,132 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c2a6313b4315cc84159981fdb523300a161f3a161378dfcda778dc1a6f98ae2c
-one_sentence_insight: Global croplands lose 6.3 Tg phosphorus per year to water erosion, and without fertilizer
-  soils would deplete catastrophically.
-the_trick: Couple two newly available spatial datasets—RUSLE-based global soil erosion rates (GloSEM)
-  and spatially resolved Hedley soil P fraction maps (Ringeval/Yang)—by multiplying erosion rate, bulk
-  density, topsoil depth, and each P pool concentration per grid cell. Sum these erosion-driven losses
-  into full continental P balances alongside atmospheric deposition, chemical fertilizer, and organic
-  P management fluxes to produce the first spatially explicit global accounting.
-counterfactual: Without spatial coupling of erosion and soil P fraction data, prior assessments either
-  ignored erosion entirely or relied on crude single-site extrapolations, leaving the dominant physical
-  P loss pathway unquantified at global scale. The result was a wildly uninformative range of 1–19 Tg
-  yr⁻¹ with no spatial resolution to guide conservation policy.
+one_sentence_insight: Global croplands lose 6.3 Tg phosphorus per year to water erosion,
+  and without fertilizer soils would deplete catastrophically.
+the_trick: Couple two newly available spatial datasets—RUSLE-based global soil erosion
+  rates (GloSEM) and spatially resolved Hedley soil P fraction maps (Ringeval/Yang)—by
+  multiplying erosion rate, bulk density, topsoil depth, and each P pool concentration
+  per grid cell. Sum these erosion-driven losses into full continental P balances
+  alongside atmospheric deposition, chemical fertilizer, and organic P management
+  fluxes to produce the first spatially explicit global accounting.
+counterfactual: Without spatial coupling of erosion and soil P fraction data, prior
+  assessments either ignored erosion entirely or relied on crude single-site extrapolations,
+  leaving the dominant physical P loss pathway unquantified at global scale. The result
+  was a wildly uninformative range of 1–19 Tg yr⁻¹ with no spatial resolution to guide
+  conservation policy.
 enabling_conditions:
-- Availability of RUSLE-based GloSEM global cropland soil erosion dataset (Borrelli et al.) at fine spatial
-  resolution
-- Availability of global soil P fraction database partitioned into Hedley sequential extraction pools
-  (Ringeval/Yang)
-- SoilGrids bulk density data at 250 m resolution for converting soil mass loss to P mass loss
-- Continental-scale P balance framework integrating atmospheric, fertilizer, organic management, and erosion
-  fluxes
+- Availability of RUSLE-based GloSEM global cropland soil erosion dataset (Borrelli
+  et al.) at fine spatial resolution
+- Availability of global soil P fraction database partitioned into Hedley sequential
+  extraction pools (Ringeval/Yang)
+- SoilGrids bulk density data at 250 m resolution for converting soil mass loss to
+  P mass loss
+- Continental-scale P balance framework integrating atmospheric, fertilizer, organic
+  management, and erosion fluxes
 problem_structure:
-  objects: Spatially distributed soil erosion rates (Mg ha⁻¹ yr⁻¹ per grid cell), soil P fraction concentrations
-    partitioned into six Hedley pools (labile/stable organic, labile/secondary-mineral/occluded inorganic,
-    apatite), bulk density and topsoil depth fields, and continental-scale P flux terms (atmospheric deposition,
+  objects: Spatially distributed soil erosion rates (Mg ha⁻¹ yr⁻¹ per grid cell),
+    soil P fraction concentrations partitioned into six Hedley pools (labile/stable
+    organic, labile/secondary-mineral/occluded inorganic, apatite), bulk density and
+    topsoil depth fields, and continental-scale P flux terms (atmospheric deposition,
     chemical fertilizer, organic management, erosion loss).
-  unknown: Spatially explicit global and continental phosphorus loss rates driven by water erosion, and
-    the resulting P balance deficit per hectare per year with and without chemical fertilizer inputs.
-  constraints: Only sheet and rill erosion by water is modeled (RUSLE limitation); P loss per cell is
-    a deterministic product of erosion rate, bulk density, depth, and P fraction concentration; Hedley
-    fractionation defines the partition between plant-available and non-plant-available pools; sediment
-    delivery ratios (11–30%) link on-site erosion to riverine export but are highly uncertain at continental
+  unknown: Spatially explicit global and continental phosphorus loss rates driven
+    by water erosion, and the resulting P balance deficit per hectare per year with
+    and without chemical fertilizer inputs.
+  constraints: Only sheet and rill erosion by water is modeled (RUSLE limitation);
+    P loss per cell is a deterministic product of erosion rate, bulk density, depth,
+    and P fraction concentration; Hedley fractionation defines the partition between
+    plant-available and non-plant-available pools; sediment delivery ratios (11–30%)
+    link on-site erosion to riverine export but are highly uncertain at continental
     scale.
-  objective: Quantify the magnitude and spatial distribution of erosion-driven phosphorus depletion in
-    global croplands and integrate it into continental P balances to reveal how much of the apparent fertilizer-dependent
-    surplus masks underlying physical depletion.
-  regime: Global cropland scale (1.43 billion ha), long-term annual average erosion rates, continental
-    aggregation of grid-cell P balances; operates in the regime where spatial heterogeneity of erosion
-    and soil P content dominates over local measurement precision.
-  invariants: 'The additive balance identity holds: Balance = Atmospheric input + Chemical fertilizer
-    + Organic P management + Erosion loss; removing fertilizer from the balance reveals the underlying
-    depletion rate; erosion loss is always negative (unidirectional removal); total P mass is conserved
-    across the balance equation.'
+  objective: Quantify the magnitude and spatial distribution of erosion-driven phosphorus
+    depletion in global croplands and integrate it into continental P balances to
+    reveal how much of the apparent fertilizer-dependent surplus masks underlying
+    physical depletion.
+  regime: Global cropland scale (1.43 billion ha), long-term annual average erosion
+    rates, continental aggregation of grid-cell P balances; operates in the regime
+    where spatial heterogeneity of erosion and soil P content dominates over local
+    measurement precision.
+  invariants: 'The additive balance identity holds: Balance = Atmospheric input +
+    Chemical fertilizer + Organic P management + Erosion loss; removing fertilizer
+    from the balance reveals the underlying depletion rate; erosion loss is always
+    negative (unidirectional removal); total P mass is conserved across the balance
+    equation.'
 failed_attempts:
-- approach: Major global P-cycle assessments (e.g., MacDonald et al.) that considered agronomic inputs
-    and outputs but explicitly neglected soil erosion
+- approach: Major global P-cycle assessments (e.g., MacDonald et al.) that considered
+    agronomic inputs and outputs but explicitly neglected soil erosion
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These studies omitted the dominant physical loss pathway for phosphorus entirely, finding
-    29% of global cropland in P deficit and 71% in surplus—a picture that missed erosion-driven depletion
-    and could not inform where soil conservation would most effectively preserve finite P resources.
+  why_it_failed: These studies omitted the dominant physical loss pathway for phosphorus
+    entirely, finding 29% of global cropland in P deficit and 71% in surplus—a picture
+    that missed erosion-driven depletion and could not inform where soil conservation
+    would most effectively preserve finite P resources.
   span: s:007
-- approach: Studies extrapolating single-site erosion rates (Pimentel, Smil) or using FAO country-average
-    statistics to estimate global erosion-driven P loss
+- approach: Studies extrapolating single-site erosion rates (Pimentel, Smil) or using
+    FAO country-average statistics to estimate global erosion-driven P loss
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Neither single-site extrapolation nor country-level averaging provided spatially discrete
-    analysis, producing a wide and uninformative range of global P loss estimates from 1 to 19 Tg yr⁻¹
-    across different studies with methods varying from river-export back-calculation to ecosystem models
-    to simple extrapolation.
+  why_it_failed: Neither single-site extrapolation nor country-level averaging provided
+    spatially discrete analysis, producing a wide and uninformative range of global
+    P loss estimates from 1 to 19 Tg yr⁻¹ across different studies with methods varying
+    from river-export back-calculation to ecosystem models to simple extrapolation.
   span: s:007
 operator_interface:
   requires:
-  - Spatially resolved erosion rate field (Mg ha⁻¹ yr⁻¹ per grid cell) over the domain of interest
-  - Spatially resolved multi-pool concentration field (mass fraction per P fraction per grid cell)
+  - Spatially resolved erosion rate field (Mg ha⁻¹ yr⁻¹ per grid cell) over the domain
+    of interest
+  - Spatially resolved multi-pool concentration field (mass fraction per P fraction
+    per grid cell)
   - Bulk density and depth fields to convert mass-loss to volumetric loss per cell
-  - Additive balance framework with known input/output flux terms per continental unit
+  - Additive balance framework with known input/output flux terms per continental
+    unit
   produces:
   - Spatially explicit per-cell loss flux for each chemical fraction
   - Continental-scale additive balance decomposable into individual flux contributions
-  - Counterfactual balance (balance minus any single input term) revealing underlying depletion
+  - Counterfactual balance (balance minus any single input term) revealing underlying
+    depletion
   conflicts_with:
-  - Domains where only sheet-and-rill water erosion applies but gully, tillage, or channel erosion dominates
-    total loss
-  - Regions where sediment delivery ratio is uncalibrated and channel-remobilized flux exceeds on-site
-    erosion
-  - Systems where the concentration field is not spatially resolved or where fraction partitioning is
-    chemically intractable
+  - Domains where only sheet-and-rill water erosion applies but gully, tillage, or
+    channel erosion dominates total loss
+  - Regions where sediment delivery ratio is uncalibrated and channel-remobilized
+    flux exceeds on-site erosion
+  - Systems where the concentration field is not spatially resolved or where fraction
+    partitioning is chemically intractable
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a globally aggregated loss-flux problem into per-grid-cell multiplicative
-    products of a spatially resolved transport-rate field and a spatially resolved multi-pool concentration
-    field, then re-aggregate cell-level losses into continental additive balances alongside known source
-    and sink terms.
+  abstract_form: 'Decompose a globally aggregated loss-flux problem into per-grid-cell
+    multiplicative products of a spatially resolved transport-rate field and a spatially
+    resolved multi-pool concentration field, then re-aggregate cell-level losses into
+    continental additive balances alongside known source and sink terms.
 
     '
-  before_state: 'A global budget problem where the dominant physical loss pathway is either omitted or
-    estimated by crude single-site extrapolation, yielding a wide and uninformative range of total loss
-    estimates with no spatial resolution of where losses concentrate.
+  before_state: 'A global budget problem where the dominant physical loss pathway
+    is either omitted or estimated by crude single-site extrapolation, yielding a
+    wide and uninformative range of total loss estimates with no spatial resolution
+    of where losses concentrate.
 
     '
-  obstacle: 'The loss flux is the product of two spatially heterogeneous fields (transport rate × concentration),
-    but neither field was previously available at sufficient global spatial resolution to compute the
-    product cell-by-cell; prior approaches could only apply a single global average, erasing all spatial
-    structure.
+  obstacle: 'The loss flux is the product of two spatially heterogeneous fields (transport
+    rate × concentration), but neither field was previously available at sufficient
+    global spatial resolution to compute the product cell-by-cell; prior approaches
+    could only apply a single global average, erasing all spatial structure.
 
     '
-  transformation: 'For each grid cell, compute loss = transport_rate × bulk_density × depth × concentration_fraction
-    for each chemical pool; merge pools into availability classes; sum all cells within a continental
-    unit and add to known input/output fluxes to form a closed additive balance; subtract any single input
-    to obtain a counterfactual depletion balance.
+  transformation: 'For each grid cell, compute loss = transport_rate × bulk_density
+    × depth × concentration_fraction for each chemical pool; merge pools into availability
+    classes; sum all cells within a continental unit and add to known input/output
+    fluxes to form a closed additive balance; subtract any single input to obtain
+    a counterfactual depletion balance.
 
     '
-  invariant_exploited: 'Additive conservation of mass within a continental control volume: total balance
-    equals the sum of all independent flux terms (atmospheric, chemical, organic, erosional), allowing
-    any single term to be isolated or removed without breaking the identity.
+  invariant_exploited: 'Additive conservation of mass within a continental control
+    volume: total balance equals the sum of all independent flux terms (atmospheric,
+    chemical, organic, erosional), allowing any single term to be isolated or removed
+    without breaking the identity.
 
     '
-  cost_paid: 'Only sheet-and-rill water erosion is captured; tillage, gully, landslide, and channel-erosion
-    pathways are excluded, making the estimate a conservative lower bound. Sediment delivery ratios (11–30%)
-    are highly uncertain at continental scale with no integrated global model. Hedley fraction-to-plant-availability
-    mapping carries inherent empirical uncertainty.
+  cost_paid: 'Only sheet-and-rill water erosion is captured; tillage, gully, landslide,
+    and channel-erosion pathways are excluded, making the estimate a conservative
+    lower bound. Sediment delivery ratios (11–30%) are highly uncertain at continental
+    scale with no integrated global model. Hedley fraction-to-plant-availability mapping
+    carries inherent empirical uncertainty.
 
     '
   preconditions:
-  - A spatially resolved transport-rate dataset exists at grid-cell resolution over the full domain
-  - A spatially resolved multi-pool concentration dataset exists with chemically meaningful fraction partitioning
-  - Auxiliary fields (bulk density, depth) are available to convert mass-loss to volumetric loss
-  - Continental-scale input/output flux terms (deposition, fertilizer, organic management) are independently
-    quantified
+  - A spatially resolved transport-rate dataset exists at grid-cell resolution over
+    the full domain
+  - A spatially resolved multi-pool concentration dataset exists with chemically meaningful
+    fraction partitioning
+  - Auxiliary fields (bulk density, depth) are available to convert mass-loss to volumetric
+    loss
+  - Continental-scale input/output flux terms (deposition, fertilizer, organic management)
+    are independently quantified
   failure_modes:
-  - If the transport-rate model excludes dominant erosion mechanisms (gully, tillage), total loss is systematically
-    underestimated
-  - If concentration data is unavailable or spatially uniform, the multiplicative coupling collapses to
-    a scalar product and spatial resolution is lost
-  - If sediment delivery ratios are uncalibrated, the link from on-site loss to riverine export is unreliable
-  - If the additive balance framework is violated (e.g., non-conservative chemical transformations during
-    transport), the continental sum does not close
+  - If the transport-rate model excludes dominant erosion mechanisms (gully, tillage),
+    total loss is systematically underestimated
+  - If concentration data is unavailable or spatially uniform, the multiplicative
+    coupling collapses to a scalar product and spatial resolution is lost
+  - If sediment delivery ratios are uncalibrated, the link from on-site loss to riverine
+    export is unreliable
+  - If the additive balance framework is violated (e.g., non-conservative chemical
+    transformations during transport), the continental sum does not close
 sources:
 - id: PMC-7486398
   title: Global phosphorus shortage will be aggravated by soil erosion
@@ -185,6 +207,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,120 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9250a4982eb7ac38ba6343c313990778de439dbfffa8bfacf0789d1ff2683381
-one_sentence_insight: The number, shape, and position of graphene's 2D Raman peak encodes its electronic
-  band structure, enabling unambiguous non-destructive layer counting.
-the_trick: The 2D Raman peak arises from a Double Resonance process whose phonon wave-vector is locked
-  to the electronic band structure rather than to phonon branch splitting. When graphene goes from one
-  layer to two, interlayer coupling splits the π and π* bands into four sub-bands, creating four distinct
-  DR-allowed phonon momenta and thus splitting the single 2D peak into four components—a fingerprint directly
-  readable from the spectrum.
-counterfactual: Without recognizing that the 2D peak splitting is driven by electronic band splitting
-  rather than phonon branch splitting, one would misattribute the four-component bilayer 2D peak to a
-  lattice-dynamical effect and fail to build a layer-counting protocol. DFT phonon calculations confirm
-  branch splitting is under 1.5 cm⁻¹, far too small to explain the observed pattern.
+one_sentence_insight: The number, shape, and position of graphene's 2D Raman peak
+  encodes its electronic band structure, enabling unambiguous non-destructive layer
+  counting.
+the_trick: The 2D Raman peak arises from a Double Resonance process whose phonon wave-vector
+  is locked to the electronic band structure rather than to phonon branch splitting.
+  When graphene goes from one layer to two, interlayer coupling splits the π and π*
+  bands into four sub-bands, creating four distinct DR-allowed phonon momenta and
+  thus splitting the single 2D peak into four components—a fingerprint directly readable
+  from the spectrum.
+counterfactual: Without recognizing that the 2D peak splitting is driven by electronic
+  band splitting rather than phonon branch splitting, one would misattribute the four-component
+  bilayer 2D peak to a lattice-dynamical effect and fail to build a layer-counting
+  protocol. DFT phonon calculations confirm branch splitting is under 1.5 cm⁻¹, far
+  too small to explain the observed pattern.
 enabling_conditions:
-- AB-stacked bilayer graphene confirmed by TEM electron diffraction (A-A stacking would yield different
-  band splitting)
-- Double Resonance Raman mechanism with excitation-energy-dependent 2D peak position linking phonon momenta
-  to electronic bands
+- AB-stacked bilayer graphene confirmed by TEM electron diffraction (A-A stacking
+  would yield different band splitting)
+- Double Resonance Raman mechanism with excitation-energy-dependent 2D peak position
+  linking phonon momenta to electronic bands
 - Low defect density verified by absence of D peak in sample centres
-- Linear phonon dispersion slope near K (dw/dq ≈ 645 cm⁻¹ Å) connecting DR-selected q-vectors to measurable
-  peak positions
-- DFT computation of electronic band structure for monolayer and bilayer providing the four sub-band splittings
+- Linear phonon dispersion slope near K (dw/dq ≈ 645 cm⁻¹ Å) connecting DR-selected
+  q-vectors to measurable peak positions
+- DFT computation of electronic band structure for monolayer and bilayer providing
+  the four sub-band splittings
 problem_structure:
-  objects: Raman spectra (2D peak lineshape, position, component count), electronic band structure (π
-    and π* sub-bands), phonon dispersion near K-point, DR-selected phonon wave-vectors, layer count (1,
-    2, 3, …).
-  unknown: The mapping from 2D Raman peak component structure (number, relative positions, and intensities)
-    to the number of graphene layers and their stacking configuration.
-  constraints: AB stacking confirmed by electron diffraction; phonon branch splitting is negligible (<1.5
-    cm⁻¹) compared to observed 2D splitting; DR condition ties phonon q-vector to electronic band topology;
-    linear phonon dispersion approximation holds near K.
-  objective: Establish a non-destructive, high-throughput optical fingerprint—specifically the 2D peak
-    component count and lineshape—that uniquely identifies layer count from 1 to few layers.
-  regime: Few-layer graphene (1–4 layers) on SiO₂ or suspended substrates, room temperature, visible-range
-    Raman excitation (514 nm, 633 nm), low-defect single-crystal domains.
-  invariants: The G peak position (~1580 cm⁻¹) is layer-independent; the 2D peak is always second-order
-    (2-phonon) and dispersion-dependent; monolayer always yields a single 2D component regardless of substrate;
-    AB stacking topology is preserved in mechanically exfoliated bilayer regions.
+  objects: Raman spectra (2D peak lineshape, position, component count), electronic
+    band structure (π and π* sub-bands), phonon dispersion near K-point, DR-selected
+    phonon wave-vectors, layer count (1, 2, 3, …).
+  unknown: The mapping from 2D Raman peak component structure (number, relative positions,
+    and intensities) to the number of graphene layers and their stacking configuration.
+  constraints: AB stacking confirmed by electron diffraction; phonon branch splitting
+    is negligible (<1.5 cm⁻¹) compared to observed 2D splitting; DR condition ties
+    phonon q-vector to electronic band topology; linear phonon dispersion approximation
+    holds near K.
+  objective: Establish a non-destructive, high-throughput optical fingerprint—specifically
+    the 2D peak component count and lineshape—that uniquely identifies layer count
+    from 1 to few layers.
+  regime: Few-layer graphene (1–4 layers) on SiO₂ or suspended substrates, room temperature,
+    visible-range Raman excitation (514 nm, 633 nm), low-defect single-crystal domains.
+  invariants: The G peak position (~1580 cm⁻¹) is layer-independent; the 2D peak is
+    always second-order (2-phonon) and dispersion-dependent; monolayer always yields
+    a single 2D component regardless of substrate; AB stacking topology is preserved
+    in mechanically exfoliated bilayer regions.
 failed_attempts:
 - approach: Phonon-only models of 2D peak double structure in graphite
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior authors attempting to explain the double structure of the 2D peak in graphite consistently
-    neglected the evolution of electronic bands with layer number, treating the splitting as a phonon
-    branch effect. DFT calculations later showed phonon branch splitting is under 1.5 cm⁻¹—far too small
-    to account for the observed four-component bilayer 2D peak—proving the confound was electronic, not
-    vibrational.
+  why_it_failed: Prior authors attempting to explain the double structure of the 2D
+    peak in graphite consistently neglected the evolution of electronic bands with
+    layer number, treating the splitting as a phonon branch effect. DFT calculations
+    later showed phonon branch splitting is under 1.5 cm⁻¹—far too small to account
+    for the observed four-component bilayer 2D peak—proving the confound was electronic,
+    not vibrational.
   span: s:010
 operator_interface:
   requires:
-  - A sample whose discrete structural layers produce distinct electronic band structures (interlayer
-    coupling splits degenerate bands)
-  - A resonant or double-resonant spectroscopic probe whose selection rules are sensitive to electronic
-    band topology, not merely to phonon eigenspectra
-  - A known or controlled stacking configuration (e.g., AB vs. AA) that determines the band-splitting
-    pattern
+  - A sample whose discrete structural layers produce distinct electronic band structures
+    (interlayer coupling splits degenerate bands)
+  - A resonant or double-resonant spectroscopic probe whose selection rules are sensitive
+    to electronic band topology, not merely to phonon eigenspectra
+  - A known or controlled stacking configuration (e.g., AB vs. AA) that determines
+    the band-splitting pattern
   produces:
-  - A discrete spectral fingerprint (number, relative positions, and asymmetry of sub-peaks) that uniquely
-    encodes layer count
-  - A non-destructive, high-throughput identification protocol replacing slower or destructive structural
-    probes
+  - A discrete spectral fingerprint (number, relative positions, and asymmetry of
+    sub-peaks) that uniquely encodes layer count
+  - A non-destructive, high-throughput identification protocol replacing slower or
+    destructive structural probes
   conflicts_with:
-  - Samples with unknown or mixed stacking order (e.g., AB/AA domains) where the band-splitting pattern
-    is ambiguous
-  - Spectral probes whose selection rules are insensitive to electronic band splitting (e.g., purely phonon-based
-    techniques)
+  - Samples with unknown or mixed stacking order (e.g., AB/AA domains) where the band-splitting
+    pattern is ambiguous
+  - Spectral probes whose selection rules are insensitive to electronic band splitting
+    (e.g., purely phonon-based techniques)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'A double-resonant spectroscopic process whose selection rules are governed by electronic
-    band structure rather than phonon eigenspectra alone; interlayer coupling splits degenerate electronic
-    bands, multiplicatively increasing the number of resonantly allowed phonon momenta and thereby the
-    number of observable spectral sub-peaks, producing a discrete fingerprint that encodes structural
-    layer count.
+  abstract_form: 'A double-resonant spectroscopic process whose selection rules are
+    governed by electronic band structure rather than phonon eigenspectra alone; interlayer
+    coupling splits degenerate electronic bands, multiplicatively increasing the number
+    of resonantly allowed phonon momenta and thereby the number of observable spectral
+    sub-peaks, producing a discrete fingerprint that encodes structural layer count.
 
     '
-  before_state: 'A layered system with N coupled sub-units whose electronic bands are degenerate in the
-    single-unit limit; a spectroscopic probe exists but its spectral features are assumed to arise solely
-    from lattice dynamics (phonon branches), leaving the number and positions of spectral sub-peaks unexplained
-    across different layer counts.
+  before_state: 'A layered system with N coupled sub-units whose electronic bands
+    are degenerate in the single-unit limit; a spectroscopic probe exists but its
+    spectral features are assumed to arise solely from lattice dynamics (phonon branches),
+    leaving the number and positions of spectral sub-peaks unexplained across different
+    layer counts.
 
     '
-  obstacle: 'Prior models attributed spectral sub-peak splitting exclusively to phonon branch splitting,
-    which is negligible (< 1.5 cm⁻¹); they neglected the electronic band splitting induced by interlayer
-    coupling, which is the dominant mechanism generating observable sub-peak multiplicity and therefore
-    the key to layer identification.
+  obstacle: 'Prior models attributed spectral sub-peak splitting exclusively to phonon
+    branch splitting, which is negligible (< 1.5 cm⁻¹); they neglected the electronic
+    band splitting induced by interlayer coupling, which is the dominant mechanism
+    generating observable sub-peak multiplicity and therefore the key to layer identification.
 
     '
-  transformation: 'Compute the electronic band structure for each layer count N, identify all optical
-    transitions that satisfy the double-resonance condition for a given probe energy, map each allowed
-    transition to a phonon wave-vector q, and convert q to spectral sub-peak positions via the phonon
-    dispersion slope; the resulting set of sub-peaks constitutes a layer-count fingerprint.
+  transformation: 'Compute the electronic band structure for each layer count N, identify
+    all optical transitions that satisfy the double-resonance condition for a given
+    probe energy, map each allowed transition to a phonon wave-vector q, and convert
+    q to spectral sub-peak positions via the phonon dispersion slope; the resulting
+    set of sub-peaks constitutes a layer-count fingerprint.
 
     '
-  invariant_exploited: 'The double-resonance condition rigidly locks phonon wave-vectors to electronic
-    inter-band momenta; therefore any change in electronic band topology (caused by interlayer coupling)
-    directly and multiplicatively changes the number of allowed phonon momenta, making spectral sub-peak
-    count a robust invariant of layer number.
+  invariant_exploited: 'The double-resonance condition rigidly locks phonon wave-vectors
+    to electronic inter-band momenta; therefore any change in electronic band topology
+    (caused by interlayer coupling) directly and multiplicatively changes the number
+    of allowed phonon momenta, making spectral sub-peak count a robust invariant of
+    layer number.
 
     '
-  cost_paid: 'Requires first-principles (DFT) computation of electronic band structures and phonon dispersions
-    for each layer count; quantitative accuracy for outer sub-peaks depends on the linear phonon dispersion
-    approximation and DFT band quality, introducing ~15 cm⁻¹ deviation at extreme peak positions.
+  cost_paid: 'Requires first-principles (DFT) computation of electronic band structures
+    and phonon dispersions for each layer count; quantitative accuracy for outer sub-peaks
+    depends on the linear phonon dispersion approximation and DFT band quality, introducing
+    ~15 cm⁻¹ deviation at extreme peak positions.
 
     '
   preconditions:
-  - Interlayer coupling must be strong enough to produce resolvable electronic band splitting (i.e., layers
-    must be electronically coupled, not isolated)
-  - The stacking configuration must be known or determinable, since different stackings yield different
-    band-splitting patterns
-  - The spectroscopic probe energy must fall within a range where the double-resonance condition is satisfied
-    for the relevant electronic transitions
+  - Interlayer coupling must be strong enough to produce resolvable electronic band
+    splitting (i.e., layers must be electronically coupled, not isolated)
+  - The stacking configuration must be known or determinable, since different stackings
+    yield different band-splitting patterns
+  - The spectroscopic probe energy must fall within a range where the double-resonance
+    condition is satisfied for the relevant electronic transitions
   failure_modes:
   - Unknown or mixed stacking order produces ambiguous or superimposed sub-peak patterns
-  - Linear phonon dispersion approximation breaks down at large q, degrading quantitative outer-peak predictions
-  - Layer counts beyond bilayer produce overlapping or intermediate spectral patterns that resist simple
-    discrete classification without additional spectral analysis
+  - Linear phonon dispersion approximation breaks down at large q, degrading quantitative
+    outer-peak predictions
+  - Layer counts beyond bilayer produce overlapping or intermediate spectral patterns
+    that resist simple discrete classification without additional spectral analysis
 sources:
 - id: W2136334331
   title: Raman Spectrum of Graphene and Graphene Layers
@@ -171,6 +184,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

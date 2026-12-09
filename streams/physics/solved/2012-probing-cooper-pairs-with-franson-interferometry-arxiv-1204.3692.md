@@ -12,114 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 413fa4f1589259e5dffefecfb84d1e4df62a61bfe168295808356117d3e362a3
-one_sentence_insight: A Franson interferometer fed by Cooper-pair electrons reveals spatial pair coherence
-  through coincidence oscillations whose period distinguishes genuine two-particle interference from single-electron
-  effects.
-the_trick: Tune the interferometer path imbalance δL relative to the pair coherence length Δx so that
-  single-particle contributions either vanish (high imbalance, δL ≫ Δx) or can be averaged away by randomizing
-  the relative phase φ. In the high-imbalance regime the coincidence rate oscillates with period π—half
-  the single-particle period—because only the LL+SS two-particle paths survive, directly encoding the
-  Cooper-pair de Broglie wavelength λ_pair = λ_F/2.
-counterfactual: Without the imbalance tuning or phase randomization, the coincidence signal oscillates
-  with period 2π, which is indistinguishable from ordinary single-electron interference and carries no
-  information about the pair as a composite object.
+one_sentence_insight: A Franson interferometer fed by Cooper-pair electrons reveals
+  spatial pair coherence through coincidence oscillations whose period distinguishes
+  genuine two-particle interference from single-electron effects.
+the_trick: Tune the interferometer path imbalance δL relative to the pair coherence
+  length Δx so that single-particle contributions either vanish (high imbalance, δL
+  ≫ Δx) or can be averaged away by randomizing the relative phase φ. In the high-imbalance
+  regime the coincidence rate oscillates with period π—half the single-particle period—because
+  only the LL+SS two-particle paths survive, directly encoding the Cooper-pair de
+  Broglie wavelength λ_pair = λ_F/2.
+counterfactual: Without the imbalance tuning or phase randomization, the coincidence
+  signal oscillates with period 2π, which is indistinguishable from ordinary single-electron
+  interference and carries no information about the pair as a composite object.
 enabling_conditions:
-- Superconducting source biased inside the quasiparticle gap (0 < eV ≤ |Δ|) so only Cooper-pair emission
-  is allowed
-- Two unbalanced Mach-Zehnder interferometers with controlled path imbalance δL and phases φ_L, φ_R
-- Coincidence detection between output ports (L,−) and (R,−) with sufficient time resolution to resolve
-  bunching
-- Formal equivalence between BCS state and fermionic two-mode squeezed state enabling Franson rate mapping
+- Superconducting source biased inside the quasiparticle gap (0 < eV ≤ |Δ|) so only
+  Cooper-pair emission is allowed
+- Two unbalanced Mach-Zehnder interferometers with controlled path imbalance δL and
+  phases φ_L, φ_R
+- Coincidence detection between output ports (L,−) and (R,−) with sufficient time
+  resolution to resolve bunching
+- Formal equivalence between BCS state and fermionic two-mode squeezed state enabling
+  Franson rate mapping
 problem_structure:
-  objects: Cooper pairs emitted from a superconducting BCS source into two one-dimensional metallic leads,
-    each lead feeding an unbalanced Mach-Zehnder interferometer with path imbalance δL and phase offsets
-    φ_L, φ_R.
-  unknown: The spatial two-particle wave function of the emitted Cooper pair, specifically the center-of-mass
-    de Broglie wavelength and the internal coherence length proportional to Pippard's length ξ.
-  constraints: Bias voltage must stay inside the quasiparticle gap to block single-quasiparticle emission.
-    The pair coherence length Δx (~10 μm) is much larger than the Fermi wavelength λ_F (~0.5 nm), making
-    high-imbalance operation experimentally challenging. Coincidence counts must be distinguished from
-    single-particle interference patterns.
-  objective: Identify the period of coincidence oscillations (π vs 2π) as a diagnostic that separates
-    genuine two-particle Cooper-pair interference from single-electron interference.
-  regime: Mesoscopic superconducting hybrid regime where the superconducting gap Δ is nonzero, the Fermi
-    wavelength is sub-nanometer, and the pair coherence length spans micrometers, requiring careful tuning
-    of interferometer imbalance relative to Δx.
-  invariants: The sum phase φ_L + φ_R controls the surviving two-particle interference term and is held
-    fixed during randomization. The coincidence rate structure maps onto the optical Franson formula via
-    k₀ → k_F and c → v_F, preserving the LL+SS versus LS/SL decomposition.
+  objects: Cooper pairs emitted from a superconducting BCS source into two one-dimensional
+    metallic leads, each lead feeding an unbalanced Mach-Zehnder interferometer with
+    path imbalance δL and phase offsets φ_L, φ_R.
+  unknown: The spatial two-particle wave function of the emitted Cooper pair, specifically
+    the center-of-mass de Broglie wavelength and the internal coherence length proportional
+    to Pippard's length ξ.
+  constraints: Bias voltage must stay inside the quasiparticle gap to block single-quasiparticle
+    emission. The pair coherence length Δx (~10 μm) is much larger than the Fermi
+    wavelength λ_F (~0.5 nm), making high-imbalance operation experimentally challenging.
+    Coincidence counts must be distinguished from single-particle interference patterns.
+  objective: Identify the period of coincidence oscillations (π vs 2π) as a diagnostic
+    that separates genuine two-particle Cooper-pair interference from single-electron
+    interference.
+  regime: Mesoscopic superconducting hybrid regime where the superconducting gap Δ
+    is nonzero, the Fermi wavelength is sub-nanometer, and the pair coherence length
+    spans micrometers, requiring careful tuning of interferometer imbalance relative
+    to Δx.
+  invariants: The sum phase φ_L + φ_R controls the surviving two-particle interference
+    term and is held fixed during randomization. The coincidence rate structure maps
+    onto the optical Franson formula via k₀ → k_F and c → v_F, preserving the LL+SS
+    versus LS/SL decomposition.
 failed_attempts:
 - approach: Low-imbalance coincidence measurement (δL ≪ Δx) to observe pair coherence
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In the low imbalance regime the coincidence rate oscillates with period 2π, which is
-    identical to the single-particle interference period, so the signal cannot be attributed to genuine
-    two-particle Cooper-pair coherence rather than independent electron interference.
+  why_it_failed: In the low imbalance regime the coincidence rate oscillates with
+    period 2π, which is identical to the single-particle interference period, so the
+    signal cannot be attributed to genuine two-particle Cooper-pair coherence rather
+    than independent electron interference.
   span: s:016
 - approach: Spin-entanglement proposals targeting Cooper-pair correlations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior proposals focused on spin degrees of freedom of the Cooper pair, leaving the spatial
-    two-particle wave function—including Pippard-length coherence and center-of-mass de Broglie wavelength—unmeasured.
+  why_it_failed: Prior proposals focused on spin degrees of freedom of the Cooper
+    pair, leaving the spatial two-particle wave function—including Pippard-length
+    coherence and center-of-mass de Broglie wavelength—unmeasured.
   span: s:005
 - approach: High-imbalance regime (δL ≫ Δx) as a direct experimental strategy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Although high imbalance cleanly isolates period-π pair interference by suppressing LS
-    and SL terms, the required path difference Δx ~ 10 μm is enormous compared to λ_F ~ 0.5 nm, making
-    fabrication and phase control of such unbalanced electron interferometers extremely difficult in practice.
+  why_it_failed: Although high imbalance cleanly isolates period-π pair interference
+    by suppressing LS and SL terms, the required path difference Δx ~ 10 μm is enormous
+    compared to λ_F ~ 0.5 nm, making fabrication and phase control of such unbalanced
+    electron interferometers extremely difficult in practice.
   span: s:034
 operator_interface:
   requires:
   - A correlated two-particle source emitting into two separate detection channels
-  - Two unbalanced interferometers with independently tunable path-length difference δL and phase φ
-  - Coincidence-detection capability with time resolution finer than the correlation bunching timescale
-  - A controllable relative phase between the two interferometer arms (or ability to randomize it)
+  - Two unbalanced interferometers with independently tunable path-length difference
+    δL and phase φ
+  - Coincidence-detection capability with time resolution finer than the correlation
+    bunching timescale
+  - A controllable relative phase between the two interferometer arms (or ability
+    to randomize it)
   produces:
-  - Coincidence oscillations whose period (π vs 2π) unambiguously distinguishes genuine two-particle coherence
-    from single-particle interference
+  - Coincidence oscillations whose period (π vs 2π) unambiguously distinguishes genuine
+    two-particle coherence from single-particle interference
   - Quantitative access to the spatial coherence length of the correlated pair source
   conflicts_with:
-  - Detector time resolution coarser than the pair-bunching timescale, destroying coincidence discrimination
-  - Inability to achieve δL ≫ Δx AND inability to randomize φ, leaving both regimes inaccessible
+  - Detector time resolution coarser than the pair-bunching timescale, destroying
+    coincidence discrimination
+  - Inability to achieve δL ≫ Δx AND inability to randomize φ, leaving both regimes
+    inaccessible
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Two correlated signals are routed through separate unbalanced interferometers so that
-    tuning the path-length imbalance and randomizing relative phases selectively suppresses single-channel
-    interference terms, leaving only coincidence oscillations whose period reveals the coherence structure
-    of the correlated source.
+  abstract_form: 'Two correlated signals are routed through separate unbalanced interferometers
+    so that tuning the path-length imbalance and randomizing relative phases selectively
+    suppresses single-channel interference terms, leaving only coincidence oscillations
+    whose period reveals the coherence structure of the correlated source.
 
     '
-  before_state: 'A correlated pair source emits into two channels, each feeding an interferometer; coincidence
-    counts between output ports contain a mixture of single-particle interference (period 2π) and genuine
-    two-particle interference (period π), but the two contributions are entangled in the same signal and
-    cannot be distinguished by single-channel detection alone.
+  before_state: 'A correlated pair source emits into two channels, each feeding an
+    interferometer; coincidence counts between output ports contain a mixture of single-particle
+    interference (period 2π) and genuine two-particle interference (period π), but
+    the two contributions are entangled in the same signal and cannot be distinguished
+    by single-channel detection alone.
 
     '
-  obstacle: 'Single-particle interference produces the same functional form of oscillation as two-particle
-    interference in the low-imbalance regime, making it impossible to attribute observed coherence to
-    the composite pair rather than to independent constituents; additionally, the path-length imbalance
-    needed to suppress single-particle terms may be orders of magnitude larger than the coherence length
-    scale, creating a practical scale-mismatch barrier.
+  obstacle: 'Single-particle interference produces the same functional form of oscillation
+    as two-particle interference in the low-imbalance regime, making it impossible
+    to attribute observed coherence to the composite pair rather than to independent
+    constituents; additionally, the path-length imbalance needed to suppress single-particle
+    terms may be orders of magnitude larger than the coherence length scale, creating
+    a practical scale-mismatch barrier.
 
     '
-  transformation: '(1) Set the interferometer path-length imbalance δL so that single-particle cross-terms
-    (LS, SL) are either suppressed by δL ≫ Δx or averaged away by randomizing the relative phase φ while
-    holding the sum phase fixed; (2) measure coincidence rates as a function of the controlled phase;
-    (3) identify the oscillation period—period π confirms two-particle coherence, period 2π indicates
-    residual single-particle contamination.
+  transformation: '(1) Set the interferometer path-length imbalance δL so that single-particle
+    cross-terms (LS, SL) are either suppressed by δL ≫ Δx or averaged away by randomizing
+    the relative phase φ while holding the sum phase fixed; (2) measure coincidence
+    rates as a function of the controlled phase; (3) identify the oscillation period—period
+    π confirms two-particle coherence, period 2π indicates residual single-particle
+    contamination.
 
     '
-  invariant_exploited: 'The coincidence rate of a two-mode squeezed (or BCS-pair) state factorizes into
-    LL+SS terms oscillating at period π and LS+SL terms oscillating at period 2π; these terms occupy distinct
-    frequency sectors in the phase domain, so sufficiently large δL or phase randomization acts as a high-pass
-    filter that isolates the π-period component.
+  invariant_exploited: 'The coincidence rate of a two-mode squeezed (or BCS-pair)
+    state factorizes into LL+SS terms oscillating at period π and LS+SL terms oscillating
+    at period 2π; these terms occupy distinct frequency sectors in the phase domain,
+    so sufficiently large δL or phase randomization acts as a high-pass filter that
+    isolates the π-period component.
 
     '
-  cost_paid: 'Requires either a large path-length imbalance (δL ≫ Δx, which may be experimentally demanding
-    when Δx is much larger than the constituent wavelength) or ensemble averaging over randomized relative
-    phases; also requires coincidence detection with time resolution finer than the correlation timescale,
-    which limits the accumulation time and increases statistical noise.
+  cost_paid: 'Requires either a large path-length imbalance (δL ≫ Δx, which may be
+    experimentally demanding when Δx is much larger than the constituent wavelength)
+    or ensemble averaging over randomized relative phases; also requires coincidence
+    detection with time resolution finer than the correlation timescale, which limits
+    the accumulation time and increases statistical noise.
 
     '
   preconditions:
@@ -128,14 +148,14 @@ operator_card:
   - Coincidence-detection electronics with sufficient time resolution
   - The pair coherence length Δx must be well-defined and finite (nonzero)
   failure_modes:
-  - Detector time resolution too coarse to resolve pair bunching, collapsing coincidence information into
-    a flat rate
-  - Both δL ≫ Δx and phase randomization simultaneously infeasible, leaving only the ambiguous low-imbalance
-    regime
-  - Source emits uncorrelated particles (no pair coherence), yielding no π-period component regardless
-    of tuning
-  - Interferometer phase instability during measurement washes out both single-particle and pair interference
-    fringes
+  - Detector time resolution too coarse to resolve pair bunching, collapsing coincidence
+    information into a flat rate
+  - Both δL ≫ Δx and phase randomization simultaneously infeasible, leaving only the
+    ambiguous low-imbalance regime
+  - Source emits uncorrelated particles (no pair coherence), yielding no π-period
+    component regardless of tuning
+  - Interferometer phase instability during measurement washes out both single-particle
+    and pair interference fringes
 sources:
 - id: ARXIV-1204.3692
   title: Probing Cooper Pairs with Franson Interferometry
@@ -181,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

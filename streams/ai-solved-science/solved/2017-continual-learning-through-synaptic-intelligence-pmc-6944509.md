@@ -12,125 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b7820ce220205696d5f9dcf28cf4d64783adc4516753fa52f89a77ff07f94afd
-one_sentence_insight: Tracking each synapse's online contribution to past loss reduction and penalizing
-  changes to important synapses prevents catastrophic forgetting in continual learning.
-the_trick: Compute a per-parameter path integral of gradient times update along the entire training trajectory,
-  yielding a consolidation strength ω_k that measures each weight's contribution to total loss change.
-  Use ω_k as a quadratic penalty weight in a surrogate loss that approximates the summed loss of all past
-  tasks without storing any old data or computing Fisher information.
-counterfactual: Without the online importance measure, structural regularization methods like EWC must
-  compute a point estimate of the diagonal Fisher information at the end of each task, which requires
-  summing over all output labels and scales linearly with the number of outputs, limiting it to low-dimensional
-  output spaces.
+one_sentence_insight: Tracking each synapse's online contribution to past loss reduction
+  and penalizing changes to important synapses prevents catastrophic forgetting in
+  continual learning.
+the_trick: Compute a per-parameter path integral of gradient times update along the
+  entire training trajectory, yielding a consolidation strength ω_k that measures
+  each weight's contribution to total loss change. Use ω_k as a quadratic penalty
+  weight in a surrogate loss that approximates the summed loss of all past tasks without
+  storing any old data or computing Fisher information.
+counterfactual: Without the online importance measure, structural regularization methods
+  like EWC must compute a point estimate of the diagonal Fisher information at the
+  end of each task, which requires summing over all output labels and scales linearly
+  with the number of outputs, limiting it to low-dimensional output spaces.
 enabling_conditions:
-- Per-parameter path integral can be accumulated locally and online during training with no access to
-  old task data
-- Quadratic surrogate penalty with damping parameter ξ and strength parameter c provides a tractable approximation
-  to past-task loss
-- For quadratic losses the unnormalized importance reduces to the Hessian up to scale, connecting SI to
-  curvature-based methods without explicit Hessian computation
+- Per-parameter path integral can be accumulated locally and online during training
+  with no access to old task data
+- Quadratic surrogate penalty with damping parameter ξ and strength parameter c provides
+  a tractable approximation to past-task loss
+- For quadratic losses the unnormalized importance reduces to the Hessian up to scale,
+  connecting SI to curvature-based methods without explicit Hessian computation
 problem_structure:
-  objects: A sequence of classification tasks indexed by μ, a parameter vector θ ∈ R^d for a neural network,
-    per-task loss functions L_μ(θ), and per-parameter importance scalars ω_k accumulated along the training
-    trajectory.
-  unknown: The per-parameter consolidation strength ω_k that approximates each weight's contribution to
-    past-task loss change, and the resulting regularized parameter updates that retain performance across
-    all tasks.
-  constraints: No storage of old task data or activations; no access to old task gradients during new-task
-    training; computational overhead must remain local and online; the importance estimate must be robust
-    to SGD noise.
-  objective: Minimize the summed loss over all past tasks while learning each new task, approximated by
-    a quadratic surrogate penalty Ω = Σ_k [ω_k / (2ξ + Δω_k²)] · (θ_k − θ*_k)² added to the current task
-    loss.
-  regime: Sequential multi-task learning with a finite number of tasks, each with finite training data;
-    the theoretical Hessian connection holds exactly for quadratic or diagonal/rank-1 loss landscapes.
-  invariants: The reference weights θ*_k at the end of each task are preserved; the cumulative importance
-    ω_k is reset to zero at each task boundary; the total loss change decomposes additively over individual
-    parameters via the path integral.
+  objects: A sequence of classification tasks indexed by μ, a parameter vector θ ∈
+    R^d for a neural network, per-task loss functions L_μ(θ), and per-parameter importance
+    scalars ω_k accumulated along the training trajectory.
+  unknown: The per-parameter consolidation strength ω_k that approximates each weight's
+    contribution to past-task loss change, and the resulting regularized parameter
+    updates that retain performance across all tasks.
+  constraints: No storage of old task data or activations; no access to old task gradients
+    during new-task training; computational overhead must remain local and online;
+    the importance estimate must be robust to SGD noise.
+  objective: Minimize the summed loss over all past tasks while learning each new
+    task, approximated by a quadratic surrogate penalty Ω = Σ_k [ω_k / (2ξ + Δω_k²)]
+    · (θ_k − θ*_k)² added to the current task loss.
+  regime: Sequential multi-task learning with a finite number of tasks, each with
+    finite training data; the theoretical Hessian connection holds exactly for quadratic
+    or diagonal/rank-1 loss landscapes.
+  invariants: The reference weights θ*_k at the end of each task are preserved; the
+    cumulative importance ω_k is reset to zero at each task boundary; the total loss
+    change decomposes additively over individual parameters via the path integral.
 failed_attempts:
-- approach: Architectural approaches (freezing weights or copying entire networks per task)
+- approach: Architectural approaches (freezing weights or copying entire networks
+    per task)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Freezing weights prevents learning on new tasks entirely, while copying entire networks
-    causes architectural complexity to grow linearly with the number of tasks, making the approach infeasible
-    for long task sequences.
+  why_it_failed: Freezing weights prevents learning on new tasks entirely, while copying
+    entire networks causes architectural complexity to grow linearly with the number
+    of tasks, making the approach infeasible for long task sequences.
   span: s:008
 - approach: Functional regularization (penalizing input-output function divergence)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods require computing a forward pass through the old task's network for every
-    new data point, making them computationally expensive and impractical for many tasks.
+  why_it_failed: These methods require computing a forward pass through the old task's
+    network for every new data point, making them computationally expensive and impractical
+    for many tasks.
   span: s:009
 - approach: Structural regularization via EWC (diagonal Fisher information penalty)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Exactly computing the diagonal of the Fisher information matrix requires summing over
-    all possible output labels, giving complexity linear in the number of outputs and limiting application
-    to low-dimensional output spaces.
+  why_it_failed: Exactly computing the diagonal of the Fisher information matrix requires
+    summing over all possible output labels, giving complexity linear in the number
+    of outputs and limiting application to low-dimensional output spaces.
   span: s:010
 operator_interface:
   requires:
-  - A sequential task stream where each task is trained to convergence (or near-convergence) before the
-    next begins
-  - A differentiable parameterized model whose loss landscape admits gradient-based optimization
+  - A sequential task stream where each task is trained to convergence (or near-convergence)
+    before the next begins
+  - A differentiable parameterized model whose loss landscape admits gradient-based
+    optimization
   - Per-parameter gradient and update magnitudes are computable online during training
   produces:
-  - A per-parameter importance weight vector that approximates each parameter's cumulative contribution
-    to past loss reduction
-  - A quadratic penalty term that can be added to any new task's loss to approximate the summed loss of
-    all past tasks without storing old data
+  - A per-parameter importance weight vector that approximates each parameter's cumulative
+    contribution to past loss reduction
+  - A quadratic penalty term that can be added to any new task's loss to approximate
+    the summed loss of all past tasks without storing old data
   conflicts_with:
-  - Joint or interleaved multi-task training where task boundaries are not clearly defined
-  - Loss landscapes where the quadratic approximation of loss change via path integral is a poor proxy
-    (highly non-quadratic, strongly coupled parameters)
+  - Joint or interleaved multi-task training where task boundaries are not clearly
+    defined
+  - Loss landscapes where the quadratic approximation of loss change via path integral
+    is a poor proxy (highly non-quadratic, strongly coupled parameters)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: online_path_integral_consolidation
-  abstract_form: 'Accumulate a per-parameter running path integral of gradient × update during training
-    to obtain a local importance measure, then apply a damped quadratic penalty on parameter deviation
-    from stored reference values proportional to that importance when transitioning to a new task.
+  abstract_form: 'Accumulate a per-parameter running path integral of gradient × update
+    during training to obtain a local importance measure, then apply a damped quadratic
+    penalty on parameter deviation from stored reference values proportional to that
+    importance when transitioning to a new task.
 
     '
-  before_state: 'A parameterized system has been trained on task μ, reaching a reference parameter configuration
-    θ*, but no mechanism exists to identify which parameters were critical for solving task μ versus which
-    were incidental.
+  before_state: 'A parameterized system has been trained on task μ, reaching a reference
+    parameter configuration θ*, but no mechanism exists to identify which parameters
+    were critical for solving task μ versus which were incidental.
 
     '
-  obstacle: 'When training proceeds to task μ+1, gradient updates overwrite parameters indiscriminately;
-    prior structural methods require either offline computation of a curvature-based importance metric
-    (scaling linearly with output dimensionality) or storage of past task data, neither of which is computed
-    online and locally at each parameter during training.
+  obstacle: 'When training proceeds to task μ+1, gradient updates overwrite parameters
+    indiscriminately; prior structural methods require either offline computation
+    of a curvature-based importance metric (scaling linearly with output dimensionality)
+    or storage of past task data, neither of which is computed online and locally
+    at each parameter during training.
 
     '
-  transformation: 'During training on each task, accumulate Δω_k = −Σ_t g_k(t)·Δθ_k(t) per parameter (a
-    discrete path integral of the gradient field along the trajectory). At task boundary, store θ*_k and
-    ω_k, reset ω_k. On the next task, add penalty Ω = Σ_k [ω_k / (2ξ + Δω_k²)] · (θ_k − θ*_k)² to the
-    current loss, where ξ is a damping parameter and c scales the penalty strength.
+  transformation: 'During training on each task, accumulate Δω_k = −Σ_t g_k(t)·Δθ_k(t)
+    per parameter (a discrete path integral of the gradient field along the trajectory).
+    At task boundary, store θ*_k and ω_k, reset ω_k. On the next task, add penalty
+    Ω = Σ_k [ω_k / (2ξ + Δω_k²)] · (θ_k − θ*_k)² to the current loss, where ξ is a
+    damping parameter and c scales the penalty strength.
 
     '
-  invariant_exploited: 'The total loss change along a training trajectory decomposes additively over parameters
-    (first-order path integral decomposition), and for quadratic losses the unnormalized per-parameter
-    importance reduces to the diagonal Hessian scaled by a factor, so the normalized penalty implicitly
-    captures curvature without explicit Hessian computation.
+  invariant_exploited: 'The total loss change along a training trajectory decomposes
+    additively over parameters (first-order path integral decomposition), and for
+    quadratic losses the unnormalized per-parameter importance reduces to the diagonal
+    Hessian scaled by a factor, so the normalized penalty implicitly captures curvature
+    without explicit Hessian computation.
 
     '
-  cost_paid: 'One additional scalar accumulator per parameter (O(P) memory, P = number of parameters);
-    the path integral is a first-order approximation that ignores cross-parameter curvature coupling;
-    the damping parameter ξ and strength parameter c require tuning; the theoretical Hessian connection
-    holds exactly only for quadratic or diagonal/rank-1 Hessians.
+  cost_paid: 'One additional scalar accumulator per parameter (O(P) memory, P = number
+    of parameters); the path integral is a first-order approximation that ignores
+    cross-parameter curvature coupling; the damping parameter ξ and strength parameter
+    c require tuning; the theoretical Hessian connection holds exactly only for quadratic
+    or diagonal/rank-1 Hessians.
 
     '
   preconditions:
   - Clear task boundaries (sequential training with distinct tasks)
   - Differentiable loss function with computable per-parameter gradients
-  - Parameters are not so strongly coupled that per-parameter path integral decomposition is a poor approximation
-    of total loss change
+  - Parameters are not so strongly coupled that per-parameter path integral decomposition
+    is a poor approximation of total loss change
   failure_modes:
-  - Damping parameter ξ too small causes instability in the penalty term; too large removes protection
-    for important parameters
-  - Strength parameter c must typically be less than 1 due to noise in the SGD-based path integral estimate
-  - For highly non-quadratic or strongly coupled loss landscapes, the diagonal approximation of importance
-    breaks down and forgetting is not prevented
+  - Damping parameter ξ too small causes instability in the penalty term; too large
+    removes protection for important parameters
+  - Strength parameter c must typically be less than 1 due to noise in the SGD-based
+    path integral estimate
+  - For highly non-quadratic or strongly coupled loss landscapes, the diagonal approximation
+    of importance breaks down and forgetting is not prevented
   - No protection against forgetting within a single long task (only at task boundaries)
 sources:
 - id: PMC-6944509
@@ -176,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

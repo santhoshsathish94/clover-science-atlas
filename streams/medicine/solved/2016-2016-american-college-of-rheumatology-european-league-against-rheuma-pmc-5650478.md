@@ -2,9 +2,9 @@
 schema_version: '2.1'
 id: PMC-5650478
 kind: solved_problem
-title: '2016 American College of Rheumatology/European League Against Rheumatism Classification Criteria
-  for Primary Sjögren''s Syndrome: A Consensus and Data‐Driven Methodology Involving Three International
-  Patient Cohorts'
+title: '2016 American College of Rheumatology/European League Against Rheumatism Classification
+  Criteria for Primary Sjögren''s Syndrome: A Consensus and Data‐Driven Methodology
+  Involving Three International Patient Cohorts'
 year: 2016
 streams:
 - medicine
@@ -14,148 +14,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: dfac63f0012623f4cab29eefa0d1d11b38734d8bb9931754632e9a7003540baf
-one_sentence_insight: A weighted-sum scoring system over five objective tests, with a single cut-off of
-  ≥4, classifies primary Sjögren's syndrome at 96% sensitivity and 95% specificity.
-the_trick: Rather than relying on rigid binary rules or any single diagnostic test, the criteria assign
-  differential point weights—3 for anti-SSA(Ro) positivity and labial salivary gland focal lymphocytic
-  sialadenitis, 1 each for ocular staining, Schirmer test, and unstimulated salivary flow—calibrated by
-  both expert pairwise ranking (MCDA) and logistic regression on real patient vignettes. A single cut-off
-  score of ≥4, selected via a generalized Youden index and confirmed by 98% expert consensus, balances
-  sensitivity and specificity into one actionable threshold.
-counterfactual: Without the weighted-sum approach, anti-SSB(La) positivity alone—in the absence of anti-SSA(Ro)
-  and focal lymphocytic sialadenitis—would have misclassified 12 of 15 such individuals in the validation
-  cohort, inflating false-positive rates under both the older AECG and 2012 ACR criteria. Rigid binary
-  rules with no differential weighting leave classification decisions dependent on arbitrary item inclusion
-  rather than empirical importance.
+one_sentence_insight: A weighted-sum scoring system over five objective tests, with
+  a single cut-off of ≥4, classifies primary Sjögren's syndrome at 96% sensitivity
+  and 95% specificity.
+the_trick: Rather than relying on rigid binary rules or any single diagnostic test,
+  the criteria assign differential point weights—3 for anti-SSA(Ro) positivity and
+  labial salivary gland focal lymphocytic sialadenitis, 1 each for ocular staining,
+  Schirmer test, and unstimulated salivary flow—calibrated by both expert pairwise
+  ranking (MCDA) and logistic regression on real patient vignettes. A single cut-off
+  score of ≥4, selected via a generalized Youden index and confirmed by 98% expert
+  consensus, balances sensitivity and specificity into one actionable threshold.
+counterfactual: Without the weighted-sum approach, anti-SSB(La) positivity alone—in
+  the absence of anti-SSA(Ro) and focal lymphocytic sialadenitis—would have misclassified
+  12 of 15 such individuals in the validation cohort, inflating false-positive rates
+  under both the older AECG and 2012 ACR criteria. Rigid binary rules with no differential
+  weighting leave classification decisions dependent on arbitrary item inclusion rather
+  than empirical importance.
 enabling_conditions:
-- Three large prospective cohorts (SICCA n=3514, Paris-Sud n=1011, OMRF n=837) providing sufficient data
-  for item generation and weight calibration
-- Joint ACR/EULAR endorsement enabling a single internationally accepted criteria set rather than divergent
-  regional standards
-- Web-based MCDA survey (1000Minds) with 52 clinician-experts performing pairwise ranking to derive empirically
-  grounded item weights
-- Random split of 1196 clinical vignettes into development (598) and validation (598) cohorts enabling
-  independent performance verification
-- REDCap-based consensus survey achieving 98% expert agreement on the final modified logistic score and
-  cut-off
+- Three large prospective cohorts (SICCA n=3514, Paris-Sud n=1011, OMRF n=837) providing
+  sufficient data for item generation and weight calibration
+- Joint ACR/EULAR endorsement enabling a single internationally accepted criteria
+  set rather than divergent regional standards
+- Web-based MCDA survey (1000Minds) with 52 clinician-experts performing pairwise
+  ranking to derive empirically grounded item weights
+- Random split of 1196 clinical vignettes into development (598) and validation (598)
+  cohorts enabling independent performance verification
+- REDCap-based consensus survey achieving 98% expert agreement on the final modified
+  logistic score and cut-off
 problem_structure:
-  objects: 'Five binary diagnostic indicators per patient: anti-SSA(Ro) antibody status, labial salivary
-    gland biopsy focus score ≥1, ocular staining score ≥5, Schirmer test ≤5 mm/5 min, and unstimulated
-    salivary flow rate ≤0.1 mL/min. Each indicator maps to a fixed integer weight (3, 3, 1, 1, 1).'
-  unknown: A classification function mapping each patient's five binary test results to a boolean case/non-case
-    label for primary Sjögren's syndrome, parameterized by item weights and a single score cut-off.
-  constraints: Patient must have at least one symptom of ocular or oral dryness or systemic suspicion
-    of SS; prior diagnosis of pre-specified interfering conditions is an exclusion. Gold standard is expert
-    clinician consensus (not long-term outcome), introducing a ceiling on achievable specificity.
-  objective: Maximize the generalized Youden index (sensitivity + specificity − 1) over the choice of
-    item weights and cut-off, subject to expert consensus acceptance and cross-cohort reproducibility.
-  regime: 'Moderate-sample clinical epidemiology regime: ~1200 development vignettes and ~532 validation
-    individuals, with low-dimensional feature space (5 binary items) and high inter-expert variability
-    on borderline cases.'
-  invariants: The two highest-weighted items (anti-SSA(Ro) and LSG biopsy) are objective laboratory measures
-    whose importance is confirmed by random forest variable importance rankings; oral/ocular symptoms
-    are invariant to classification because >94% of individuals report at least one symptom, making them
-    non-discriminating.
+  objects: 'Five binary diagnostic indicators per patient: anti-SSA(Ro) antibody status,
+    labial salivary gland biopsy focus score ≥1, ocular staining score ≥5, Schirmer
+    test ≤5 mm/5 min, and unstimulated salivary flow rate ≤0.1 mL/min. Each indicator
+    maps to a fixed integer weight (3, 3, 1, 1, 1).'
+  unknown: A classification function mapping each patient's five binary test results
+    to a boolean case/non-case label for primary Sjögren's syndrome, parameterized
+    by item weights and a single score cut-off.
+  constraints: Patient must have at least one symptom of ocular or oral dryness or
+    systemic suspicion of SS; prior diagnosis of pre-specified interfering conditions
+    is an exclusion. Gold standard is expert clinician consensus (not long-term outcome),
+    introducing a ceiling on achievable specificity.
+  objective: Maximize the generalized Youden index (sensitivity + specificity − 1)
+    over the choice of item weights and cut-off, subject to expert consensus acceptance
+    and cross-cohort reproducibility.
+  regime: 'Moderate-sample clinical epidemiology regime: ~1200 development vignettes
+    and ~532 validation individuals, with low-dimensional feature space (5 binary
+    items) and high inter-expert variability on borderline cases.'
+  invariants: The two highest-weighted items (anti-SSA(Ro) and LSG biopsy) are objective
+    laboratory measures whose importance is confirmed by random forest variable importance
+    rankings; oral/ocular symptoms are invariant to classification because >94% of
+    individuals report at least one symptom, making them non-discriminating.
 failed_attempts:
-- approach: Eleven classification/diagnostic criteria published between 1965 and 2002, none jointly endorsed
-    by both ACR and EULAR
+- approach: Eleven classification/diagnostic criteria published between 1965 and 2002,
+    none jointly endorsed by both ACR and EULAR
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: None of the 11 criteria published from 1965 to 2002 had been endorsed by both ACR and
-    EULAR, leaving clinical trials and epidemiological studies unable to recruit comparable patient populations
-    across centers and countries.
+  why_it_failed: None of the 11 criteria published from 1965 to 2002 had been endorsed
+    by both ACR and EULAR, leaving clinical trials and epidemiological studies unable
+    to recruit comparable patient populations across centers and countries.
   span: s:005
-- approach: AECG criteria treating anti-SSB(La) positivity as a standalone criterion without requiring
-    anti-SSA(Ro) or focal lymphocytic sialadenitis
+- approach: AECG criteria treating anti-SSB(La) positivity as a standalone criterion
+    without requiring anti-SSA(Ro) or focal lymphocytic sialadenitis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Anti-SSB(La) positivity alone, in the absence of anti-SSA(Ro) and focal lymphocytic sialadenitis,
-    would have misclassified 12 of 15 such individuals in the validation cohort, inflating false-positive
-    rates because anti-SSB(La) is not independently specific for SS.
+  why_it_failed: Anti-SSB(La) positivity alone, in the absence of anti-SSA(Ro) and
+    focal lymphocytic sialadenitis, would have misclassified 12 of 15 such individuals
+    in the validation cohort, inflating false-positive rates because anti-SSB(La)
+    is not independently specific for SS.
   span: s:035
-- approach: 2012 ACR (SICCA) criteria including ANA titer and rheumatoid factor as classification items
+- approach: 2012 ACR (SICCA) criteria including ANA titer and rheumatoid factor as
+    classification items
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Despite 91% concordance with AECG among 646 OMRF participants, the two criteria sets
-    were not interchangeable for trial enrollment, and ANA titer and rheumatoid factor are non-specific
-    markers that confound rather than discriminate SS classification.
+  why_it_failed: Despite 91% concordance with AECG among 646 OMRF participants, the
+    two criteria sets were not interchangeable for trial enrollment, and ANA titer
+    and rheumatoid factor are non-specific markers that confound rather than discriminate
+    SS classification.
   span: s:011
 - approach: Rigid binary rules with no differential weighting of criteria items
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The absence of a weighted scoring system meant no single item could be weighed against
-    others based on empirical importance, leaving classification decisions dependent on rigid binary rules
-    rather than data-driven thresholds.
+  why_it_failed: The absence of a weighted scoring system meant no single item could
+    be weighed against others based on empirical importance, leaving classification
+    decisions dependent on rigid binary rules rather than data-driven thresholds.
   span: s:030
 operator_interface:
   requires:
-  - A set of k binary diagnostic indicators each independently measurable against a fixed threshold
+  - A set of k binary diagnostic indicators each independently measurable against
+    a fixed threshold
   - Expert-derived or data-driven relative importance weights for each indicator
-  - A labeled development cohort with ground-truth case/non-case status to fit and validate weights
+  - A labeled development cohort with ground-truth case/non-case status to fit and
+    validate weights
   - A held-out validation cohort disjoint from the development cohort
   produces:
   - A single scalar score per subject via weighted sum of binary indicators
-  - A single cut-off threshold on the scalar score yielding a sensitivity/specificity trade-off curve
+  - A single cut-off threshold on the scalar score yielding a sensitivity/specificity
+    trade-off curve
   - A classification decision (positive/negative) at the chosen cut-off
   conflicts_with:
-  - When indicator items are highly collinear, the weighted sum double-counts correlated evidence and
-    inflates scores
-  - When the gold-standard label is itself expert judgment rather than a longitudinal outcome, circular
-    validation may overstate accuracy
-  - When new indicators are added post-hoc without re-fitting weights, the cut-off becomes miscalibrated
+  - When indicator items are highly collinear, the weighted sum double-counts correlated
+    evidence and inflates scores
+  - When the gold-standard label is itself expert judgment rather than a longitudinal
+    outcome, circular validation may overstate accuracy
+  - When new indicators are added post-hoc without re-fitting weights, the cut-off
+    becomes miscalibrated
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a multi-item classification problem to a single weighted-sum scalar score over
-    k binary indicators, with weights derived from expert ranking and logistic regression, then apply
-    a single optimized cut-off to produce a binary decision.
+  abstract_form: 'Reduce a multi-item classification problem to a single weighted-sum
+    scalar score over k binary indicators, with weights derived from expert ranking
+    and logistic regression, then apply a single optimized cut-off to produce a binary
+    decision.
 
     '
-  before_state: 'A set of k heterogeneous binary diagnostic indicators with no agreed relative importance,
-    and a classification problem requiring a joint decision across all items under rigid, unweighted binary
-    rules (e.g., "any one of these suffices").
+  before_state: 'A set of k heterogeneous binary diagnostic indicators with no agreed
+    relative importance, and a classification problem requiring a joint decision across
+    all items under rigid, unweighted binary rules (e.g., "any one of these suffices").
 
     '
-  obstacle: 'Rigid binary rules treat all indicators as equally important and allow any single item to
-    trigger classification, causing false positives from low-specificity items; no principled way exists
-    to trade off sensitivity against specificity across heterogeneous evidence sources.
+  obstacle: 'Rigid binary rules treat all indicators as equally important and allow
+    any single item to trigger classification, causing false positives from low-specificity
+    items; no principled way exists to trade off sensitivity against specificity across
+    heterogeneous evidence sources.
 
     '
-  transformation: 'Assign empirically derived integer weights to each binary indicator (via MCDA expert
-    pairwise ranking cross-validated by logistic regression on a development cohort), sum the weighted
-    indicators into a scalar score, and select a single cut-off on that score via ROC analysis (generalized
-    Youden index) to maximize joint sensitivity and specificity, then validate on a held-out cohort.
+  transformation: 'Assign empirically derived integer weights to each binary indicator
+    (via MCDA expert pairwise ranking cross-validated by logistic regression on a
+    development cohort), sum the weighted indicators into a scalar score, and select
+    a single cut-off on that score via ROC analysis (generalized Youden index) to
+    maximize joint sensitivity and specificity, then validate on a held-out cohort.
 
     '
-  invariant_exploited: 'Monotone additivity of independent binary evidence: the weighted sum preserves
-    the ordinal ranking of evidence combinations, allowing a single scalar threshold to capture the joint
-    decision boundary that rigid logical rules cannot express.
+  invariant_exploited: 'Monotone additivity of independent binary evidence: the weighted
+    sum preserves the ordinal ranking of evidence combinations, allowing a single
+    scalar threshold to capture the joint decision boundary that rigid logical rules
+    cannot express.
 
     '
-  cost_paid: 'Requires a large labeled development cohort (here ~600 vignettes) and a separate validation
-    cohort (~600 vignettes) to fit and verify weights; expert panel consensus (52 clinicians) is needed
-    for initial weight elicitation; the gold standard is expert clinical judgment rather than longitudinal
-    outcome, introducing potential circularity; the cut-off is optimized for a specific population prevalence
+  cost_paid: 'Requires a large labeled development cohort (here ~600 vignettes) and
+    a separate validation cohort (~600 vignettes) to fit and verify weights; expert
+    panel consensus (52 clinicians) is needed for initial weight elicitation; the
+    gold standard is expert clinical judgment rather than longitudinal outcome, introducing
+    potential circularity; the cut-off is optimized for a specific population prevalence
     and may not transfer to different pre-test probability settings.
 
     '
   preconditions:
-  - Each indicator must be independently measurable as a binary (threshold-crossed or not) quantity
-  - A development cohort with reliable case/non-case labels must exist to fit and cross-validate weights
+  - Each indicator must be independently measurable as a binary (threshold-crossed
+    or not) quantity
+  - A development cohort with reliable case/non-case labels must exist to fit and
+    cross-validate weights
   - A held-out validation cohort must be available to confirm generalization
-  - Indicators should not be so highly collinear that the weighted sum double-counts the same underlying
-    signal
+  - Indicators should not be so highly collinear that the weighted sum double-counts
+    the same underlying signal
   failure_modes:
-  - Adding or removing an indicator post-hoc without re-fitting weights invalidates the cut-off threshold
-  - In populations with different disease prevalence or indicator distributions, the optimized cut-off
-    may yield poor sensitivity or specificity
-  - If the gold-standard label is expert judgment rather than an objective outcome, the criteria may encode
-    expert bias rather than true disease boundaries
-  - Novel indicators not in the original weight-fitting set cannot be incorporated without a full re-calibration
+  - Adding or removing an indicator post-hoc without re-fitting weights invalidates
+    the cut-off threshold
+  - In populations with different disease prevalence or indicator distributions, the
+    optimized cut-off may yield poor sensitivity or specificity
+  - If the gold-standard label is expert judgment rather than an objective outcome,
+    the criteria may encode expert bias rather than true disease boundaries
+  - Novel indicators not in the original weight-fitting set cannot be incorporated
+    without a full re-calibration
 sources:
 - id: PMC-5650478
-  title: '2016 American College of Rheumatology/European League Against Rheumatism Classification Criteria
-    for Primary Sjögren''s Syndrome: A Consensus and Data‐Driven Methodology Involving Three International
-    Patient Cohorts'
+  title: '2016 American College of Rheumatology/European League Against Rheumatism
+    Classification Criteria for Primary Sjögren''s Syndrome: A Consensus and Data‐Driven
+    Methodology Involving Three International Patient Cohorts'
   url: https://doi.org/10.1002/art.39859
 solves:
 - P-2016-american-college-of-rheumatology-european-league-ag
@@ -198,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,140 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 419a5c3ac8cc9e8e0d10049ed52d91933d7c7550b6a959acda1f284bc712f7a2
-one_sentence_insight: Logarithmic discretization of the conduction band maps a quantum impurity problem
-  onto a semi-infinite tight-binding chain, enabling iterative diagonalization that captures the full
-  crossover from free-spin to screened-spin behavior.
-the_trick: A logarithmic discretization with parameter Λ partitions the continuous conduction band into
-  exponentially spaced energy intervals, each represented by a single effective state, then maps the result
-  onto a semi-infinite tight-binding chain via tridiagonalization. At each iteration one new chain site
-  is added, the Hamiltonian is diagonalized, and only the lowest N_s eigenstates are kept, so computational
+one_sentence_insight: Logarithmic discretization of the conduction band maps a quantum
+  impurity problem onto a semi-infinite tight-binding chain, enabling iterative diagonalization
+  that captures the full crossover from free-spin to screened-spin behavior.
+the_trick: A logarithmic discretization with parameter Λ partitions the continuous
+  conduction band into exponentially spaced energy intervals, each represented by
+  a single effective state, then maps the result onto a semi-infinite tight-binding
+  chain via tridiagonalization. At each iteration one new chain site is added, the
+  Hamiltonian is diagonalized, and only the lowest N_s eigenstates are kept, so computational
   cost grows linearly while energy resolution improves exponentially as Λ^{-(N-1)/2}.
-counterfactual: Without logarithmic discretization, the impurity couples to a continuum spanning several
-  eV down to arbitrarily small energies, making direct diagonalization intractable; a naive uniform grid
-  would require exponentially many states to achieve exponentially fine low-energy resolution, causing
-  the Hilbert space to grow prohibitively.
+counterfactual: Without logarithmic discretization, the impurity couples to a continuum
+  spanning several eV down to arbitrarily small energies, making direct diagonalization
+  intractable; a naive uniform grid would require exponentially many states to achieve
+  exponentially fine low-energy resolution, causing the Hilbert space to grow prohibitively.
 enabling_conditions:
-- The impurity degrees of freedom form a small interacting quantum-mechanical system with a manageable
-  discrete Hilbert space.
-- The environment (conduction band) couples to the impurity only through a single channel or a small number
-  of channels, permitting a one-dimensional chain mapping.
-- The physics at each energy scale is governed by the same coupling constant up to logarithmic renormalization,
-  justifying logarithmic rather than uniform spacing.
-- Retaining only the lowest N_s eigenstates at each iteration is sufficient because higher-energy states
-  decouple from the low-energy fixed point.
+- The impurity degrees of freedom form a small interacting quantum-mechanical system
+  with a manageable discrete Hilbert space.
+- The environment (conduction band) couples to the impurity only through a single
+  channel or a small number of channels, permitting a one-dimensional chain mapping.
+- The physics at each energy scale is governed by the same coupling constant up to
+  logarithmic renormalization, justifying logarithmic rather than uniform spacing.
+- Retaining only the lowest N_s eigenstates at each iteration is sufficient because
+  higher-energy states decouple from the low-energy fixed point.
 problem_structure:
-  objects: A quantum impurity (finite interacting spin/orbital system) coupled to a continuous fermionic
-    conduction band described by a dispersion ε_k and hybridization matrix elements V_k. The full Hamiltonian
-    combines impurity on-site interaction U, impurity level energy ε_f, and the bath of conduction electrons.
-  unknown: The full temperature-dependent crossover from the high-temperature free-spin phase to the low-temperature
-    strongly correlated (screened) phase, including thermodynamic observables (entropy, susceptibility,
-    specific heat) and spectral functions across all energy scales.
-  constraints: The conduction band is a continuum with energies spanning from a cutoff of several eV down
-    to zero. The impurity interaction U is strong (non-perturbative). The Hilbert space of the full system
-    is infinite-dimensional before discretization. Physical observables must satisfy sum rules and reproduce
-    known limits (e.g., U→0, T→0, T→∞).
-  objective: Compute all thermodynamic and spectral properties of the impurity system as smooth functions
-    of temperature and energy, resolving the full crossover regime from high to low temperatures with
-    controlled accuracy.
-  regime: Strongly correlated quantum impurity physics at arbitrary temperature, spanning energy scales
-    from the conduction band width (~eV) down to the Kondo temperature T_K (typically meV or below), requiring
-    resolution over 4–6 decades in energy.
-  invariants: Total particle number parity on the impurity, total spin symmetry of the full system, and
-    the spectral sum rule ∫A_σ(ω)dω = 1 are preserved throughout the renormalization procedure.
+  objects: A quantum impurity (finite interacting spin/orbital system) coupled to
+    a continuous fermionic conduction band described by a dispersion ε_k and hybridization
+    matrix elements V_k. The full Hamiltonian combines impurity on-site interaction
+    U, impurity level energy ε_f, and the bath of conduction electrons.
+  unknown: The full temperature-dependent crossover from the high-temperature free-spin
+    phase to the low-temperature strongly correlated (screened) phase, including thermodynamic
+    observables (entropy, susceptibility, specific heat) and spectral functions across
+    all energy scales.
+  constraints: The conduction band is a continuum with energies spanning from a cutoff
+    of several eV down to zero. The impurity interaction U is strong (non-perturbative).
+    The Hilbert space of the full system is infinite-dimensional before discretization.
+    Physical observables must satisfy sum rules and reproduce known limits (e.g.,
+    U→0, T→0, T→∞).
+  objective: Compute all thermodynamic and spectral properties of the impurity system
+    as smooth functions of temperature and energy, resolving the full crossover regime
+    from high to low temperatures with controlled accuracy.
+  regime: Strongly correlated quantum impurity physics at arbitrary temperature, spanning
+    energy scales from the conduction band width (~eV) down to the Kondo temperature
+    T_K (typically meV or below), requiring resolution over 4–6 decades in energy.
+  invariants: Total particle number parity on the impurity, total spin symmetry of
+    the full system, and the spectral sum rule ∫A_σ(ω)dω = 1 are preserved throughout
+    the renormalization procedure.
 failed_attempts:
 - approach: Perturbation theory in the hybridization V_k
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Perturbation theory in the hybridization breaks down at low temperatures because the
-    coupling to arbitrarily small-energy excitations generates logarithmically divergent terms, preventing
-    access to the full crossover from free-spin to screened-spin behavior.
+  why_it_failed: Perturbation theory in the hybridization breaks down at low temperatures
+    because the coupling to arbitrarily small-energy excitations generates logarithmically
+    divergent terms, preventing access to the full crossover from free-spin to screened-spin
+    behavior.
   span: s:001
 - approach: Direct diagonalization of the full Hamiltonian
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The conduction band contains a macroscopic number of states spanning energies from several
-    eV down to zero, making direct diagonalization of the full Hamiltonian impossible due to the prohibitively
-    large Hilbert space dimension.
+  why_it_failed: The conduction band contains a macroscopic number of states spanning
+    energies from several eV down to zero, making direct diagonalization of the full
+    Hamiltonian impossible due to the prohibitively large Hilbert space dimension.
   span: s:002
 - approach: Naive uniform-grid discretization of the conduction band
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: A uniform grid would require exponentially many states to achieve exponentially fine
-    low-energy resolution, causing the Hilbert space to grow prohibitively with each refinement step.
+  why_it_failed: A uniform grid would require exponentially many states to achieve
+    exponentially fine low-energy resolution, causing the Hilbert space to grow prohibitively
+    with each refinement step.
   span: s:005
 operator_interface:
   requires:
-  - A continuous or dense spectrum of environmental degrees of freedom coupled to a small interacting
-    subsystem
-  - A physically motivated high-energy cutoff separating the interacting core from the environment
-  - A single dominant energy scale governing the coupling flow (or a known renormalization-group flow
-    structure)
+  - A continuous or dense spectrum of environmental degrees of freedom coupled to
+    a small interacting subsystem
+  - A physically motivated high-energy cutoff separating the interacting core from
+    the environment
+  - A single dominant energy scale governing the coupling flow (or a known renormalization-group
+    flow structure)
   produces:
-  - A semi-infinite discrete chain representation whose low-energy resolution improves exponentially with
-    chain length
-  - Iteratively computed many-body eigenstates and observables at geometrically decreasing energy windows
-  - Flow diagrams of thermodynamic quantities (entropy, susceptibility) across energy scales
+  - A semi-infinite discrete chain representation whose low-energy resolution improves
+    exponentially with chain length
+  - Iteratively computed many-body eigenstates and observables at geometrically decreasing
+    energy windows
+  - Flow diagrams of thermodynamic quantities (entropy, susceptibility) across energy
+    scales
   conflicts_with:
-  - Systems requiring uniform energy resolution across a broad band (logarithmic spacing inherently sacrifices
-    high-energy detail)
-  - Environments with multiple widely separated energy scales not captured by a single logarithmic grid
-  - Cases where the iterative tridiagonalization recursion loses numerical precision beyond ~20–30 steps
-    without arbitrary-precision arithmetic
+  - Systems requiring uniform energy resolution across a broad band (logarithmic spacing
+    inherently sacrifices high-energy detail)
+  - Environments with multiple widely separated energy scales not captured by a single
+    logarithmic grid
+  - Cases where the iterative tridiagonalization recursion loses numerical precision
+    beyond ~20–30 steps without arbitrary-precision arithmetic
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'A continuous spectrum coupled to a discrete interacting core is mapped onto a semi-infinite
-    discrete chain via logarithmic discretization, then solved by iterative diagonalization with fixed-size
-    truncation to the lowest-energy eigenstates, yielding observables at geometrically decreasing energy
-    resolution.
+  abstract_form: 'A continuous spectrum coupled to a discrete interacting core is
+    mapped onto a semi-infinite discrete chain via logarithmic discretization, then
+    solved by iterative diagonalization with fixed-size truncation to the lowest-energy
+    eigenstates, yielding observables at geometrically decreasing energy resolution.
 
     '
-  before_state: 'A small interacting subsystem coupled to a continuum of environmental degrees of freedom
-    spanning an enormous energy range from a high-energy cutoff down to arbitrarily low energies, making
-    direct diagonalization intractable.
+  before_state: 'A small interacting subsystem coupled to a continuum of environmental
+    degrees of freedom spanning an enormous energy range from a high-energy cutoff
+    down to arbitrarily low energies, making direct diagonalization intractable.
 
     '
-  obstacle: 'The continuum environment has a macroscopic number of states; a uniform discretization achieving
-    exponentially fine low-energy resolution requires exponentially many states, and perturbative treatment
-    of the coupling breaks down at low energies due to logarithmically divergent terms.
+  obstacle: 'The continuum environment has a macroscopic number of states; a uniform
+    discretization achieving exponentially fine low-energy resolution requires exponentially
+    many states, and perturbative treatment of the coupling breaks down at low energies
+    due to logarithmically divergent terms.
 
     '
-  transformation: '(1) Partition the continuous spectrum into logarithmically spaced intervals with parameter
-    Λ, mapping each interval to a single representative state. (2) Map the discretized spectrum onto a
-    semi-infinite tight-binding chain via tridiagonalization. (3) Iteratively add one chain site, diagonalize
-    the enlarged Hamiltonian, and truncate to the N_s lowest-energy eigenstates, keeping Hilbert-space
-    dimension fixed. (4) Apply a correction factor A_Λ to the coupling function and Z-averaging to remove
-    discretization artifacts.
+  transformation: '(1) Partition the continuous spectrum into logarithmically spaced
+    intervals with parameter Λ, mapping each interval to a single representative state.
+    (2) Map the discretized spectrum onto a semi-infinite tight-binding chain via
+    tridiagonalization. (3) Iteratively add one chain site, diagonalize the enlarged
+    Hamiltonian, and truncate to the N_s lowest-energy eigenstates, keeping Hilbert-space
+    dimension fixed. (4) Apply a correction factor A_Λ to the coupling function and
+    Z-averaging to remove discretization artifacts.
 
     '
-  invariant_exploited: 'The physics at each energy scale is governed by the same coupling constant up
-    to logarithmic renormalization, so that logarithmically (not uniformly) spaced energy intervals suffice
-    to capture all relevant physics; the energy window at iteration N scales as Λ^{-(N-1)/2}, giving exponentially
-    improving low-energy resolution with linearly growing computation.
+  invariant_exploited: 'The physics at each energy scale is governed by the same coupling
+    constant up to logarithmic renormalization, so that logarithmically (not uniformly)
+    spaced energy intervals suffice to capture all relevant physics; the energy window
+    at iteration N scales as Λ^{-(N-1)/2}, giving exponentially improving low-energy
+    resolution with linearly growing computation.
 
     '
-  cost_paid: '(1) Logarithmic discretization sacrifices uniform energy resolution—high-energy features
-    are coarse-grained. (2) Truncation to N_s states introduces an uncontrolled approximation whose error
-    decreases with N_s but is never systematically bounded. (3) The correction factor A_Λ and Z-averaging
-    are phenomenological accelerators, not exact continuum-limit recoveries. (4) Spectral functions suffer
-    over-broadening of sharp peaks. (5) The tridiagonalization recursion loses numerical precision after
-    ~20–30 steps, requiring arbitrary-precision arithmetic.
+  cost_paid: '(1) Logarithmic discretization sacrifices uniform energy resolution—high-energy
+    features are coarse-grained. (2) Truncation to N_s states introduces an uncontrolled
+    approximation whose error decreases with N_s but is never systematically bounded.
+    (3) The correction factor A_Λ and Z-averaging are phenomenological accelerators,
+    not exact continuum-limit recoveries. (4) Spectral functions suffer over-broadening
+    of sharp peaks. (5) The tridiagonalization recursion loses numerical precision
+    after ~20–30 steps, requiring arbitrary-precision arithmetic.
 
     '
   preconditions:
-  - The environment couples to the interacting core through a single dominant energy scale (or a set of
-    scales absorbable into one logarithmic grid).
-  - A high-energy cutoff exists that separates the interacting subsystem from the environment.
-  - The coupling to the environment is weak enough at high energies to justify a perturbative starting
-    point for the iterative flow.
+  - The environment couples to the interacting core through a single dominant energy
+    scale (or a set of scales absorbable into one logarithmic grid).
+  - A high-energy cutoff exists that separates the interacting subsystem from the
+    environment.
+  - The coupling to the environment is weak enough at high energies to justify a perturbative
+    starting point for the iterative flow.
   failure_modes:
-  - Environments with multiple widely separated energy scales that a single logarithmic grid cannot simultaneously
-    resolve.
-  - Spectral functions with very sharp features (delta-function-like peaks) that are irrecoverably broadened
-    by the discrete spectrum.
-  - Thermodynamic quantities derived from energy variances (e.g., specific heat) where cutoff error enters
-    quadratically and dominates.
-  - Numerical breakdown of the tridiagonalization recursion beyond ~20–30 iterations without arbitrary-precision
-    arithmetic.
+  - Environments with multiple widely separated energy scales that a single logarithmic
+    grid cannot simultaneously resolve.
+  - Spectral functions with very sharp features (delta-function-like peaks) that are
+    irrecoverably broadened by the discrete spectrum.
+  - Thermodynamic quantities derived from energy variances (e.g., specific heat) where
+    cutoff error enters quadratically and dominates.
+  - Numerical breakdown of the tridiagonalization recursion beyond ~20–30 iterations
+    without arbitrary-precision arithmetic.
 sources:
 - id: W1973025658
   title: Numerical renormalization group method for quantum impurity systems
@@ -191,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

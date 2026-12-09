@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1904.08128
 kind: solved_problem
-title: 'nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation'
+title: 'nnU-Net: a self-configuring method for deep learning-based biomedical image
+  segmentation'
 year: 2020
 streams:
 - computer-science
@@ -12,152 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: db8e7a6fbd8d4a35c42c595662d4f77b5a8c8e61ec70ae833b1ca2331bafa093
-one_sentence_insight: nnU-Net replaces expert-driven trial-and-error pipeline design with deterministic
-  heuristic rules that automatically configure every hyperparameter from a dataset's intrinsic fingerprint,
-  achieving state-of-the-art results across 49 tasks without manual tuning.
-the_trick: The framework decomposes pipeline design into three parameter groups—blueprint (data-independent
-  defaults), inferred (data-dependent, derived via heuristic rules from a dataset fingerprint), and empirical
-  (optimized during training)—and systematically adapts network topology, patch size, batch size, target
-  spacing, and postprocessing to each dataset's unique properties. This converts a high-dimensional, opaque
-  optimization problem into an explicit, interpretable mapping from dataset fingerprint to pipeline fingerprint.
-counterfactual: Without this automated configuration, each new dataset would require a skilled practitioner
-  to manually re-optimize dozens of interdependent hyperparameters, a process shown on the KiTS 2019 leaderboard
-  to produce drastically varying configurations even among teams using the same architecture, with performance
-  spanning the entire range of evaluation scores.
+one_sentence_insight: nnU-Net replaces expert-driven trial-and-error pipeline design
+  with deterministic heuristic rules that automatically configure every hyperparameter
+  from a dataset's intrinsic fingerprint, achieving state-of-the-art results across
+  49 tasks without manual tuning.
+the_trick: The framework decomposes pipeline design into three parameter groups—blueprint
+  (data-independent defaults), inferred (data-dependent, derived via heuristic rules
+  from a dataset fingerprint), and empirical (optimized during training)—and systematically
+  adapts network topology, patch size, batch size, target spacing, and postprocessing
+  to each dataset's unique properties. This converts a high-dimensional, opaque optimization
+  problem into an explicit, interpretable mapping from dataset fingerprint to pipeline
+  fingerprint.
+counterfactual: Without this automated configuration, each new dataset would require
+  a skilled practitioner to manually re-optimize dozens of interdependent hyperparameters,
+  a process shown on the KiTS 2019 leaderboard to produce drastically varying configurations
+  even among teams using the same architecture, with performance spanning the entire
+  range of evaluation scores.
 enabling_conditions:
-- Datasets share a common domain (biomedical image segmentation) with measurable fingerprint properties
-  such as voxel spacing, modality, class count, and foreground intensity statistics.
-- A fixed architecture template (U-Net variant) with known-good defaults for loss function, training schedule,
-  and data augmentation provides a stable baseline.
-- Cross-validation on held-out folds is available to select ensembling and postprocessing decisions empirically.
+- Datasets share a common domain (biomedical image segmentation) with measurable fingerprint
+  properties such as voxel spacing, modality, class count, and foreground intensity
+  statistics.
+- A fixed architecture template (U-Net variant) with known-good defaults for loss
+  function, training schedule, and data augmentation provides a stable baseline.
+- Cross-validation on held-out folds is available to select ensembling and postprocessing
+  decisions empirically.
 - GPU memory budgets are measurable, enabling iterative patch-size fitting heuristics.
 problem_structure:
-  objects: 3D biomedical images (volumes with voxel spacing, modality, and intensity distributions), segmentation
-    masks (per-voxel class labels), and a high-dimensional pipeline configuration space encompassing network
-    topology, patch size, batch size, target spacing, loss weighting, ensembling, and postprocessing choices.
-  unknown: The optimal mapping from a dataset fingerprint (image sizes, voxel spacings, modalities, class
-    counts, foreground intensity statistics) to a pipeline fingerprint (all design and hyperparameter
-    choices) that maximizes segmentation accuracy.
-  constraints: Pipeline settings are highly interdependent and dataset-specific; small errors in configuration
-    lead to strong performance drops. Dataset properties vary enormously across tasks in spacing, modality,
-    and class ratios, so settings optimal for one dataset may not generalize to others. GPU memory imposes
-    hard bounds on patch size and batch size.
-  objective: Maximize segmentation accuracy (measured by Dice score) across diverse datasets by finding
-    a configuration mapping that generalizes without per-dataset manual tuning.
-  regime: Finite-data regime typical of biomedical imaging (tens to hundreds of training cases per dataset),
-    with 3D volumes exhibiting anisotropic voxel spacings and severe foreground-background class imbalance.
-  invariants: The U-Net architecture template, the combined cross-entropy + Dice loss, the deep supervision
-    weight halving scheme, and the instance normalization choice remain fixed across all datasets; only
-    data-dependent parameters are adapted via heuristic rules.
+  objects: 3D biomedical images (volumes with voxel spacing, modality, and intensity
+    distributions), segmentation masks (per-voxel class labels), and a high-dimensional
+    pipeline configuration space encompassing network topology, patch size, batch
+    size, target spacing, loss weighting, ensembling, and postprocessing choices.
+  unknown: The optimal mapping from a dataset fingerprint (image sizes, voxel spacings,
+    modalities, class counts, foreground intensity statistics) to a pipeline fingerprint
+    (all design and hyperparameter choices) that maximizes segmentation accuracy.
+  constraints: Pipeline settings are highly interdependent and dataset-specific; small
+    errors in configuration lead to strong performance drops. Dataset properties vary
+    enormously across tasks in spacing, modality, and class ratios, so settings optimal
+    for one dataset may not generalize to others. GPU memory imposes hard bounds on
+    patch size and batch size.
+  objective: Maximize segmentation accuracy (measured by Dice score) across diverse
+    datasets by finding a configuration mapping that generalizes without per-dataset
+    manual tuning.
+  regime: Finite-data regime typical of biomedical imaging (tens to hundreds of training
+    cases per dataset), with 3D volumes exhibiting anisotropic voxel spacings and
+    severe foreground-background class imbalance.
+  invariants: The U-Net architecture template, the combined cross-entropy + Dice loss,
+    the deep supervision weight halving scheme, and the instance normalization choice
+    remain fixed across all datasets; only data-dependent parameters are adapted via
+    heuristic rules.
 failed_attempts:
 - approach: Expert-driven manual trial-and-error pipeline design
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The high-dimensional optimization problem of jointly selecting dozens of interdependent
-    hyperparameters for 3D biomedical segmentation created a combinatorial explosion; analysis of the
-    KiTS 2019 leaderboard showed that teams using the same architecture variant (3D U-Net with residual
-    connections) produced drastically varying configurations that covered the entire range of evaluation
-    scores, with no clear pattern linking any sub-grouping of architectural variations to consistent performance.
+  why_it_failed: The high-dimensional optimization problem of jointly selecting dozens
+    of interdependent hyperparameters for 3D biomedical segmentation created a combinatorial
+    explosion; analysis of the KiTS 2019 leaderboard showed that teams using the same
+    architecture variant (3D U-Net with residual connections) produced drastically
+    varying configurations that covered the entire range of evaluation scores, with
+    no clear pattern linking any sub-grouping of architectural variations to consistent
+    performance.
   span: s:014
-- approach: Architectural novelty without systematic configuration (novel network variants)
+- approach: Architectural novelty without systematic configuration (novel network
+    variants)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Five out of nine common architectural variants achieved rank 1 on at least one dataset,
-    but none exhibited consistent improvements across all ten tasks; the original nnU-Net configuration
-    ranked first when aggregating results across all datasets, demonstrating that architectural variation
-    alone could not solve the configuration problem.
+  why_it_failed: Five out of nine common architectural variants achieved rank 1 on
+    at least one dataset, but none exhibited consistent improvements across all ten
+    tasks; the original nnU-Net configuration ranked first when aggregating results
+    across all datasets, demonstrating that architectural variation alone could not
+    solve the configuration problem.
   span: s:019
 - approach: Limited cross-dataset evaluation of methodological variations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Evaluation of methodological variations was rarely performed on more than two datasets,
-    and even then the datasets came with largely overlapping properties, making such evaluation unsuitable
-    for drawing general conclusions about which configuration choices generalize across the full diversity
-    of biomedical segmentation tasks.
+  why_it_failed: Evaluation of methodological variations was rarely performed on more
+    than two datasets, and even then the datasets came with largely overlapping properties,
+    making such evaluation unsuitable for drawing general conclusions about which
+    configuration choices generalize across the full diversity of biomedical segmentation
+    tasks.
   span: s:021
 operator_interface:
   requires:
-  - A dataset whose intrinsic properties (size, resolution, class count, intensity statistics) can be
-    summarized as a compact fingerprint
-  - A parameterized pipeline template with clearly separated blueprint, inferred, and empirical parameter
-    groups
-  - A validation split sufficient for cross-validation-driven ensemble and postprocessing decisions
-  - A fixed base architecture template (e.g., encoder-decoder) whose topology can be adapted by heuristic
-    rules
+  - A dataset whose intrinsic properties (size, resolution, class count, intensity
+    statistics) can be summarized as a compact fingerprint
+  - A parameterized pipeline template with clearly separated blueprint, inferred,
+    and empirical parameter groups
+  - A validation split sufficient for cross-validation-driven ensemble and postprocessing
+    decisions
+  - A fixed base architecture template (e.g., encoder-decoder) whose topology can
+    be adapted by heuristic rules
   produces:
-  - A fully configured pipeline (topology, patch size, spacing, batch size, ensembling, postprocessing)
-    derived deterministically from the dataset fingerprint without manual tuning
-  - State-of-the-art or near-state-of-the-art performance across heterogeneous datasets without per-dataset
-    expert intervention
+  - A fully configured pipeline (topology, patch size, spacing, batch size, ensembling,
+    postprocessing) derived deterministically from the dataset fingerprint without
+    manual tuning
+  - State-of-the-art or near-state-of-the-art performance across heterogeneous datasets
+    without per-dataset expert intervention
   conflicts_with:
-  - Datasets whose intrinsic properties fall outside the heuristic rule calibration domain (non-biomedical
-    imaging with fundamentally different structure)
+  - Datasets whose intrinsic properties fall outside the heuristic rule calibration
+    domain (non-biomedical imaging with fundamentally different structure)
   - Extremely small datasets where cross-validation estimates are unreliable for ensemble/postprocessing
     selection
-  - Tasks requiring architectural novelty beyond the fixed template (e.g., transformer-based or graph-based
-    architectures)
+  - Tasks requiring architectural novelty beyond the fixed template (e.g., transformer-based
+    or graph-based architectures)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A deterministic mapping from a dataset''s intrinsic statistical fingerprint to a fully
-    specified pipeline configuration, reducing the high-dimensional manual optimization of interdependent
-    hyperparameters to a set of interpretable heuristic rules that generalize across heterogeneous problem
+  abstract_form: 'A deterministic mapping from a dataset''s intrinsic statistical
+    fingerprint to a fully specified pipeline configuration, reducing the high-dimensional
+    manual optimization of interdependent hyperparameters to a set of interpretable
+    heuristic rules that generalize across heterogeneous problem instances.
+
+    '
+  before_state: 'A parameterized pipeline template with dozens of interdependent hyperparameters
+    (network topology, patch size, target spacing, batch size, ensembling strategy,
+    postprocessing) that must be manually tuned per dataset via expert-driven trial-and-error,
+    where small errors cause strong performance drops and no configuration pattern
+    generalizes across datasets.
+
+    '
+  obstacle: 'The configuration space is high-dimensional and the optimal setting for
+    each hyperparameter depends on complex, non-obvious relations to dataset-specific
+    properties (resolution, anisotropy, class ratios, intensity distributions), making
+    manual optimization intractable and non-transferable across heterogeneous problem
     instances.
 
     '
-  before_state: 'A parameterized pipeline template with dozens of interdependent hyperparameters (network
-    topology, patch size, target spacing, batch size, ensembling strategy, postprocessing) that must be
-    manually tuned per dataset via expert-driven trial-and-error, where small errors cause strong performance
-    drops and no configuration pattern generalizes across datasets.
+  transformation: 'Decompose the pipeline parameter space into three groups—blueprint
+    (fixed defaults), inferred (derived from dataset fingerprint via heuristic rules),
+    and empirical (optimized during training)—then apply a deterministic fingerprint-to-configuration
+    mapping: extract dataset fingerprint (sizes, spacings, modalities, class counts,
+    intensity statistics), apply heuristic rules to infer target spacing, network
+    topology, patch size, cascade trigger, and ensembling/postprocessing choices,
+    yielding a fully specified pipeline without manual intervention.
 
     '
-  obstacle: 'The configuration space is high-dimensional and the optimal setting for each hyperparameter
-    depends on complex, non-obvious relations to dataset-specific properties (resolution, anisotropy,
-    class ratios, intensity distributions), making manual optimization intractable and non-transferable
-    across heterogeneous problem instances.
-
-    '
-  transformation: 'Decompose the pipeline parameter space into three groups—blueprint (fixed defaults),
-    inferred (derived from dataset fingerprint via heuristic rules), and empirical (optimized during training)—then
-    apply a deterministic fingerprint-to-configuration mapping: extract dataset fingerprint (sizes, spacings,
-    modalities, class counts, intensity statistics), apply heuristic rules to infer target spacing, network
-    topology, patch size, cascade trigger, and ensembling/postprocessing choices, yielding a fully specified
-    pipeline without manual intervention.
-
-    '
-  invariant_exploited: 'The structural invariant that suitable pipeline settings are a deterministic function
-    of the dataset fingerprint under complex but learnable relations; by encoding domain knowledge as
-    explicit heuristic rules rather than implicit expert intuition, the mapping becomes reproducible and
-    generalizable across datasets whose fingerprints vary along the dimensions the rules are sensitive
+  invariant_exploited: 'The structural invariant that suitable pipeline settings are
+    a deterministic function of the dataset fingerprint under complex but learnable
+    relations; by encoding domain knowledge as explicit heuristic rules rather than
+    implicit expert intuition, the mapping becomes reproducible and generalizable
+    across datasets whose fingerprints vary along the dimensions the rules are sensitive
     to.
 
     '
-  cost_paid: 'The heuristic rules are calibrated to a specific problem domain (biomedical image segmentation)
-    and its characteristic dataset property distributions; datasets outside this domain or with fundamentally
-    different structure require rule recalibration. Cross-validation for ensemble and postprocessing decisions
-    assumes sufficient training data for reliable validation estimates. The iterative GPU memory budget
-    fitting is approximate, and edge cases with extreme anisotropy or very small datasets may stress heuristic
-    boundaries.
+  cost_paid: 'The heuristic rules are calibrated to a specific problem domain (biomedical
+    image segmentation) and its characteristic dataset property distributions; datasets
+    outside this domain or with fundamentally different structure require rule recalibration.
+    Cross-validation for ensemble and postprocessing decisions assumes sufficient
+    training data for reliable validation estimates. The iterative GPU memory budget
+    fitting is approximate, and edge cases with extreme anisotropy or very small datasets
+    may stress heuristic boundaries.
 
     '
   preconditions:
-  - A fixed base architecture template whose topology can be adapted by heuristic rules (not a task requiring
-    a fundamentally different architecture class)
-  - A dataset whose intrinsic properties can be compactly fingerprinted (sizes, spacings, class counts,
-    intensity statistics)
-  - A sufficiently large training set to support cross-validation-driven ensemble and postprocessing selection
-  - A pipeline parameter space that decomposes cleanly into blueprint, inferred, and empirical groups
+  - A fixed base architecture template whose topology can be adapted by heuristic
+    rules (not a task requiring a fundamentally different architecture class)
+  - A dataset whose intrinsic properties can be compactly fingerprinted (sizes, spacings,
+    class counts, intensity statistics)
+  - A sufficiently large training set to support cross-validation-driven ensemble
+    and postprocessing selection
+  - A pipeline parameter space that decomposes cleanly into blueprint, inferred, and
+    empirical groups
   failure_modes:
-  - Datasets outside the heuristic calibration domain (non-biomedical imaging with different structural
-    properties) where inferred parameters are suboptimal or the rules do not apply
-  - Extremely small datasets where cross-validation estimates are too noisy for reliable ensemble and
-    postprocessing decisions
-  - Tasks requiring architectural paradigms outside the fixed template (e.g., attention-based, graph-based,
-    or non-encoder-decoder architectures)
-  - Extreme anisotropy or very small image volumes where heuristic boundary conditions (e.g., cascade
-    trigger threshold, patch reduction floor) produce degenerate configurations
+  - Datasets outside the heuristic calibration domain (non-biomedical imaging with
+    different structural properties) where inferred parameters are suboptimal or the
+    rules do not apply
+  - Extremely small datasets where cross-validation estimates are too noisy for reliable
+    ensemble and postprocessing decisions
+  - Tasks requiring architectural paradigms outside the fixed template (e.g., attention-based,
+    graph-based, or non-encoder-decoder architectures)
+  - Extreme anisotropy or very small image volumes where heuristic boundary conditions
+    (e.g., cascade trigger threshold, patch reduction floor) produce degenerate configurations
 sources:
 - id: ARXIV-1904.08128
-  title: 'nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation'
+  title: 'nnU-Net: a self-configuring method for deep learning-based biomedical image
+    segmentation'
   url: https://doi.org/10.1038/s41592-020-01008-z
 solves:
 - P-nnu-net-a-self-configuring-method-for-deep-learning-base
@@ -204,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,129 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c51e0caa780b2db772a12dc5f509031798c5b58400e40241b0ad8ebb0cb0775f
-one_sentence_insight: Transaction fee mechanisms must be tested against off-chain miner deviations and
-  miner-user collusion, not just on-chain rules, revealing that no canonical mechanism satisfies all three
-  simplicity properties simultaneously.
-the_trick: Model the miner as a strategic gatekeeper who can run off-chain side contracts or collude with
-  users, then evaluate each canonical TFM against three distinct simplicity properties—on-chain simplicity,
-  off-chain influence proofness, and strong collusion proofness—within a unified game-theoretic framework.
-  This separation exposes that EIP-1559 fails off-chain influence proofness (miner posts a higher off-chain
-  price and censors) while C(k+1)PA fails strong collusion proofness (a colluding user bids inflated virtual
-  values to displace honest bidders).
-counterfactual: Without separating the three properties, one would incorrectly conclude EIP-1559 is fully
-  collusion-resistant, missing that a miner can post an off-chain price φ⁻¹(p), collect the spread from
-  users, and censor the rest for strictly positive profit. Prior frameworks that assumed truthful user
-  strategies also misclassified the winner-pays-bid mechanism as collusion-resistant.
+one_sentence_insight: Transaction fee mechanisms must be tested against off-chain
+  miner deviations and miner-user collusion, not just on-chain rules, revealing that
+  no canonical mechanism satisfies all three simplicity properties simultaneously.
+the_trick: Model the miner as a strategic gatekeeper who can run off-chain side contracts
+  or collude with users, then evaluate each canonical TFM against three distinct simplicity
+  properties—on-chain simplicity, off-chain influence proofness, and strong collusion
+  proofness—within a unified game-theoretic framework. This separation exposes that
+  EIP-1559 fails off-chain influence proofness (miner posts a higher off-chain price
+  and censors) while C(k+1)PA fails strong collusion proofness (a colluding user bids
+  inflated virtual values to displace honest bidders).
+counterfactual: Without separating the three properties, one would incorrectly conclude
+  EIP-1559 is fully collusion-resistant, missing that a miner can post an off-chain
+  price φ⁻¹(p), collect the spread from users, and censor the rest for strictly positive
+  profit. Prior frameworks that assumed truthful user strategies also misclassified
+  the winner-pays-bid mechanism as collusion-resistant.
 enabling_conditions:
-- Miner modeled as a gatekeeper with ability to fabricate, censor, or run off-chain mechanisms
+- Miner modeled as a gatekeeper with ability to fabricate, censor, or run off-chain
+  mechanisms
 - Equilibrium-level (not mechanism-level) analysis of simplicity properties
 - Formal on-chain and off-chain games defined separately with distinct strategy spaces
-- Regular distributions assumed so virtual value functions are monotone and monopoly reserves well-defined
+- Regular distributions assumed so virtual value functions are monotone and monopoly
+  reserves well-defined
 problem_structure:
-  objects: Transaction fee mechanisms (TFMs) mapping user bids to block inclusion and payment rules; miner
-    gatekeeper strategies; off-chain side-contract mechanisms; miner-user coalition deviation strategies;
-    virtual value functions φ(v) derived from user value distributions.
-  unknown: Whether each canonical TFM satisfies all three simplicity properties (on-chain simplicity,
-    off-chain influence proofness, strong collusion proofness) simultaneously, and which equilibria support
-    each property.
-  constraints: Users have private values drawn from known distributions; miner sees bids but not values;
-    miner can censor or fabricate bids; burnt payments (EIP-1559) are unrecoverable; block capacity may
-    be unlimited (simplified) or finite; regular distributions assumed for virtual value monotonicity.
-  objective: Classify each canonical TFM by which subset of the three simplicity properties holds, identifying
-    explicit profitable deviations (off-chain or collusion) where properties fail.
-  regime: Finite-user Bayesian auction setting with regular value distributions; simplified unlimited-supply
-    regime for EIP-1559 analysis; monopoly reserve set at φ⁻¹(0).
-  invariants: On-chain truthful bidding equilibrium (DSIC) for EIP-1559 and C(k+1)PA; revenue optimality
-    of C(k+1)PA over all BNE for regular distributions; non-colluding users' best responses unaffected
-    by collusion in C(k+1)PA.
+  objects: Transaction fee mechanisms (TFMs) mapping user bids to block inclusion
+    and payment rules; miner gatekeeper strategies; off-chain side-contract mechanisms;
+    miner-user coalition deviation strategies; virtual value functions φ(v) derived
+    from user value distributions.
+  unknown: Whether each canonical TFM satisfies all three simplicity properties (on-chain
+    simplicity, off-chain influence proofness, strong collusion proofness) simultaneously,
+    and which equilibria support each property.
+  constraints: Users have private values drawn from known distributions; miner sees
+    bids but not values; miner can censor or fabricate bids; burnt payments (EIP-1559)
+    are unrecoverable; block capacity may be unlimited (simplified) or finite; regular
+    distributions assumed for virtual value monotonicity.
+  objective: Classify each canonical TFM by which subset of the three simplicity properties
+    holds, identifying explicit profitable deviations (off-chain or collusion) where
+    properties fail.
+  regime: Finite-user Bayesian auction setting with regular value distributions; simplified
+    unlimited-supply regime for EIP-1559 analysis; monopoly reserve set at φ⁻¹(0).
+  invariants: On-chain truthful bidding equilibrium (DSIC) for EIP-1559 and C(k+1)PA;
+    revenue optimality of C(k+1)PA over all BNE for regular distributions; non-colluding
+    users' best responses unaffected by collusion in C(k+1)PA.
 failed_attempts:
 - approach: OCA-proofness (Roughgarden 2020) assuming truthful user strategies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: By assuming users play truth-telling strategies, this framework conflated mechanism properties
-    with equilibrium properties, causing it to classify the winner-pays-bid mechanism as collusion-resistant
-    even though it is not strongly collusion proof when users play their actual equilibrium strategies
-    (bid shading).
+  why_it_failed: By assuming users play truth-telling strategies, this framework conflated
+    mechanism properties with equilibrium properties, causing it to classify the winner-pays-bid
+    mechanism as collusion-resistant even though it is not strongly collusion proof
+    when users play their actual equilibrium strategies (bid shading).
   span: s:042
 - approach: Side-contract proofness (Chung & Shi 2023) assuming truthful user strategies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This framework also assumed truthful user strategies, obscuring critical miner-user coalition
-    deviations available under actual equilibrium play, and its analysis of EIP-1559 assumed a pricing
-    oracle ensuring demand never exceeds supply, missing the off-chain influence proofness failure in
-    the simplified unlimited-supply setting.
+  why_it_failed: This framework also assumed truthful user strategies, obscuring critical
+    miner-user coalition deviations available under actual equilibrium play, and its
+    analysis of EIP-1559 assumed a pricing oracle ensuring demand never exceeds supply,
+    missing the off-chain influence proofness failure in the simplified unlimited-supply
+    setting.
   span: s:034
-- approach: Treating simplicity as a property of the mechanism itself rather than of a particular equilibrium
-    strategy profile
+- approach: Treating simplicity as a property of the mechanism itself rather than
+    of a particular equilibrium strategy profile
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This conflation obscured that the winner-pays-bid mechanism admits two distinct equilibria
-    with different simplicity profiles, making it impossible to correctly classify collusion resistance
-    without equilibrium-level analysis.
+  why_it_failed: This conflation obscured that the winner-pays-bid mechanism admits
+    two distinct equilibria with different simplicity profiles, making it impossible
+    to correctly classify collusion resistance without equilibrium-level analysis.
   span: s:034
 operator_interface:
   requires:
-  - A strategic agent model with explicit information asymmetry between a gatekeeper and multiple private-value
-    participants
-  - A well-defined equilibrium strategy profile (not merely a mechanism-level truthfulness assumption)
+  - A strategic agent model with explicit information asymmetry between a gatekeeper
+    and multiple private-value participants
+  - A well-defined equilibrium strategy profile (not merely a mechanism-level truthfulness
+    assumption)
   - A regular virtual-value function admitting a monotone inverse for revenue characterization
   produces:
-  - A partition of each mechanism into which of three distinct simplicity properties (on-chain, off-chain,
-    collusion) hold or fail at the equilibrium level
-  - Explicit constructive deviations (off-chain side contracts or coalition bids) whenever a property
-    fails
+  - A partition of each mechanism into which of three distinct simplicity properties
+    (on-chain, off-chain, collusion) hold or fail at the equilibrium level
+  - Explicit constructive deviations (off-chain side contracts or coalition bids)
+    whenever a property fails
   conflicts_with:
-  - Mechanisms with finite capacity where equilibrium structure changes qualitatively from the unlimited-supply
-    regime
-  - Irregular distributions where virtual-value monotonicity and monopoly-reserve characterization break
-    down
+  - Mechanisms with finite capacity where equilibrium structure changes qualitatively
+    from the unlimited-supply regime
+  - Irregular distributions where virtual-value monotonicity and monopoly-reserve
+    characterization break down
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Decompose a single strategic-design evaluation into three independent equilibrium-level
-    simplicity properties, then construct explicit profitable deviations (off-chain or coalition-based)
-    to determine which properties each mechanism satisfies.
+  abstract_form: 'Decompose a single strategic-design evaluation into three independent
+    equilibrium-level simplicity properties, then construct explicit profitable deviations
+    (off-chain or coalition-based) to determine which properties each mechanism satisfies.
 
     '
-  before_state: 'A mechanism mapping private participant types to allocation and payment rules, evaluated
-    under a single undifferentiated notion of "simplicity" or "collusion resistance" that conflates on-chain
-    compliance, off-chain influence, and coalition stability.
+  before_state: 'A mechanism mapping private participant types to allocation and payment
+    rules, evaluated under a single undifferentiated notion of "simplicity" or "collusion
+    resistance" that conflates on-chain compliance, off-chain influence, and coalition
+    stability.
 
     '
-  obstacle: 'Treating simplicity as a property of the mechanism alone (assuming all participants play
-    truthful strategies) obscures profitable deviations available when participants play their actual
-    equilibrium strategies, causing false-positive classifications of collusion resistance.
+  obstacle: 'Treating simplicity as a property of the mechanism alone (assuming all
+    participants play truthful strategies) obscures profitable deviations available
+    when participants play their actual equilibrium strategies, causing false-positive
+    classifications of collusion resistance.
 
     '
-  transformation: 'Elevate the evaluation unit from the mechanism to the equilibrium strategy profile;
-    define three orthogonal deviation games (on-chain best-response, off-chain side-contract, miner–participant
-    coalition); solve each game independently and classify the mechanism by which deviation games admit
-    profitable deviations.
+  transformation: 'Elevate the evaluation unit from the mechanism to the equilibrium
+    strategy profile; define three orthogonal deviation games (on-chain best-response,
+    off-chain side-contract, miner–participant coalition); solve each game independently
+    and classify the mechanism by which deviation games admit profitable deviations.
 
     '
-  invariant_exploited: 'Revenue equivalence under regular distributions: the revenue-optimal auction achieves
-    the same expected revenue as any Bayes-Nash equilibrium, making off-chain deviation unprofitable for
-    that mechanism but leaving coalition deviation profitable because the coalition can reallocate surplus
-    among its members.
+  invariant_exploited: 'Revenue equivalence under regular distributions: the revenue-optimal
+    auction achieves the same expected revenue as any Bayes-Nash equilibrium, making
+    off-chain deviation unprofitable for that mechanism but leaving coalition deviation
+    profitable because the coalition can reallocate surplus among its members.
 
     '
-  cost_paid: 'No single mechanism satisfies all three properties simultaneously; satisfying off-chain
-    influence proofness (revenue optimality) necessarily permits coalition deviations that reallocate
-    surplus, and satisfying strong collusion proofness (zero or minimal extractable surplus) permits off-chain
-    extraction via posted-price side contracts.
+  cost_paid: 'No single mechanism satisfies all three properties simultaneously; satisfying
+    off-chain influence proofness (revenue optimality) necessarily permits coalition
+    deviations that reallocate surplus, and satisfying strong collusion proofness
+    (zero or minimal extractable surplus) permits off-chain extraction via posted-price
+    side contracts.
 
     '
   preconditions:
   - Participant value distributions are regular (virtual-value function is monotone)
   - The gatekeeper observes bids but not private values directly
-  - Equilibrium existence and uniqueness (or explicit enumeration of multiple equilibria) is established
-    for the on-chain game
+  - Equilibrium existence and uniqueness (or explicit enumeration of multiple equilibria)
+    is established for the on-chain game
   failure_modes:
-  - Irregular distributions where virtual-value monotonicity fails and the monopoly reserve is not uniquely
-    characterized
-  - Finite-capacity regimes where equilibrium structure shifts qualitatively and the unlimited-supply
-    deviation constructions no longer apply
-  - Mechanisms with multiple equilibria where simplicity properties differ across equilibria, requiring
-    equilibrium-specific rather than mechanism-level classification
+  - Irregular distributions where virtual-value monotonicity fails and the monopoly
+    reserve is not uniquely characterized
+  - Finite-capacity regimes where equilibrium structure shifts qualitatively and the
+    unlimited-supply deviation constructions no longer apply
+  - Mechanisms with multiple equilibria where simplicity properties differ across
+    equilibria, requiring equilibrium-specific rather than mechanism-level classification
 sources:
 - id: ARXIV-2410.07566
   title: Revisiting the Primitives of Transaction Fee Mechanism Design
@@ -179,6 +191,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

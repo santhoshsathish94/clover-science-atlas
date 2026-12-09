@@ -12,139 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: f64f047d2f172a8e2a65ff32eea2fc0a01573b739c6b763e1f271266a6fd4975
-one_sentence_insight: Replacing the angular-only Fourier dictionary with a polar-domain dictionary that
-  jointly samples angle and distance restores sparsity for near-field XL-MIMO channel estimation.
-the_trick: Build a polar-domain transform matrix whose columns are near-field steering vectors sampled
-  over a 2D grid of angles and distances, so each propagation path concentrates its energy into a single
-  polar-domain bin instead of smearing across many angular bins. The grid is designed by applying the
-  Fresnel approximation to decouple column coherence into a linear (angle-only) and quadratic (angle-distance
-  coupled) phase term, yielding uniform angular sampling on distance rings and non-uniform distance sampling
-  governed by a coherence threshold.
-counterfactual: Without the polar-domain representation, a near-field steering vector projected onto the
-  angular Fourier basis spreads its energy across many angular bins (the energy spread effect), destroying
-  the sparsity that all compressive-sensing algorithms depend on, so recovery fails entirely. Existing
-  near-field localization methods that assume full-dimensional observations also break down because practical
+one_sentence_insight: Replacing the angular-only Fourier dictionary with a polar-domain
+  dictionary that jointly samples angle and distance restores sparsity for near-field
+  XL-MIMO channel estimation.
+the_trick: Build a polar-domain transform matrix whose columns are near-field steering
+  vectors sampled over a 2D grid of angles and distances, so each propagation path
+  concentrates its energy into a single polar-domain bin instead of smearing across
+  many angular bins. The grid is designed by applying the Fresnel approximation to
+  decouple column coherence into a linear (angle-only) and quadratic (angle-distance
+  coupled) phase term, yielding uniform angular sampling on distance rings and non-uniform
+  distance sampling governed by a coherence threshold.
+counterfactual: Without the polar-domain representation, a near-field steering vector
+  projected onto the angular Fourier basis spreads its energy across many angular
+  bins (the energy spread effect), destroying the sparsity that all compressive-sensing
+  algorithms depend on, so recovery fails entirely. Existing near-field localization
+  methods that assume full-dimensional observations also break down because practical
   XL-MIMO has far fewer RF chains than antennas.
 enabling_conditions:
-- The BS-user distance must exceed 0.5*sqrt(D^3/lambda_c) so the Fresnel approximation remains valid throughout
-  the near-field region.
-- The number of propagation paths L must be small enough that the polar-domain grid size Q remains computationally
-  tractable.
-- The coherence threshold Delta must be chosen to balance grid density (small Delta inflates Q) against
-  missing true path components (large Delta loses resolution).
+- The BS-user distance must exceed 0.5*sqrt(D^3/lambda_c) so the Fresnel approximation
+  remains valid throughout the near-field region.
+- The number of propagation paths L must be small enough that the polar-domain grid
+  size Q remains computationally tractable.
+- The coherence threshold Delta must be chosen to balance grid density (small Delta
+  inflates Q) against missing true path components (large Delta loses resolution).
 problem_structure:
-  objects: A near-field channel vector h_m in C^N observed through a compressed measurement y_m = A h_m
-    + n_m, where A is the RF-chain-to-antenna mapping with N_RF << N. The channel is a superposition of
-    L propagation paths, each characterized by a gain, angle, and distance, encoded in near-field steering
-    vectors b(theta, r) whose phase is nonlinear in antenna index.
-  unknown: The sparse support (path angles, distances, and gains) of the near-field channel in a suitable
-    transform domain, recoverable from underdetermined compressed observations.
-  constraints: Hybrid architecture enforces N_RF << N RF chains, making direct observation impossible.
-    Pilot overhead must remain low. The channel is assumed sparse in some domain. The near-field steering
-    vector phase is nonlinear in antenna index due to spherical wavefront geometry r^(n) = sqrt(r_l^2
-    + delta_n^2 d^2 - 2 r_l theta_l delta_n d).
-  objective: Recover the sparse polar-domain representation of the near-field channel from compressed
-    observations, enabling accurate CSI for hybrid precoding with minimal pilot overhead.
-  regime: Extremely large antenna arrays (N in hundreds) at mmWave/THz frequencies where the Rayleigh
-    distance Z = 0.5 N^2 lambda_c far exceeds typical user distances, placing users deep in the near-field.
-    The Fresnel approximation holds when r > 0.5*sqrt(D^3/lambda_c), which is much smaller than Z.
-  invariants: The number of propagation paths L is fixed and small relative to N. The antenna spacing
-    d = lambda_c/2 is fixed. The polar-domain coherence structure is governed by the Fresnel-approximated
-    phase, which decouples into linear and quadratic terms whose magnitudes depend only on angle differences
-    and inverse-distance differences.
+  objects: A near-field channel vector h_m in C^N observed through a compressed measurement
+    y_m = A h_m + n_m, where A is the RF-chain-to-antenna mapping with N_RF << N.
+    The channel is a superposition of L propagation paths, each characterized by a
+    gain, angle, and distance, encoded in near-field steering vectors b(theta, r)
+    whose phase is nonlinear in antenna index.
+  unknown: The sparse support (path angles, distances, and gains) of the near-field
+    channel in a suitable transform domain, recoverable from underdetermined compressed
+    observations.
+  constraints: Hybrid architecture enforces N_RF << N RF chains, making direct observation
+    impossible. Pilot overhead must remain low. The channel is assumed sparse in some
+    domain. The near-field steering vector phase is nonlinear in antenna index due
+    to spherical wavefront geometry r^(n) = sqrt(r_l^2 + delta_n^2 d^2 - 2 r_l theta_l
+    delta_n d).
+  objective: Recover the sparse polar-domain representation of the near-field channel
+    from compressed observations, enabling accurate CSI for hybrid precoding with
+    minimal pilot overhead.
+  regime: Extremely large antenna arrays (N in hundreds) at mmWave/THz frequencies
+    where the Rayleigh distance Z = 0.5 N^2 lambda_c far exceeds typical user distances,
+    placing users deep in the near-field. The Fresnel approximation holds when r >
+    0.5*sqrt(D^3/lambda_c), which is much smaller than Z.
+  invariants: The number of propagation paths L is fixed and small relative to N.
+    The antenna spacing d = lambda_c/2 is fixed. The polar-domain coherence structure
+    is governed by the Fresnel-approximated phase, which decouples into linear and
+    quadratic terms whose magnitudes depend only on angle differences and inverse-distance
+    differences.
 failed_attempts:
-- approach: Angular-domain compressive sensing (OMP, SOMP, message passing) assuming far-field planar
-    wavefronts
+- approach: Angular-domain compressive sensing (OMP, SOMP, message passing) assuming
+    far-field planar wavefronts
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods rely on angular-domain sparsity, which holds only under the far-field planar-wavefront
-    assumption where the steering vector phase is linear in antenna index. In the near-field, the spherical
-    wavefront introduces a nonlinear phase, causing each path's energy to spread across many angular bins
-    (the energy spread effect), so the angular-domain representation is no longer sparse and CS recovery
-    fails.
+  why_it_failed: These methods rely on angular-domain sparsity, which holds only under
+    the far-field planar-wavefront assumption where the steering vector phase is linear
+    in antenna index. In the near-field, the spherical wavefront introduces a nonlinear
+    phase, causing each path's energy to spread across many angular bins (the energy
+    spread effect), so the angular-domain representation is no longer sparse and CS
+    recovery fails.
   span: s:009
-- approach: Near-field localization via subspace methods, high-order MUSIC, or improved OMP
+- approach: Near-field localization via subspace methods, high-order MUSIC, or improved
+    OMP
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods assume the received signal dimension is at least as large as the channel
-    dimension, which is violated in practical XL-MIMO hybrid architectures where the number of RF-chain
-    observations PN_RF is far smaller than the number of antennas N, making the channel unobservable from
-    the compressed measurements alone.
+  why_it_failed: These methods assume the received signal dimension is at least as
+    large as the channel dimension, which is violated in practical XL-MIMO hybrid
+    architectures where the number of RF-chain observations PN_RF is far smaller than
+    the number of antennas N, making the channel unobservable from the compressed
+    measurements alone.
   span: s:007
 operator_interface:
   requires:
-  - A linear observation model y = A·h + n with compressed measurements (fewer observations than ambient
-    dimension)
-  - A known parametric family of forward-propagation vectors indexed by continuous physical parameters
-    (angle, distance)
-  - A validity regime for the quadratic (Fresnel) approximation of the exact phase function
+  - A linear observation model y = A·h + n with compressed measurements (fewer observations
+    than ambient dimension)
+  - A known parametric family of forward-propagation vectors indexed by continuous
+    physical parameters (angle, distance)
+  - A validity regime for the quadratic (Fresnel) approximation of the exact phase
+    function
   produces:
-  - A sparse representation in an enlarged polar grid where each source path concentrates energy into
-    a single grid cell
-  - A structured sampling grid (uniform in one coordinate, non-uniform in the other) derived from pairwise-coherence
-    thresholds
+  - A sparse representation in an enlarged polar grid where each source path concentrates
+    energy into a single grid cell
+  - A structured sampling grid (uniform in one coordinate, non-uniform in the other)
+    derived from pairwise-coherence thresholds
   conflicts_with:
-  - Operating regime where the quadratic phase approximation itself breaks down (source too close relative
-    to aperture size)
-  - Number of true paths so large that the polar grid dimension becomes impractically larger than the
-    ambient dimension
+  - Operating regime where the quadratic phase approximation itself breaks down (source
+    too close relative to aperture size)
+  - Number of true paths so large that the polar grid dimension becomes impractically
+    larger than the ambient dimension
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: overcomplete_parameterized_dictionary_expansion
   dimension_preserving: false
   bijective: false
-  abstract_form: 'Replace a low-dimensional transform basis (whose columns are parameterized by a subset
-    of the true signal parameters) with an enlarged transform basis parameterized by the full set of physical
-    parameters, so that each source concentrates energy into a single basis element rather than spreading
-    across many.
+  abstract_form: 'Replace a low-dimensional transform basis (whose columns are parameterized
+    by a subset of the true signal parameters) with an enlarged transform basis parameterized
+    by the full set of physical parameters, so that each source concentrates energy
+    into a single basis element rather than spreading across many.
 
     '
-  before_state: 'A signal expressed in a domain whose basis vectors depend on only a subset of the true
-    source parameters (e.g., direction only), while the true sources depend on additional parameters (e.g.,
-    distance) that introduce nonlinear phase variation across the measurement aperture.
+  before_state: 'A signal expressed in a domain whose basis vectors depend on only
+    a subset of the true source parameters (e.g., direction only), while the true
+    sources depend on additional parameters (e.g., distance) that introduce nonlinear
+    phase variation across the measurement aperture.
 
     '
-  obstacle: 'The nonlinear dependence of the forward model on the full parameter set causes each source''s
-    energy to smear across many basis elements in the reduced-parameter domain, destroying the sparsity
-    that downstream recovery algorithms require.
+  obstacle: 'The nonlinear dependence of the forward model on the full parameter set
+    causes each source''s energy to smear across many basis elements in the reduced-parameter
+    domain, destroying the sparsity that downstream recovery algorithms require.
 
     '
-  transformation: 'Construct an enlarged transform matrix whose columns are forward-model vectors sampled
-    over a 2D grid of the full parameter space (angle × distance). Derive the grid spacing from a pairwise-coherence
-    analysis: apply a quadratic (Fresnel) approximation to decouple the coherence into a linear-phase
-    part (governing one coordinate) and a quadratic-phase part (governing the other), then set uniform
-    sampling on coherence-isolated slices for the linear coordinate and non-uniform (inverse-integer)
-    sampling for the quadratic coordinate, each calibrated to a target coherence threshold Δ.
+  transformation: 'Construct an enlarged transform matrix whose columns are forward-model
+    vectors sampled over a 2D grid of the full parameter space (angle × distance).
+    Derive the grid spacing from a pairwise-coherence analysis: apply a quadratic
+    (Fresnel) approximation to decouple the coherence into a linear-phase part (governing
+    one coordinate) and a quadratic-phase part (governing the other), then set uniform
+    sampling on coherence-isolated slices for the linear coordinate and non-uniform
+    (inverse-integer) sampling for the quadratic coordinate, each calibrated to a
+    target coherence threshold Δ.
 
     '
-  invariant_exploited: 'The Fresnel (second-order Taylor) expansion of the exact distance function separates
-    the phase into a term linear in the aperture index (angle-only) and a term quadratic in the aperture
-    index (angle–distance coupled). On a level set of the quadratic-phase coefficient, the two basis vectors
-    become mutually coherent only through the linear-phase term, recovering far-field-like orthogonality
+  invariant_exploited: 'The Fresnel (second-order Taylor) expansion of the exact distance
+    function separates the phase into a term linear in the aperture index (angle-only)
+    and a term quadratic in the aperture index (angle–distance coupled). On a level
+    set of the quadratic-phase coefficient, the two basis vectors become mutually
+    coherent only through the linear-phase term, recovering far-field-like orthogonality
     and enabling independent sampling rules per coordinate.
 
     '
-  cost_paid: 'The polar grid size Q exceeds the ambient dimension N (Q > N), increasing the dictionary
-    size and computational cost of sparse recovery. The coherence threshold Δ trades grid density against
-    recovery fidelity: smaller Δ yields finer grids (larger Q, higher cost) but lower risk of missing
-    true components; larger Δ risks aliasing. The Fresnel approximation itself introduces a validity boundary
-    at a minimum source distance.
+  cost_paid: 'The polar grid size Q exceeds the ambient dimension N (Q > N), increasing
+    the dictionary size and computational cost of sparse recovery. The coherence threshold
+    Δ trades grid density against recovery fidelity: smaller Δ yields finer grids
+    (larger Q, higher cost) but lower risk of missing true components; larger Δ risks
+    aliasing. The Fresnel approximation itself introduces a validity boundary at a
+    minimum source distance.
 
     '
   preconditions:
-  - The exact forward-model phase admits a valid second-order (Fresnel) Taylor expansion over the operating
-    range of the nuisance parameter (distance).
-  - The number of true sources L is small enough that the polar-domain sparsity level remains well below
-    the number of compressed measurements.
-  - The pairwise coherence between two grid columns can be upper-bounded by a function of the parameter
-    separation alone (enabling grid design independent of the specific signal realization).
+  - The exact forward-model phase admits a valid second-order (Fresnel) Taylor expansion
+    over the operating range of the nuisance parameter (distance).
+  - The number of true sources L is small enough that the polar-domain sparsity level
+    remains well below the number of compressed measurements.
+  - The pairwise coherence between two grid columns can be upper-bounded by a function
+    of the parameter separation alone (enabling grid design independent of the specific
+    signal realization).
   failure_modes:
-  - Source distance falls below the Fresnel validity boundary, invalidating the coherence decoupling and
-    the derived grid design.
-  - Number of true paths L is large enough that the required polar grid Q becomes prohibitively large
-    relative to the measurement budget, degrading recovery.
-  - Coherence threshold Δ chosen too aggressively (too large), causing adjacent true paths to alias into
-    a single grid cell and become unrecoverable.
+  - Source distance falls below the Fresnel validity boundary, invalidating the coherence
+    decoupling and the derived grid design.
+  - Number of true paths L is large enough that the required polar grid Q becomes
+    prohibitively large relative to the measurement budget, degrading recovery.
+  - Coherence threshold Δ chosen too aggressively (too large), causing adjacent true
+    paths to alias into a single grid cell and become unrecoverable.
 sources:
 - id: ARXIV-2108.07581
   title: 'Channel Estimation for Extremely Large-Scale MIMO: Far-Field or Near-Field?'
@@ -190,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

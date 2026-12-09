@@ -12,144 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3073c6d8dbc2d7566daee2908a392064cbea6a24a7495841cb9d959f592be849
-one_sentence_insight: A multilayer stack of magnetically-doped topological-insulator thin films realizes
-  the simplest 3D Weyl semimetal with exactly two opposite-chirality Dirac nodes.
-the_trick: Breaking time-reversal symmetry via magnetic exchange splitting splits a degenerate Dirac point
-  into two nondegenerate Weyl nodes separated along the growth axis, stabilizing the Weyl semimetal as
-  a robust intermediate phase. The multilayer heterostructure geometry—alternating TI films and ordinary-insulator
-  spacers—provides a clean, fabricable platform where inter-layer and intra-layer tunneling amplitudes
-  control the band dispersion, and the exchange mass tunes the system through a sequence of topological
-  phase transitions.
-counterfactual: 'Without magnetic doping, the two would-be Weyl nodes sit at the same momentum-space point
-  and are topologically unstable: any perturbation immediately gaps the spectrum, leaving only a critical
-  point rather than a stable Weyl semimetal phase.'
+one_sentence_insight: A multilayer stack of magnetically-doped topological-insulator
+  thin films realizes the simplest 3D Weyl semimetal with exactly two opposite-chirality
+  Dirac nodes.
+the_trick: Breaking time-reversal symmetry via magnetic exchange splitting splits
+  a degenerate Dirac point into two nondegenerate Weyl nodes separated along the growth
+  axis, stabilizing the Weyl semimetal as a robust intermediate phase. The multilayer
+  heterostructure geometry—alternating TI films and ordinary-insulator spacers—provides
+  a clean, fabricable platform where inter-layer and intra-layer tunneling amplitudes
+  control the band dispersion, and the exchange mass tunes the system through a sequence
+  of topological phase transitions.
+counterfactual: 'Without magnetic doping, the two would-be Weyl nodes sit at the same
+  momentum-space point and are topologically unstable: any perturbation immediately
+  gaps the spectrum, leaving only a critical point rather than a stable Weyl semimetal
+  phase.'
 enabling_conditions:
-- Time-reversal symmetry broken by magnetic doping to produce a nonzero exchange splitting m that separates
-  the Weyl nodes in momentum space.
-- Multilayer heterostructure with controlled intra-layer tunneling Delta_S and inter-layer tunneling Delta_D
-  to engineer the 3D band dispersion.
-- Exchange mass m tuned into the window |Delta_S - Delta_D| < m < m_c2 so that the Weyl semimetal phase
-  is stabilized between the ordinary insulator and the quantum anomalous Hall insulator.
+- Time-reversal symmetry broken by magnetic doping to produce a nonzero exchange splitting
+  m that separates the Weyl nodes in momentum space.
+- Multilayer heterostructure with controlled intra-layer tunneling Delta_S and inter-layer
+  tunneling Delta_D to engineer the 3D band dispersion.
+- Exchange mass m tuned into the window |Delta_S - Delta_D| < m < m_c2 so that the
+  Weyl semimetal phase is stabilized between the ordinary insulator and the quantum
+  anomalous Hall insulator.
 problem_structure:
-  objects: A periodic multilayer heterostructure of 3D topological-insulator thin films (e.g., Bi2Se3)
-    separated by ordinary-insulator spacers, with magnetic dopants introducing exchange spin splitting.
-    Each TI layer hosts two 2D Dirac surface states that hybridize via tunneling into a 3D bandstructure.
-  unknown: The phase diagram as a function of exchange mass m and tunneling amplitudes Delta_S, Delta_D—specifically
-    the locations of topological phase boundaries and the momentum-space positions of Weyl nodes.
-  constraints: Time-reversal symmetry must be broken (m nonzero) to allow Weyl node separation. The total
-    chirality of all Weyl nodes must sum to zero (Nielsen-Ninomiya theorem). The 3D Bloch Hamiltonian
-    must respect the discrete translational symmetry of the multilayer period d.
-  objective: Identify the parameter regime where a stable 3D Weyl semimetal phase exists with exactly
-    two Weyl nodes of opposite chirality, and characterize the associated topological invariants (anomalous
-    Hall conductivity, chiral edge states).
-  regime: A quasi-2D-to-3D crossover regime in a thin-film multilayer with period d, where inter-layer
-    tunneling hybridizes 2D surface Dirac cones into a 3D dispersion. The relevant energy scale is set
-    by the tunneling amplitudes Delta_S, Delta_D and the exchange mass m.
-  invariants: Total chirality of Weyl nodes is conserved (must sum to zero). The Chern number of each
-    k_z slice changes by one when the 2D Dirac mass M changes sign, providing a layer-resolved topological
-    invariant. The anomalous Hall conductivity is quantized in units of e^2/h per TI layer at the phase
-    boundary.
+  objects: A periodic multilayer heterostructure of 3D topological-insulator thin
+    films (e.g., Bi2Se3) separated by ordinary-insulator spacers, with magnetic dopants
+    introducing exchange spin splitting. Each TI layer hosts two 2D Dirac surface
+    states that hybridize via tunneling into a 3D bandstructure.
+  unknown: The phase diagram as a function of exchange mass m and tunneling amplitudes
+    Delta_S, Delta_D—specifically the locations of topological phase boundaries and
+    the momentum-space positions of Weyl nodes.
+  constraints: Time-reversal symmetry must be broken (m nonzero) to allow Weyl node
+    separation. The total chirality of all Weyl nodes must sum to zero (Nielsen-Ninomiya
+    theorem). The 3D Bloch Hamiltonian must respect the discrete translational symmetry
+    of the multilayer period d.
+  objective: Identify the parameter regime where a stable 3D Weyl semimetal phase
+    exists with exactly two Weyl nodes of opposite chirality, and characterize the
+    associated topological invariants (anomalous Hall conductivity, chiral edge states).
+  regime: A quasi-2D-to-3D crossover regime in a thin-film multilayer with period
+    d, where inter-layer tunneling hybridizes 2D surface Dirac cones into a 3D dispersion.
+    The relevant energy scale is set by the tunneling amplitudes Delta_S, Delta_D
+    and the exchange mass m.
+  invariants: Total chirality of Weyl nodes is conserved (must sum to zero). The Chern
+    number of each k_z slice changes by one when the 2D Dirac mass M changes sign,
+    providing a layer-resolved topological invariant. The anomalous Hall conductivity
+    is quantized in units of e^2/h per TI layer at the phase boundary.
 failed_attempts:
-- approach: Iridium pyrochlore Weyl semimetal proposal relying on strongly-correlated electrons in a complex
-    cubic crystal structure.
+- approach: Iridium pyrochlore Weyl semimetal proposal relying on strongly-correlated
+    electrons in a complex cubic crystal structure.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The iridium pyrochlore platform required strongly-correlated magnetic electrons in a
-    complex 24-node crystal structure, making it difficult to isolate and verify the Weyl semimetal phase
-    experimentally, and the cubic symmetry of the pyrochlore lattice forced the Hall conductivity to vanish,
-    masking a key transport signature.
+  why_it_failed: The iridium pyrochlore platform required strongly-correlated magnetic
+    electrons in a complex 24-node crystal structure, making it difficult to isolate
+    and verify the Weyl semimetal phase experimentally, and the cubic symmetry of
+    the pyrochlore lattice forced the Hall conductivity to vanish, masking a key transport
+    signature.
   span: s:005
-- approach: Degenerate Dirac point in a time-reversal-symmetric system (m = 0) with Delta_S / Delta_D
-    ratio tuned to unity.
+- approach: Degenerate Dirac point in a time-reversal-symmetric system (m = 0) with
+    Delta_S / Delta_D ratio tuned to unity.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: 'The degenerate Dirac nodes at m = 0 are topologically unstable: any deviation of the
-    ratio Delta_S / Delta_D from unity immediately eliminates the degenerate Dirac node and produces a
-    fully gapped spectrum, leaving only a critical point rather than a stable Weyl semimetal phase.'
+  why_it_failed: 'The degenerate Dirac nodes at m = 0 are topologically unstable:
+    any deviation of the ratio Delta_S / Delta_D from unity immediately eliminates
+    the degenerate Dirac node and produces a fully gapped spectrum, leaving only a
+    critical point rather than a stable Weyl semimetal phase.'
   span: s:012
 operator_interface:
   requires:
-  - A layered heterostructure with two coupled sub-layers per period supporting protected gapless boundary
-    modes
-  - A tunable symmetry-breaking parameter (e.g., exchange field) that can be driven through a critical
-    threshold
-  - Inter-layer and intra-layer coupling amplitudes that are independently controllable (via spacer thickness,
-    material choice)
+  - A layered heterostructure with two coupled sub-layers per period supporting protected
+    gapless boundary modes
+  - A tunable symmetry-breaking parameter (e.g., exchange field) that can be driven
+    through a critical threshold
+  - Inter-layer and intra-layer coupling amplitudes that are independently controllable
+    (via spacer thickness, material choice)
   produces:
-  - A pair of topologically stable band-touching points of opposite chirality separated in momentum space
-    along the growth axis
-  - A finite anomalous transport coefficient (Hall conductivity) proportional to the node separation,
-    smoothly tunable through the symmetry-breaking parameter
-  - Protected chiral boundary excitations on any surface not orthogonal to the growth axis
+  - A pair of topologically stable band-touching points of opposite chirality separated
+    in momentum space along the growth axis
+  - A finite anomalous transport coefficient (Hall conductivity) proportional to the
+    node separation, smoothly tunable through the symmetry-breaking parameter
+  - Protected chiral boundary excitations on any surface not orthogonal to the growth
+    axis
   conflicts_with:
-  - Symmetry-breaking parameter below the lower critical threshold (nodes recombine, spectrum fully gapped)
-  - Symmetry-breaking parameter above the upper critical threshold (system enters fully-gapped topological
-    insulator phase)
-  - Crystal symmetry that forces the anomalous transport coefficient to vanish by symmetry
+  - Symmetry-breaking parameter below the lower critical threshold (nodes recombine,
+    spectrum fully gapped)
+  - Symmetry-breaking parameter above the upper critical threshold (system enters
+    fully-gapped topological insulator phase)
+  - Crystal symmetry that forces the anomalous transport coefficient to vanish by
+    symmetry
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'A continuous symmetry-breaking perturbation splits a degenerate multi-component gapless
-    point into a pair of nondegenerate gapless points of opposite topological charge, separated along
-    a distinguished axis in momentum space, stabilizing a phase with protected boundary excitations and
-    finite anomalous transport.
+  abstract_form: 'A continuous symmetry-breaking perturbation splits a degenerate
+    multi-component gapless point into a pair of nondegenerate gapless points of opposite
+    topological charge, separated along a distinguished axis in momentum space, stabilizing
+    a phase with protected boundary excitations and finite anomalous transport.
 
     '
-  before_state: 'A periodic layered system whose effective low-energy bandstructure hosts a degenerate
-    gapless point protected by a discrete symmetry (e.g., time-reversal), where the degeneracy is topologically
-    fragile: any perturbation that shifts the controlling parameter away from a fine-tuned critical ratio
-    immediately opens a full spectral gap, destroying the gapless phase.
+  before_state: 'A periodic layered system whose effective low-energy bandstructure
+    hosts a degenerate gapless point protected by a discrete symmetry (e.g., time-reversal),
+    where the degeneracy is topologically fragile: any perturbation that shifts the
+    controlling parameter away from a fine-tuned critical ratio immediately opens
+    a full spectral gap, destroying the gapless phase.
 
     '
-  obstacle: 'The degenerate gapless point is topologically unstable under generic perturbations—the two
-    sub-states carrying opposite topological charge occupy the same momentum-space location and can only
-    survive at an exact critical parameter value (measure-zero in parameter space). No stable gapless
-    phase with minimal node count exists in the unbroken-symmetry setting, and candidate realizations
-    in strongly-correlated materials suffer from complexity and symmetry-enforced cancellation of the
-    key transport signature.
+  obstacle: 'The degenerate gapless point is topologically unstable under generic
+    perturbations—the two sub-states carrying opposite topological charge occupy the
+    same momentum-space location and can only survive at an exact critical parameter
+    value (measure-zero in parameter space). No stable gapless phase with minimal
+    node count exists in the unbroken-symmetry setting, and candidate realizations
+    in strongly-correlated materials suffer from complexity and symmetry-enforced
+    cancellation of the key transport signature.
 
     '
-  transformation: 'Introduce a uniform symmetry-breaking field (exchange coupling) that couples to an
-    internal degree of freedom (spin) of the layered system. This field shifts the effective mass term
-    in each momentum-space slice by a constant, splitting the formerly degenerate gapless point into two
-    nondegenerate zeros of the slice-resolved mass function at momenta $k_z = k_{\text{ref}} \pm k_0$,
-    where $k_0$ is determined by the ratio of the symmetry-breaking strength to the inter/intra-layer
-    coupling amplitudes. The splitting is continuous in the symmetry-breaking parameter and creates a
-    finite region in parameter space (between two critical thresholds) where the gapless nodes are topologically
-    protected by their opposite chirality.
+  transformation: 'Introduce a uniform symmetry-breaking field (exchange coupling)
+    that couples to an internal degree of freedom (spin) of the layered system. This
+    field shifts the effective mass term in each momentum-space slice by a constant,
+    splitting the formerly degenerate gapless point into two nondegenerate zeros of
+    the slice-resolved mass function at momenta $k_z = k_{\text{ref}} \pm k_0$, where
+    $k_0$ is determined by the ratio of the symmetry-breaking strength to the inter/intra-layer
+    coupling amplitudes. The splitting is continuous in the symmetry-breaking parameter
+    and creates a finite region in parameter space (between two critical thresholds)
+    where the gapless nodes are topologically protected by their opposite chirality.
 
     '
-  invariant_exploited: 'The Nielsen–Ninomiya theorem (net chirality must vanish in a lattice system) guarantees
-    that the two nodes carry opposite chirality and cannot annihilate individually—they can only merge
-    and gap when the symmetry-breaking parameter is tuned to a critical value. The slice-by-slice 2D topological
-    invariant (Chern number) changes by exactly one unit as the mass function crosses zero at each node,
-    and integrating over slices yields a quantized anomalous transport coefficient proportional to the
-    node separation.
+  invariant_exploited: 'The Nielsen–Ninomiya theorem (net chirality must vanish in
+    a lattice system) guarantees that the two nodes carry opposite chirality and cannot
+    annihilate individually—they can only merge and gap when the symmetry-breaking
+    parameter is tuned to a critical value. The slice-by-slice 2D topological invariant
+    (Chern number) changes by exactly one unit as the mass function crosses zero at
+    each node, and integrating over slices yields a quantized anomalous transport
+    coefficient proportional to the node separation.
 
     '
-  cost_paid: 'The symmetry-breaking field must exceed a finite critical threshold $m_{c1}$ (proportional
-    to the difference of intra- and inter-layer couplings) to create the nodes, and must remain below
-    a second threshold $m_{c2}$ to avoid entering the fully-gapped phase. The anomalous transport coefficient
-    is finite but less than the maximal quantized value except at the upper critical point. The construction
-    requires coherent layer-by-layer fabrication with controlled coupling amplitudes; disorder introduces
-    finite quasiparticle lifetime but does not destroy the topological protection of the boundary states.
+  cost_paid: 'The symmetry-breaking field must exceed a finite critical threshold
+    $m_{c1}$ (proportional to the difference of intra- and inter-layer couplings)
+    to create the nodes, and must remain below a second threshold $m_{c2}$ to avoid
+    entering the fully-gapped phase. The anomalous transport coefficient is finite
+    but less than the maximal quantized value except at the upper critical point.
+    The construction requires coherent layer-by-layer fabrication with controlled
+    coupling amplitudes; disorder introduces finite quasiparticle lifetime but does
+    not destroy the topological protection of the boundary states.
 
     '
   preconditions:
-  - Each layer hosts protected gapless boundary modes that hybridize coherently across layers via tunable
-    intra-layer ($\Delta_S$) and inter-layer ($\Delta_D$) couplings
-  - A symmetry-breaking field (e.g., magnetic exchange) is available that couples to the boundary-mode
-    spin or pseudospin and can be tuned continuously
-  - The coupling ratio $\Delta_S / \Delta_D$ is not fine-tuned to unity (which would place the system
-    at the fragile degenerate critical point)
+  - Each layer hosts protected gapless boundary modes that hybridize coherently across
+    layers via tunable intra-layer ($\Delta_S$) and inter-layer ($\Delta_D$) couplings
+  - A symmetry-breaking field (e.g., magnetic exchange) is available that couples
+    to the boundary-mode spin or pseudospin and can be tuned continuously
+  - The coupling ratio $\Delta_S / \Delta_D$ is not fine-tuned to unity (which would
+    place the system at the fragile degenerate critical point)
   failure_modes:
-  - Symmetry-breaking field below $m_{c1}$: the two nodes recombine at a single momentum, the spectrum
-      is fully gapped, and the system is a trivial insulator
-  - Symmetry-breaking field above $m_{c2}$: the nodes migrate to the Brillouin-zone boundary and annihilate,
-      entering a fully-gapped topological insulator phase with quantized transport in every slice
-  - Crystal symmetry that enforces cancellation of the anomalous transport coefficient (e.g., cubic symmetry
-    in pyrochlore lattices), masking the key experimental signature despite the presence of the nodes
-  - Strong electron-electron interactions beyond the mean-field treatment, which could qualitatively alter
-    the transport properties and phase boundaries
+  - Symmetry-breaking field below $m_{c1}$: the two nodes recombine at a single momentum,
+      the spectrum is fully gapped, and the system is a trivial insulator
+  - Symmetry-breaking field above $m_{c2}$: the nodes migrate to the Brillouin-zone
+      boundary and annihilate, entering a fully-gapped topological insulator phase
+      with quantized transport in every slice
+  - Crystal symmetry that enforces cancellation of the anomalous transport coefficient
+    (e.g., cubic symmetry in pyrochlore lattices), masking the key experimental signature
+    despite the presence of the nodes
+  - Strong electron-electron interactions beyond the mean-field treatment, which could
+    qualitatively alter the transport properties and phase boundaries
 sources:
 - id: ARXIV-1105.5138
   title: Weyl Semimetal in a Topological Insulator Multilayer
@@ -196,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

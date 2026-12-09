@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2409.12514
 kind: solved_problem
-title: 'TinyVLA: Toward Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation'
+title: 'TinyVLA: Toward Fast, Data-Efficient Vision-Language-Action Models for Robotic
+  Manipulation'
 year: 2025
 streams:
 - engineering
@@ -12,142 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 32f9bcca05c4626d0f7ba1f911222d2187990257d2391b07bba6c1cab59b2e71
-one_sentence_insight: A compact vision-language model with a diffusion policy head replaces giant autoregressive
-  VLA backbones, delivering 20× faster inference and higher success rates with minimal training data.
-the_trick: Initialize the policy from a small pre-trained VLM (70M–1.4B parameters), freeze its weights,
-  and inject LoRA adapters into attention projections so only 5% of parameters are trainable. Attach a
-  diffusion policy decoder through a linear projection so continuous robot actions are generated in a
-  single forward pass rather than autoregressively token-by-token, then merge LoRA weights into the backbone
+one_sentence_insight: A compact vision-language model with a diffusion policy head
+  replaces giant autoregressive VLA backbones, delivering 20× faster inference and
+  higher success rates with minimal training data.
+the_trick: Initialize the policy from a small pre-trained VLM (70M–1.4B parameters),
+  freeze its weights, and inject LoRA adapters into attention projections so only
+  5% of parameters are trainable. Attach a diffusion policy decoder through a linear
+  projection so continuous robot actions are generated in a single forward pass rather
+  than autoregressively token-by-token, then merge LoRA weights into the backbone
   for zero-overhead deployment.
-counterfactual: Without the compact VLM initialization and diffusion head, the model would still require
-  7B+ parameter backbones and autoregressive action token generation, making real-time robotic control
-  impractically slow and dependent on 970K-sample pre-training datasets like OpenX.
+counterfactual: Without the compact VLM initialization and diffusion head, the model
+  would still require 7B+ parameter backbones and autoregressive action token generation,
+  making real-time robotic control impractically slow and dependent on 970K-sample
+  pre-training datasets like OpenX.
 enabling_conditions:
-- A family of small pre-trained VLMs (70M–1.4B params) exists with retained visual backbone and vision-language
-  alignment modules from LLaVA-style training.
-- LoRA low-rank adaptation confines gradient updates to a low-dimensional subspace, allowing effective
-  fine-tuning of only 5% of transformer parameters.
-- Diffusion policy training (DDPM) naturally handles continuous high-dimensional action spaces without
-  discretization or tokenization.
-- LoRA re-parameterization can be merged into standard weights post-training, eliminating any inference-time
-  overhead from adaptation.
+- A family of small pre-trained VLMs (70M–1.4B params) exists with retained visual
+  backbone and vision-language alignment modules from LLaVA-style training.
+- LoRA low-rank adaptation confines gradient updates to a low-dimensional subspace,
+  allowing effective fine-tuning of only 5% of transformer parameters.
+- Diffusion policy training (DDPM) naturally handles continuous high-dimensional action
+  spaces without discretization or tokenization.
+- LoRA re-parameterization can be merged into standard weights post-training, eliminating
+  any inference-time overhead from adaptation.
 problem_structure:
-  objects: A pre-trained vision-language model (compact transformer with visual encoder, language decoder,
-    and alignment module), continuous robot action vectors (joint positions, gripper width), camera observations
-    (RGB images), language instructions, and proprioceptive state vectors.
-  unknown: A mapping from multimodal observations (images + language instruction + proprioceptive state)
-    to continuous robot action sequences that achieve high task success rates across diverse manipulation
-    tasks.
-  constraints: The model must operate under strict parameter budget (sub-1B parameters), achieve real-time
-    inference latency, function without large-scale robot-specific pre-training data, and generalize across
-    single-arm and bimanual robot platforms with varying backgrounds, lighting, and distractors.
-  objective: Maximize real-world task success rate while minimizing model size, inference latency, and
-    required training data volume.
-  regime: Real-world robotic manipulation with limited task-specific data (no large-scale robot pre-training
-    corpus), operating on commodity hardware with sub-second inference requirements.
-  invariants: The pre-trained VLM's vision-language alignment knowledge is preserved through weight freezing;
-    the LoRA delta maintains rank exactly r (low-dimensional subspace constraint); the diffusion policy
-    generates actions in a single forward pass regardless of action dimensionality.
+  objects: A pre-trained vision-language model (compact transformer with visual encoder,
+    language decoder, and alignment module), continuous robot action vectors (joint
+    positions, gripper width), camera observations (RGB images), language instructions,
+    and proprioceptive state vectors.
+  unknown: A mapping from multimodal observations (images + language instruction +
+    proprioceptive state) to continuous robot action sequences that achieve high task
+    success rates across diverse manipulation tasks.
+  constraints: The model must operate under strict parameter budget (sub-1B parameters),
+    achieve real-time inference latency, function without large-scale robot-specific
+    pre-training data, and generalize across single-arm and bimanual robot platforms
+    with varying backgrounds, lighting, and distractors.
+  objective: Maximize real-world task success rate while minimizing model size, inference
+    latency, and required training data volume.
+  regime: Real-world robotic manipulation with limited task-specific data (no large-scale
+    robot pre-training corpus), operating on commodity hardware with sub-second inference
+    requirements.
+  invariants: The pre-trained VLM's vision-language alignment knowledge is preserved
+    through weight freezing; the LoRA delta maintains rank exactly r (low-dimensional
+    subspace constraint); the diffusion policy generates actions in a single forward
+    pass regardless of action dimensionality.
 failed_attempts:
-- approach: Large autoregressive VLA models (RT-2, OpenVLA) with 7B+ parameter backbones generating discrete
-    action tokens one degree of freedom at a time
+- approach: Large autoregressive VLA models (RT-2, OpenVLA) with 7B+ parameter backbones
+    generating discrete action tokens one degree of freedom at a time
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Autoregressive token-by-token action generation requires repetitive inference passes
-    for each degree of freedom, compounding latency proportionally to action dimensionality, while the
-    7B+ parameter backbone makes inference cost-prohibitive and limits accessibility for real-time deployment.
+  why_it_failed: Autoregressive token-by-token action generation requires repetitive
+    inference passes for each degree of freedom, compounding latency proportionally
+    to action dimensionality, while the 7B+ parameter backbone makes inference cost-prohibitive
+    and limits accessibility for real-time deployment.
   span: s:005
-- approach: Tokenization of continuous robot actions into discrete tokens for autoregressive generation
+- approach: Tokenization of continuous robot actions into discrete tokens for autoregressive
+    generation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Converting continuous or high-dimensional action data into discrete tokens forces the
-    model to perform repetitive inference per degree of freedom, is extremely challenging for training,
-    requires huge amounts of data, and tends to converge to a single state rather than capturing the full
-    action distribution.
+  why_it_failed: Converting continuous or high-dimensional action data into discrete
+    tokens forces the model to perform repetitive inference per degree of freedom,
+    is extremely challenging for training, requires huge amounts of data, and tends
+    to converge to a single state rather than capturing the full action distribution.
   span: s:018
-- approach: OpenVLA pre-trained on the OpenX dataset (970K samples, single-arm robot data only)
+- approach: OpenVLA pre-trained on the OpenX dataset (970K samples, single-arm robot
+    data only)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: OpenVLA's pre-training data consists entirely of single-arm robot demonstrations, making
-    it completely ineffective when applied to bimanual robots—a limitation that surfaces as total failure
-    in bimanual experiments with no ability to generalize to unseen action spaces.
+  why_it_failed: OpenVLA's pre-training data consists entirely of single-arm robot
+    demonstrations, making it completely ineffective when applied to bimanual robots—a
+    limitation that surfaces as total failure in bimanual experiments with no ability
+    to generalize to unseen action spaces.
   span: s:033
 operator_interface:
   requires:
-  - A pre-trained multimodal backbone (vision + language) with frozen weights of any scale from 70M to
-    1.4B parameters
-  - A continuous high-dimensional action space (not discretely tokenizable without loss)
-  - Task-specific fine-tuning data available in modest quantity (no large-scale domain pre-training corpus
-    required)
+  - A pre-trained multimodal backbone (vision + language) with frozen weights of any
+    scale from 70M to 1.4B parameters
+  - A continuous high-dimensional action space (not discretely tokenizable without
+    loss)
+  - Task-specific fine-tuning data available in modest quantity (no large-scale domain
+    pre-training corpus required)
   - Access to proprioceptive state vector concatenated with multimodal embeddings
   produces:
-  - Continuous action trajectories generated in a single forward pass via diffusion denoising
-  - A compact (<1B param) deployable model with 20× faster inference than 7B+ autoregressive VLA baselines
-  - LoRA-adapted weights re-parameterizable into standard weights for zero-overhead deployment
+  - Continuous action trajectories generated in a single forward pass via diffusion
+    denoising
+  - A compact (<1B param) deployable model with 20× faster inference than 7B+ autoregressive
+    VLA baselines
+  - LoRA-adapted weights re-parameterizable into standard weights for zero-overhead
+    deployment
   conflicts_with:
-  - Tasks requiring massive domain-specific pre-training data for spatial generalization beyond what a
-    compact VLM captures
-  - Action spaces where autoregressive discrete token generation is the only viable decoding strategy
-  - Scenarios where the frozen VLM backbone lacks sufficient domain knowledge and LoRA rank is too low
-    to bridge the gap
+  - Tasks requiring massive domain-specific pre-training data for spatial generalization
+    beyond what a compact VLM captures
+  - Action spaces where autoregressive discrete token generation is the only viable
+    decoding strategy
+  - Scenarios where the frozen VLM backbone lacks sufficient domain knowledge and
+    LoRA rank is too low to bridge the gap
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Replace a monolithic autoregressive generator with a frozen pre-trained feature extractor
-    whose weights are adapted via low-rank additive updates, then decode continuous outputs through a
-    parallel generative head in a single forward pass, eliminating sequential token-by-token generation.
+  abstract_form: 'Replace a monolithic autoregressive generator with a frozen pre-trained
+    feature extractor whose weights are adapted via low-rank additive updates, then
+    decode continuous outputs through a parallel generative head in a single forward
+    pass, eliminating sequential token-by-token generation.
 
     '
-  before_state: 'A large-scale autoregressive model (>7B parameters) that maps multimodal inputs to discrete
-    action tokens one at a time, requiring repetitive inference passes and massive domain-specific pre-training
-    data to achieve acceptable performance.
+  before_state: 'A large-scale autoregressive model (>7B parameters) that maps multimodal
+    inputs to discrete action tokens one at a time, requiring repetitive inference
+    passes and massive domain-specific pre-training data to achieve acceptable performance.
 
     '
-  obstacle: 'The joint bottleneck of (1) autoregressive discrete token generation for continuous outputs,
-    which compounds latency linearly with action dimensionality and forces information-destroying discretization,
-    and (2) dependence on enormous pre-training corpora that make the model inaccessible and slow to adapt.
+  obstacle: 'The joint bottleneck of (1) autoregressive discrete token generation
+    for continuous outputs, which compounds latency linearly with action dimensionality
+    and forces information-destroying discretization, and (2) dependence on enormous
+    pre-training corpora that make the model inaccessible and slow to adapt.
 
     '
-  transformation: '(a) Shrink the backbone to a compact pre-trained model (70M–1.4B params) and freeze
-    its weights; (b) inject low-rank adaptation matrices ΔW = BA (rank r ≪ min(d,k)) into attention projections,
-    restricting gradient updates to a low-dimensional subspace with ~5% trainable parameters; (c) replace
-    autoregressive token decoding with a diffusion policy head conditioned on pooled multimodal embeddings
-    concatenated with proprioceptive state; (d) re-parameterize LoRA modules into standard weights post-training
-    for zero-overhead inference.
+  transformation: '(a) Shrink the backbone to a compact pre-trained model (70M–1.4B
+    params) and freeze its weights; (b) inject low-rank adaptation matrices ΔW = BA
+    (rank r ≪ min(d,k)) into attention projections, restricting gradient updates to
+    a low-dimensional subspace with ~5% trainable parameters; (c) replace autoregressive
+    token decoding with a diffusion policy head conditioned on pooled multimodal embeddings
+    concatenated with proprioceptive state; (d) re-parameterize LoRA modules into
+    standard weights post-training for zero-overhead inference.
 
     '
-  invariant_exploited: 'The low-rank re-parameterization identity (W₀ + BA)x = W₀x + B(Ax) holds exactly,
-    guaranteeing that the rank-r constraint on ΔW is lossless at deployment; additionally, the diffusion
-    process exploits the fact that continuous action distributions can be modeled by iterative denoising
-    without discretization, preserving full action-space fidelity.
+  invariant_exploited: 'The low-rank re-parameterization identity (W₀ + BA)x = W₀x
+    + B(Ax) holds exactly, guaranteeing that the rank-r constraint on ΔW is lossless
+    at deployment; additionally, the diffusion process exploits the fact that continuous
+    action distributions can be modeled by iterative denoising without discretization,
+    preserving full action-space fidelity.
 
     '
-  cost_paid: 'The rank-r constraint limits the expressiveness of weight updates to a low-dimensional subspace,
-    potentially underfitting tasks that require large weight deviations from the pre-trained initialization;
-    the compact backbone may lack domain-specific knowledge that larger models acquire through massive
-    pre-training, leading to inferior spatial generalization in some scenarios; diffusion inference still
-    requires multiple denoising steps (though far fewer than autoregressive token generation).
+  cost_paid: 'The rank-r constraint limits the expressiveness of weight updates to
+    a low-dimensional subspace, potentially underfitting tasks that require large
+    weight deviations from the pre-trained initialization; the compact backbone may
+    lack domain-specific knowledge that larger models acquire through massive pre-training,
+    leading to inferior spatial generalization in some scenarios; diffusion inference
+    still requires multiple denoising steps (though far fewer than autoregressive
+    token generation).
 
     '
   preconditions:
-  - A pre-trained multimodal backbone exists at a scale where its frozen representations are sufficiently
-    informative for the target task
-  - The action space is continuous and high-dimensional enough that autoregressive discretization is a
-    bottleneck
-  - The low-rank subspace (rank r) is sufficient to capture task-specific adaptations of the frozen backbone
-  - A diffusion policy training procedure (DDPM or equivalent) is available for the continuous action
-    head
+  - A pre-trained multimodal backbone exists at a scale where its frozen representations
+    are sufficiently informative for the target task
+  - The action space is continuous and high-dimensional enough that autoregressive
+    discretization is a bottleneck
+  - The low-rank subspace (rank r) is sufficient to capture task-specific adaptations
+    of the frozen backbone
+  - A diffusion policy training procedure (DDPM or equivalent) is available for the
+    continuous action head
   failure_modes:
-  - When the task requires spatial generalization beyond what the compact VLM's pre-training distribution
-    covers, performance degrades relative to larger models with massive domain-specific pre-training
-  - When the LoRA rank r is too small to capture necessary weight deviations, the adapted model underfits
-    and cannot match full fine-tuning performance
-  - When the action space is inherently discrete or low-dimensional, the diffusion head adds unnecessary
-    complexity without speed advantage over direct regression
-  - Under large camera viewpoint shifts (>30 degrees), the frozen visual backbone's representations may
-    not generalize, causing failure regardless of the action decoding strategy
+  - When the task requires spatial generalization beyond what the compact VLM's pre-training
+    distribution covers, performance degrades relative to larger models with massive
+    domain-specific pre-training
+  - When the LoRA rank r is too small to capture necessary weight deviations, the
+    adapted model underfits and cannot match full fine-tuning performance
+  - When the action space is inherently discrete or low-dimensional, the diffusion
+    head adds unnecessary complexity without speed advantage over direct regression
+  - Under large camera viewpoint shifts (>30 degrees), the frozen visual backbone's
+    representations may not generalize, causing failure regardless of the action decoding
+    strategy
 sources:
 - id: ARXIV-2409.12514
-  title: 'TinyVLA: Toward Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation'
+  title: 'TinyVLA: Toward Fast, Data-Efficient Vision-Language-Action Models for Robotic
+    Manipulation'
   url: https://doi.org/10.1109/lra.2025.3544909
 solves:
 - P-tinyvla-toward-fast-data-efficient-vision-language-actio
@@ -192,6 +219,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

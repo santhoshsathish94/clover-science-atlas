@@ -12,148 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e376d2e96f1f5109fa3bf027d3564d4141b8aee6b995c3bf8a63bc789dbeeaad
-one_sentence_insight: Gold's covalent-like quasi-bonding with 2D crystal surfaces produces adhesion energies
-  exceeding interlayer binding, enabling universal contamination-free monolayer exfoliation of 40 material
-  types.
-the_trick: Deposit a thin gold film (with a Ti or Cr adhesion layer) onto a substrate, press a freshly
-  cleaved bulk layered crystal against it, and peel — the Au surface adheres more strongly to the topmost
-  2D sheet than the crystal's own van der Waals interlayer bond, so the top monolayer stays behind on
-  the gold. The key is that most 2D material surfaces terminate with group 16 or 17 elements (S, Se, Te,
-  Cl, Br, I) that interact with gold through covalent-like quasi-bonding at ~0.5 eV per unit, strong enough
-  to win the adhesion competition yet non-covalent enough to preserve the crystal's intrinsic electronic
-  structure.
-counterfactual: Without the Au adhesion layer, conventional tape-based mechanical exfoliation yields only
-  small, contaminated flakes, and many layered materials such as FeSe, PdTe₂, and PtTe₂ cannot be exfoliated
-  into monolayers at all by established techniques. Chemical methods like ion-intercalation and liquid
-  exfoliation can separate layers but introduce surface contamination that degrades electronic properties,
+one_sentence_insight: Gold's covalent-like quasi-bonding with 2D crystal surfaces
+  produces adhesion energies exceeding interlayer binding, enabling universal contamination-free
+  monolayer exfoliation of 40 material types.
+the_trick: Deposit a thin gold film (with a Ti or Cr adhesion layer) onto a substrate,
+  press a freshly cleaved bulk layered crystal against it, and peel — the Au surface
+  adheres more strongly to the topmost 2D sheet than the crystal's own van der Waals
+  interlayer bond, so the top monolayer stays behind on the gold. The key is that
+  most 2D material surfaces terminate with group 16 or 17 elements (S, Se, Te, Cl,
+  Br, I) that interact with gold through covalent-like quasi-bonding at ~0.5 eV per
+  unit, strong enough to win the adhesion competition yet non-covalent enough to preserve
+  the crystal's intrinsic electronic structure.
+counterfactual: Without the Au adhesion layer, conventional tape-based mechanical
+  exfoliation yields only small, contaminated flakes, and many layered materials such
+  as FeSe, PdTe₂, and PtTe₂ cannot be exfoliated into monolayers at all by established
+  techniques. Chemical methods like ion-intercalation and liquid exfoliation can separate
+  layers but introduce surface contamination that degrades electronic properties,
   blocking device integration.
 enabling_conditions:
-- The 2D crystal surface must terminate with group 16 (chalcogen) or 17 (halogen) elements that interact
-  strongly with gold via covalent-like quasi-bonding.
-- The Au adhesion energy per unit area must exceed the crystal's interlayer binding energy per unit area
-  (ratio R_LA/IL > 1).
-- A bulk single crystal of sufficient quality must be available as the starting feedstock for cleavage.
-- Gold's Fermi level must lie in partially filled bands with highly polarizable electron densities to
-  avoid disrupting the 2D electronic structure.
-- The Au film thickness must be tunable — conductive for STM/ARPES or electrically discontinuous (≤3 nm)
-  for optical measurements and direct FET fabrication.
+- The 2D crystal surface must terminate with group 16 (chalcogen) or 17 (halogen)
+  elements that interact strongly with gold via covalent-like quasi-bonding.
+- The Au adhesion energy per unit area must exceed the crystal's interlayer binding
+  energy per unit area (ratio R_LA/IL > 1).
+- A bulk single crystal of sufficient quality must be available as the starting feedstock
+  for cleavage.
+- Gold's Fermi level must lie in partially filled bands with highly polarizable electron
+  densities to avoid disrupting the 2D electronic structure.
+- The Au film thickness must be tunable — conductive for STM/ARPES or electrically
+  discontinuous (≤3 nm) for optical measurements and direct FET fabrication.
 problem_structure:
-  objects: Layered bulk crystals composed of van der Waals-stacked 2D monolayers, each monolayer terminated
-    by group 16 or 17 surface atoms; a gold thin-film substrate with optional Ti or Cr adhesion layer;
-    the interface between the crystal surface and the Au surface.
-  unknown: Whether a given layered material can be universally exfoliated into large-area, contamination-free
-    monolayers by mechanical peeling onto a gold surface — equivalently, whether the Au adhesion energy
-    exceeds the interlayer binding energy for each material.
-  constraints: The adhesion mechanism must be covalent-like quasi-bonding (CLQB), not full covalent bonding,
-    to preserve the 2D crystal's intrinsic electronic structure. Group 8–10 metals are excluded due to
-    too-strong hybridization; group 12 metals (Zn, Cd, Hg) are excluded due to closed-shell electron configurations.
-    The method requires a pre-existing bulk single crystal and cannot synthesize crystals from scratch.
-  objective: Maximize the ratio of Au adhesion energy to interlayer binding energy (R_LA/IL) above 1 for
-    the broadest set of layered materials, while maintaining zero contamination and preserving intrinsic
-    electronic properties.
-  regime: Two-dimensional atomically thin crystals at ambient conditions; the relevant energy scale is
-    per-unit-area adhesion (meV/Å²) and per-unit-cell binding (eV/cell) for van der Waals layered materials
-    with interlayer spacings of a few angstroms.
-  invariants: The interlayer binding energy of a given bulk crystal is an intrinsic material property
-    that does not change with the exfoliation process. The CLQB interaction energy at the Au/2D interface
-    is determined by the surface termination chemistry and remains stable under ambient conditions. The
-    2D crystal's electronic band structure is preserved (verified by unchanged XPS binding energies and
-    Raman peak positions).
+  objects: Layered bulk crystals composed of van der Waals-stacked 2D monolayers,
+    each monolayer terminated by group 16 or 17 surface atoms; a gold thin-film substrate
+    with optional Ti or Cr adhesion layer; the interface between the crystal surface
+    and the Au surface.
+  unknown: Whether a given layered material can be universally exfoliated into large-area,
+    contamination-free monolayers by mechanical peeling onto a gold surface — equivalently,
+    whether the Au adhesion energy exceeds the interlayer binding energy for each
+    material.
+  constraints: The adhesion mechanism must be covalent-like quasi-bonding (CLQB),
+    not full covalent bonding, to preserve the 2D crystal's intrinsic electronic structure.
+    Group 8–10 metals are excluded due to too-strong hybridization; group 12 metals
+    (Zn, Cd, Hg) are excluded due to closed-shell electron configurations. The method
+    requires a pre-existing bulk single crystal and cannot synthesize crystals from
+    scratch.
+  objective: Maximize the ratio of Au adhesion energy to interlayer binding energy
+    (R_LA/IL) above 1 for the broadest set of layered materials, while maintaining
+    zero contamination and preserving intrinsic electronic properties.
+  regime: Two-dimensional atomically thin crystals at ambient conditions; the relevant
+    energy scale is per-unit-area adhesion (meV/Å²) and per-unit-cell binding (eV/cell)
+    for van der Waals layered materials with interlayer spacings of a few angstroms.
+  invariants: The interlayer binding energy of a given bulk crystal is an intrinsic
+    material property that does not change with the exfoliation process. The CLQB
+    interaction energy at the Au/2D interface is determined by the surface termination
+    chemistry and remains stable under ambient conditions. The 2D crystal's electronic
+    band structure is preserved (verified by unchanged XPS binding energies and Raman
+    peak positions).
 failed_attempts:
 - approach: Conventional tape-based mechanical exfoliation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard substrates such as SiO₂ and sapphire provide only weak van der Waals adhesion,
-    which is insufficient to reliably peel off the topmost monolayer from most layered bulk crystals,
-    resulting in low yield, small flake sizes (typically micrometers), and surface contamination from
-    tape residues.
+  why_it_failed: Standard substrates such as SiO₂ and sapphire provide only weak van
+    der Waals adhesion, which is insufficient to reliably peel off the topmost monolayer
+    from most layered bulk crystals, resulting in low yield, small flake sizes (typically
+    micrometers), and surface contamination from tape residues.
   span: s:005
 - approach: Chemical exfoliation via ion-intercalation and liquid-phase methods
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Chemical methods can separate layers but introduce surface contamination — intercalated
-    ions, solvent residues, or chemical dopants — that degrades the intrinsic electronic properties of
-    the resulting monolayers, making it impossible to distinguish native quantum phenomena from artifacts.
+  why_it_failed: Chemical methods can separate layers but introduce surface contamination
+    — intercalated ions, solvent residues, or chemical dopants — that degrades the
+    intrinsic electronic properties of the resulting monolayers, making it impossible
+    to distinguish native quantum phenomena from artifacts.
   span: s:004
 - approach: Prior gold-assisted exfoliation attempts on chalcogenides
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier attempts at gold-assisted exfoliation on chalcogenide materials still introduced
-    unexpected contamination at the interface and were never demonstrated broadly across multiple material
-    classes, leaving the universality of the approach unproven.
+  why_it_failed: Earlier attempts at gold-assisted exfoliation on chalcogenide materials
+    still introduced unexpected contamination at the interface and were never demonstrated
+    broadly across multiple material classes, leaving the universality of the approach
+    unproven.
   span: s:004
 operator_interface:
   requires:
-  - A bulk layered system whose surface-terminating atoms interact strongly with a chosen mediator surface
-    (adhesion energy per unit area must be computable or estimable)
-  - A mediator material whose electronic coupling to the target surface is strong enough to win adhesion
-    competition yet weak enough to preserve intrinsic electronic structure (quasi-bonding regime, not
-    full covalent hybridization)
-  - Availability of a bulk single crystal of the target layered material as input feedstock
+  - A bulk layered system whose surface-terminating atoms interact strongly with a
+    chosen mediator surface (adhesion energy per unit area must be computable or estimable)
+  - A mediator material whose electronic coupling to the target surface is strong
+    enough to win adhesion competition yet weak enough to preserve intrinsic electronic
+    structure (quasi-bonding regime, not full covalent hybridization)
+  - Availability of a bulk single crystal of the target layered material as input
+    feedstock
   produces:
-  - Large-area (millimeter-scale), contamination-free monolayer flakes deposited on the mediator surface,
-    with preserved intrinsic electronic structure
-  - A mediator surface tunable from conducting to electrically discontinuous, enabling direct characterization
-    or device fabrication without transfer
+  - Large-area (millimeter-scale), contamination-free monolayer flakes deposited on
+    the mediator surface, with preserved intrinsic electronic structure
+  - A mediator surface tunable from conducting to electrically discontinuous, enabling
+    direct characterization or device fabrication without transfer
   conflicts_with:
-  - Target material whose interlayer binding energy equals or exceeds mediator adhesion energy (adhesion
-    competition ratio ≤ 1)
-  - Target material whose surface termination undergoes strong covalent hybridization with the mediator,
-    destroying intrinsic electronic structure
-  - No bulk single crystal available as feedstock (method cannot synthesize crystals from scratch)
+  - Target material whose interlayer binding energy equals or exceeds mediator adhesion
+    energy (adhesion competition ratio ≤ 1)
+  - Target material whose surface termination undergoes strong covalent hybridization
+    with the mediator, destroying intrinsic electronic structure
+  - No bulk single crystal available as feedstock (method cannot synthesize crystals
+    from scratch)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Introduce a mediator interface whose binding energy to a target surface exceeds the
-    target''s own internal cohesion energy, thereby reducing a universal separation problem (peel one
-    layer from a bulk stack) to a single adhesion-competition criterion that is satisfied across a broad
-    class of materials without material-specific chemistry.
+  abstract_form: 'Introduce a mediator interface whose binding energy to a target
+    surface exceeds the target''s own internal cohesion energy, thereby reducing a
+    universal separation problem (peel one layer from a bulk stack) to a single adhesion-competition
+    criterion that is satisfied across a broad class of materials without material-specific
+    chemistry.
 
     '
-  before_state: 'A bulk layered system with N stacked layers held together by internal cohesion (van der
-    Waals or weaker), and a set of candidate mediator surfaces each with a computable adhesion energy
-    to the topmost layer. No mediator currently satisfies the adhesion-competition threshold for most
-    materials in the class.
+  before_state: 'A bulk layered system with N stacked layers held together by internal
+    cohesion (van der Waals or weaker), and a set of candidate mediator surfaces each
+    with a computable adhesion energy to the topmost layer. No mediator currently
+    satisfies the adhesion-competition threshold for most materials in the class.
 
     '
-  obstacle: 'The internal cohesion energy of the layered system exceeds the adhesion energy of all previously
-    available mediator surfaces, making reliable single-layer separation impossible; additionally, alternative
-    separation methods (chemical intercalation, liquid exfoliation) introduce surface contamination that
-    degrades intrinsic properties.
+  obstacle: 'The internal cohesion energy of the layered system exceeds the adhesion
+    energy of all previously available mediator surfaces, making reliable single-layer
+    separation impossible; additionally, alternative separation methods (chemical
+    intercalation, liquid exfoliation) introduce surface contamination that degrades
+    intrinsic properties.
 
     '
-  transformation: 'Select a mediator material whose surface electronic structure (partially filled bands,
-    highly polarizable electron density) produces a quasi-bonding interaction with the target surface
-    termination — strong enough to exceed internal cohesion but non-covalent enough to preserve electronic
-    structure — then apply mechanical separation against this mediator, reducing the multi-step, material-specific
-    exfoliation problem to a single universal adhesion-competition test (E_mediator > E_cohesion).
+  transformation: 'Select a mediator material whose surface electronic structure (partially
+    filled bands, highly polarizable electron density) produces a quasi-bonding interaction
+    with the target surface termination — strong enough to exceed internal cohesion
+    but non-covalent enough to preserve electronic structure — then apply mechanical
+    separation against this mediator, reducing the multi-step, material-specific exfoliation
+    problem to a single universal adhesion-competition test (E_mediator > E_cohesion).
 
     '
-  invariant_exploited: 'The quasi-bonding regime of coinage-metal surfaces: partially filled d-bands provide
-    strong dispersion attraction to chalcogenide/halide surface terminations without full covalent hybridization,
-    preserving the target''s intrinsic electronic structure (verified by unchanged core-level binding
-    energies in spectroscopy).
+  invariant_exploited: 'The quasi-bonding regime of coinage-metal surfaces: partially
+    filled d-bands provide strong dispersion attraction to chalcogenide/halide surface
+    terminations without full covalent hybridization, preserving the target''s intrinsic
+    electronic structure (verified by unchanged core-level binding energies in spectroscopy).
 
     '
-  cost_paid: 'Requires a mediator layer that must be deposited and later removed (etching step) for transfer
-    to final substrates; mediator material must be compatible with downstream characterization (conductive
-    layers cause charging in some probes); the method cannot operate on materials whose surface termination
-    does not interact strongly with the chosen mediator.
+  cost_paid: 'Requires a mediator layer that must be deposited and later removed (etching
+    step) for transfer to final substrates; mediator material must be compatible with
+    downstream characterization (conductive layers cause charging in some probes);
+    the method cannot operate on materials whose surface termination does not interact
+    strongly with the chosen mediator.
 
     '
   preconditions:
   - A bulk single crystal of the layered material must be available as feedstock
-  - The target surface termination must consist of elements that interact strongly with the mediator (e.g.,
-    group 16/17 elements with coinage metals)
-  - The adhesion-competition ratio (E_mediator / E_cohesion) must exceed 1 for the specific material pair
-  - The mediator's electronic coupling must remain in the quasi-bonding regime (not full covalent hybridization)
-    to preserve intrinsic electronic structure
+  - The target surface termination must consist of elements that interact strongly
+    with the mediator (e.g., group 16/17 elements with coinage metals)
+  - The adhesion-competition ratio (E_mediator / E_cohesion) must exceed 1 for the
+    specific material pair
+  - The mediator's electronic coupling must remain in the quasi-bonding regime (not
+    full covalent hybridization) to preserve intrinsic electronic structure
   failure_modes:
-  - Target material has internal cohesion energy comparable to or exceeding mediator adhesion energy (ratio
-    ≤ 1), causing failed or low-yield separation
-  - Mediator-target interaction crosses from quasi-bonding into strong covalent hybridization, destroying
-    the target's intrinsic electronic structure
-  - No bulk single crystal feedstock is available (method cannot nucleate or grow crystals)
-  - Bulk crystal is too thick or irregular to ensure uniform mediator-target contact across the interface
+  - Target material has internal cohesion energy comparable to or exceeding mediator
+    adhesion energy (ratio ≤ 1), causing failed or low-yield separation
+  - Mediator-target interaction crosses from quasi-bonding into strong covalent hybridization,
+    destroying the target's intrinsic electronic structure
+  - No bulk single crystal feedstock is available (method cannot nucleate or grow
+    crystals)
+  - Bulk crystal is too thick or irregular to ensure uniform mediator-target contact
+    across the interface
 sources:
 - id: PMC-7228924
   title: Universal mechanical exfoliation of large-area 2D crystals
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

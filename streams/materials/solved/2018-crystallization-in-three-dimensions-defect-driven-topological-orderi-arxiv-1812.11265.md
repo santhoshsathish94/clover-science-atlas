@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1812.11265
 kind: solved_problem
-title: 'Crystallization in Three-Dimensions: Defect-Driven Topological Ordering and the Role of Geometrical
-  Frustration'
+title: 'Crystallization in Three-Dimensions: Defect-Driven Topological Ordering and
+  the Role of Geometrical Frustration'
 year: 2018
 streams:
 - materials
@@ -13,161 +13,185 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4f14299691699db421a420cbb367cee53a0c82253f9706ee0a4efce008381bdd
-one_sentence_insight: Three-dimensional crystallization is a defect-driven topological ordering transition
-  where quaternion orientational order parameters on S³ bind in BKT-like fashion to produce crystals.
-the_trick: 'Replace the conventional thermodynamic description of solidification with a topological framework:
-  the orientational order parameter space M = SU(2)/H'' undergoes a discrete topology change from a sphere
-  (genus 0) to a torus (genus 1) at the crystallization transition. The resulting homotopy group structure
-  π₁(M) = H'' and π₃(M) = ℤ classifies all stable defects—disclination lines and instantons—that drive
-  or frustrate ordering, recasting crystallization as a BKT-type defect-binding transition analogous to
-  superfluid ordering in restricted dimensions.'
-counterfactual: Without recognizing that π₃(S³) defects prevent conventional long-range orientational
-  order at T_M (a direct extension of the Mermin-Wagner theorem), one cannot explain why undercooling
-  is always necessary before crystallization proceeds. Geometrically frustrated systems like Frank-Kasper
-  phases would remain unexplained, since their permanent defect networks down to zero Kelvin require the
-  curvature-mismatch argument rooted in the topology of M.
+one_sentence_insight: Three-dimensional crystallization is a defect-driven topological
+  ordering transition where quaternion orientational order parameters on S³ bind in
+  BKT-like fashion to produce crystals.
+the_trick: 'Replace the conventional thermodynamic description of solidification with
+  a topological framework: the orientational order parameter space M = SU(2)/H'' undergoes
+  a discrete topology change from a sphere (genus 0) to a torus (genus 1) at the crystallization
+  transition. The resulting homotopy group structure π₁(M) = H'' and π₃(M) = ℤ classifies
+  all stable defects—disclination lines and instantons—that drive or frustrate ordering,
+  recasting crystallization as a BKT-type defect-binding transition analogous to superfluid
+  ordering in restricted dimensions.'
+counterfactual: Without recognizing that π₃(S³) defects prevent conventional long-range
+  orientational order at T_M (a direct extension of the Mermin-Wagner theorem), one
+  cannot explain why undercooling is always necessary before crystallization proceeds.
+  Geometrically frustrated systems like Frank-Kasper phases would remain unexplained,
+  since their permanent defect networks down to zero Kelvin require the curvature-mismatch
+  argument rooted in the topology of M.
 enabling_conditions:
-- Atomic clustering below T_M selects a discrete local symmetry group H' (binary polyhedral group), reducing
-  the order parameter space to M = SU(2)/H' with well-defined homotopy groups.
-- The quaternion orientational order parameter lives on S³ ≅ SU(2), placing 3D crystallization in "restricted
-  dimensions" with respect to its π₃(S³) defect structure.
-- The crystallization transition involves a discrete genus change (0 → 1) in the order parameter manifold,
-  forcing a first-order discontinuous transition.
-- Geometrical frustration (e.g., icosahedral {3,3,5} order) creates a curvature mismatch between the positively
-  curved orientational space and flat Euclidean space, producing excess unbindable disclinations.
+- Atomic clustering below T_M selects a discrete local symmetry group H' (binary polyhedral
+  group), reducing the order parameter space to M = SU(2)/H' with well-defined homotopy
+  groups.
+- The quaternion orientational order parameter lives on S³ ≅ SU(2), placing 3D crystallization
+  in "restricted dimensions" with respect to its π₃(S³) defect structure.
+- The crystallization transition involves a discrete genus change (0 → 1) in the order
+  parameter manifold, forcing a first-order discontinuous transition.
+- Geometrical frustration (e.g., icosahedral {3,3,5} order) creates a curvature mismatch
+  between the positively curved orientational space and flat Euclidean space, producing
+  excess unbindable disclinations.
 problem_structure:
-  objects: Orientational order parameter manifold M = SU(2)/H' where H' is the binary polyhedral group
-    encoding local coordination symmetry; topological defect classes classified by homotopy groups π₁(M)
-    = H' (disclination lines) and π₃(M) = ℤ (instanton-like point defects in 3D+1t spacetime); genus of
-    M as a topological invariant.
-  unknown: The mechanism and critical temperature at which undercooled atomic liquids solidify into crystalline
-    ground states, and the topological classification of defects that either enable perfect crystallization
-    or produce permanent defect networks in frustrated systems.
-  constraints: Above T_M the full orientational symmetry G = SO(3) is unbroken; below T_M local clustering
-    breaks SO(3) to a discrete subgroup H'. The Mermin-Wagner-type constraint from π₃(S³) ≠ 0 forbids
-    conventional long-range orientational order at T_M. The transition must be first-order due to the
-    discrete genus change. Geometrical frustration imposes a curvature mismatch that cannot be resolved
-    in flat Euclidean space.
-  objective: Identify the topological ordering transition that drives crystallization, classify all stable
-    defects via homotopy groups of M, and determine whether the resulting solid is a perfect crystal or
-    a topologically close-packed (TCP) Frank-Kasper phase with a permanent defect skeleton.
-  regime: Three-dimensional undercooled atomic liquids approaching the melting temperature T_M, with the
-    defect-binding transition occurring at T_defect-BKT < T_M. The framework applies to systems where
-    atomic clustering selects a well-defined discrete local symmetry group and where quasi-static (near-equilibrium)
-    cooling allows defect binding to complete.
-  invariants: The homotopy group structure π₁(M) = H' and π₃(M) = ℤ is invariant under continuous deformations
-    of M. The Euler characteristic χ = 2 − 2h (via Gauss-Bonnet) is a topological invariant that changes
-    discretely at the transition. The total defect charge (sum of winding numbers) is conserved. Geometrically
-    frustrated systems retain zero configurational entropy at T = 0, satisfying the third law of thermodynamics.
+  objects: Orientational order parameter manifold M = SU(2)/H' where H' is the binary
+    polyhedral group encoding local coordination symmetry; topological defect classes
+    classified by homotopy groups π₁(M) = H' (disclination lines) and π₃(M) = ℤ (instanton-like
+    point defects in 3D+1t spacetime); genus of M as a topological invariant.
+  unknown: The mechanism and critical temperature at which undercooled atomic liquids
+    solidify into crystalline ground states, and the topological classification of
+    defects that either enable perfect crystallization or produce permanent defect
+    networks in frustrated systems.
+  constraints: Above T_M the full orientational symmetry G = SO(3) is unbroken; below
+    T_M local clustering breaks SO(3) to a discrete subgroup H'. The Mermin-Wagner-type
+    constraint from π₃(S³) ≠ 0 forbids conventional long-range orientational order
+    at T_M. The transition must be first-order due to the discrete genus change. Geometrical
+    frustration imposes a curvature mismatch that cannot be resolved in flat Euclidean
+    space.
+  objective: Identify the topological ordering transition that drives crystallization,
+    classify all stable defects via homotopy groups of M, and determine whether the
+    resulting solid is a perfect crystal or a topologically close-packed (TCP) Frank-Kasper
+    phase with a permanent defect skeleton.
+  regime: Three-dimensional undercooled atomic liquids approaching the melting temperature
+    T_M, with the defect-binding transition occurring at T_defect-BKT < T_M. The framework
+    applies to systems where atomic clustering selects a well-defined discrete local
+    symmetry group and where quasi-static (near-equilibrium) cooling allows defect
+    binding to complete.
+  invariants: The homotopy group structure π₁(M) = H' and π₃(M) = ℤ is invariant under
+    continuous deformations of M. The Euler characteristic χ = 2 − 2h (via Gauss-Bonnet)
+    is a topological invariant that changes discretely at the transition. The total
+    defect charge (sum of winding numbers) is conserved. Geometrically frustrated
+    systems retain zero configurational entropy at T = 0, satisfying the third law
+    of thermodynamics.
 failed_attempts:
-- approach: Conventional thermodynamic treatments of solidification (nucleation theory, free-energy minimization)
+- approach: Conventional thermodynamic treatments of solidification (nucleation theory,
+    free-energy minimization)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Prior thermodynamic treatments could not explain why undercooled liquids always require
-    finite supercooling below T_M before a crystalline phase nucleates, nor could they account for the
-    persistence of ordered defect networks in geometrically frustrated TCP structures down to absolute
-    zero.
+  why_it_failed: Prior thermodynamic treatments could not explain why undercooled
+    liquids always require finite supercooling below T_M before a crystalline phase
+    nucleates, nor could they account for the persistence of ordered defect networks
+    in geometrically frustrated TCP structures down to absolute zero.
   span: s:036
-- approach: Direct application of the Mermin-Wagner theorem to 3D crystallizing systems without recognizing
-    the quaternion/S³ structure of the order parameter
+- approach: Direct application of the Mermin-Wagner theorem to 3D crystallizing systems
+    without recognizing the quaternion/S³ structure of the order parameter
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The Mermin-Wagner theorem establishes that continuous symmetries cannot be spontaneously
-    broken at finite temperatures in restricted dimensions, but this theorem had not been extended to
-    three-dimensional crystallizing systems because the relevant observable—the quaternion orientational
-    order parameter on S³—was not identified as the correct order parameter.
+  why_it_failed: The Mermin-Wagner theorem establishes that continuous symmetries
+    cannot be spontaneously broken at finite temperatures in restricted dimensions,
+    but this theorem had not been extended to three-dimensional crystallizing systems
+    because the relevant observable—the quaternion orientational order parameter on
+    S³—was not identified as the correct order parameter.
   span: s:009
-- approach: Frameworks lacking a connection between crystallization and topological ordering transitions
-    in systems with continuous symmetry
+- approach: Frameworks lacking a connection between crystallization and topological
+    ordering transitions in systems with continuous symmetry
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without recognizing that the quaternion orientational order parameter lives on S³ ≅ ℝ⁴—effectively
-    placing 3D crystallization in restricted dimensions with respect to its π₃(S³) defect structure—there
-    was no way to predict that a BKT-type defect-binding transition, rather than conventional symmetry
-    breaking, must drive crystallization.
+  why_it_failed: Without recognizing that the quaternion orientational order parameter
+    lives on S³ ≅ ℝ⁴—effectively placing 3D crystallization in restricted dimensions
+    with respect to its π₃(S³) defect structure—there was no way to predict that a
+    BKT-type defect-binding transition, rather than conventional symmetry breaking,
+    must drive crystallization.
   span: s:018
 operator_interface:
   requires:
-  - A continuous symmetry group G broken to a discrete subgroup H' below a critical threshold, yielding
-    a coset order-parameter manifold M = G/H'
-  - Non-trivial higher homotopy groups (π₃(M) ≠ 0) generating a defect plasma that suppresses long-range
-    order above the transition
-  - The order-parameter manifold M must admit a well-defined genus or Euler characteristic computable
-    via curvature integration
+  - A continuous symmetry group G broken to a discrete subgroup H' below a critical
+    threshold, yielding a coset order-parameter manifold M = G/H'
+  - Non-trivial higher homotopy groups (π₃(M) ≠ 0) generating a defect plasma that
+    suppresses long-range order above the transition
+  - The order-parameter manifold M must admit a well-defined genus or Euler characteristic
+    computable via curvature integration
   produces:
-  - A topological classification of all stable defect types (line defects from π₁, point/instanton defects
-    from π₃) in the ordered phase
-  - A prediction that the ordering transition is first-order and discontinuous, driven by a discrete genus
-    change (0 → 1) of M
-  - A criterion for whether the ordered phase is a perfect ground state (developable local order) or retains
-    a permanent periodic defect network (frustrated local order)
+  - A topological classification of all stable defect types (line defects from π₁,
+    point/instanton defects from π₃) in the ordered phase
+  - A prediction that the ordering transition is first-order and discontinuous, driven
+    by a discrete genus change (0 → 1) of M
+  - A criterion for whether the ordered phase is a perfect ground state (developable
+    local order) or retains a permanent periodic defect network (frustrated local
+    order)
   conflicts_with:
-  - Kinetic arrest (glass formation) where non-equilibrium dynamics prevent the defect-binding transition
-    from completing
-  - Systems where local clustering does not select a discrete symmetry subgroup H', making M = G/H' ill-defined
-  - Extremely rapid quenches where defect dynamics are governed by non-equilibrium kinetics rather than
-    quasi-static equilibrium binding
+  - Kinetic arrest (glass formation) where non-equilibrium dynamics prevent the defect-binding
+    transition from completing
+  - Systems where local clustering does not select a discrete symmetry subgroup H',
+    making M = G/H' ill-defined
+  - Extremely rapid quenches where defect dynamics are governed by non-equilibrium
+    kinetics rather than quasi-static equilibrium binding
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Recast a symmetry-breaking transition in D spatial dimensions as a topological ordering
-    transition in an effectively lower-dimensional defect manifold by identifying the order-parameter
-    space with a coset G/H'' whose non-trivial higher homotopy groups confine the system into a defect-binding
-    (BKT-type) universality class rather than conventional Landau symmetry breaking.
+  abstract_form: 'Recast a symmetry-breaking transition in D spatial dimensions as
+    a topological ordering transition in an effectively lower-dimensional defect manifold
+    by identifying the order-parameter space with a coset G/H'' whose non-trivial
+    higher homotopy groups confine the system into a defect-binding (BKT-type) universality
+    class rather than conventional Landau symmetry breaking.
 
     '
-  before_state: 'A system with full continuous symmetry G unbroken above a critical temperature, where
-    orientational degrees of freedom are isotropic and no long-range order exists; the defect population
-    is an unbound plasma of topological excitations classified by π₃(G) ≠ 0.
+  before_state: 'A system with full continuous symmetry G unbroken above a critical
+    temperature, where orientational degrees of freedom are isotropic and no long-range
+    order exists; the defect population is an unbound plasma of topological excitations
+    classified by π₃(G) ≠ 0.
 
     '
-  obstacle: 'The Mermin-Wagner-type obstruction: non-trivial higher homotopy groups (π₃ ≠ 0) of the order-parameter
-    manifold generate fluctuating defects whose plasma destroys conventional long-range order, making
-    a standard Landau second-order transition impossible and leaving the symmetry-breaking mechanism unexplained
+  obstacle: 'The Mermin-Wagner-type obstruction: non-trivial higher homotopy groups
+    (π₃ ≠ 0) of the order-parameter manifold generate fluctuating defects whose plasma
+    destroys conventional long-range order, making a standard Landau second-order
+    transition impossible and leaving the symmetry-breaking mechanism unexplained
     without a topological framework.
 
     '
-  transformation: 'Map the order-parameter manifold M = G/H'' onto a topological space whose genus h changes
-    discretely (h = 0 → h = 1) at the transition; classify all stable defects via homotopy groups π₁(M)
-    and π₃(M); identify the ordering mechanism as a BKT-type binding transition of π₃ defects and complementary
-    disclinations into bound pairs below a secondary critical temperature T_defect-BKT < T_critical, with
-    the genus change forcing the transition to be first-order.
+  transformation: 'Map the order-parameter manifold M = G/H'' onto a topological space
+    whose genus h changes discretely (h = 0 → h = 1) at the transition; classify all
+    stable defects via homotopy groups π₁(M) and π₃(M); identify the ordering mechanism
+    as a BKT-type binding transition of π₃ defects and complementary disclinations
+    into bound pairs below a secondary critical temperature T_defect-BKT < T_critical,
+    with the genus change forcing the transition to be first-order.
 
     '
-  invariant_exploited: 'The homotopy group structure π₃(S³) = ℤ of the universal cover SU(2) ≅ S³ of the
-    symmetry group, combined with the Gauss-Bonnet theorem linking Euler characteristic χ = 2 − 2h to
-    integrated Gaussian curvature, provides a topological invariant that is robust to continuous deformations
-    and classifies defect stability without reference to microscopic energetics.
+  invariant_exploited: 'The homotopy group structure π₃(S³) = ℤ of the universal cover
+    SU(2) ≅ S³ of the symmetry group, combined with the Gauss-Bonnet theorem linking
+    Euler characteristic χ = 2 − 2h to integrated Gaussian curvature, provides a topological
+    invariant that is robust to continuous deformations and classifies defect stability
+    without reference to microscopic energetics.
 
     '
-  cost_paid: 'The framework requires identifying the correct discrete residual symmetry group H'' (which
-    may be ambiguous in systems with multiple competing local orders), assumes quasi-static equilibrium
-    defect binding (fails under rapid non-equilibrium dynamics), and the genus-change argument guarantees
-    only the discontinuity of the transition, not its precise location T_defect-BKT, which requires separate
+  cost_paid: 'The framework requires identifying the correct discrete residual symmetry
+    group H'' (which may be ambiguous in systems with multiple competing local orders),
+    assumes quasi-static equilibrium defect binding (fails under rapid non-equilibrium
+    dynamics), and the genus-change argument guarantees only the discontinuity of
+    the transition, not its precise location T_defect-BKT, which requires separate
     thermodynamic or dynamic calculation.
 
     '
   preconditions:
-  - The symmetry-breaking pattern G → H' must yield a coset manifold M = G/H' with well-defined, computable
-    homotopy groups.
-  - The higher homotopy group π₃(M) must be non-trivial (≠ 0), ensuring a defect plasma that suppresses
-    conventional ordering.
-  - The system must be able to equilibrate sufficiently for defect-binding dynamics to proceed (quasi-static
-    or near-equilibrium regime).
-  - The local preferred order must be characterizable by a discrete group H' acting on the universal cover,
-    enabling the quotient construction.
+  - The symmetry-breaking pattern G → H' must yield a coset manifold M = G/H' with
+    well-defined, computable homotopy groups.
+  - The higher homotopy group π₃(M) must be non-trivial (≠ 0), ensuring a defect plasma
+    that suppresses conventional ordering.
+  - The system must be able to equilibrate sufficiently for defect-binding dynamics
+    to proceed (quasi-static or near-equilibrium regime).
+  - The local preferred order must be characterizable by a discrete group H' acting
+    on the universal cover, enabling the quotient construction.
   failure_modes:
-  - Kinetic arrest or glass formation where the quench rate exceeds the defect-binding relaxation rate,
-    preventing the BKT transition from completing.
-  - Systems where local clustering does not select a unique discrete subgroup H', rendering the coset
-    manifold M ill-defined or multi-valued.
-  - Non-equilibrium defect dynamics where π₃ defect motion is dominated by advection or external forcing
-    rather than thermal binding, invalidating the equilibrium BKT analogy.
-  - Systems with competing degenerate ground states where multiple distinct subgroups H' are selected
-    simultaneously, producing polycrystalline or glassy outcomes outside the single-manifold framework.
+  - Kinetic arrest or glass formation where the quench rate exceeds the defect-binding
+    relaxation rate, preventing the BKT transition from completing.
+  - Systems where local clustering does not select a unique discrete subgroup H',
+    rendering the coset manifold M ill-defined or multi-valued.
+  - Non-equilibrium defect dynamics where π₃ defect motion is dominated by advection
+    or external forcing rather than thermal binding, invalidating the equilibrium
+    BKT analogy.
+  - Systems with competing degenerate ground states where multiple distinct subgroups
+    H' are selected simultaneously, producing polycrystalline or glassy outcomes outside
+    the single-manifold framework.
 sources:
 - id: ARXIV-1812.11265
-  title: 'Crystallization in Three-Dimensions: Defect-Driven Topological Ordering and the Role of Geometrical
-    Frustration'
+  title: 'Crystallization in Three-Dimensions: Defect-Driven Topological Ordering
+    and the Role of Geometrical Frustration'
   url: https://arxiv.org/abs/1812.11265
 solves:
 - P-crystallization-in-three-dimensions-defect-driven-topolo
@@ -211,6 +235,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

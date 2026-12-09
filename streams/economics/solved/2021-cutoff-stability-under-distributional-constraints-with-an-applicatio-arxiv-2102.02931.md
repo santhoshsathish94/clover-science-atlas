@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2102.02931
 kind: solved_problem
-title: Cutoff stability under distributional constraints with an application to summer internship matching
+title: Cutoff stability under distributional constraints with an application to summer
+  internship matching
 year: 2021
 streams:
 - economics
@@ -12,67 +13,75 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f757dfb286222cd0103efecce1979aec83ef0a1d19130ef182bd0e9c8c09c269
-one_sentence_insight: Modeling supervisor budgets as a divisible funding flow reduces matching feasibility
-  to a polynomial-time network flow problem, enabling computation of a cutoff stable matching that always
-  exists.
-the_trick: The authors construct a funding flow graph where source-to-supervisor edges carry budget capacities
-  and project-to-sink edges carry matched-applicant demands, turning the feasibility check into a max-flow
-  computation solvable in polynomial time. They then define "cutoff stability"—an intermediate concept
-  between weak and strong stability—guaranteed to exist whenever the model satisfies heredity, and provide
-  a polynomial-time algorithm to compute it for the SIP model.
-counterfactual: Without the network flow formulation, verifying whether a matching is feasible requires
-  solving a system of linear inequalities with no polynomial-time guarantee, causing any search for a
-  stable matching to face combinatorial explosion. Moreover, strongly stable matchings are proven NP-hard
-  to even check for existence, so a solution might not exist at all.
+one_sentence_insight: Modeling supervisor budgets as a divisible funding flow reduces
+  matching feasibility to a polynomial-time network flow problem, enabling computation
+  of a cutoff stable matching that always exists.
+the_trick: The authors construct a funding flow graph where source-to-supervisor edges
+  carry budget capacities and project-to-sink edges carry matched-applicant demands,
+  turning the feasibility check into a max-flow computation solvable in polynomial
+  time. They then define "cutoff stability"—an intermediate concept between weak and
+  strong stability—guaranteed to exist whenever the model satisfies heredity, and
+  provide a polynomial-time algorithm to compute it for the SIP model.
+counterfactual: Without the network flow formulation, verifying whether a matching
+  is feasible requires solving a system of linear inequalities with no polynomial-time
+  guarantee, causing any search for a stable matching to face combinatorial explosion.
+  Moreover, strongly stable matchings are proven NP-hard to even check for existence,
+  so a solution might not exist at all.
 enabling_conditions:
-- Supervisor budgets are modeled as infinitely divisible continuous funding amounts rather than discrete
-  units.
-- The SIP model satisfies the heredity property (if a matching is feasible, any matching with fewer applicants
-  per project is also feasible).
-- A polynomial-time max-flow algorithm (Edmonds-Karp) is available for the funding flow graph construction.
-- Cutoff stability is defined as a strictly weaker concept than strong stability, sidestepping the NP-hardness
-  of strong stability existence.
+- Supervisor budgets are modeled as infinitely divisible continuous funding amounts
+  rather than discrete units.
+- The SIP model satisfies the heredity property (if a matching is feasible, any matching
+  with fewer applicants per project is also feasible).
+- A polynomial-time max-flow algorithm (Edmonds-Karp) is available for the funding
+  flow graph construction.
+- Cutoff stability is defined as a strictly weaker concept than strong stability,
+  sidestepping the NP-hardness of strong stability existence.
 problem_structure:
-  objects: Two-sided matching market with applicants, projects, and supervisors; each supervisor has a
-    divisible budget shared across their supervised projects; each project has a capacity for matched
-    applicants.
-  unknown: A stable matching assignment (applicant-to-project pairs) together with a feasible funding
-    allocation from supervisors to projects.
-  constraints: Each project can accept an applicant only if its supervisors collectively contribute at
-    least one unit of funding per matched applicant; supervisor total contributions cannot exceed their
-    budget; the matching must satisfy heredity (feasibility is downward-closed in matched applicants per
-    project).
-  objective: Find a matching that is cutoff stable (no blocking pair under minimal cutoff scores) and
-    feasible (a valid funding allocation exists), computed in polynomial time.
-  regime: Finite discrete matching market with continuous (divisible) budget allocations; polynomial-time
-    regime in the number of supervisors and projects.
-  invariants: The heredity property is invariant under the SIP model's budget constraints; total funding
-    supply from supervisors is fixed; max-flow value in the funding graph equals total matched applicants
-    if and only if the matching is feasible.
+  objects: Two-sided matching market with applicants, projects, and supervisors; each
+    supervisor has a divisible budget shared across their supervised projects; each
+    project has a capacity for matched applicants.
+  unknown: A stable matching assignment (applicant-to-project pairs) together with
+    a feasible funding allocation from supervisors to projects.
+  constraints: Each project can accept an applicant only if its supervisors collectively
+    contribute at least one unit of funding per matched applicant; supervisor total
+    contributions cannot exceed their budget; the matching must satisfy heredity (feasibility
+    is downward-closed in matched applicants per project).
+  objective: Find a matching that is cutoff stable (no blocking pair under minimal
+    cutoff scores) and feasible (a valid funding allocation exists), computed in polynomial
+    time.
+  regime: Finite discrete matching market with continuous (divisible) budget allocations;
+    polynomial-time regime in the number of supervisors and projects.
+  invariants: The heredity property is invariant under the SIP model's budget constraints;
+    total funding supply from supervisors is fixed; max-flow value in the funding
+    graph equals total matched applicants if and only if the matching is feasible.
 failed_attempts:
 - approach: Strong stability as the target solution concept
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Checking the existence of a strongly stable matching is NP-hard for the Regional Quotas
-    model (a special case of SIP), meaning no efficient algorithm can determine whether one exists, and
-    a strongly stable matching may not exist at all.
+  why_it_failed: Checking the existence of a strongly stable matching is NP-hard for
+    the Regional Quotas model (a special case of SIP), meaning no efficient algorithm
+    can determine whether one exists, and a strongly stable matching may not exist
+    at all.
   span: s:010
 - approach: Deferred Acceptance algorithm applied directly
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard Deferred Acceptance cannot handle the complex, non-transferable budget constraints
-    where supervisors share divisible funding across projects, making it inapplicable to the SIP model.
+  why_it_failed: Standard Deferred Acceptance cannot handle the complex, non-transferable
+    budget constraints where supervisors share divisible funding across projects,
+    making it inapplicable to the SIP model.
   span: s:008
 - approach: Direct feasibility verification via linear inequality systems
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without a polynomial-time method to verify matching feasibility, any algorithm searching
-    for a stable matching would be stuck in a combinatorial explosion of infeasible states, as checking
-    feasibility involves solving a system of linear inequalities with no efficient guarantee.
+  why_it_failed: Without a polynomial-time method to verify matching feasibility,
+    any algorithm searching for a stable matching would be stuck in a combinatorial
+    explosion of infeasible states, as checking feasibility involves solving a system
+    of linear inequalities with no efficient guarantee.
   span: s:035
 operator_interface:
   requires:
-  - A bipartite assignment structure with a shared divisible resource pool across one side's sub-units
+  - A bipartite assignment structure with a shared divisible resource pool across
+    one side's sub-units
   - A heredity property (feasibility is downward-closed in demand)
   - Polynomial-time max-flow oracle on the induced funding graph
   produces:
@@ -81,40 +90,46 @@ operator_interface:
   - Egalitarian resource-allocation among sub-units
   conflicts_with:
   - Markets requiring strong stability (existence is NP-hard even to verify)
-  - Instances where indivisible (integer) resource constraints are mandatory and budgets are non-integer
+  - Instances where indivisible (integer) resource constraints are mandatory and budgets
+    are non-integer
   - Settings where agents can strategically misreport resource endowments
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A constrained bipartite assignment problem with shared divisible budgets is reduced
-    to a polynomial-time max-flow feasibility oracle, enabling the definition and computation of a new
-    stability concept (cutoff stability) that is guaranteed to exist under heredity.
+  abstract_form: 'A constrained bipartite assignment problem with shared divisible
+    budgets is reduced to a polynomial-time max-flow feasibility oracle, enabling
+    the definition and computation of a new stability concept (cutoff stability) that
+    is guaranteed to exist under heredity.
 
     '
-  before_state: 'A two-sided assignment market where one side''s agents share a finite divisible resource
-    pool across their assigned sub-units, with a stability notion (strong stability) that may not exist
-    and whose existence is NP-hard to verify.
+  before_state: 'A two-sided assignment market where one side''s agents share a finite
+    divisible resource pool across their assigned sub-units, with a stability notion
+    (strong stability) that may not exist and whose existence is NP-hard to verify.
 
     '
-  obstacle: 'Strong stability may fail to exist entirely, and verifying feasibility of a candidate matching
-    requires solving a system of linear inequalities over the shared budget constraints — a combinatorial
-    explosion without a polynomial-time oracle.
+  obstacle: 'Strong stability may fail to exist entirely, and verifying feasibility
+    of a candidate matching requires solving a system of linear inequalities over
+    the shared budget constraints — a combinatorial explosion without a polynomial-time
+    oracle.
 
     '
-  transformation: '(1) Construct a funding-flow graph mapping source→supervisors (capacity = budget)→projects
-    (infinite capacity)→sink (capacity = matched demand). (2) Invoke max-flow min-cut to certify feasibility
-    in O(max{|S|,|P|}³). (3) Define cutoff stability via minimal cutoff scores, sitting strictly between
-    weak and strong stability. (4) Prove existence under heredity and provide a polynomial-time algorithm
+  transformation: '(1) Construct a funding-flow graph mapping source→supervisors (capacity
+    = budget)→projects (infinite capacity)→sink (capacity = matched demand). (2) Invoke
+    max-flow min-cut to certify feasibility in O(max{|S|,|P|}³). (3) Define cutoff
+    stability via minimal cutoff scores, sitting strictly between weak and strong
+    stability. (4) Prove existence under heredity and provide a polynomial-time algorithm
     for the constrained model.
 
     '
-  invariant_exploited: 'The heredity property — feasibility is downward-closed in per-project demand —
-    guarantees that a cutoff-stable matching always exists, because any feasible matching can be relaxed
-    to satisfy cutoff thresholds without violating budget constraints.
+  invariant_exploited: 'The heredity property — feasibility is downward-closed in
+    per-project demand — guarantees that a cutoff-stable matching always exists, because
+    any feasible matching can be relaxed to satisfy cutoff thresholds without violating
+    budget constraints.
 
     '
-  cost_paid: 'Finding the maximum-size cutoff-stable matching remains NP-hard (MILP required for optimality);
-    the polynomial-time algorithm finds a cutoff-stable matching but not necessarily a maximum-cardinality
-    one. Divisibility of budgets is assumed (though integer solutions exist when budgets are integers).
+  cost_paid: 'Finding the maximum-size cutoff-stable matching remains NP-hard (MILP
+    required for optimality); the polynomial-time algorithm finds a cutoff-stable
+    matching but not necessarily a maximum-cardinality one. Divisibility of budgets
+    is assumed (though integer solutions exist when budgets are integers).
 
     '
   preconditions:
@@ -124,14 +139,15 @@ operator_card:
   - Agents do not strategically misreport resource endowments
   failure_modes:
   - If heredity is violated, cutoff stability may fail to exist
-  - If budgets are indivisible and non-integer, the flow relaxation may produce fractional allocations
-    with no integer rounding guarantee
-  - Maximizing the size of the cutoff-stable matching is NP-hard, so the polynomial-time algorithm may
-    return a suboptimal-cardinality matching
+  - If budgets are indivisible and non-integer, the flow relaxation may produce fractional
+    allocations with no integer rounding guarantee
+  - Maximizing the size of the cutoff-stable matching is NP-hard, so the polynomial-time
+    algorithm may return a suboptimal-cardinality matching
   - Strategic misreporting of budgets by resource holders can break incentive compatibility
 sources:
 - id: ARXIV-2102.02931
-  title: Cutoff stability under distributional constraints with an application to summer internship matching
+  title: Cutoff stability under distributional constraints with an application to
+    summer internship matching
   url: https://arxiv.org/abs/2102.02931
 solves:
 - P-cutoff-stability-under-distributional-constraints-with-a
@@ -174,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

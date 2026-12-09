@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1709.07330
 kind: solved_problem
-title: 'H-DenseUNet: Hybrid Densely Connected UNet for Liver and Tumor Segmentation From CT Volumes'
+title: 'H-DenseUNet: Hybrid Densely Connected UNet for Liver and Tumor Segmentation
+  From CT Volumes'
 year: 2018
 streams:
 - computer-science
@@ -12,151 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2eda4b18b1b467339a766d03cce20e32d4716c610ce3da1a19d08f14224ed6e4
-one_sentence_insight: Splitting volumetric CT segmentation into a deep 2D branch and a shallow 3D branch,
-  fused via a hybrid feature layer, captures full 3D context without prohibitive GPU memory cost.
-the_trick: The 2D DenseUNet's predicted probability maps are concatenated with the raw 3D volume as extra
-  input channels to the 3D DenseUNet, acting as an auto-context guide that dramatically reduces the 3D
-  network's optimization burden. This lets the 3D branch converge in roughly 9 hours instead of 63, while
-  a Hybrid Feature Fusion layer sums the 2D and 3D upsampling feature maps before a final classification
+one_sentence_insight: Splitting volumetric CT segmentation into a deep 2D branch and
+  a shallow 3D branch, fused via a hybrid feature layer, captures full 3D context
+  without prohibitive GPU memory cost.
+the_trick: The 2D DenseUNet's predicted probability maps are concatenated with the
+  raw 3D volume as extra input channels to the 3D DenseUNet, acting as an auto-context
+  guide that dramatically reduces the 3D network's optimization burden. This lets
+  the 3D branch converge in roughly 9 hours instead of 63, while a Hybrid Feature
+  Fusion layer sums the 2D and 3D upsampling feature maps before a final classification
   convolution.
-counterfactual: Without the hybrid fusion, a standalone 3D DenseUNet-65 underperformed the 2D DenseUNet-167
-  by 8.9 Dice per-case and 3.0 Dice global on lesion segmentation, while requiring roughly 60 hours to
-  converge versus 20. The shallower 3D network cannot compensate for its lack of depth, and the deeper
-  2D network cannot capture inter-slice volumetric context alone.
+counterfactual: Without the hybrid fusion, a standalone 3D DenseUNet-65 underperformed
+  the 2D DenseUNet-167 by 8.9 Dice per-case and 3.0 Dice global on lesion segmentation,
+  while requiring roughly 60 hours to converge versus 20. The shallower 3D network
+  cannot compensate for its lack of depth, and the deeper 2D network cannot capture
+  inter-slice volumetric context alone.
 enabling_conditions:
-- Pre-trained DenseNet encoder weights available for the 2D branch, enabling transfer learning that is
-  infeasible for 3D models
-- Anisotropic voxel spacing (0.45–6.0 mm z-axis) makes pure 2D slicing insufficient, motivating a complementary
-  3D branch
-- Auto-context mechanism allows the 2D predictions to guide the 3D network, reducing its optimization
-  difficulty
-- Three-phase training schedule (2D only → freeze 2D + train 3D + HFF → joint fine-tune) prevents early-stage
-  gradient interference
-- Coarse ResNet ROI pre-segmentation reduces the search space so the main network focuses on relevant
-  anatomy
+- Pre-trained DenseNet encoder weights available for the 2D branch, enabling transfer
+  learning that is infeasible for 3D models
+- Anisotropic voxel spacing (0.45–6.0 mm z-axis) makes pure 2D slicing insufficient,
+  motivating a complementary 3D branch
+- Auto-context mechanism allows the 2D predictions to guide the 3D network, reducing
+  its optimization difficulty
+- Three-phase training schedule (2D only → freeze 2D + train 3D + HFF → joint fine-tune)
+  prevents early-stage gradient interference
+- Coarse ResNet ROI pre-segmentation reduces the search space so the main network
+  focuses on relevant anatomy
 problem_structure:
-  objects: 3D contrast-enhanced CT volumes (voxel grids with anisotropic spacing, e.g., 224×224 in-plane
-    × variable z-slices), each voxel carrying a single intensity channel; segmentation masks for liver
-    and tumor regions.
-  unknown: A per-voxel class label map (background, liver, tumor) over the full 3D volume, equivalently
-    a probability map assigning each voxel to one of three classes.
-  constraints: Voxel spacing is highly anisotropic (in-plane ~0.45–0.97 mm, z-axis up to 6.0 mm), so isotropic
-    3D convolutions are wasteful. GPU memory limits network depth and width. Liver has low intensity contrast
-    with neighboring organs; tumors vary wildly in size, shape, location, and count; some lesions lack
-    clear boundaries.
-  objective: Maximize Dice similarity coefficient (per-case and global) for both liver and lesion segmentation,
-    subject to GPU memory and training-time budgets.
-  regime: Medical volumetric segmentation with limited annotated 3D datasets (tens to hundreds of scans),
-    moderate GPU memory (2× Titan Xp), and anisotropic resolution far from isotropic.
-  invariants: Liver and tumor regions are spatially contiguous in 3D; tumor voxels must lie within the
-    liver boundary; class labels are mutually exclusive per voxel.
+  objects: 3D contrast-enhanced CT volumes (voxel grids with anisotropic spacing,
+    e.g., 224×224 in-plane × variable z-slices), each voxel carrying a single intensity
+    channel; segmentation masks for liver and tumor regions.
+  unknown: A per-voxel class label map (background, liver, tumor) over the full 3D
+    volume, equivalently a probability map assigning each voxel to one of three classes.
+  constraints: Voxel spacing is highly anisotropic (in-plane ~0.45–0.97 mm, z-axis
+    up to 6.0 mm), so isotropic 3D convolutions are wasteful. GPU memory limits network
+    depth and width. Liver has low intensity contrast with neighboring organs; tumors
+    vary wildly in size, shape, location, and count; some lesions lack clear boundaries.
+  objective: Maximize Dice similarity coefficient (per-case and global) for both liver
+    and lesion segmentation, subject to GPU memory and training-time budgets.
+  regime: Medical volumetric segmentation with limited annotated 3D datasets (tens
+    to hundreds of scans), moderate GPU memory (2× Titan Xp), and anisotropic resolution
+    far from isotropic.
+  invariants: Liver and tumor regions are spatially contiguous in 3D; tumor voxels
+    must lie within the liver boundary; class labels are mutually exclusive per voxel.
 failed_attempts:
-- approach: 2D Fully Convolutional Networks (UNet, multi-channel FCN, VGG-16-based FCN) processing individual
-    slices or stacks of adjacent slices
+- approach: 2D Fully Convolutional Networks (UNet, multi-channel FCN, VGG-16-based
+    FCN) processing individual slices or stacks of adjacent slices
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even when three adjacent slices were stacked as input, the resulting 2D segmentation
-    maps were simply concatenated, which is insufficient to probe true volumetric context along the z-axis
-    and degrades accuracy.
+  why_it_failed: Even when three adjacent slices were stacked as input, the resulting
+    2D segmentation maps were simply concatenated, which is insufficient to probe
+    true volumetric context along the z-axis and degrades accuracy.
   span: s:007
-- approach: 3D Fully Convolutional Networks replacing 2D convolutions with 3D convolutions on volumetric
-    inputs
+- approach: 3D Fully Convolutional Networks replacing 2D convolutions with 3D convolutions
+    on volumetric inputs
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: 3D convolutions impose high computational cost and GPU memory consumption, limiting network
-    depth and width, which leads to weak representation capability; pre-trained 3D models are scarce,
-    making transfer learning nearly impossible.
+  why_it_failed: 3D convolutions impose high computational cost and GPU memory consumption,
+    limiting network depth and width, which leads to weak representation capability;
+    pre-trained 3D models are scarce, making transfer learning nearly impossible.
   span: s:002
-- approach: Hand-crafted feature methods (thresholding, region growing, deformable models)
+- approach: Hand-crafted feature methods (thresholding, region growing, deformable
+    models)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods had limited feature representation capability and could not match the performance
-    of learned approaches on the complex, variable-appearance liver and tumor structures found in CT volumes.
+  why_it_failed: These methods had limited feature representation capability and could
+    not match the performance of learned approaches on the complex, variable-appearance
+    liver and tumor structures found in CT volumes.
   span: s:006
 operator_interface:
   requires:
-  - A high-dimensional input domain whose full-dimensional processing exceeds available memory or compute
-    budget
-  - A natural low-dimensional decomposition (e.g., slicing along one axis) that preserves most local discriminative
-    signal
-  - A pre-trained feature extractor available for the low-dimensional branch to enable transfer learning
+  - A high-dimensional input domain whose full-dimensional processing exceeds available
+    memory or compute budget
+  - A natural low-dimensional decomposition (e.g., slicing along one axis) that preserves
+    most local discriminative signal
+  - A pre-trained feature extractor available for the low-dimensional branch to enable
+    transfer learning
   produces:
-  - A fused representation combining high-capacity low-dimensional features with shallow high-dimensional
-    context, enabling end-to-end optimization within memory constraints
-  - A coarse-to-fine auto-context signal that reduces the high-dimensional branch's optimization burden
-    and convergence time
+  - A fused representation combining high-capacity low-dimensional features with shallow
+    high-dimensional context, enabling end-to-end optimization within memory constraints
+  - A coarse-to-fine auto-context signal that reduces the high-dimensional branch's
+    optimization burden and convergence time
   conflicts_with:
-  - Tasks where long-range dependencies along the decomposed axis dominate and cannot be captured by a
-    shallow high-dimensional branch alone
-  - Settings where no pre-trained low-dimensional feature extractor exists, forcing training from scratch
-    and negating the depth-vs-memory advantage
+  - Tasks where long-range dependencies along the decomposed axis dominate and cannot
+    be captured by a shallow high-dimensional branch alone
+  - Settings where no pre-trained low-dimensional feature extractor exists, forcing
+    training from scratch and negating the depth-vs-memory advantage
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a high-dimensional input into low-dimensional slices processed by a deep network,
-    feed the deep network''s predictions as auto-context channels into a shallow high-dimensional network,
-    and fuse both feature hierarchies via element-wise summation to produce a unified output within memory
-    constraints.
+  abstract_form: 'Decompose a high-dimensional input into low-dimensional slices processed
+    by a deep network, feed the deep network''s predictions as auto-context channels
+    into a shallow high-dimensional network, and fuse both feature hierarchies via
+    element-wise summation to produce a unified output within memory constraints.
 
     '
-  before_state: 'A high-dimensional input domain (e.g., volumetric data) that must be processed holistically,
-    but whose full-dimensional convolutional processing exceeds available GPU memory, forcing a choice
-    between a memory-feasible but context-blind low-dimensional model or a context-aware but memory-prohibitive
-    and optimization-difficult high-dimensional model.
+  before_state: 'A high-dimensional input domain (e.g., volumetric data) that must
+    be processed holistically, but whose full-dimensional convolutional processing
+    exceeds available GPU memory, forcing a choice between a memory-feasible but context-blind
+    low-dimensional model or a context-aware but memory-prohibitive and optimization-difficult
+    high-dimensional model.
 
     '
-  obstacle: 'The memory-compute wall on high-dimensional convolutions: increasing network depth or width
-    in the full-dimensional setting to capture sufficient context causes GPU memory overflow, while reducing
-    dimensionality to fit memory sacrifices cross-slice or cross-axis dependencies, creating a fundamental
-    depth-vs-memory trade-off with no clean resolution under a single monolithic architecture.
+  obstacle: 'The memory-compute wall on high-dimensional convolutions: increasing
+    network depth or width in the full-dimensional setting to capture sufficient context
+    causes GPU memory overflow, while reducing dimensionality to fit memory sacrifices
+    cross-slice or cross-axis dependencies, creating a fundamental depth-vs-memory
+    trade-off with no clean resolution under a single monolithic architecture.
 
     '
-  transformation: '(1) Slice the high-dimensional input into low-dimensional sub-problems and process
-    each with a deep, densely connected network (maximizing feature reuse and gradient flow within memory
-    budget). (2) Reshape the deep network''s predicted probability maps back to the original high-dimensional
-    geometry and concatenate them with the raw input as extra channels for a shallow high-dimensional
-    network (auto-context mechanism). (3) Fuse the deep low-dimensional feature map and the shallow high-dimensional
-    feature map via element-wise summation followed by a final classification convolution. (4) Train in
-    three phases: optimize the low-dimensional branch, freeze it and optimize the high-dimensional branch
-    plus fusion, then jointly fine-tune end-to-end.
+  transformation: '(1) Slice the high-dimensional input into low-dimensional sub-problems
+    and process each with a deep, densely connected network (maximizing feature reuse
+    and gradient flow within memory budget). (2) Reshape the deep network''s predicted
+    probability maps back to the original high-dimensional geometry and concatenate
+    them with the raw input as extra channels for a shallow high-dimensional network
+    (auto-context mechanism). (3) Fuse the deep low-dimensional feature map and the
+    shallow high-dimensional feature map via element-wise summation followed by a
+    final classification convolution. (4) Train in three phases: optimize the low-dimensional
+    branch, freeze it and optimize the high-dimensional branch plus fusion, then jointly
+    fine-tune end-to-end.
 
     '
-  invariant_exploited: 'The additive separability of intra-slice and inter-slice information: local discriminative
-    features are predominantly captured in low-dimensional slices, while global spatial coherence is predominantly
-    captured in the high-dimensional domain. Element-wise summation of the two feature hierarchies is
-    valid because both branches produce spatially aligned feature maps over the same output domain, and
-    the auto-context concatenation exploits the fact that a coarse prediction from one scale provides
-    a useful initialization signal (not a final answer) for the other scale.
+  invariant_exploited: 'The additive separability of intra-slice and inter-slice information:
+    local discriminative features are predominantly captured in low-dimensional slices,
+    while global spatial coherence is predominantly captured in the high-dimensional
+    domain. Element-wise summation of the two feature hierarchies is valid because
+    both branches produce spatially aligned feature maps over the same output domain,
+    and the auto-context concatenation exploits the fact that a coarse prediction
+    from one scale provides a useful initialization signal (not a final answer) for
+    the other scale.
 
     '
-  cost_paid: '(1) The low-dimensional branch sees only a narrow window along the decomposed axis, so long-range
-    dependencies beyond that window are captured solely by the shallower high-dimensional branch, which
-    has fewer layers and thus weaker representational capacity. (2) A coarse pre-segmentation step is
-    required to define the region of interest, and errors in this first stage propagate irreversibly downstream.
-    (3) Three-phase training adds pipeline complexity and total wall-clock time compared to single-phase
-    training, though it is still cheaper than monolithic high-dimensional training.
+  cost_paid: '(1) The low-dimensional branch sees only a narrow window along the decomposed
+    axis, so long-range dependencies beyond that window are captured solely by the
+    shallower high-dimensional branch, which has fewer layers and thus weaker representational
+    capacity. (2) A coarse pre-segmentation step is required to define the region
+    of interest, and errors in this first stage propagate irreversibly downstream.
+    (3) Three-phase training adds pipeline complexity and total wall-clock time compared
+    to single-phase training, though it is still cheaper than monolithic high-dimensional
+    training.
 
     '
   preconditions:
-  - The high-dimensional input admits a natural decomposition along at least one axis into lower-dimensional
-    slices that retain most local discriminative signal
-  - A pre-trained feature extractor exists (or can be trained) for the low-dimensional sub-problem to
-    enable transfer learning and avoid training a very deep network from scratch
-  - The two feature hierarchies (low-dimensional deep branch and high-dimensional shallow branch) produce
-    spatially aligned outputs over the same domain, enabling element-wise fusion
+  - The high-dimensional input admits a natural decomposition along at least one axis
+    into lower-dimensional slices that retain most local discriminative signal
+  - A pre-trained feature extractor exists (or can be trained) for the low-dimensional
+    sub-problem to enable transfer learning and avoid training a very deep network
+    from scratch
+  - The two feature hierarchies (low-dimensional deep branch and high-dimensional
+    shallow branch) produce spatially aligned outputs over the same domain, enabling
+    element-wise fusion
   failure_modes:
-  - When critical discriminative information spans a range along the decomposed axis much wider than the
-    slice window, the low-dimensional branch misses it entirely and the shallow high-dimensional branch
-    lacks capacity to recover it
-  - When no pre-trained low-dimensional feature extractor is available, training the deep low-dimensional
-    branch from scratch becomes prohibitively slow and may converge to a poor local optimum, negating
-    the depth advantage
-  - When the coarse pre-segmentation step (ROI extraction) fails or is absent, the high-dimensional branch
-    receives unbounded input and its optimization burden increases dramatically
-  - When the two branches produce misaligned or incompatible feature maps (e.g., due to different receptive
-    field geometries), element-wise summation in the fusion layer becomes meaningless
+  - When critical discriminative information spans a range along the decomposed axis
+    much wider than the slice window, the low-dimensional branch misses it entirely
+    and the shallow high-dimensional branch lacks capacity to recover it
+  - When no pre-trained low-dimensional feature extractor is available, training the
+    deep low-dimensional branch from scratch becomes prohibitively slow and may converge
+    to a poor local optimum, negating the depth advantage
+  - When the coarse pre-segmentation step (ROI extraction) fails or is absent, the
+    high-dimensional branch receives unbounded input and its optimization burden increases
+    dramatically
+  - When the two branches produce misaligned or incompatible feature maps (e.g., due
+    to different receptive field geometries), element-wise summation in the fusion
+    layer becomes meaningless
 sources:
 - id: ARXIV-1709.07330
-  title: 'H-DenseUNet: Hybrid Densely Connected UNet for Liver and Tumor Segmentation From CT Volumes'
+  title: 'H-DenseUNet: Hybrid Densely Connected UNet for Liver and Tumor Segmentation
+    From CT Volumes'
   url: https://doi.org/10.1109/tmi.2018.2845918
 solves:
 - P-h-denseunet-hybrid-densely-connected-unet-for-liver-and-
@@ -169,9 +190,10 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1411.4038
   span: s:007
-  reason: '[s:007] explicitly discusses fully convolutional networks (2D FCNs) as a dominant prior paradigm
-    for semantic segmentation and identifies their inability to leverage cross-slice spatial information
-    as a key bottleneck that H-DenseUNet addresses.'
+  reason: '[s:007] explicitly discusses fully convolutional networks (2D FCNs) as
+    a dominant prior paradigm for semantic segmentation and identifies their inability
+    to leverage cross-slice spatial information as a key bottleneck that H-DenseUNet
+    addresses.'
 combines_with:
 - PMC-7357299
 provenance:
@@ -204,6 +226,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

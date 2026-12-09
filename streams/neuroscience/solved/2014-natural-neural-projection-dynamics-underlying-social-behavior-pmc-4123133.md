@@ -12,154 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ad2c910613633fd9f042355b196450757ea24a009ea50ea2ff4420966e33a309
-one_sentence_insight: Dopamine release specifically in the nucleus accumbens — not VTA cell-body firing
-  broadly — causally drives same-sex social interaction in mice via D1 receptor signaling.
-the_trick: Fiber photometry using a single multimode fiber, chopped 473 nm laser, lock-in amplifier, and
-  femtowatt photoreceiver was sensitive enough to resolve calcium transients in axonal projections (not
-  just cell bodies) of freely moving mice. Combined with projection-targeted optogenetics (activating
-  or silencing VTA→NAc vs VTA→mPFC axons separately) and an engineered light-gated D1 receptor (Opto-D1),
-  this allowed the team to observe, predict, and causally manipulate a single anatomical pathway during
-  natural social behavior.
-counterfactual: Without projection-resolved recording, VTA cell-body calcium signals during social and
-  novel-object interaction appeared statistically indistinguishable (16.4% vs 13.7% peak dF/F, p=0.5),
-  completely masking the fact that the VTA→NAc projection itself strongly discriminates social from object
-  interaction (6.9% vs 3.5%, p=0.016). Pharmacological dopamine manipulation alone could not separate
-  which projection or receptor subtype drives the behavior, because drugs act on all receptors simultaneously
-  both pre- and postsynaptically.
+one_sentence_insight: Dopamine release specifically in the nucleus accumbens — not
+  VTA cell-body firing broadly — causally drives same-sex social interaction in mice
+  via D1 receptor signaling.
+the_trick: Fiber photometry using a single multimode fiber, chopped 473 nm laser,
+  lock-in amplifier, and femtowatt photoreceiver was sensitive enough to resolve calcium
+  transients in axonal projections (not just cell bodies) of freely moving mice. Combined
+  with projection-targeted optogenetics (activating or silencing VTA→NAc vs VTA→mPFC
+  axons separately) and an engineered light-gated D1 receptor (Opto-D1), this allowed
+  the team to observe, predict, and causally manipulate a single anatomical pathway
+  during natural social behavior.
+counterfactual: Without projection-resolved recording, VTA cell-body calcium signals
+  during social and novel-object interaction appeared statistically indistinguishable
+  (16.4% vs 13.7% peak dF/F, p=0.5), completely masking the fact that the VTA→NAc
+  projection itself strongly discriminates social from object interaction (6.9% vs
+  3.5%, p=0.016). Pharmacological dopamine manipulation alone could not separate which
+  projection or receptor subtype drives the behavior, because drugs act on all receptors
+  simultaneously both pre- and postsynaptically.
 enabling_conditions:
-- Single-fiber photometry with lock-in amplification sensitive enough to detect axonal calcium transients
-  (not just somatic signals) in freely moving animals
-- Cre-driver lines (TH::Cre, Drd1::Cre) enabling cell-type-specific expression of calcium indicators,
-  opsins, and engineered receptors
-- Retrograde viral tracing (WGA-Cre) to restrict optogenetic manipulation to neurons whose axons actually
-  terminate in a specific target region
-- Engineered Opto-D1 chimeric receptor validated in HEK cells for selective Gs/cAMP signaling without
-  Gq or Gt cross-activation
-- Home-cage social interaction paradigm producing naturalistic, repeatable social investigation bouts
-  suitable for epoch-level analysis
+- Single-fiber photometry with lock-in amplification sensitive enough to detect axonal
+  calcium transients (not just somatic signals) in freely moving animals
+- Cre-driver lines (TH::Cre, Drd1::Cre) enabling cell-type-specific expression of
+  calcium indicators, opsins, and engineered receptors
+- Retrograde viral tracing (WGA-Cre) to restrict optogenetic manipulation to neurons
+  whose axons actually terminate in a specific target region
+- Engineered Opto-D1 chimeric receptor validated in HEK cells for selective Gs/cAMP
+  signaling without Gq or Gt cross-activation
+- Home-cage social interaction paradigm producing naturalistic, repeatable social
+  investigation bouts suitable for epoch-level analysis
 problem_structure:
-  objects: Dopaminergic neurons in the ventral tegmental area (VTA), their axonal projections to multiple
-    downstream targets (NAc, mPFC, BLA), postsynaptic dopamine receptor subtypes (D1R, D2R) on medium
-    spiny neurons, and calcium-transient signals recorded via fiber photometry at both somatic and axonal
-    compartments.
-  unknown: Which specific VTA projection and which postsynaptic receptor subtype causally drives versus
-    merely correlates with social interaction behavior, and whether projection-level activity encodes
-    social context beyond what cell-body activity reveals.
-  constraints: VTA neurons are heterogeneous and project to multiple limbic targets simultaneously; pharmacological
-    agents cannot distinguish projection-specific or receptor-subtype-specific effects; NAc-projecting
-    VTA neurons co-release glutamate alongside dopamine, confounding pure dopamine pharmacology; axonal
-    calcium signals are orders of magnitude smaller than somatic signals, requiring novel detection sensitivity.
-  objective: Identify the minimal anatomical pathway (VTA projection target) and molecular mechanism (receptor
-    subtype) that is both necessary and sufficient for driving natural social investigation, while ruling
-    out confounds from other projections, other receptor types, and non-social behaviors.
-  regime: Freely behaving adult mice in a home-cage social interaction paradigm; in vivo optical recording
-    at millisecond temporal resolution; bulk population-level calcium imaging without single-terminal
-    or single-spike resolution.
-  invariants: Tyrosine-hydroxylase expression marks dopaminergic neurons across all VTA projections; D1R
-    and D2R are differentially expressed on distinct MSN populations in NAc; eYFP control animals provide
-    a baseline for motion-artifact rejection at every recording site; social investigation bouts are temporally
-    separable from locomotion and object investigation.
+  objects: Dopaminergic neurons in the ventral tegmental area (VTA), their axonal
+    projections to multiple downstream targets (NAc, mPFC, BLA), postsynaptic dopamine
+    receptor subtypes (D1R, D2R) on medium spiny neurons, and calcium-transient signals
+    recorded via fiber photometry at both somatic and axonal compartments.
+  unknown: Which specific VTA projection and which postsynaptic receptor subtype causally
+    drives versus merely correlates with social interaction behavior, and whether
+    projection-level activity encodes social context beyond what cell-body activity
+    reveals.
+  constraints: VTA neurons are heterogeneous and project to multiple limbic targets
+    simultaneously; pharmacological agents cannot distinguish projection-specific
+    or receptor-subtype-specific effects; NAc-projecting VTA neurons co-release glutamate
+    alongside dopamine, confounding pure dopamine pharmacology; axonal calcium signals
+    are orders of magnitude smaller than somatic signals, requiring novel detection
+    sensitivity.
+  objective: Identify the minimal anatomical pathway (VTA projection target) and molecular
+    mechanism (receptor subtype) that is both necessary and sufficient for driving
+    natural social investigation, while ruling out confounds from other projections,
+    other receptor types, and non-social behaviors.
+  regime: Freely behaving adult mice in a home-cage social interaction paradigm; in
+    vivo optical recording at millisecond temporal resolution; bulk population-level
+    calcium imaging without single-terminal or single-spike resolution.
+  invariants: Tyrosine-hydroxylase expression marks dopaminergic neurons across all
+    VTA projections; D1R and D2R are differentially expressed on distinct MSN populations
+    in NAc; eYFP control animals provide a baseline for motion-artifact rejection
+    at every recording site; social investigation bouts are temporally separable from
+    locomotion and object investigation.
 failed_attempts:
 - approach: Fast-scan cyclic voltammetry in striatal regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fast-scan cyclic voltammetry detected dopamine changes correlated with social interaction
-    bouts, but could not attribute those changes to specific VTA neurons or specific projections, and
-    provided no causal evidence about which cells or pathways drive the behavior.
+  why_it_failed: Fast-scan cyclic voltammetry detected dopamine changes correlated
+    with social interaction bouts, but could not attribute those changes to specific
+    VTA neurons or specific projections, and provided no causal evidence about which
+    cells or pathways drive the behavior.
   span: s:007
-- approach: Multi-fiber photometric recording of VTA cell-body calcium signals in awake animals
+- approach: Multi-fiber photometric recording of VTA cell-body calcium signals in
+    awake animals
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing photometric devices used multiple fiberoptics to record genetically-encoded
-    calcium signals in cell bodies, but were not sensitive enough to detect activity changes in axonal
-    fibers during behavior, where signals are considerably smaller — leaving projection-specific dynamics
-    entirely unobservable.
+  why_it_failed: Existing photometric devices used multiple fiberoptics to record
+    genetically-encoded calcium signals in cell bodies, but were not sensitive enough
+    to detect activity changes in axonal fibers during behavior, where signals are
+    considerably smaller — leaving projection-specific dynamics entirely unobservable.
   span: s:007
-- approach: Pharmacological manipulation of dopamine receptors systemically or via bulk infusion
+- approach: Pharmacological manipulation of dopamine receptors systemically or via
+    bulk infusion
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Dopamine drugs act on all receptors simultaneously both pre- and postsynaptically, and
-    NAc-projecting VTA neurons co-release glutamate — a synergy that dopamine pharmacology does not capture
-    — making it impossible to determine which specific projection or receptor subtype drives the behavioral
-    effect.
+  why_it_failed: Dopamine drugs act on all receptors simultaneously both pre- and
+    postsynaptically, and NAc-projecting VTA neurons co-release glutamate — a synergy
+    that dopamine pharmacology does not capture — making it impossible to determine
+    which specific projection or receptor subtype drives the behavioral effect.
   span: s:036
 operator_interface:
   requires:
-  - A heterogeneous source region whose neurons project to multiple distinguishable downstream targets
-  - A genetically addressable cell-type marker enabling selective expression of sensors or actuators
+  - A heterogeneous source region whose neurons project to multiple distinguishable
+    downstream targets
+  - A genetically addressable cell-type marker enabling selective expression of sensors
+    or actuators
   - A downstream target anatomically separable from the source cell bodies
   - A measurable behavioral or functional readout sensitive to the pathway of interest
   produces:
-  - Projection-resolved activity signals distinguishing functionally relevant subpopulations invisible
-    at the source level
+  - Projection-resolved activity signals distinguishing functionally relevant subpopulations
+    invisible at the source level
   - Causal sufficiency or necessity assignment for each source-to-target pathway
   - Postsynaptic receptor-subtype attribution for the behavioral effect
   conflicts_with:
   - Downstream targets that cannot be anatomically or optically separated
   - Cell types lacking a unique genetic marker for targeted expression
-  - Behavioral paradigms where the readout is too brief or stereotyped for projection-level temporal resolution
+  - Behavioral paradigms where the readout is too brief or stereotyped for projection-level
+    temporal resolution
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Decompose a heterogeneous signaling region into anatomically distinct output channels,
-    then apply selective perturbation and receptor-level activation to each channel independently, isolating
-    which specific source-to-target pathway and which postsynaptic receptor subtype causally drives the
-    observed system-level response.
+  abstract_form: 'Decompose a heterogeneous signaling region into anatomically distinct
+    output channels, then apply selective perturbation and receptor-level activation
+    to each channel independently, isolating which specific source-to-target pathway
+    and which postsynaptic receptor subtype causally drives the observed system-level
+    response.
 
     '
-  before_state: 'A heterogeneous source region emits a mixed signal that correlates with a system-level
-    response, but the signal is recorded at the source body level where contributions from multiple projection
-    targets are superimposed and indistinguishable; pharmacological manipulation of the region affects
-    all downstream receptors and all projection targets simultaneously, yielding a single undifferentiated
-    behavioral readout.
+  before_state: 'A heterogeneous source region emits a mixed signal that correlates
+    with a system-level response, but the signal is recorded at the source body level
+    where contributions from multiple projection targets are superimposed and indistinguishable;
+    pharmacological manipulation of the region affects all downstream receptors and
+    all projection targets simultaneously, yielding a single undifferentiated behavioral
+    readout.
 
     '
-  obstacle: 'The source region is anatomically heterogeneous — its neurons project to multiple downstream
-    targets — and the recording site (cell bodies) aggregates all projection-specific signals into one
-    bulk measure, making it impossible to determine which projection carries the functionally relevant
-    information; pharmacological interventions lack receptor-subtype and projection-target specificity,
-    conflating co-released neurotransmitters and multiple receptor subtypes into a single ambiguous effect.
+  obstacle: 'The source region is anatomically heterogeneous — its neurons project
+    to multiple downstream targets — and the recording site (cell bodies) aggregates
+    all projection-specific signals into one bulk measure, making it impossible to
+    determine which projection carries the functionally relevant information; pharmacological
+    interventions lack receptor-subtype and projection-target specificity, conflating
+    co-released neurotransmitters and multiple receptor subtypes into a single ambiguous
+    effect.
 
     '
-  transformation: '(1) Relocate the recording site from the source cell bodies to each individual downstream
-    target to obtain projection-resolved activity signals. (2) Apply site-specific optical activation
-    or inhibition at each downstream target to causally test each projection in isolation. (3) Use retrograde
-    tracing to restrict manipulation to neurons that actually terminate at a given target, excluding passing
-    fibers. (4) Engineer a light-gated version of the specific postsynaptic receptor to test receptor-subtype
-    sufficiency independently of upstream activity.
+  transformation: '(1) Relocate the recording site from the source cell bodies to
+    each individual downstream target to obtain projection-resolved activity signals.
+    (2) Apply site-specific optical activation or inhibition at each downstream target
+    to causally test each projection in isolation. (3) Use retrograde tracing to restrict
+    manipulation to neurons that actually terminate at a given target, excluding passing
+    fibers. (4) Engineer a light-gated version of the specific postsynaptic receptor
+    to test receptor-subtype sufficiency independently of upstream activity.
 
     '
-  invariant_exploited: 'Anatomical segregation of projection axons at downstream targets: axons terminating
-    at a given target are spatially separable from axons terminating at other targets, so perturbing or
-    recording at one target selectively addresses one subpopulation of source neurons. This spatial orthogonality
-    is the invariant that allows decomposition of a mixed source signal into channel-specific components.
+  invariant_exploited: 'Anatomical segregation of projection axons at downstream targets:
+    axons terminating at a given target are spatially separable from axons terminating
+    at other targets, so perturbing or recording at one target selectively addresses
+    one subpopulation of source neurons. This spatial orthogonality is the invariant
+    that allows decomposition of a mixed source signal into channel-specific components.
 
     '
-  cost_paid: 'Requires genetic engineering (Cre-dependent constructs, chimeric receptor design), stereotaxic
-    implantation at multiple targets, and validation controls (fluorophore-only controls, histological
-    verification, HEK-cell receptor selectivity assays). Projection-level photometry signals are substantially
-    weaker than cell-body signals (e.g., ~7% vs ~16% peak dF/F), demanding higher sensitivity instrumentation
-    (lock-in amplification). Retrograde tracing adds a viral construct step. Each projection-target and
-    receptor-subtype must be tested in separate experimental arms, multiplying the number of required
-    manipulations.
+  cost_paid: 'Requires genetic engineering (Cre-dependent constructs, chimeric receptor
+    design), stereotaxic implantation at multiple targets, and validation controls
+    (fluorophore-only controls, histological verification, HEK-cell receptor selectivity
+    assays). Projection-level photometry signals are substantially weaker than cell-body
+    signals (e.g., ~7% vs ~16% peak dF/F), demanding higher sensitivity instrumentation
+    (lock-in amplification). Retrograde tracing adds a viral construct step. Each
+    projection-target and receptor-subtype must be tested in separate experimental
+    arms, multiplying the number of required manipulations.
 
     '
   preconditions:
-  - Source region must be anatomically heterogeneous with distinguishable projection targets
+  - Source region must be anatomically heterogeneous with distinguishable projection
+    targets
   - A cell-type-specific genetic marker must exist for selective sensor/actuator expression
   - Downstream targets must be spatially separable for independent optical access
-  - Postsynaptic receptor subtypes must be distinguishable (via selective antagonists or engineered actuators)
-  - The behavioral or functional readout must be sensitive enough to detect pathway-specific effects
+  - Postsynaptic receptor subtypes must be distinguishable (via selective antagonists
+    or engineered actuators)
+  - The behavioral or functional readout must be sensitive enough to detect pathway-specific
+    effects
   failure_modes:
-  - If all downstream targets carry the same signal (no projection-specific encoding), relocating the
-    recording site yields no additional discriminative power
-  - If axons from multiple functionally distinct source subpopulations converge on the same target without
-    anatomical segregation, projection-targeted manipulation cannot further decompose the signal
-  - If the postsynaptic receptor is not the sole mediator (e.g., co-released neurotransmitter contributes
-    independently), receptor-level manipulation gives an incomplete causal account
-  - If the source region is homogeneous (all neurons project to the same target), the entire decomposition
-    is trivial and adds no information
-  - Bulk photometry at a projection site measures population-averaged calcium, not single-terminal resolution,
-    so sparse or spatially interleaved subpopulations may be averaged away
+  - If all downstream targets carry the same signal (no projection-specific encoding),
+    relocating the recording site yields no additional discriminative power
+  - If axons from multiple functionally distinct source subpopulations converge on
+    the same target without anatomical segregation, projection-targeted manipulation
+    cannot further decompose the signal
+  - If the postsynaptic receptor is not the sole mediator (e.g., co-released neurotransmitter
+    contributes independently), receptor-level manipulation gives an incomplete causal
+    account
+  - If the source region is homogeneous (all neurons project to the same target),
+    the entire decomposition is trivial and adds no information
+  - Bulk photometry at a projection site measures population-averaged calcium, not
+    single-terminal resolution, so sparse or spatially interleaved subpopulations
+    may be averaged away
 sources:
 - id: PMC-4123133
   title: Natural Neural Projection Dynamics Underlying Social Behavior
@@ -208,6 +235,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

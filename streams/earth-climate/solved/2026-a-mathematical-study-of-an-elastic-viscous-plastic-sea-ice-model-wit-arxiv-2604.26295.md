@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2604.26295
 kind: solved_problem
-title: A mathematical study of an elastic-viscous-plastic sea-ice model with the Kelvin-Voigt rheology
+title: A mathematical study of an elastic-viscous-plastic sea-ice model with the Kelvin-Voigt
+  rheology
 year: 2026
 streams:
 - earth-climate
@@ -12,129 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: a90fcbdd0aad246ec5a2f59b9ce730ffe3f1fd330254f2e8aed8d64dd8d4ef54
-one_sentence_insight: Placing the Kelvin-Voigt regularisation on the velocity field rather than the stress
-  tensor directly tames the derivative loss in the EVP sea-ice model, yielding well-posedness at lower
-  Sobolev regularity.
-the_trick: The nonlinear terms in the EVP system contain derivatives of the velocity u, not of the stress
-  sigma, so the regularisation must be applied to u to control the derivative loss. By replacing the time
-  derivative ∂_t u with ∂_t(u − α²Δu) in the momentum balance, a pseudo-parabolic smoothing structure
-  is introduced precisely where it is needed, enabling uniform energy estimates at lower regularity than
-  prior Voigt-on-sigma approaches.
-counterfactual: Without the Kelvin-Voigt term on u, the 1D EVP model is formally linearly ill-posed in
-  Sobolev spaces and solutions may not exist or depend continuously on initial data. The prior Voigt regularisation
-  on sigma cannot control the derivative loss in the nonlinear advection and strain-rate coupling terms,
-  leaving the uncapped strain-rate limit with advection unresolved.
+one_sentence_insight: Placing the Kelvin-Voigt regularisation on the velocity field
+  rather than the stress tensor directly tames the derivative loss in the EVP sea-ice
+  model, yielding well-posedness at lower Sobolev regularity.
+the_trick: The nonlinear terms in the EVP system contain derivatives of the velocity
+  u, not of the stress sigma, so the regularisation must be applied to u to control
+  the derivative loss. By replacing the time derivative ∂_t u with ∂_t(u − α²Δu) in
+  the momentum balance, a pseudo-parabolic smoothing structure is introduced precisely
+  where it is needed, enabling uniform energy estimates at lower regularity than prior
+  Voigt-on-sigma approaches.
+counterfactual: Without the Kelvin-Voigt term on u, the 1D EVP model is formally linearly
+  ill-posed in Sobolev spaces and solutions may not exist or depend continuously on
+  initial data. The prior Voigt regularisation on sigma cannot control the derivative
+  loss in the nonlinear advection and strain-rate coupling terms, leaving the uncapped
+  strain-rate limit with advection unresolved.
 enabling_conditions:
-- The nonlinearities in the EVP system involve derivatives of velocity u rather than stress sigma, so
-  regularising u directly targets the source of derivative loss.
-- A new L-infinity bound on the stress tensor sigma (Lemma 5) is established, which in turn enables the
-  H1 energy estimate needed for global existence.
-- Uniform-in-epsilon energy estimates are derivable for the Kelvin-Voigt regularised system, allowing
-  compactness arguments (Banach-Alaoglu, Aubin-Lions) to pass to the singular limit.
+- The nonlinearities in the EVP system involve derivatives of velocity u rather than
+  stress sigma, so regularising u directly targets the source of derivative loss.
+- A new L-infinity bound on the stress tensor sigma (Lemma 5) is established, which
+  in turn enables the H1 energy estimate needed for global existence.
+- Uniform-in-epsilon energy estimates are derivable for the Kelvin-Voigt regularised
+  system, allowing compactness arguments (Banach-Alaoglu, Aubin-Lions) to pass to
+  the singular limit.
 problem_structure:
-  objects: Velocity field u on a 2D torus T², stress tensor sigma, strain-rate regularisation parameter
-    epsilon, biharmonic parameter beta, and Kelvin-Voigt parameter alpha > 0.
-  unknown: Existence, uniqueness, and continuous dependence on initial data (well-posedness) of solutions
-    to the regularised EVP system, and recovery of solutions to the original system as epsilon → 0.
-  constraints: Initial data must lie in specific Sobolev spaces (u₀ ∈ H², sigma₀ ∈ H¹ ∩ L^∞ for local;
-    lower regularity for global). The domain is a flat 2D torus. Energy estimates must be uniform in epsilon
-    and beta.
-  objective: Prove local well-posedness with advection and global well-posedness without advection, at
-    lower Sobolev regularity than prior results.
-  regime: Two-dimensional periodic domain; singular limit epsilon → 0 (uncapped strain rate); Sobolev-space
-    regularity framework.
-  invariants: The steady states and long-time statistical behaviour of the original Hibler model are preserved
-    by the Kelvin-Voigt regularisation.
+  objects: Velocity field u on a 2D torus T², stress tensor sigma, strain-rate regularisation
+    parameter epsilon, biharmonic parameter beta, and Kelvin-Voigt parameter alpha
+    > 0.
+  unknown: Existence, uniqueness, and continuous dependence on initial data (well-posedness)
+    of solutions to the regularised EVP system, and recovery of solutions to the original
+    system as epsilon → 0.
+  constraints: Initial data must lie in specific Sobolev spaces (u₀ ∈ H², sigma₀ ∈
+    H¹ ∩ L^∞ for local; lower regularity for global). The domain is a flat 2D torus.
+    Energy estimates must be uniform in epsilon and beta.
+  objective: Prove local well-posedness with advection and global well-posedness without
+    advection, at lower Sobolev regularity than prior results.
+  regime: Two-dimensional periodic domain; singular limit epsilon → 0 (uncapped strain
+    rate); Sobolev-space regularity framework.
+  invariants: The steady states and long-time statistical behaviour of the original
+    Hibler model are preserved by the Kelvin-Voigt regularisation.
 failed_attempts:
-- approach: Voigt regularisation on the stress tensor constitutive relation (−α² ∂_t Δσ)
+- approach: Voigt regularisation on the stress tensor constitutive relation (−α² ∂_t
+    Δσ)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The nonlinear terms in the EVP system involve derivatives of velocity u, not stress sigma,
-    so regularising sigma does not directly control the derivative loss in the advection and strain-rate
-    coupling terms, preventing treatment of the uncapped strain-rate limit when advection is present.
+  why_it_failed: The nonlinear terms in the EVP system involve derivatives of velocity
+    u, not stress sigma, so regularising sigma does not directly control the derivative
+    loss in the advection and strain-rate coupling terms, preventing treatment of
+    the uncapped strain-rate limit when advection is present.
   span: s:014
 - approach: Standard viscous-plastic Hibler model with explicit time-stepping schemes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Hibler model is computationally intractable for explicit schemes due to its extreme
-    stiffness, making it impractical for large-scale climate simulations despite being the physically
-    correct model.
+  why_it_failed: The Hibler model is computationally intractable for explicit schemes
+    due to its extreme stiffness, making it impractical for large-scale climate simulations
+    despite being the physically correct model.
   span: s:010
 operator_interface:
   requires:
-  - A system of PDEs whose nonlinear terms contain derivatives of a primary field variable (not a secondary/auxiliary
-    variable)
-  - A pseudo-parabolic or higher-order smoothing operator can be added to the time-derivative of that
-    primary field
-  - Uniform-in-regularisation-parameter energy estimates are derivable (L2 and H1 at minimum)
-  - Compactness embeddings (Banach-Alaoglu, Aubin-Lions) are available in the relevant function spaces
+  - A system of PDEs whose nonlinear terms contain derivatives of a primary field
+    variable (not a secondary/auxiliary variable)
+  - A pseudo-parabolic or higher-order smoothing operator can be added to the time-derivative
+    of that primary field
+  - Uniform-in-regularisation-parameter energy estimates are derivable (L2 and H1
+    at minimum)
+  - Compactness embeddings (Banach-Alaoglu, Aubin-Lions) are available in the relevant
+    function spaces
   produces:
-  - Local well-posedness (existence, uniqueness, continuous dependence) for the full system including
-    advection
-  - Global well-posedness for the system without advection, at lower Sobolev regularity than prior regularisations
+  - Local well-posedness (existence, uniqueness, continuous dependence) for the full
+    system including advection
+  - Global well-posedness for the system without advection, at lower Sobolev regularity
+    than prior regularisations
   - L-infinity bound on the auxiliary field enabling H1 energy closure
   conflicts_with:
-  - Global well-posedness with advection is not established; only local-in-time results hold
-  - The regularisation parameter alpha is a mathematical artefact with no established physical calibration
-  - Domain is restricted to flat torus; extension to curved or bounded geometries is not covered
+  - Global well-posedness with advection is not established; only local-in-time results
+    hold
+  - The regularisation parameter alpha is a mathematical artefact with no established
+    physical calibration
+  - Domain is restricted to flat torus; extension to curved or bounded geometries
+    is not covered
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Adding a higher-order smoothing term to the time-derivative of the primary field variable—precisely
-    where nonlinear derivative loss occurs—converts a formally ill-posed hyperbolic-elliptic coupled system
-    into a pseudo-parabolic system amenable to uniform energy estimates and compactness-based existence
-    proofs.
+  abstract_form: 'Adding a higher-order smoothing term to the time-derivative of the
+    primary field variable—precisely where nonlinear derivative loss occurs—converts
+    a formally ill-posed hyperbolic-elliptic coupled system into a pseudo-parabolic
+    system amenable to uniform energy estimates and compactness-based existence proofs.
 
     '
-  before_state: 'A coupled PDE system where the time evolution of a primary field is balanced against
-    forcing terms containing derivatives of that same field, and where a secondary auxiliary field enters
-    the constitutive relation. The system is formally linearly ill-posed in Sobolev spaces because the
-    nonlinear terms cause derivative loss that no existing regularisation on the auxiliary field can control.
+  before_state: 'A coupled PDE system where the time evolution of a primary field
+    is balanced against forcing terms containing derivatives of that same field, and
+    where a secondary auxiliary field enters the constitutive relation. The system
+    is formally linearly ill-posed in Sobolev spaces because the nonlinear terms cause
+    derivative loss that no existing regularisation on the auxiliary field can control.
 
     '
-  obstacle: 'The nonlinear terms in the system contain derivatives of the primary field variable, not
-    the auxiliary variable. Regularising the auxiliary variable (e.g., adding a smoothing term to its
-    evolution equation) does not tame the derivative loss in the nonlinear coupling, leaving the system
-    ill-posed or requiring prohibitively high initial regularity.
+  obstacle: 'The nonlinear terms in the system contain derivatives of the primary
+    field variable, not the auxiliary variable. Regularising the auxiliary variable
+    (e.g., adding a smoothing term to its evolution equation) does not tame the derivative
+    loss in the nonlinear coupling, leaving the system ill-posed or requiring prohibitively
+    high initial regularity.
 
     '
-  transformation: 'Replace the first-order time derivative of the primary field with a pseudo-parabolic
-    expression (add a higher-order spatial smoothing term to the time derivative of the primary field),
-    placing the regularisation exactly where the derivative loss occurs. Derive uniform-in-parameters
-    energy estimates, establish an L-infinity bound on the auxiliary field, and pass to the limit via
-    compactness to recover a solution of the original unregularised system.
+  transformation: 'Replace the first-order time derivative of the primary field with
+    a pseudo-parabolic expression (add a higher-order spatial smoothing term to the
+    time derivative of the primary field), placing the regularisation exactly where
+    the derivative loss occurs. Derive uniform-in-parameters energy estimates, establish
+    an L-infinity bound on the auxiliary field, and pass to the limit via compactness
+    to recover a solution of the original unregularised system.
 
     '
-  invariant_exploited: 'The structural separation between where derivative loss occurs (primary field)
-    and where the auxiliary constitutive relation lives allows the regularisation to be placed surgically.
-    The Fourier-mode analysis reveals that the pseudo-parabolic term provides wavenumber-dependent damping
-    (1 + alpha^2 |k|^2) that selectively suppresses high-frequency instabilities while leaving low-frequency
+  invariant_exploited: 'The structural separation between where derivative loss occurs
+    (primary field) and where the auxiliary constitutive relation lives allows the
+    regularisation to be placed surgically. The Fourier-mode analysis reveals that
+    the pseudo-parabolic term provides wavenumber-dependent damping (1 + alpha^2 |k|^2)
+    that selectively suppresses high-frequency instabilities while leaving low-frequency
     dynamics intact, preserving the steady-state structure of the original system.
 
     '
-  cost_paid: 'The regularisation parameter alpha introduces a mathematical smoothing scale that is not
-    physically calibrated; global well-posedness is lost when advection is present (only local-in-time
-    results hold); the domain is restricted to a flat torus; and the proof requires a novel L-infinity
-    estimate on the auxiliary field plus compactness arguments to recover solutions of the original system.
+  cost_paid: 'The regularisation parameter alpha introduces a mathematical smoothing
+    scale that is not physically calibrated; global well-posedness is lost when advection
+    is present (only local-in-time results hold); the domain is restricted to a flat
+    torus; and the proof requires a novel L-infinity estimate on the auxiliary field
+    plus compactness arguments to recover solutions of the original system.
 
     '
   preconditions:
-  - The nonlinear terms must contain derivatives of a single identifiable primary field variable (not
-    distributed across multiple fields)
-  - The system must admit uniform-in-regularisation-parameter energy estimates in Sobolev spaces
-  - Compactness embeddings must be available to pass to the limit as the regularisation is removed
-  - The auxiliary field must admit an L-infinity bound (or equivalent) to close the energy hierarchy
+  - The nonlinear terms must contain derivatives of a single identifiable primary
+    field variable (not distributed across multiple fields)
+  - The system must admit uniform-in-regularisation-parameter energy estimates in
+    Sobolev spaces
+  - Compactness embeddings must be available to pass to the limit as the regularisation
+    is removed
+  - The auxiliary field must admit an L-infinity bound (or equivalent) to close the
+    energy hierarchy
   failure_modes:
-  - When advection (nonlinear transport) is present, only local-in-time well-posedness is obtained; global
-    existence fails
-  - The regularisation parameter has no established physical meaning, so quantitative predictions about
-    the original system may be distorted
-  - The method is restricted to periodic or flat domains; extension to bounded or curved geometries requires
-    different compactness and boundary-handling machinery
-  - If the derivative loss is distributed across multiple coupled fields rather than concentrated in one,
-    placing the regularisation on a single field is insufficient
+  - When advection (nonlinear transport) is present, only local-in-time well-posedness
+    is obtained; global existence fails
+  - The regularisation parameter has no established physical meaning, so quantitative
+    predictions about the original system may be distorted
+  - The method is restricted to periodic or flat domains; extension to bounded or
+    curved geometries requires different compactness and boundary-handling machinery
+  - If the derivative loss is distributed across multiple coupled fields rather than
+    concentrated in one, placing the regularisation on a single field is insufficient
 sources:
 - id: ARXIV-2604.26295
-  title: A mathematical study of an elastic-viscous-plastic sea-ice model with the Kelvin-Voigt rheology
+  title: A mathematical study of an elastic-viscous-plastic sea-ice model with the
+    Kelvin-Voigt rheology
   url: https://arxiv.org/abs/2604.26295
 solves:
 - P-a-mathematical-study-of-an-elastic-viscous-plastic-sea-i
@@ -179,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

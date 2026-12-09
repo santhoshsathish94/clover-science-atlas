@@ -12,119 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7aee8a03317b5655d34bbea061c8bd0bb7c522a85414433cb0bee684bcec9283
-one_sentence_insight: Any variety can be dominated by a regular one via an alteration that resolves singularities
-  up to generically finite maps, bypassing full resolution.
-the_trick: De Jong replaces the rigid birational morphism of classical resolution with a generically étale
-  alteration, allowing finite separable extensions of the base field to split singularities before resolving
-  them. The proof then proceeds by induction on dimension, reducing to families of curves over a lower-dimensional
-  base where one can explicitly blow up ideals in local rings like A[[u,v]]/(uv − π) to achieve semi-stable
-  reduction.
-counterfactual: Without alterations, one would be forced to rely on Hironaka's resolution of singularities,
-  which is unavailable in positive characteristic or for arithmetic schemes, leaving semi-stable reduction
-  and cohomological foundations unprovable in those settings.
+one_sentence_insight: Any variety can be dominated by a regular one via an alteration
+  that resolves singularities up to generically finite maps, bypassing full resolution.
+the_trick: De Jong replaces the rigid birational morphism of classical resolution
+  with a generically étale alteration, allowing finite separable extensions of the
+  base field to split singularities before resolving them. The proof then proceeds
+  by induction on dimension, reducing to families of curves over a lower-dimensional
+  base where one can explicitly blow up ideals in local rings like A[[u,v]]/(uv −
+  π) to achieve semi-stable reduction.
+counterfactual: Without alterations, one would be forced to rely on Hironaka's resolution
+  of singularities, which is unavailable in positive characteristic or for arithmetic
+  schemes, leaving semi-stable reduction and cohomological foundations unprovable
+  in those settings.
 enabling_conditions:
-- Induction on dimension d = dim X with a working base case for curves (dimension 1)
-- Existence of generically étale (finite separable) base extensions to split non-split singularities
-- Local structure theorem identifying semi-stable singularities as A[[u,v]]/(uv − π) or non-split quadratic
-  variants
+- Induction on dimension d = dim X with a working base case for curves (dimension
+  1)
+- Existence of generically étale (finite separable) base extensions to split non-split
+  singularities
+- Local structure theorem identifying semi-stable singularities as A[[u,v]]/(uv −
+  π) or non-split quadratic variants
 - Ability to compactify non-proper varieties and handle boundary divisors via blow-ups
 problem_structure:
-  objects: Algebraic varieties X over arbitrary fields k (including positive characteristic), closed subsets
-    Z, local rings of singular points on special fibers, and proper generically finite morphisms (alterations).
-  unknown: 'A regular projective variety X'' together with an alteration φ: X'' → X such that φ⁻¹(Z) union
-    the boundary forms a strict normal crossings divisor.'
-  constraints: The morphism φ must be proper and dominant (generically finite étale), X' must be regular
-    and projective, and the preimage of Z must have strict normal crossings; full birationality is not
-    required.
-  objective: Construct an alteration achieving simultaneous resolution of singularities and semi-stable
-    reduction for arbitrary varieties over any field, enabling cohomological and arithmetic applications.
-  regime: Arbitrary dimension d over arbitrary fields including positive characteristic p, where classical
-    resolution of singularities is unavailable.
-  invariants: Dimension of X, the generic fiber structure (preserved up to finite separable extension),
-    and the normal crossings property of the boundary divisor after alteration.
+  objects: Algebraic varieties X over arbitrary fields k (including positive characteristic),
+    closed subsets Z, local rings of singular points on special fibers, and proper
+    generically finite morphisms (alterations).
+  unknown: 'A regular projective variety X'' together with an alteration φ: X'' →
+    X such that φ⁻¹(Z) union the boundary forms a strict normal crossings divisor.'
+  constraints: The morphism φ must be proper and dominant (generically finite étale),
+    X' must be regular and projective, and the preimage of Z must have strict normal
+    crossings; full birationality is not required.
+  objective: Construct an alteration achieving simultaneous resolution of singularities
+    and semi-stable reduction for arbitrary varieties over any field, enabling cohomological
+    and arithmetic applications.
+  regime: Arbitrary dimension d over arbitrary fields including positive characteristic
+    p, where classical resolution of singularities is unavailable.
+  invariants: Dimension of X, the generic fiber structure (preserved up to finite
+    separable extension), and the normal crossings property of the boundary divisor
+    after alteration.
 failed_attempts:
-- approach: Hironaka's resolution of singularities via iterated blow-ups in characteristic 0
+- approach: Hironaka's resolution of singularities via iterated blow-ups in characteristic
+    0
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hironaka's theorem applies only in characteristic 0 and does not extend to positive characteristic
-    p, leaving a fundamental gap for arithmetic geometry over finite fields or their rings of integers.
+  why_it_failed: Hironaka's theorem applies only in characteristic 0 and does not
+    extend to positive characteristic p, leaving a fundamental gap for arithmetic
+    geometry over finite fields or their rings of integers.
   span: s:003
-- approach: Semi-stable reduction assuming the variety is already smooth or the residue characteristic
-    is handled separately
+- approach: Semi-stable reduction assuming the variety is already smooth or the residue
+    characteristic is handled separately
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing techniques for semi-stable reduction required the residue characteristic to
-    be handled differently or assumed the variety was already smooth, providing no general method for
-    singular arithmetic varieties.
+  why_it_failed: Existing techniques for semi-stable reduction required the residue
+    characteristic to be handled differently or assumed the variety was already smooth,
+    providing no general method for singular arithmetic varieties.
   span: s:004
 - approach: Direct resolution via proper birational morphisms without field extensions
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Birational morphisms are too rigid—they cannot split inseparable or non-trivial residue
-    field extensions that arise at singular points, making it impossible to achieve regularity in positive
-    characteristic without allowing generically finite maps.
+  why_it_failed: Birational morphisms are too rigid—they cannot split inseparable
+    or non-trivial residue field extensions that arise at singular points, making
+    it impossible to achieve regularity in positive characteristic without allowing
+    generically finite maps.
   span: s:012
 operator_interface:
   requires:
-  - A geometric object (variety/scheme) over a field or base ring whose singular locus is algebraically
-    described
+  - A geometric object (variety/scheme) over a field or base ring whose singular locus
+    is algebraically described
   - A dimension bound d >= 1 enabling inductive reduction to lower-dimensional fibers
-  - Local rings at singular points admitting a presentation of the form A[[u,v]]/(q - pi) with pi a uniformizer
+  - Local rings at singular points admitting a presentation of the form A[[u,v]]/(q
+    - pi) with pi a uniformizer
   produces:
-  - A regular projective object X' dominating the input via a proper generically-finite (alteration) morphism
+  - A regular projective object X' dominating the input via a proper generically-finite
+    (alteration) morphism
   - The preimage of any designated closed subset as a strict normal crossings divisor
   - Semi-stable reduction suitable for cohomological and Frobenius-eigenvalue arguments
   conflicts_with:
-  - When the residue-field extension required to split the local quadratic form is inseparable or of unbounded
-    degree, the alteration may fail to remain generically étale
-  - When the input is non-proper and no canonical compactification with controlled boundary exists, the
-    alteration cannot be restricted back
+  - When the residue-field extension required to split the local quadratic form is
+    inseparable or of unbounded degree, the alteration may fail to remain generically
+    étale
+  - When the input is non-proper and no canonical compactification with controlled
+    boundary exists, the alteration cannot be restricted back
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A dimension-inductive strategy that reduces the resolution of singularities of a d-dimensional
-    object to constructing semi-stable models of curve-fibers over a (d-1)-dimensional base, then glues
-    local blow-up alterations along those fibers to produce a globally regular dominating object.
+  abstract_form: 'A dimension-inductive strategy that reduces the resolution of singularities
+    of a d-dimensional object to constructing semi-stable models of curve-fibers over
+    a (d-1)-dimensional base, then glues local blow-up alterations along those fibers
+    to produce a globally regular dominating object.
 
     '
-  before_state: 'A geometric object X of dimension d over a field k, possibly singular, with a designated
-    closed subset Z whose preimage must become a strict normal crossings divisor.
+  before_state: 'A geometric object X of dimension d over a field k, possibly singular,
+    with a designated closed subset Z whose preimage must become a strict normal crossings
+    divisor.
 
     '
-  obstacle: 'Standard resolution requires a proper birational morphism from a regular scheme, which is
-    unavailable in positive characteristic or for arithmetic bases; the singular locus cannot be resolved
-    by a single global blow-up sequence.
+  obstacle: 'Standard resolution requires a proper birational morphism from a regular
+    scheme, which is unavailable in positive characteristic or for arithmetic bases;
+    the singular locus cannot be resolved by a single global blow-up sequence.
 
     '
-  transformation: 'Induct on dimension d: embed X in a projective compactification, construct a fibration
-    f: X -> Y with dim(Y) = d-1 and geometrically connected curve fibers, resolve each fiber''s singularities
-    by blowing up specific ideals (u, pi) or (v, pi) in local rings B = A[[u,v]]/(uv - pi), then patch
-    the local alterations into a global proper generically-étale morphism X'' -> X.
+  transformation: 'Induct on dimension d: embed X in a projective compactification,
+    construct a fibration f: X -> Y with dim(Y) = d-1 and geometrically connected
+    curve fibers, resolve each fiber''s singularities by blowing up specific ideals
+    (u, pi) or (v, pi) in local rings B = A[[u,v]]/(uv - pi), then patch the local
+    alterations into a global proper generically-étale morphism X'' -> X.
 
     '
-  invariant_exploited: 'The local algebraic structure uv = pi of semi-stable singularities: the Jacobian
-    of the blow-up chart (grad F = (2ut, u^2, -1)) is nowhere vanishing due to the constant -1 entry,
-    guaranteeing regularity of the blown-up total space regardless of characteristic.
+  invariant_exploited: 'The local algebraic structure uv = pi of semi-stable singularities:
+    the Jacobian of the blow-up chart (grad F = (2ut, u^2, -1)) is nowhere vanishing
+    due to the constant -1 entry, guaranteeing regularity of the blown-up total space
+    regardless of characteristic.
 
     '
-  cost_paid: 'The alteration is generically finite but not birational (the generic fiber may be a non-trivial
-    finite separable extension of the original), so one pays a degree cost in the function field extension;
-    additionally, a finite étale base extension may be required to split non-split quadratic forms in
-    the local rings before the blow-up strategy applies.
+  cost_paid: 'The alteration is generically finite but not birational (the generic
+    fiber may be a non-trivial finite separable extension of the original), so one
+    pays a degree cost in the function field extension; additionally, a finite étale
+    base extension may be required to split non-split quadratic forms in the local
+    rings before the blow-up strategy applies.
 
     '
   preconditions:
-  - The object admits a fibration onto a lower-dimensional base with curve fibers satisfying geometric
-    connectivity
-  - Local rings at singular points of special fibers have the semi-stable presentation A[[u,v]]/(uv -
-    pi) (or can be brought to this form after a finite base extension)
-  - The base field k allows finite separable extensions (i.e., is perfect or the inseparability is handled)
+  - The object admits a fibration onto a lower-dimensional base with curve fibers
+    satisfying geometric connectivity
+  - Local rings at singular points of special fibers have the semi-stable presentation
+    A[[u,v]]/(uv - pi) (or can be brought to this form after a finite base extension)
+  - The base field k allows finite separable extensions (i.e., is perfect or the inseparability
+    is handled)
   failure_modes:
-  - In mixed-characteristic arithmetic settings, residue-field extensions may be inseparable or of unbounded
-    degree, breaking the generically-étale guarantee
-  - If the local quadratic form q does not split over the residue field and no controlled finite étale
-    base change exists, the blow-up strategy cannot be applied directly
-  - For non-proper inputs without a canonical compactification with controlled boundary, the alteration
-    cannot be restricted back to the original open set
+  - In mixed-characteristic arithmetic settings, residue-field extensions may be inseparable
+    or of unbounded degree, breaking the generically-étale guarantee
+  - If the local quadratic form q does not split over the residue field and no controlled
+    finite étale base change exists, the blow-up strategy cannot be applied directly
+  - For non-proper inputs without a canonical compactification with controlled boundary,
+    the alteration cannot be restricted back to the original open set
 sources:
 - id: W2149196700
   title: Smoothness, semi-stability and alterations
@@ -169,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,142 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ae341afa5c8c1e3eb8856232909e9b38e08266767a02f3216d53f45d839adb0b
-one_sentence_insight: A microfluidic chip with a thin porous membrane separating epithelial and endothelial
-  channels, combined with vacuum-driven cyclic stretch, reconstitutes the breathing lung's alveolar-capillary
-  interface including barrier function, immune response, and nanoparticle transport.
-the_trick: Two larger lateral microchambers are etched into PDMS adjacent to the culture channels; applying
-  computer-controlled vacuum to these side chambers produces elastic deformation of the thin membrane
-  wall, causing physiologically relevant cyclic stretching (5–15% strain at 0.2 Hz) of the adherent tissue
-  layers. This mimics breathing movements and simultaneously applies mechanical strain and fluid shear
-  stress to two opposing cell layers separated by a permeable, flexible ECM-coated membrane, enabling
-  real-time analysis of barrier permeability and transport under dynamic conditions.
-counterfactual: Without the mechanical strain component, static culture systems fail to detect mechanosensitive
-  responses such as the 4-fold increase in ROS production and the 4-fold increase in nanoparticle transport
-  that only appear when physiological breathing motions are applied. Effects like strain-accelerated nanoparticle
-  toxicity would never be detected because they are invisible under static conditions.
+one_sentence_insight: A microfluidic chip with a thin porous membrane separating epithelial
+  and endothelial channels, combined with vacuum-driven cyclic stretch, reconstitutes
+  the breathing lung's alveolar-capillary interface including barrier function, immune
+  response, and nanoparticle transport.
+the_trick: Two larger lateral microchambers are etched into PDMS adjacent to the culture
+  channels; applying computer-controlled vacuum to these side chambers produces elastic
+  deformation of the thin membrane wall, causing physiologically relevant cyclic stretching
+  (5–15% strain at 0.2 Hz) of the adherent tissue layers. This mimics breathing movements
+  and simultaneously applies mechanical strain and fluid shear stress to two opposing
+  cell layers separated by a permeable, flexible ECM-coated membrane, enabling real-time
+  analysis of barrier permeability and transport under dynamic conditions.
+counterfactual: Without the mechanical strain component, static culture systems fail
+  to detect mechanosensitive responses such as the 4-fold increase in ROS production
+  and the 4-fold increase in nanoparticle transport that only appear when physiological
+  breathing motions are applied. Effects like strain-accelerated nanoparticle toxicity
+  would never be detected because they are invisible under static conditions.
 enabling_conditions:
-- Thin (10 µm) porous flexible PDMS membrane with 10 µm pentagonal pores separating two microchannels
-- ECM coating (fibronectin or collagen) on both membrane surfaces to support cell adhesion and junction
-  formation
-- Lateral microchambers etched into PDMS via tetrabutylammonium fluoride / N-methylpyrrolidinone for vacuum-driven
-  cyclic stretch
-- Computer-controlled vacuum system delivering uniform unidirectional strain at physiological levels (5–15%
-  at 0.2 Hz)
-- Air-liquid interface culture in the epithelial compartment to drive surfactant production and barrier
-  tightening (>800 Ω·cm²)
-- Human alveolar epithelial cells and human pulmonary microvascular endothelial cells cultured on opposite
-  membrane surfaces
+- Thin (10 µm) porous flexible PDMS membrane with 10 µm pentagonal pores separating
+  two microchannels
+- ECM coating (fibronectin or collagen) on both membrane surfaces to support cell
+  adhesion and junction formation
+- Lateral microchambers etched into PDMS via tetrabutylammonium fluoride / N-methylpyrrolidinone
+  for vacuum-driven cyclic stretch
+- Computer-controlled vacuum system delivering uniform unidirectional strain at physiological
+  levels (5–15% at 0.2 Hz)
+- Air-liquid interface culture in the epithelial compartment to drive surfactant production
+  and barrier tightening (>800 Ω·cm²)
+- Human alveolar epithelial cells and human pulmonary microvascular endothelial cells
+  cultured on opposite membrane surfaces
 problem_structure:
-  objects: Two adherent cell monolayers (epithelial and endothelial) grown on opposite faces of a thin
-    porous flexible polymer membrane within a microfluidic device, with a shared fluid compartment and
-    an air-liquid interface on the epithelial side.
-  unknown: The quantitative barrier permeability, immune-cell transmigration rate, and nanoparticle transport
-    flux across the alveolar-capillary interface as a function of applied mechanical strain amplitude
-    and frequency.
-  constraints: The membrane must be simultaneously permeable to molecules and cells, flexible enough to
-    transmit vacuum-driven strain, and biocompatible for long-term culture (>2 weeks). Two opposing cell
-    layers must each form intact monolayers with continuous junctional complexes (occludin, VE-cadherin).
-    Mechanical strain must be uniform and unidirectional across the channel length.
-  objective: Reconstitute the structural, functional, and mechanical properties of the human alveolar-capillary
-    interface in vitro so that mechanosensitive physiological responses (barrier integrity, immune diapedesis,
-    nanoparticle-induced oxidative stress) can be measured under breathing-mimicking dynamic conditions.
-  regime: 'Organ-level microscale regime: centimeter-scale device with millimeter-wide channels, operating
-    at physiological strain levels (5–15%) and breathing frequencies (~0.2 Hz), over culture periods up
-    to two weeks.'
-  invariants: Trans-bilayer electrical resistance remains above 800 Ω·cm² under air-liquid interface culture.
-    Albumin permeability across the barrier remains unchanged during 4 hours of cyclic stretching at physiological
-    strain levels, confirming barrier stability under mechanical stress independent of strain application.
+  objects: Two adherent cell monolayers (epithelial and endothelial) grown on opposite
+    faces of a thin porous flexible polymer membrane within a microfluidic device,
+    with a shared fluid compartment and an air-liquid interface on the epithelial
+    side.
+  unknown: The quantitative barrier permeability, immune-cell transmigration rate,
+    and nanoparticle transport flux across the alveolar-capillary interface as a function
+    of applied mechanical strain amplitude and frequency.
+  constraints: The membrane must be simultaneously permeable to molecules and cells,
+    flexible enough to transmit vacuum-driven strain, and biocompatible for long-term
+    culture (>2 weeks). Two opposing cell layers must each form intact monolayers
+    with continuous junctional complexes (occludin, VE-cadherin). Mechanical strain
+    must be uniform and unidirectional across the channel length.
+  objective: Reconstitute the structural, functional, and mechanical properties of
+    the human alveolar-capillary interface in vitro so that mechanosensitive physiological
+    responses (barrier integrity, immune diapedesis, nanoparticle-induced oxidative
+    stress) can be measured under breathing-mimicking dynamic conditions.
+  regime: 'Organ-level microscale regime: centimeter-scale device with millimeter-wide
+    channels, operating at physiological strain levels (5–15%) and breathing frequencies
+    (~0.2 Hz), over culture periods up to two weeks.'
+  invariants: Trans-bilayer electrical resistance remains above 800 Ω·cm² under air-liquid
+    interface culture. Albumin permeability across the barrier remains unchanged during
+    4 hours of cyclic stretching at physiological strain levels, confirming barrier
+    stability under mechanical stress independent of strain application.
 failed_attempts:
 - approach: Static culture systems including Transwell inserts
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Conventional Transwell culture systems cannot incorporate mechanical force regimens and
-    therefore cannot detect effects of mechanical stress such as strain-amplified ROS production or nanoparticle
-    transport that would never be observed otherwise.
+  why_it_failed: Conventional Transwell culture systems cannot incorporate mechanical
+    force regimens and therefore cannot detect effects of mechanical stress such as
+    strain-amplified ROS production or nanoparticle transport that would never be
+    observed otherwise.
   span: s:018
 - approach: Three-dimensional extracellular matrix gel culture methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Three-dimensional ECM gel methods promote improved tissue organization but still fail
-    to reconstitute the structural and mechanical features of whole living organs that are central to
-    their physiological function, including dynamic breathing mechanics.
+  why_it_failed: Three-dimensional ECM gel methods promote improved tissue organization
+    but still fail to reconstitute the structural and mechanical features of whole
+    living organs that are central to their physiological function, including dynamic
+    breathing mechanics.
   span: s:003
 - approach: Existing in vitro mechanical stimulation models
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Existing mechanical stimulation models could not simultaneously apply cyclic stretch
-    and fluid shear stress to two opposing cell layers separated by a permeable and flexible ECM while
-    enabling real-time analysis of tissue barrier permeability and transport.
+  why_it_failed: Existing mechanical stimulation models could not simultaneously apply
+    cyclic stretch and fluid shear stress to two opposing cell layers separated by
+    a permeable and flexible ECM while enabling real-time analysis of tissue barrier
+    permeability and transport.
   span: s:011
 - approach: General microscale engineering without integrated multi-tissue organ replication
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Microscale engineering technologies had not yet been combined into integrated microsystems
-    that replicate complex physiological functionality of living organs by incorporating multiple tissues
-    including active vascular conduits in a dynamic and mechanically relevant organ-specific microenvironment.
+  why_it_failed: Microscale engineering technologies had not yet been combined into
+    integrated microsystems that replicate complex physiological functionality of
+    living organs by incorporating multiple tissues including active vascular conduits
+    in a dynamic and mechanically relevant organ-specific microenvironment.
   span: s:004
 operator_interface:
   requires:
   - Two distinct functional layers separated by a thin flexible permeable membrane
-  - At least one layer responds to mechanical strain with a measurable output (e.g., molecular expression,
-    transport rate)
-  - A controllable actuation mechanism capable of applying cyclic deformation at physiologically relevant
-    frequencies and strain amplitudes
-  - Baseline (static) measurements available for comparison to isolate strain-induced effects
+  - At least one layer responds to mechanical strain with a measurable output (e.g.,
+    molecular expression, transport rate)
+  - A controllable actuation mechanism capable of applying cyclic deformation at physiologically
+    relevant frequencies and strain amplitudes
+  - Baseline (static) measurements available for comparison to isolate strain-induced
+    effects
   produces:
-  - Quantitative fold-amplification factors for mechanosensitive outputs relative to static baseline
-  - Stable barrier integrity metrics (e.g., electrical resistance, permeability) under dynamic mechanical
-    loading
-  - Time-resolved mechanosensitive response curves distinguishing accelerated from initiated toxicity
+  - Quantitative fold-amplification factors for mechanosensitive outputs relative
+    to static baseline
+  - Stable barrier integrity metrics (e.g., electrical resistance, permeability) under
+    dynamic mechanical loading
+  - Time-resolved mechanosensitive response curves distinguishing accelerated from
+    initiated toxicity
   conflicts_with:
   - Systems where the output is purely static and insensitive to mechanical deformation
   - Membrane or interface materials that lose barrier integrity under cyclic strain
-  - Chronic-response assays requiring culture durations beyond the demonstrated viability window (>2 weeks)
+  - Chronic-response assays requiring culture durations beyond the demonstrated viability
+    window (>2 weeks)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: cyclic_mechanical_strain_amplification
-  abstract_form: 'Apply periodic mechanical deformation to a two-layer system separated by a flexible
-    permeable interface, amplifying mechanosensitive outputs by a measurable fold-factor relative to static
-    baseline while preserving interface barrier integrity.
+  abstract_form: 'Apply periodic mechanical deformation to a two-layer system separated
+    by a flexible permeable interface, amplifying mechanosensitive outputs by a measurable
+    fold-factor relative to static baseline while preserving interface barrier integrity.
 
     '
-  before_state: 'Two distinct functional layers cultured on opposite sides of a thin flexible permeable
-    membrane in static conditions, where mechanosensitive responses remain below detection thresholds
-    or are absent entirely.
+  before_state: 'Two distinct functional layers cultured on opposite sides of a thin
+    flexible permeable membrane in static conditions, where mechanosensitive responses
+    remain below detection thresholds or are absent entirely.
 
     '
-  obstacle: 'Static culture conditions fail to elicit or detect mechanosensitive responses (e.g., oxidative
-    stress, molecular expression changes, enhanced transport) that only manifest under dynamic physiological
-    loading, rendering the system blind to a critical class of stimuli.
+  obstacle: 'Static culture conditions fail to elicit or detect mechanosensitive responses
+    (e.g., oxidative stress, molecular expression changes, enhanced transport) that
+    only manifest under dynamic physiological loading, rendering the system blind
+    to a critical class of stimuli.
 
     '
-  transformation: 'Apply computer-controlled cyclic mechanical strain (defined strain amplitude and frequency)
-    via vacuum-driven elastic deformation of the membrane, converting static culture into a dynamic loading
-    regime that activates mechanosensitive signal transduction pathways in both layers simultaneously.
+  transformation: 'Apply computer-controlled cyclic mechanical strain (defined strain
+    amplitude and frequency) via vacuum-driven elastic deformation of the membrane,
+    converting static culture into a dynamic loading regime that activates mechanosensitive
+    signal transduction pathways in both layers simultaneously.
 
     '
-  invariant_exploited: 'The membrane maintains constant barrier permeability and structural integrity
-    under cyclic strain within physiological bounds, ensuring that observed output amplification is attributable
-    to mechanotransduction rather than barrier leakage or mechanical failure.
+  invariant_exploited: 'The membrane maintains constant barrier permeability and structural
+    integrity under cyclic strain within physiological bounds, ensuring that observed
+    output amplification is attributable to mechanotransduction rather than barrier
+    leakage or mechanical failure.
 
     '
-  cost_paid: 'Added mechanical complexity (actuation chambers, vacuum control, etching steps); finite
-    culture viability window limiting chronic studies; strain-amplitude and frequency must remain within
-    physiological bounds to avoid non-physiological damage; material compatibility constraints on membrane
-    thickness and porosity.
+  cost_paid: 'Added mechanical complexity (actuation chambers, vacuum control, etching
+    steps); finite culture viability window limiting chronic studies; strain-amplitude
+    and frequency must remain within physiological bounds to avoid non-physiological
+    damage; material compatibility constraints on membrane thickness and porosity.
 
     '
   preconditions:
   - Two distinct functional layers capable of independent mechanotransduction
   - Thin flexible permeable membrane maintaining barrier function under cyclic strain
-  - Actuation mechanism capable of delivering controlled cyclic deformation at relevant frequencies
+  - Actuation mechanism capable of delivering controlled cyclic deformation at relevant
+    frequencies
   - Baseline static-condition measurements available for fold-amplification quantification
   failure_modes:
-  - Mechanically inert output layers that do not respond to strain, yielding zero amplification
-  - Membrane barrier failure under strain, confounding mechanotransduction signals with leakage artifacts
-  - Non-specific nanoparticle or stimulus types that do not trigger strain-amplified responses
+  - Mechanically inert output layers that do not respond to strain, yielding zero
+    amplification
+  - Membrane barrier failure under strain, confounding mechanotransduction signals
+    with leakage artifacts
+  - Non-specific nanoparticle or stimulus types that do not trigger strain-amplified
+    responses
   - Extended culture durations beyond viability window causing system degradation
-  - Strain parameters outside physiological range producing non-physiological or cytotoxic effects
+  - Strain parameters outside physiological range producing non-physiological or cytotoxic
+    effects
 sources:
 - id: PMC-8335790
   title: Reconstituting Organ-Level Lung Functions on a Chip
@@ -191,6 +215,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

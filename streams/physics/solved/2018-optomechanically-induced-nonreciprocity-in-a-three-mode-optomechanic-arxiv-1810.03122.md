@@ -12,123 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6f645db5a982ea6915c45f602b4a3eeee80af753cb31d53e8d9db1965bced7c1
-one_sentence_insight: Nonreciprocity in a three-mode optomechanical system requires both an effective
-  Kerr nonlinearity and deliberate breaking of impedance matching between the two optical ports.
-the_trick: A mechanical mode coupled to only one of two linearly coupled optical cavities mediates an
-  effective Kerr nonlinearity U = -g²/ω_m, but the forward and reverse signal paths experience different
-  effective nonlinear strengths (U₂₁ vs U₁₂) because only the forward path traverses the nonlinear cavity.
-  The second essential ingredient is breaking the impedance-matching condition between the two optical
-  ports, which otherwise equalizes U₂₁ and U₁₂ and restores reciprocity even in the presence of nonlinearity.
-counterfactual: If the impedance-matching condition √(η₁γ₁) = |−i2J/(γ₂ + i2Δ₂)|√(η₂γ₂) is satisfied,
-  the effective nonlinear strengths become equal (U₂₁ = U₁₂) and transmission is identical in both directions,
-  killing nonreciprocity entirely despite the presence of optomechanical nonlinearity. Without the three-mode
-  architecture providing two distinct ports, there is no way to define or compare forward versus backward
-  transmission at all.
+one_sentence_insight: Nonreciprocity in a three-mode optomechanical system requires
+  both an effective Kerr nonlinearity and deliberate breaking of impedance matching
+  between the two optical ports.
+the_trick: A mechanical mode coupled to only one of two linearly coupled optical cavities
+  mediates an effective Kerr nonlinearity U = -g²/ω_m, but the forward and reverse
+  signal paths experience different effective nonlinear strengths (U₂₁ vs U₁₂) because
+  only the forward path traverses the nonlinear cavity. The second essential ingredient
+  is breaking the impedance-matching condition between the two optical ports, which
+  otherwise equalizes U₂₁ and U₁₂ and restores reciprocity even in the presence of
+  nonlinearity.
+counterfactual: If the impedance-matching condition √(η₁γ₁) = |−i2J/(γ₂ + i2Δ₂)|√(η₂γ₂)
+  is satisfied, the effective nonlinear strengths become equal (U₂₁ = U₁₂) and transmission
+  is identical in both directions, killing nonreciprocity entirely despite the presence
+  of optomechanical nonlinearity. Without the three-mode architecture providing two
+  distinct ports, there is no way to define or compare forward versus backward transmission
+  at all.
 enabling_conditions:
-- Two optical modes linearly coupled with strength J, with only one mode carrying optomechanical interaction
-  to a mechanical mode
-- Strong driving regime where the mechanical mode can be adiabatically eliminated to yield an effective
-  Kerr nonlinearity
-- Impedance-matching condition between the two optical ports must be deliberately broken (detuning Δ₂
-  ≠ 0 or asymmetric coupling rates)
-- Operating point must avoid the blue-detuned instability regime where effective mechanical damping becomes
-  negative
+- Two optical modes linearly coupled with strength J, with only one mode carrying
+  optomechanical interaction to a mechanical mode
+- Strong driving regime where the mechanical mode can be adiabatically eliminated
+  to yield an effective Kerr nonlinearity
+- Impedance-matching condition between the two optical ports must be deliberately
+  broken (detuning Δ₂ ≠ 0 or asymmetric coupling rates)
+- Operating point must avoid the blue-detuned instability regime where effective mechanical
+  damping becomes negative
 problem_structure:
-  objects: Two linearly coupled optical cavity modes (a₁, a₂) with coupling strength J, one mechanical
-    mode (p, q) coupled only to a₁ via radiation pressure, external drive fields entering through each
-    port with efficiency ηⱼ and linewidth γⱼ.
-  unknown: The conditions under which forward transmission T₂₁ differs from reverse transmission T₁₂,
-    quantified by isolation I = T₂₁/T₁₂, and the effective nonlinear strengths U₂₁ and U₁₂ governing each
-    direction.
-  constraints: Strong-driving mean-field regime (√(ηⱼγⱼ)|αⱼ,ᵢₙ| ≫ γⱼ ≫ g), adiabatic elimination of the
-    mechanical mode valid when γₘ ≪ ωₘ, and the system must remain on a stable (not unstable) branch of
-    the bistable response curve.
-  objective: Identify the full set of necessary and sufficient conditions for optical nonreciprocity —
-    both the presence of direction-dependent effective nonlinearity and the breaking of port impedance
-    matching — and maximize isolation I in decibels.
-  regime: A linear multi-port network with a mediating degree of freedom coupled to only one port, driven
-    by a strong single-beam input; no direction-dependent transport exists because the system is symmetric
-    under port exchange when impedances are matched.
-  invariants: The effective Kerr coefficient U = −g²/ω_m is fixed by the optomechanical coupling and mechanical
-    frequency; the linear coupling J and linewidths γⱼ are structural constants; total photon number is
-    not conserved due to cavity loss and external driving.
+  objects: Two linearly coupled optical cavity modes (a₁, a₂) with coupling strength
+    J, one mechanical mode (p, q) coupled only to a₁ via radiation pressure, external
+    drive fields entering through each port with efficiency ηⱼ and linewidth γⱼ.
+  unknown: The conditions under which forward transmission T₂₁ differs from reverse
+    transmission T₁₂, quantified by isolation I = T₂₁/T₁₂, and the effective nonlinear
+    strengths U₂₁ and U₁₂ governing each direction.
+  constraints: Strong-driving mean-field regime (√(ηⱼγⱼ)|αⱼ,ᵢₙ| ≫ γⱼ ≫ g), adiabatic
+    elimination of the mechanical mode valid when γₘ ≪ ωₘ, and the system must remain
+    on a stable (not unstable) branch of the bistable response curve.
+  objective: Identify the full set of necessary and sufficient conditions for optical
+    nonreciprocity — both the presence of direction-dependent effective nonlinearity
+    and the breaking of port impedance matching — and maximize isolation I in decibels.
+  regime: A linear multi-port network with a mediating degree of freedom coupled to
+    only one port, driven by a strong single-beam input; no direction-dependent transport
+    exists because the system is symmetric under port exchange when impedances are
+    matched.
+  invariants: The effective Kerr coefficient U = −g²/ω_m is fixed by the optomechanical
+    coupling and mechanical frequency; the linear coupling J and linewidths γⱼ are
+    structural constants; total photon number is not conserved due to cavity loss
+    and external driving.
 failed_attempts:
-- approach: OMIT-based and stimulated-Brillouin-scattering-based optomechanical nonreciprocity schemes
-    operating under weak signal fields with a strong control field.
+- approach: OMIT-based and stimulated-Brillouin-scattering-based optomechanical nonreciprocity
+    schemes operating under weak signal fields with a strong control field.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These schemes rely on a weak-signal approximation where the signal field does not perturb
-    the strong control field, so they break down entirely when the signal field itself becomes strong,
-    which is the regime relevant for practical on-chip isolators handling real power levels.
+  why_it_failed: These schemes rely on a weak-signal approximation where the signal
+    field does not perturb the strong control field, so they break down entirely when
+    the signal field itself becomes strong, which is the regime relevant for practical
+    on-chip isolators handling real power levels.
   span: s:007
-- approach: Single-cavity nonlinear optomechanical nonreciprocity using structural asymmetry or radiation-pressure
-    asymmetry in a Fabry-Perot cavity.
+- approach: Single-cavity nonlinear optomechanical nonreciprocity using structural
+    asymmetry or radiation-pressure asymmetry in a Fabry-Perot cavity.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These approaches did not identify the full set of conditions needed for nonreciprocity;
-    they conflated nonlinearity with nonreciprocity, missing that a second optical mode and deliberate
-    impedance-mismatch breaking are independently necessary, so they could not predict or control when
-    nonreciprocity would actually emerge.
+  why_it_failed: These approaches did not identify the full set of conditions needed
+    for nonreciprocity; they conflated nonlinearity with nonreciprocity, missing that
+    a second optical mode and deliberate impedance-mismatch breaking are independently
+    necessary, so they could not predict or control when nonreciprocity would actually
+    emerge.
   span: s:006
 operator_interface:
   requires:
-  - A multi-port architecture with at least two linearly coupled channels and one nonlinearly mediated
-    channel
-  - A strong-drive regime where the mediating degree of freedom can be adiabatically eliminated
+  - A multi-port architecture with at least two linearly coupled channels and one
+    nonlinearly mediated channel
+  - A strong-drive regime where the mediating degree of freedom can be adiabatically
+    eliminated
   - A broken impedance-matching condition between the two ports (asymmetric coupling/detuning)
   produces:
-  - Direction-dependent effective nonlinear strengths yielding nonreciprocal transmission for strong single-beam
-    input
-  - Quantifiable isolation ratio I = T_forward / T_reverse as a function of power and detuning
+  - Direction-dependent effective nonlinear strengths yielding nonreciprocal transmission
+    for strong single-beam input
+  - Quantifiable isolation ratio I = T_forward / T_reverse as a function of power
+    and detuning
   conflicts_with:
-  - When the impedance-matching condition between ports is satisfied, reciprocity is restored regardless
-    of nonlinearity
-  - In parameter regimes where the mediating degree of freedom exhibits negative effective damping (instability)
+  - When the impedance-matching condition between ports is satisfied, reciprocity
+    is restored regardless of nonlinearity
+  - In parameter regimes where the mediating degree of freedom exhibits negative effective
+    damping (instability)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A three-node network with one linearly coupled pair and one selectively coupled mediator
-    is reduced to an effective two-port nonlinear system whose forward and reverse effective nonlinear
-    strengths differ, producing nonreciprocity only when port impedance asymmetry is present.
+  abstract_form: 'A three-node network with one linearly coupled pair and one selectively
+    coupled mediator is reduced to an effective two-port nonlinear system whose forward
+    and reverse effective nonlinear strengths differ, producing nonreciprocity only
+    when port impedance asymmetry is present.
 
     '
-  before_state: 'A linear multi-port network with a mediating degree of freedom coupled to only one port,
-    driven by a strong single-beam input; no direction-dependent transport exists because the system is
-    symmetric under port exchange when impedances are matched.
+  before_state: 'A linear multi-port network with a mediating degree of freedom coupled
+    to only one port, driven by a strong single-beam input; no direction-dependent
+    transport exists because the system is symmetric under port exchange when impedances
+    are matched.
 
     '
-  obstacle: 'Nonlinearity alone does not guarantee direction-dependent transmission; without a second
-    linearly coupled port and a broken impedance-matching condition, forward and reverse effective nonlinearities
-    remain equal and reciprocity persists even in the presence of strong nonlinearity.
+  obstacle: 'Nonlinearity alone does not guarantee direction-dependent transmission;
+    without a second linearly coupled port and a broken impedance-matching condition,
+    forward and reverse effective nonlinearities remain equal and reciprocity persists
+    even in the presence of strong nonlinearity.
 
     '
-  transformation: 'Adiabatically eliminate the mediating degree of freedom to induce an effective Kerr
-    nonlinearity in the coupled port; then solve the steady-state equations separately for forward and
-    reverse input to obtain distinct effective nonlinear strengths U_forward and U_reverse whose inequality
-    (enforced by port impedance asymmetry) yields nonreciprocal transport.
+  transformation: 'Adiabatically eliminate the mediating degree of freedom to induce
+    an effective Kerr nonlinearity in the coupled port; then solve the steady-state
+    equations separately for forward and reverse input to obtain distinct effective
+    nonlinear strengths U_forward and U_reverse whose inequality (enforced by port
+    impedance asymmetry) yields nonreciprocal transport.
 
     '
-  invariant_exploited: 'The asymmetry in the effective nonlinear strength arises because the forward path
-    traverses the nonlinearly modified node while the reverse path does not, creating a structural (not
-    dynamical) distinction between directions that survives adiabatic elimination of the mediator.
+  invariant_exploited: 'The asymmetry in the effective nonlinear strength arises because
+    the forward path traverses the nonlinearly modified node while the reverse path
+    does not, creating a structural (not dynamical) distinction between directions
+    that survives adiabatic elimination of the mediator.
 
     '
-  cost_paid: 'Requires strong-drive mean-field approximation (adiabatic elimination valid when mediator
-    frequency >> coupling strength); requires precise tuning of detuning and coupling to break impedance
-    matching; sensitive to input power and may require initialization sweeps under bistable conditions.
+  cost_paid: 'Requires strong-drive mean-field approximation (adiabatic elimination
+    valid when mediator frequency >> coupling strength); requires precise tuning of
+    detuning and coupling to break impedance matching; sensitive to input power and
+    may require initialization sweeps under bistable conditions.
 
     '
   preconditions:
-  - At least two linearly coupled ports with one mediating degree of freedom coupled to only one port
-  - Mediator frequency much larger than optomechanical coupling strength (adiabatic regime)
+  - At least two linearly coupled ports with one mediating degree of freedom coupled
+    to only one port
+  - Mediator frequency much larger than optomechanical coupling strength (adiabatic
+    regime)
   - Strong input drive such that mean-field steady-state equations are valid
   - Port impedances deliberately mismatched (detuning or coupling asymmetry)
   failure_modes:
-  - Impedance-matching condition satisfied between ports restores reciprocity even with nonzero effective
-    nonlinearity
-  - Blue-detuned regime causes negative effective damping of the mediator, destabilizing the upper bistable
-    branch
-  - Weak-signal limit reduces the mechanism to linear response where nonreciprocity vanishes
-  - Excessive input power drives the system past bistable collapse, losing controlled isolation
+  - Impedance-matching condition satisfied between ports restores reciprocity even
+    with nonzero effective nonlinearity
+  - Blue-detuned regime causes negative effective damping of the mediator, destabilizing
+    the upper bistable branch
+  - Weak-signal limit reduces the mechanism to linear response where nonreciprocity
+    vanishes
+  - Excessive input power drives the system past bistable collapse, losing controlled
+    isolation
 sources:
 - id: ARXIV-1810.03122
   title: Optomechanically induced nonreciprocity in a three-mode optomechanical system
@@ -173,6 +194,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

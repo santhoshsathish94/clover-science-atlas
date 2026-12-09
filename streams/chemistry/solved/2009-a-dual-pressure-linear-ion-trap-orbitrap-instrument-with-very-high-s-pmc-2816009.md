@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2816009
 kind: solved_problem
-title: A Dual Pressure Linear Ion Trap Orbitrap Instrument with Very High Sequencing Speed
+title: A Dual Pressure Linear Ion Trap Orbitrap Instrument with Very High Sequencing
+  Speed
 year: 2009
 streams:
 - chemistry
@@ -12,151 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b8438c403fbf4adcc41a0a0fd827c0d6cc796468404e90240356adcceb794bc6
-one_sentence_insight: Splitting a linear ion trap into two pressure zones and eliminating AGC pre-scans
-  via prediction compresses MS/MS cycle overhead to ~100 ms, doubling peptide identification throughput.
-the_trick: A dual-pressure linear ion trap separates ion capture and fragmentation (high pressure, 5.0
-  × 10⁻³ torr) from fast mass scanning (low pressure, 3.5 × 10⁻⁴ torr), removing the single-trap compromise
-  between collisional activation efficiency and scan speed. Predictive AGC eliminates the ~30 ms pre-scan
-  overhead by computing injection times from previously acquired full-MS spectra, while a stacked-ring
-  S-lens replaces the tube lens to boost ion transmission tenfold at low m/z.
-counterfactual: Without the dual-pressure trap, the instrument must compromise between fragmentation efficiency
-  and scan speed in a single pressure regime, capping MS/MS rates near 3 Hz. Without predictive AGC, each
-  scan event retains ~30 ms of pre-scan overhead, further reducing the number of peptides sampled per
-  chromatographic peak.
+one_sentence_insight: Splitting a linear ion trap into two pressure zones and eliminating
+  AGC pre-scans via prediction compresses MS/MS cycle overhead to ~100 ms, doubling
+  peptide identification throughput.
+the_trick: A dual-pressure linear ion trap separates ion capture and fragmentation
+  (high pressure, 5.0 × 10⁻³ torr) from fast mass scanning (low pressure, 3.5 × 10⁻⁴
+  torr), removing the single-trap compromise between collisional activation efficiency
+  and scan speed. Predictive AGC eliminates the ~30 ms pre-scan overhead by computing
+  injection times from previously acquired full-MS spectra, while a stacked-ring S-lens
+  replaces the tube lens to boost ion transmission tenfold at low m/z.
+counterfactual: Without the dual-pressure trap, the instrument must compromise between
+  fragmentation efficiency and scan speed in a single pressure regime, capping MS/MS
+  rates near 3 Hz. Without predictive AGC, each scan event retains ~30 ms of pre-scan
+  overhead, further reducing the number of peptides sampled per chromatographic peak.
 enabling_conditions:
-- Two identical linear quadrupole cells fabricated at different operating pressures (5.0 × 10⁻³ torr and
-  3.5 × 10⁻⁴ torr) with dedicated differential pumping
-- Stacked ring RF ion guide (S-lens) with two aperture sets (7.5 mm and 5.0 mm ID) replacing the tube
-  lens/skimmer interface
-- Predictive AGC algorithm that derives injection times from previously acquired full-MS spectra rather
-  than performing a dedicated pre-scan
-- Integrated C-trap/HCD collision cell with correction electrodes creating a weak axial field for rapid
-  fragment ion extraction
-- Dedicated 70-l/s turbomolecular pump isolating helium pressure from the Orbitrap analyzer chamber
+- Two identical linear quadrupole cells fabricated at different operating pressures
+  (5.0 × 10⁻³ torr and 3.5 × 10⁻⁴ torr) with dedicated differential pumping
+- Stacked ring RF ion guide (S-lens) with two aperture sets (7.5 mm and 5.0 mm ID)
+  replacing the tube lens/skimmer interface
+- Predictive AGC algorithm that derives injection times from previously acquired full-MS
+  spectra rather than performing a dedicated pre-scan
+- Integrated C-trap/HCD collision cell with correction electrodes creating a weak
+  axial field for rapid fragment ion extraction
+- Dedicated 70-l/s turbomolecular pump isolating helium pressure from the Orbitrap
+  analyzer chamber
 problem_structure:
-  objects: Complex peptide mixtures from cell lysates, each characterized by m/z, abundance, charge state,
-    and fragmentation pattern; mass spectrometry scan events (MS1 full scans, MS2 product ion scans) with
-    associated timing overheads.
-  unknown: Maximum number of MS/MS fragmentation events achievable per unit chromatographic time while
-    maintaining peptide identification rate and sensitivity.
-  constraints: Helium bath gas pressure must be high enough for collisional fragmentation (>70% efficiency)
-    but low enough to avoid collision damping during scanning; ion space charge limits maximum injection;
-    Orbitrap transient detection time sets a floor on MS1 scan duration; vacuum interface losses scale
-    inversely with ion transmission efficiency.
-  objective: Maximize MS/MS scan rate (events per second) and peptide identifications per run without
-    sacrificing sensitivity or mass accuracy.
-  regime: High-complexity proteomic samples (complete cell lysates) analyzed over 1–2 hour chromatographic
-    gradients; pressures spanning 10⁻³ to 10⁻⁴ torr in the linear trap; m/z range 200–2000.
-  invariants: Total chromatographic gradient time is fixed; Orbitrap resolution and mass accuracy requirements
-    are fixed; peptide abundance distribution follows a dynamic range dictated by biological sample; RF
-    trapping fields and quadrupole stability parameters are conserved within each pressure cell.
+  objects: Complex peptide mixtures from cell lysates, each characterized by m/z,
+    abundance, charge state, and fragmentation pattern; mass spectrometry scan events
+    (MS1 full scans, MS2 product ion scans) with associated timing overheads.
+  unknown: Maximum number of MS/MS fragmentation events achievable per unit chromatographic
+    time while maintaining peptide identification rate and sensitivity.
+  constraints: Helium bath gas pressure must be high enough for collisional fragmentation
+    (>70% efficiency) but low enough to avoid collision damping during scanning; ion
+    space charge limits maximum injection; Orbitrap transient detection time sets
+    a floor on MS1 scan duration; vacuum interface losses scale inversely with ion
+    transmission efficiency.
+  objective: Maximize MS/MS scan rate (events per second) and peptide identifications
+    per run without sacrificing sensitivity or mass accuracy.
+  regime: High-complexity proteomic samples (complete cell lysates) analyzed over
+    1–2 hour chromatographic gradients; pressures spanning 10⁻³ to 10⁻⁴ torr in the
+    linear trap; m/z range 200–2000.
+  invariants: Total chromatographic gradient time is fixed; Orbitrap resolution and
+    mass accuracy requirements are fixed; peptide abundance distribution follows a
+    dynamic range dictated by biological sample; RF trapping fields and quadrupole
+    stability parameters are conserved within each pressure cell.
 failed_attempts:
 - approach: Single-pressure linear ion trap (original LTQ Orbitrap)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A single helium pressure forced a direct trade-off between fragmentation efficiency (needing
-    ~70–80% at higher pressure) and scan speed (needing lower pressure to reduce collision damping), making
-    it impossible to optimize both simultaneously.
+  why_it_failed: A single helium pressure forced a direct trade-off between fragmentation
+    efficiency (needing ~70–80% at higher pressure) and scan speed (needing lower
+    pressure to reduce collision damping), making it impossible to optimize both simultaneously.
   span: s:010
 - approach: Tube lens/skimmer transfer assembly at atmosphere-to-vacuum interface
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The tube lens and skimmer suffered significant ion losses at the atmospheric-pressure-to-vacuum
-    interface, especially at low m/z values, degrading sensitivity and reducing the number of usable ions
-    reaching the trap.
+  why_it_failed: The tube lens and skimmer suffered significant ion losses at the
+    atmospheric-pressure-to-vacuum interface, especially at low m/z values, degrading
+    sensitivity and reducing the number of usable ions reaching the trap.
   span: s:008
 - approach: AGC pre-scan before every MS or MS/MS event
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each scan event required a dedicated ~30 ms AGC pre-scan to estimate ion population and
-    avoid space charge effects, adding fixed overhead that accumulated across hundreds of MS/MS cycles
-    and capped the achievable MS/MS rate at roughly 3 Hz.
+  why_it_failed: Each scan event required a dedicated ~30 ms AGC pre-scan to estimate
+    ion population and avoid space charge effects, adding fixed overhead that accumulated
+    across hundreds of MS/MS cycles and capped the achievable MS/MS rate at roughly
+    3 Hz.
   span: s:037
 - approach: HCD collision cell without axial extraction field
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The absence of an axial field in the HCD collision cell caused poor fragment ion extraction,
-    requiring target values of 50,000–200,000 to achieve adequate fragmentation, which consumed excessive
-    cycle time per MS/MS event.
+  why_it_failed: The absence of an axial field in the HCD collision cell caused poor
+    fragment ion extraction, requiring target values of 50,000–200,000 to achieve
+    adequate fragmentation, which consumed excessive cycle time per MS/MS event.
   span: s:012
 operator_interface:
   requires:
-  - A sequential pipeline where at least two stages have mutually incompatible optimal operating conditions
-    for a shared resource (e.g., pressure, temperature, density)
-  - A measurable overhead component that can be predicted from previously acquired data in the same pipeline
-  - A throughput metric (events per unit time) that is bottlenecked by per-event overhead rather than
-    by raw signal acquisition
+  - A sequential pipeline where at least two stages have mutually incompatible optimal
+    operating conditions for a shared resource (e.g., pressure, temperature, density)
+  - A measurable overhead component that can be predicted from previously acquired
+    data in the same pipeline
+  - A throughput metric (events per unit time) that is bottlenecked by per-event overhead
+    rather than by raw signal acquisition
   produces:
-  - A multi-stage pipeline where each stage operates at its own independently optimal resource setting,
-    yielding super-linear throughput gain relative to any single-setting configuration
-  - A reduced per-event cycle time achieved by replacing a measured overhead with a predicted estimate
-    derived from prior observations
+  - A multi-stage pipeline where each stage operates at its own independently optimal
+    resource setting, yielding super-linear throughput gain relative to any single-setting
+    configuration
+  - A reduced per-event cycle time achieved by replacing a measured overhead with
+    a predicted estimate derived from prior observations
   conflicts_with:
-  - When a single stage dominates total cycle time (e.g., very high-resolution acquisition), the per-event
-    overhead savings become negligible relative to the dominant stage
-  - When the input population is too low for the predictive model to produce reliable estimates, the predicted
-    overhead replacement degrades accuracy
+  - When a single stage dominates total cycle time (e.g., very high-resolution acquisition),
+    the per-event overhead savings become negligible relative to the dominant stage
+  - When the input population is too low for the predictive model to produce reliable
+    estimates, the predicted overhead replacement degrades accuracy
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a sequential pipeline into sub-stages, assign each sub-stage an independently
-    optimal operating condition for a shared resource, and replace a measured per-event overhead with
-    a prediction derived from prior observations, thereby compressing total cycle time below the sum of
-    individual stage times under any single operating condition.
+  abstract_form: 'Decompose a sequential pipeline into sub-stages, assign each sub-stage
+    an independently optimal operating condition for a shared resource, and replace
+    a measured per-event overhead with a prediction derived from prior observations,
+    thereby compressing total cycle time below the sum of individual stage times under
+    any single operating condition.
 
     '
-  before_state: 'A sequential pipeline where all stages share a single operating condition for a critical
-    resource, forcing a compromise: the condition optimal for one stage (e.g., high density for efficient
-    interaction) is suboptimal for another (e.g., low density for fast transport). Additionally, each
-    pipeline event incurs a fixed measured overhead (pre-scan) that must be executed before the productive
-    stage.
+  before_state: 'A sequential pipeline where all stages share a single operating condition
+    for a critical resource, forcing a compromise: the condition optimal for one stage
+    (e.g., high density for efficient interaction) is suboptimal for another (e.g.,
+    low density for fast transport). Additionally, each pipeline event incurs a fixed
+    measured overhead (pre-scan) that must be executed before the productive stage.
 
     '
-  obstacle: 'A single-resource constraint creates a Pareto trade-off between two stages with opposing
-    optimal conditions, and a fixed per-event overhead (pre-scan) adds latency that cannot be amortized
-    because it is re-measured every cycle. Together these cap throughput at a rate determined by the slower
-    stage plus the overhead.
+  obstacle: 'A single-resource constraint creates a Pareto trade-off between two stages
+    with opposing optimal conditions, and a fixed per-event overhead (pre-scan) adds
+    latency that cannot be amortized because it is re-measured every cycle. Together
+    these cap throughput at a rate determined by the slower stage plus the overhead.
 
     '
-  transformation: '(1) Partition the shared-resource domain into two (or more) zones, each set to the
-    locally optimal condition for its assigned stage, with an inter-zone transfer that preserves the working
-    quantity. (2) Replace the per-event measured overhead with a predictive estimate computed from previously
-    acquired data in the same pipeline, eliminating the measurement step. (3) Compress inter-stage overheads
-    (isolation, stabilization, activation) into a minimal budget by exploiting the higher-pressure zone
-    for faster activation.
+  transformation: '(1) Partition the shared-resource domain into two (or more) zones,
+    each set to the locally optimal condition for its assigned stage, with an inter-zone
+    transfer that preserves the working quantity. (2) Replace the per-event measured
+    overhead with a predictive estimate computed from previously acquired data in
+    the same pipeline, eliminating the measurement step. (3) Compress inter-stage
+    overheads (isolation, stabilization, activation) into a minimal budget by exploiting
+    the higher-pressure zone for faster activation.
 
     '
-  invariant_exploited: 'The resource (e.g., gas pressure) affects different pipeline stages through distinct
-    physical mechanisms (collisional activation vs. collisional damping), so the two optima are not collinear—they
-    can be independently tuned without mutual interference. The predictive overhead exploits temporal
-    stationarity: the ion population distribution is approximately predictable from the immediately preceding
-    full-scan measurement.
+  invariant_exploited: 'The resource (e.g., gas pressure) affects different pipeline
+    stages through distinct physical mechanisms (collisional activation vs. collisional
+    damping), so the two optima are not collinear—they can be independently tuned
+    without mutual interference. The predictive overhead exploits temporal stationarity:
+    the ion population distribution is approximately predictable from the immediately
+    preceding full-scan measurement.
 
     '
-  cost_paid: 'Added hardware complexity (dual vacuum chambers, dedicated pumping stage for inter-zone
-    isolation, additional electrode sets for the focusing guide). The predictive overhead introduces a
-    small estimation error that can degrade gain-control accuracy under rapidly fluctuating input populations.
-    The inter-zone transfer introduces a finite transfer time and a small ion loss at the boundary.
+  cost_paid: 'Added hardware complexity (dual vacuum chambers, dedicated pumping stage
+    for inter-zone isolation, additional electrode sets for the focusing guide). The
+    predictive overhead introduces a small estimation error that can degrade gain-control
+    accuracy under rapidly fluctuating input populations. The inter-zone transfer
+    introduces a finite transfer time and a small ion loss at the boundary.
 
     '
   preconditions:
-  - The pipeline must contain at least two sequential stages whose optimal operating conditions for the
-    shared resource are in conflict (one wants high, the other wants low).
-  - The overhead to be predicted must be estimable from a recent prior observation in the same pipeline
-    with sufficient accuracy to avoid space-charge or saturation effects.
-  - The inter-zone transfer must preserve the working quantity (ion population) with acceptable efficiency
-    (>90%).
+  - The pipeline must contain at least two sequential stages whose optimal operating
+    conditions for the shared resource are in conflict (one wants high, the other
+    wants low).
+  - The overhead to be predicted must be estimable from a recent prior observation
+    in the same pipeline with sufficient accuracy to avoid space-charge or saturation
+    effects.
+  - The inter-zone transfer must preserve the working quantity (ion population) with
+    acceptable efficiency (>90%).
   failure_modes:
-  - When a single stage (e.g., ultra-high-resolution acquisition) dominates total cycle time, the per-event
-    savings from zone separation and overhead prediction become negligible relative to the dominant stage.
-  - When the input population fluctuates rapidly between cycles, the predictive overhead model produces
-    inaccurate estimates, leading to over- or under-filling and degraded measurement quality.
-  - When the pipeline has only one stage or all stages share the same optimal condition, zone separation
-    adds cost without benefit.
-  - When the working quantity is lost during inter-zone transfer (e.g., excessive boundary scattering),
-    the sensitivity gain from the high-condition zone is negated.
+  - When a single stage (e.g., ultra-high-resolution acquisition) dominates total
+    cycle time, the per-event savings from zone separation and overhead prediction
+    become negligible relative to the dominant stage.
+  - When the input population fluctuates rapidly between cycles, the predictive overhead
+    model produces inaccurate estimates, leading to over- or under-filling and degraded
+    measurement quality.
+  - When the pipeline has only one stage or all stages share the same optimal condition,
+    zone separation adds cost without benefit.
+  - When the working quantity is lost during inter-zone transfer (e.g., excessive
+    boundary scattering), the sensitivity gain from the high-condition zone is negated.
 sources:
 - id: PMC-2816009
-  title: A Dual Pressure Linear Ion Trap Orbitrap Instrument with Very High Sequencing Speed
+  title: A Dual Pressure Linear Ion Trap Orbitrap Instrument with Very High Sequencing
+    Speed
   url: https://doi.org/10.1074/mcp.m900375-mcp200
 solves:
 - P-a-dual-pressure-linear-ion-trap-orbitrap-instrument-with
@@ -202,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

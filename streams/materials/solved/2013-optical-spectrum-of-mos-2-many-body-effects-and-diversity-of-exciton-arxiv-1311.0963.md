@@ -12,142 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d1d83b8e533faba3714997916de37a79dbc73e7c78c05e55ccb2003b06953f36
-one_sentence_insight: Monolayer MoS₂ hosts a rich set of strongly bound excitonic states with binding
-  energies near 1 eV, whose full optical spectrum was invisible to prior calculations due to insufficient
-  convergence in both the dielectric.
-the_trick: The authors pushed the dielectric energy cutoff to 476 eV and included 6,000 spin-orbit bands—more
-  than an order of magnitude beyond prior work—converging the GW quasiparticle gap to within 0.1 eV. They
-  then built the BSE Hamiltonian on a 12×12×1 k-grid and interpolated it onto a 72×72×1 grid, which was
-  necessary to resolve the fine k-space structure of nearly-degenerate exciton states forming peak C near
-  2.5 eV.
-counterfactual: Without these extreme convergence parameters, the region between 2.2 and 2.8 eV appears
-  completely flat and featureless, and the agreement of peaks A and B with experiment from earlier G₀W₀-BSE
-  calculations is likely accidental rather than physically meaningful.
+one_sentence_insight: Monolayer MoS₂ hosts a rich set of strongly bound excitonic
+  states with binding energies near 1 eV, whose full optical spectrum was invisible
+  to prior calculations due to insufficient convergence in both the dielectric.
+the_trick: The authors pushed the dielectric energy cutoff to 476 eV and included
+  6,000 spin-orbit bands—more than an order of magnitude beyond prior work—converging
+  the GW quasiparticle gap to within 0.1 eV. They then built the BSE Hamiltonian on
+  a 12×12×1 k-grid and interpolated it onto a 72×72×1 grid, which was necessary to
+  resolve the fine k-space structure of nearly-degenerate exciton states forming peak
+  C near 2.5 eV.
+counterfactual: Without these extreme convergence parameters, the region between 2.2
+  and 2.8 eV appears completely flat and featureless, and the agreement of peaks A
+  and B with experiment from earlier G₀W₀-BSE calculations is likely accidental rather
+  than physically meaningful.
 enabling_conditions:
-- Monolayer MoS₂ is a direct-gap semiconductor at K and K′ due to broken inversion symmetry, enabling
-  strong excitonic effects
-- Access to high-performance computing (BerkeleyGW + Quantum Espresso) sufficient to handle 6,000 bands
-  and a 476 eV dielectric cutoff
+- Monolayer MoS₂ is a direct-gap semiconductor at K and K′ due to broken inversion
+  symmetry, enabling strong excitonic effects
+- Access to high-performance computing (BerkeleyGW + Quantum Espresso) sufficient
+  to handle 6,000 bands and a 476 eV dielectric cutoff
 - Availability of a truncated Coulomb interaction formalism appropriate for 2D materials
-- Electron-phonon coupling data available from ab initio calculations to reproduce experimental line shapes
-  at finite temperature
+- Electron-phonon coupling data available from ab initio calculations to reproduce
+  experimental line shapes at finite temperature
 problem_structure:
-  objects: Quasiparticle band structure (GW self-energy corrections), electron-hole pair Hamiltonian (Bethe-Salpeter
-    equation kernel), dielectric matrix ε⁻¹_{G,G'}(q), exciton wave functions in k-space and real space,
-    electron-phonon scattering rates.
-  unknown: The converged quasiparticle band gap and the full set of excitonic energy levels and oscillator
-    strengths in the optical absorption spectrum of monolayer MoS₂ between 1.8 and 2.8 eV.
-  constraints: The dielectric cutoff E_S and number of bands N_b are coupled convergence parameters that
-    cannot be independently converged. The BSE k-grid must be fine enough to resolve annular exciton wave
-    functions with six-fold symmetry around Γ. Spin-orbit coupling splits the valence band at K by 146
-    meV and must be included. The truncated Coulomb interaction is required for 2D periodicity.
-  objective: Converge the GW quasiparticle gap and BSE exciton spectrum to within 0.1 eV, identify all
-    bright and dark excitonic states, and reproduce the experimental optical absorption spectrum including
-    peak positions and line shapes.
-  regime: Two-dimensional direct-gap semiconductor regime with strong Coulomb interactions (exciton binding
-    energy ~1 eV), at room temperature with finite electron-phonon broadening, in the visible-to-near-UV
-    optical range (1.8–2.8 eV).
-  invariants: The direct gap at K is preserved by broken inversion symmetry. Spin-orbit splitting of 146
-    meV at K is a fixed material property. The total number of valence and conduction bands at the mean-field
-    level is fixed by the orbital character (Mo d_{x²−y²}, S p_{x,y} at VBM; Mo d_{z²} at CBM).
+  objects: Quasiparticle band structure (GW self-energy corrections), electron-hole
+    pair Hamiltonian (Bethe-Salpeter equation kernel), dielectric matrix ε⁻¹_{G,G'}(q),
+    exciton wave functions in k-space and real space, electron-phonon scattering rates.
+  unknown: The converged quasiparticle band gap and the full set of excitonic energy
+    levels and oscillator strengths in the optical absorption spectrum of monolayer
+    MoS₂ between 1.8 and 2.8 eV.
+  constraints: The dielectric cutoff E_S and number of bands N_b are coupled convergence
+    parameters that cannot be independently converged. The BSE k-grid must be fine
+    enough to resolve annular exciton wave functions with six-fold symmetry around
+    Γ. Spin-orbit coupling splits the valence band at K by 146 meV and must be included.
+    The truncated Coulomb interaction is required for 2D periodicity.
+  objective: Converge the GW quasiparticle gap and BSE exciton spectrum to within
+    0.1 eV, identify all bright and dark excitonic states, and reproduce the experimental
+    optical absorption spectrum including peak positions and line shapes.
+  regime: Two-dimensional direct-gap semiconductor regime with strong Coulomb interactions
+    (exciton binding energy ~1 eV), at room temperature with finite electron-phonon
+    broadening, in the visible-to-near-UV optical range (1.8–2.8 eV).
+  invariants: The direct gap at K is preserved by broken inversion symmetry. Spin-orbit
+    splitting of 146 meV at K is a fixed material property. The total number of valence
+    and conduction bands at the mean-field level is fixed by the orbital character
+    (Mo d_{x²−y²}, S p_{x,y} at VBM; Mo d_{z²} at CBM).
 failed_attempts:
-- approach: GW-BSE with insufficient dielectric matrix convergence (too few bands and too low energy cutoff)
+- approach: GW-BSE with insufficient dielectric matrix convergence (too few bands
+    and too low energy cutoff)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous calculations used far too few bands and too low an energy cutoff for the dielectric
-    matrix, leading to false convergence behavior because E_S and N_b are coupled parameters that cannot
-    be independently converged, producing unreliable and conflicting quasiparticle gaps.
+  why_it_failed: Previous calculations used far too few bands and too low an energy
+    cutoff for the dielectric matrix, leading to false convergence behavior because
+    E_S and N_b are coupled parameters that cannot be independently converged, producing
+    unreliable and conflicting quasiparticle gaps.
   span: s:009
 - approach: BSE diagonalization on coarse k-grids (e.g., 12×12×1 or 6×6×1)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Coarsening from a 72×72×1 grid to 12×12×1 changes the spectrum qualitatively, and reducing
-    further to 6×6×1 red-shifts the spectrum by as much as 1 eV, because excitonic states are correlated
-    bound states in real space requiring fine k-space sampling to capture their annular structure.
+  why_it_failed: Coarsening from a 72×72×1 grid to 12×12×1 changes the spectrum qualitatively,
+    and reducing further to 6×6×1 red-shifts the spectrum by as much as 1 eV, because
+    excitonic states are correlated bound states in real space requiring fine k-space
+    sampling to capture their annular structure.
   span: s:016
-- approach: Prior GW-BSE studies reporting conflicting direct vs. indirect quasiparticle gaps
+- approach: Prior GW-BSE studies reporting conflicting direct vs. indirect quasiparticle
+    gaps
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior GW-BSE calculations reported conflicting quasiparticle gaps—some finding a direct
-    gap, others an indirect gap—despite using the same formalism, because the localized Mo d and S p orbital
-    character at band edges demanded a much larger number of bands and higher dielectric cutoff than was
-    used, making the gap identification unreliable.
+  why_it_failed: Prior GW-BSE calculations reported conflicting quasiparticle gaps—some
+    finding a direct gap, others an indirect gap—despite using the same formalism,
+    because the localized Mo d and S p orbital character at band edges demanded a
+    much larger number of bands and higher dielectric cutoff than was used, making
+    the gap identification unreliable.
   span: s:004
 operator_interface:
   requires:
-  - A two-step perturbative expansion (mean-field then screened-interaction correction) whose convergence
-    depends on at least two coupled truncation parameters
-  - A target observable (e.g., spectral peaks) that arises from correlated bound states in a dual real-space
-    / reciprocal-space representation
-  - Access to a coarse-grid Hamiltonian that can be interpolated to a finer grid without re-evaluating
-    expensive matrix elements
+  - A two-step perturbative expansion (mean-field then screened-interaction correction)
+    whose convergence depends on at least two coupled truncation parameters
+  - A target observable (e.g., spectral peaks) that arises from correlated bound states
+    in a dual real-space / reciprocal-space representation
+  - Access to a coarse-grid Hamiltonian that can be interpolated to a finer grid without
+    re-evaluating expensive matrix elements
   produces:
-  - Converged quasiparticle energies and excitation spectrum resolved to sub-0.1 eV accuracy
-  - Identification of previously invisible nearly-degenerate bound-state manifold with real-space envelope
-    structure
+  - Converged quasiparticle energies and excitation spectrum resolved to sub-0.1 eV
+    accuracy
+  - Identification of previously invisible nearly-degenerate bound-state manifold
+    with real-space envelope structure
   conflicts_with:
-  - Systems where the screened interaction is short-ranged enough that a small basis and coarse k-grid
-    already converge (no coupled-parameter bottleneck)
-  - Observables dominated by single-particle physics where correlation-induced bound states are absent
-    or negligibly bound
+  - Systems where the screened interaction is short-ranged enough that a small basis
+    and coarse k-grid already converge (no coupled-parameter bottleneck)
+  - Observables dominated by single-particle physics where correlation-induced bound
+    states are absent or negligibly bound
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A two-stage perturbative expansion (mean-field → screened interaction) is converged
-    by jointly escalating two coupled truncation parameters beyond conventional thresholds, then the resulting
-    fine-scale Hamiltonian is interpolated onto a denser dual-space grid to resolve correlated bound-state
-    structure invisible at the coarse level.
+  abstract_form: 'A two-stage perturbative expansion (mean-field → screened interaction)
+    is converged by jointly escalating two coupled truncation parameters beyond conventional
+    thresholds, then the resulting fine-scale Hamiltonian is interpolated onto a denser
+    dual-space grid to resolve correlated bound-state structure invisible at the coarse
+    level.
 
     '
-  before_state: 'A two-step perturbative calculation on a discretized domain with two coupled truncation
-    parameters (energy cutoff and basis size) set at conventional levels, and a coarse dual-space grid;
-    the resulting spectrum is qualitatively wrong—convergence appears achieved but is spurious because
-    the two parameters are not independent.
+  before_state: 'A two-step perturbative calculation on a discretized domain with
+    two coupled truncation parameters (energy cutoff and basis size) set at conventional
+    levels, and a coarse dual-space grid; the resulting spectrum is qualitatively
+    wrong—convergence appears achieved but is spurious because the two parameters
+    are not independent.
 
     '
-  obstacle: 'The two truncation parameters are coupled: escalating one while holding the other fixed produces
-    false convergence plateaus. Simultaneously, the target observable (correlated bound states) has fine
-    structure in dual space that a coarse grid cannot resolve, causing entire spectral features to vanish
-    or shift by O(1) in the observable''s natural units.
+  obstacle: 'The two truncation parameters are coupled: escalating one while holding
+    the other fixed produces false convergence plateaus. Simultaneously, the target
+    observable (correlated bound states) has fine structure in dual space that a coarse
+    grid cannot resolve, causing entire spectral features to vanish or shift by O(1)
+    in the observable''s natural units.
 
     '
-  transformation: '(1) Jointly escalate both truncation parameters by more than an order of magnitude
-    beyond conventional values until the primary spectral quantity converges to sub-threshold accuracy.
-    (2) Build the two-particle interaction kernel on a coarse grid, interpolate it onto a fine grid via
-    symmetry-preserving interpolation, and diagonalize to extract the full bound-state spectrum. (3) Convolve
-    with a physically motivated broadening kernel to match observable line shapes.
+  transformation: '(1) Jointly escalate both truncation parameters by more than an
+    order of magnitude beyond conventional values until the primary spectral quantity
+    converges to sub-threshold accuracy. (2) Build the two-particle interaction kernel
+    on a coarse grid, interpolate it onto a fine grid via symmetry-preserving interpolation,
+    and diagonalize to extract the full bound-state spectrum. (3) Convolve with a
+    physically motivated broadening kernel to match observable line shapes.
 
     '
-  invariant_exploited: 'The mean-field eigenstates and their symmetry labels (irreducible representations
-    of the point group) are preserved under the screened-interaction correction, allowing the fine-grid
-    interpolation to be performed in a symmetry-reduced subspace. The bound-state envelope functions in
-    real space are smooth on a scale set by the effective mass, making them amenable to interpolation
-    from coarse to fine grids without loss of spectral weight.
+  invariant_exploited: 'The mean-field eigenstates and their symmetry labels (irreducible
+    representations of the point group) are preserved under the screened-interaction
+    correction, allowing the fine-grid interpolation to be performed in a symmetry-reduced
+    subspace. The bound-state envelope functions in real space are smooth on a scale
+    set by the effective mass, making them amenable to interpolation from coarse to
+    fine grids without loss of spectral weight.
 
     '
-  cost_paid: 'Dielectric matrix evaluation scales as O(N_b² × N_G) where N_b is the number of bands and
-    N_G the number of reciprocal-space components; escalating N_b by ~10× and E_S by ~5× increases the
-    dielectric-matrix cost by roughly two orders of magnitude. Fine-grid diagonalization of the BSE matrix
-    scales as O(N_k³) in the number of k-points, so a 6× densification in each k-direction yields ~216×
+  cost_paid: 'Dielectric matrix evaluation scales as O(N_b² × N_G) where N_b is the
+    number of bands and N_G the number of reciprocal-space components; escalating
+    N_b by ~10× and E_S by ~5× increases the dielectric-matrix cost by roughly two
+    orders of magnitude. Fine-grid diagonalization of the BSE matrix scales as O(N_k³)
+    in the number of k-points, so a 6× densification in each k-direction yields ~216×
     more matrix elements. Total computational cost is dominated by these two escalations.
 
     '
   preconditions:
-  - The system must have a direct gap (or near-degenerate band extrema) in the relevant region of reciprocal
-    space so that bound states form at a single momentum
-  - The screened interaction must be long-ranged enough (weak dielectric screening) that bound-state binding
-    energies are a significant fraction of the gap
-  - A mean-field band structure must already be available as input to the perturbative correction
-  - The point-group symmetry of the lattice must be known so that interpolation preserves symmetry labels
+  - The system must have a direct gap (or near-degenerate band extrema) in the relevant
+    region of reciprocal space so that bound states form at a single momentum
+  - The screened interaction must be long-ranged enough (weak dielectric screening)
+    that bound-state binding energies are a significant fraction of the gap
+  - A mean-field band structure must already be available as input to the perturbative
+    correction
+  - The point-group symmetry of the lattice must be known so that interpolation preserves
+    symmetry labels
   failure_modes:
-  - If the two coupled truncation parameters are escalated independently rather than jointly, false convergence
-    is obtained and the spectrum remains qualitatively wrong
-  - If the coarse-to-fine interpolation is performed without symmetry preservation, spurious level splittings
-    or degeneracy violations appear
-  - For systems with indirect gaps or very strong dielectric screening, bound-state binding energies become
-    small and the fine-grid resolution requirement becomes prohibitive relative to the spectral feature
-    size
-  - Electron-phonon broadening may wash out closely spaced bound states, making the fine-grid resolution
-    unnecessary for the observable but still computationally expensive
+  - If the two coupled truncation parameters are escalated independently rather than
+    jointly, false convergence is obtained and the spectrum remains qualitatively
+    wrong
+  - If the coarse-to-fine interpolation is performed without symmetry preservation,
+    spurious level splittings or degeneracy violations appear
+  - For systems with indirect gaps or very strong dielectric screening, bound-state
+    binding energies become small and the fine-grid resolution requirement becomes
+    prohibitive relative to the spectral feature size
+  - Electron-phonon broadening may wash out closely spaced bound states, making the
+    fine-grid resolution unnecessary for the observable but still computationally
+    expensive
 sources:
 - id: ARXIV-1311.0963
   title: 'Optical Spectrum of MoS 2: Many-Body Effects and Diversity of Exciton States'
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

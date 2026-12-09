@@ -12,129 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d83bde9dc20aa2c1292fd07eb8e86c1fda6b744d45dd220d2973969548676bfd
-one_sentence_insight: Under RETH, learning near-optimal policies in deterministic MDPs with linear value
-  functions requires time exponential in min(d^{1/4}, H^{1/4}).
-the_trick: Restructure the MDP into a round-based game where each round presents variables from unsatisfied
-  clauses, forcing at least one flip, and set terminal rewards as products of low-degree Taylor-approximated
-  polynomials g_i approximating exp(-c_i x) with increasing coefficients c_i. This keeps the value function
-  a low-degree polynomial in features—hence linear in the feature map—while making rewards exponentially
-  small so the learner cannot extract useful information without playing exponentially many rounds.
-counterfactual: Without the round-based polynomial structure, a naive exponential reward exp(-steps -
-  dist(w,w*)) would make the induced value function itself exponential in features, destroying the linear
-  Q* and V* assumption that defines the problem class. The learner could then trivially read off the optimal
-  policy from the reward shape.
+one_sentence_insight: Under RETH, learning near-optimal policies in deterministic
+  MDPs with linear value functions requires time exponential in min(d^{1/4}, H^{1/4}).
+the_trick: Restructure the MDP into a round-based game where each round presents variables
+  from unsatisfied clauses, forcing at least one flip, and set terminal rewards as
+  products of low-degree Taylor-approximated polynomials g_i approximating exp(-c_i
+  x) with increasing coefficients c_i. This keeps the value function a low-degree
+  polynomial in features—hence linear in the feature map—while making rewards exponentially
+  small so the learner cannot extract useful information without playing exponentially
+  many rounds.
+counterfactual: Without the round-based polynomial structure, a naive exponential
+  reward exp(-steps - dist(w,w*)) would make the induced value function itself exponential
+  in features, destroying the linear Q* and V* assumption that defines the problem
+  class. The learner could then trivially read off the optimal policy from the reward
+  shape.
 enabling_conditions:
-- Deterministic transitions with stochastic Bernoulli rewards whose mean is exponentially small
+- Deterministic transitions with stochastic Bernoulli rewards whose mean is exponentially
+  small
 - Optimal value functions constrained to be linear in d known basis features
-- Round-based MDP structure forcing at least one variable flip per round via unsatisfied-clause presentation
-- Low-degree Taylor polynomials with increasing coefficients c_i preserving value-function linearity while
-  compressing reward magnitude
+- Round-based MDP structure forcing at least one variable flip per round via unsatisfied-clause
+  presentation
+- Low-degree Taylor polynomials with increasing coefficients c_i preserving value-function
+  linearity while compressing reward magnitude
 - Gap-SAT variant (b,epsilon)-GSAT as the hardness reduction source under RETH
 problem_structure:
-  objects: Deterministic finite-horizon MDPs with stochastic Bernoulli rewards, linear feature maps of
-    dimension d, horizon H, and a hidden target assignment w* in a SAT-encoded state space.
-  unknown: A near-optimal policy (or its value function) in an MDP whose optimal Q* and V* are linear
-    in d known features, or a proof that no efficient algorithm can find one.
-  constraints: Optimal value functions must be exactly linear in a d-dimensional feature map; transitions
-    are deterministic; rewards are Bernoulli with exponentially small mean; each round must force at least
-    one variable flip.
-  objective: Establish a tight exponential computational lower bound on the time (and sample) complexity
-    of learning near-optimal policies under the Randomized Exponential Time Hypothesis.
-  regime: Asymptotic regime in both feature dimension d and horizon H; hardness scales as exp(O_tilde(min(d^{1/4},
-    H^{1/4}))) with an almost-matching horizon bound exp(O_tilde(sqrt(H))) when d >= H^{log H}.
-  invariants: The value function at the start of each round i equals the product of g_j evaluated at prior-round
-    flips times g_i evaluated at current distance, remaining a low-degree polynomial in w and w* throughout.
+  objects: Deterministic finite-horizon MDPs with stochastic Bernoulli rewards, linear
+    feature maps of dimension d, horizon H, and a hidden target assignment w* in a
+    SAT-encoded state space.
+  unknown: A near-optimal policy (or its value function) in an MDP whose optimal Q*
+    and V* are linear in d known features, or a proof that no efficient algorithm
+    can find one.
+  constraints: Optimal value functions must be exactly linear in a d-dimensional feature
+    map; transitions are deterministic; rewards are Bernoulli with exponentially small
+    mean; each round must force at least one variable flip.
+  objective: Establish a tight exponential computational lower bound on the time (and
+    sample) complexity of learning near-optimal policies under the Randomized Exponential
+    Time Hypothesis.
+  regime: Asymptotic regime in both feature dimension d and horizon H; hardness scales
+    as exp(O_tilde(min(d^{1/4}, H^{1/4}))) with an almost-matching horizon bound exp(O_tilde(sqrt(H)))
+    when d >= H^{log H}.
+  invariants: The value function at the start of each round i equals the product of
+    g_j evaluated at prior-round flips times g_i evaluated at current distance, remaining
+    a low-degree polynomial in w and w* throughout.
 failed_attempts:
 - approach: Kane et al. SAT-embedding MDP with quasi-polynomial reward decay
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The construction embedded SAT into an MDP where rewards remained informative if the algorithm
-    played for quasi-polynomially many episodes, allowing the learner to extract structural information
-    from the reward pattern and accelerate search, yielding only a quasi-polynomial lower bound rather
-    than exponential.
+  why_it_failed: The construction embedded SAT into an MDP where rewards remained
+    informative if the algorithm played for quasi-polynomially many episodes, allowing
+    the learner to extract structural information from the reward pattern and accelerate
+    search, yielding only a quasi-polynomial lower bound rather than exponential.
   span: s:027
-- approach: Naive exponential reward exp(-steps - dist(w,w*)) to force exponential hardness
+- approach: Naive exponential reward exp(-steps - dist(w,w*)) to force exponential
+    hardness
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The induced value function becomes exponential in features and cannot be expressed as
-    a linear function of any low-dimensional state-dependent feature map, destroying the linear Q* and
-    V* assumption that defines the problem class and invalidating the reduction.
+  why_it_failed: The induced value function becomes exponential in features and cannot
+    be expressed as a linear function of any low-dimensional state-dependent feature
+    map, destroying the linear Q* and V* assumption that defines the problem class
+    and invalidating the reduction.
   span: s:030
 operator_interface:
   requires:
-  - A sequential decision problem with a parameterized hidden target whose search is conjectured hard
-    under a fine-grained exponential-time hypothesis
-  - A low-dimensional feature map under which the optimal value function must remain linear (or low-degree
-    polynomial)
-  - A reward signal whose magnitude can be made exponentially small while preserving value-function linearity
-    via low-degree polynomial truncation
+  - A sequential decision problem with a parameterized hidden target whose search
+    is conjectured hard under a fine-grained exponential-time hypothesis
+  - A low-dimensional feature map under which the optimal value function must remain
+    linear (or low-degree polynomial)
+  - A reward signal whose magnitude can be made exponentially small while preserving
+    value-function linearity via low-degree polynomial truncation
   produces:
-  - A hardness reduction proving that no algorithm can solve the problem in sub-exponential time in min(d,H)
-    under the stated hypothesis
-  - A round-based MDP instance whose terminal rewards are products of low-degree polynomials, yielding
-    a value function linear in features
+  - A hardness reduction proving that no algorithm can solve the problem in sub-exponential
+    time in min(d,H) under the stated hypothesis
+  - A round-based MDP instance whose terminal rewards are products of low-degree polynomials,
+    yielding a value function linear in features
   conflicts_with:
-  - If the hypothesis (RETH) is false, the lower bound collapses and efficient algorithms may exist
+  - If the hypothesis (RETH) is false, the lower bound collapses and efficient algorithms
+    may exist
   - If the feature dimension d is allowed to grow super-polynomially in H, the dimension-parameterized
     bound weakens and only the horizon-parameterized bound applies
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a conjectured-hard search problem over a hidden target into a sequential decision
-    game whose reward structure is a product of low-degree polynomial approximations of exponentially
-    decaying functions, thereby preserving a linearity constraint on the value function while making the
-    expected reward exponentially small so that any learner requires exponentially many rounds to extract
-    information.
+  abstract_form: 'Reduce a conjectured-hard search problem over a hidden target into
+    a sequential decision game whose reward structure is a product of low-degree polynomial
+    approximations of exponentially decaying functions, thereby preserving a linearity
+    constraint on the value function while making the expected reward exponentially
+    small so that any learner requires exponentially many rounds to extract information.
 
     '
-  before_state: 'A sequential decision problem with a hidden target in a d-dimensional parameter space,
-    where the optimal value function is constrained to be linear in known features, and a fine-grained
-    exponential-time hardness hypothesis is available for the underlying search problem.
+  before_state: 'A sequential decision problem with a hidden target in a d-dimensional
+    parameter space, where the optimal value function is constrained to be linear
+    in known features, and a fine-grained exponential-time hardness hypothesis is
+    available for the underlying search problem.
 
     '
-  obstacle: 'Making the reward signal exponentially small (to force exponential learning time) causes
-    the induced value function to become exponentially nonlinear in the features, violating the linearity
-    constraint; conversely, keeping the value function linear keeps rewards informative enough for quasi-polynomial-time
-    learning, leaving a gap between known lower and upper bounds.
+  obstacle: 'Making the reward signal exponentially small (to force exponential learning
+    time) causes the induced value function to become exponentially nonlinear in the
+    features, violating the linearity constraint; conversely, keeping the value function
+    linear keeps rewards informative enough for quasi-polynomial-time learning, leaving
+    a gap between known lower and upper bounds.
 
     '
-  transformation: '(1) Restructure the decision problem into a round-based game where each round presents
-    a constrained bundle of actions forcing at least one non-trivial move. (2) Replace the exponential
-    reward with a product of low-degree Taylor truncations of exponentially decaying functions, with increasing
-    decay coefficients across rounds. (3) Reduce a gap-hardness variant of a conjectured-hard search problem
-    to the constructed game, proving that any efficient learner would solve the hard problem efficiently,
-    contradicting the hypothesis.
+  transformation: '(1) Restructure the decision problem into a round-based game where
+    each round presents a constrained bundle of actions forcing at least one non-trivial
+    move. (2) Replace the exponential reward with a product of low-degree Taylor truncations
+    of exponentially decaying functions, with increasing decay coefficients across
+    rounds. (3) Reduce a gap-hardness variant of a conjectured-hard search problem
+    to the constructed game, proving that any efficient learner would solve the hard
+    problem efficiently, contradicting the hypothesis.
 
     '
-  invariant_exploited: 'The logarithmic derivative ordering of successive Taylor truncations: if c_i <
-    c_j then the log-derivative of g_j is strictly larger than that of g_i, ensuring that acting early
-    (reducing distance to the hidden target) is always optimal regardless of future rounds, while the
-    product of low-degree polynomials remains a low-degree polynomial and hence expressible in a bounded
-    feature map.
+  invariant_exploited: 'The logarithmic derivative ordering of successive Taylor truncations:
+    if c_i < c_j then the log-derivative of g_j is strictly larger than that of g_i,
+    ensuring that acting early (reducing distance to the hidden target) is always
+    optimal regardless of future rounds, while the product of low-degree polynomials
+    remains a low-degree polynomial and hence expressible in a bounded feature map.
 
     '
-  cost_paid: 'The reduction requires the underlying search problem to satisfy a fine-grained exponential-time
-    hypothesis (RETH); the construction introduces n sequential rounds each presenting a constrained variable
-    bundle, inflating the horizon H; and the Taylor truncation degree must be kept low (O(d^{1/4})) to
-    maintain feature-linearity, weakening the per-round reward signal and requiring exponentially many
-    rounds for statistical concentration.
+  cost_paid: 'The reduction requires the underlying search problem to satisfy a fine-grained
+    exponential-time hypothesis (RETH); the construction introduces n sequential rounds
+    each presenting a constrained variable bundle, inflating the horizon H; and the
+    Taylor truncation degree must be kept low (O(d^{1/4})) to maintain feature-linearity,
+    weakening the per-round reward signal and requiring exponentially many rounds
+    for statistical concentration.
 
     '
   preconditions:
-  - A fine-grained exponential-time hardness hypothesis (e.g., RETH) for the underlying search problem
-    with bounded variable degree
-  - The optimal value function must be expressible as a low-degree polynomial in a known d-dimensional
-    feature map
-  - The search problem must admit a gap-hardness variant where unsatisfiable instances have no assignment
-    satisfying more than a (1-epsilon)-fraction of constraints
+  - A fine-grained exponential-time hardness hypothesis (e.g., RETH) for the underlying
+    search problem with bounded variable degree
+  - The optimal value function must be expressible as a low-degree polynomial in a
+    known d-dimensional feature map
+  - The search problem must admit a gap-hardness variant where unsatisfiable instances
+    have no assignment satisfying more than a (1-epsilon)-fraction of constraints
   failure_modes:
   - If the fine-grained hardness hypothesis is false, the lower bound collapses entirely
-  - If the feature dimension d is too large relative to H, the Taylor truncation degree must increase,
-    potentially breaking the linearity constraint or weakening the bound to only the horizon parameter
-  - If the round-based structure allows a learner to exhaust all unsatisfied constraints in polynomial
-    time, the reward structure leaks information and the hardness argument fails
-  - The construction requires at least one forced non-trivial action per round; if the constraint structure
-    degenerates (e.g., all constraints satisfied), the learner can extract information without playing,
-    breaking the exponential lower bound
+  - If the feature dimension d is too large relative to H, the Taylor truncation degree
+    must increase, potentially breaking the linearity constraint or weakening the
+    bound to only the horizon parameter
+  - If the round-based structure allows a learner to exhaust all unsatisfied constraints
+    in polynomial time, the reward structure leaks information and the hardness argument
+    fails
+  - The construction requires at least one forced non-trivial action per round; if
+    the constraint structure degenerates (e.g., all constraints satisfied), the learner
+    can extract information without playing, breaking the exponential lower bound
 sources:
 - id: ARXIV-2302.12940
   title: Exponential Hardness of Reinforcement Learning with Linear Function Approximation
@@ -180,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

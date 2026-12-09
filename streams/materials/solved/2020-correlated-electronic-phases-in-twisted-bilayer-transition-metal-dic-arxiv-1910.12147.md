@@ -12,143 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6de9ab77f31c43a1234bdef0ddae5d89d25b638cca4cf926973b49f7ed955ac6
-one_sentence_insight: Twisted bilayer WSe₂ hosts correlated insulating and superconducting phases across
-  a broad twist-angle continuum from 4° to 5.1°, unlike graphene's narrow magic-angle window.
-the_trick: The reduced spin-valley degeneracy in semiconducting TMDs collapses the moiré band structure
-  to a single spin-polarized parabolic band per layer, creating an idealized single-band Hubbard model
-  on a triangular lattice with two electrons per moiré unit cell at full filling. This simplification
-  lets twist angle and displacement field independently tune bandwidth and doping, enabling systematic
-  exploration of correlation-driven phases without competing degeneracy channels.
-counterfactual: Without reduced degeneracy, the four-fold spin-valley degeneracy of graphene introduces
-  competing instabilities that obscure whether insulating gaps arise from bandwidth tuning or interaction
-  strength, making it impossible to isolate the Hubbard-model physics. The system would remain in a weakly
-  correlated regime where insulating gaps form at the van Hove singularity peak rather than being pinned
+one_sentence_insight: Twisted bilayer WSe₂ hosts correlated insulating and superconducting
+  phases across a broad twist-angle continuum from 4° to 5.1°, unlike graphene's narrow
+  magic-angle window.
+the_trick: The reduced spin-valley degeneracy in semiconducting TMDs collapses the
+  moiré band structure to a single spin-polarized parabolic band per layer, creating
+  an idealized single-band Hubbard model on a triangular lattice with two electrons
+  per moiré unit cell at full filling. This simplification lets twist angle and displacement
+  field independently tune bandwidth and doping, enabling systematic exploration of
+  correlation-driven phases without competing degeneracy channels.
+counterfactual: Without reduced degeneracy, the four-fold spin-valley degeneracy of
+  graphene introduces competing instabilities that obscure whether insulating gaps
+  arise from bandwidth tuning or interaction strength, making it impossible to isolate
+  the Hubbard-model physics. The system would remain in a weakly correlated regime
+  where insulating gaps form at the van Hove singularity peak rather than being pinned
   precisely at half-filling.
 enabling_conditions:
-- Tear-and-stack fabrication of flux-grown WSe₂ crystals achieving controlled twist angles spanning 4°
-  to 5.1° with clean interfaces
-- Dual-gate device architecture with pre-patterned Pt Hall-bar electrodes providing Ohmic contacts and
-  independent tuning of carrier density and displacement field
-- Spin-valley locking in semiconducting TMDs reducing the moiré band to a single spin-polarized parabolic
-  subband, eliminating competing degeneracy channels
+- Tear-and-stack fabrication of flux-grown WSe₂ crystals achieving controlled twist
+  angles spanning 4° to 5.1° with clean interfaces
+- Dual-gate device architecture with pre-patterned Pt Hall-bar electrodes providing
+  Ohmic contacts and independent tuning of carrier density and displacement field
+- Spin-valley locking in semiconducting TMDs reducing the moiré band to a single spin-polarized
+  parabolic subband, eliminating competing degeneracy channels
 problem_structure:
-  objects: Two stacked monolayers of a semiconducting transition metal dichalcogenide (WSe₂) twisted by
-    a controlled relative angle θ, forming a long-wavelength moiré superlattice with a mini-Brillouin
-    zone and associated flat-band electronic structure near the K point.
-  unknown: Whether electron correlations dominate over kinetic bandwidth to produce emergent insulating,
-    superconducting, or magnetic phases, and how the phase diagram maps as a function of twist angle θ,
-    carrier density n, and displacement field D.
-  constraints: Moiré bandwidth scales quadratically with twist angle as w ∼ 4.5θ² − 5.4θ + 7.1 meV; spin-valley
-    coupling enforces two-fold (not four-fold) degeneracy; two electrons per moiré unit cell define half-filling;
-    displacement field continuously shifts the van Hove singularity position relative to half-filling.
-  objective: Identify the boundary in parameter space (θ, n, D) where interaction-driven insulating or
-    superconducting states emerge, and determine whether a narrow magic angle is required or whether correlations
-    persist across a continuum of bandwidths.
-  regime: Intermediate-coupling regime of a moiré Hubbard model on a triangular lattice, with bandwidth
-    tunable from ~7 meV to ~74 meV over 4°–5.1°, carrier densities accessible via dual-gate gating, and
-    temperatures below ~40 K where correlation gaps (~23 K) and superconductivity (<3 K) are resolvable.
-  invariants: Moiré unit cell area scales inversely with θ²; half-filling is always defined as one hole
-    per moiré unit cell regardless of angle; the triangular lattice symmetry of the moiré superlattice
-    is preserved across all twist angles in the studied range; spin-valley locking maintains two-fold
-    degeneracy throughout.
+  objects: Two stacked monolayers of a semiconducting transition metal dichalcogenide
+    (WSe₂) twisted by a controlled relative angle θ, forming a long-wavelength moiré
+    superlattice with a mini-Brillouin zone and associated flat-band electronic structure
+    near the K point.
+  unknown: Whether electron correlations dominate over kinetic bandwidth to produce
+    emergent insulating, superconducting, or magnetic phases, and how the phase diagram
+    maps as a function of twist angle θ, carrier density n, and displacement field
+    D.
+  constraints: Moiré bandwidth scales quadratically with twist angle as w ∼ 4.5θ²
+    − 5.4θ + 7.1 meV; spin-valley coupling enforces two-fold (not four-fold) degeneracy;
+    two electrons per moiré unit cell define half-filling; displacement field continuously
+    shifts the van Hove singularity position relative to half-filling.
+  objective: Identify the boundary in parameter space (θ, n, D) where interaction-driven
+    insulating or superconducting states emerge, and determine whether a narrow magic
+    angle is required or whether correlations persist across a continuum of bandwidths.
+  regime: Intermediate-coupling regime of a moiré Hubbard model on a triangular lattice,
+    with bandwidth tunable from ~7 meV to ~74 meV over 4°–5.1°, carrier densities
+    accessible via dual-gate gating, and temperatures below ~40 K where correlation
+    gaps (~23 K) and superconductivity (<3 K) are resolvable.
+  invariants: Moiré unit cell area scales inversely with θ²; half-filling is always
+    defined as one hole per moiré unit cell regardless of angle; the triangular lattice
+    symmetry of the moiré superlattice is preserved across all twist angles in the
+    studied range; spin-valley locking maintains two-fold degeneracy throughout.
 failed_attempts:
-- approach: Reliance on a narrow magic-angle window in twisted bilayer graphene to access flat bands and
-    correlated phases
+- approach: Reliance on a narrow magic-angle window in twisted bilayer graphene to
+    access flat bands and correlated phases
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: In twisted bilayer graphene, flat bands appear only within a narrow angular range around
-    a specific magic angle, making it impossible to systematically explore correlated physics across a
-    continuous parameter space and preventing the construction of a smooth phase diagram as a function
-    of bandwidth.
+  why_it_failed: In twisted bilayer graphene, flat bands appear only within a narrow
+    angular range around a specific magic angle, making it impossible to systematically
+    explore correlated physics across a continuous parameter space and preventing
+    the construction of a smooth phase diagram as a function of bandwidth.
   span: s:002
-- approach: Attempting to realize an idealized single-band Hubbard model in graphene-based moiré systems
+- approach: Attempting to realize an idealized single-band Hubbard model in graphene-based
+    moiré systems
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Graphene's four-fold spin-valley degeneracy complicates the realization of a clean single-band
-    Hubbard model, introducing competing instabilities that make it harder to isolate the role of bandwidth
-    versus interaction strength in driving correlated phases.
+  why_it_failed: Graphene's four-fold spin-valley degeneracy complicates the realization
+    of a clean single-band Hubbard model, introducing competing instabilities that
+    make it harder to isolate the role of bandwidth versus interaction strength in
+    driving correlated phases.
   span: s:008
-- approach: Theoretical predictions of flat bands and van Hove singularities in semiconducting TMD moiré
-    systems without experimental confirmation
+- approach: Theoretical predictions of flat bands and van Hove singularities in semiconducting
+    TMD moiré systems without experimental confirmation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior to this work, no experimental demonstration existed that semiconducting TMD moiré
-    systems could host correlation-driven insulating or superconducting states, despite theoretical predictions
-    of flat bands and van Hove singularities, leaving the key observable—emergent correlated phases—unmeasured.
+  why_it_failed: Prior to this work, no experimental demonstration existed that semiconducting
+    TMD moiré systems could host correlation-driven insulating or superconducting
+    states, despite theoretical predictions of flat bands and van Hove singularities,
+    leaving the key observable—emergent correlated phases—unmeasured.
   span: s:008
 operator_interface:
   requires:
-  - Two layered materials whose interlayer coupling at a band extremum produces a long-wavelength moiré
-    superlattice with a low-energy mini-band
-  - A reduced spin-valley degeneracy (≤ 2-fold per moiré unit cell) so that a single-band model is approximately
-    valid
-  - An external gate-tunable knob (displacement field or strain) that continuously shifts band-structure
-    features relative to filling
+  - Two layered materials whose interlayer coupling at a band extremum produces a
+    long-wavelength moiré superlattice with a low-energy mini-band
+  - A reduced spin-valley degeneracy (≤ 2-fold per moiré unit cell) so that a single-band
+    model is approximately valid
+  - An external gate-tunable knob (displacement field or strain) that continuously
+    shifts band-structure features relative to filling
   produces:
-  - A single-band Hubbard model on a triangular lattice with independently tunable bandwidth (via twist
-    angle) and filling (via gating)
-  - Correlated insulating and superconducting phases robust over a continuum of bandwidth values rather
-    than a single critical bandwidth
+  - A single-band Hubbard model on a triangular lattice with independently tunable
+    bandwidth (via twist angle) and filling (via gating)
+  - Correlated insulating and superconducting phases robust over a continuum of bandwidth
+    values rather than a single critical bandwidth
   conflicts_with:
-  - Systems with high spin-valley degeneracy (e.g., four-fold) where competing instabilities prevent isolation
-    of a single-band correlated phase
-  - Regimes where mean-field ordering (U ≪ W) dominates and the insulating gap is not pinned to commensurate
-    filling
+  - Systems with high spin-valley degeneracy (e.g., four-fold) where competing instabilities
+    prevent isolation of a single-band correlated phase
+  - Regimes where mean-field ordering (U ≪ W) dominates and the insulating gap is
+    not pinned to commensurate filling
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Stacking two periodic layers with a controlled relative rotation creates a long-wavelength
-    moiré superlattice that confines low-energy electronic states into a narrow mini-band, reducing the
-    effective Hilbert space to a single-band model whose bandwidth is tunable by the twist angle while
-    reduced internal degeneracy eliminates competing instabilities.
+  abstract_form: 'Stacking two periodic layers with a controlled relative rotation
+    creates a long-wavelength moiré superlattice that confines low-energy electronic
+    states into a narrow mini-band, reducing the effective Hilbert space to a single-band
+    model whose bandwidth is tunable by the twist angle while reduced internal degeneracy
+    eliminates competing instabilities.
 
     '
-  before_state: 'Two independent periodic layers, each hosting a degenerate multi-valley band structure
-    with a continuum of available bandwidths and no long-wavelength superlattice modulation; electronic
-    correlations are subdominant to kinetic energy.
+  before_state: 'Two independent periodic layers, each hosting a degenerate multi-valley
+    band structure with a continuum of available bandwidths and no long-wavelength
+    superlattice modulation; electronic correlations are subdominant to kinetic energy.
 
     '
-  obstacle: 'In the undistorted stacked configuration, high spin-valley degeneracy and large bandwidth
-    suppress correlation-driven ordering; in analogous graphitic systems, a narrow angular window (magic
-    angle) is required, making systematic parameter exploration infeasible.
+  obstacle: 'In the undistorted stacked configuration, high spin-valley degeneracy
+    and large bandwidth suppress correlation-driven ordering; in analogous graphitic
+    systems, a narrow angular window (magic angle) is required, making systematic
+    parameter exploration infeasible.
 
     '
-  transformation: 'Apply a controlled twist angle θ between two layers to generate a moiré superlattice
-    with period L ∝ 1/θ; the resulting interlayer hybridization at a band extremum folds the original
-    band into a low-energy mini-band of width w(θ), while the material''s intrinsic spin-valley locking
-    reduces the degeneracy per moiré unit cell to two, yielding an effective single-band Hubbard model
-    on a triangular lattice. An external displacement field then continuously shifts the van Hove singularity
-    position relative to half-filling, decoupling bandwidth from filling as independent control parameters.
+  transformation: 'Apply a controlled twist angle θ between two layers to generate
+    a moiré superlattice with period L ∝ 1/θ; the resulting interlayer hybridization
+    at a band extremum folds the original band into a low-energy mini-band of width
+    w(θ), while the material''s intrinsic spin-valley locking reduces the degeneracy
+    per moiré unit cell to two, yielding an effective single-band Hubbard model on
+    a triangular lattice. An external displacement field then continuously shifts
+    the van Hove singularity position relative to half-filling, decoupling bandwidth
+    from filling as independent control parameters.
 
     '
-  invariant_exploited: 'The spin-valley coupling symmetry of the host material pins the valley index to
-    spin, reducing the degeneracy from four-fold to two-fold per moiré unit cell; this discrete symmetry
-    ensures that the low-energy sector maps to a single-band model without inter-valley scattering, making
-    the triangular-lattice Hubbard model an approximately exact effective description.
+  invariant_exploited: 'The spin-valley coupling symmetry of the host material pins
+    the valley index to spin, reducing the degeneracy from four-fold to two-fold per
+    moiré unit cell; this discrete symmetry ensures that the low-energy sector maps
+    to a single-band model without inter-valley scattering, making the triangular-lattice
+    Hubbard model an approximately exact effective description.
 
     '
-  cost_paid: 'Precise angular alignment during fabrication (sub-degree control); the mini-band width w(θ)
-    decreases quadratically with θ only above a material-specific threshold, limiting the accessible bandwidth
-    range; the moderate-coupling regime (U ~ 0.5–0.7 meV, U ≲ W) means mean-field theory overestimates
-    ordering, requiring treatment of intermediate-coupling correlations beyond the effective model.
+  cost_paid: 'Precise angular alignment during fabrication (sub-degree control); the
+    mini-band width w(θ) decreases quadratically with θ only above a material-specific
+    threshold, limiting the accessible bandwidth range; the moderate-coupling regime
+    (U ~ 0.5–0.7 meV, U ≲ W) means mean-field theory overestimates ordering, requiring
+    treatment of intermediate-coupling correlations beyond the effective model.
 
     '
   preconditions:
-  - Two van der Waals layers that can be brought into coherent registry with controlled relative twist
-    angle
-  - A band extremum (e.g., K-point) where interlayer hybridization is strong enough to produce a moiré
-    mini-band
-  - Intrinsic spin-valley locking (or equivalent discrete symmetry) that reduces degeneracy to enable
-    single-band mapping
-  - Dual-gate architecture enabling independent tuning of carrier density and displacement field
+  - Two van der Waals layers that can be brought into coherent registry with controlled
+    relative twist angle
+  - A band extremum (e.g., K-point) where interlayer hybridization is strong enough
+    to produce a moiré mini-band
+  - Intrinsic spin-valley locking (or equivalent discrete symmetry) that reduces degeneracy
+    to enable single-band mapping
+  - Dual-gate architecture enabling independent tuning of carrier density and displacement
+    field
   failure_modes:
-  - Twist angle disorder or lattice strain breaks moiré periodicity, smearing the flat band and suppressing
-    the correlation gap
-  - If spin-valley degeneracy is not lifted (e.g., in a centrosymmetric system), competing instabilities
-    from multiple valleys prevent a clean single-band correlated phase
-  - At very small twist angles, disorder and reconstruction effects dominate over the moiré potential,
-    destroying the clean mini-band picture
-  - In the weak-coupling limit (U ≪ W), the system remains metallic and no Mott-like insulator forms at
-    commensurate filling
+  - Twist angle disorder or lattice strain breaks moiré periodicity, smearing the
+    flat band and suppressing the correlation gap
+  - If spin-valley degeneracy is not lifted (e.g., in a centrosymmetric system), competing
+    instabilities from multiple valleys prevent a clean single-band correlated phase
+  - At very small twist angles, disorder and reconstruction effects dominate over
+    the moiré potential, destroying the clean mini-band picture
+  - In the weak-coupling limit (U ≪ W), the system remains metallic and no Mott-like
+    insulator forms at commensurate filling
 sources:
 - id: ARXIV-1910.12147
   title: Correlated electronic phases in twisted bilayer transition metal dichalcogenides
@@ -194,6 +211,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

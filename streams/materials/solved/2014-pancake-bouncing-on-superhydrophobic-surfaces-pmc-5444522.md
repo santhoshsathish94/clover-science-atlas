@@ -12,123 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 26f2ace2b34ce8b4025eb64fc7382d3d0f8714ab069df78921b4272f7cf5759c
-one_sentence_insight: Tapered micro/nanotextured posts act as harmonic springs that decouple the vertical
-  emptying timescale from impact velocity, enabling drops to bounce off in a flattened pancake shape with
-  four-fold contact-time reduction.
-the_trick: Tapering the post diameter linearly with depth makes the capillary restoring force on the penetrated
-  liquid proportional to penetration depth, mimicking a harmonic oscillator whose period is amplitude-independent.
-  This locks the ratio k = t_up / t_max to a constant value regardless of Weber number, so the drop's
-  lateral spreading and vertical recoil stay synchronized across a wide range of impact speeds, allowing
+one_sentence_insight: Tapered micro/nanotextured posts act as harmonic springs that
+  decouple the vertical emptying timescale from impact velocity, enabling drops to
+  bounce off in a flattened pancake shape with four-fold contact-time reduction.
+the_trick: Tapering the post diameter linearly with depth makes the capillary restoring
+  force on the penetrated liquid proportional to penetration depth, mimicking a harmonic
+  oscillator whose period is amplitude-independent. This locks the ratio k = t_up
+  / t_max to a constant value regardless of Weber number, so the drop's lateral spreading
+  and vertical recoil stay synchronized across a wide range of impact speeds, allowing
   the drop to detach at maximum spread without retracting.
-counterfactual: Without tapering, straight posts produce constant acceleration of the penetrated liquid,
-  making t_up scale with impact velocity and causing k to drift with Weber number. This confines pancake
-  bouncing to a narrow velocity window (1.0 < k < 1.7) and prevents rapid detachment under varying conditions.
+counterfactual: Without tapering, straight posts produce constant acceleration of
+  the penetrated liquid, making t_up scale with impact velocity and causing k to drift
+  with Weber number. This confines pancake bouncing to a narrow velocity window (1.0
+  < k < 1.7) and prevents rapid detachment under varying conditions.
 enabling_conditions:
-- Post diameter increases linearly with depth (b proportional to z) to create harmonic-spring acceleration
-  of penetrated liquid
-- Posts are decorated with nanotextures (nanoflowers) to maintain superhydrophobicity and prevent wetting
-  transition
-- Post height (~800 µm) and spacing (~200 µm) are submillimetre-scale to match typical drop spreading
-  timescales
-- Impact Weber number is sufficiently high (We > 12.6) to drive significant liquid penetration into the
-  post lattice
+- Post diameter increases linearly with depth (b proportional to z) to create harmonic-spring
+  acceleration of penetrated liquid
+- Posts are decorated with nanotextures (nanoflowers) to maintain superhydrophobicity
+  and prevent wetting transition
+- Post height (~800 µm) and spacing (~200 µm) are submillimetre-scale to match typical
+  drop spreading timescales
+- Impact Weber number is sufficiently high (We > 12.6) to drive significant liquid
+  penetration into the post lattice
 problem_structure:
-  objects: A liquid drop impacting a micro-patterned superhydrophobic surface composed of an array of
-    tapered posts with nano-textured walls; the drop undergoes simultaneous lateral spreading and partial
-    vertical penetration into the post lattice.
-  unknown: The surface post geometry (taper profile, height, spacing) that makes the timescale ratio k
-    = t_up / t_max invariant across Weber numbers, enabling simultaneous maximization of lateral spread
-    and vertical detachment.
-  constraints: The drop must remain in the Cassie-Baxter (non-wetting) state throughout impact; liquid
-    penetration must not reach the post base; the capillary force on the penetrated liquid column must
-    be rectified into upward motion; the surface must sustain superhydrophobicity at submillimetre post
-    scales.
-  objective: Minimize drop-surface contact time by achieving pancake bouncing, quantified by pancake quality
-    Q = d_jump / d_max approaching 1, meaning the drop detaches at or near its maximum lateral diameter.
-  regime: Intermediate-to-high Weber number drop impact (We ~ 8–60) on textured superhydrophobic surfaces
-    where inertial spreading and capillary-driven recoil are both significant and liquid partially penetrates
-    the post array.
-  invariants: On tapered posts the harmonic-oscillator period (and thus t_up) is independent of oscillation
-    amplitude (impact velocity); the post taper angle and nanotexture contact angle remain fixed geometric
-    parameters; total drop volume is conserved during the non-coalescing impact-rebound cycle.
+  objects: A liquid drop impacting a micro-patterned superhydrophobic surface composed
+    of an array of tapered posts with nano-textured walls; the drop undergoes simultaneous
+    lateral spreading and partial vertical penetration into the post lattice.
+  unknown: The surface post geometry (taper profile, height, spacing) that makes the
+    timescale ratio k = t_up / t_max invariant across Weber numbers, enabling simultaneous
+    maximization of lateral spread and vertical detachment.
+  constraints: The drop must remain in the Cassie-Baxter (non-wetting) state throughout
+    impact; liquid penetration must not reach the post base; the capillary force on
+    the penetrated liquid column must be rectified into upward motion; the surface
+    must sustain superhydrophobicity at submillimetre post scales.
+  objective: Minimize drop-surface contact time by achieving pancake bouncing, quantified
+    by pancake quality Q = d_jump / d_max approaching 1, meaning the drop detaches
+    at or near its maximum lateral diameter.
+  regime: Intermediate-to-high Weber number drop impact (We ~ 8–60) on textured superhydrophobic
+    surfaces where inertial spreading and capillary-driven recoil are both significant
+    and liquid partially penetrates the post array.
+  invariants: On tapered posts the harmonic-oscillator period (and thus t_up) is independent
+    of oscillation amplitude (impact velocity); the post taper angle and nanotexture
+    contact angle remain fixed geometric parameters; total drop volume is conserved
+    during the non-coalescing impact-rebound cycle.
 failed_attempts:
 - approach: Straight square posts decorated with nanoflowers (uniform cross-section)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: On straight posts the acceleration of the penetrated liquid is constant, so t_up scales
-    with impact velocity and the ratio k = t_up / t_max varies with Weber number, restricting pancake
-    bouncing to a narrow window (1.0 < k < 1.7) and preventing rapid detachment outside that range.
+  why_it_failed: On straight posts the acceleration of the penetrated liquid is constant,
+    so t_up scales with impact velocity and the ratio k = t_up / t_max varies with
+    Weber number, restricting pancake bouncing to a narrow window (1.0 < k < 1.7)
+    and preventing rapid detachment outside that range.
   span: s:009
 - approach: Conventional complete rebound on superhydrophobic surfaces (no post penetration)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In conventional rebound the drop must fully retract after reaching maximum spread before
-    detaching, and this retraction phase significantly prolongs contact time, yielding a pancake quality
-    of only Q ≈ 0.4 because the vertical recoil timescale greatly exceeds the capillary emptying time.
+  why_it_failed: In conventional rebound the drop must fully retract after reaching
+    maximum spread before detaching, and this retraction phase significantly prolongs
+    contact time, yielding a pancake quality of only Q ≈ 0.4 because the vertical
+    recoil timescale greatly exceeds the capillary emptying time.
   span: s:005
 operator_interface:
   requires:
-  - A two-phase dynamic process whose timescales must be synchronized (e.g., lateral spreading and vertical
-    recoil)
-  - A tunable geometric or structural parameter that controls the restoring-force profile as a function
-    of displacement
+  - A two-phase dynamic process whose timescales must be synchronized (e.g., lateral
+    spreading and vertical recoil)
+  - A tunable geometric or structural parameter that controls the restoring-force
+    profile as a function of displacement
   - A regime where the driving amplitude (energy input) varies over a wide range
   produces:
-  - Amplitude-independent timescale ratio enabling synchronization across varying driving conditions
+  - Amplitude-independent timescale ratio enabling synchronization across varying
+    driving conditions
   - A robust operating regime where two distinct dynamic phases complete simultaneously
   conflicts_with:
-  - When the structural parameter is fixed (non-tunable), the timescale ratio becomes amplitude-dependent
-    and synchronization is restricted to a narrow window
-  - When the displacement exceeds the structural range (e.g., penetration hits a physical boundary), the
-    harmonic approximation breaks down
+  - When the structural parameter is fixed (non-tunable), the timescale ratio becomes
+    amplitude-dependent and synchronization is restricted to a narrow window
+  - When the displacement exceeds the structural range (e.g., penetration hits a physical
+    boundary), the harmonic approximation breaks down
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: amplitude_invariant_timescale_synchronization
   abstract_form: 'Redesign a system''s restoring-force profile from constant to linear-in-displacement
-    so that the characteristic timescale becomes independent of driving amplitude, enabling synchronization
-    of two distinct dynamic phases across a wide range of input energies.
+    so that the characteristic timescale becomes independent of driving amplitude,
+    enabling synchronization of two distinct dynamic phases across a wide range of
+    input energies.
 
     '
-  before_state: 'A system with two coupled dynamic phases (lateral spreading and vertical recoil) whose
-    timescales both depend on the driving amplitude, causing them to drift apart as the input energy varies
-    and preventing simultaneous completion.
+  before_state: 'A system with two coupled dynamic phases (lateral spreading and vertical
+    recoil) whose timescales both depend on the driving amplitude, causing them to
+    drift apart as the input energy varies and preventing simultaneous completion.
 
     '
-  obstacle: 'The timescale ratio between the two dynamic phases is a function of the driving amplitude
-    (Weber number), restricting synchronization to a narrow, fragile window of input conditions; outside
-    this window, one phase completes far before the other.
+  obstacle: 'The timescale ratio between the two dynamic phases is a function of the
+    driving amplitude (Weber number), restricting synchronization to a narrow, fragile
+    window of input conditions; outside this window, one phase completes far before
+    the other.
 
     '
-  transformation: 'Modify the geometry (or equivalently, the restoring-force law) so that the force on
-    the penetrating subsystem grows linearly with displacement, converting the subsystem into a harmonic
-    oscillator whose period is amplitude-independent, thereby decoupling the timescale ratio from the
-    driving amplitude.
+  transformation: 'Modify the geometry (or equivalently, the restoring-force law)
+    so that the force on the penetrating subsystem grows linearly with displacement,
+    converting the subsystem into a harmonic oscillator whose period is amplitude-independent,
+    thereby decoupling the timescale ratio from the driving amplitude.
 
     '
-  invariant_exploited: 'The defining property of a linear restoring force (harmonic oscillator): the oscillation
-    period depends only on the system parameters (stiffness-to-inertia ratio), not on the amplitude of
-    oscillation.
+  invariant_exploited: 'The defining property of a linear restoring force (harmonic
+    oscillator): the oscillation period depends only on the system parameters (stiffness-to-inertia
+    ratio), not on the amplitude of oscillation.
 
     '
-  cost_paid: 'Requires precise geometric fabrication (tapered profile) to realize the linear force law;
-    the harmonic regime is bounded — at extreme displacements the subsystem contacts a physical boundary,
-    breaking the linear-force assumption and reintroducing amplitude dependence.
+  cost_paid: 'Requires precise geometric fabrication (tapered profile) to realize
+    the linear force law; the harmonic regime is bounded — at extreme displacements
+    the subsystem contacts a physical boundary, breaking the linear-force assumption
+    and reintroducing amplitude dependence.
 
     '
   preconditions:
-  - The restoring force on the subsystem must be expressible as a function of displacement alone (no dominant
-    velocity-dependent dissipation)
-  - The geometry must be fabricable with sufficient precision to maintain the linear force law over the
-    operational displacement range
-  - The two dynamic phases must be physically coupled through the same subsystem so that synchronizing
-    one timescale affects both
+  - The restoring force on the subsystem must be expressible as a function of displacement
+    alone (no dominant velocity-dependent dissipation)
+  - The geometry must be fabricable with sufficient precision to maintain the linear
+    force law over the operational displacement range
+  - The two dynamic phases must be physically coupled through the same subsystem so
+    that synchronizing one timescale affects both
   failure_modes:
-  - At very low driving amplitudes, the subsystem displacement is too small to activate the mechanism
-    effectively (penetration is negligible)
-  - At very high driving amplitudes, the subsystem reaches a physical boundary (e.g., base of the structure),
-    violating the linear-force assumption and reintroducing amplitude dependence
-  - If the geometric taper deviates from linearity, the timescale ratio acquires residual amplitude dependence,
-    narrowing the synchronization window
+  - At very low driving amplitudes, the subsystem displacement is too small to activate
+    the mechanism effectively (penetration is negligible)
+  - At very high driving amplitudes, the subsystem reaches a physical boundary (e.g.,
+    base of the structure), violating the linear-force assumption and reintroducing
+    amplitude dependence
+  - If the geometric taper deviates from linearity, the timescale ratio acquires residual
+    amplitude dependence, narrowing the synchronization window
 sources:
 - id: PMC-5444522
   title: Pancake bouncing on superhydrophobic surfaces
@@ -171,6 +182,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

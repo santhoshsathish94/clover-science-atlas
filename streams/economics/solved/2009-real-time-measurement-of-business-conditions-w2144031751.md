@@ -12,132 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 547a5c3acea394cefafd3642acdeecd5932f6ab5147657fad620839f88be4284
-one_sentence_insight: A single latent daily factor extracted via Kalman filtering of mixed-frequency stock
-  and flow data gives real-time business cycle measurement without temporal-aggregation bias.
-the_trick: Cast the mixed-frequency measurement problem as a state-space filtering problem where a latent
-  daily AR(p) factor is linked to observed variables through two distinct measurement equations—one for
-  stock variables (point-in-time values) and one for flow variables (intra-period sums of daily values).
-  The Kalman filter natively handles the massive missing-data structure by skipping update steps on days
-  with no observations and using a selection matrix to incorporate only available data on other days.
-counterfactual: Without this framework, analysts must rely on NBER chronologies that announce turning
-  points months or years after the fact, making them useless for real-time decision-making. Existing dynamic
-  factor models either ignore mixed-frequency structure or suffer from temporal-aggregation bias when
-  combining stocks and flows.
+one_sentence_insight: A single latent daily factor extracted via Kalman filtering
+  of mixed-frequency stock and flow data gives real-time business cycle measurement
+  without temporal-aggregation bias.
+the_trick: Cast the mixed-frequency measurement problem as a state-space filtering
+  problem where a latent daily AR(p) factor is linked to observed variables through
+  two distinct measurement equations—one for stock variables (point-in-time values)
+  and one for flow variables (intra-period sums of daily values). The Kalman filter
+  natively handles the massive missing-data structure by skipping update steps on
+  days with no observations and using a selection matrix to incorporate only available
+  data on other days.
+counterfactual: Without this framework, analysts must rely on NBER chronologies that
+  announce turning points months or years after the fact, making them useless for
+  real-time decision-making. Existing dynamic factor models either ignore mixed-frequency
+  structure or suffer from temporal-aggregation bias when combining stocks and flows.
 enabling_conditions:
-- A single dominant latent factor drives all observed macroeconomic series at daily frequency
-- The distinction between stock and flow measurement equations correctly accounts for temporal aggregation
-- The Kalman filter's native missing-data handling avoids any approximation from irregular observation
-  frequencies
-- Parameters are estimable via Gaussian pseudo log-likelihood with a two-step startup strategy to manage
-  high-dimensional state
+- A single dominant latent factor drives all observed macroeconomic series at daily
+  frequency
+- The distinction between stock and flow measurement equations correctly accounts
+  for temporal aggregation
+- The Kalman filter's native missing-data handling avoids any approximation from irregular
+  observation frequencies
+- Parameters are estimable via Gaussian pseudo log-likelihood with a two-step startup
+  strategy to manage high-dimensional state
 problem_structure:
-  objects: A latent daily factor x_t following AR(p) dynamics, observed stock variables (point-in-time
-    measurements), observed flow variables (intra-period sums of daily values), and a state vector containing
-    the factor and its lags.
-  unknown: The current and smoothed values of the latent daily factor x_t, which summarizes the real-time
-    state of aggregate business conditions.
-  constraints: Variables arrive at heterogeneous frequencies (daily, weekly, monthly, quarterly); stock
-    and flow variables require fundamentally different measurement equations; the system has a very large
-    number of missing values at any given day; parameters must satisfy stationarity of the AR(p) process.
-  objective: Maximize the Gaussian pseudo log-likelihood via prediction error decomposition to estimate
-    AR coefficients and measurement loadings, yielding the optimal (minimum mean squared error) estimate
-    of the latent daily factor.
-  regime: Large-sample time-series regime with approximately 16,000+ daily observations, 93 state variables,
-    and mixed-frequency data spanning daily to quarterly horizons.
-  invariants: The flow aggregation identity (flow = sum of D consecutive daily factor values) is exact;
-    the Kalman filter's prediction-error decomposition ensures that all-missing days contribute zero to
-    the likelihood; the state-space representation preserves the AR(p) structure of the latent factor
-    across all observation patterns.
+  objects: A latent daily factor x_t following AR(p) dynamics, observed stock variables
+    (point-in-time measurements), observed flow variables (intra-period sums of daily
+    values), and a state vector containing the factor and its lags.
+  unknown: The current and smoothed values of the latent daily factor x_t, which summarizes
+    the real-time state of aggregate business conditions.
+  constraints: Variables arrive at heterogeneous frequencies (daily, weekly, monthly,
+    quarterly); stock and flow variables require fundamentally different measurement
+    equations; the system has a very large number of missing values at any given day;
+    parameters must satisfy stationarity of the AR(p) process.
+  objective: Maximize the Gaussian pseudo log-likelihood via prediction error decomposition
+    to estimate AR coefficients and measurement loadings, yielding the optimal (minimum
+    mean squared error) estimate of the latent daily factor.
+  regime: Large-sample time-series regime with approximately 16,000+ daily observations,
+    93 state variables, and mixed-frequency data spanning daily to quarterly horizons.
+  invariants: The flow aggregation identity (flow = sum of D consecutive daily factor
+    values) is exact; the Kalman filter's prediction-error decomposition ensures that
+    all-missing days contribute zero to the likelihood; the state-space representation
+    preserves the AR(p) structure of the latent factor across all observation patterns.
 failed_attempts:
-- approach: Big-data dynamic factor models (Forni et al. 2000; Stock and Watson 2002) applied to mixed-frequency
-    data
+- approach: Big-data dynamic factor models (Forni et al. 2000; Stock and Watson 2002)
+    applied to mixed-frequency data
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches did not address the mixed-frequency filtering problem, and Boivin and
-    Ng (2006) showed that simply adding more variables does not necessarily improve factor extraction
-    quality.
+  why_it_failed: These approaches did not address the mixed-frequency filtering problem,
+    and Boivin and Ng (2006) showed that simply adding more variables does not necessarily
+    improve factor extraction quality.
   span: s:018
-- approach: Naive extension of dynamic factor models ignoring stock-vs-flow temporal aggregation
+- approach: Naive extension of dynamic factor models ignoring stock-vs-flow temporal
+    aggregation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Prior approaches could not simultaneously exploit high-frequency indicators and achieve
-    exact statistical optimality due to complications arising from temporal aggregation of stocks versus
-    flows in mixed-frequency data systems.
+  why_it_failed: Prior approaches could not simultaneously exploit high-frequency
+    indicators and achieve exact statistical optimality due to complications arising
+    from temporal aggregation of stocks versus flows in mixed-frequency data systems.
   span: s:004
 - approach: Reliance on NBER business cycle chronologies for real-time assessment
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Official business cycle chronologies announce turning points very long after the fact,
-    providing no real-time signal for agents making decisions in real time.
+  why_it_failed: Official business cycle chronologies announce turning points very
+    long after the fact, providing no real-time signal for agents making decisions
+    in real time.
   span: s:003
 operator_interface:
   requires:
-  - A latent low-dimensional factor whose dynamics are well-approximated by a finite-order linear autoregression
-  - Observed indicators partitionable into point-in-time (stock) and intra-period-sum (flow) measurement
-    types
+  - A latent low-dimensional factor whose dynamics are well-approximated by a finite-order
+    linear autoregression
+  - Observed indicators partitionable into point-in-time (stock) and intra-period-sum
+    (flow) measurement types
   - Gaussian or near-Gaussian innovations for exact Kalman filter optimality
   - A known or estimable aggregation window length D for each flow variable
   produces:
-  - A daily-frequency latent factor estimate updated in real time as each observation arrives
-  - Exact (non-approximate) measurement equations for both stock and flow variables via distinct measurement
-    operators
-  - A prediction-error-decomposed likelihood enabling tractable parameter estimation despite massive missingness
+  - A daily-frequency latent factor estimate updated in real time as each observation
+    arrives
+  - Exact (non-approximate) measurement equations for both stock and flow variables
+    via distinct measurement operators
+  - A prediction-error-decomposed likelihood enabling tractable parameter estimation
+    despite massive missingness
   conflicts_with:
   - Non-Gaussian or heavy-tailed innovations where Kalman filter optimality breaks
-  - Factor dynamics that are strongly nonlinear or regime-switching without explicit regime augmentation
+  - Factor dynamics that are strongly nonlinear or regime-switching without explicit
+    regime augmentation
   - Flow variables whose aggregation windows are themselves stochastic or endogenous
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A mixed-frequency observation system with heterogeneous measurement types (point samples
-    and intra-period sums) is reduced to a single state-space filtering problem with a large structured
-    missing-data pattern, solved exactly by a Kalman filter that natively skips unobserved update steps.
+  abstract_form: 'A mixed-frequency observation system with heterogeneous measurement
+    types (point samples and intra-period sums) is reduced to a single state-space
+    filtering problem with a large structured missing-data pattern, solved exactly
+    by a Kalman filter that natively skips unobserved update steps.
 
     '
-  before_state: 'A collection of indicators observed at different, non-commensurate frequencies (daily,
-    weekly, monthly, quarterly), where some are point-in-time snapshots and others are intra-period aggregates,
-    and where at any given time index most indicators are missing.
+  before_state: 'A collection of indicators observed at different, non-commensurate
+    frequencies (daily, weekly, monthly, quarterly), where some are point-in-time
+    snapshots and others are intra-period aggregates, and where at any given time
+    index most indicators are missing.
 
     '
-  obstacle: 'Temporal aggregation creates a fundamental type mismatch: stock variables require direct
-    point-value measurement equations while flow variables require sum-over-window measurement equations,
-    and no single existing filtering or factor-extraction method handles both types simultaneously at
-    a common high-frequency resolution without approximation.
+  obstacle: 'Temporal aggregation creates a fundamental type mismatch: stock variables
+    require direct point-value measurement equations while flow variables require
+    sum-over-window measurement equations, and no single existing filtering or factor-extraction
+    method handles both types simultaneously at a common high-frequency resolution
+    without approximation.
 
     '
-  transformation: '(1) Define a latent daily factor with AR(p) dynamics as the state. (2) Write two distinct
-    measurement equations—one picking the current state value (stock) and one summing D consecutive state
-    values (flow)—unifying all indicators into a single observation vector. (3) Encode the missing-data
-    pattern via a time-varying selection matrix W_t so the Kalman filter skips update steps when no data
-    arrives and filters only observed components otherwise. (4) Estimate all parameters by maximizing
-    the Gaussian pseudo log-likelihood via prediction-error decomposition, where all-missing periods contribute
-    zero.
+  transformation: '(1) Define a latent daily factor with AR(p) dynamics as the state.
+    (2) Write two distinct measurement equations—one picking the current state value
+    (stock) and one summing D consecutive state values (flow)—unifying all indicators
+    into a single observation vector. (3) Encode the missing-data pattern via a time-varying
+    selection matrix W_t so the Kalman filter skips update steps when no data arrives
+    and filters only observed components otherwise. (4) Estimate all parameters by
+    maximizing the Gaussian pseudo log-likelihood via prediction-error decomposition,
+    where all-missing periods contribute zero.
 
     '
-  invariant_exploited: 'The Kalman filter''s native handling of missing observations (skip-update property)
-    and the linearity of the aggregation operator (sum of daily factor values equals the flow measurement)
-    together ensure that the mixed-frequency system is an exact linear-Gaussian state-space model with
-    no approximation from temporal aggregation.
+  invariant_exploited: 'The Kalman filter''s native handling of missing observations
+    (skip-update property) and the linearity of the aggregation operator (sum of daily
+    factor values equals the flow measurement) together ensure that the mixed-frequency
+    system is an exact linear-Gaussian state-space model with no approximation from
+    temporal aggregation.
 
     '
-  cost_paid: 'State dimension grows linearly with the AR order p (p additional lag states); the two-step
-    estimation strategy (daily+stock first, then flows) is needed because the full state dimension makes
-    direct maximum-likelihood estimation computationally expensive; Gaussianity is assumed for exact likelihood
-    evaluation.
+  cost_paid: 'State dimension grows linearly with the AR order p (p additional lag
+    states); the two-step estimation strategy (daily+stock first, then flows) is needed
+    because the full state dimension makes direct maximum-likelihood estimation computationally
+    expensive; Gaussianity is assumed for exact likelihood evaluation.
 
     '
   preconditions:
   - The latent factor is well-approximated by a finite-order linear autoregression
-  - Each observed indicator is unambiguously classifiable as a stock (point-in-time) or flow (intra-period
-    sum) variable
+  - Each observed indicator is unambiguously classifiable as a stock (point-in-time)
+    or flow (intra-period sum) variable
   - Aggregation windows for flow variables are known and fixed
   - Innovations are Gaussian or near-Gaussian for Kalman filter optimality
   failure_modes:
-  - Strongly nonlinear or regime-switching factor dynamics violate the linear-Gaussian state-space assumption,
-    degrading filter accuracy
+  - Strongly nonlinear or regime-switching factor dynamics violate the linear-Gaussian
+    state-space assumption, degrading filter accuracy
   - If the AR(p) order is misspecified, the factor estimate inherits systematic bias
-  - Adding a large number of noisy or irrelevant indicators can degrade extraction quality (the "bigger
-    is not necessarily better" problem)
-  - Stochastic or endogenous aggregation windows break the fixed-D flow measurement equation
+  - Adding a large number of noisy or irrelevant indicators can degrade extraction
+    quality (the "bigger is not necessarily better" problem)
+  - Stochastic or endogenous aggregation windows break the fixed-D flow measurement
+    equation
 sources:
 - id: W2144031751
   title: Real-Time Measurement of Business Conditions
@@ -181,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

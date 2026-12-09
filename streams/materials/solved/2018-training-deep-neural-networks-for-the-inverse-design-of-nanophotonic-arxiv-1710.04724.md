@@ -12,127 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ebeb3c102eec3a75b7b657e7ac59263f9238f37c4e0a4eb3cb0d72469e189e00
-one_sentence_insight: Inverse scattering is non-unique—many designs yield the same response—so training
-  a direct inverse network fails, but cascading a frozen forward model behind it shifts the loss to response
-  space where the mapping is unique.
-the_trick: Train a forward-modeling network (design → response) first, where every input maps to exactly
-  one output and training converges reliably. Then freeze those weights and attach the forward network
-  behind an inverse network (response → design), so the cost function compares the target response to
-  the forward network's prediction of the inverse network's output design. This completely sidesteps the
-  non-uniqueness of the inverse mapping because the loss never penalizes choosing one valid design over
-  another.
-counterfactual: Without the tandem architecture, even filtering out 73.9% of 500,000 explicitly conflicting
-  training instances barely improves convergence, because implicitly conflicting instances—drawn from
-  different but locally consistent mappings—remain and cannot be easily identified or removed.
+one_sentence_insight: Inverse scattering is non-unique—many designs yield the same
+  response—so training a direct inverse network fails, but cascading a frozen forward
+  model behind it shifts the loss to response space where the mapping is unique.
+the_trick: Train a forward-modeling network (design → response) first, where every
+  input maps to exactly one output and training converges reliably. Then freeze those
+  weights and attach the forward network behind an inverse network (response → design),
+  so the cost function compares the target response to the forward network's prediction
+  of the inverse network's output design. This completely sidesteps the non-uniqueness
+  of the inverse mapping because the loss never penalizes choosing one valid design
+  over another.
+counterfactual: Without the tandem architecture, even filtering out 73.9% of 500,000
+  explicitly conflicting training instances barely improves convergence, because implicitly
+  conflicting instances—drawn from different but locally consistent mappings—remain
+  and cannot be easily identified or removed.
 enabling_conditions:
-- The forward mapping (design → response) is unique and deterministic, guaranteed by full-wave electromagnetic
-  simulation physics.
-- A sufficiently accurate forward-modeling network can be trained independently before being frozen for
-  the tandem stage.
-- The inverse network's output is differentiated only through the frozen forward network, so gradients
-  flow in response space where the cost surface is well-behaved.
+- The forward mapping (design → response) is unique and deterministic, guaranteed
+  by full-wave electromagnetic simulation physics.
+- A sufficiently accurate forward-modeling network can be trained independently before
+  being frozen for the tandem stage.
+- The inverse network's output is differentiated only through the frozen forward network,
+  so gradients flow in response space where the cost surface is well-behaved.
 problem_structure:
-  objects: Nanophotonic structures D (e.g., multi-layer thin-film thicknesses or metasurface geometries)
-    and their electromagnetic response spectra R (e.g., transmission vs. frequency at 200 wavelength bins).
-  unknown: The inverse map from a desired target response spectrum R_target to a valid physical design
-    D that produces it.
-  constraints: 'The forward map D → R is unique (physics guarantees one response per design), but the
-    inverse map R → D is inherently non-unique: many distinct designs D_A, D_B can produce nearly identical
-    spectra R_A ≈ R_B.'
-  objective: Minimize the response-space cost E = 0.5 * sum_i (r_i - o_i)^2, where r_i is the target spectrum
-    and o_i is the frozen forward network's prediction for the inverse network's candidate design.
-  regime: Finite training sets of tens to hundreds of thousands of simulated instances; device sizes ranging
-    from 16-layer thin films to 2D metasurface unit cells with 3-layer Si/SiO2 and rectangular slots.
-  invariants: The forward mapping design → response is always single-valued and deterministic; the tandem
-    cost is always evaluated in response space, never in design space.
+  objects: Nanophotonic structures D (e.g., multi-layer thin-film thicknesses or metasurface
+    geometries) and their electromagnetic response spectra R (e.g., transmission vs.
+    frequency at 200 wavelength bins).
+  unknown: The inverse map from a desired target response spectrum R_target to a valid
+    physical design D that produces it.
+  constraints: 'The forward map D → R is unique (physics guarantees one response per
+    design), but the inverse map R → D is inherently non-unique: many distinct designs
+    D_A, D_B can produce nearly identical spectra R_A ≈ R_B.'
+  objective: Minimize the response-space cost E = 0.5 * sum_i (r_i - o_i)^2, where
+    r_i is the target spectrum and o_i is the frozen forward network's prediction
+    for the inverse network's candidate design.
+  regime: Finite training sets of tens to hundreds of thousands of simulated instances;
+    device sizes ranging from 16-layer thin films to 2D metasurface unit cells with
+    3-layer Si/SiO2 and rectangular slots.
+  invariants: The forward mapping design → response is always single-valued and deterministic;
+    the tandem cost is always evaluated in response space, never in design space.
 failed_attempts:
-- approach: Direct training of an inverse neural network mapping response spectra to designs without a
-    forward-model cascade.
+- approach: Direct training of an inverse neural network mapping response spectra
+    to designs without a forward-model cascade.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multiple distinct structures produce nearly identical transmission spectra, so the training
-    set contains conflicting instances with the same input but different output labels, making the network
-    unable to converge to a consistent mapping.
+  why_it_failed: Multiple distinct structures produce nearly identical transmission
+    spectra, so the training set contains conflicting instances with the same input
+    but different output labels, making the network unable to converge to a consistent
+    mapping.
   span: s:008
-- approach: Filtering the training data by defining a spectral distance threshold and removing one of
-    any pair of instances falling below it.
+- approach: Filtering the training data by defining a spectral distance threshold
+    and removing one of any pair of instances falling below it.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Removing 73.9% of 500,000 instances (keeping only 26.1%) barely improved the learning
-    curve because implicitly conflicting instances—drawn from different but locally consistent mappings
-    that agree on certain outputs—remain in the filtered set and still prevent convergence.
+  why_it_failed: Removing 73.9% of 500,000 instances (keeping only 26.1%) barely improved
+    the learning curve because implicitly conflicting instances—drawn from different
+    but locally consistent mappings that agree on certain outputs—remain in the filtered
+    set and still prevent convergence.
   span: s:010
-- approach: Training on a union data set D3 formed from two consistent mappings that agree on certain
-    outputs, assuming uniqueness of each individual instance suffices.
+- approach: Training on a union data set D3 formed from two consistent mappings that
+    agree on certain outputs, assuming uniqueness of each individual instance suffices.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even though every instance in the union set is individually unique, the set is not self-consistent
-    as a whole because it merges instances from two different inverse mappings, and training on it fails
-    to produce an accurate network.
+  why_it_failed: Even though every instance in the union set is individually unique,
+    the set is not self-consistent as a whole because it merges instances from two
+    different inverse mappings, and training on it fails to produce an accurate network.
   span: s:022
 operator_interface:
   requires:
-  - '{''A unique forward mapping f'': ''X → Y (each input design maps to exactly one output response)''}'
+  - '{''A unique forward mapping f'': ''X → Y (each input design maps to exactly one
+    output response)''}'
   - A differentiable or backprop-compatible forward model that can be frozen and cascaded
   - '{''A parameterized inverse generator g_θ'': ''Y → X producing candidate inputs''}'
   - A well-defined distance or loss in the forward (response) space Y
   produces:
-  - A trained inverse network g_θ that maps desired responses to valid inputs without encountering conflicting
-    gradients
+  - A trained inverse network g_θ that maps desired responses to valid inputs without
+    encountering conflicting gradients
   - Sub-second inference-time inverse prediction (no iterative optimization at deployment)
   conflicts_with:
-  - Forward model f is inaccurate or biased (misleading gradient signal propagates to inverse network)
+  - Forward model f is inaccurate or biased (misleading gradient signal propagates
+    to inverse network)
   - Forward mapping is non-unique (defeats the entire purpose of the cascade)
   - Severe data scarcity in training set for either forward or inverse network
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A non-unique inverse mapping problem (Y → X) is reduced to a well-posed composite problem
-    (Y → X → Y) by cascading a pre-trained unique forward model behind the inverse generator and redefining
-    the loss in the forward-output space where the mapping is unique.
+  abstract_form: 'A non-unique inverse mapping problem (Y → X) is reduced to a well-posed
+    composite problem (Y → X → Y) by cascading a pre-trained unique forward model
+    behind the inverse generator and redefining the loss in the forward-output space
+    where the mapping is unique.
 
     '
-  before_state: 'A training set of (y, x) pairs where the inverse mapping x = g(y) is non-unique: multiple
-    distinct x values map to the same or nearly identical y, creating conflicting gradient signals that
-    prevent convergence of a direct inverse network.
+  before_state: 'A training set of (y, x) pairs where the inverse mapping x = g(y)
+    is non-unique: multiple distinct x values map to the same or nearly identical
+    y, creating conflicting gradient signals that prevent convergence of a direct
+    inverse network.
 
     '
-  obstacle: 'The inverse mapping from output space Y back to input space X is inherently non-unique (many-to-one
-    in the forward direction), so direct supervised training of an inverse network receives contradictory
-    target labels for similar inputs, causing training to fail to converge. Filtering explicitly conflicting
-    pairs does not resolve implicitly conflicting pairs.
+  obstacle: 'The inverse mapping from output space Y back to input space X is inherently
+    non-unique (many-to-one in the forward direction), so direct supervised training
+    of an inverse network receives contradictory target labels for similar inputs,
+    causing training to fail to converge. Filtering explicitly conflicting pairs does
+    not resolve implicitly conflicting pairs.
 
     '
-  transformation: '(1) Train a forward network f: X → Y independently (unique mapping, converges reliably).
-    (2) Freeze f. (3) Attach f behind a parameterized inverse network g_θ: Y → X. (4) Define the loss
-    in Y-space: E = ½ Σ_i (r_i − o_i)², where o = f(g_θ(r)). (5) Backpropagate through f into g_θ, updating
-    only g_θ''s weights.
+  transformation: '(1) Train a forward network f: X → Y independently (unique mapping,
+    converges reliably). (2) Freeze f. (3) Attach f behind a parameterized inverse
+    network g_θ: Y → X. (4) Define the loss in Y-space: E = ½ Σ_i (r_i − o_i)², where
+    o = f(g_θ(r)). (5) Backpropagate through f into g_θ, updating only g_θ''s weights.
 
     '
-  invariant_exploited: 'The forward mapping f: X → Y is unique (deterministic), so the composite loss
-    in Y-space is a well-defined single-valued function of g_θ''s parameters, eliminating the multi-valued
-    target problem that blocks direct inverse training.
+  invariant_exploited: 'The forward mapping f: X → Y is unique (deterministic), so
+    the composite loss in Y-space is a well-defined single-valued function of g_θ''s
+    parameters, eliminating the multi-valued target problem that blocks direct inverse
+    training.
 
     '
-  cost_paid: 'Requires training two networks (forward + inverse) instead of one; the forward network''s
-    accuracy becomes a hard ceiling on inverse-network quality; gradient signal must propagate through
-    the frozen forward model, adding computational overhead during training; data-hungry (tens to hundreds
-    of thousands of forward simulations needed).
+  cost_paid: 'Requires training two networks (forward + inverse) instead of one; the
+    forward network''s accuracy becomes a hard ceiling on inverse-network quality;
+    gradient signal must propagate through the frozen forward model, adding computational
+    overhead during training; data-hungry (tens to hundreds of thousands of forward
+    simulations needed).
 
     '
   preconditions:
-  - Forward mapping f: X → Y must be unique and deterministic (no many-to-one ambiguity in the forward
-      direction)
+  - Forward mapping f: X → Y must be unique and deterministic (no many-to-one ambiguity
+      in the forward direction)
   - Forward model f must be trainable to sufficient accuracy on available data
-  - The inverse network g_θ must be differentiable end-to-end through f for gradient-based optimization
+  - The inverse network g_θ must be differentiable end-to-end through f for gradient-based
+    optimization
   - Training data must be sufficient to train both the forward and inverse networks
   failure_modes:
-  - Forward model f is inaccurate or under-trained, producing misleading gradients that bias the inverse
-    network toward invalid designs
-  - Forward mapping is itself non-unique (e.g., due to noise or hidden variables), reintroducing the original
-    ambiguity
-  - Severe data scarcity prevents either the forward or inverse network from reaching adequate accuracy
-  - Fabrication tolerances or material variability introduce noise into the forward response, violating
-    the deterministic forward-mapping assumption
+  - Forward model f is inaccurate or under-trained, producing misleading gradients
+    that bias the inverse network toward invalid designs
+  - Forward mapping is itself non-unique (e.g., due to noise or hidden variables),
+    reintroducing the original ambiguity
+  - Severe data scarcity prevents either the forward or inverse network from reaching
+    adequate accuracy
+  - Fabrication tolerances or material variability introduce noise into the forward
+    response, violating the deterministic forward-mapping assumption
 sources:
 - id: ARXIV-1710.04724
   title: Training Deep Neural Networks for the Inverse Design of Nanophotonic Structures
@@ -176,6 +192,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

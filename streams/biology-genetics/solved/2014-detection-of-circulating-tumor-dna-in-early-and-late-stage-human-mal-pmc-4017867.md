@@ -12,133 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 984de5415e646fad64d38b5cbbed0099dabe5859c183ec7dab80b6e879b55d14
-one_sentence_insight: Circulating tumor DNA is detectable in the majority of patients with advanced solid
-  tumors and in a substantial fraction of early-stage cancers, making it a broadly applicable noninvasive
-  biomarker.
-the_trick: By applying a single regimented digital PCR pipeline—uniform plasma purification, tumor-specific
-  mutation identification via sequencing, and absolute quantification as mutant templates per milliliter—across
-  640 patients spanning ten cancer types, the authors eliminated the methodological heterogeneity that
-  made cross-study and cross-tumor comparisons impossible. This standardized metric also enabled a direct
-  same-sample comparison of ctDNA versus CTCs, revealing them as distinct entities rather than one being
-  a subset of the other.
-counterfactual: Without the unified digital PCR protocol and large multi-tumor cohort, ctDNA detection
-  rates could not be compared across cancer types, and the finding that ctDNA is frequently present without
-  detectable CTCs would have remained obscured by incompatible assay designs and reporting conventions.
+one_sentence_insight: Circulating tumor DNA is detectable in the majority of patients
+  with advanced solid tumors and in a substantial fraction of early-stage cancers,
+  making it a broadly applicable noninvasive biomarker.
+the_trick: By applying a single regimented digital PCR pipeline—uniform plasma purification,
+  tumor-specific mutation identification via sequencing, and absolute quantification
+  as mutant templates per milliliter—across 640 patients spanning ten cancer types,
+  the authors eliminated the methodological heterogeneity that made cross-study and
+  cross-tumor comparisons impossible. This standardized metric also enabled a direct
+  same-sample comparison of ctDNA versus CTCs, revealing them as distinct entities
+  rather than one being a subset of the other.
+counterfactual: Without the unified digital PCR protocol and large multi-tumor cohort,
+  ctDNA detection rates could not be compared across cancer types, and the finding
+  that ctDNA is frequently present without detectable CTCs would have remained obscured
+  by incompatible assay designs and reporting conventions.
 enabling_conditions:
-- Regimented uniform plasma and tumor DNA purification protocols applied identically across all samples
-- Digital PCR providing absolute quantification (mutant templates per mL) rather than relative or threshold-based
-  readouts
-- Somatic mutations identified per-patient via targeted, exomic, or whole-genome sequencing to design
-  bespoke mutation-specific assays
+- Regimented uniform plasma and tumor DNA purification protocols applied identically
+  across all samples
+- Digital PCR providing absolute quantification (mutant templates per mL) rather than
+  relative or threshold-based readouts
+- Somatic mutations identified per-patient via targeted, exomic, or whole-genome sequencing
+  to design bespoke mutation-specific assays
 - Large multi-tumor-type cohort (640 patients) enabling cross-cancer statistical comparison
-- Blinded independent validation cohort (206 metastatic CRC patients) for sensitivity/specificity claims
+- Blinded independent validation cohort (206 metastatic CRC patients) for sensitivity/specificity
+  claims
 problem_structure:
-  objects: Somatic genetic alterations (point mutations, insertions, deletions, rearrangements) in tumor
-    DNA shed into plasma; patient-specific PCR assays designed to detect each alteration; plasma samples
-    from a heterogeneous multi-cancer cohort.
-  unknown: The detection rate and absolute concentration of ctDNA (mutant templates per mL) as a function
-    of cancer type and disease stage, plus the sensitivity and specificity of liquid biopsy relative to
-    tissue-based mutation calling.
-  constraints: ctDNA concentrations are extremely low (a tumor of ~50 million cells releases detectable
-    DNA); blood-brain barrier blocks ctDNA release in CNS tumors; mucinous histology acts as a physical
-    barrier; point-mutation PCR background noise precludes detection below 1 in 100,000 cells, limiting
-    ctDNA-vs-CTC comparison to rearrangements only.
-  objective: Establish ctDNA as a broadly detectable, stage-correlated, clinically actionable biomarker
-    across solid tumor types using a single standardized metric, and determine whether ctDNA and CTCs
-    are related or independent entities.
-  regime: Clinical cohort regime spanning early (stage I) to late (stage IV) solid tumors across ten cancer
-    types; ctDNA concentrations range from undetectable to thousands of mutant templates per mL depending
-    on tumor burden and type.
-  invariants: Every tumor studied harbored at least one somatic genetic alteration (point mutation or
-    rearrangement); the mutation is tumor-specific and absent from normal cell populations at negligible
-    frequency, providing intrinsic specificity regardless of cancer type.
+  objects: Somatic genetic alterations (point mutations, insertions, deletions, rearrangements)
+    in tumor DNA shed into plasma; patient-specific PCR assays designed to detect
+    each alteration; plasma samples from a heterogeneous multi-cancer cohort.
+  unknown: The detection rate and absolute concentration of ctDNA (mutant templates
+    per mL) as a function of cancer type and disease stage, plus the sensitivity and
+    specificity of liquid biopsy relative to tissue-based mutation calling.
+  constraints: ctDNA concentrations are extremely low (a tumor of ~50 million cells
+    releases detectable DNA); blood-brain barrier blocks ctDNA release in CNS tumors;
+    mucinous histology acts as a physical barrier; point-mutation PCR background noise
+    precludes detection below 1 in 100,000 cells, limiting ctDNA-vs-CTC comparison
+    to rearrangements only.
+  objective: Establish ctDNA as a broadly detectable, stage-correlated, clinically
+    actionable biomarker across solid tumor types using a single standardized metric,
+    and determine whether ctDNA and CTCs are related or independent entities.
+  regime: Clinical cohort regime spanning early (stage I) to late (stage IV) solid
+    tumors across ten cancer types; ctDNA concentrations range from undetectable to
+    thousands of mutant templates per mL depending on tumor burden and type.
+  invariants: Every tumor studied harbored at least one somatic genetic alteration
+    (point mutation or rearrangement); the mutation is tumor-specific and absent from
+    normal cell populations at negligible frequency, providing intrinsic specificity
+    regardless of cancer type.
 failed_attempts:
-- approach: Single-tumor-type ctDNA studies with heterogeneous DNA preparation and analytic techniques
+- approach: Single-tumor-type ctDNA studies with heterogeneous DNA preparation and
+    analytic techniques
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Most prior studies evaluated only one tumor type, and considerable differences in DNA
-    preparation and analytic techniques made it impossible to directly compare ctDNA amounts across tumor
-    types, confounding any cross-cancer conclusions.
+  why_it_failed: Most prior studies evaluated only one tumor type, and considerable
+    differences in DNA preparation and analytic techniques made it impossible to directly
+    compare ctDNA amounts across tumor types, confounding any cross-cancer conclusions.
   span: s:006
-- approach: Cross-study comparisons using inconsistent reporting formats (real-time PCR vs. mutant fraction,
-    serum vs. plasma)
+- approach: Cross-study comparisons using inconsistent reporting formats (real-time
+    PCR vs. mutant fraction, serum vs. plasma)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Differences in data reporting—for example, real-time PCR results versus fraction of mutant
-    template molecules, or serum-based versus plasma-based measurements—made cross-study comparisons fundamentally
-    incomparable.
+  why_it_failed: Differences in data reporting—for example, real-time PCR results
+    versus fraction of mutant template molecules, or serum-based versus plasma-based
+    measurements—made cross-study comparisons fundamentally incomparable.
   span: s:006
 - approach: Prior studies comparing ctDNA and CTCs with opposing conclusions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies comparing ctDNA and CTCs reached contradictory conclusions, likely because
-    technical issues limited reliable interpretation of either the ctDNA or CTC content in each study.
+  why_it_failed: Prior studies comparing ctDNA and CTCs reached contradictory conclusions,
+    likely because technical issues limited reliable interpretation of either the
+    ctDNA or CTC content in each study.
   span: s:005
-- approach: Serum-based protein biomarkers (CA-125, CEA, PSA) for cancer detection and monitoring
+- approach: Serum-based protein biomarkers (CA-125, CEA, PSA) for cancer detection
+    and monitoring
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These protein biomarkers are also elevated in individuals without cancer and are not
-    elevated in a substantial portion of patients with advanced cancers, making them neither specific
-    nor sensitive enough for reliable clinical use.
+  why_it_failed: These protein biomarkers are also elevated in individuals without
+    cancer and are not elevated in a substantial portion of patients with advanced
+    cancers, making them neither specific nor sensitive enough for reliable clinical
+    use.
   span: s:003
 operator_interface:
   requires:
-  - A known, high-specificity molecular signature (e.g., somatic mutation) unique to the target system
-  - A standardized, high-sensitivity quantification protocol (e.g., digital PCR) applicable uniformly
-    across all samples
-  - A large, multi-source cohort to establish a common measurement scale and enable cross-source comparison
+  - A known, high-specificity molecular signature (e.g., somatic mutation) unique
+    to the target system
+  - A standardized, high-sensitivity quantification protocol (e.g., digital PCR) applicable
+    uniformly across all samples
+  - A large, multi-source cohort to establish a common measurement scale and enable
+    cross-source comparison
   produces:
-  - A standardized, quantitative metric (e.g., target molecules per unit volume) for the target system
-    across diverse sources
-  - A validated sensitivity/specificity profile for detecting the target system in a non-invasive sample
-    type
+  - A standardized, quantitative metric (e.g., target molecules per unit volume) for
+    the target system across diverse sources
+  - A validated sensitivity/specificity profile for detecting the target system in
+    a non-invasive sample type
   conflicts_with:
-  - Physical or biological barriers that prevent the target from reaching the sampled compartment (e.g.,
-    blood-brain barrier)
+  - Physical or biological barriers that prevent the target from reaching the sampled
+    compartment (e.g., blood-brain barrier)
   - Conditions where the target's concentration falls below the assay's limit of detection
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous, multi-source detection problem is reduced to a unified interface by
-    identifying a high-specificity molecular signature, applying a standardized high-sensitivity quantification
-    protocol across all sources, and measuring a common metric (target molecules per unit volume) to enable
-    direct comparison.
+  abstract_form: 'A heterogeneous, multi-source detection problem is reduced to a
+    unified interface by identifying a high-specificity molecular signature, applying
+    a standardized high-sensitivity quantification protocol across all sources, and
+    measuring a common metric (target molecules per unit volume) to enable direct
+    comparison.
 
     '
-  before_state: 'A collection of distinct source systems, each with its own unique characteristics, measurement
-    protocols, and reporting formats, making direct comparison of a target signal across sources impossible.
+  before_state: 'A collection of distinct source systems, each with its own unique
+    characteristics, measurement protocols, and reporting formats, making direct comparison
+    of a target signal across sources impossible.
 
     '
-  obstacle: 'The structural obstruction is methodological heterogeneity: differences in sample preparation,
-    analysis techniques, and data reporting across studies prevent the aggregation and comparison of detection
-    rates for a low-abundance signal.
+  obstacle: 'The structural obstruction is methodological heterogeneity: differences
+    in sample preparation, analysis techniques, and data reporting across studies
+    prevent the aggregation and comparison of detection rates for a low-abundance
+    signal.
 
     '
-  transformation: 'The transformation involves three steps: (1) identifying a high-specificity molecular
-    signature for each source system, (2) applying a single, regimented, high-sensitivity quantification
-    protocol (e.g., digital PCR) to all samples, and (3) expressing the result as a standardized metric
-    (e.g., mutant templates per milliliter of plasma).
+  transformation: 'The transformation involves three steps: (1) identifying a high-specificity
+    molecular signature for each source system, (2) applying a single, regimented,
+    high-sensitivity quantification protocol (e.g., digital PCR) to all samples, and
+    (3) expressing the result as a standardized metric (e.g., mutant templates per
+    milliliter of plasma).
 
     '
-  invariant_exploited: 'The invariant exploited is the high specificity of the molecular signature (e.g.,
-    a somatic mutation), which is present in the target system but at negligible frequency in the background,
-    allowing its detection to be treated as a near-binary event independent of the source system''s other
-    properties.
+  invariant_exploited: 'The invariant exploited is the high specificity of the molecular
+    signature (e.g., a somatic mutation), which is present in the target system but
+    at negligible frequency in the background, allowing its detection to be treated
+    as a near-binary event independent of the source system''s other properties.
 
     '
-  cost_paid: 'The cost is the requirement for source-specific assay design (e.g., a unique PCR assay for
-    each patient''s mutation) and the need for a large, multi-source cohort to establish the standardized
-    metric and validate its performance.
+  cost_paid: 'The cost is the requirement for source-specific assay design (e.g.,
+    a unique PCR assay for each patient''s mutation) and the need for a large, multi-source
+    cohort to establish the standardized metric and validate its performance.
 
     '
   preconditions:
   - A high-specificity molecular signature must be identifiable in each source system.
-  - A high-sensitivity quantification method must be available and applicable to all sample types.
-  - The target signal must be present in the sampled compartment (e.g., plasma) at a concentration above
-    the assay's limit of detection.
+  - A high-sensitivity quantification method must be available and applicable to all
+    sample types.
+  - The target signal must be present in the sampled compartment (e.g., plasma) at
+    a concentration above the assay's limit of detection.
   failure_modes:
-  - Physical or biological barriers prevent the target signal from reaching the sampled compartment.
-  - The target signal's concentration is below the assay's limit of detection, leading to false negatives.
-  - The high-specificity signature is not unique to the target system, leading to false positives.
+  - Physical or biological barriers prevent the target signal from reaching the sampled
+    compartment.
+  - The target signal's concentration is below the assay's limit of detection, leading
+    to false negatives.
+  - The high-specificity signature is not unique to the target system, leading to
+    false positives.
 sources:
 - id: PMC-4017867
   title: Detection of Circulating Tumor DNA in Early- and Late-Stage Human Malignancies
@@ -183,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,133 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4f9af1eacb2b9deab68d1a337ffeb0d5b3d8f74b364c920e02fca14bfdbb65ca
-one_sentence_insight: Repurposing idle UPS batteries as energy-arbitrage devices and controlling them
-  via Lyapunov optimization yields an online algorithm that minimizes electricity cost without any statistical
-  knowledge, with an O(1/V) optimality gap.
-the_trick: The authors relax the hard battery-level constraints into a tractable auxiliary problem P2
-  by replacing them with a time-average balance condition (average recharge equals average discharge),
-  proving a stationary randomized policy solves P2. They then introduce a virtual Lyapunov "queue" variable
-  X(t)—a shifted version of the actual battery charge Y(t)—and minimize a drift-plus-penalty expression
-  at each slot to construct a dynamic online policy that provably respects all physical constraints while
-  approaching the relaxed optimum within O(1/V).
-counterfactual: Without the relaxation-and-queue trick, one would need full dynamic programming over the
-  joint state space of battery charge, auxiliary state, and workload, which suffers from the curse of
-  dimensionality and requires known statistics—both impractical for real data centers.
+one_sentence_insight: Repurposing idle UPS batteries as energy-arbitrage devices and
+  controlling them via Lyapunov optimization yields an online algorithm that minimizes
+  electricity cost without any statistical knowledge, with an O(1/V) optimality gap.
+the_trick: The authors relax the hard battery-level constraints into a tractable auxiliary
+  problem P2 by replacing them with a time-average balance condition (average recharge
+  equals average discharge), proving a stationary randomized policy solves P2. They
+  then introduce a virtual Lyapunov "queue" variable X(t)—a shifted version of the
+  actual battery charge Y(t)—and minimize a drift-plus-penalty expression at each
+  slot to construct a dynamic online policy that provably respects all physical constraints
+  while approaching the relaxed optimum within O(1/V).
+counterfactual: Without the relaxation-and-queue trick, one would need full dynamic
+  programming over the joint state space of battery charge, auxiliary state, and workload,
+  which suffers from the curse of dimensionality and requires known statistics—both
+  impractical for real data centers.
 enabling_conditions:
-- Battery capacity must satisfy Y_max - Y_min > R_max + D_max to ensure feasible control actions exist.
-- Workload W(t) and auxiliary state S(t) are assumed i.i.d. for the basic analysis; non-i.i.d. extensions
-  use delayed or T-slot drift techniques.
-- Cost function C(t) must satisfy a finite chi_min > C_min condition, excluding degenerate fixed-unit-cost
-  cases.
-- Battery charge/discharge losses and leakage are negligible relative to the control timescale.
+- Battery capacity must satisfy Y_max - Y_min > R_max + D_max to ensure feasible control
+  actions exist.
+- Workload W(t) and auxiliary state S(t) are assumed i.i.d. for the basic analysis;
+  non-i.i.d. extensions use delayed or T-slot drift techniques.
+- Cost function C(t) must satisfy a finite chi_min > C_min condition, excluding degenerate
+  fixed-unit-cost cases.
+- Battery charge/discharge losses and leakage are negligible relative to the control
+  timescale.
 problem_structure:
-  objects: A data-center power system with a UPS battery (charge level Y(t), capacity bounds Y_min and
-    Y_max, charge/discharge rates R(t) and D(t)), a time-varying workload W(t), an auxiliary pricing state
-    S(t) (e.g., time-of-day or provider identity), and a spot electricity price C(t) that is a non-decreasing
-    function of grid draw P(t).
-  unknown: An online control policy for per-slot decisions P(t) (grid draw), R(t) (recharge rate), and
-    D(t) (discharge rate) that minimizes time-average electricity cost including per-cycle battery wear
-    costs.
-  constraints: 'Hard physical constraints: battery level must stay within [Y_min, Y_max]; per-slot charge
-    rate R(t) in [0, R_max]; discharge rate D(t) in [0, D_max]; mutual exclusion R(t)>0 implies D(t)=0;
-    power balance W(t) = P(t) - R(t) + D(t) must hold every slot.'
-  objective: Minimize the time-average per-slot cost lim_{t→∞} (1/t) Σ E[P(τ)C(τ) + 1_R(τ)C_rc + 1_D(τ)C_dc],
-    subject to all physical constraints, achieving a gap of O(1/V) from the relaxed optimum.
-  regime: Steady-state online regime with per-slot decisions under potentially unknown and time-varying
-    workload and pricing statistics; optimality gap scales as O(1/V) where V is bounded by battery capacity.
-  invariants: Power balance W(t) = P(t) - R(t) + D(t) holds every slot; battery charge evolves as Y(t+1)
-    = Y(t) - D(t) + R(t); the virtual queue X(t) mirrors Y(t) dynamics and keeps the actual battery within
-    bounds; time-average recharge equals time-average discharge in the relaxed problem P2.
+  objects: A data-center power system with a UPS battery (charge level Y(t), capacity
+    bounds Y_min and Y_max, charge/discharge rates R(t) and D(t)), a time-varying
+    workload W(t), an auxiliary pricing state S(t) (e.g., time-of-day or provider
+    identity), and a spot electricity price C(t) that is a non-decreasing function
+    of grid draw P(t).
+  unknown: An online control policy for per-slot decisions P(t) (grid draw), R(t)
+    (recharge rate), and D(t) (discharge rate) that minimizes time-average electricity
+    cost including per-cycle battery wear costs.
+  constraints: 'Hard physical constraints: battery level must stay within [Y_min,
+    Y_max]; per-slot charge rate R(t) in [0, R_max]; discharge rate D(t) in [0, D_max];
+    mutual exclusion R(t)>0 implies D(t)=0; power balance W(t) = P(t) - R(t) + D(t)
+    must hold every slot.'
+  objective: Minimize the time-average per-slot cost lim_{t→∞} (1/t) Σ E[P(τ)C(τ)
+    + 1_R(τ)C_rc + 1_D(τ)C_dc], subject to all physical constraints, achieving a gap
+    of O(1/V) from the relaxed optimum.
+  regime: Steady-state online regime with per-slot decisions under potentially unknown
+    and time-varying workload and pricing statistics; optimality gap scales as O(1/V)
+    where V is bounded by battery capacity.
+  invariants: Power balance W(t) = P(t) - R(t) + D(t) holds every slot; battery charge
+    evolves as Y(t+1) = Y(t) - D(t) + R(t); the virtual queue X(t) mirrors Y(t) dynamics
+    and keeps the actual battery within bounds; time-average recharge equals time-average
+    discharge in the relaxed problem P2.
 failed_attempts:
-- approach: Markov Decision Theory / Dynamic Programming over joint state (Y(t), S(t), W(t))
+- approach: Markov Decision Theory / Dynamic Programming over joint state (Y(t), S(t),
+    W(t))
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: DP computes optimal control actions for all possible combinations of battery charge level
-    and system state, causing complexity to grow with system size (curse of dimensionality), making it
-    intractable for realistic data centers. It also requires full knowledge of workload and cost statistics
-    and demands significant re-computation whenever those statistics change.
+  why_it_failed: DP computes optimal control actions for all possible combinations
+    of battery charge level and system state, causing complexity to grow with system
+    size (curse of dimensionality), making it intractable for realistic data centers.
+    It also requires full knowledge of workload and cost statistics and demands significant
+    re-computation whenever those statistics change.
   span: s:007
 - approach: Peak-shaving via UPS units with worst-case competitive ratio analysis
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work on peak-shaving via UPS units offered only worst-case competitive ratio analyses
-    rather than average-case performance guarantees, leaving the time-average cost minimization problem
-    unsolved.
+  why_it_failed: Prior work on peak-shaving via UPS units offered only worst-case
+    competitive ratio analyses rather than average-case performance guarantees, leaving
+    the time-average cost minimization problem unsolved.
   span: s:010
 - approach: Demand-response via workload scheduling/shifting alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Other demand-response approaches relied solely on workload scheduling and shifting without
-    exploiting energy storage as a complementary control knob, missing the opportunity to arbitrage time-varying
-    electricity prices via battery charge/discharge.
+  why_it_failed: Other demand-response approaches relied solely on workload scheduling
+    and shifting without exploiting energy storage as a complementary control knob,
+    missing the opportunity to arbitrage time-varying electricity prices via battery
+    charge/discharge.
   span: s:005
 operator_interface:
   requires:
-  - A per-slot additive cost function decomposable into grid-draw cost plus per-action penalty terms
-  - A scalar or vector resource state with known upper and lower bounds and per-slot rate limits
-  - Per-slot observations of exogenous demand and price (or auxiliary state) available causally at decision
-    time
-  - Time-average feasibility condition (average supply equals average demand over the horizon)
+  - A per-slot additive cost function decomposable into grid-draw cost plus per-action
+    penalty terms
+  - A scalar or vector resource state with known upper and lower bounds and per-slot
+    rate limits
+  - Per-slot observations of exogenous demand and price (or auxiliary state) available
+    causally at decision time
+  - Time-average feasibility condition (average supply equals average demand over
+    the horizon)
   produces:
-  - An online per-slot control policy requiring no future or statistical knowledge of exogenous inputs
-  - A provable O(1/V) optimality gap relative to the relaxed-problem optimum, with V tunable up to resource
-    capacity
+  - An online per-slot control policy requiring no future or statistical knowledge
+    of exogenous inputs
+  - A provable O(1/V) optimality gap relative to the relaxed-problem optimum, with
+    V tunable up to resource capacity
   - Hard constraint satisfaction on the resource state via virtual-queue drift stabilization
   conflicts_with:
-  - When the resource capacity is too small relative to per-slot rate limits (Y_max - Y_min <= R_max +
-    D_max), the virtual queue cannot stabilize and constraints are violated
-  - When the cost function is constant (no price variation), the arbitrage opportunity vanishes and the
-    relaxation provides no benefit over trivial policies
+  - When the resource capacity is too small relative to per-slot rate limits (Y_max
+    - Y_min <= R_max + D_max), the virtual queue cannot stabilize and constraints
+    are violated
+  - When the cost function is constant (no price variation), the arbitrage opportunity
+    vanishes and the relaxation provides no benefit over trivial policies
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Relax hard state-bound constraints on a resource into a time-average balance condition,
-    solve the relaxed problem via a stationary policy, then re-stabilize the actual state within bounds
-    using a Lyapunov drift-plus-penalty virtual queue, achieving an O(1/V) optimality gap with zero statistical
-    knowledge of exogenous inputs.
+  abstract_form: 'Relax hard state-bound constraints on a resource into a time-average
+    balance condition, solve the relaxed problem via a stationary policy, then re-stabilize
+    the actual state within bounds using a Lyapunov drift-plus-penalty virtual queue,
+    achieving an O(1/V) optimality gap with zero statistical knowledge of exogenous
+    inputs.
 
     '
-  before_state: 'A constrained sequential decision problem over a resource with hard upper/lower bounds,
-    per-slot rate limits, and a time-average additive cost depending on unknown or time-varying exogenous
-    inputs; the joint state space (resource level × exogenous state) makes direct dynamic programming
-    intractable.
+  before_state: 'A constrained sequential decision problem over a resource with hard
+    upper/lower bounds, per-slot rate limits, and a time-average additive cost depending
+    on unknown or time-varying exogenous inputs; the joint state space (resource level
+    × exogenous state) makes direct dynamic programming intractable.
 
     '
-  obstacle: 'Hard state-bound constraints couple the resource level to every decision, preventing decomposition
-    into per-slot subproblems; solving the coupled problem via dynamic programming requires full statistical
-    knowledge and suffers from curse of dimensionality in the joint state space.
+  obstacle: 'Hard state-bound constraints couple the resource level to every decision,
+    preventing decomposition into per-slot subproblems; solving the coupled problem
+    via dynamic programming requires full statistical knowledge and suffers from curse
+    of dimensionality in the joint state space.
 
     '
-  transformation: '(1) Relax hard state-bound constraints to a time-average balance constraint (average
-    inflow equals average outflow), yielding a relaxed problem whose optimal policy is stationary and
-    independent of the resource level. (2) Introduce a virtual queue representing a shifted version of
-    the actual resource state. (3) At each slot, minimize a drift-plus-penalty expression that trades
-    off virtual-queue backlog against instantaneous cost, producing a greedy online policy parameterized
-    by a tunable weight V.
+  transformation: '(1) Relax hard state-bound constraints to a time-average balance
+    constraint (average inflow equals average outflow), yielding a relaxed problem
+    whose optimal policy is stationary and independent of the resource level. (2)
+    Introduce a virtual queue representing a shifted version of the actual resource
+    state. (3) At each slot, minimize a drift-plus-penalty expression that trades
+    off virtual-queue backlog against instantaneous cost, producing a greedy online
+    policy parameterized by a tunable weight V.
 
     '
-  invariant_exploited: 'The time-average balance constraint is a necessary condition for feasibility of
-    the original hard-bound problem; the Lyapunov drift function (quadratic in the virtual queue) provides
-    a potential-function argument that bounds the virtual queue, which in turn bounds the actual resource
-    state within its hard limits.
+  invariant_exploited: 'The time-average balance constraint is a necessary condition
+    for feasibility of the original hard-bound problem; the Lyapunov drift function
+    (quadratic in the virtual queue) provides a potential-function argument that bounds
+    the virtual queue, which in turn bounds the actual resource state within its hard
+    limits.
 
     '
-  cost_paid: 'An O(1/V) optimality gap relative to the relaxed-problem lower bound, where V is bounded
-    above by the resource capacity; larger V tightens the gap but increases virtual-queue variability,
-    requiring larger effective buffer to avoid constraint violation in finite time.
+  cost_paid: 'An O(1/V) optimality gap relative to the relaxed-problem lower bound,
+    where V is bounded above by the resource capacity; larger V tightens the gap but
+    increases virtual-queue variability, requiring larger effective buffer to avoid
+    constraint violation in finite time.
 
     '
   preconditions:
-  - Per-slot cost is additive and decomposable into a grid-draw term plus per-action penalty terms
+  - Per-slot cost is additive and decomposable into a grid-draw term plus per-action
+    penalty terms
   - Resource dynamics are linear in the control actions (inflow minus outflow)
   - Exogenous inputs (demand, price) are observable causally at each decision slot
   - Resource capacity exceeds the sum of maximum per-slot rates (feasibility margin)
   failure_modes:
-  - When resource capacity is insufficient relative to rate limits, the virtual queue cannot be stabilized
-    and hard constraints are violated
-  - When exogenous inputs are adversarially non-stationary with long-range correlations, the O(1/V) bound
-    degrades and may require delayed or T-slot drift variants
-  - When the cost function is degenerate (constant unit cost), the relaxed problem offers no arbitrage
-    benefit and the operator reduces to trivial pass-through
+  - When resource capacity is insufficient relative to rate limits, the virtual queue
+    cannot be stabilized and hard constraints are violated
+  - When exogenous inputs are adversarially non-stationary with long-range correlations,
+    the O(1/V) bound degrades and may require delayed or T-slot drift variants
+  - When the cost function is degenerate (constant unit cost), the relaxed problem
+    offers no arbitrage benefit and the operator reduces to trivial pass-through
 sources:
 - id: ARXIV-1103.3099
   title: Optimal Power Cost Management Using Stored Energy in Data Centers
@@ -186,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

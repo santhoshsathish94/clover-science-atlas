@@ -12,119 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fbe7f7d3abf5acb1cefba76b556d48ee27a3f182d311432e5733bdd15f2b4ca0
-one_sentence_insight: Coupling the optimization variable with an adaptive second-order dynamic variable
-  and a sine-kernel error structure forces convergence within a fixed time bound independent of initial
-  conditions.
-the_trick: The authors introduce an auxiliary dynamic variable θ governed by a damped-oscillator differential
-  equation and couple it to the gradient update via a norm-dependent power α in the denominator. This
-  coupling transforms the error dynamics into a second-order system whose inverse Laplace transform contains
-  sine and cosine terms; the zero-crossing of the sine function occurs within a half-cycle π/ω determined
-  solely by system parameters (λ, ρ, μ, L), not by the initial error magnitude.
-counterfactual: Without the auxiliary variable θ and the sine-based coupling, the convergence time remains
-  proportional to the initial error ‖x(0) − x*‖, making worst-case performance unbounded and unsuitable
-  for real-time control applications requiring deterministic deadlines.
+one_sentence_insight: Coupling the optimization variable with an adaptive second-order
+  dynamic variable and a sine-kernel error structure forces convergence within a fixed
+  time bound independent of initial conditions.
+the_trick: The authors introduce an auxiliary dynamic variable θ governed by a damped-oscillator
+  differential equation and couple it to the gradient update via a norm-dependent
+  power α in the denominator. This coupling transforms the error dynamics into a second-order
+  system whose inverse Laplace transform contains sine and cosine terms; the zero-crossing
+  of the sine function occurs within a half-cycle π/ω determined solely by system
+  parameters (λ, ρ, μ, L), not by the initial error magnitude.
+counterfactual: Without the auxiliary variable θ and the sine-based coupling, the
+  convergence time remains proportional to the initial error ‖x(0) − x*‖, making worst-case
+  performance unbounded and unsuitable for real-time control applications requiring
+  deterministic deadlines.
 enabling_conditions:
-- The objective function must be μ-strongly convex and have L-Lipschitz continuous gradients.
-- The damping parameter λ must satisfy λ² < 8ρμ²/(αL) to ensure a real positive oscillation frequency
-  ω.
-- A small ε-regularization must be added to the gradient norm denominator to avoid singularity at the
-  optimum.
+- The objective function must be μ-strongly convex and have L-Lipschitz continuous
+  gradients.
+- The damping parameter λ must satisfy λ² < 8ρμ²/(αL) to ensure a real positive oscillation
+  frequency ω.
+- A small ε-regularization must be added to the gradient norm denominator to avoid
+  singularity at the optimum.
 problem_structure:
-  objects: 'A continuously differentiable objective function f: ℝⁿ → ℝ, its gradient ∇f(x), a dynamic
-    scaling variable θ(t), and the optimization trajectory x(t) in continuous time.'
-  unknown: The convergence time upper bound T for the trajectory x(t) to reach the global minimizer x*,
-    and the coupled ODE system (dx/dt, dθ/dt) that achieves it.
-  constraints: The function must be μ-strongly convex with L-Lipschitz gradients; the dynamic variable
-    θ must remain non-negative; the frequency ω must be real and positive (λ² < 8ρμ²/(αL)).
-  objective: Prove that the Lyapunov function V = ‖x − x*‖² reaches zero within a fixed time T ≤ π/ω,
-    where ω depends only on system parameters, not on V(0).
-  regime: Continuous-time deterministic optimization over finite-dimensional Euclidean space, targeting
-    real-time engineering applications with hard convergence deadlines.
-  invariants: The oscillation frequency ω = √(2ρμ²/(αL) − λ²/4) is invariant to initial conditions; the
-    half-cycle period π/ω provides a universal upper bound on convergence time.
+  objects: 'A continuously differentiable objective function f: ℝⁿ → ℝ, its gradient
+    ∇f(x), a dynamic scaling variable θ(t), and the optimization trajectory x(t) in
+    continuous time.'
+  unknown: The convergence time upper bound T for the trajectory x(t) to reach the
+    global minimizer x*, and the coupled ODE system (dx/dt, dθ/dt) that achieves it.
+  constraints: The function must be μ-strongly convex with L-Lipschitz gradients;
+    the dynamic variable θ must remain non-negative; the frequency ω must be real
+    and positive (λ² < 8ρμ²/(αL)).
+  objective: Prove that the Lyapunov function V = ‖x − x*‖² reaches zero within a
+    fixed time T ≤ π/ω, where ω depends only on system parameters, not on V(0).
+  regime: Continuous-time deterministic optimization over finite-dimensional Euclidean
+    space, targeting real-time engineering applications with hard convergence deadlines.
+  invariants: The oscillation frequency ω = √(2ρμ²/(αL) − λ²/4) is invariant to initial
+    conditions; the half-cycle period π/ω provides a universal upper bound on convergence
+    time.
 failed_attempts:
 - approach: Standard sliding mode control with sign-function gradient
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The convergence time upper bound scaled proportionally with the initial error ‖x(0) −
-    x*‖², meaning poor initialization could produce arbitrarily long convergence times, violating the
-    fixed-time requirement for real-time control.
+  why_it_failed: The convergence time upper bound scaled proportionally with the initial
+    error ‖x(0) − x*‖², meaning poor initialization could produce arbitrarily long
+    convergence times, violating the fixed-time requirement for real-time control.
   span: s:021
 - approach: Fractional-order finite-time gradient methods
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While these methods eliminated asymptotic convergence, the derived upper bound L/(ρμ^{2−α}α)
-    · ‖x(0) − x*‖^α still depended on the initial error magnitude, failing to decouple convergence time
-    from the starting point.
+  why_it_failed: While these methods eliminated asymptotic convergence, the derived
+    upper bound L/(ρμ^{2−α}α) · ‖x(0) − x*‖^α still depended on the initial error
+    magnitude, failing to decouple convergence time from the starting point.
   span: s:026
 - approach: Standard second-order methods (Newton's method, quasi-Newton)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Newton's method requires explicit Hessian computation which is often intractable, and
-    quasi-Newton variants lack the structural modifications needed to guarantee any fixed-time convergence
-    property without additional coupling dynamics.
+  why_it_failed: Newton's method requires explicit Hessian computation which is often
+    intractable, and quasi-Newton variants lack the structural modifications needed
+    to guarantee any fixed-time convergence property without additional coupling dynamics.
   span: s:004
 operator_interface:
   requires:
-  - A scalar or vector-valued objective function with mu-strong convexity and L-Lipschitz continuous gradient
-  - Ability to evaluate the gradient norm in real time to drive the adaptive gain dynamics
-  - System parameters satisfying the damping-frequency feasibility condition (lambda^2 < 8*rho*mu^2 /
-    (alpha*L))
+  - A scalar or vector-valued objective function with mu-strong convexity and L-Lipschitz
+    continuous gradient
+  - Ability to evaluate the gradient norm in real time to drive the adaptive gain
+    dynamics
+  - System parameters satisfying the damping-frequency feasibility condition (lambda^2
+    < 8*rho*mu^2 / (alpha*L))
   produces:
-  - Convergence to the global minimizer within a fixed time upper bound T <= pi/omega, independent of
-    initial conditions
-  - A coupled ODE state (x, theta) where theta acts as an adaptive step-size envelope decaying after convergence
+  - Convergence to the global minimizer within a fixed time upper bound T <= pi/omega,
+    independent of initial conditions
+  - A coupled ODE state (x, theta) where theta acts as an adaptive step-size envelope
+    decaying after convergence
   conflicts_with:
-  - Non-strongly-convex objectives where the mu > 0 lower bound on the Lyapunov derivative is unavailable
-  - Discontinuous or non-Lipschitz gradients where the normalized gradient direction is undefined or singular
+  - Non-strongly-convex objectives where the mu > 0 lower bound on the Lyapunov derivative
+    is unavailable
+  - Discontinuous or non-Lipschitz gradients where the normalized gradient direction
+    is undefined or singular
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A coupled second-order dynamical system replaces a static gradient step with an adaptive
-    gain variable governed by a damped oscillator equation, forcing the error Lyapunov function to zero
-    within a fixed time window determined solely by system parameters rather than initial conditions.
+  abstract_form: 'A coupled second-order dynamical system replaces a static gradient
+    step with an adaptive gain variable governed by a damped oscillator equation,
+    forcing the error Lyapunov function to zero within a fixed time window determined
+    solely by system parameters rather than initial conditions.
 
     '
-  before_state: 'A continuous-time gradient flow whose convergence rate is asymptotic (exponential decay)
-    or finite-time but with an upper bound proportional to the initial error magnitude.
+  before_state: 'A continuous-time gradient flow whose convergence rate is asymptotic
+    (exponential decay) or finite-time but with an upper bound proportional to the
+    initial error magnitude.
 
     '
-  obstacle: 'The convergence time of existing finite-time gradient methods scales linearly or polynomially
-    with the initial distance to the optimum, providing no uniform worst-case bound; in real-time applications
-    where the initial state may be arbitrarily far from the solution, this dependency renders the convergence
+  obstacle: 'The convergence time of existing finite-time gradient methods scales
+    linearly or polynomially with the initial distance to the optimum, providing no
+    uniform worst-case bound; in real-time applications where the initial state may
+    be arbitrarily far from the solution, this dependency renders the convergence
     guarantee useless.
 
     '
-  transformation: 'Introduce an auxiliary dynamic variable theta evolving as a leaky integrator of the
-    gradient norm raised to a power alpha, coupled multiplicatively with the normalized gradient to drive
-    the primal variable. The resulting second-order error dynamics, analyzed via Laplace transform, exhibit
-    a damped sinusoidal structure whose zero-crossing occurs within a half-period pi/omega, where omega
-    is a function of the damping coefficient, gradient-norm power, strong-convexity modulus, and gradient-Lipschitz
-    constant—entirely independent of the initial error.
+  transformation: 'Introduce an auxiliary dynamic variable theta evolving as a leaky
+    integrator of the gradient norm raised to a power alpha, coupled multiplicatively
+    with the normalized gradient to drive the primal variable. The resulting second-order
+    error dynamics, analyzed via Laplace transform, exhibit a damped sinusoidal structure
+    whose zero-crossing occurs within a half-period pi/omega, where omega is a function
+    of the damping coefficient, gradient-norm power, strong-convexity modulus, and
+    gradient-Lipschitz constant—entirely independent of the initial error.
 
     '
-  invariant_exploited: 'The sine-function half-cycle property: any sinusoid of frequency omega reaches
-    zero within time pi/omega regardless of its initial amplitude, thereby decoupling convergence time
-    from the initial condition.
+  invariant_exploited: 'The sine-function half-cycle property: any sinusoid of frequency
+    omega reaches zero within time pi/omega regardless of its initial amplitude, thereby
+    decoupling convergence time from the initial condition.
 
     '
-  cost_paid: 'Requires knowledge (or estimation) of the strong-convexity parameter mu and gradient-Lipschitz
-    constant L to set the feasibility condition on lambda, rho, alpha; introduces a singularity at zero
-    gradient requiring epsilon-regularization; adds one auxiliary ODE state dimension.
+  cost_paid: 'Requires knowledge (or estimation) of the strong-convexity parameter
+    mu and gradient-Lipschitz constant L to set the feasibility condition on lambda,
+    rho, alpha; introduces a singularity at zero gradient requiring epsilon-regularization;
+    adds one auxiliary ODE state dimension.
 
     '
   preconditions:
   - The objective function is mu-strongly convex with mu > 0
   - The gradient is L-Lipschitz continuous
-  - System parameters satisfy lambda^2 < 8*rho*mu^2 / (alpha*L) to ensure a real positive oscillation
-    frequency
-  - The gradient norm is bounded away from zero or epsilon-regularized to avoid division singularity
+  - System parameters satisfy lambda^2 < 8*rho*mu^2 / (alpha*L) to ensure a real positive
+    oscillation frequency
+  - The gradient norm is bounded away from zero or epsilon-regularized to avoid division
+    singularity
   failure_modes:
-  - If the strong-convexity condition is violated (mu = 0), the Lyapunov derivative lower bound collapses
-    and the oscillator frequency becomes imaginary, destroying the fixed-time guarantee
-  - If the damping-frequency feasibility condition is violated, the characteristic equation yields non-oscillatory
-    (overdamped) dynamics and the sine zero-crossing argument no longer applies
-  - Near the optimum where the gradient vanishes, the normalized gradient becomes numerically singular,
-    causing chattering or drift unless regularized
+  - If the strong-convexity condition is violated (mu = 0), the Lyapunov derivative
+    lower bound collapses and the oscillator frequency becomes imaginary, destroying
+    the fixed-time guarantee
+  - If the damping-frequency feasibility condition is violated, the characteristic
+    equation yields non-oscillatory (overdamped) dynamics and the sine zero-crossing
+    argument no longer applies
+  - Near the optimum where the gradient vanishes, the normalized gradient becomes
+    numerically singular, causing chattering or drift unless regularized
 sources:
 - id: ARXIV-2109.15064
   title: Finite-time and Fixed-time Convergence in Continuous-time Optimization
@@ -170,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,137 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: a9c1b93a92dc6e68fbd993583c1fb78efdb2e923e07976d1254078fbf2875358
-one_sentence_insight: Switching Pfam's seed-alignment foundation from full UniProtKB to the much smaller
-  reference-proteome set stabilized curation and cut release time from 11 months to 4.
-the_trick: 'Migrate each Pfam-A seed alignment to reference-proteome sequences using two complementary
-  methods: HMM re-search with 80% non-redundancy filtering for roughly 70% of entries, and exact or >95%
-  identity sequence replacement for the remainder. Simultaneously relax the overlap-resolution rule to
-  ignore overlaps under 20 residues affecting fewer than 1% of the lower bit-scoring entry''s members,
-  eliminating a major manual curation bottleneck.'
-counterfactual: Without the reference-proteome migration, UniProtKB's removal of 46.9 million bacterial
-  sequences would have forced manual verification of over 90% of Pfam seed alignments, making frequent
-  releases impossible. The overlap-resolution step alone would still consume one to two months of biocuration
-  per release.
+one_sentence_insight: Switching Pfam's seed-alignment foundation from full UniProtKB
+  to the much smaller reference-proteome set stabilized curation and cut release time
+  from 11 months to 4.
+the_trick: 'Migrate each Pfam-A seed alignment to reference-proteome sequences using
+  two complementary methods: HMM re-search with 80% non-redundancy filtering for roughly
+  70% of entries, and exact or >95% identity sequence replacement for the remainder.
+  Simultaneously relax the overlap-resolution rule to ignore overlaps under 20 residues
+  affecting fewer than 1% of the lower bit-scoring entry''s members, eliminating a
+  major manual curation bottleneck.'
+counterfactual: Without the reference-proteome migration, UniProtKB's removal of 46.9
+  million bacterial sequences would have forced manual verification of over 90% of
+  Pfam seed alignments, making frequent releases impossible. The overlap-resolution
+  step alone would still consume one to two months of biocuration per release.
 enabling_conditions:
-- UniProtKB reference proteome set exists as a curated, taxonomically representative subset (~12 million
-  sequences, one-fourth of full UniProtKB)
-- 96% of Pfam entries have at least one match in reference proteomes, making migration feasible for the
-  vast majority
-- HMMER software enables automated re-searching of profile HMMs against the new sequence set with sensitivity
-  comparison
-- UniRef50 clustering provides a framework for co-membership-based proteome grouping and representative
-  selection
+- UniProtKB reference proteome set exists as a curated, taxonomically representative
+  subset (~12 million sequences, one-fourth of full UniProtKB)
+- 96% of Pfam entries have at least one match in reference proteomes, making migration
+  feasible for the vast majority
+- HMMER software enables automated re-searching of profile HMMs against the new sequence
+  set with sensitivity comparison
+- UniRef50 clustering provides a framework for co-membership-based proteome grouping
+  and representative selection
 problem_structure:
-  objects: Profile hidden Markov models (HMMs) built from curated seed alignments of protein families;
-    a large sequence database (pfamseq derived from UniProtKB); gathering thresholds per entry; overlap
-    regions between entries on shared sequences.
-  unknown: A stable, sustainable mapping from each protein family entry to a set of seed alignment sequences
-    drawn from a manageable underlying sequence database, plus a tractable overlap-resolution policy between
-    entries.
-  constraints: Every seed alignment sequence must exist in the underlying sequence database (pfamseq).
-    Seed alignments must maintain sensitivity (ability to detect true family members). Overlaps between
-    entries on the same sequence must be resolved to assign domain boundaries. The system must scale with
-    database growth without linear curation cost.
-  objective: Minimize manual curation effort per release while maintaining family detection sensitivity
-    and domain boundary accuracy, reducing total production time to a sustainable cycle.
-  regime: Exponential growth regime of sequence databases (UniProtKB at ~50 million sequences) against
-    roughly linear growth of curated families (~16,000 entries), with a discrete discontinuity event (removal
-    of 46.9 million bacterial sequences).
-  invariants: Each Pfam-A entry must retain a seed alignment composed of sequences present in pfamseq.
-    Profile HMM sensitivity for detecting true family members must not degrade below acceptable thresholds.
-    Taxonomic representativeness of the underlying sequence set must be preserved.
+  objects: Profile hidden Markov models (HMMs) built from curated seed alignments
+    of protein families; a large sequence database (pfamseq derived from UniProtKB);
+    gathering thresholds per entry; overlap regions between entries on shared sequences.
+  unknown: A stable, sustainable mapping from each protein family entry to a set of
+    seed alignment sequences drawn from a manageable underlying sequence database,
+    plus a tractable overlap-resolution policy between entries.
+  constraints: Every seed alignment sequence must exist in the underlying sequence
+    database (pfamseq). Seed alignments must maintain sensitivity (ability to detect
+    true family members). Overlaps between entries on the same sequence must be resolved
+    to assign domain boundaries. The system must scale with database growth without
+    linear curation cost.
+  objective: Minimize manual curation effort per release while maintaining family
+    detection sensitivity and domain boundary accuracy, reducing total production
+    time to a sustainable cycle.
+  regime: Exponential growth regime of sequence databases (UniProtKB at ~50 million
+    sequences) against roughly linear growth of curated families (~16,000 entries),
+    with a discrete discontinuity event (removal of 46.9 million bacterial sequences).
+  invariants: Each Pfam-A entry must retain a seed alignment composed of sequences
+    present in pfamseq. Profile HMM sensitivity for detecting true family members
+    must not degrade below acceptable thresholds. Taxonomic representativeness of
+    the underlying sequence set must be preserved.
 failed_attempts:
-- approach: Maintaining seed alignments against the full UniProtKB sequence set, requiring manual verification
-    whenever any constituent sequence was updated or made obsolete.
+- approach: Maintaining seed alignments against the full UniProtKB sequence set, requiring
+    manual verification whenever any constituent sequence was updated or made obsolete.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: As UniProtKB grew exponentially while Pfam grew linearly, the number of seed sequences
-    requiring manual verification grew superlinearly; the 2015 removal of 46.9 million bacterial sequences
-    would have invalidated over 90% of seed alignments simultaneously, making maintenance unmanageable.
+  why_it_failed: As UniProtKB grew exponentially while Pfam grew linearly, the number
+    of seed sequences requiring manual verification grew superlinearly; the 2015 removal
+    of 46.9 million bacterial sequences would have invalidated over 90% of seed alignments
+    simultaneously, making maintenance unmanageable.
   span: s:008
-- approach: Manual biocuration of all overlapping domain regions between Pfam entries, where a curator
-    inspected each overlap and decided whether to raise gathering thresholds, change entry boundaries,
-    or merge entries into a clan.
+- approach: Manual biocuration of all overlapping domain regions between Pfam entries,
+    where a curator inspected each overlap and decided whether to raise gathering
+    thresholds, change entry boundaries, or merge entries into a clan.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Overlap resolution consumed one to two months of manual biocuration per release because
-    the number of pairwise overlaps between entries grew with the number of entries and sequences, and
-    every overlap required individual human judgment.
+  why_it_failed: Overlap resolution consumed one to two months of manual biocuration
+    per release because the number of pairwise overlaps between entries grew with
+    the number of entries and sequences, and every overlap required individual human
+    judgment.
   span: s:021
-- approach: Maintaining Pfam-B as an automatically generated supplement via all-against-all BLAST clustering
-    of UniRef40 sequences.
+- approach: Maintaining Pfam-B as an automatically generated supplement via all-against-all
+    BLAST clustering of UniRef40 sequences.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Pfam-B required over a week of computation per release and its top 10,000 families turned
-    out to be mostly glycine-rich regions, low-complexity regions, or terminal extensions of existing
-    Pfam-A entries, yielding no genuinely new domains and providing no value proportional to its cost.
+  why_it_failed: Pfam-B required over a week of computation per release and its top
+    10,000 families turned out to be mostly glycine-rich regions, low-complexity regions,
+    or terminal extensions of existing Pfam-A entries, yielding no genuinely new domains
+    and providing no value proportional to its cost.
   span: s:023
 operator_interface:
   requires:
-  - A curated anchor set (seed alignments) whose validity depends on membership in an upstream data source
-  - An upstream data source undergoing exponential growth or large-scale redundancy removal
-  - A stable, taxonomically representative subset of the upstream source (reference set) with verified
-    coverage of the anchor set
+  - A curated anchor set (seed alignments) whose validity depends on membership in
+    an upstream data source
+  - An upstream data source undergoing exponential growth or large-scale redundancy
+    removal
+  - A stable, taxonomically representative subset of the upstream source (reference
+    set) with verified coverage of the anchor set
   - A sensitivity metric to validate that migrated anchors preserve detection capability
   produces:
-  - A stable anchor set decoupled from upstream growth, anchored to a curated reference subset
-  - Quantified coverage trade-off (reduced redundancy coverage vs. full source) with explicit boundary
-    cases
-  - Reduced production cycle time proportional to the fraction of anchors successfully migrated
+  - A stable anchor set decoupled from upstream growth, anchored to a curated reference
+    subset
+  - Quantified coverage trade-off (reduced redundancy coverage vs. full source) with
+    explicit boundary cases
+  - Reduced production cycle time proportional to the fraction of anchors successfully
+    migrated
   conflicts_with:
-  - When the upstream source has no stable reference subset (no curated representative tier exists)
-  - When >50% of anchor entries lack any match in the reference subset, making migration infeasible
-  - When the anchor set's scientific validity requires exhaustive coverage of the full upstream source
-    rather than a representative subset
+  - When the upstream source has no stable reference subset (no curated representative
+    tier exists)
+  - When >50% of anchor entries lack any match in the reference subset, making migration
+    infeasible
+  - When the anchor set's scientific validity requires exhaustive coverage of the
+    full upstream source rather than a representative subset
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a maintenance-crisis caused by exponential growth of an upstream data source
-    to a stable, manageable reference subset by migrating curated anchor sets onto that subset via a dual-method
-    reconstruction (bulk automated re-search with sensitivity verification, plus targeted manual replacement
-    for degraded cases), while relaxing downstream resolution rules to tolerate the reduced coverage.
+  abstract_form: 'Reduce a maintenance-crisis caused by exponential growth of an upstream
+    data source to a stable, manageable reference subset by migrating curated anchor
+    sets onto that subset via a dual-method reconstruction (bulk automated re-search
+    with sensitivity verification, plus targeted manual replacement for degraded cases),
+    while relaxing downstream resolution rules to tolerate the reduced coverage.
 
     '
-  before_state: 'A curated anchor set (e.g., seed alignments) is defined over and validated against a
-    full upstream data source that grows exponentially and undergoes large-scale redundancy removal, creating
-    a situation where >90% of anchors would require manual re-verification.
+  before_state: 'A curated anchor set (e.g., seed alignments) is defined over and
+    validated against a full upstream data source that grows exponentially and undergoes
+    large-scale redundancy removal, creating a situation where >90% of anchors would
+    require manual re-verification.
 
     '
-  obstacle: 'The anchor set''s validity is coupled to the full upstream source; exponential growth and
-    bulk deletion of upstream entries invalidate the vast majority of anchors simultaneously, making routine
-    maintenance combinatorially infeasible.
+  obstacle: 'The anchor set''s validity is coupled to the full upstream source; exponential
+    growth and bulk deletion of upstream entries invalidate the vast majority of anchors
+    simultaneously, making routine maintenance combinatorially infeasible.
 
     '
-  transformation: '(1) Identify a stable, taxonomically representative reference subset of the upstream
-    source with verified coverage of the anchor set. (2) Migrate anchors via Method A (automated re-search
-    against the reference subset with sensitivity verification) for the majority, and Method B (identity-based
-    sequence replacement with manual verification) for the remainder. (3) Relax downstream overlap-resolution
-    thresholds to absorb the coverage gap from redundancy removal. (4) Discontinue redundant auxiliary
-    layers that the relaxed primary layer now subsumes.
+  transformation: '(1) Identify a stable, taxonomically representative reference subset
+    of the upstream source with verified coverage of the anchor set. (2) Migrate anchors
+    via Method A (automated re-search against the reference subset with sensitivity
+    verification) for the majority, and Method B (identity-based sequence replacement
+    with manual verification) for the remainder. (3) Relax downstream overlap-resolution
+    thresholds to absorb the coverage gap from redundancy removal. (4) Discontinue
+    redundant auxiliary layers that the relaxed primary layer now subsumes.
 
     '
-  invariant_exploited: 'The reference subset preserves taxonomic representativeness and experimental validation
-    quality of the full source; therefore, anchors rebuilt on the subset retain equivalent detection sensitivity
-    for the vast majority of entries, even though raw coverage drops by ~5% due to redundancy removal.
+  invariant_exploited: 'The reference subset preserves taxonomic representativeness
+    and experimental validation quality of the full source; therefore, anchors rebuilt
+    on the subset retain equivalent detection sensitivity for the vast majority of
+    entries, even though raw coverage drops by ~5% due to redundancy removal.
 
     '
-  cost_paid: 'Approximately 5% reduction in sequence and residue coverage (from 76.1%/54.8% to 73.5%/47.0%);
-    2,510 entries retain mixed seeds and 563 remain on the full source requiring ongoing manual curation;
-    260 entries (1.6%) with no reference-subset matches are typically taxon-restricted families that cannot
-    be migrated.
+  cost_paid: 'Approximately 5% reduction in sequence and residue coverage (from 76.1%/54.8%
+    to 73.5%/47.0%); 2,510 entries retain mixed seeds and 563 remain on the full source
+    requiring ongoing manual curation; 260 entries (1.6%) with no reference-subset
+    matches are typically taxon-restricted families that cannot be migrated.
 
     '
   preconditions:
-  - A stable, curated reference subset exists within the upstream source (e.g., taxonomically representative,
-    experimentally validated entries)
+  - A stable, curated reference subset exists within the upstream source (e.g., taxonomically
+    representative, experimentally validated entries)
   - At least ~96% of anchor entries have at least one match in the reference subset
-  - A quantitative sensitivity metric exists to validate that migrated anchors preserve detection capability
+  - A quantitative sensitivity metric exists to validate that migrated anchors preserve
+    detection capability
   - Downstream resolution rules can be relaxed with acceptable precision loss
   failure_modes:
-  - Taxon-restricted families with no representation in the reference subset cannot be migrated (1.6%
-    failure rate)
-  - Relaxing overlap-resolution thresholds may artificially trim domain boundaries at termini
-  - If the reference subset itself undergoes significant change, the migration must be repeated
-  - Mixed-seed entries (15.4%) remain coupled to the full source and require ongoing manual curation
+  - Taxon-restricted families with no representation in the reference subset cannot
+    be migrated (1.6% failure rate)
+  - Relaxing overlap-resolution thresholds may artificially trim domain boundaries
+    at termini
+  - If the reference subset itself undergoes significant change, the migration must
+    be repeated
+  - Mixed-seed entries (15.4%) remain coupled to the full source and require ongoing
+    manual curation
 sources:
 - id: PMC-4702930
   title: 'The Pfam protein families database: towards a more sustainable future'
@@ -191,6 +213,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

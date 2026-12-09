@@ -12,135 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1c85c50c3f32b4496c039b837375a988df5f765e9e8b0d5c0a3a599200b153a3
-one_sentence_insight: A single orientation-dependent interaction parameter ν² = γ_r/γ controls whether
-  circular DNA condenses into toroids or racquets, yielding a complete analytical phase diagram.
-the_trick: Introduce a dimensionless orientation parameter ν that scales the antiparallel self-attraction
-  energy relative to the parallel case, breaking the symmetry that previously made racquets structurally
-  inferior by construction. Then derive closed-form energy expressions for both toroid and racquet families
-  using elliptic-integral head bending and triangular-lattice coordination numbers, and compare them analytically
-  via critical-length equations to obtain exact hyperbolic phase boundaries without simulation.
-counterfactual: Without the orientation parameter ν (i.e., setting ν = 1), racquets always lose to toroids
-  regardless of polymer length, because the toroid-racquet boundary remains strictly below the bisector
-  for all physically relevant torsional stiffness values. The entire question of whether sequence-dependent
-  antiparallel attraction can stabilise racquets becomes unanswerable.
+one_sentence_insight: A single orientation-dependent interaction parameter ν² = γ_r/γ
+  controls whether circular DNA condenses into toroids or racquets, yielding a complete
+  analytical phase diagram.
+the_trick: Introduce a dimensionless orientation parameter ν that scales the antiparallel
+  self-attraction energy relative to the parallel case, breaking the symmetry that
+  previously made racquets structurally inferior by construction. Then derive closed-form
+  energy expressions for both toroid and racquet families using elliptic-integral
+  head bending and triangular-lattice coordination numbers, and compare them analytically
+  via critical-length equations to obtain exact hyperbolic phase boundaries without
+  simulation.
+counterfactual: Without the orientation parameter ν (i.e., setting ν = 1), racquets
+  always lose to toroids regardless of polymer length, because the toroid-racquet
+  boundary remains strictly below the bisector for all physically relevant torsional
+  stiffness values. The entire question of whether sequence-dependent antiparallel
+  attraction can stabilise racquets becomes unanswerable.
 enabling_conditions:
-- Circular closure topology that makes toroids acquire nonzero writhe and torsional energy cost while
-  racquets require extra end-loop bending
-- Orientation-dependent interaction coefficient γ_r distinct from parallel coefficient γ, allowing antiparallel
-  contacts to be energetically favoured
-- Zero-thickness filament approximation enabling exact triangular-lattice coordination number counting
-- Non-dimensionalisation via condensation length and energy reducing the problem to two parameters λ and
-  c
+- Circular closure topology that makes toroids acquire nonzero writhe and torsional
+  energy cost while racquets require extra end-loop bending
+- Orientation-dependent interaction coefficient γ_r distinct from parallel coefficient
+  γ, allowing antiparallel contacts to be energetically favoured
+- Zero-thickness filament approximation enabling exact triangular-lattice coordination
+  number counting
+- Non-dimensionalisation via condensation length and energy reducing the problem to
+  two parameters λ and c
 problem_structure:
-  objects: Semi-flexible circular polymer (closed dsDNA) in poor solvent, characterised by contour length
-    L, bending stiffness B, torsional stiffness C, and two competing condensate morphologies (toroid and
-    racquet) built from packed strands on a triangular lattice cross-section.
-  unknown: The complete ground-state phase diagram in the (μ, λ) plane, mapping which condensate morphology
-    (N-covered toroid or M-fold racquet) minimises total energy for each combination of polymer length
-    and interaction parameters.
-  constraints: Circular closure enforces writhe conservation (linking number Lk = Tw + Wr fixed), zero
-    polymer thickness, no stretching energy, and zero temperature. The coordination number α_N = ⌈√(12N−3)⌉
-    is fixed by triangular lattice geometry.
-  objective: Minimise total dimensionless conformational energy (bending + torsion + interaction) over
-    all admissible toroid and racquet coverings to identify the global energy minimum at each point in
-    parameter space.
-  regime: Athermal, zero-thickness, inextensible semi-flexible polymer regime; physically relevant torsional-to-bending
-    stiffness ratio c ∈ [0.5, 2.5] for dsDNA; polymer lengths spanning multiple covering transitions.
-  invariants: Linking number (Lk = Tw + Wr) is conserved under isomerisation; the coordination number
-    α_N is a deterministic function of strand count N; the dimensionless parameters λ = L/L_c and c =
-    C/B fully characterise the problem after non-dimensionalisation.
+  objects: Semi-flexible circular polymer (closed dsDNA) in poor solvent, characterised
+    by contour length L, bending stiffness B, torsional stiffness C, and two competing
+    condensate morphologies (toroid and racquet) built from packed strands on a triangular
+    lattice cross-section.
+  unknown: The complete ground-state phase diagram in the (μ, λ) plane, mapping which
+    condensate morphology (N-covered toroid or M-fold racquet) minimises total energy
+    for each combination of polymer length and interaction parameters.
+  constraints: Circular closure enforces writhe conservation (linking number Lk =
+    Tw + Wr fixed), zero polymer thickness, no stretching energy, and zero temperature.
+    The coordination number α_N = ⌈√(12N−3)⌉ is fixed by triangular lattice geometry.
+  objective: Minimise total dimensionless conformational energy (bending + torsion
+    + interaction) over all admissible toroid and racquet coverings to identify the
+    global energy minimum at each point in parameter space.
+  regime: Athermal, zero-thickness, inextensible semi-flexible polymer regime; physically
+    relevant torsional-to-bending stiffness ratio c ∈ [0.5, 2.5] for dsDNA; polymer
+    lengths spanning multiple covering transitions.
+  invariants: Linking number (Lk = Tw + Wr) is conserved under isomerisation; the
+    coordination number α_N is a deterministic function of strand count N; the dimensionless
+    parameters λ = L/L_c and c = C/B fully characterise the problem after non-dimensionalisation.
 failed_attempts:
 - approach: Open-chain polymer model with orientation-independent self-attraction
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior models treated the self-attraction as orientation-independent, meaning parallel
-    and antiparallel contacts had identical energy gain γ, which made racquets structurally inferior by
-    construction since toroids pack more efficiently on a triangular lattice. This assumption erased the
-    real physics that sequence-dependent interactions can strengthen antiparallel binding, making the
-    question of whether primary structure controls condensate morphology unanswerable within the theoretical
+  why_it_failed: Prior models treated the self-attraction as orientation-independent,
+    meaning parallel and antiparallel contacts had identical energy gain γ, which
+    made racquets structurally inferior by construction since toroids pack more efficiently
+    on a triangular lattice. This assumption erased the real physics that sequence-dependent
+    interactions can strengthen antiparallel binding, making the question of whether
+    primary structure controls condensate morphology unanswerable within the theoretical
     framework.
   span: s:005
-- approach: Open-chain metastability analysis (racquets always metastable relative to toroids)
+- approach: Open-chain metastability analysis (racquets always metastable relative
+    to toroids)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier studies of open polymer chains established that racquets are always metastable
-    relative to toroids, but experiments with circular plasmids showed intermediate racquet-like shapes
-    occurring more frequently for unnicked DNA, indicating that closure topology fundamentally changes
-    the energy landscape and open-chain results do not transfer to closed circular polymers.
+  why_it_failed: Earlier studies of open polymer chains established that racquets
+    are always metastable relative to toroids, but experiments with circular plasmids
+    showed intermediate racquet-like shapes occurring more frequently for unnicked
+    DNA, indicating that closure topology fundamentally changes the energy landscape
+    and open-chain results do not transfer to closed circular polymers.
   span: s:006
 operator_interface:
   requires:
-  - A semi-flexible closed-loop polymer with two competing packing morphologies whose contact energies
-    differ by orientation
-  - Elastic bending and torsional stiffnesses that can be non-dimensionalized into a single stiffness-ratio
-    parameter
-  - A discrete lattice-packing model for contact counting (e.g., triangular lattice coordination numbers)
+  - A semi-flexible closed-loop polymer with two competing packing morphologies whose
+    contact energies differ by orientation
+  - Elastic bending and torsional stiffnesses that can be non-dimensionalized into
+    a single stiffness-ratio parameter
+  - A discrete lattice-packing model for contact counting (e.g., triangular lattice
+    coordination numbers)
   produces:
-  - A complete ground-state phase diagram in dimensionless parameter space partitioned by analytically
-    derived hyperbolic boundaries
-  - Closed-form critical-length equations determining optimal packing multiplicity at any polymer length
-  - A single dimensionless orientation parameter whose deviation from unity controls the topology of the
-    phase diagram
+  - A complete ground-state phase diagram in dimensionless parameter space partitioned
+    by analytically derived hyperbolic boundaries
+  - Closed-form critical-length equations determining optimal packing multiplicity
+    at any polymer length
+  - A single dimensionless orientation parameter whose deviation from unity controls
+    the topology of the phase diagram
   conflicts_with:
-  - Polymer thickness is non-negligible relative to contour length (zero-thickness approximation breaks)
-  - Thermal fluctuations dominate over elastic energy (zero-temperature assumption invalid)
-  - Elastic moduli are sequence-dependent and spatially varying (homogeneous-stiffness assumption invalid)
+  - Polymer thickness is non-negligible relative to contour length (zero-thickness
+    approximation breaks)
+  - Thermal fluctuations dominate over elastic energy (zero-temperature assumption
+    invalid)
+  - Elastic moduli are sequence-dependent and spatially varying (homogeneous-stiffness
+    assumption invalid)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Introduce a dimensionless parameter that modulates the relative energy gain of two competing
-    interaction orientations, compute closed-form total energies (elastic + interaction) for each candidate
-    morphology family, derive critical-length equations that partition parameter space into ground-state
-    domains, and trace the complete phase diagram by equating energies across families to obtain analytic
-    boundary curves.
+  abstract_form: 'Introduce a dimensionless parameter that modulates the relative
+    energy gain of two competing interaction orientations, compute closed-form total
+    energies (elastic + interaction) for each candidate morphology family, derive
+    critical-length equations that partition parameter space into ground-state domains,
+    and trace the complete phase diagram by equating energies across families to obtain
+    analytic boundary curves.
 
     '
-  before_state: 'A closed-loop semi-flexible polymer in a poor solvent with two topologically distinct
-    compact morphologies, where the interaction energy is orientation-independent (all contacts equally
-    favorable), making one morphology trivially dominant and the other structurally inferior by construction.
+  before_state: 'A closed-loop semi-flexible polymer in a poor solvent with two topologically
+    distinct compact morphologies, where the interaction energy is orientation-independent
+    (all contacts equally favorable), making one morphology trivially dominant and
+    the other structurally inferior by construction.
 
     '
-  obstacle: 'The orientation-independent interaction model makes the energy comparison degenerate—one
-    morphology always wins regardless of polymer length or stiffness—because the competing morphology
-    cannot gain sufficient interaction energy to offset its higher elastic cost, and no free parameter
-    exists to break the degeneracy.
+  obstacle: 'The orientation-independent interaction model makes the energy comparison
+    degenerate—one morphology always wins regardless of polymer length or stiffness—because
+    the competing morphology cannot gain sufficient interaction energy to offset its
+    higher elastic cost, and no free parameter exists to break the degeneracy.
 
     '
-  transformation: '(1) Split the interaction coefficient into orientation-specific values and form their
-    dimensionless ratio ν². (2) Non-dimensionalize lengths and energies by natural scales √(B/γ) and √(Bγ),
-    reducing the problem to two parameters (λ, c). (3) Compute closed-form total energies for each morphology
-    family using discrete lattice coordination numbers for interaction and elliptic-integral or polynomial
-    expressions for elastic bending/torsion. (4) Derive critical-length equations for successive coverings/folds
-    within each family. (5) Equate energies across families to obtain hyperbolic boundary curves and trace
-    the full phase diagram by connecting triple points.
+  transformation: '(1) Split the interaction coefficient into orientation-specific
+    values and form their dimensionless ratio ν². (2) Non-dimensionalize lengths and
+    energies by natural scales √(B/γ) and √(Bγ), reducing the problem to two parameters
+    (λ, c). (3) Compute closed-form total energies for each morphology family using
+    discrete lattice coordination numbers for interaction and elliptic-integral or
+    polynomial expressions for elastic bending/torsion. (4) Derive critical-length
+    equations for successive coverings/folds within each family. (5) Equate energies
+    across families to obtain hyperbolic boundary curves and trace the full phase
+    diagram by connecting triple points.
 
     '
-  invariant_exploited: 'The triangular-lattice coordination number α_N = ⌈√(12N−3)⌉ provides an exact
-    combinatorial count of inter-strand contacts as a function of bundle size, converting a geometric
-    packing problem into a closed-form algebraic expression; additionally, the writhe-twist-linking-number
-    constraint for closed loops provides an exact topological invariant that fixes the torsional energy
+  invariant_exploited: 'The triangular-lattice coordination number α_N = ⌈√(12N−3)⌉
+    provides an exact combinatorial count of inter-strand contacts as a function of
+    bundle size, converting a geometric packing problem into a closed-form algebraic
+    expression; additionally, the writhe-twist-linking-number constraint for closed
+    loops provides an exact topological invariant that fixes the torsional energy
     penalty for each toroid covering number.
 
     '
-  cost_paid: 'Zero-thickness filament approximation (finite cross-section neglected); zero-temperature
-    assumption (thermal fluctuations ignored); homogeneous elastic moduli (sequence-dependent stiffness
-    variation ignored); elliptic-integral evaluation for racquet head geometry adds non-trivial but closed-form
-    computation.
+  cost_paid: 'Zero-thickness filament approximation (finite cross-section neglected);
+    zero-temperature assumption (thermal fluctuations ignored); homogeneous elastic
+    moduli (sequence-dependent stiffness variation ignored); elliptic-integral evaluation
+    for racquet head geometry adds non-trivial but closed-form computation.
 
     '
   preconditions:
   - Polymer is a closed loop (topological closure constraint must be enforced)
-  - Two distinct packing morphologies exist with different contact orientations (parallel vs. antiparallel)
+  - Two distinct packing morphologies exist with different contact orientations (parallel
+    vs. antiparallel)
   - Elastic energies are quadratic in curvature/twist (linear elastic regime)
-  - Contact interactions are pairwise additive and captured by a lattice coordination number
+  - Contact interactions are pairwise additive and captured by a lattice coordination
+    number
   failure_modes:
-  - When ν = 1 (orientation-independent interaction), the racquet phase is never stable for any physical
-    stiffness ratio c, collapsing the phase diagram to a single-morphology map
-  - For thick filaments where polymer radius is non-negligible, the zero-thickness approximation underestimates
-    bending costs for small bundles, shifting or eliminating phase boundaries
-  - At finite temperature, thermal fluctuations can stabilize metastable morphologies not predicted by
-    the zero-temperature ground-state analysis
-  - The quadruple point where multiple phase boundaries converge exists only at a specific c value determined
-    by the zero-thickness model and shifts under model refinements
+  - When ν = 1 (orientation-independent interaction), the racquet phase is never stable
+    for any physical stiffness ratio c, collapsing the phase diagram to a single-morphology
+    map
+  - For thick filaments where polymer radius is non-negligible, the zero-thickness
+    approximation underestimates bending costs for small bundles, shifting or eliminating
+    phase boundaries
+  - At finite temperature, thermal fluctuations can stabilize metastable morphologies
+    not predicted by the zero-temperature ground-state analysis
+  - The quadruple point where multiple phase boundaries converge exists only at a
+    specific c value determined by the zero-thickness model and shifts under model
+    refinements
 sources:
 - id: ARXIV-1304.1747
   title: Condensation of circular DNA
@@ -187,6 +212,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

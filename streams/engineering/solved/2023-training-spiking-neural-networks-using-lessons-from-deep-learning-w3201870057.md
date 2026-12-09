@@ -12,127 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9ebb05e2da0753f8353c443fe16bc64128fcca73197b55dccf06a55724a125a7
-one_sentence_insight: Spiking neural networks can be trained with standard deep learning tools by replacing
-  the non-differentiable spike function with a smooth surrogate during backpropagation only.
-the_trick: During the forward pass the network uses the true hard threshold spike function, but during
-  the backward pass the derivative of the spike with respect to membrane potential is replaced by the
-  derivative of a smooth sigmoid centered at the threshold. This lets the chain rule flow through spiking
-  layers during backpropagation through time, enabling end-to-end gradient-based training without requiring
-  the actual spike generation to be differentiable.
-counterfactual: Without surrogate gradients the analytical derivative of spike generation is zero everywhere
-  below threshold and infinite at threshold, producing a dead-neuron problem where no weight update can
-  propagate through any spiking layer. Multilayer SNNs become impossible to train with native gradient
-  descent.
+one_sentence_insight: Spiking neural networks can be trained with standard deep learning
+  tools by replacing the non-differentiable spike function with a smooth surrogate
+  during backpropagation only.
+the_trick: During the forward pass the network uses the true hard threshold spike
+  function, but during the backward pass the derivative of the spike with respect
+  to membrane potential is replaced by the derivative of a smooth sigmoid centered
+  at the threshold. This lets the chain rule flow through spiking layers during backpropagation
+  through time, enabling end-to-end gradient-based training without requiring the
+  actual spike generation to be differentiable.
+counterfactual: Without surrogate gradients the analytical derivative of spike generation
+  is zero everywhere below threshold and infinite at threshold, producing a dead-neuron
+  problem where no weight update can propagate through any spiking layer. Multilayer
+  SNNs become impossible to train with native gradient descent.
 enabling_conditions:
-- Membrane potential U is a continuous differentiable quantity that accumulates weighted inputs over time
-- A smooth surrogate function (e.g., threshold-shifted sigmoid) exists whose derivative is nonzero near
-  the threshold and decays away from it
-- Weight sharing across timesteps in recurrent SNNs allows BPTT to accumulate gradient signal over time
-- Activity regularization (population-level and neuron-level) prevents runaway firing or dead-neuron collapse
-  during training
+- Membrane potential U is a continuous differentiable quantity that accumulates weighted
+  inputs over time
+- A smooth surrogate function (e.g., threshold-shifted sigmoid) exists whose derivative
+  is nonzero near the threshold and decays away from it
+- Weight sharing across timesteps in recurrent SNNs allows BPTT to accumulate gradient
+  signal over time
+- Activity regularization (population-level and neuron-level) prevents runaway firing
+  or dead-neuron collapse during training
 problem_structure:
-  objects: Spiking neurons with continuous membrane potentials U[t], binary spike outputs S_out[t] ∈ {0,1},
-    learnable weight matrices W, decay rate β, and threshold θ.
-  unknown: The weight matrix W (and optionally decay β, threshold θ) that minimizes a task loss while
-    maintaining controlled spiking activity.
-  constraints: Spike generation is a hard non-differentiable step function (Heaviside-like). Membrane
-    potential must decay over time. Weights are shared across timesteps. Firing rates must remain bounded
-    and nonzero.
-  objective: Minimize a task-specific loss (e.g., classification error) via gradient descent on network
-    weights, subject to activity regularization that prevents both runaway excitation and dead neurons.
-  regime: Finite temporal windows (T timesteps) with recurrent or feedforward spiking architectures; scales
-    with number of timesteps and network depth.
-  invariants: Membrane potential decays exponentially by factor β per timestep. Spike output is strictly
-    binary. Weight sharing across timesteps ensures temporal consistency of learned parameters.
+  objects: Spiking neurons with continuous membrane potentials U[t], binary spike
+    outputs S_out[t] ∈ {0,1}, learnable weight matrices W, decay rate β, and threshold
+    θ.
+  unknown: The weight matrix W (and optionally decay β, threshold θ) that minimizes
+    a task loss while maintaining controlled spiking activity.
+  constraints: Spike generation is a hard non-differentiable step function (Heaviside-like).
+    Membrane potential must decay over time. Weights are shared across timesteps.
+    Firing rates must remain bounded and nonzero.
+  objective: Minimize a task-specific loss (e.g., classification error) via gradient
+    descent on network weights, subject to activity regularization that prevents both
+    runaway excitation and dead neurons.
+  regime: Finite temporal windows (T timesteps) with recurrent or feedforward spiking
+    architectures; scales with number of timesteps and network depth.
+  invariants: Membrane potential decays exponentially by factor β per timestep. Spike
+    output is strictly binary. Weight sharing across timesteps ensures temporal consistency
+    of learned parameters.
 failed_attempts:
 - approach: Shadow training (ANN-to-SNN conversion)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Training a conventional ANN first and then converting weights to an SNN sidesteps the
-    differentiability problem but degrades accuracy and cannot exploit temporal spike dynamics, making
-    it unsuitable for tasks where precise spike timing matters.
+  why_it_failed: Training a conventional ANN first and then converting weights to
+    an SNN sidesteps the differentiability problem but degrades accuracy and cannot
+    exploit temporal spike dynamics, making it unsuitable for tasks where precise
+    spike timing matters.
   span: s:016
 - approach: SpikeProp (first multilayer SNN backprop method)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: SpikeProp takes the derivative at spike times rather than through the spike function
-    itself, which limits it to latency coding and makes it struggle with long time sequences where rate
-    coding or complex temporal patterns are needed.
+  why_it_failed: SpikeProp takes the derivative at spike times rather than through
+    the spike function itself, which limits it to latency coding and makes it struggle
+    with long time sequences where rate coding or complex temporal patterns are needed.
   span: s:017
 - approach: Unregularized rate-coding training
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Without regularization, loss functions that promote firing rates can indiscriminately
-    increase membrane potential and firing frequency without bound, or conversely suppress all activity
-    to zero, creating dead neurons that never fire again.
+  why_it_failed: Without regularization, loss functions that promote firing rates
+    can indiscriminately increase membrane potential and firing frequency without
+    bound, or conversely suppress all activity to zero, creating dead neurons that
+    never fire again.
   span: s:015
 operator_interface:
   requires:
-  - A forward-pass computation graph containing at least one discrete or discontinuous gate whose analytical
-    derivative is zero or undefined almost everywhere
-  - A smooth parametric surrogate function with non-vanishing derivative in the neighborhood of the discontinuity
-  - A temporal or sequential accumulation structure allowing gradient aggregation across timesteps (e.g.,
-    weight sharing across time)
+  - A forward-pass computation graph containing at least one discrete or discontinuous
+    gate whose analytical derivative is zero or undefined almost everywhere
+  - A smooth parametric surrogate function with non-vanishing derivative in the neighborhood
+    of the discontinuity
+  - A temporal or sequential accumulation structure allowing gradient aggregation
+    across timesteps (e.g., weight sharing across time)
   produces:
-  - A continuous, non-zero approximate gradient signal at the discontinuity gate during backward pass,
-    enabling chain-rule propagation through the gate
-  - A forward-pass computation that remains exactly discrete and unchanged (the surrogate is used only
-    in the backward pass)
+  - A continuous, non-zero approximate gradient signal at the discontinuity gate during
+    backward pass, enabling chain-rule propagation through the gate
+  - A forward-pass computation that remains exactly discrete and unchanged (the surrogate
+    is used only in the backward pass)
   conflicts_with:
-  - Tasks requiring exact spike-time precision where the bias of the surrogate gradient estimator accumulates
-    destructively over long horizons
-  - Systems where the discrete gate is the sole source of information and the surrogate's smooth interpolation
-    destroys the discrete decision boundary semantics
+  - Tasks requiring exact spike-time precision where the bias of the surrogate gradient
+    estimator accumulates destructively over long horizons
+  - Systems where the discrete gate is the sole source of information and the surrogate's
+    smooth interpolation destroys the discrete decision boundary semantics
 operator_card:
   operator_class: set_valued_or_filippov_relaxation
-  abstract_form: 'Replace the generalized derivative of a discontinuous scalar gate function with a smooth
-    surrogate whose derivative is non-vanishing near the discontinuity, used exclusively in the backward
-    pass while the forward pass retains the exact discrete function.
+  abstract_form: 'Replace the generalized derivative of a discontinuous scalar gate
+    function with a smooth surrogate whose derivative is non-vanishing near the discontinuity,
+    used exclusively in the backward pass while the forward pass retains the exact
+    discrete function.
 
     '
-  before_state: 'A computation graph in which at least one node applies a hard threshold or step function,
-    making the local Jacobian zero almost everywhere and infinite at the boundary, so that gradient-based
-    chain-rule propagation is annihilated at that node.
+  before_state: 'A computation graph in which at least one node applies a hard threshold
+    or step function, making the local Jacobian zero almost everywhere and infinite
+    at the boundary, so that gradient-based chain-rule propagation is annihilated
+    at that node.
 
     '
-  obstacle: 'The analytical derivative of a discrete step function is zero below the threshold and undefined
-    (infinite) at the threshold, producing a dead-gradient signal that prevents any weight update from
-    propagating backward through the discontinuous node.
+  obstacle: 'The analytical derivative of a discrete step function is zero below the
+    threshold and undefined (infinite) at the threshold, producing a dead-gradient
+    signal that prevents any weight update from propagating backward through the discontinuous
+    node.
 
     '
-  transformation: 'During the backward pass only, substitute the true derivative ∂S/∂U (zero or undefined)
-    with the derivative of a smooth surrogate function σ′(U) = e^{θ−U} / (e^{θ−U} + 1)², which is non-zero
-    in a neighborhood of the threshold θ and decays away from it. The forward pass continues to use the
-    exact hard threshold S = Θ(U − θ).
+  transformation: 'During the backward pass only, substitute the true derivative ∂S/∂U
+    (zero or undefined) with the derivative of a smooth surrogate function σ′(U) =
+    e^{θ−U} / (e^{θ−U} + 1)², which is non-zero in a neighborhood of the threshold
+    θ and decays away from it. The forward pass continues to use the exact hard threshold
+    S = Θ(U − θ).
 
     '
-  invariant_exploited: 'The chain rule of calculus is associative and composable: as long as a non-zero
-    approximate Jacobian is supplied at each discontinuous node, the product of local Jacobians along
-    the backward path remains non-vanishing, allowing gradient information to propagate end-to-end through
-    the network regardless of the forward-pass discreteness.
+  invariant_exploited: 'The chain rule of calculus is associative and composable:
+    as long as a non-zero approximate Jacobian is supplied at each discontinuous node,
+    the product of local Jacobians along the backward path remains non-vanishing,
+    allowing gradient information to propagate end-to-end through the network regardless
+    of the forward-pass discreteness.
 
     '
-  cost_paid: 'The surrogate gradient is a biased estimator of the true (undefined) gradient; the bias
-    grows with the mismatch between the surrogate''s shape and the true step function. Additionally, the
-    surrogate function''s width and amplitude become hyperparameters requiring tuning, and the method
-    incurs the full memory cost of backpropagation through time for sequential inputs.
+  cost_paid: 'The surrogate gradient is a biased estimator of the true (undefined)
+    gradient; the bias grows with the mismatch between the surrogate''s shape and
+    the true step function. Additionally, the surrogate function''s width and amplitude
+    become hyperparameters requiring tuning, and the method incurs the full memory
+    cost of backpropagation through time for sequential inputs.
 
     '
   preconditions:
-  - The discontinuous function must be a scalar threshold or step function whose forward-pass behavior
-    is well-defined and whose backward-pass gradient is zero or undefined almost everywhere
-  - A smooth parametric family of surrogate functions must exist that approximates a step function in
-    value while having a non-vanishing derivative near the threshold
-  - The network must be trainable via gradient descent (i.e., all other nodes in the computation graph
-    must already provide usable gradients)
+  - The discontinuous function must be a scalar threshold or step function whose forward-pass
+    behavior is well-defined and whose backward-pass gradient is zero or undefined
+    almost everywhere
+  - A smooth parametric family of surrogate functions must exist that approximates
+    a step function in value while having a non-vanishing derivative near the threshold
+  - The network must be trainable via gradient descent (i.e., all other nodes in the
+    computation graph must already provide usable gradients)
   failure_modes:
-  - For very long sequential horizons, the accumulated bias of the surrogate gradient estimator and the
-    memory cost of backpropagation through time become prohibitive
-  - If the surrogate function is too wide or too narrow relative to the threshold scale, the gradient
-    signal either saturates (too wide, approaching a linear function) or vanishes (too narrow, approaching
-    zero), degrading learning
-  - In rate-coded objectives without complementary activity regularization, the approximate gradients
-    can drive firing rates to unbounded growth or complete collapse (dead neurons)
+  - For very long sequential horizons, the accumulated bias of the surrogate gradient
+    estimator and the memory cost of backpropagation through time become prohibitive
+  - If the surrogate function is too wide or too narrow relative to the threshold
+    scale, the gradient signal either saturates (too wide, approaching a linear function)
+    or vanishes (too narrow, approaching zero), degrading learning
+  - In rate-coded objectives without complementary activity regularization, the approximate
+    gradients can drive firing rates to unbounded growth or complete collapse (dead
+    neurons)
 sources:
 - id: W3201870057
   title: Training Spiking Neural Networks Using Lessons From Deep Learning
@@ -177,6 +195,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

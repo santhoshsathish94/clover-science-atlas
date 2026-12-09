@@ -12,142 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 388aad11bd72d502457b7f2a59281c28feea002de9e8b471d1a44f498c6bbaeb
-one_sentence_insight: Ultrafast femtosecond X-ray pulses can capture complete Bragg diffraction from protein
-  nanocrystals before radiation damage destroys the sample, decoupling resolution from crystal size.
-the_trick: Fire X-ray pulses so short (10–70 fs) that they terminate before the radiation-damage cascade
-  propagates, then collect millions of single-shot diffraction snapshots from randomly oriented nanocrystals
-  carried in a liquid microjet. Index each partial pattern individually and merge reflections across thousands
-  of random orientations via Monte Carlo integration over reciprocal space to converge on a complete 3D
-  structure-factor data set.
-counterfactual: Without femtosecond pulses, increasing X-ray dose on small crystals triggers K-shell photoabsorption
-  and cascading Auger ionizations on 10–100 fs timescales, destroying the sample before any usable diffraction
-  signal accumulates. This makes structure determination of membrane proteins like photosystem I essentially
-  impossible with conventional synchrotron methods.
+one_sentence_insight: Ultrafast femtosecond X-ray pulses can capture complete Bragg
+  diffraction from protein nanocrystals before radiation damage destroys the sample,
+  decoupling resolution from crystal size.
+the_trick: Fire X-ray pulses so short (10–70 fs) that they terminate before the radiation-damage
+  cascade propagates, then collect millions of single-shot diffraction snapshots from
+  randomly oriented nanocrystals carried in a liquid microjet. Index each partial
+  pattern individually and merge reflections across thousands of random orientations
+  via Monte Carlo integration over reciprocal space to converge on a complete 3D structure-factor
+  data set.
+counterfactual: Without femtosecond pulses, increasing X-ray dose on small crystals
+  triggers K-shell photoabsorption and cascading Auger ionizations on 10–100 fs timescales,
+  destroying the sample before any usable diffraction signal accumulates. This makes
+  structure determination of membrane proteins like photosystem I essentially impossible
+  with conventional synchrotron methods.
 enabling_conditions:
 - Free-electron laser (LCLS) delivering >10^12 photons per 70-fs pulse at 6.9 Å wavelength
-- Continuous liquid microjet (4 μm diameter, 10 μl/min) supplying fresh nanocrystals at 30 Hz repetition
+- Continuous liquid microjet (4 μm diameter, 10 μl/min) supplying fresh nanocrystals
+  at 30 Hz repetition rate
+- Low-noise pnCCD detectors capable of single-shot pattern capture at FEL repetition
   rate
-- Low-noise pnCCD detectors capable of single-shot pattern capture at FEL repetition rate
 - Auto-indexing software (DirAx) to orient each partial pattern in reciprocal space
-- Nanocrystals small enough (~200 nm–2 μm) to be carried in jet yet large enough to produce measurable
-  Bragg peaks
+- Nanocrystals small enough (~200 nm–2 μm) to be carried in jet yet large enough to
+  produce measurable Bragg peaks
 problem_structure:
-  objects: Protein nanocrystals (200 nm–2 μm, hexagonal needles) in a liquid microjet, interrogated by
-    focused femtosecond X-ray pulses; each crystal presents a random orientation to the beam, producing
-    a partial 3D reciprocal-space slice recorded as a 2D detector image.
-  unknown: The full 3D set of structure-factor moduli |F(hkl)| for the macromolecular unit cell, from
-    which electron density (and hence atomic structure) is reconstructed.
-  constraints: Each crystal is destroyed by a single pulse (diffraction-before-destruction); only one
-    partial orientation per crystal is available; pulse fluence varies shot-to-shot; nanocrystal size,
-    shape, and orientation distributions are uncontrolled; radiation damage within the pulse limits high-resolution
-    information.
-  objective: Converge a complete, mergeable 3D reciprocal-space data set (|F|² for each Miller index)
-    by summing counts across thousands of indexed partial reflections, validated by R-factor agreement
-    with a known reference structure.
-  regime: Sub-micron crystal regime where conventional dose–resolution scaling breaks down; femtosecond
-    pulse duration comparable to or shorter than the Auger-decay and ionization-cascade timescale (10–100
-    fs); 78% solvent content by volume.
-  invariants: The crystallographic unit-cell symmetry and Miller-index assignment are invariant across
-    all orientations; the structure-factor modulus |F(hkl)|² for a given reflection is orientation-independent
-    (integrated intensity conservation); the total scattered energy per pulse scales with crystal volume
-    and incident fluence.
+  objects: Protein nanocrystals (200 nm–2 μm, hexagonal needles) in a liquid microjet,
+    interrogated by focused femtosecond X-ray pulses; each crystal presents a random
+    orientation to the beam, producing a partial 3D reciprocal-space slice recorded
+    as a 2D detector image.
+  unknown: The full 3D set of structure-factor moduli |F(hkl)| for the macromolecular
+    unit cell, from which electron density (and hence atomic structure) is reconstructed.
+  constraints: Each crystal is destroyed by a single pulse (diffraction-before-destruction);
+    only one partial orientation per crystal is available; pulse fluence varies shot-to-shot;
+    nanocrystal size, shape, and orientation distributions are uncontrolled; radiation
+    damage within the pulse limits high-resolution information.
+  objective: Converge a complete, mergeable 3D reciprocal-space data set (|F|² for
+    each Miller index) by summing counts across thousands of indexed partial reflections,
+    validated by R-factor agreement with a known reference structure.
+  regime: Sub-micron crystal regime where conventional dose–resolution scaling breaks
+    down; femtosecond pulse duration comparable to or shorter than the Auger-decay
+    and ionization-cascade timescale (10–100 fs); 78% solvent content by volume.
+  invariants: The crystallographic unit-cell symmetry and Miller-index assignment
+    are invariant across all orientations; the structure-factor modulus |F(hkl)|²
+    for a given reflection is orientation-independent (integrated intensity conservation);
+    the total scattered energy per pulse scales with crystal volume and incident fluence.
 failed_attempts:
-- approach: Conventional synchrotron X-ray crystallography with large crystals and rotation-method data
-    collection
+- approach: Conventional synchrotron X-ray crystallography with large crystals and
+    rotation-method data collection
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Membrane proteins resist growth of large, well-ordered crystals; when crystals are necessarily
-    small, the increased X-ray dose required to record usable diffraction causes extensive radiation damage
-    before any signal can be accumulated, creating a hard barrier between sample size and achievable resolution.
+  why_it_failed: Membrane proteins resist growth of large, well-ordered crystals;
+    when crystals are necessarily small, the increased X-ray dose required to record
+    usable diffraction causes extensive radiation damage before any signal can be
+    accumulated, creating a hard barrier between sample size and achievable resolution.
   span: s:002
 - approach: Increasing X-ray dose on small crystals at conventional synchrotron sources
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At a dose of 700 MGy per pulse, K-shell photoabsorption ionizes 3% of all carbon atoms,
-    triggering Auger decay and cascading secondary ionizations on 10–100 fs timescales; by the end of
-    even a 100-fs pulse each atom is ionized once on average and nuclear motion has begun, destroying
-    Bragg coherence.
+  why_it_failed: At a dose of 700 MGy per pulse, K-shell photoabsorption ionizes 3%
+    of all carbon atoms, triggering Auger decay and cascading secondary ionizations
+    on 10–100 fs timescales; by the end of even a 100-fs pulse each atom is ionized
+    once on average and nuclear motion has begun, destroying Bragg coherence.
   span: s:010
 - approach: Electron diffraction on small crystals or non-crystalline samples
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Radiation damage has always limited resolution in biological imaging using electrons
-    or X-rays, and conventional methods cannot outrun the damage because their pulse durations are far
-    too long relative to the ionization cascade timescale.
+  why_it_failed: Radiation damage has always limited resolution in biological imaging
+    using electrons or X-rays, and conventional methods cannot outrun the damage because
+    their pulse durations are far too long relative to the ionization cascade timescale.
   span: s:003
 operator_interface:
   requires:
-  - A sample whose intrinsic damage or decoherence timescale exceeds the probe pulse duration (tau_damage
-    > tau_pulse)
-  - A stream of many randomly oriented instances of the target object, each small enough that conventional
-    single-instance interrogation would destroy it
-  - A detector with sufficient single-shot dynamic range and repetition rate to capture complete partial-signal
-    patterns at the instance delivery rate
+  - A sample whose intrinsic damage or decoherence timescale exceeds the probe pulse
+    duration (tau_damage > tau_pulse)
+  - A stream of many randomly oriented instances of the target object, each small
+    enough that conventional single-instance interrogation would destroy it
+  - A detector with sufficient single-shot dynamic range and repetition rate to capture
+    complete partial-signal patterns at the instance delivery rate
   produces:
-  - A merged ensemble signal-to-noise ratio that scales as sqrt(N_instances), recovering a complete reciprocal-space
-    (or equivalent) data set from many partial single-shot observations
-  - A resolution bound decoupled from cumulative dose, set instead by single-pulse signal quality and
-    instance quality (size, order)
+  - A merged ensemble signal-to-noise ratio that scales as sqrt(N_instances), recovering
+    a complete reciprocal-space (or equivalent) data set from many partial single-shot
+    observations
+  - A resolution bound decoupled from cumulative dose, set instead by single-pulse
+    signal quality and instance quality (size, order)
   conflicts_with:
-  - When pulse duration approaches or exceeds the damage timescale, Bragg intensities degrade within a
-    single shot and merging cannot recover lost information
-  - When instance quality (orientational order, size uniformity) is too low, the fraction of indexable
-    single-shot patterns drops below the threshold needed for reciprocal-space convergence
+  - When pulse duration approaches or exceeds the damage timescale, Bragg intensities
+    degrade within a single shot and merging cannot recover lost information
+  - When instance quality (orientational order, size uniformity) is too low, the fraction
+    of indexable single-shot patterns drops below the threshold needed for reciprocal-space
+    convergence
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single intractable measurement into many partial single-shot observations
-    from randomly oriented sub-units, interrogate each sub-unit with a probe pulse shorter than the damage
-    timescale, then merge the partial observations via Monte Carlo integration over orientation space
-    to reconstruct a complete ensemble-level signal.
+  abstract_form: 'Decompose a single intractable measurement into many partial single-shot
+    observations from randomly oriented sub-units, interrogate each sub-unit with
+    a probe pulse shorter than the damage timescale, then merge the partial observations
+    via Monte Carlo integration over orientation space to reconstruct a complete ensemble-level
+    signal.
 
     '
-  before_state: 'A target system too small (or fragile) to survive the cumulative probe dose required
-    for a single complete measurement; any attempt to increase dose for signal destroys the system before
-    usable data accumulates.
+  before_state: 'A target system too small (or fragile) to survive the cumulative
+    probe dose required for a single complete measurement; any attempt to increase
+    dose for signal destroys the system before usable data accumulates.
 
     '
-  obstacle: 'The dose–resolution nexus: signal strength scales with system size, but probe dose that compensates
-    for small size exceeds the damage threshold, creating a hard barrier where no conventional single-shot
-    or slow-acquisition protocol can simultaneously achieve sufficient signal and preserve the sample.
+  obstacle: 'The dose–resolution nexus: signal strength scales with system size, but
+    probe dose that compensates for small size exceeds the damage threshold, creating
+    a hard barrier where no conventional single-shot or slow-acquisition protocol
+    can simultaneously achieve sufficient signal and preserve the sample.
 
     '
-  transformation: '(1) Deliver a continuous stream of many small, randomly oriented instances of the target.
-    (2) Interrogate each instance with a single ultrafast pulse whose duration is shorter than the damage
-    cascade timescale, capturing a partial signal pattern before damage manifests. (3) Index each partial
-    pattern individually. (4) Merge thousands of partial patterns across random orientations by summing
-    contributions to each reciprocal-space (or equivalent) bin, performing a Monte Carlo integration that
-    converges to the ensemble-averaged signal magnitude squared.
+  transformation: '(1) Deliver a continuous stream of many small, randomly oriented
+    instances of the target. (2) Interrogate each instance with a single ultrafast
+    pulse whose duration is shorter than the damage cascade timescale, capturing a
+    partial signal pattern before damage manifests. (3) Index each partial pattern
+    individually. (4) Merge thousands of partial patterns across random orientations
+    by summing contributions to each reciprocal-space (or equivalent) bin, performing
+    a Monte Carlo integration that converges to the ensemble-averaged signal magnitude
+    squared.
 
     '
-  invariant_exploited: 'The Bragg (or coherent-wave) diffraction condition is instantaneous: if the probe
-    terminates before nuclear motion begins, the scattered amplitude equals the undamaged structure factor.
-    Random orientation of instances ensures uniform angular coverage of reciprocal space, so the ensemble
-    average over instances converges to the isotropic powder average |F(hkl)|^2.
+  invariant_exploited: 'The Bragg (or coherent-wave) diffraction condition is instantaneous:
+    if the probe terminates before nuclear motion begins, the scattered amplitude
+    equals the undamaged structure factor. Random orientation of instances ensures
+    uniform angular coverage of reciprocal space, so the ensemble average over instances
+    converges to the isotropic powder average |F(hkl)|^2.
 
     '
-  cost_paid: '(1) Massive data volume: millions of single-shot patterns must be collected, indexed, and
-    merged. (2) Low per-shot indexing yield: only a small fraction of patterns contain enough resolvable
-    spots to index successfully. (3) Resolution ceiling set by single-pulse fluence and intrinsic disorder
-    within each sub-unit, not by cumulative dose. (4) Requires ultrafast high-repetition-rate source infrastructure.
+  cost_paid: '(1) Massive data volume: millions of single-shot patterns must be collected,
+    indexed, and merged. (2) Low per-shot indexing yield: only a small fraction of
+    patterns contain enough resolvable spots to index successfully. (3) Resolution
+    ceiling set by single-pulse fluence and intrinsic disorder within each sub-unit,
+    not by cumulative dose. (4) Requires ultrafast high-repetition-rate source infrastructure.
 
     '
   preconditions:
-  - Probe pulse duration must be strictly shorter than the onset timescale of the dominant damage or decoherence
-    mechanism (tau_pulse << tau_damage)
-  - Many instances (>= thousands) of the target must be available in randomly oriented, individually interrogable
-    form
-  - Each instance must be large enough to produce a statistically meaningful number of resolvable diffraction
-    (or equivalent) features in a single shot
-  - Detector must have single-shot sensitivity and repetition rate matched to instance delivery rate
+  - Probe pulse duration must be strictly shorter than the onset timescale of the
+    dominant damage or decoherence mechanism (tau_pulse << tau_damage)
+  - Many instances (>= thousands) of the target must be available in randomly oriented,
+    individually interrogable form
+  - Each instance must be large enough to produce a statistically meaningful number
+    of resolvable diffraction (or equivalent) features in a single shot
+  - Detector must have single-shot sensitivity and repetition rate matched to instance
+    delivery rate
   failure_modes:
-  - Pulse duration comparable to or longer than damage timescale causes intra-pulse damage, destroying
-    Bragg intensities before completion of the measurement
-  - Instance quality too low (too few resolvable features per shot) drives indexing yield below the threshold
-    for reciprocal-space convergence
-  - Non-random or correlated instance orientations produce non-uniform reciprocal-space sampling, biasing
-    the merged signal
-  - At the extreme limit of single-unit-cell instances, the ensemble-averaging assumption breaks down
-    and the problem transitions to single-particle imaging with different reconstruction requirements
+  - Pulse duration comparable to or longer than damage timescale causes intra-pulse
+    damage, destroying Bragg intensities before completion of the measurement
+  - Instance quality too low (too few resolvable features per shot) drives indexing
+    yield below the threshold for reciprocal-space convergence
+  - Non-random or correlated instance orientations produce non-uniform reciprocal-space
+    sampling, biasing the merged signal
+  - At the extreme limit of single-unit-cell instances, the ensemble-averaging assumption
+    breaks down and the problem transitions to single-particle imaging with different
+    reconstruction requirements
 sources:
 - id: PMC-3429598
   title: Femtosecond X-ray protein nanocrystallography
@@ -193,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

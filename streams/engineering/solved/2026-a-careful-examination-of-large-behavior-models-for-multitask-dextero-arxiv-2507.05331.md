@@ -12,159 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 07f03380a60b8e92206404af6d03727d1675232ee7ee5a2e708b98ee9980e359
-one_sentence_insight: Multitask visuomotor pretraining on 500+ tasks yields downstream policies that need
-  under 30% of task-specific data to outperform single-task baselines, but only rigorous blind A/B evaluation
-  with large trial counts reveals this.
-the_trick: The authors built a rigorous blind A/B evaluation pipeline—50 rollouts per task per policy
-  per condition, controlled initial conditions, and Bayesian posterior analysis with Compact Letter Display
-  hypothesis testing—that cleanly separates genuine multitask pretraining gains from noise or cherry-picking
-  artifacts. This statistical scaffolding, combined with systematic data-fraction ablations (25%, 50%,
-  100% pretraining data), makes the performance improvement from pretraining both measurable and predictable
+one_sentence_insight: Multitask visuomotor pretraining on 500+ tasks yields downstream
+  policies that need under 30% of task-specific data to outperform single-task baselines,
+  but only rigorous blind A/B evaluation with large trial counts reveals this.
+the_trick: The authors built a rigorous blind A/B evaluation pipeline—50 rollouts
+  per task per policy per condition, controlled initial conditions, and Bayesian posterior
+  analysis with Compact Letter Display hypothesis testing—that cleanly separates genuine
+  multitask pretraining gains from noise or cherry-picking artifacts. This statistical
+  scaffolding, combined with systematic data-fraction ablations (25%, 50%, 100% pretraining
+  data), makes the performance improvement from pretraining both measurable and predictable
   rather than anecdotal.
-counterfactual: Without controlled blind evaluation and proper hypothesis testing, observed performance
-  differences between pretrained and single-task policies could be attributed to selective demonstrations,
-  small trial counts, or task-specific tuning artifacts rather than genuine multitask pretraining benefits.
-  The field would continue relying on simulation-only benchmarks and simple success rates that miss nuanced
-  performance differences.
+counterfactual: Without controlled blind evaluation and proper hypothesis testing,
+  observed performance differences between pretrained and single-task policies could
+  be attributed to selective demonstrations, small trial counts, or task-specific
+  tuning artifacts rather than genuine multitask pretraining benefits. The field would
+  continue relying on simulation-only benchmarks and simple success rates that miss
+  nuanced performance differences.
 enabling_conditions:
-- Large-scale diverse multitask dataset (~1,700 hours, 500+ tasks) combining internal and public robot
-  demonstrations
-- Rigorous blind A/B evaluation protocol with 50 rollouts per task per policy per condition in both simulation
-  and real world
-- Bayesian posterior analysis (Beta posteriors for success rates, Dirichlet for task completion) with
-  Compact Letter Display multi-task hypothesis testing
-- Controlled initial conditions and distribution-shift stress tests to probe robustness beyond nominal
-  performance
-- Dual evaluation metrics (binary success rate and continuous task completion) capturing performance nuance
-  that success rate alone misses
+- Large-scale diverse multitask dataset (~1,700 hours, 500+ tasks) combining internal
+  and public robot demonstrations
+- Rigorous blind A/B evaluation protocol with 50 rollouts per task per policy per
+  condition in both simulation and real world
+- Bayesian posterior analysis (Beta posteriors for success rates, Dirichlet for task
+  completion) with Compact Letter Display multi-task hypothesis testing
+- Controlled initial conditions and distribution-shift stress tests to probe robustness
+  beyond nominal performance
+- Dual evaluation metrics (binary success rate and continuous task completion) capturing
+  performance nuance that success rate alone misses
 problem_structure:
-  objects: Visuomotor policy maps (neural network parameters mapping camera observations to robot joint
-    commands), multitask demonstration datasets (time-series of observations and actions across diverse
-    manipulation tasks), and evaluation trial outcomes (binary success or continuous task completion per
-    rollout).
-  unknown: Whether multitask pretraining causally improves downstream single-task performance, by how
-    much, under what data budgets, and how robustly under distribution shift—compared to training from
-    scratch on task-specific data alone.
-  constraints: Real-world robot evaluation is slow, expensive, and high-variance; each trial has stochastic
-    initial conditions and outcome noise. Statistical power requires large trial counts (50+ per condition).
-    Hardware standardization is absent, making cross-lab comparison difficult. Demonstration data quality
-    and quantity vary across tasks.
-  objective: Establish statistically significant evidence that multitask-pretrained policies finetuned
-    on a target task outperform single-task baselines, quantify the data-efficiency ratio, and characterize
-    robustness under distribution shift using rigorous hypothesis testing.
-  regime: Finite-sample regime with 50 rollouts per condition per task, moderate-dimensional visuomotor
-    action spaces, and pretraining data fractions from 25% to 100% of a 1,700-hour corpus. The problem
-    lives in the practical sample-efficiency regime where real-world data collection is the bottleneck.
-  invariants: The robot embodiment, camera configuration, and task definition remain fixed across compared
-    policies within each evaluation condition. The pretraining corpus is held constant across data-fraction
-    ablations; only the fraction used changes. Initial condition distributions are controlled and matched
-    across A and B arms of each blind trial.
+  objects: Visuomotor policy maps (neural network parameters mapping camera observations
+    to robot joint commands), multitask demonstration datasets (time-series of observations
+    and actions across diverse manipulation tasks), and evaluation trial outcomes
+    (binary success or continuous task completion per rollout).
+  unknown: Whether multitask pretraining causally improves downstream single-task
+    performance, by how much, under what data budgets, and how robustly under distribution
+    shift—compared to training from scratch on task-specific data alone.
+  constraints: Real-world robot evaluation is slow, expensive, and high-variance;
+    each trial has stochastic initial conditions and outcome noise. Statistical power
+    requires large trial counts (50+ per condition). Hardware standardization is absent,
+    making cross-lab comparison difficult. Demonstration data quality and quantity
+    vary across tasks.
+  objective: Establish statistically significant evidence that multitask-pretrained
+    policies finetuned on a target task outperform single-task baselines, quantify
+    the data-efficiency ratio, and characterize robustness under distribution shift
+    using rigorous hypothesis testing.
+  regime: Finite-sample regime with 50 rollouts per condition per task, moderate-dimensional
+    visuomotor action spaces, and pretraining data fractions from 25% to 100% of a
+    1,700-hour corpus. The problem lives in the practical sample-efficiency regime
+    where real-world data collection is the bottleneck.
+  invariants: The robot embodiment, camera configuration, and task definition remain
+    fixed across compared policies within each evaluation condition. The pretraining
+    corpus is held constant across data-fraction ablations; only the fraction used
+    changes. Initial condition distributions are controlled and matched across A and
+    B arms of each blind trial.
 failed_attempts:
 - approach: Simple success-rate evaluation with small trial counts and no blind testing
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Most prior evaluations used small trial counts without blind testing, controlled initial
-    conditions, or proper hypothesis testing, making it impossible to distinguish genuine multitask pretraining
-    benefits from evaluation noise, selective demonstrations, or task-specific tuning artifacts.
+  why_it_failed: Most prior evaluations used small trial counts without blind testing,
+    controlled initial conditions, or proper hypothesis testing, making it impossible
+    to distinguish genuine multitask pretraining benefits from evaluation noise, selective
+    demonstrations, or task-specific tuning artifacts.
   span: s:007
 - approach: Simulation-only benchmarks (RLBench, Meta-World, ManiSkill) as sole evaluation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Simulation-based benchmarks cannot capture the tighter robot-environment coupling and
-    sensitivity to subtle variations present in real-world manipulation, leaving a gap between simulated
-    success and deployable real-world performance that cannot be observed without physical trials.
+  why_it_failed: Simulation-based benchmarks cannot capture the tighter robot-environment
+    coupling and sensitivity to subtle variations present in real-world manipulation,
+    leaving a gap between simulated success and deployable real-world performance
+    that cannot be observed without physical trials.
   span: s:012
 - approach: Binary success rate as the sole performance metric
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Success rate treats a policy that almost succeeds identically to one that does nothing
-    at all, discarding the continuous performance gradient that distinguishes near-misses from complete
-    failures and masking meaningful differences between policies.
+  why_it_failed: Success rate treats a policy that almost succeeds identically to
+    one that does nothing at all, discarding the continuous performance gradient that
+    distinguishes near-misses from complete failures and masking meaningful differences
+    between policies.
   span: s:014
-- approach: Reliance on anecdotal demonstrations and cherry-picked results to claim LBM superiority
+- approach: Reliance on anecdotal demonstrations and cherry-picked results to claim
+    LBM superiority
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without rigorous statistical controls, observed improvements from large behavior models
-    could stem from data scale, model architecture, or evaluation artifacts rather than multitask pretraining
-    itself, making causal attribution impossible.
+  why_it_failed: Without rigorous statistical controls, observed improvements from
+    large behavior models could stem from data scale, model architecture, or evaluation
+    artifacts rather than multitask pretraining itself, making causal attribution
+    impossible.
   span: s:006
 operator_interface:
   requires:
-  - A heterogeneous pool of >=N diverse task demonstrations sufficient to form a broad pretraining corpus
-  - A downstream task with a measurable scalar or ordinal performance metric and a controlled evaluation
-    protocol
-  - Sufficient trial budget (>=30 rollouts per condition) to achieve statistical power under Bayesian
-    posterior analysis
+  - A heterogeneous pool of >=N diverse task demonstrations sufficient to form a broad
+    pretraining corpus
+  - A downstream task with a measurable scalar or ordinal performance metric and a
+    controlled evaluation protocol
+  - Sufficient trial budget (>=30 rollouts per condition) to achieve statistical power
+    under Bayesian posterior analysis
   produces:
-  - A finetuned policy with statistically significant performance advantage over from-scratch baselines
-    at <30% of task-specific data cost
-  - Quantified robustness margin under distribution shift via posterior separation with Compact Letter
-    Display significance
-  - A calibrated posterior distribution over success rate enabling principled multi-policy comparison
+  - A finetuned policy with statistically significant performance advantage over from-scratch
+    baselines at <30% of task-specific data cost
+  - Quantified robustness margin under distribution shift via posterior separation
+    with Compact Letter Display significance
+  - A calibrated posterior distribution over success rate enabling principled multi-policy
+    comparison
   conflicts_with:
   - Tasks requiring near-zero-shot execution with no finetuning data budget
-  - Evaluation regimes with <10 trials per condition where posterior overlap precludes significance claims
-  - Domains where demonstration diversity is structurally limited (single-task or single-embodiment corpora)
+  - Evaluation regimes with <10 trials per condition where posterior overlap precludes
+    significance claims
+  - Domains where demonstration diversity is structurally limited (single-task or
+    single-embodiment corpora)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Pretraining a shared policy on a broad corpus of diverse tasks and finetuning on a target
-    task reduces the target-task data requirement by a factor of ~3× while simultaneously widening the
-    performance gap under distribution shift, provided the pretraining corpus spans sufficient task diversity
-    and the evaluation protocol controls for confounds via blind randomized trials and Bayesian posterior
+  abstract_form: 'Pretraining a shared policy on a broad corpus of diverse tasks and
+    finetuning on a target task reduces the target-task data requirement by a factor
+    of ~3× while simultaneously widening the performance gap under distribution shift,
+    provided the pretraining corpus spans sufficient task diversity and the evaluation
+    protocol controls for confounds via blind randomized trials and Bayesian posterior
     hypothesis testing.
 
     '
-  before_state: 'A set of N independent single-task policies, each trained from scratch on task-specific
-    data, exhibiting brittle performance under distribution shift and indistinguishable from alternatives
-    under noisy small-sample evaluation.
+  before_state: 'A set of N independent single-task policies, each trained from scratch
+    on task-specific data, exhibiting brittle performance under distribution shift
+    and indistinguishable from alternatives under noisy small-sample evaluation.
 
     '
-  obstacle: '(1) Single-task training data is scarce and expensive to collect, limiting from-scratch policy
-    quality. (2) Evaluation protocols lack statistical rigor—small trial counts, no blinding, no hypothesis
-    testing—making it impossible to distinguish genuine improvements from noise or cherry-picking. (3)
-    Policies trained in isolation fail to generalize under distribution shift, with no mechanism to transfer
-    cross-task robustness.
+  obstacle: '(1) Single-task training data is scarce and expensive to collect, limiting
+    from-scratch policy quality. (2) Evaluation protocols lack statistical rigor—small
+    trial counts, no blinding, no hypothesis testing—making it impossible to distinguish
+    genuine improvements from noise or cherry-picking. (3) Policies trained in isolation
+    fail to generalize under distribution shift, with no mechanism to transfer cross-task
+    robustness.
 
     '
-  transformation: '(a) Aggregate heterogeneous task demonstrations into a unified pretraining corpus spanning
-    >=500 tasks. (b) Train a shared visuomotor policy on this corpus to encode broad task-agnostic representations.
-    (c) Finetune the pretrained policy on a small fraction (<30%) of target-task data. (d) Evaluate via
-    blind A/B trials with >=50 rollouts per condition, computing Beta(k+1, n−k+1) posteriors and applying
-    Compact Letter Display multi-comparison testing to certify statistical separation.
+  transformation: '(a) Aggregate heterogeneous task demonstrations into a unified
+    pretraining corpus spanning >=500 tasks. (b) Train a shared visuomotor policy
+    on this corpus to encode broad task-agnostic representations. (c) Finetune the
+    pretrained policy on a small fraction (<30%) of target-task data. (d) Evaluate
+    via blind A/B trials with >=50 rollouts per condition, computing Beta(k+1, n−k+1)
+    posteriors and applying Compact Letter Display multi-comparison testing to certify
+    statistical separation.
 
     '
-  invariant_exploited: 'The conjugate relationship between the uniform Beta(1,1) prior and Bernoulli likelihood
-    preserves a closed-form Beta posterior, enabling exact Bayesian comparison of success rates without
-    asymptotic approximations; task diversity in the pretraining corpus induces shared visuomotor substructure
-    that acts as a regularizing prior, reducing the effective sample complexity of downstream finetuning.
+  invariant_exploited: 'The conjugate relationship between the uniform Beta(1,1) prior
+    and Bernoulli likelihood preserves a closed-form Beta posterior, enabling exact
+    Bayesian comparison of success rates without asymptotic approximations; task diversity
+    in the pretraining corpus induces shared visuomotor substructure that acts as
+    a regularizing prior, reducing the effective sample complexity of downstream finetuning.
 
     '
-  cost_paid: 'Large-scale pretraining compute (≈1,700 hours of demonstrations across 500+ tasks); substantial
-    real-world evaluation budget (1,800 controlled trials at 50 rollouts per task per policy per condition);
-    architectural constraint that a single shared model must accommodate all pretraining tasks, potentially
-    limiting capacity for highly specialized downstream tasks.
+  cost_paid: 'Large-scale pretraining compute (≈1,700 hours of demonstrations across
+    500+ tasks); substantial real-world evaluation budget (1,800 controlled trials
+    at 50 rollouts per task per policy per condition); architectural constraint that
+    a single shared model must accommodate all pretraining tasks, potentially limiting
+    capacity for highly specialized downstream tasks.
 
     '
   preconditions:
-  - A diverse pretraining corpus with sufficient task breadth (hundreds of distinct tasks) to encode transferable
-    visuomotor structure
-  - A downstream evaluation protocol supporting controlled initial conditions, blind randomized trial
-    ordering, and >=30 rollouts per condition for posterior separation
-  - A scalar or ordinal task-completion metric that admits Bernoulli or ordinal likelihood modeling
-  - Finetuning data budget of at least a small fraction (e.g., 15–30%) of what from-scratch training would
-    require
+  - A diverse pretraining corpus with sufficient task breadth (hundreds of distinct
+    tasks) to encode transferable visuomotor structure
+  - A downstream evaluation protocol supporting controlled initial conditions, blind
+    randomized trial ordering, and >=30 rollouts per condition for posterior separation
+  - A scalar or ordinal task-completion metric that admits Bernoulli or ordinal likelihood
+    modeling
+  - Finetuning data budget of at least a small fraction (e.g., 15–30%) of what from-scratch
+    training would require
   failure_modes:
-  - Tasks requiring precise initial-pose-dependent execution where the pretrained policy's initial behavior
-    distribution is misaligned, causing timeout or non-movement failures (e.g., robot frozen at initial
-    pose)
-  - Downstream tasks with demonstration counts too low (e.g., <50 demos) for finetuning to overcome pretraining
-    distribution mismatch
-  - Pretrained model without finetuning applied to seen tasks—nonzero but sub-baseline success rate due
-    to lack of task-specific adaptation
-  - Evaluation with insufficient trial counts where Beta posteriors overlap, making Compact Letter Display
-    unable to certify significance even when a true difference exists
-  - Pretraining corpus lacking sufficient diversity for a given downstream domain, yielding no measurable
-    advantage over from-scratch training
+  - Tasks requiring precise initial-pose-dependent execution where the pretrained
+    policy's initial behavior distribution is misaligned, causing timeout or non-movement
+    failures (e.g., robot frozen at initial pose)
+  - Downstream tasks with demonstration counts too low (e.g., <50 demos) for finetuning
+    to overcome pretraining distribution mismatch
+  - Pretrained model without finetuning applied to seen tasks—nonzero but sub-baseline
+    success rate due to lack of task-specific adaptation
+  - Evaluation with insufficient trial counts where Beta posteriors overlap, making
+    Compact Letter Display unable to certify significance even when a true difference
+    exists
+  - Pretraining corpus lacking sufficient diversity for a given downstream domain,
+    yielding no measurable advantage over from-scratch training
 sources:
 - id: ARXIV-2507.05331
   title: A careful examination of large behavior models for multitask dexterous manipulation
@@ -211,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,143 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4cd4d802a07839885f9ec21186bca92995fd7227fe713453c778c263a5b57c70
-one_sentence_insight: Refitting creatinine and cystatin C equations without a race variable, then combining
-  both markers, estimates kidney function more accurately and equitably than any single-marker or race-adjusted
-  equation.
-the_trick: Instead of simply deleting the Black race coefficient from the existing creatinine equation—which
-  would swing the bias from overestimation to severe underestimation—the team re-estimated every regression
-  coefficient from scratch with race removed as a variable, then built a joint creatinine–cystatin C model
-  so that the two markers' complementary information cancels out marker-specific biases.
-counterfactual: Simply removing the Black race coefficient (the ASR-NB shortcut) underestimated measured
-  GFR in Black participants by a median of 7.1 ml/min/1.73 m², which is worse than the overestimation
-  the coefficient was originally meant to correct, making the shortcut more harmful than the practice
-  it replaced.
+one_sentence_insight: Refitting creatinine and cystatin C equations without a race
+  variable, then combining both markers, estimates kidney function more accurately
+  and equitably than any single-marker or race-adjusted equation.
+the_trick: Instead of simply deleting the Black race coefficient from the existing
+  creatinine equation—which would swing the bias from overestimation to severe underestimation—the
+  team re-estimated every regression coefficient from scratch with race removed as
+  a variable, then built a joint creatinine–cystatin C model so that the two markers'
+  complementary information cancels out marker-specific biases.
+counterfactual: Simply removing the Black race coefficient (the ASR-NB shortcut) underestimated
+  measured GFR in Black participants by a median of 7.1 ml/min/1.73 m², which is worse
+  than the overestimation the coefficient was originally meant to correct, making
+  the shortcut more harmful than the practice it replaced.
 enabling_conditions:
-- Two independent filtration markers (creatinine and cystatin C) whose biases are driven by different
-  physiological factors (muscle mass vs. production rate), enabling cancellation when combined.
-- Large pooled development data sets (8254 and 5352 participants) with sufficient Black representation
-  (31.5% and 39.7%) to refit all regression coefficients without race as a variable.
-- External validation data set with measured GFR via exogenous filtration marker clearance to benchmark
-  all candidate equations against a ground-truth reference.
+- Two independent filtration markers (creatinine and cystatin C) whose biases are
+  driven by different physiological factors (muscle mass vs. production rate), enabling
+  cancellation when combined.
+- Large pooled development data sets (8254 and 5352 participants) with sufficient
+  Black representation (31.5% and 39.7%) to refit all regression coefficients without
+  race as a variable.
+- External validation data set with measured GFR via exogenous filtration marker clearance
+  to benchmark all candidate equations against a ground-truth reference.
 problem_structure:
-  objects: Serum creatinine concentration (mg/dL), serum cystatin C concentration (mg/mL), age, sex, and
-    race as a categorical covariate, all fed into a log-linear regression model whose output is estimated
-    GFR (ml/min/1.73 m²).
-  unknown: A set of regression coefficients (intercept, creatinine exponent, age coefficient, sex multiplier,
-    optionally cystatin C exponent) that map observable biomarkers to GFR estimates with minimal bias
-    and minimal differential bias across race groups.
-  constraints: Race is a social construct, not a biological variable, so it must not appear as an explanatory
-    variable; the equation must remain a log-linear function of creatinine (and optionally cystatin C)
-    with sex- and age-dependent terms; accuracy must be validated against measured GFR from exogenous
-    filtration marker clearance.
-  objective: Minimize both overall bias (median difference between estimated and measured GFR) and differential
-    bias (the gap in median bias between Black and non-Black participants), while maximizing P30 (proportion
-    of estimates within 30% of measured GFR) and GFR category agreement.
-  regime: Ambulatory adults with stable kidney function, evaluated across a spectrum of GFR stages from
-    normal to severe chronic kidney disease, in a population-based validation setting.
-  invariants: The log-linear structural form of the equation (intercept × creatinine power × age power
-    × sex multiplier) is preserved; cystatin C is produced at a relatively constant rate independent of
-    muscle mass, making its relationship to GFR invariant across the factors that confound creatinine.
+  objects: Serum creatinine concentration (mg/dL), serum cystatin C concentration
+    (mg/mL), age, sex, and race as a categorical covariate, all fed into a log-linear
+    regression model whose output is estimated GFR (ml/min/1.73 m²).
+  unknown: A set of regression coefficients (intercept, creatinine exponent, age coefficient,
+    sex multiplier, optionally cystatin C exponent) that map observable biomarkers
+    to GFR estimates with minimal bias and minimal differential bias across race groups.
+  constraints: Race is a social construct, not a biological variable, so it must not
+    appear as an explanatory variable; the equation must remain a log-linear function
+    of creatinine (and optionally cystatin C) with sex- and age-dependent terms; accuracy
+    must be validated against measured GFR from exogenous filtration marker clearance.
+  objective: Minimize both overall bias (median difference between estimated and measured
+    GFR) and differential bias (the gap in median bias between Black and non-Black
+    participants), while maximizing P30 (proportion of estimates within 30% of measured
+    GFR) and GFR category agreement.
+  regime: Ambulatory adults with stable kidney function, evaluated across a spectrum
+    of GFR stages from normal to severe chronic kidney disease, in a population-based
+    validation setting.
+  invariants: The log-linear structural form of the equation (intercept × creatinine
+    power × age power × sex multiplier) is preserved; cystatin C is produced at a
+    relatively constant rate independent of muscle mass, making its relationship to
+    GFR invariant across the factors that confound creatinine.
 failed_attempts:
 - approach: CKD-EPI 2009 creatinine equation with Black race coefficient (ASR)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Black race coefficient (1.159) overestimated measured GFR in Black participants by
-    a median of 3.7 ml/min/1.73 m² and minimally overestimated it in non-Black participants by 0.5 ml/min/1.73
-    m², producing a differential bias of 3.2 ml/min/1.73 m²; race as a proxy for biology conflated a social
-    category with a physiological variable, and the coefficient could not be identified as a true biological
-    constant.
+  why_it_failed: The Black race coefficient (1.159) overestimated measured GFR in
+    Black participants by a median of 3.7 ml/min/1.73 m² and minimally overestimated
+    it in non-Black participants by 0.5 ml/min/1.73 m², producing a differential bias
+    of 3.2 ml/min/1.73 m²; race as a proxy for biology conflated a social category
+    with a physiological variable, and the coefficient could not be identified as
+    a true biological constant.
   span: s:020
-- approach: ASR-NB — simply dropping the Black race coefficient from the CKD-EPI 2009 equation
+- approach: ASR-NB — simply dropping the Black race coefficient from the CKD-EPI 2009
+    equation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Removing the 1.159 multiplier without refitting any other coefficient swung the bias
-    sharply in the opposite direction, underestimating measured GFR in Black participants by a median
-    of 7.1 ml/min/1.73 m² (95% CI, 5.9 to 8.8), which is worse than the original overestimation the coefficient
-    was meant to correct.
+  why_it_failed: Removing the 1.159 multiplier without refitting any other coefficient
+    swung the bias sharply in the opposite direction, underestimating measured GFR
+    in Black participants by a median of 7.1 ml/min/1.73 m² (95% CI, 5.9 to 8.8),
+    which is worse than the original overestimation the coefficient was meant to correct.
   span: s:003
 - approach: AS — refitting the creatinine-only equation without race
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Refitting without race reduced the bias in Black participants to 3.6 ml/min/1.73 m² but
-    introduced a 3.9 ml/min/1.73 m² overestimation in non-Black participants, because creatinine alone
-    still carries muscle-mass-related variation that the refit cannot disentangle without a second, complementary
-    marker.
+  why_it_failed: Refitting without race reduced the bias in Black participants to
+    3.6 ml/min/1.73 m² but introduced a 3.9 ml/min/1.73 m² overestimation in non-Black
+    participants, because creatinine alone still carries muscle-mass-related variation
+    that the refit cannot disentangle without a second, complementary marker.
   span: s:020
 - approach: Cystatin C equation alone (race-free)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The cystatin C equation was nearly unbiased in both groups but had lower P30 and lesser
-    GFR category agreement than combined equations, meaning a single-marker cystatin C model lacked the
-    predictive power needed for reliable clinical classification despite minimal bias.
+  why_it_failed: The cystatin C equation was nearly unbiased in both groups but had
+    lower P30 and lesser GFR category agreement than combined equations, meaning a
+    single-marker cystatin C model lacked the predictive power needed for reliable
+    clinical classification despite minimal bias.
   span: s:022
 operator_interface:
   requires:
-  - Two or more noisy estimators of the same latent quantity whose error sources are partially independent
-  - A training set with sufficient sample size and subgroup diversity to refit all coefficients after
-    removing a confounded variable
-  - A log-linear (or otherwise re-estimable) regression framework where coefficient removal does not collapse
-    the model
+  - Two or more noisy estimators of the same latent quantity whose error sources are
+    partially independent
+  - A training set with sufficient sample size and subgroup diversity to refit all
+    coefficients after removing a confounded variable
+  - A log-linear (or otherwise re-estimable) regression framework where coefficient
+    removal does not collapse the model
   produces:
-  - A single combined estimator with lower differential bias across subgroups than any single-marker estimator
-    alone
-  - Quantified subgroup-level accuracy metrics (bias, within-threshold proportion, category agreement)
-    for each subgroup
+  - A single combined estimator with lower differential bias across subgroups than
+    any single-marker estimator alone
+  - Quantified subgroup-level accuracy metrics (bias, within-threshold proportion,
+    category agreement) for each subgroup
   conflicts_with:
-  - When only one marker is available, the combined estimator degenerates to the single-marker refit which
-    retains systematic subgroup bias
-  - When the removed variable's coefficient was compensating for a real biological confound not captured
-    by the second marker, residual subgroup bias persists
+  - When only one marker is available, the combined estimator degenerates to the single-marker
+    refit which retains systematic subgroup bias
+  - When the removed variable's coefficient was compensating for a real biological
+    confound not captured by the second marker, residual subgroup bias persists
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Remove a confounded covariate from a regression model, refit all remaining coefficients
-    on the full population, and combine a second partially-independent estimator of the same latent quantity
-    to cancel marker-specific biases that the removed covariate was proxying.
+  abstract_form: 'Remove a confounded covariate from a regression model, refit all
+    remaining coefficients on the full population, and combine a second partially-independent
+    estimator of the same latent quantity to cancel marker-specific biases that the
+    removed covariate was proxying.
 
     '
-  before_state: 'A regression model that includes a socially-constructed (non-biological) covariate whose
-    coefficient absorbs systematic error in one subgroup, creating differential bias between subgroups
-    when the coefficient is simply set to its neutral value.
+  before_state: 'A regression model that includes a socially-constructed (non-biological)
+    covariate whose coefficient absorbs systematic error in one subgroup, creating
+    differential bias between subgroups when the coefficient is simply set to its
+    neutral value.
 
     '
-  obstacle: 'Simply zeroing out (or setting to unity) the confounded covariate''s coefficient does not
-    recover the true relationship because the remaining coefficients were optimized under the assumption
-    that the covariate was present; the resulting estimator over-corrects or under-corrects in the affected
-    subgroup, and no single-marker refit eliminates the residual subgroup bias entirely.
+  obstacle: 'Simply zeroing out (or setting to unity) the confounded covariate''s
+    coefficient does not recover the true relationship because the remaining coefficients
+    were optimized under the assumption that the covariate was present; the resulting
+    estimator over-corrects or under-corrects in the affected subgroup, and no single-marker
+    refit eliminates the residual subgroup bias entirely.
 
     '
-  transformation: '(1) Remove the confounded covariate from the regression and re-estimate all remaining
-    coefficients jointly on the full population, producing a refit model whose coefficients now absorb
-    the average effect previously carried by the covariate. (2) Introduce a second estimator of the same
-    latent quantity whose error sources are partially independent of the first estimator''s residual biases,
-    and fit a joint model on both estimators (again without the confounded covariate), so that the second
-    estimator''s complementary information cancels the first estimator''s subgroup-specific residual bias.
+  transformation: '(1) Remove the confounded covariate from the regression and re-estimate
+    all remaining coefficients jointly on the full population, producing a refit model
+    whose coefficients now absorb the average effect previously carried by the covariate.
+    (2) Introduce a second estimator of the same latent quantity whose error sources
+    are partially independent of the first estimator''s residual biases, and fit a
+    joint model on both estimators (again without the confounded covariate), so that
+    the second estimator''s complementary information cancels the first estimator''s
+    subgroup-specific residual bias.
 
     '
-  invariant_exploited: 'Partial independence of error sources: two estimators of the same latent variable
-    driven by different confounders have partially orthogonal bias vectors, so their combination reduces
-    the norm of the residual bias in every subgroup below the bias of either estimator alone.
+  invariant_exploited: 'Partial independence of error sources: two estimators of the
+    same latent variable driven by different confounders have partially orthogonal
+    bias vectors, so their combination reduces the norm of the residual bias in every
+    subgroup below the bias of either estimator alone.
 
     '
-  cost_paid: 'Requires measurement of a second marker (additional assay cost and clinical infrastructure);
-    the refit model still exhibits non-zero differential bias between subgroups (reduced but not eliminated);
-    the second marker may itself have population-specific confounders.
+  cost_paid: 'Requires measurement of a second marker (additional assay cost and clinical
+    infrastructure); the refit model still exhibits non-zero differential bias between
+    subgroups (reduced but not eliminated); the second marker may itself have population-specific
+    confounders.
 
     '
   preconditions:
-  - At least two estimators of the same latent quantity with partially independent error structures are
-    available
-  - The confounded covariate can be removed from the regression without collapsing the model (i.e., remaining
-    predictors are sufficient for identifiability)
-  - Training data contain enough subgroup diversity to refit coefficients that generalize across subgroups
+  - At least two estimators of the same latent quantity with partially independent
+    error structures are available
+  - The confounded covariate can be removed from the regression without collapsing
+    the model (i.e., remaining predictors are sufficient for identifiability)
+  - Training data contain enough subgroup diversity to refit coefficients that generalize
+    across subgroups
   failure_modes:
-  - If only one estimator is available, the refit alone cannot cancel the subgroup-specific residual bias
-    and systematic accuracy differences persist
-  - If the second estimator's error sources are highly correlated with the first estimator's, the bias
-    cancellation is minimal
-  - If the confounded covariate was proxying a real biological variable not captured by the second marker,
-    residual subgroup bias remains and may shift disease prevalence estimates in opposite directions for
-    different subgroups
+  - If only one estimator is available, the refit alone cannot cancel the subgroup-specific
+    residual bias and systematic accuracy differences persist
+  - If the second estimator's error sources are highly correlated with the first estimator's,
+    the bias cancellation is minimal
+  - If the confounded covariate was proxying a real biological variable not captured
+    by the second marker, residual subgroup bias remains and may shift disease prevalence
+    estimates in opposite directions for different subgroups
 sources:
 - id: PMC-8822996
   title: New Creatinine- and Cystatin C–Based Equations to Estimate GFR without Race
@@ -192,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

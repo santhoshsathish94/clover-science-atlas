@@ -12,147 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cac98f9cc0aac3b9686666c8027075f30b7cfa961af3d2499363b1caba71b7fa
-one_sentence_insight: A deep CNN trained on 757 fine-grained skin-disease classes via a recursive taxonomy-partitioning
-  algorithm matches board-certified dermatologists on three critical cancer classification tasks.
-the_trick: The authors partition a 2,032-disease taxonomy into 757 fine-grained training classes using
-  a recursive algorithm with a maxClassSize hyperparameter of 1,000, ensuring each training class has
-  enough data while keeping clinically similar diseases grouped. At inference, coarse-class probabilities
-  are recovered by summing descendant training-class probabilities according to the taxonomy tree, so
-  the network learns rich fine-grained features but predicts at any granularity. This two-level design
+one_sentence_insight: A deep CNN trained on 757 fine-grained skin-disease classes
+  via a recursive taxonomy-partitioning algorithm matches board-certified dermatologists
+  on three critical cancer classification tasks.
+the_trick: The authors partition a 2,032-disease taxonomy into 757 fine-grained training
+  classes using a recursive algorithm with a maxClassSize hyperparameter of 1,000,
+  ensuring each training class has enough data while keeping clinically similar diseases
+  grouped. At inference, coarse-class probabilities are recovered by summing descendant
+  training-class probabilities according to the taxonomy tree, so the network learns
+  rich fine-grained features but predicts at any granularity. This two-level design
   lets the CNN leverage far more discriminative signal than direct coarse-class training.
-counterfactual: Without the fine-grained partitioning, a CNN trained directly on three or nine coarse
-  classes achieves inferior accuracy (69.4 ± 0.8% vs. 72.1 ± 0.9% on three-way classification), because
-  coarse labels waste the discriminative structure available in the taxonomy. The network cannot learn
-  the nuanced inter-class boundaries that fine-grained supervision provides.
+counterfactual: Without the fine-grained partitioning, a CNN trained directly on three
+  or nine coarse classes achieves inferior accuracy (69.4 ± 0.8% vs. 72.1 ± 0.9% on
+  three-way classification), because coarse labels waste the discriminative structure
+  available in the taxonomy. The network cannot learn the nuanced inter-class boundaries
+  that fine-grained supervision provides.
 enabling_conditions:
-- Large-scale dataset of 129,450 clinical images spanning 2,032 diseases organized in a tree-structured
-  taxonomy by dermatologists
-- Transfer learning from a CNN pretrained on 1.28 million ImageNet images (GoogLeNet Inception v3)
-- Recursive disease-partitioning algorithm with maxClassSize hyperparameter to balance class granularity
-  and data sufficiency
-- Taxonomy summation rule to recover coarse inference-class probabilities from fine-grained training-class
-  outputs
-- Biopsy-proven independent test sets from three repositories with no overlap to training data
+- Large-scale dataset of 129,450 clinical images spanning 2,032 diseases organized
+  in a tree-structured taxonomy by dermatologists
+- Transfer learning from a CNN pretrained on 1.28 million ImageNet images (GoogLeNet
+  Inception v3)
+- Recursive disease-partitioning algorithm with maxClassSize hyperparameter to balance
+  class granularity and data sufficiency
+- Taxonomy summation rule to recover coarse inference-class probabilities from fine-grained
+  training-class outputs
+- Biopsy-proven independent test sets from three repositories with no overlap to training
+  data
 problem_structure:
-  objects: A tree-structured taxonomy of 2,032 diseases with three root nodes (benign, malignant, non-neoplastic),
-    a set of 129,450 clinical images (photographic and dermoscopic), and a deep convolutional neural network
-    mapping raw pixels to a probability distribution over disease classes.
-  unknown: A mapping from raw skin-lesion images to correct diagnostic class probabilities at multiple
-    taxonomy levels, such that sensitivity-specificity performance matches or exceeds board-certified
-    dermatologists on biopsy-proven test sets.
-  constraints: Training classes must each contain sufficient images (maxClassSize = 1,000) to avoid data
-    starvation; inference classes are recovered by summing descendant training-class probabilities; the
-    network must handle photographic variability in zoom, angle, and lighting; test sets must have no
-    overlap with training data.
-  objective: Maximize sensitivity-specificity AUC on three binary classification tasks (keratinocyte carcinoma
-    vs. benign, melanoma vs. benign nevus in standard and dermoscopic images) relative to dermatologist
-    performance.
-  regime: Large-sample regime with 129,450 training images across 757 fine-grained classes, evaluated
-    on thousands of biopsy-proven test images; fine-grained supervision regime where taxonomy depth provides
-    discriminative signal beyond coarse labels.
-  invariants: The taxonomy tree structure is fixed and shared between training and inference; training-class
-    probabilities sum to 1.0; inference-class probabilities are deterministic sums of descendant training-class
-    probabilities; the network architecture and preprocessing pipeline are identical for photographic
-    and dermoscopic inputs.
+  objects: A tree-structured taxonomy of 2,032 diseases with three root nodes (benign,
+    malignant, non-neoplastic), a set of 129,450 clinical images (photographic and
+    dermoscopic), and a deep convolutional neural network mapping raw pixels to a
+    probability distribution over disease classes.
+  unknown: A mapping from raw skin-lesion images to correct diagnostic class probabilities
+    at multiple taxonomy levels, such that sensitivity-specificity performance matches
+    or exceeds board-certified dermatologists on biopsy-proven test sets.
+  constraints: Training classes must each contain sufficient images (maxClassSize
+    = 1,000) to avoid data starvation; inference classes are recovered by summing
+    descendant training-class probabilities; the network must handle photographic
+    variability in zoom, angle, and lighting; test sets must have no overlap with
+    training data.
+  objective: Maximize sensitivity-specificity AUC on three binary classification tasks
+    (keratinocyte carcinoma vs. benign, melanoma vs. benign nevus in standard and
+    dermoscopic images) relative to dermatologist performance.
+  regime: Large-sample regime with 129,450 training images across 757 fine-grained
+    classes, evaluated on thousands of biopsy-proven test images; fine-grained supervision
+    regime where taxonomy depth provides discriminative signal beyond coarse labels.
+  invariants: The taxonomy tree structure is fixed and shared between training and
+    inference; training-class probabilities sum to 1.0; inference-class probabilities
+    are deterministic sums of descendant training-class probabilities; the network
+    architecture and preprocessing pipeline are identical for photographic and dermoscopic
+    inputs.
 failed_attempts:
-- approach: Hand-crafted feature extraction with lesion segmentation and domain-specific visual features
-    fed to classical classifiers
+- approach: Hand-crafted feature extraction with lesion segmentation and domain-specific
+    visual features fed to classical classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior systems relied on extensive preprocessing, lesion segmentation, and extraction
-    of hand-crafted visual features, which limited robustness and could not handle the photographic variability
-    in zoom, angle, and lighting inherent in real-world clinical images.
+  why_it_failed: Prior systems relied on extensive preprocessing, lesion segmentation,
+    and extraction of hand-crafted visual features, which limited robustness and could
+    not handle the photographic variability in zoom, angle, and lighting inherent
+    in real-world clinical images.
   span: s:004
-- approach: CNNs trained on small datasets focused on standardized dermoscopy or histological images
+- approach: CNNs trained on small datasets focused on standardized dermoscopy or histological
+    images
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous datasets were two orders of magnitude smaller than 129,450 images and focused
-    on highly standardized imaging modalities, so models lacked the generalization capability needed for
-    the photographic variability of real-world clinical skin-lesion images.
+  why_it_failed: Previous datasets were two orders of magnitude smaller than 129,450
+    images and focused on highly standardized imaging modalities, so models lacked
+    the generalization capability needed for the photographic variability of real-world
+    clinical skin-lesion images.
   span: s:002
-- approach: CNN trained directly on coarse diagnostic categories without fine-grained taxonomy partitioning
+- approach: CNN trained directly on coarse diagnostic categories without fine-grained
+    taxonomy partitioning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Training directly on three or nine coarse classes yields inferior accuracy (69.4 ± 0.8%
-    vs. 72.1 ± 0.9% on three-way classification) because coarse labels discard the discriminative structure
-    available in fine-grained disease subtypes within the taxonomy.
+  why_it_failed: Training directly on three or nine coarse classes yields inferior
+    accuracy (69.4 ± 0.8% vs. 72.1 ± 0.9% on three-way classification) because coarse
+    labels discard the discriminative structure available in fine-grained disease
+    subtypes within the taxonomy.
   span: s:008
 operator_interface:
   requires:
-  - A hierarchical taxonomy (tree-structured DAG) over the target label space with known parent-child
-    relationships
-  - A large-scale dataset whose per-class sample counts are highly imbalanced across the taxonomy
-  - A pretrained deep network backbone whose learned feature hierarchy transfers to the target domain
+  - A hierarchical taxonomy (tree-structured DAG) over the target label space with
+    known parent-child relationships
+  - A large-scale dataset whose per-class sample counts are highly imbalanced across
+    the taxonomy
+  - A pretrained deep network backbone whose learned feature hierarchy transfers to
+    the target domain
   - A tunable maxClassSize hyperparameter bounding the maximum training-class cardinality
   produces:
-  - A probability distribution over fine-grained training classes that can be losslessly aggregated to
-    any coarser inference class via taxonomy-tree summation
-  - A single end-to-end trainable model operating on raw pixels without hand-crafted feature extraction
+  - A probability distribution over fine-grained training classes that can be losslessly
+    aggregated to any coarser inference class via taxonomy-tree summation
+  - A single end-to-end trainable model operating on raw pixels without hand-crafted
+    feature extraction
   conflicts_with:
-  - Taxonomy trees where descendant classes are not mutually exclusive (probabilities would double-count)
-  - Domains where the pretrained backbone's feature hierarchy is orthogonal to the target domain's discriminative
-    features
-  - Tasks requiring contextual or multi-modal information beyond the single-image input
+  - Taxonomy trees where descendant classes are not mutually exclusive (probabilities
+    would double-count)
+  - Domains where the pretrained backbone's feature hierarchy is orthogonal to the
+    target domain's discriminative features
+  - Tasks requiring contextual or multi-modal information beyond the single-image
+    input
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Recursively partition a large, hierarchically structured label space into fine-grained
-    training classes of bounded cardinality, train a single classifier end-to-end on the fine-grained
-    partition, then recover coarse-grained predictions by summing descendant-class probabilities along
-    the hierarchy tree.
+  abstract_form: 'Recursively partition a large, hierarchically structured label space
+    into fine-grained training classes of bounded cardinality, train a single classifier
+    end-to-end on the fine-grained partition, then recover coarse-grained predictions
+    by summing descendant-class probabilities along the hierarchy tree.
 
     '
-  before_state: 'A large label space organized as a tree with highly imbalanced per-class sample counts;
-    a classifier must predict at multiple granularity levels (both fine and coarse) from raw inputs, but
-    training directly on coarse classes yields insufficient discriminative resolution, while training
-    on fine classes yields too few samples per class.
+  before_state: 'A large label space organized as a tree with highly imbalanced per-class
+    sample counts; a classifier must predict at multiple granularity levels (both
+    fine and coarse) from raw inputs, but training directly on coarse classes yields
+    insufficient discriminative resolution, while training on fine classes yields
+    too few samples per class.
 
     '
-  obstacle: 'The granularity of the training label space creates a bias-variance tradeoff: coarse classes
-    aggregate too many heterogeneous sub-classes (data bias, poor discriminability), while maximally fine
-    classes have too few samples for reliable learning (high variance). No single fixed granularity simultaneously
-    satisfies both constraints.
+  obstacle: 'The granularity of the training label space creates a bias-variance tradeoff:
+    coarse classes aggregate too many heterogeneous sub-classes (data bias, poor discriminability),
+    while maximally fine classes have too few samples for reliable learning (high
+    variance). No single fixed granularity simultaneously satisfies both constraints.
 
     '
-  transformation: 'Apply a recursive partitioning algorithm over the taxonomy tree: starting from the
-    root, descend and create a training class at each node whose descendant sample count falls below a
-    threshold maxClassSize, yielding 757 fine-grained training classes from 2,032 diseases. Train a single
-    network end-to-end on these fine-grained classes. At inference, recover any coarser inference-class
-    probability by summing the probabilities of all descendant training classes in the taxonomy tree (P(u)
-    = Σ P(c) for all descendant training leaves c of u).
+  transformation: 'Apply a recursive partitioning algorithm over the taxonomy tree:
+    starting from the root, descend and create a training class at each node whose
+    descendant sample count falls below a threshold maxClassSize, yielding 757 fine-grained
+    training classes from 2,032 diseases. Train a single network end-to-end on these
+    fine-grained classes. At inference, recover any coarser inference-class probability
+    by summing the probabilities of all descendant training classes in the taxonomy
+    tree (P(u) = Σ P(c) for all descendant training leaves c of u).
 
     '
-  invariant_exploited: 'The additive probability identity over a partition tree: if the training classes
-    form a disjoint partition of the inference-class label set, then the probability of any ancestor node
-    equals the sum of probabilities of its descendant training leaves, preserving total probability mass
-    (Σ P(all leaves) = 1).
+  invariant_exploited: 'The additive probability identity over a partition tree: if
+    the training classes form a disjoint partition of the inference-class label set,
+    then the probability of any ancestor node equals the sum of probabilities of its
+    descendant training leaves, preserving total probability mass (Σ P(all leaves)
+    = 1).
 
     '
-  cost_paid: 'Requires a carefully curated taxonomy tree with clinically meaningful parent-child relationships;
-    introduces a hyperparameter (maxClassSize) whose tuning affects the granularity-resolution tradeoff;
-    the fine-grained partition increases the output dimensionality of the classifier head (757 classes
-    vs. 3–9 coarse classes), slightly increasing inference cost.
+  cost_paid: 'Requires a carefully curated taxonomy tree with clinically meaningful
+    parent-child relationships; introduces a hyperparameter (maxClassSize) whose tuning
+    affects the granularity-resolution tradeoff; the fine-grained partition increases
+    the output dimensionality of the classifier head (757 classes vs. 3–9 coarse classes),
+    slightly increasing inference cost.
 
     '
   preconditions:
-  - The label space admits a tree-structured taxonomy with mutually exclusive descendant classes at each
-    level
-  - Sufficient total training data exists so that even the finest partitioned classes have adequate sample
-    counts
-  - A pretrained backbone exists whose learned features transfer to the target domain (transfer learning
-    prerequisite)
-  - The maxClassSize threshold is chosen to balance per-class sample sufficiency against within-class
-    heterogeneity
+  - The label space admits a tree-structured taxonomy with mutually exclusive descendant
+    classes at each level
+  - Sufficient total training data exists so that even the finest partitioned classes
+    have adequate sample counts
+  - A pretrained backbone exists whose learned features transfer to the target domain
+    (transfer learning prerequisite)
+  - The maxClassSize threshold is chosen to balance per-class sample sufficiency against
+    within-class heterogeneity
   failure_modes:
-  - If the taxonomy tree is poorly constructed (e.g., clinically dissimilar diseases grouped as siblings),
-    the descendant-probability summation aggregates semantically incoherent classes, degrading coarse-class
-    accuracy
-  - If descendant classes are not mutually exclusive (overlapping labels), probability mass is double-counted
-    during aggregation, violating the additive identity
-  - If maxClassSize is set too low, training classes become too fine-grained with insufficient samples
-    per class, leading to overfitting; if set too high, classes become too coarse and the partitioning
-    degenerates to direct coarse-class training
-  - If the pretrained backbone's feature space is misaligned with the target domain, fine-grained partitioning
-    cannot compensate for fundamental representational mismatch
+  - If the taxonomy tree is poorly constructed (e.g., clinically dissimilar diseases
+    grouped as siblings), the descendant-probability summation aggregates semantically
+    incoherent classes, degrading coarse-class accuracy
+  - If descendant classes are not mutually exclusive (overlapping labels), probability
+    mass is double-counted during aggregation, violating the additive identity
+  - If maxClassSize is set too low, training classes become too fine-grained with
+    insufficient samples per class, leading to overfitting; if set too high, classes
+    become too coarse and the partitioning degenerates to direct coarse-class training
+  - If the pretrained backbone's feature space is misaligned with the target domain,
+    fine-grained partitioning cannot compensate for fundamental representational mismatch
 sources:
 - id: PMC-8382232
   title: Dermatologist-level classification of skin cancer with deep neural networks
@@ -198,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

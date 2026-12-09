@@ -12,134 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0da4de2208bc1642fb7aaa60bf933eef4443686f6e8f71769a1bcf3e882ddc7e
-one_sentence_insight: A graph neural network with explicit three-body angular terms and smooth cutoff
-  basis functions can serve as a universal interatomic potential across 89 elements.
-the_trick: M3GNet replaces simple pairwise bond features with a many-body-to-bond graph convolution that
-  expands three-body angular interactions using spherical Bessel functions and spherical harmonics, capturing
-  distances, angles, and dihedral angles between neighboring atoms. Elemental identity is encoded as a
-  learnable embedding vector per atom node, avoiding combinatorial explosion when scaling to multi-element
-  chemistries. Smooth cutoff basis functions whose first and second derivatives vanish at the cutoff radius
-  guarantee continuous energies, forces, and stresses.
-counterfactual: Without the three-body angular expansion, the model lacks physical constraints on how
-  bond angles influence energy, reducing it to a pairwise-distance model unsuitable as an interatomic
-  potential. Without smooth cutoffs, forces and stresses would be discontinuous at the cutoff boundary,
-  making molecular dynamics and structural relaxation unreliable.
+one_sentence_insight: A graph neural network with explicit three-body angular terms
+  and smooth cutoff basis functions can serve as a universal interatomic potential
+  across 89 elements.
+the_trick: M3GNet replaces simple pairwise bond features with a many-body-to-bond
+  graph convolution that expands three-body angular interactions using spherical Bessel
+  functions and spherical harmonics, capturing distances, angles, and dihedral angles
+  between neighboring atoms. Elemental identity is encoded as a learnable embedding
+  vector per atom node, avoiding combinatorial explosion when scaling to multi-element
+  chemistries. Smooth cutoff basis functions whose first and second derivatives vanish
+  at the cutoff radius guarantee continuous energies, forces, and stresses.
+counterfactual: Without the three-body angular expansion, the model lacks physical
+  constraints on how bond angles influence energy, reducing it to a pairwise-distance
+  model unsuitable as an interatomic potential. Without smooth cutoffs, forces and
+  stresses would be discontinuous at the cutoff boundary, making molecular dynamics
+  and structural relaxation unreliable.
 enabling_conditions:
-- 'Massive training corpus: Materials Project DFT relaxations covering 89 elements with energies, forces,
-  and stresses as targets'
-- Three-body angular expansion via spherical Bessel functions and spherical harmonics within a 4 Å cutoff
+- 'Massive training corpus: Materials Project DFT relaxations covering 89 elements
+  with energies, forces, and stresses as targets'
+- Three-body angular expansion via spherical Bessel functions and spherical harmonics
+  within a 4 Å cutoff
 - Smooth cutoff basis functions with vanishing first and second derivatives at r_c
-- Learnable per-element embedding vectors enabling extension to new chemistries without combinatorial
-  scaling
+- Learnable per-element embedding vectors enabling extension to new chemistries without
+  combinatorial scaling
 - Joint training on energies, forces, and stresses simultaneously (not energies alone)
 problem_structure:
-  objects: Crystal structures represented as materials graphs with atom nodes, bond edges, and three-body
-    angular interactions, parameterized by atomic numbers, fractional coordinates, and lattice vectors.
-  unknown: A mapping from atomic graph structure to potential energy, forces on each atom, and stress
-    tensor of the crystal — valid across arbitrary compositions and crystal types spanning 89 elements.
-  constraints: Energies, forces, and stresses must be continuous and differentiable with respect to atomic
-    positions. The cutoff radius must enforce smooth decay (first and second derivatives vanish at r_c).
-    Element interactions must not scale combinatorially with the number of elements.
-  objective: Minimize mean absolute error on held-out test set for energy (eV/atom), force (eV/Å), and
-    stress (GPa) simultaneously, while maintaining physical continuity for downstream atomistic simulations.
-  regime: Multi-element inorganic crystalline materials at 0 K DFT-relaxed geometries, covering 89 elements
-    from the Materials Project database (~1.5 million structures).
-  invariants: Energy is extensive (scales with number of atoms). Forces obey Newton's third law (equal
-    and opposite). Stress is symmetric. The potential energy surface must be single-valued and continuous
-    in atomic coordinates.
+  objects: Crystal structures represented as materials graphs with atom nodes, bond
+    edges, and three-body angular interactions, parameterized by atomic numbers, fractional
+    coordinates, and lattice vectors.
+  unknown: A mapping from atomic graph structure to potential energy, forces on each
+    atom, and stress tensor of the crystal — valid across arbitrary compositions and
+    crystal types spanning 89 elements.
+  constraints: Energies, forces, and stresses must be continuous and differentiable
+    with respect to atomic positions. The cutoff radius must enforce smooth decay
+    (first and second derivatives vanish at r_c). Element interactions must not scale
+    combinatorially with the number of elements.
+  objective: Minimize mean absolute error on held-out test set for energy (eV/atom),
+    force (eV/Å), and stress (GPa) simultaneously, while maintaining physical continuity
+    for downstream atomistic simulations.
+  regime: Multi-element inorganic crystalline materials at 0 K DFT-relaxed geometries,
+    covering 89 elements from the Materials Project database (~1.5 million structures).
+  invariants: Energy is extensive (scales with number of atoms). Forces obey Newton's
+    third law (equal and opposite). Stress is symmetric. The potential energy surface
+    must be single-valued and continuous in atomic coordinates.
 failed_attempts:
-- approach: Graph neural networks using interatomic pair distance measures as bond attributes (standard
-    CGCNN-style models)
+- approach: Graph neural networks using interatomic pair distance measures as bond
+    attributes (standard CGCNN-style models)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These models lacked physical constraints such as continuity of energies and forces with
-    changes in bond length and number, making them unsuitable as interatomic potentials despite being
-    effective for general property prediction tasks.
+  why_it_failed: These models lacked physical constraints such as continuity of energies
+    and forces with changes in bond length and number, making them unsuitable as interatomic
+    potentials despite being effective for general property prediction tasks.
   span: s:005
 - approach: Moment tensor potential (MTP) and Behler-Parrinello neural network potentials
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: MTP requires O(n²_elements) regression coefficients just to describe element interactions,
-    causing a combinatorial explosion in regression coefficients when scaling to multi-element chemistries,
-    making extension to the full periodic table practically infeasible without enormous data requirements.
+  why_it_failed: MTP requires O(n²_elements) regression coefficients just to describe
+    element interactions, causing a combinatorial explosion in regression coefficients
+    when scaling to multi-element chemistries, making extension to the full periodic
+    table practically infeasible without enormous data requirements.
   span: s:009
-- approach: Local-environment-based ML-IAPs (Behler-Parrinello NNPs, MTP) applied to narrow chemistries
+- approach: Local-environment-based ML-IAPs (Behler-Parrinello NNPs, MTP) applied
+    to narrow chemistries
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches had been demonstrated only for a limited number of specific crystal
-    systems such as Li₇P₃S₁₁ and LiₓSiᵧ for lithium-ion batteries, not for broad multi-element chemistry
-    across the periodic table.
+  why_it_failed: These approaches had been demonstrated only for a limited number
+    of specific crystal systems such as Li₇P₃S₁₁ and LiₓSiᵧ for lithium-ion batteries,
+    not for broad multi-element chemistry across the periodic table.
   span: s:004
 operator_interface:
   requires:
-  - Input representable as a graph with node features (learnable embeddings) and edge features (distance-based)
+  - Input representable as a graph with node features (learnable embeddings) and edge
+    features (distance-based)
   - A radial cutoff radius defining the interaction neighborhood
-  - Training targets for energy, forces, and stresses (all three needed for derivative accuracy)
-  - Smooth cutoff basis function with vanishing first and second derivatives at the boundary
+  - Training targets for energy, forces, and stresses (all three needed for derivative
+    accuracy)
+  - Smooth cutoff basis function with vanishing first and second derivatives at the
+    boundary
   produces:
-  - Continuous potential energy surface with continuous first and second derivatives (forces and stresses)
-  - Scalable multi-element coverage without combinatorial explosion in descriptor count
-  - Transferable interatomic potential across chemistries within the training element set
+  - Continuous potential energy surface with continuous first and second derivatives
+    (forces and stresses)
+  - Scalable multi-element coverage without combinatorial explosion in descriptor
+    count
+  - Transferable interatomic potential across chemistries within the training element
+    set
   conflicts_with:
   - Chemistries or element combinations absent from the training distribution
-  - Properties dominated by shear moduli or other tensor components poorly captured by the training targets
+  - Properties dominated by shear moduli or other tensor components poorly captured
+    by the training targets
 operator_card:
   operator_class: equivariant_message_passing
-  abstract_form: 'A graph neural network propagates and updates node and edge features through gated message-passing
-    layers with explicit three-body angular expansions (spherical Bessel functions × spherical harmonics)
-    and smooth cutoff basis functions whose first and second derivatives vanish at the interaction boundary,
-    producing a continuous, differentiable scalar energy surface over arbitrary graph-structured inputs.
+  abstract_form: 'A graph neural network propagates and updates node and edge features
+    through gated message-passing layers with explicit three-body angular expansions
+    (spherical Bessel functions × spherical harmonics) and smooth cutoff basis functions
+    whose first and second derivatives vanish at the interaction boundary, producing
+    a continuous, differentiable scalar energy surface over arbitrary graph-structured
+    inputs.
 
     '
-  before_state: 'A set of interacting entities represented as graph nodes with learnable embeddings and
-    pairwise edges with distance-based features, where the target scalar function must be continuous and
-    differentiable with respect to entity positions and counts, but existing descriptor-based approaches
-    either lack derivative continuity or scale combinatorially with the number of entity types.
+  before_state: 'A set of interacting entities represented as graph nodes with learnable
+    embeddings and pairwise edges with distance-based features, where the target scalar
+    function must be continuous and differentiable with respect to entity positions
+    and counts, but existing descriptor-based approaches either lack derivative continuity
+    or scale combinatorially with the number of entity types.
 
     '
-  obstacle: 'Two coupled obstructions: (1) pairwise-only distance descriptors cannot capture angular or
-    many-body interactions, yielding a physically incomplete representation; (2) naive cutoff functions
-    introduce discontinuities in first and second derivatives at the boundary, destroying force and stress
-    continuity; (3) element-pair-specific descriptors scale as O(n²_elements), making full coverage infeasible.
+  obstacle: 'Two coupled obstructions: (1) pairwise-only distance descriptors cannot
+    capture angular or many-body interactions, yielding a physically incomplete representation;
+    (2) naive cutoff functions introduce discontinuities in first and second derivatives
+    at the boundary, destroying force and stress continuity; (3) element-pair-specific
+    descriptors scale as O(n²_elements), making full coverage infeasible.
 
     '
-  transformation: 'Replace pairwise bond features with a many-body-to-bond graph convolution that expands
-    three-body angular terms via spherical Bessel functions and spherical harmonics; update bonds and
-    atoms through gated MLPs; enforce smooth cutoff basis functions h_m(r) defined recursively so that
-    h_m and its first two derivatives vanish at r_c; represent each entity type as a learnable embedding
-    vector rather than explicit pairwise descriptors.
+  transformation: 'Replace pairwise bond features with a many-body-to-bond graph convolution
+    that expands three-body angular terms via spherical Bessel functions and spherical
+    harmonics; update bonds and atoms through gated MLPs; enforce smooth cutoff basis
+    functions h_m(r) defined recursively so that h_m and its first two derivatives
+    vanish at r_c; represent each entity type as a learnable embedding vector rather
+    than explicit pairwise descriptors.
 
     '
-  invariant_exploited: 'Rotational and translational invariance of the scalar energy is preserved by expanding
-    angular information in the basis of spherical harmonics (irreducible representations of SO(3)) and
-    radial information in spherical Bessel functions, ensuring the learned energy is invariant under rigid-body
-    motions of the input configuration.
+  invariant_exploited: 'Rotational and translational invariance of the scalar energy
+    is preserved by expanding angular information in the basis of spherical harmonics
+    (irreducible representations of SO(3)) and radial information in spherical Bessel
+    functions, ensuring the learned energy is invariant under rigid-body motions of
+    the input configuration.
 
     '
-  cost_paid: 'Fixed radial cutoff (5 Å for two-body, 4 Å for three-body) truncates long-range interactions;
-    training requires simultaneous supervision on energy, forces, and stresses (three targets) to control
-    derivative errors; the recursive smooth-cutoff basis adds computational overhead per edge compared
-    to a simple polynomial cutoff; model accuracy degrades outside the training element and chemistry
+  cost_paid: 'Fixed radial cutoff (5 Å for two-body, 4 Å for three-body) truncates
+    long-range interactions; training requires simultaneous supervision on energy,
+    forces, and stresses (three targets) to control derivative errors; the recursive
+    smooth-cutoff basis adds computational overhead per edge compared to a simple
+    polynomial cutoff; model accuracy degrades outside the training element and chemistry
     distribution.
 
     '
   preconditions:
-  - Input must be representable as a graph with a well-defined distance metric and a finite interaction
-    cutoff radius
-  - Entity-type embeddings must be learnable and shared across all graph instances (no per-pair descriptors)
-  - Training data must include derivative-level targets (forces, stresses) in addition to scalar energies
-    to enforce smoothness
-  - Cutoff basis function must satisfy vanishing-derivative boundary conditions (h_m(r_c) = h_m'(r_c)
-    = h_m''(r_c) = 0)
+  - Input must be representable as a graph with a well-defined distance metric and
+    a finite interaction cutoff radius
+  - Entity-type embeddings must be learnable and shared across all graph instances
+    (no per-pair descriptors)
+  - Training data must include derivative-level targets (forces, stresses) in addition
+    to scalar energies to enforce smoothness
+  - Cutoff basis function must satisfy vanishing-derivative boundary conditions (h_m(r_c)
+    = h_m'(r_c) = h_m''(r_c) = 0)
   failure_modes:
-  - Extrapolation to element combinations or structural motifs absent from the training distribution yields
-    unreliable predictions
-  - Properties dominated by shear response (off-diagonal stress components) are poorly predicted even
-    when bulk response is accurate
-  - Very long-range interactions (e.g., electrostatics beyond the cutoff) are not captured, requiring
-    augmentation with explicit long-range models
-  - Training with only scalar energy targets leads to error amplification in derivative predictions (forces,
-    stresses)
+  - Extrapolation to element combinations or structural motifs absent from the training
+    distribution yields unreliable predictions
+  - Properties dominated by shear response (off-diagonal stress components) are poorly
+    predicted even when bulk response is accurate
+  - Very long-range interactions (e.g., electrostatics beyond the cutoff) are not
+    captured, requiring augmentation with explicit long-range models
+  - Training with only scalar energy targets leads to error amplification in derivative
+    predictions (forces, stresses)
 sources:
 - id: W4310135808
   title: A universal graph deep learning interatomic potential for the periodic table
@@ -185,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

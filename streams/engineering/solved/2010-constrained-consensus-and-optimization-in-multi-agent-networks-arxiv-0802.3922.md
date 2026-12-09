@@ -12,136 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c097a7a915369d4b56f5b5bdea1a138d447c29eb8ead9d7fbb84e9875e6ba7df
-one_sentence_insight: Distributed agents with different local constraint sets converge to a common optimal
-  point by interleaving time-varying averaging with local projection, whose nonlinear error provably vanishes.
-the_trick: Decompose each agent's update into a linear averaging term and a nonlinear projection-error
-  term, so the two effects can be analyzed independently. Under doubly stochastic weights the projection
-  error acts as a non-persistent disturbance whose cumulative energy is finite, forcing it to zero over
-  time. This reduces the constrained problem to an effectively unconstrained one where standard transition-matrix
-  convergence machinery applies directly.
-counterfactual: Without the projection step, agents drift outside their feasible constraint sets and the
-  solution is meaningless. Without doubly stochastic weights, some agents' information loses influence
-  over time, the transition matrices converge to a non-uniform vector, and agents settle on different
-  weighted averages rather than a common point in the intersection.
+one_sentence_insight: Distributed agents with different local constraint sets converge
+  to a common optimal point by interleaving time-varying averaging with local projection,
+  whose nonlinear error provably vanishes.
+the_trick: Decompose each agent's update into a linear averaging term and a nonlinear
+  projection-error term, so the two effects can be analyzed independently. Under doubly
+  stochastic weights the projection error acts as a non-persistent disturbance whose
+  cumulative energy is finite, forcing it to zero over time. This reduces the constrained
+  problem to an effectively unconstrained one where standard transition-matrix convergence
+  machinery applies directly.
+counterfactual: Without the projection step, agents drift outside their feasible constraint
+  sets and the solution is meaningless. Without doubly stochastic weights, some agents'
+  information loses influence over time, the transition matrices converge to a non-uniform
+  vector, and agents settle on different weighted averages rather than a common point
+  in the intersection.
 enabling_conditions:
-- Doubly stochastic weight rules ensuring all agents are equally influential in the limit
-- Bounded intercommunication intervals guaranteeing persistent information flow across the time-varying
-  network
+- Doubly stochastic weight rules ensuring all agents are equally influential in the
+  limit
+- Bounded intercommunication intervals guaranteeing persistent information flow across
+  the time-varying network
 - Nonempty intersection of all local constraint sets
 - Strong connectivity of the time-varying communication graph
 problem_structure:
-  objects: m autonomous agents on a time-varying network, each holding a local estimate in R^n, a local
-    closed convex constraint set X_i, and a local objective function f_i. Communication occurs over a
-    time-varying directed graph with neighbor-dependent weights.
-  unknown: A common point x* in the intersection of all constraint sets that also minimizes the sum of
-    local objective functions, reachable using only local neighbor information.
-  constraints: Each agent's estimate must remain in its own closed convex set X_i at every iteration.
-    Agents communicate only with graph neighbors. Weights must be doubly stochastic. The intersection
-    of all constraint sets must be nonempty.
-  objective: Prove that agent estimates converge to a common point in the intersection set, and for the
-    subgradient variant, converge to a minimizer of the global objective over the intersection.
-  regime: Discrete-time iterative regime over a time-varying network with bounded intercommunication intervals;
-    convergence is asymptotic as iterations proceed to infinity.
-  invariants: The Lyapunov function sum_i ||x^i(k) - x||^2 for any x in the intersection is monotonically
-    nonincreasing. The cumulative sum of squared projection errors is finite, forcing individual projection
-    errors to vanish.
+  objects: m autonomous agents on a time-varying network, each holding a local estimate
+    in R^n, a local closed convex constraint set X_i, and a local objective function
+    f_i. Communication occurs over a time-varying directed graph with neighbor-dependent
+    weights.
+  unknown: A common point x* in the intersection of all constraint sets that also
+    minimizes the sum of local objective functions, reachable using only local neighbor
+    information.
+  constraints: Each agent's estimate must remain in its own closed convex set X_i
+    at every iteration. Agents communicate only with graph neighbors. Weights must
+    be doubly stochastic. The intersection of all constraint sets must be nonempty.
+  objective: Prove that agent estimates converge to a common point in the intersection
+    set, and for the subgradient variant, converge to a minimizer of the global objective
+    over the intersection.
+  regime: Discrete-time iterative regime over a time-varying network with bounded
+    intercommunication intervals; convergence is asymptotic as iterations proceed
+    to infinity.
+  invariants: The Lyapunov function sum_i ||x^i(k) - x||^2 for any x in the intersection
+    is monotonically nonincreasing. The cumulative sum of squared projection errors
+    is finite, forcing individual projection errors to vanish.
 failed_attempts:
-- approach: Unconstrained distributed consensus algorithms assuming agent values can be processed without
-    constraints
+- approach: Unconstrained distributed consensus algorithms assuming agent values can
+    be processed without constraints
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Existing consensus methods assumed agent values could be processed arbitrarily without
-    constraints, so introducing different local constraint sets injects nonlinear projection dynamics
-    that break the clean linear transition-matrix analysis underpinning unconstrained convergence proofs.
+  why_it_failed: Existing consensus methods assumed agent values could be processed
+    arbitrarily without constraints, so introducing different local constraint sets
+    injects nonlinear projection dynamics that break the clean linear transition-matrix
+    analysis underpinning unconstrained convergence proofs.
   span: s:008
 - approach: Incremental subgradient algorithms with sequential agent updates
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Incremental subgradient methods maintain a single iterate sequence updated sequentially
-    rather than simultaneous local updates, and they assume the constraint set is known by all agents,
-    which is a sharp mismatch with the distributed setting where each agent only knows its own constraint
-    set.
+  why_it_failed: Incremental subgradient methods maintain a single iterate sequence
+    updated sequentially rather than simultaneous local updates, and they assume the
+    constraint set is known by all agents, which is a sharp mismatch with the distributed
+    setting where each agent only knows its own constraint set.
   span: s:009
-- approach: Standard averaging convergence arguments applied directly to the projected dynamics
+- approach: Standard averaging convergence arguments applied directly to the projected
+    dynamics
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The nonlinear projection error couples the agents' dynamics in a way that makes standard
-    averaging convergence arguments inapplicable without a new decomposition separating the linear mixing
-    from the nonlinear constraint effects.
+  why_it_failed: The nonlinear projection error couples the agents' dynamics in a
+    way that makes standard averaging convergence arguments inapplicable without a
+    new decomposition separating the linear mixing from the nonlinear constraint effects.
   span: s:038
 operator_interface:
   requires:
-  - A time-varying communication graph that is strongly connected within bounded intervals B
-  - Doubly stochastic weight rules (row and column sums equal 1) on the adjacency matrix at each time
-    step
-  - Each agent has access to a closed convex constraint set containing a common feasible point (nonempty
-    intersection)
-  - Local objective functions are convex with computable subgradients (for the subgradient variant)
+  - A time-varying communication graph that is strongly connected within bounded intervals
+    B
+  - Doubly stochastic weight rules (row and column sums equal 1) on the adjacency
+    matrix at each time step
+  - Each agent has access to a closed convex constraint set containing a common feasible
+    point (nonempty intersection)
+  - Local objective functions are convex with computable subgradients (for the subgradient
+    variant)
   produces:
-  - All agent estimates converge to a common point in the intersection of local constraint sets
-  - A monotonically nonincreasing Lyapunov function certifying convergence to the feasible intersection
-  - Projection errors that asymptotically vanish, reducing the constrained problem to an effectively unconstrained
-    one
+  - All agent estimates converge to a common point in the intersection of local constraint
+    sets
+  - A monotonically nonincreasing Lyapunov function certifying convergence to the
+    feasible intersection
+  - Projection errors that asymptotically vanish, reducing the constrained problem
+    to an effectively unconstrained one
   conflicts_with:
   - Empty intersection of constraint sets (no common feasible point exists)
-  - Weight matrices that are stochastic but not doubly stochastic (agents converge to non-uniform weighted
-    averages, not a common point)
-  - Constraint sets with empty interior when an interior-point error bound is required for subgradient
-    convergence rate guarantees
+  - Weight matrices that are stochastic but not doubly stochastic (agents converge
+    to non-uniform weighted averages, not a common point)
+  - Constraint sets with empty interior when an interior-point error bound is required
+    for subgradient convergence rate guarantees
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Interleave a linear averaging step over a time-varying doubly stochastic weight matrix
-    with a nonlinear projection onto local convex constraint sets, decomposing the update into a contractive
-    mixing component and a vanishing projection-error disturbance whose cumulative energy is finite, thereby
-    reducing the constrained consensus problem to an effectively unconstrained one governed by transition-matrix
+  abstract_form: 'Interleave a linear averaging step over a time-varying doubly stochastic
+    weight matrix with a nonlinear projection onto local convex constraint sets, decomposing
+    the update into a contractive mixing component and a vanishing projection-error
+    disturbance whose cumulative energy is finite, thereby reducing the constrained
+    consensus problem to an effectively unconstrained one governed by transition-matrix
     convergence.
 
     '
-  before_state: 'm agents on a time-varying network, each holding a local estimate in its own closed convex
-    set X_i, with no agent knowing the global intersection X = ∩_i X_i or the estimates of non-neighbors.
+  before_state: 'm agents on a time-varying network, each holding a local estimate
+    in its own closed convex set X_i, with no agent knowing the global intersection
+    X = ∩_i X_i or the estimates of non-neighbors.
 
     '
-  obstacle: 'The nonlinear projection onto heterogeneous local constraint sets injects non-smooth dynamics
-    that break the clean linear transition-matrix analysis underpinning unconstrained consensus convergence
-    proofs; the projection error couples agent dynamics in a way that invalidates standard averaging arguments.
+  obstacle: 'The nonlinear projection onto heterogeneous local constraint sets injects
+    non-smooth dynamics that break the clean linear transition-matrix analysis underpinning
+    unconstrained consensus convergence proofs; the projection error couples agent
+    dynamics in a way that invalidates standard averaging arguments.
 
     '
-  transformation: 'Decompose each agent''s update into (1) a linear averaging term sum_j a_j^i(k) x^j(k)
-    under doubly stochastic weights and (2) a nonlinear projection error e^i(k) = P_{X_i}[w^i(k)] - w^i(k).
-    Construct a Lyapunov function V(k) = sum_i ||x^i(k) - x*||^2 for any x* in X. Show V is monotonically
-    nonincreasing via the projection inequality ||x^i(k+1) - x*||^2 <= ||w^i(k) - x*||^2 - ||e^i(k)||^2,
-    forcing sum_k ||e^i(k)||^2 < infinity and hence e^i(k) -> 0. The vanishing projection error acts as
-    a non-persistent disturbance on the linear averaging dynamics, whose transition matrices converge
-    geometrically to (1/m) e e'' under the stated connectivity and weight assumptions.
+  transformation: 'Decompose each agent''s update into (1) a linear averaging term
+    sum_j a_j^i(k) x^j(k) under doubly stochastic weights and (2) a nonlinear projection
+    error e^i(k) = P_{X_i}[w^i(k)] - w^i(k). Construct a Lyapunov function V(k) =
+    sum_i ||x^i(k) - x*||^2 for any x* in X. Show V is monotonically nonincreasing
+    via the projection inequality ||x^i(k+1) - x*||^2 <= ||w^i(k) - x*||^2 - ||e^i(k)||^2,
+    forcing sum_k ||e^i(k)||^2 < infinity and hence e^i(k) -> 0. The vanishing projection
+    error acts as a non-persistent disturbance on the linear averaging dynamics, whose
+    transition matrices converge geometrically to (1/m) e e'' under the stated connectivity
+    and weight assumptions.
 
     '
-  invariant_exploited: 'The projection inequality for convex sets: for any x in X_i, ||P_{X_i}[w] - x||^2
-    <= ||w - x||^2 - ||w - P_{X_i}[w]||^2, which guarantees that projection never increases distance to
-    any feasible point and that the projection error energy is non-increasing. Combined with the doubly
-    stochastic weight condition (preserving the average of agent states), this yields a telescoping Lyapunov
-    argument.
+  invariant_exploited: 'The projection inequality for convex sets: for any x in X_i,
+    ||P_{X_i}[w] - x||^2 <= ||w - x||^2 - ||w - P_{X_i}[w]||^2, which guarantees that
+    projection never increases distance to any feasible point and that the projection
+    error energy is non-increasing. Combined with the doubly stochastic weight condition
+    (preserving the average of agent states), this yields a telescoping Lyapunov argument.
 
     '
-  cost_paid: 'Each agent must compute a projection onto its own constraint set at every iteration (potentially
-    expensive for complex sets); convergence rate is governed by the spectral gap of the time-varying
-    transition matrices (geometric but dependent on connectivity bound B and weight structure); the subgradient
-    variant additionally requires a carefully chosen diminishing stepsize sequence.
+  cost_paid: 'Each agent must compute a projection onto its own constraint set at
+    every iteration (potentially expensive for complex sets); convergence rate is
+    governed by the spectral gap of the time-varying transition matrices (geometric
+    but dependent on connectivity bound B and weight structure); the subgradient variant
+    additionally requires a carefully chosen diminishing stepsize sequence.
 
     '
   preconditions:
   - Each local constraint set X_i is closed and convex
   - The intersection X = ∩_i X_i is nonempty
   - Weight matrices are doubly stochastic at every time step
-  - The time-varying graph is strongly connected with bounded intercommunication intervals B
-  - (For subgradient variant) Local objective functions are convex and subgradients are bounded
+  - The time-varying graph is strongly connected with bounded intercommunication intervals
+    B
+  - (For subgradient variant) Local objective functions are convex and subgradients
+    are bounded
   failure_modes:
   - Empty intersection of constraint sets causes oscillatory or unbounded agent estimates
-  - Merely stochastic (not doubly stochastic) weights cause convergence to non-uniform weighted averages
-    rather than a common point
-  - Constraint sets with empty interior break the error-bound lemma needed for subgradient convergence
-    rate guarantees
-  - Unbounded intercommunication intervals violate the persistent information flow assumption, preventing
-    transition-matrix convergence
+  - Merely stochastic (not doubly stochastic) weights cause convergence to non-uniform
+    weighted averages rather than a common point
+  - Constraint sets with empty interior break the error-bound lemma needed for subgradient
+    convergence rate guarantees
+  - Unbounded intercommunication intervals violate the persistent information flow
+    assumption, preventing transition-matrix convergence
 sources:
 - id: ARXIV-0802.3922
   title: Constrained Consensus and Optimization in Multi-Agent Networks
@@ -185,6 +207,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

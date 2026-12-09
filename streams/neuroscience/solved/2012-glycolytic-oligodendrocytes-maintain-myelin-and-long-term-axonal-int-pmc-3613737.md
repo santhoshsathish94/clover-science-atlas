@@ -12,145 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 4488700cf21330e8009096222a0eedc48505949ec649fb9fa5d72dfb90fd24a8
-one_sentence_insight: Mature oligodendrocytes maintain myelin for at least nine months without mitochondrial
-  complex IV by switching to aerobic glycolysis and exporting lactate to fuel axons.
-the_trick: Conditional Cox10 knockout mice (Cnp1-Cre × Cox10-flox/flox) selectively eliminate mitochondrial
-  COX assembly in the oligodendrocyte lineage, exploiting the ~3-week mitochondrial half-life in brain
-  so that postnatal myelination proceeds normally before respiratory failure sets in. This temporal delay
-  cleanly separates the metabolic requirements of building myelin from those of maintaining it, revealing
-  that mature oligodendrocytes compensate via glycolytic lactate export through MCT1 to axonal MCT2.
-counterfactual: Without the temporal separation provided by mitochondrial ageing, acute COX deletion would
-  kill or cripple oligodendrocytes during myelination, making it impossible to distinguish maintenance-phase
-  metabolism from myelination-phase metabolism. In the peripheral nervous system, Schwann cell proliferation
-  rapidly dilutes functional mitochondria before myelination completes, causing severe hypomyelination
+one_sentence_insight: Mature oligodendrocytes maintain myelin for at least nine months
+  without mitochondrial complex IV by switching to aerobic glycolysis and exporting
+  lactate to fuel axons.
+the_trick: Conditional Cox10 knockout mice (Cnp1-Cre × Cox10-flox/flox) selectively
+  eliminate mitochondrial COX assembly in the oligodendrocyte lineage, exploiting
+  the ~3-week mitochondrial half-life in brain so that postnatal myelination proceeds
+  normally before respiratory failure sets in. This temporal delay cleanly separates
+  the metabolic requirements of building myelin from those of maintaining it, revealing
+  that mature oligodendrocytes compensate via glycolytic lactate export through MCT1
+  to axonal MCT2.
+counterfactual: Without the temporal separation provided by mitochondrial ageing,
+  acute COX deletion would kill or cripple oligodendrocytes during myelination, making
+  it impossible to distinguish maintenance-phase metabolism from myelination-phase
+  metabolism. In the peripheral nervous system, Schwann cell proliferation rapidly
+  dilutes functional mitochondria before myelination completes, causing severe hypomyelination
   and conduction failure.
 enabling_conditions:
-- Mitochondrial half-life of ~3 weeks in postmitotic brain cells creates a natural temporal window between
-  gene deletion and functional loss
-- Multiple Cre-driver lines (Cnp1-Cre, Plp1-CreERT2, Dhh-Cre) enable cell-type-specific and temporally
-  controlled recombination
-- Mature oligodendrocytes are postmitotic and metabolically flexible enough to upregulate glycolysis as
-  a complete ATP substitute
-- MCT1/MCT2 lactate transporter expression in white matter and axons enables inter-compartmental metabolic
-  coupling
-- In vivo proton MRS at 9.4 T provides non-invasive detection of lactate accumulation under anaesthesia
+- Mitochondrial half-life of ~3 weeks in postmitotic brain cells creates a natural
+  temporal window between gene deletion and functional loss
+- Multiple Cre-driver lines (Cnp1-Cre, Plp1-CreERT2, Dhh-Cre) enable cell-type-specific
+  and temporally controlled recombination
+- Mature oligodendrocytes are postmitotic and metabolically flexible enough to upregulate
+  glycolysis as a complete ATP substitute
+- MCT1/MCT2 lactate transporter expression in white matter and axons enables inter-compartmental
+  metabolic coupling
+- In vivo proton MRS at 9.4 T provides non-invasive detection of lactate accumulation
+  under anaesthesia
 problem_structure:
-  objects: Myelinating glial cells (oligodendrocytes in CNS, Schwann cells in PNS), their mitochondria,
-    and the axonal compartments they ensheath. The key objects are the metabolic state of postmitotic
-    myelinating cells and the structural integrity of myelin sheaths over time.
-  unknown: Whether mature oligodendrocytes require mitochondrial oxidative phosphorylation to maintain
-    myelin and axonal integrity long-term, or whether an alternative metabolic pathway (glycolysis) can
-    fully substitute.
-  constraints: Global mitochondrial disruption is lethal, preventing study of long-term OXPHOS dependence.
-    Cultured oligodendrocytes represent pre-myelinating states and do not reflect mature cell metabolism.
-    Mitochondrial half-life (~3 weeks) delays functional knockout in postmitotic cells, confounding acute
-    interpretations.
-  objective: Determine whether oxidative phosphorylation is necessary for myelin maintenance (not myelination)
-    in mature oligodendrocytes, and identify the compensatory metabolic mechanism if OXPHOS is dispensable.
-  regime: Post-myelination maintenance phase in the mature CNS over months (up to 14 months observation),
-    in postmitotic cells with intact pre-existing mitochondrial pools that gradually age out.
-  invariants: CNS myelin thickness (g-ratio) remains in normal range despite COX loss. No oligodendrocyte
-    death, no replacement by precursor cells (BrdU-negative), no inflammation. Carbon conservation in
-    glycolysis (C6H12O6 → 2 C3H6O3) is exact. Lactate production equals lactate consumption at steady
-    state under normal conditions.
+  objects: Myelinating glial cells (oligodendrocytes in CNS, Schwann cells in PNS),
+    their mitochondria, and the axonal compartments they ensheath. The key objects
+    are the metabolic state of postmitotic myelinating cells and the structural integrity
+    of myelin sheaths over time.
+  unknown: Whether mature oligodendrocytes require mitochondrial oxidative phosphorylation
+    to maintain myelin and axonal integrity long-term, or whether an alternative metabolic
+    pathway (glycolysis) can fully substitute.
+  constraints: Global mitochondrial disruption is lethal, preventing study of long-term
+    OXPHOS dependence. Cultured oligodendrocytes represent pre-myelinating states
+    and do not reflect mature cell metabolism. Mitochondrial half-life (~3 weeks)
+    delays functional knockout in postmitotic cells, confounding acute interpretations.
+  objective: Determine whether oxidative phosphorylation is necessary for myelin maintenance
+    (not myelination) in mature oligodendrocytes, and identify the compensatory metabolic
+    mechanism if OXPHOS is dispensable.
+  regime: Post-myelination maintenance phase in the mature CNS over months (up to
+    14 months observation), in postmitotic cells with intact pre-existing mitochondrial
+    pools that gradually age out.
+  invariants: CNS myelin thickness (g-ratio) remains in normal range despite COX loss.
+    No oligodendrocyte death, no replacement by precursor cells (BrdU-negative), no
+    inflammation. Carbon conservation in glycolysis (C6H12O6 → 2 C3H6O3) is exact.
+    Lactate production equals lactate consumption at steady state under normal conditions.
 failed_attempts:
 - approach: Global germline knockout of COX10 or other COX assembly factors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Germline mutations of COX10 are ultimately lethal and associated with CNS dysmyelination
-    (leukodystrophy), but these models cannot isolate the post-myelination maintenance phase because the
-    organism dies before maintenance can be studied independently from myelination.
+  why_it_failed: Germline mutations of COX10 are ultimately lethal and associated
+    with CNS dysmyelination (leukodystrophy), but these models cannot isolate the
+    post-myelination maintenance phase because the organism dies before maintenance
+    can be studied independently from myelination.
   span: s:016
 - approach: Cultured oligodendrocytes treated with COX inhibitors such as azide
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cultured oligodendrocytes correspond to pre-myelinating cells in vivo and their metabolic
-    properties do not reflect those of mature myelinating cells, so inhibitor sensitivity in culture cannot
-    distinguish myelination-phase from maintenance-phase metabolic requirements.
+  why_it_failed: Cultured oligodendrocytes correspond to pre-myelinating cells in
+    vivo and their metabolic properties do not reflect those of mature myelinating
+    cells, so inhibitor sensitivity in culture cannot distinguish myelination-phase
+    from maintenance-phase metabolic requirements.
   span: s:017
 - approach: Acute conditional knockout without accounting for mitochondrial half-life
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The mitochondrial half-life in brain is approximately 3 weeks, so any conditional knockout
-    would not immediately eliminate respiratory function in postmitotic oligodendrocytes; pre-existing
-    intact mitochondria continue to support cells for weeks, creating a confounding temporal gap between
-    genetic deletion and functional loss.
+  why_it_failed: The mitochondrial half-life in brain is approximately 3 weeks, so
+    any conditional knockout would not immediately eliminate respiratory function
+    in postmitotic oligodendrocytes; pre-existing intact mitochondria continue to
+    support cells for weeks, creating a confounding temporal gap between genetic deletion
+    and functional loss.
   span: s:006
 operator_interface:
   requires:
-  - A system with at least two temporally distinct phases (construction vs. maintenance) sharing a critical
-    resource
-  - A resource whose pre-existing pool decays or dilutes at a rate slower than the construction phase
-    but faster than the maintenance phase
-  - A cell-type-specific or phase-specific perturbation tool that acts before the resource pool is depleted
+  - A system with at least two temporally distinct phases (construction vs. maintenance)
+    sharing a critical resource
+  - A resource whose pre-existing pool decays or dilutes at a rate slower than the
+    construction phase but faster than the maintenance phase
+  - A cell-type-specific or phase-specific perturbation tool that acts before the
+    resource pool is depleted
   - An alternative metabolic or functional pathway available to the system post-construction
   produces:
-  - Clean separation of the critical resource's necessity in the construction phase from its dispensability
-    in the maintenance phase
-  - Identification of a compensatory pathway that sustains long-term function after primary pathway failure
-  - Evidence that the compensatory pathway operates continuously (even when undetectable under baseline
-    conditions)
+  - Clean separation of the critical resource's necessity in the construction phase
+    from its dispensability in the maintenance phase
+  - Identification of a compensatory pathway that sustains long-term function after
+    primary pathway failure
+  - Evidence that the compensatory pathway operates continuously (even when undetectable
+    under baseline conditions)
   conflicts_with:
-  - Systems where the perturbation target is diluted by proliferation before the construction phase completes
-    (mitotic dilution outpaces construction)
-  - Systems lacking an alternative pathway to substitute for the ablated function during maintenance
-  - Observation windows shorter than the resource decay half-life, where pre-existing resource still masks
-    the perturbation effect
+  - Systems where the perturbation target is diluted by proliferation before the construction
+    phase completes (mitotic dilution outpaces construction)
+  - Systems lacking an alternative pathway to substitute for the ablated function
+    during maintenance
+  - Observation windows shorter than the resource decay half-life, where pre-existing
+    resource still masks the perturbation effect
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate a critical component in a multi-phase system by exploiting differential
-    decay rates of pre-existing functional units versus newly produced units, thereby temporally decoupling
-    the requirements of a construction phase from those of a maintenance phase and revealing a latent
-    compensatory pathway.
+  abstract_form: 'Selectively ablate a critical component in a multi-phase system
+    by exploiting differential decay rates of pre-existing functional units versus
+    newly produced units, thereby temporally decoupling the requirements of a construction
+    phase from those of a maintenance phase and revealing a latent compensatory pathway.
 
     '
-  before_state: 'A multi-phase system (construction then maintenance) that appears to depend uniformly
-    on a single critical component throughout its lifetime, with no means to distinguish which phase truly
-    requires it.
+  before_state: 'A multi-phase system (construction then maintenance) that appears
+    to depend uniformly on a single critical component throughout its lifetime, with
+    no means to distinguish which phase truly requires it.
 
     '
-  obstacle: 'The critical component is essential for both construction and maintenance, but global ablation
-    is lethal or causes immediate collapse, making it impossible to determine whether the component is
-    needed only during construction (with pre-existing units masking its absence during maintenance) or
-    genuinely required throughout.
+  obstacle: 'The critical component is essential for both construction and maintenance,
+    but global ablation is lethal or causes immediate collapse, making it impossible
+    to determine whether the component is needed only during construction (with pre-existing
+    units masking its absence during maintenance) or genuinely required throughout.
 
     '
-  transformation: 'Apply a phase-specific perturbation (conditional genetic ablation) that removes the
-    component''s production while allowing pre-existing functional units to persist through their natural
-    decay or dilution kinetics. Tune the perturbation timing and the decay rate of pre-existing units
-    so that the construction phase completes before the component''s effective concentration drops below
-    threshold, then observe whether the maintenance phase succeeds or fails via the compensatory pathway.
+  transformation: 'Apply a phase-specific perturbation (conditional genetic ablation)
+    that removes the component''s production while allowing pre-existing functional
+    units to persist through their natural decay or dilution kinetics. Tune the perturbation
+    timing and the decay rate of pre-existing units so that the construction phase
+    completes before the component''s effective concentration drops below threshold,
+    then observe whether the maintenance phase succeeds or fails via the compensatory
+    pathway.
 
     '
-  invariant_exploited: 'The differential half-life of pre-existing functional units relative to the duration
-    of the construction phase: if τ_decay >> t_construction, the construction phase is buffered from the
-    perturbation; if τ_decay << t_construction (e.g., via mitotic dilution), the perturbation takes effect
-    during construction. This temporal asymmetry is the invariant that enables phase separation.
+  invariant_exploited: 'The differential half-life of pre-existing functional units
+    relative to the duration of the construction phase: if τ_decay >> t_construction,
+    the construction phase is buffered from the perturbation; if τ_decay << t_construction
+    (e.g., via mitotic dilution), the perturbation takes effect during construction.
+    This temporal asymmetry is the invariant that enables phase separation.
 
     '
-  cost_paid: 'The perturbation is not instantaneous — a waiting period (several τ_decay) is required before
-    the maintenance phase can be assessed. The system under anaesthesia or non-physiological conditions
-    may reveal compensatory fluxes that are invisible under baseline conditions (lactate accumulation
-    only detectable when clearance is suppressed). The observation window is bounded by organismal or
-    system viability limits.
+  cost_paid: 'The perturbation is not instantaneous — a waiting period (several τ_decay)
+    is required before the maintenance phase can be assessed. The system under anaesthesia
+    or non-physiological conditions may reveal compensatory fluxes that are invisible
+    under baseline conditions (lactate accumulation only detectable when clearance
+    is suppressed). The observation window is bounded by organismal or system viability
+    limits.
 
     '
   preconditions:
-  - The system must have at least two functionally distinct phases (construction and maintenance) with
-    different resource requirements
-  - Pre-existing functional units must have a finite, measurable half-life or dilution rate
-  - A selective perturbation tool must exist that targets the component's production without immediately
-    destroying pre-existing units
-  - An alternative pathway must be available (or its absence must be interpretable as a failure mode)
+  - The system must have at least two functionally distinct phases (construction and
+    maintenance) with different resource requirements
+  - Pre-existing functional units must have a finite, measurable half-life or dilution
+    rate
+  - A selective perturbation tool must exist that targets the component's production
+    without immediately destroying pre-existing units
+  - An alternative pathway must be available (or its absence must be interpretable
+    as a failure mode)
   failure_modes:
-  - If pre-existing units are diluted by proliferation faster than the construction phase completes, the
-    perturbation acts during construction and the maintenance phase cannot be isolated
-  - If no compensatory pathway exists, the maintenance phase fails and the experiment reveals only the
-    necessity of the component, not its phase-specific role
-  - If the observation window is shorter than the decay half-life, residual pre-existing units mask the
-    perturbation and yield a false negative for maintenance-phase dependence
-  - If the compensatory pathway is detectable only under non-physiological conditions (e.g., anaesthesia
-    blocking clearance), the steady-state operation of the pathway remains invisible under normal conditions
+  - If pre-existing units are diluted by proliferation faster than the construction
+    phase completes, the perturbation acts during construction and the maintenance
+    phase cannot be isolated
+  - If no compensatory pathway exists, the maintenance phase fails and the experiment
+    reveals only the necessity of the component, not its phase-specific role
+  - If the observation window is shorter than the decay half-life, residual pre-existing
+    units mask the perturbation and yield a false negative for maintenance-phase dependence
+  - If the compensatory pathway is detectable only under non-physiological conditions
+    (e.g., anaesthesia blocking clearance), the steady-state operation of the pathway
+    remains invisible under normal conditions
 sources:
 - id: PMC-3613737
   title: Glycolytic oligodendrocytes maintain myelin and long-term axonal integrity
@@ -196,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

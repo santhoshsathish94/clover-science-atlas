@@ -12,131 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ea6d6348d0ee5dbb85bf234e7df32c8badab99bb2c854d6323b1b870d2ebbce1
-one_sentence_insight: Replacing interval inequality constraints with convex-combination parameters on
-  [0,1] converts stagewise convex problems into box-constrained nonconvex problems solvable by fast projected
-  gradient descent.
-the_trick: Each constrained variable z_i is rewritten as z_i = (1−θ_i)·μ_i + θ_i·η_i, where θ_i ∈ [0,1]
-  is a new free parameter; this turns hard inequality constraints into trivial box constraints whose projection
-  is clipping. The composed objective ψ₀(s,θ) is smooth and its gradient is computed by a single backward
-  recursion through the stages, enabling standard projected gradient descent with provable global convergence
+one_sentence_insight: Replacing interval inequality constraints with convex-combination
+  parameters on [0,1] converts stagewise convex problems into box-constrained nonconvex
+  problems solvable by fast projected gradient descent.
+the_trick: Each constrained variable z_i is rewritten as z_i = (1−θ_i)·μ_i + θ_i·η_i,
+  where θ_i ∈ [0,1] is a new free parameter; this turns hard inequality constraints
+  into trivial box constraints whose projection is clipping. The composed objective
+  ψ₀(s,θ) is smooth and its gradient is computed by a single backward recursion through
+  the stages, enabling standard projected gradient descent with provable global convergence
   under a nondegeneracy condition.
-counterfactual: Without the reformulation, first-order methods like PDHG require at least n−1 iterations
-  even on the simplest stagewise chain, and second-order methods face dense factorizations that scale
-  prohibitively with problem size, making large instances like neural network verification intractable.
+counterfactual: Without the reformulation, first-order methods like PDHG require at
+  least n−1 iterations even on the simplest stagewise chain, and second-order methods
+  face dense factorizations that scale prohibitively with problem size, making large
+  instances like neural network verification intractable.
 enabling_conditions:
-- Inductive feasibility (Assumption 4) guaranteeing μ_i ≤ η_i at every stage for all feasible upstream
-  variables
-- Smoothness of the component functions f, μ_i, and η_i so that backpropagation through the stagewise
-  recursion yields exact gradients
-- Nondegeneracy condition (or modified PGD variant) ensuring that stages with near-degenerate intervals
-  do not create spurious local minimizers
+- Inductive feasibility (Assumption 4) guaranteeing μ_i ≤ η_i at every stage for all
+  feasible upstream variables
+- Smoothness of the component functions f, μ_i, and η_i so that backpropagation through
+  the stagewise recursion yields exact gradients
+- Nondegeneracy condition (or modified PGD variant) ensuring that stages with near-degenerate
+  intervals do not create spurious local minimizers
 problem_structure:
-  objects: A stagewise convex optimization problem with variables (s, z) where s ∈ S is a convex decision
-    variable and z ∈ ℝⁿ is a vector of stage variables, each constrained by convex lower bounds μ_i(s,
-    z_{1:i−1}) and concave upper bounds η_i(s, z_{1:i−1}).
-  unknown: The optimal values of s and z that minimize the objective f(s, z) subject to all stagewise
-    interval constraints.
-  constraints: Each stage i must satisfy μ_i(s, z_{1:i−1}) ≤ z_i ≤ η_i(s, z_{1:i−1}), where μ_i is convex
-    and η_i is concave in (s, z_{1:i−1}), and S is a convex set; inductive feasibility (μ_i ≤ η_i for
-    all feasible upstream values) must hold.
-  objective: Minimize f(s, z) over the feasible set defined by the stagewise convex constraints.
-  regime: Finite-dimensional, large-n regime where the number of stages n can be very large (e.g., neural
-    network verification with thousands of activation variables), and where dense second-order factorizations
-    are infeasible.
-  invariants: The global optimum value is preserved under the nonconvex reformulation (Theorem 1); all
-    first-order stationary points of the reformulated problem are global minimizers under nondegeneracy
-    (Theorem 2).
+  objects: A stagewise convex optimization problem with variables (s, z) where s ∈
+    S is a convex decision variable and z ∈ ℝⁿ is a vector of stage variables, each
+    constrained by convex lower bounds μ_i(s, z_{1:i−1}) and concave upper bounds
+    η_i(s, z_{1:i−1}).
+  unknown: The optimal values of s and z that minimize the objective f(s, z) subject
+    to all stagewise interval constraints.
+  constraints: Each stage i must satisfy μ_i(s, z_{1:i−1}) ≤ z_i ≤ η_i(s, z_{1:i−1}),
+    where μ_i is convex and η_i is concave in (s, z_{1:i−1}), and S is a convex set;
+    inductive feasibility (μ_i ≤ η_i for all feasible upstream values) must hold.
+  objective: Minimize f(s, z) over the feasible set defined by the stagewise convex
+    constraints.
+  regime: Finite-dimensional, large-n regime where the number of stages n can be very
+    large (e.g., neural network verification with thousands of activation variables),
+    and where dense second-order factorizations are infeasible.
+  invariants: The global optimum value is preserved under the nonconvex reformulation
+    (Theorem 1); all first-order stationary points of the reformulated problem are
+    global minimizers under nondegeneracy (Theorem 2).
 failed_attempts:
 - approach: First-order methods (mirror prox, PDHG, subgradient methods)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods have cheap per-iteration cost but converge arbitrarily slowly on stagewise
-    problems; a concrete hard instance (minimize −x_n subject to x₁ ∈ [0,1] and −1 ≤ x_i ≤ x_{i−1}) requires
-    at least n−1 iterations for PDHG or mirror-prox to propagate information from x₁ to x_n, even though
-    the optimal solution is trivially x = 1.
+  why_it_failed: These methods have cheap per-iteration cost but converge arbitrarily
+    slowly on stagewise problems; a concrete hard instance (minimize −x_n subject
+    to x₁ ∈ [0,1] and −1 ≤ x_i ≤ x_{i−1}) requires at least n−1 iterations for PDHG
+    or mirror-prox to propagate information from x₁ to x_n, even though the optimal
+    solution is trivially x = 1.
   span: s:005
 - approach: Second-order methods (interior point, simplex)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods rely on factorizing a linear system at each iteration, which becomes prohibitively
-    expensive when dense layers force dense factorizations—as occurs in neural network verification where
-    the constraint matrix has dense blocks—making them intractable for large-scale instances.
+  why_it_failed: These methods rely on factorizing a linear system at each iteration,
+    which becomes prohibitively expensive when dense layers force dense factorizations—as
+    occurs in neural network verification where the constraint matrix has dense blocks—making
+    them intractable for large-scale instances.
   span: s:006
 - approach: Prior nonconvex reformulations for semi-definite programs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing nonconvex reformulations targeted semi-definite programs and focused on memory
-    reduction rather than convergence speed, and their landscapes contained saddle points rather than
-    the spurious local minimizers that arise in stagewise convex problems, so they did not address the
-    core difficulty.
+  why_it_failed: Existing nonconvex reformulations targeted semi-definite programs
+    and focused on memory reduction rather than convergence speed, and their landscapes
+    contained saddle points rather than the spurious local minimizers that arise in
+    stagewise convex problems, so they did not address the core difficulty.
   span: s:007
 operator_interface:
   requires:
-  - A stagewise problem where each variable is bounded by convex lower and concave upper functions of
+  - A stagewise problem where each variable is bounded by convex lower and concave
+    upper functions of prior variables
+  - Inductive feasibility — lower bound ≤ upper bound at every stage for all feasible
     prior variables
-  - Inductive feasibility — lower bound ≤ upper bound at every stage for all feasible prior variables
-  - Smoothness of the outer objective and of the bounding functions (for gradient-based optimization)
+  - Smoothness of the outer objective and of the bounding functions (for gradient-based
+    optimization)
   produces:
-  - A smooth nonconvex objective over box-constrained variables whose global minimizers coincide with
-    the original convex problem's global minimizers
-  - A convergence guarantee for projected gradient descent under a nondegeneracy condition on stage interval
-    widths
+  - A smooth nonconvex objective over box-constrained variables whose global minimizers
+    coincide with the original convex problem's global minimizers
+  - A convergence guarantee for projected gradient descent under a nondegeneracy condition
+    on stage interval widths
   - A modified PGD variant guaranteeing global convergence without nondegeneracy
   conflicts_with:
-  - Inductive feasibility violated (lower bound exceeds upper bound at some stage for some feasible prior
-    variables)
-  - Exponentially large smoothness constant from chained degenerate stages, requiring the modified PGD
-    variant
+  - Inductive feasibility violated (lower bound exceeds upper bound at some stage
+    for some feasible prior variables)
+  - Exponentially large smoothness constant from chained degenerate stages, requiring
+    the modified PGD variant
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a sequence of coupled inequality constraints (each bounding a variable between
-    two functions of prior variables) with an equivalent unconstrained parameterization via convex-combination
-    coefficients in [0,1], reducing the feasible set to a product of simple boxes while preserving all
-    global optima.
+  abstract_form: 'Replace a sequence of coupled inequality constraints (each bounding
+    a variable between two functions of prior variables) with an equivalent unconstrained
+    parameterization via convex-combination coefficients in [0,1], reducing the feasible
+    set to a product of simple boxes while preserving all global optima.
 
     '
-  before_state: 'A sequential optimization problem over variables z_1,…,z_n where each z_i is constrained
-    by μ_i(z_{1:i-1}) ≤ z_i ≤ η_i(z_{1:i-1}), with μ_i convex and η_i concave, coupled to an outer convex
-    set S on auxiliary variables s.
+  before_state: 'A sequential optimization problem over variables z_1,…,z_n where
+    each z_i is constrained by μ_i(z_{1:i-1}) ≤ z_i ≤ η_i(z_{1:i-1}), with μ_i convex
+    and η_i concave, coupled to an outer convex set S on auxiliary variables s.
 
     '
-  obstacle: 'The stagewise inequality constraints couple all variables through nested convex/concave bounding
-    functions, making projection onto the feasible set non-trivial; first-order methods on the original
-    formulation require Ω(n) iterations even on trivial instances due to sequential dependency, and second-order
-    methods suffer dense factorizations at scale.
+  obstacle: 'The stagewise inequality constraints couple all variables through nested
+    convex/concave bounding functions, making projection onto the feasible set non-trivial;
+    first-order methods on the original formulation require Ω(n) iterations even on
+    trivial instances due to sequential dependency, and second-order methods suffer
+    dense factorizations at scale.
 
     '
-  transformation: 'Substitute each constrained variable z_i = (1−θ_i)·μ_i + θ_i·η_i with θ_i ∈ [0,1],
-    converting the inequality-constrained problem into a smooth nonconvex problem over (s, θ) with only
-    box constraints θ_i ∈ [0,1]; the composed objective ψ(s,θ) = f(s, Forward(s,θ)) is differentiable
-    by backward recursion through stages.
+  transformation: 'Substitute each constrained variable z_i = (1−θ_i)·μ_i + θ_i·η_i
+    with θ_i ∈ [0,1], converting the inequality-constrained problem into a smooth
+    nonconvex problem over (s, θ) with only box constraints θ_i ∈ [0,1]; the composed
+    objective ψ(s,θ) = f(s, Forward(s,θ)) is differentiable by backward recursion
+    through stages.
 
     '
-  invariant_exploited: 'The convex-combination parameterization is a bijection between θ_i ∈ [0,1] and
-    z_i ∈ [μ_i, η_i] whenever μ_i ≤ η_i, so the feasible set is exactly preserved; the sequential (stagewise)
-    structure ensures the forward map is computable stage-by-stage and its gradient by a single backward
-    pass.
+  invariant_exploited: 'The convex-combination parameterization is a bijection between
+    θ_i ∈ [0,1] and z_i ∈ [μ_i, η_i] whenever μ_i ≤ η_i, so the feasible set is exactly
+    preserved; the sequential (stagewise) structure ensures the forward map is computable
+    stage-by-stage and its gradient by a single backward pass.
 
     '
-  cost_paid: 'The reformulated problem is nonconvex (introducing θ variables), and the smoothness constant
-    L of the composed objective can grow exponentially in the number of stages (e.g., L = 4^n for chained
-    degenerate stages), though under nondegeneracy PGD converges in a bounded number of iterations independent
-    of n.
+  cost_paid: 'The reformulated problem is nonconvex (introducing θ variables), and
+    the smoothness constant L of the composed objective can grow exponentially in
+    the number of stages (e.g., L = 4^n for chained degenerate stages), though under
+    nondegeneracy PGD converges in a bounded number of iterations independent of n.
 
     '
   preconditions:
-  - Each stage's lower bound function μ_i must be convex and upper bound function η_i must be concave
-    in the prior variables
-  - Inductive feasibility — μ_i(s, z_{1:i-1}) ≤ η_i(s, z_{1:i-1}) for all feasible (s, z_{1:i-1})
-  - The outer objective f and bounding functions μ_i, η_i must be smooth (differentiable with computable
-    gradients)
+  - Each stage's lower bound function μ_i must be convex and upper bound function
+    η_i must be concave in the prior variables
+  - Inductive feasibility — μ_i(s, z_{1:i-1}) ≤ η_i(s, z_{1:i-1}) for all feasible
+    (s, z_{1:i-1})
+  - The outer objective f and bounding functions μ_i, η_i must be smooth (differentiable
+    with computable gradients)
   failure_modes:
-  - If inductive feasibility is violated (μ_i > η_i at some stage), the reformulation admits solutions
-    infeasible for the original problem, breaking equivalence
-  - At degenerate stages where η_i = μ_i, spurious local minimizers can appear in the nonconvex landscape,
-    requiring a modified PGD variant to escape
-  - Exponentially large smoothness constants from chained degenerate stages can slow standard PGD, though
-    the modified variant removes the nondegeneracy requirement
+  - If inductive feasibility is violated (μ_i > η_i at some stage), the reformulation
+    admits solutions infeasible for the original problem, breaking equivalence
+  - At degenerate stages where η_i = μ_i, spurious local minimizers can appear in
+    the nonconvex landscape, requiring a modified PGD variant to escape
+  - Exponentially large smoothness constants from chained degenerate stages can slow
+    standard PGD, though the modified variant removes the nondegeneracy requirement
 sources:
 - id: ARXIV-2010.14322
   title: An efficient nonconvex reformulation of stagewise convex optimization problems
@@ -182,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

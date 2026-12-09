@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2112311198
 kind: solved_problem
-title: 'Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing facilities'
+title: 'Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing
+  facilities'
 year: 2009
 streams:
 - computer-science
@@ -12,141 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 1c18b3e1463016677f52a0c3f79e894a265f32e30de5f370a3aa16579e5f3588
-one_sentence_insight: Gmsh unifies a built-in CAD kernel, bi-directional adjacency data structure, and
-  parametric-space surface mesher into a single lightweight C++ package for fast, robust 3-D finite element
-  meshing.
-the_trick: The bi-directional adjacency graph lets any model entity of dimension d build adjacency lists
-  of any other dimension using only local operations—no full graph traversal needed—making the geometric
-  kernel both fast and complete. Surface meshing is performed in parametric space (u, v) using local modifications
-  (edge splitting, collapsing, swapping, vertex repositioning), with validity checked in parametric space
-  and opportunity evaluated in real space, avoiding derivative computations of the mapping.
-counterfactual: Without the bi-directional data structure, every adjacency query would require a full
-  traversal of the model graph, making interactive meshing of complex CAD geometries impractical. Without
-  the parametric-space validity split, mesh modifications on curved surfaces would require computing derivatives
-  of the mapping and could not guarantee non-overlapping elements.
+one_sentence_insight: Gmsh unifies a built-in CAD kernel, bi-directional adjacency
+  data structure, and parametric-space surface mesher into a single lightweight C++
+  package for fast, robust 3-D finite element meshing.
+the_trick: The bi-directional adjacency graph lets any model entity of dimension d
+  build adjacency lists of any other dimension using only local operations—no full
+  graph traversal needed—making the geometric kernel both fast and complete. Surface
+  meshing is performed in parametric space (u, v) using local modifications (edge
+  splitting, collapsing, swapping, vertex repositioning), with validity checked in
+  parametric space and opportunity evaluated in real space, avoiding derivative computations
+  of the mapping.
+counterfactual: Without the bi-directional data structure, every adjacency query would
+  require a full traversal of the model graph, making interactive meshing of complex
+  CAD geometries impractical. Without the parametric-space validity split, mesh modifications
+  on curved surfaces would require computing derivatives of the mapping and could
+  not guarantee non-overlapping elements.
 enabling_conditions:
-- A built-in CAD kernel with NURBS and trimmed/periodic/degenerate parametric surface support
-- Bi-directional adjacency graph where each entity stores upward and downward adjacency lists for local-only
-  queries
-- Availability of a parametric mapping (u, v) for each surface to enable parametric-space mesh modification
+- A built-in CAD kernel with NURBS and trimmed/periodic/degenerate parametric surface
+  support
+- Bi-directional adjacency graph where each entity stores upward and downward adjacency
+  lists for local-only queries
+- Availability of a parametric mapping (u, v) for each surface to enable parametric-space
+  mesh modification
 - Standard C++ with BLAS, LAPACK, and STL for portability from laptops to HPC clusters
-- Bowyer-Watson Delaunay algorithm for 3-D tetrahedralization achieving ~7 million tetrahedra per gigabyte
-  of memory
+- Bowyer-Watson Delaunay algorithm for 3-D tetrahedralization achieving ~7 million
+  tetrahedra per gigabyte of memory
 problem_structure:
-  objects: Geometric model entities of dimension 0–3 (vertices, edges, faces, regions) forming a bi-directional
-    adjacency graph; parametric surfaces (NURBS) that may be periodic, trimmed, or degenerate; finite
-    element meshes (triangles on surfaces, tetrahedra in volumes).
-  unknown: A high-quality volume mesh (tetrahedralization) conforming to a prescribed size field, with
-    controlled element quality (γ_K) and size-field efficiency (τ).
-  constraints: Elements must not overlap; mesh must conform to CAD boundaries including periodic, trimmed,
-    and degenerate parametric surfaces; size field must be respected at vertices, edges, and background
-    meshes; validity of mesh modifications must hold in parametric space without computing mapping derivatives.
-  objective: Maximize element quality γ_K (ratio of inscribed to circumscribed circle radii, ∈ [0,1])
-    and size-field efficiency τ (exponential of mean edge-length deviation, ∈ [0,1]) while minimizing
-    memory and CPU cost.
-  regime: Interactive to large-scale 3-D meshing of complex CAD geometries; typical meshes of ~600,000
-    tetrahedra; throughput of ~1 million tetrahedra per minute per 150 MB RAM.
-  invariants: Bi-directional adjacency lists are maintained under all mesh modifications; parametric-space
-    validity of each element is preserved after every local operation (split, collapse, swap, reposition);
-    the minimum of multiple size fields is always used where they overlap.
+  objects: Geometric model entities of dimension 0–3 (vertices, edges, faces, regions)
+    forming a bi-directional adjacency graph; parametric surfaces (NURBS) that may
+    be periodic, trimmed, or degenerate; finite element meshes (triangles on surfaces,
+    tetrahedra in volumes).
+  unknown: A high-quality volume mesh (tetrahedralization) conforming to a prescribed
+    size field, with controlled element quality (γ_K) and size-field efficiency (τ).
+  constraints: Elements must not overlap; mesh must conform to CAD boundaries including
+    periodic, trimmed, and degenerate parametric surfaces; size field must be respected
+    at vertices, edges, and background meshes; validity of mesh modifications must
+    hold in parametric space without computing mapping derivatives.
+  objective: Maximize element quality γ_K (ratio of inscribed to circumscribed circle
+    radii, ∈ [0,1]) and size-field efficiency τ (exponential of mean edge-length deviation,
+    ∈ [0,1]) while minimizing memory and CPU cost.
+  regime: Interactive to large-scale 3-D meshing of complex CAD geometries; typical
+    meshes of ~600,000 tetrahedra; throughput of ~1 million tetrahedra per minute
+    per 150 MB RAM.
+  invariants: Bi-directional adjacency lists are maintained under all mesh modifications;
+    parametric-space validity of each element is preserved after every local operation
+    (split, collapse, swap, reposition); the minimum of multiple size fields is always
+    used where they overlap.
 failed_attempts:
 - approach: Direct 3-D meshing in real space on curved parametric surfaces
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Meshing in real space requires heuristics such as maximum tolerance on angles between
-    normals and cannot guarantee that elements do not overlap, because the mapping from parametric to
-    real space introduces non-differentiable or degenerate regions on periodic, trimmed, or degenerate
-    surfaces.
+  why_it_failed: Meshing in real space requires heuristics such as maximum tolerance
+    on angles between normals and cannot guarantee that elements do not overlap, because
+    the mapping from parametric to real space introduces non-differentiable or degenerate
+    regions on periodic, trimmed, or degenerate surfaces.
   span: s:013
 - approach: Prior mesh generators lacking built-in CAD engines or scriptability
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing tools were often tied to specific solvers, lacked a built-in CAD engine, or
-    were not scriptable, preventing flexible integration with diverse geometries and automated meshing
-    pipelines.
+  why_it_failed: Existing tools were often tied to specific solvers, lacked a built-in
+    CAD engine, or were not scriptable, preventing flexible integration with diverse
+    geometries and automated meshing pipelines.
   span: s:003
 - approach: Raw Delaunay tetrahedralization without post-processing optimization
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Raw Delaunay meshes contained many ill-shaped elements—over 5000 elements with aspect
-    ratio γ_K below 0.2 in a mesh of about 600,000 tetrahedra—making direct use of the Delaunay output
-    unsuitable for high-quality finite element analysis without optimization.
+  why_it_failed: Raw Delaunay meshes contained many ill-shaped elements—over 5000
+    elements with aspect ratio γ_K below 0.2 in a mesh of about 600,000 tetrahedra—making
+    direct use of the Delaunay output unsuitable for high-quality finite element analysis
+    without optimization.
   span: s:017
 operator_interface:
   requires:
-  - Parametric surface representation (e.g., NURBS or equivalent) with known (u,v) → (x,y,z) mapping
+  - Parametric surface representation (e.g., NURBS or equivalent) with known (u,v)
+    → (x,y,z) mapping
   - Prescribed size field defined at vertices or on background meshes
   - Bi-directional adjacency graph of model entities (vertices, edges, faces, regions)
   produces:
-  - Volume mesh of tetrahedra with per-element quality metric γ_K and global efficiency index τ
+  - Volume mesh of tetrahedra with per-element quality metric γ_K and global efficiency
+    index τ
   - Surface triangulation with validated non-overlapping elements in parametric space
   - Adjacency-consistent mesh topology queryable in O(1) per entity-dimension pair
   conflicts_with:
-  - Surfaces lacking a parametric representation (must fall back to real-space heuristics with no overlap
-    guarantee)
-  - Geometries requiring anisotropic surface meshing where the parametric-space local-modification loop
-    is ~3× slower than a dedicated 2-D anisotropic Delaunay mesher
+  - Surfaces lacking a parametric representation (must fall back to real-space heuristics
+    with no overlap guarantee)
+  - Geometries requiring anisotropic surface meshing where the parametric-space local-modification
+    loop is ~3× slower than a dedicated 2-D anisotropic Delaunay mesher
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified meshing pipeline reduces heterogeneous geometric inputs (CAD surfaces of arbitrary
-    topology) to a single local-mesh-modification loop operating in a well-behaved parametric coordinate
-    chart, while a bi-directional adjacency graph unifies all dimension-to-dimension topological queries
-    into O(1) local operations, and a validity/opportunity split decouples geometric correctness checks
-    from quality-driven acceptance decisions.
+  abstract_form: 'A unified meshing pipeline reduces heterogeneous geometric inputs
+    (CAD surfaces of arbitrary topology) to a single local-mesh-modification loop
+    operating in a well-behaved parametric coordinate chart, while a bi-directional
+    adjacency graph unifies all dimension-to-dimension topological queries into O(1)
+    local operations, and a validity/opportunity split decouples geometric correctness
+    checks from quality-driven acceptance decisions.
 
     '
-  before_state: 'A collection of parametric surface patches (possibly periodic, trimmed, degenerate) embedded
-    in 3-D real space, with no guaranteed non-overlapping discretization and no efficient way to query
-    adjacency between entities of different dimensions.
+  before_state: 'A collection of parametric surface patches (possibly periodic, trimmed,
+    degenerate) embedded in 3-D real space, with no guaranteed non-overlapping discretization
+    and no efficient way to query adjacency between entities of different dimensions.
 
     '
-  obstacle: 'Direct 3-D meshing on curved surfaces requires heuristics (e.g., normal-angle tolerances)
-    that cannot guarantee non-overlap; full graph traversal for adjacency queries scales poorly with model
-    complexity; raw Delaunay tetrahedralization produces many ill-shaped elements requiring post-processing.
+  obstacle: 'Direct 3-D meshing on curved surfaces requires heuristics (e.g., normal-angle
+    tolerances) that cannot guarantee non-overlap; full graph traversal for adjacency
+    queries scales poorly with model complexity; raw Delaunay tetrahedralization produces
+    many ill-shaped elements requiring post-processing.
 
     '
-  transformation: '(1) Build a bi-directional adjacency graph where each entity of dimension d stores
-    upward and downward adjacency lists, enabling any entity to query any other dimension via local pointer
-    traversal only. (2) Perform surface meshing entirely in parametric (u,v) space using local modifications
-    (edge split, collapse, swap, vertex reposition), checking validity in parametric space and evaluating
-    quality opportunity in real space. (3) Generate a 3-D Delaunay tetrahedralization (Bowyer-Watson),
-    then apply iterative edge/face swaps and vertex relocations to optimize element quality.
+  transformation: '(1) Build a bi-directional adjacency graph where each entity of
+    dimension d stores upward and downward adjacency lists, enabling any entity to
+    query any other dimension via local pointer traversal only. (2) Perform surface
+    meshing entirely in parametric (u,v) space using local modifications (edge split,
+    collapse, swap, vertex reposition), checking validity in parametric space and
+    evaluating quality opportunity in real space. (3) Generate a 3-D Delaunay tetrahedralization
+    (Bowyer-Watson), then apply iterative edge/face swaps and vertex relocations to
+    optimize element quality.
 
     '
-  invariant_exploited: 'The bi-directional adjacency graph is a symmetric incidence relation: if entity
-    A is adjacent to entity B, then B is adjacent to A, and both store the link—so no global traversal
-    is ever needed. The validity/opportunity split exploits the fact that geometric validity (non-overlap,
-    no inversion) is a purely parametric-space predicate (checkable via sign of Jacobian or robust predicates
-    in (u,v)), while quality improvement is a real-space metric—these two concerns are orthogonal and
-    can be evaluated independently without computing derivatives of the mapping.
+  invariant_exploited: 'The bi-directional adjacency graph is a symmetric incidence
+    relation: if entity A is adjacent to entity B, then B is adjacent to A, and both
+    store the link—so no global traversal is ever needed. The validity/opportunity
+    split exploits the fact that geometric validity (non-overlap, no inversion) is
+    a purely parametric-space predicate (checkable via sign of Jacobian or robust
+    predicates in (u,v)), while quality improvement is a real-space metric—these two
+    concerns are orthogonal and can be evaluated independently without computing derivatives
+    of the mapping.
 
     '
-  cost_paid: 'The parametric-space local-modification loop converges in ~6–8 iterations but is ~3× slower
-    than a dedicated 2-D anisotropic Delaunay mesher for planar surfaces with uniform size fields. The
-    bi-directional adjacency graph doubles storage per entity (upward + downward lists). The Bowyer-Watson
-    algorithm consumes ~1 GB per 7 million tetrahedra. Mesh optimization via edge/face swaps adds a post-processing
-    pass, though chaining with external optimizers (e.g., Netgen) eliminates all slivers at additional
-    cost.
+  cost_paid: 'The parametric-space local-modification loop converges in ~6–8 iterations
+    but is ~3× slower than a dedicated 2-D anisotropic Delaunay mesher for planar
+    surfaces with uniform size fields. The bi-directional adjacency graph doubles
+    storage per entity (upward + downward lists). The Bowyer-Watson algorithm consumes
+    ~1 GB per 7 million tetrahedra. Mesh optimization via edge/face swaps adds a post-processing
+    pass, though chaining with external optimizers (e.g., Netgen) eliminates all slivers
+    at additional cost.
 
     '
   preconditions:
-  - Each surface patch must have a known parametric representation (u,v) → (x,y,z) mapping; surfaces without
-    parametrization cannot use the validity/opportunity split
-  - A size field must be prescribed (at vertices, on background meshes, or derived from curvature) to
-    drive local modifications
-  - Robust geometric predicates must be available for validity checks in parametric space
+  - Each surface patch must have a known parametric representation (u,v) → (x,y,z)
+    mapping; surfaces without parametrization cannot use the validity/opportunity
+    split
+  - A size field must be prescribed (at vertices, on background meshes, or derived
+    from curvature) to drive local modifications
+  - Robust geometric predicates must be available for validity checks in parametric
+    space
   failure_modes:
-  - Surfaces without a parametric representation fall back to real-space heuristics that cannot guarantee
-    non-overlapping elements
-  - Highly anisotropic or rapidly varying size fields on planar surfaces make the parametric-space loop
-    ~3× slower than specialized 2-D anisotropic Delaunay meshers
-  - Worst-element quality (min γ_K) can degrade to ~0.012 in complex geometries, requiring external optimization
-    to eliminate slivers
-  - The bi-directional adjacency graph assumes a well-formed incidence structure; degenerate or non-manifold
-    geometries can break the local-only query guarantee
+  - Surfaces without a parametric representation fall back to real-space heuristics
+    that cannot guarantee non-overlapping elements
+  - Highly anisotropic or rapidly varying size fields on planar surfaces make the
+    parametric-space loop ~3× slower than specialized 2-D anisotropic Delaunay meshers
+  - Worst-element quality (min γ_K) can degrade to ~0.012 in complex geometries, requiring
+    external optimization to eliminate slivers
+  - The bi-directional adjacency graph assumes a well-formed incidence structure;
+    degenerate or non-manifold geometries can break the local-only query guarantee
 sources:
 - id: W2112311198
-  title: 'Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing facilities'
+  title: 'Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing
+    facilities'
   url: https://doi.org/10.1002/nme.2579
 solves:
 - P-gmsh-a-3-d-finite-element-mesh-generator-with-built-in-p
@@ -192,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

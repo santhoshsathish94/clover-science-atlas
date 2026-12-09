@@ -12,143 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 885217ed04c18dcb45448fa2e680d39821df23beee53954d5ac6ee9acd501be1
-one_sentence_insight: An insider on a distributed analytics platform can silently bypass fine-grained
-  access control by exploiting Java reflection and package-private method access to read raw, unfiltered
-  data.
-the_trick: 'The defense combines a proactive static-analysis layer that screens submitted code for known
-  attack signatures (reflection misuse, framework-specific package declarations, dynamic class loading)
-  before execution, with a reactive layer that rewrites user jobs to include runtime integrity checks
-  and security managers as a safety net. Together they guarantee that no transient evasion path exists:
-  blockable surfaces are rejected outright, and non-blockable surfaces like reflection are caught by backward
-  data-flow analysis plus runtime fallback.'
-counterfactual: Without the two-layered defense, any IRM-based access control (GuardMR, Vigiles) is trivially
-  bypassed — an attacker uses java.lang.reflect or declares a class in the org.apache.spark.* package
-  to call prev, parent, or firstParent and reads raw data directly, leaving no trace.
+one_sentence_insight: An insider on a distributed analytics platform can silently
+  bypass fine-grained access control by exploiting Java reflection and package-private
+  method access to read raw, unfiltered data.
+the_trick: 'The defense combines a proactive static-analysis layer that screens submitted
+  code for known attack signatures (reflection misuse, framework-specific package
+  declarations, dynamic class loading) before execution, with a reactive layer that
+  rewrites user jobs to include runtime integrity checks and security managers as
+  a safety net. Together they guarantee that no transient evasion path exists: blockable
+  surfaces are rejected outright, and non-blockable surfaces like reflection are caught
+  by backward data-flow analysis plus runtime fallback.'
+counterfactual: Without the two-layered defense, any IRM-based access control (GuardMR,
+  Vigiles) is trivially bypassed — an attacker uses java.lang.reflect or declares
+  a class in the org.apache.spark.* package to call prev, parent, or firstParent and
+  reads raw data directly, leaving no trace.
 enabling_conditions:
-- Attack surface must be systematically catalogued (reflection, package declarations, dynamic class loading,
-  native libraries, security manager overrides)
+- Attack surface must be systematically catalogued (reflection, package declarations,
+  dynamic class loading, native libraries, security manager overrides)
 - Blockable surfaces (never used legitimately) can be rejected with sound static rules
-- Non-blockable surfaces (reflection used by ML libraries) require data-flow analysis plus allowlisting
-  for benign patterns
+- Non-blockable surfaces (reflection used by ML libraries) require data-flow analysis
+  plus allowlisting for benign patterns
 - Reactive runtime layer must exist as fallback for incomplete static analysis
 - Framework-specific runtime and JARs must be part of the trusted computing base
 problem_structure:
-  objects: User-submitted Turing-complete code (Spark jobs), RDD/DataFrame objects with private lineage
-    fields (prev, parent, firstParent), JVM bytecode, access-control policy maps and filter primitives,
-    and the distributed file system storing raw data partitions.
-  unknown: The complete set of API-level bypass paths (transient evasion vectors) through which an insider
-    can read unfiltered data, and a sound enforcement mechanism that blocks all such paths with minimal
+  objects: User-submitted Turing-complete code (Spark jobs), RDD/DataFrame objects
+    with private lineage fields (prev, parent, firstParent), JVM bytecode, access-control
+    policy maps and filter primitives, and the distributed file system storing raw
+    data partitions.
+  unknown: The complete set of API-level bypass paths (transient evasion vectors)
+    through which an insider can read unfiltered data, and a sound enforcement mechanism
+    that blocks all such paths with minimal overhead.
+  constraints: JVM compiles Scala package-private methods to public bytecode, making
+    security managers ineffective at blocking invocation. Reflection APIs are used
+    by legitimate ML libraries, so blanket blocking causes false positives. The defense
+    must operate within the trusted computing base and cannot rely on post-hoc trace
+    detection because transient attacks leave no logs.
+  objective: Guarantee that every user-submitted operation executes only after policy
+    enforcement (map/filter injection), with soundness for blockable surfaces and
+    completeness via reactive fallback for non-blockable surfaces, at near-zero performance
     overhead.
-  constraints: JVM compiles Scala package-private methods to public bytecode, making security managers
-    ineffective at blocking invocation. Reflection APIs are used by legitimate ML libraries, so blanket
-    blocking causes false positives. The defense must operate within the trusted computing base and cannot
-    rely on post-hoc trace detection because transient attacks leave no logs.
-  objective: Guarantee that every user-submitted operation executes only after policy enforcement (map/filter
-    injection), with soundness for blockable surfaces and completeness via reactive fallback for non-blockable
-    surfaces, at near-zero performance overhead.
-  regime: Production-scale distributed clusters (6+ nodes) running real analytical workloads (TPCH benchmark);
-    the overhead regime where security enforcement adds less than ~5% to query execution time.
-  invariants: The security invariant is that user code can only ever observe f_i(f_e(x)) — the result
-    of the access-control filter applied before the user function — never f_i(x) on raw data. This invariant
-    must hold regardless of the language feature or API path the attacker chooses.
+  regime: Production-scale distributed clusters (6+ nodes) running real analytical
+    workloads (TPCH benchmark); the overhead regime where security enforcement adds
+    less than ~5% to query execution time.
+  invariants: The security invariant is that user code can only ever observe f_i(f_e(x))
+    — the result of the access-control filter applied before the user function — never
+    f_i(x) on raw data. This invariant must hold regardless of the language feature
+    or API path the attacker chooses.
 failed_attempts:
-- approach: GuardMR — inline reference monitors (IRMs) injected into untrusted Hadoop code via code instrumentation
+- approach: GuardMR — inline reference monitors (IRMs) injected into untrusted Hadoop
+    code via code instrumentation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GuardMR relied on JVM security managers to prevent bypass of its IRM wrappers, but security
-    managers only guard against access modification, not invocation of public methods; since Scala package-private
-    methods compile to public bytecode, an attacker calls prev or parent directly without triggering any
-    security check.
+  why_it_failed: GuardMR relied on JVM security managers to prevent bypass of its
+    IRM wrappers, but security managers only guard against access modification, not
+    invocation of public methods; since Scala package-private methods compile to public
+    bytecode, an attacker calls prev or parent directly without triggering any security
+    check.
   span: s:005
-- approach: Vigiles — IRM-based access control for Hadoop with sandboxing via Java security managers
+- approach: Vigiles — IRM-based access control for Hadoop with sandboxing via Java
+    security managers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Vigiles assumed JVM sandboxing was sufficient to prevent bypass, but an attacker can
-    define a class in the org.apache.spark.* package to gain direct access to package-private methods
-    without reflection, completely sidestepping the security manager.
+  why_it_failed: Vigiles assumed JVM sandboxing was sufficient to prevent bypass,
+    but an attacker can define a class in the org.apache.spark.* package to gain direct
+    access to package-private methods without reflection, completely sidestepping
+    the security manager.
   span: s:005
 - approach: SQL-level access control (Hive, DeltaLake) applied to distributed analytics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: SQL-level abstractions cannot cover the full range of workloads because 80–90% of data
-    is unstructured and does not fit a relational model, and the frameworks allow arbitrary Turing-complete
-    code submission that bypasses relational controls entirely.
+  why_it_failed: SQL-level abstractions cannot cover the full range of workloads because
+    80–90% of data is unstructured and does not fit a relational model, and the frameworks
+    allow arbitrary Turing-complete code submission that bypasses relational controls
+    entirely.
   span: s:004
 operator_interface:
   requires:
-  - A platform exposing arbitrary user-submitted code through framework-provided APIs (not restricted
-    to a declarative query language)
-  - A well-defined trusted computing base (framework runtime and JARs) that is not itself compromised
-  - A catalogable attack surface where bypass paths can be enumerated and classified as blockable or non-blockable
-  - An existing fine-grained access-control policy (attribute-based or role-based) to enforce
+  - A platform exposing arbitrary user-submitted code through framework-provided APIs
+    (not restricted to a declarative query language)
+  - A well-defined trusted computing base (framework runtime and JARs) that is not
+    itself compromised
+  - A catalogable attack surface where bypass paths can be enumerated and classified
+    as blockable or non-blockable
+  - An existing fine-grained access-control policy (attribute-based or role-based)
+    to enforce
   produces:
-  - A guarantee that user-submitted code cannot bypass access-control filters via platform-internal API
-    abuse (reflection, package spoofing, dynamic loading)
-  - A two-layer defense where the proactive layer blocks known attack signatures statically and the reactive
-    layer catches residual misses at runtime
+  - A guarantee that user-submitted code cannot bypass access-control filters via
+    platform-internal API abuse (reflection, package spoofing, dynamic loading)
+  - A two-layer defense where the proactive layer blocks known attack signatures statically
+    and the reactive layer catches residual misses at runtime
   - Policy-enforced data access with bounded overhead (~4% on benchmark workloads)
   conflicts_with:
   - When the trusted computing base itself is compromised, all guarantees collapse
-  - When the target platform's attack surface has not been cataloged (static rules are platform-specific)
-  - When legitimate workloads heavily use non-blockable surfaces (e.g., reflection) in patterns not covered
-    by the allowlist, causing excessive false positives or forcing reactive-layer fallback at higher cost
+  - When the target platform's attack surface has not been cataloged (static rules
+    are platform-specific)
+  - When legitimate workloads heavily use non-blockable surfaces (e.g., reflection)
+    in patterns not covered by the allowlist, causing excessive false positives or
+    forcing reactive-layer fallback at higher cost
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: layered_static_dynamic_policy_enforcement
-  abstract_form: 'A two-layer defense architecture (proactive static screening + reactive runtime enforcement)
-    that closes a class of transient-evasion bypasses against an access-control filter by classifying
-    the attack surface into blockable and non-blockable subsets, applying sound static rules to the former
-    and data-flow analysis plus runtime instrumentation to the latter.
+  abstract_form: 'A two-layer defense architecture (proactive static screening + reactive
+    runtime enforcement) that closes a class of transient-evasion bypasses against
+    an access-control filter by classifying the attack surface into blockable and
+    non-blockable subsets, applying sound static rules to the former and data-flow
+    analysis plus runtime instrumentation to the latter.
 
     '
-  before_state: 'A distributed computation platform where user-submitted arbitrary code can invoke platform-internal
-    APIs (reflection, package-private access, dynamic class loading) to read raw data directly, bypassing
-    any inline reference monitor or security manager that only guards access modification but not invocation
-    of public methods.
+  before_state: 'A distributed computation platform where user-submitted arbitrary
+    code can invoke platform-internal APIs (reflection, package-private access, dynamic
+    class loading) to read raw data directly, bypassing any inline reference monitor
+    or security manager that only guards access modification but not invocation of
+    public methods.
 
     '
-  obstacle: 'Transient evasion: an insider attacker exploits platform-provided APIs to invoke protected
-    data paths without modifying any protected method or field, leaving no trace. The bypass is stealthy
-    by design because the JVM security manager model does not block invocation of public methods, and
-    package-private methods compiled to bytecode become publicly callable.
+  obstacle: 'Transient evasion: an insider attacker exploits platform-provided APIs
+    to invoke protected data paths without modifying any protected method or field,
+    leaving no trace. The bypass is stealthy by design because the JVM security manager
+    model does not block invocation of public methods, and package-private methods
+    compiled to bytecode become publicly callable.
 
     '
-  transformation: '(1) Enumerate and classify every platform API that enables bypass into blockable (never
-    used legitimately) and non-blockable (used by legitimate code) surfaces. (2) Apply sound static analysis
-    (pattern matching for blockable surfaces; backward data-flow analysis for non-blockable surfaces)
-    to screen submitted code before execution. (3) Deploy a reactive safety net (runtime instrumentation,
-    binary integrity checks, security managers where effective) to catch any residual bypass the static
-    pass misses. (4) Inject policy-enforcement primitives (map/filter) into user code at data-access points
-    via aspect-oriented weaving, ensuring all operations execute after filtering.
+  transformation: '(1) Enumerate and classify every platform API that enables bypass
+    into blockable (never used legitimately) and non-blockable (used by legitimate
+    code) surfaces. (2) Apply sound static analysis (pattern matching for blockable
+    surfaces; backward data-flow analysis for non-blockable surfaces) to screen submitted
+    code before execution. (3) Deploy a reactive safety net (runtime instrumentation,
+    binary integrity checks, security managers where effective) to catch any residual
+    bypass the static pass misses. (4) Inject policy-enforcement primitives (map/filter)
+    into user code at data-access points via aspect-oriented weaving, ensuring all
+    operations execute after filtering.
 
     '
-  invariant_exploited: 'The compositional invariant that secure output equals f_i(f_e(x)) — the user function
-    applied to filtered data — is preserved only if f_e is never bypassed. The defense exploits the structural
-    asymmetry that blockable attack surfaces have zero legitimate-use overlap, enabling sound static rejection,
-    while non-blockable surfaces can be conservatively over-approximated by data-flow taint analysis and
-    caught at runtime.
+  invariant_exploited: 'The compositional invariant that secure output equals f_i(f_e(x))
+    — the user function applied to filtered data — is preserved only if f_e is never
+    bypassed. The defense exploits the structural asymmetry that blockable attack
+    surfaces have zero legitimate-use overlap, enabling sound static rejection, while
+    non-blockable surfaces can be conservatively over-approximated by data-flow taint
+    analysis and caught at runtime.
 
     '
-  cost_paid: 'Approximately 4% average overhead on a 6-node cluster running TPCH queries; static analysis
-    pass latency before job submission; maintenance cost of platform-specific attack-surface catalogs
-    and allowlists; reactive-layer runtime instrumentation cost for non-blockable surfaces that pass static
-    screening.
+  cost_paid: 'Approximately 4% average overhead on a 6-node cluster running TPCH queries;
+    static analysis pass latency before job submission; maintenance cost of platform-specific
+    attack-surface catalogs and allowlists; reactive-layer runtime instrumentation
+    cost for non-blockable surfaces that pass static screening.
 
     '
   preconditions:
   - The platform's attack surface (APIs enabling bypass) is enumerable and classifiable
   - The trusted computing base (framework runtime, JARs) is assumed uncompromised
-  - Legitimate uses of non-blockable surfaces (e.g., reflection) are identifiable for allowlisting
-  - The threat model assumes an insider who does not attempt TCB compromise or use detectable system-level
-    APIs
+  - Legitimate uses of non-blockable surfaces (e.g., reflection) are identifiable
+    for allowlisting
+  - The threat model assumes an insider who does not attempt TCB compromise or use
+    detectable system-level APIs
   failure_modes:
-  - TCB compromise collapses all guarantees (the attacker can modify the static analyzer or runtime instrumentation
-    itself)
-  - Platform-specific static rules do not transfer to a different framework without re-deriving the attack-surface
-    catalog
-  - Non-blockable surfaces with novel bypass patterns not covered by data-flow rules fall through to the
-    reactive layer, incurring runtime cost and potential latency
-  - Overly broad allowlists for benign reflection patterns may inadvertently permit malicious uses
+  - TCB compromise collapses all guarantees (the attacker can modify the static analyzer
+    or runtime instrumentation itself)
+  - Platform-specific static rules do not transfer to a different framework without
+    re-deriving the attack-surface catalog
+  - Non-blockable surfaces with novel bypass patterns not covered by data-flow rules
+    fall through to the reactive layer, incurring runtime cost and potential latency
+  - Overly broad allowlists for benign reflection patterns may inadvertently permit
+    malicious uses
 sources:
 - id: ARXIV-2106.13123
   title: Proposed NIST standard for role-based access control
@@ -192,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

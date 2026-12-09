@@ -12,125 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6c8ae51b8db19cad790fa240af703639a00f8c8efb6287e75fed33b322d6cbd8
-one_sentence_insight: Logistic regression intercept bias is amplified by the factor 1/[π̄(1−π̄)] as the
-  event fraction shrinks toward zero, and a closed-form correction using the known population rate τ removes
-  it.
-the_trick: Apply an analytic intercept shift −ln[(1−τ)/τ · ȳ/(1−ȳ)] to the MLE, or equivalently re-weight
-  ones by τ/ȳ and zeros by (1−τ)/(1−ȳ) in the log-likelihood, then integrate the logistic function over
-  the posterior N[β̃, V(β̃)] instead of plugging in a point estimate. The weighting and prior-correction
-  routes are algebraically equivalent for the logit model, and the posterior-integration step yields a
-  minimum-MSE probability estimate that dominates both plug-in and approximately unbiased alternatives.
-counterfactual: Without the correction, even at n = 20,000 with a 0.15% event rate the absolute risk is
-  off by 1.8% and relative risk by 53.5%, errors that exceed many substantive effects reported in the
-  literature. The intercept remains systematically too small, causing predicted probabilities of rare
-  events to be sharply underestimated.
+one_sentence_insight: Logistic regression intercept bias is amplified by the factor
+  1/[π̄(1−π̄)] as the event fraction shrinks toward zero, and a closed-form correction
+  using the known population rate τ removes it.
+the_trick: Apply an analytic intercept shift −ln[(1−τ)/τ · ȳ/(1−ȳ)] to the MLE, or
+  equivalently re-weight ones by τ/ȳ and zeros by (1−τ)/(1−ȳ) in the log-likelihood,
+  then integrate the logistic function over the posterior N[β̃, V(β̃)] instead of
+  plugging in a point estimate. The weighting and prior-correction routes are algebraically
+  equivalent for the logit model, and the posterior-integration step yields a minimum-MSE
+  probability estimate that dominates both plug-in and approximately unbiased alternatives.
+counterfactual: Without the correction, even at n = 20,000 with a 0.15% event rate
+  the absolute risk is off by 1.8% and relative risk by 53.5%, errors that exceed
+  many substantive effects reported in the literature. The intercept remains systematically
+  too small, causing predicted probabilities of rare events to be sharply underestimated.
 enabling_conditions:
-- The true population event fraction τ is known from census data, a random sample measuring only Y, or
-  a case-cohort design.
-- The outcome is binary and the event is rare (π̄ near zero), so the bias amplification factor 1/[π̄(1−π̄)]
-  is large.
-- The logit link function is correctly specified, making the prior correction and weighting routes algebraically
-  equivalent.
+- The true population event fraction τ is known from census data, a random sample
+  measuring only Y, or a case-cohort design.
+- The outcome is binary and the event is rare (π̄ near zero), so the bias amplification
+  factor 1/[π̄(1−π̄)] is large.
+- The logit link function is correctly specified, making the prior correction and
+  weighting routes algebraically equivalent.
 problem_structure:
-  objects: Binary dependent variable Y ∈ {0,1} observed on n independent units, each with a covariate
-    vector x_i; the logistic link maps a linear predictor x_iβ to Pr(Y=1); the MLE β̂ solves the score
-    equations from the log-likelihood.
-  unknown: The population intercept β₀ (and slope β₁) of the logistic model, and the individual-level
-    probability π_i = Pr(Y_i = 1) for each unit.
-  constraints: The Fisher information matrix V(β̂) = [Σ π_i(1−π_i) x_i'x_i]⁻¹ becomes near-singular when
-    π_i is small, so each rare-event observation contributes almost no information; the finite-sample
-    bias in β̂₀ scales as 1/[π̄(1−π̄)], which diverges as π̄ → 0.
-  objective: Minimize the mean square error of the estimated probability π̂_i relative to the true π_i,
-    equivalently recover an unbiased or near-unbiased intercept and slope from a finite, potentially biased
-    sample.
-  regime: Finite-sample regime with rare binary outcomes (π̄ < 0.05) and moderate sample sizes (n from
-    100 to ~20,000); corrections are negligible only when n is very large or events are common.
-  invariants: Under case-control or choice-based sampling, the slope β₁ is consistent (unbiased) regardless
-    of the sampling fraction; only the intercept β₀ is distorted by the ratio of population to sample
-    event fractions.
+  objects: Binary dependent variable Y ∈ {0,1} observed on n independent units, each
+    with a covariate vector x_i; the logistic link maps a linear predictor x_iβ to
+    Pr(Y=1); the MLE β̂ solves the score equations from the log-likelihood.
+  unknown: The population intercept β₀ (and slope β₁) of the logistic model, and the
+    individual-level probability π_i = Pr(Y_i = 1) for each unit.
+  constraints: The Fisher information matrix V(β̂) = [Σ π_i(1−π_i) x_i'x_i]⁻¹ becomes
+    near-singular when π_i is small, so each rare-event observation contributes almost
+    no information; the finite-sample bias in β̂₀ scales as 1/[π̄(1−π̄)], which diverges
+    as π̄ → 0.
+  objective: Minimize the mean square error of the estimated probability π̂_i relative
+    to the true π_i, equivalently recover an unbiased or near-unbiased intercept and
+    slope from a finite, potentially biased sample.
+  regime: Finite-sample regime with rare binary outcomes (π̄ < 0.05) and moderate
+    sample sizes (n from 100 to ~20,000); corrections are negligible only when n is
+    very large or events are common.
+  invariants: Under case-control or choice-based sampling, the slope β₁ is consistent
+    (unbiased) regardless of the sampling fraction; only the intercept β₀ is distorted
+    by the ratio of population to sample event fractions.
 failed_attempts:
-- approach: Dismissing finite-sample bias correction as unnecessary for samples above 200 observations
-    (Schaefer 1983 heuristic)
+- approach: Dismissing finite-sample bias correction as unnecessary for samples above
+    200 observations (Schaefer 1983 heuristic)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Schaefer's claim that sample sizes above 200 yield insignificant bias ignored the fact
-    that rare events magnify finite-sample bias through the 1/[π̄(1−π̄)] amplification factor, a regime-dependent
-    effect that never vanishes regardless of sample size alone.
+  why_it_failed: Schaefer's claim that sample sizes above 200 yield insignificant
+    bias ignored the fact that rare events magnify finite-sample bias through the
+    1/[π̄(1−π̄)] amplification factor, a regime-dependent effect that never vanishes
+    regardless of sample size alone.
   span: s:010
-- approach: Selecting only "politically relevant" dyads or cases to increase the event fraction in the
-    sample
+- approach: Selecting only "politically relevant" dyads or cases to increase the event
+    fraction in the sample
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Data-collection workarounds that restrict the sample to a subset of dyads changed the
-    question being asked, altered the target population, or forced conditional analysis, and less careful
-    uses of these strategies introduced additional bias rather than removing it.
+  why_it_failed: Data-collection workarounds that restrict the sample to a subset
+    of dyads changed the question being asked, altered the target population, or forced
+    conditional analysis, and less careful uses of these strategies introduced additional
+    bias rather than removing it.
   span: s:003
-- approach: Relying on standard MLE plug-in probability estimates without integrating over parameter uncertainty
+- approach: Relying on standard MLE plug-in probability estimates without integrating
+    over parameter uncertainty
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Plugging a point estimate β̃ into the logistic function ignores the posterior variance
-    V(β̃), which is large when events are rare; the resulting probability estimates have higher mean square
-    error than those obtained by integrating over the posterior density.
+  why_it_failed: Plugging a point estimate β̃ into the logistic function ignores the
+    posterior variance V(β̃), which is large when events are rare; the resulting probability
+    estimates have higher mean square error than those obtained by integrating over
+    the posterior density.
   span: s:014
 operator_interface:
   requires:
-  - A binary outcome model estimated by maximum likelihood with a known or estimable population event
-    fraction τ distinct from the sample event fraction ȳ
-  - A correctly specified link function (logistic) whose slope parameters are consistent under the sampling
-    scheme
+  - A binary outcome model estimated by maximum likelihood with a known or estimable
+    population event fraction τ distinct from the sample event fraction ȳ
+  - A correctly specified link function (logistic) whose slope parameters are consistent
+    under the sampling scheme
   produces:
-  - A bias-corrected intercept and a minimum-MSE probability estimate obtained by integrating the link
-    function over the posterior of the corrected parameters
+  - A bias-corrected intercept and a minimum-MSE probability estimate obtained by
+    integrating the link function over the posterior of the corrected parameters
   conflicts_with:
-  - When the population event fraction τ is unknown or unmeasurable, the correction is inoperable
-  - When the sample is already a simple random sample (ȳ ≈ τ), the correction vanishes and adds no value
+  - When the population event fraction τ is unknown or unmeasurable, the correction
+    is inoperable
+  - When the sample is already a simple random sample (ȳ ≈ τ), the correction vanishes
+    and adds no value
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Apply a closed-form additive correction to a biased location parameter of a likelihood-based
-    estimator, exploiting the known discrepancy between a sample statistic and a population parameter
-    to restore consistency without re-estimating the slope parameters.
+  abstract_form: 'Apply a closed-form additive correction to a biased location parameter
+    of a likelihood-based estimator, exploiting the known discrepancy between a sample
+    statistic and a population parameter to restore consistency without re-estimating
+    the slope parameters.
 
     '
-  before_state: 'A maximum-likelihood estimator of a binary-choice model whose intercept is systematically
-    biased downward because the information matrix is dominated by near-zero-probability observations,
-    causing the estimated probability of the rare outcome to be sharply underestimated.
+  before_state: 'A maximum-likelihood estimator of a binary-choice model whose intercept
+    is systematically biased downward because the information matrix is dominated
+    by near-zero-probability observations, causing the estimated probability of the
+    rare outcome to be sharply underestimated.
 
     '
-  obstacle: 'The finite-sample bias in the intercept scales inversely with the product of the event fraction
-    and its complement, so as the event fraction approaches zero the bias is amplified without bound,
-    rendering plug-in probability estimates arbitrarily inaccurate regardless of sample size.
+  obstacle: 'The finite-sample bias in the intercept scales inversely with the product
+    of the event fraction and its complement, so as the event fraction approaches
+    zero the bias is amplified without bound, rendering plug-in probability estimates
+    arbitrarily inaccurate regardless of sample size.
 
     '
-  transformation: 'Subtract from the MLE intercept the log-odds ratio between the known population event
-    fraction and the observed sample event fraction, equivalently re-weight observations by the ratio
-    of population to sample class frequencies, then integrate the link function over the posterior distribution
-    of the corrected parameters to produce a minimum-MSE probability estimate.
+  transformation: 'Subtract from the MLE intercept the log-odds ratio between the
+    known population event fraction and the observed sample event fraction, equivalently
+    re-weight observations by the ratio of population to sample class frequencies,
+    then integrate the link function over the posterior distribution of the corrected
+    parameters to produce a minimum-MSE probability estimate.
 
     '
-  invariant_exploited: 'Under case-control or choice-based sampling, the slope parameters of the logistic
-    model remain consistent (the sampling bias is absorbed entirely into the intercept), so the correction
-    is a pure location shift in the linear predictor that depends only on the ratio of population-to-sample
-    odds.
+  invariant_exploited: 'Under case-control or choice-based sampling, the slope parameters
+    of the logistic model remain consistent (the sampling bias is absorbed entirely
+    into the intercept), so the correction is a pure location shift in the linear
+    predictor that depends only on the ratio of population-to-sample odds.
 
     '
-  cost_paid: 'Requires external knowledge of the true population event fraction τ; the weighting variant
-    is asymptotically less efficient than the direct intercept correction; the posterior-integration step
-    adds computational cost proportional to the dimension of the parameter space.
+  cost_paid: 'Requires external knowledge of the true population event fraction τ;
+    the weighting variant is asymptotically less efficient than the direct intercept
+    correction; the posterior-integration step adds computational cost proportional
+    to the dimension of the parameter space.
 
     '
   preconditions:
-  - The population event fraction τ is known or reliably estimable from census data, a random subsample
-    of the outcome alone, or a case-cohort design
-  - The model is a logistic (or probit) binary-choice model whose slope parameters are consistent under
-    the sampling scheme
-  - The event fraction in the sample is distinguishable from the population fraction (i.e., the sampling
-    is not a simple random sample)
+  - The population event fraction τ is known or reliably estimable from census data,
+    a random subsample of the outcome alone, or a case-cohort design
+  - The model is a logistic (or probit) binary-choice model whose slope parameters
+    are consistent under the sampling scheme
+  - The event fraction in the sample is distinguishable from the population fraction
+    (i.e., the sampling is not a simple random sample)
   failure_modes:
-  - If τ is misspecified, the correction introduces a new bias of equal magnitude but opposite sign
-  - When the sample is large and events are common (ȳ ≈ τ), the correction term vanishes and the method
-    adds no benefit over standard MLE
-  - If the link function is misspecified, the weighting variant may outperform the direct correction,
-    but neither guarantees consistency of the slope parameters
+  - If τ is misspecified, the correction introduces a new bias of equal magnitude
+    but opposite sign
+  - When the sample is large and events are common (ȳ ≈ τ), the correction term vanishes
+    and the method adds no benefit over standard MLE
+  - If the link function is misspecified, the weighting variant may outperform the
+    direct correction, but neither guarantees consistency of the slope parameters
 sources:
 - id: W2163848058
   title: Logistic Regression in Rare Events Data
@@ -176,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

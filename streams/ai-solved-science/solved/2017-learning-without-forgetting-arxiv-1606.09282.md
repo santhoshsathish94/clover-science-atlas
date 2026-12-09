@@ -12,150 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3b3c23e7024caad5f9c6b5b0e04aff643dfdc7aea2dd5a4c5be448e0f43632c3
-one_sentence_insight: A neural network can learn new tasks from new data alone by using its own old outputs
-  as a soft teacher signal, preventing catastrophic forgetting without storing any old training images.
-the_trick: Before training begins, record the original network's softmax probabilities on every new-task
-  image; then during training, add a Knowledge Distillation loss that penalizes drift in those recorded
-  outputs while a standard cross-entropy loss drives new-task accuracy. Both losses share the same forward
-  pass through the shared parameters, so the old-task knowledge is preserved implicitly through the new-task
+one_sentence_insight: A neural network can learn new tasks from new data alone by
+  using its own old outputs as a soft teacher signal, preventing catastrophic forgetting
+  without storing any old training images.
+the_trick: Before training begins, record the original network's softmax probabilities
+  on every new-task image; then during training, add a Knowledge Distillation loss
+  that penalizes drift in those recorded outputs while a standard cross-entropy loss
+  drives new-task accuracy. Both losses share the same forward pass through the shared
+  parameters, so the old-task knowledge is preserved implicitly through the new-task
   images acting as a proxy distribution.
-counterfactual: Without the distillation loss, fine-tuning the shared parameters on new-task data alone
-  causes the representation to drift freely, degrading old-task accuracy because nothing constrains the
-  network to maintain old-task discriminability on any input distribution.
+counterfactual: Without the distillation loss, fine-tuning the shared parameters on
+  new-task data alone causes the representation to drift freely, degrading old-task
+  accuracy because nothing constrains the network to maintain old-task discriminability
+  on any input distribution.
 enabling_conditions:
 - Old-task outputs must be recorded before any parameter update begins
-- New-task images must provide sufficient distributional coverage to proxy old-task behavior
-- The network must produce softmax probabilities over old-task classes (classification with a shared representation)
+- New-task images must provide sufficient distributional coverage to proxy old-task
+  behavior
+- The network must produce softmax probabilities over old-task classes (classification
+  with a shared representation)
 - A temperature parameter T controls the softness of the distillation signal
 problem_structure:
-  objects: A convolutional neural network with shared parameters θ_s, old-task output nodes θ_o, and new-task
-    output nodes θ_n; a set of new-task training images; recorded old-task softmax probability vectors
-    y_o for each new-task image.
-  unknown: The updated shared parameters θ_s and new-task output nodes θ_n that maximize new-task accuracy
-    while preserving old-task classification performance.
-  constraints: No old-task training images or labels are available at any point during incremental training;
-    old-task output nodes θ_o are never updated; the network must remain a single shared architecture
-    (no duplication per task).
-  objective: 'Minimize a combined loss: standard multinomial logistic cross-entropy on new-task labels
-    plus a weighted Knowledge Distillation loss (modified cross-entropy at temperature T=2) on recorded
-    old-task outputs, plus weight decay regularization.'
-  regime: Incremental multi-task classification where each new task arrives sequentially with its own
-    labeled dataset, and the old task was trained on a large dataset (e.g., ImageNet with >1M images)
-    while new tasks are smaller (e.g., ~5K–6K images).
-  invariants: The old-task output nodes θ_o remain fixed throughout all incremental training phases; the
-    recorded old-task probability vectors y_o are computed once before any update and never refreshed;
-    the network architecture remains a single shared backbone with appended output heads.
+  objects: A convolutional neural network with shared parameters θ_s, old-task output
+    nodes θ_o, and new-task output nodes θ_n; a set of new-task training images; recorded
+    old-task softmax probability vectors y_o for each new-task image.
+  unknown: The updated shared parameters θ_s and new-task output nodes θ_n that maximize
+    new-task accuracy while preserving old-task classification performance.
+  constraints: No old-task training images or labels are available at any point during
+    incremental training; old-task output nodes θ_o are never updated; the network
+    must remain a single shared architecture (no duplication per task).
+  objective: 'Minimize a combined loss: standard multinomial logistic cross-entropy
+    on new-task labels plus a weighted Knowledge Distillation loss (modified cross-entropy
+    at temperature T=2) on recorded old-task outputs, plus weight decay regularization.'
+  regime: Incremental multi-task classification where each new task arrives sequentially
+    with its own labeled dataset, and the old task was trained on a large dataset
+    (e.g., ImageNet with >1M images) while new tasks are smaller (e.g., ~5K–6K images).
+  invariants: The old-task output nodes θ_o remain fixed throughout all incremental
+    training phases; the recorded old-task probability vectors y_o are computed once
+    before any update and never refreshed; the network architecture remains a single
+    shared backbone with appended output heads.
 failed_attempts:
 - approach: Feature extraction (freeze shared parameters, train only new classifier)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Freezing the shared parameters entirely means the representation is never adapted to
-    be discriminative for the new task, leading to underperformance on the new task because the features
-    were optimized solely for the old task.
+  why_it_failed: Freezing the shared parameters entirely means the representation
+    is never adapted to be discriminative for the new task, leading to underperformance
+    on the new task because the features were optimized solely for the old task.
   span: s:006
 - approach: Fine-tuning (update all parameters with a low learning rate)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Updating the shared parameters for the new task without any explicit constraint to preserve
-    old-task outputs causes the representation to drift, degrading old-task accuracy because nothing anchors
-    the old-task discriminability.
+  why_it_failed: Updating the shared parameters for the new task without any explicit
+    constraint to preserve old-task outputs causes the representation to drift, degrading
+    old-task accuracy because nothing anchors the old-task discriminability.
   span: s:006
-- approach: Fine-tuning FC (freeze convolutional layers, update only fully connected layers)
+- approach: Fine-tuning FC (freeze convolutional layers, update only fully connected
+    layers)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Freezing the convolutional layers while updating only the fully connected layers still
-    degrades new-task performance according to the authors' experiments, because the convolutional features
-    are insufficiently adapted to the new task's discriminative needs.
+  why_it_failed: Freezing the convolutional layers while updating only the fully connected
+    layers still degrades new-task performance according to the authors' experiments,
+    because the convolutional features are insufficiently adapted to the new task's
+    discriminative needs.
   span: s:006
 - approach: Joint training (retrain on all old and new data together)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Joint training requires all old-task images and labels to be available during training,
-    which defeats the purpose when old data is proprietary, unrecorded, or impractically large to store.
+  why_it_failed: Joint training requires all old-task images and labels to be available
+    during training, which defeats the purpose when old data is proprietary, unrecorded,
+    or impractically large to store.
   span: s:005
 - approach: Duplicating and fine-tuning a separate network per task
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Maintaining a separate network per task causes test-time computational cost to grow linearly
-    with the number of tasks, eliminating the efficiency gains of shared computation across tasks.
+  why_it_failed: Maintaining a separate network per task causes test-time computational
+    cost to grow linearly with the number of tasks, eliminating the efficiency gains
+    of shared computation across tasks.
   span: s:006
-- approach: Less Forgetting Learning (constrain old task's final layer, do not jointly optimize shared
-    representation)
+- approach: Less Forgetting Learning (constrain old task's final layer, do not jointly
+    optimize shared representation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Constraining the old task's final layer to remain unchanged without jointly optimizing
-    the shared representation under the old-task output constraint leads to worse new-task performance
-    than LwF, because the shared features are not co-adapted with the preservation objective.
+  why_it_failed: Constraining the old task's final layer to remain unchanged without
+    jointly optimizing the shared representation under the old-task output constraint
+    leads to worse new-task performance than LwF, because the shared features are
+    not co-adapted with the preservation objective.
   span: s:022
 operator_interface:
   requires:
-  - A pre-trained model with a frozen softmax output layer whose probabilities can be recorded on arbitrary
-    input images
+  - A pre-trained model with a frozen softmax output layer whose probabilities can
+    be recorded on arbitrary input images
   - A shared parameter set θ_s that will be updated during new-task training
   - New-task input images available (even if they do not represent the old-task distribution)
-  - Output space is a discrete softmax classification (not regression or structured output)
+  - Output space is a discrete softmax classification (not regression or structured
+    output)
   produces:
-  - A single shared network that retains old-task accuracy close to joint-training upper bound while gaining
-    new-task accuracy, at single-network inference cost
-  - A soft regularization effect on the shared representation that can improve new-task generalization
-    beyond plain fine-tuning
+  - A single shared network that retains old-task accuracy close to joint-training
+    upper bound while gaining new-task accuracy, at single-network inference cost
+  - A soft regularization effect on the shared representation that can improve new-task
+    generalization beyond plain fine-tuning
   conflicts_with:
-  - Tasks requiring non-softmax output structures (regression, structured prediction) where temperature-scaled
-    cross-entropy is undefined
-  - Scenarios where new-task images are so distributionally distant from old-task inputs that the proxy
-    distribution provides no meaningful old-task constraint
-  - Extremely long task sequences where accumulated soft-constraint drift degrades old-task accuracy despite
-    the distillation loss
+  - Tasks requiring non-softmax output structures (regression, structured prediction)
+    where temperature-scaled cross-entropy is undefined
+  - Scenarios where new-task images are so distributionally distant from old-task
+    inputs that the proxy distribution provides no meaningful old-task constraint
+  - Extremely long task sequences where accumulated soft-constraint drift degrades
+    old-task accuracy despite the distillation loss
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: proxy_distribution_output_anchoring
-  abstract_form: 'Preserve a frozen model''s output function on a new-task input distribution by adding
-    a soft-target distillation loss alongside the new-task objective, using the new-task inputs as a proxy
-    for the inaccessible original-task distribution.
+  abstract_form: 'Preserve a frozen model''s output function on a new-task input distribution
+    by adding a soft-target distillation loss alongside the new-task objective, using
+    the new-task inputs as a proxy for the inaccessible original-task distribution.
 
     '
-  before_state: 'A trained model M_old with parameters θ_s (shared) and θ_o (old-task head) producing
-    softmax outputs y_o on any input; a new task with labels but no access to old-task training data.
+  before_state: 'A trained model M_old with parameters θ_s (shared) and θ_o (old-task
+    head) producing softmax outputs y_o on any input; a new task with labels but no
+    access to old-task training data.
 
     '
-  obstacle: 'Updating θ_s on new-task data alone causes the shared representation to drift, destroying
-    old-task discriminability (catastrophic forgetting), yet old-task data is unavailable to constrain
-    the update directly.
+  obstacle: 'Updating θ_s on new-task data alone causes the shared representation
+    to drift, destroying old-task discriminability (catastrophic forgetting), yet
+    old-task data is unavailable to constrain the update directly.
 
     '
-  transformation: '(1) Record y_o = M_old(x_new) for all new-task inputs x_new before training. (2) Append
-    new output nodes θ_n for new classes. (3) Train with combined loss L_new(x_new, y_new) + λ_o · L_KD(σ(ŷ_o/T),
-    σ(y_o/T)) where σ is temperature-scaled softmax at T=2, so that θ_s is penalized for any representational
-    change that alters old-task outputs on the proxy distribution.
+  transformation: '(1) Record y_o = M_old(x_new) for all new-task inputs x_new before
+    training. (2) Append new output nodes θ_n for new classes. (3) Train with combined
+    loss L_new(x_new, y_new) + λ_o · L_KD(σ(ŷ_o/T), σ(y_o/T)) where σ is temperature-scaled
+    softmax at T=2, so that θ_s is penalized for any representational change that
+    alters old-task outputs on the proxy distribution.
 
     '
-  invariant_exploited: 'The softmax output function of the old model on new-task inputs serves as a sufficient
-    proxy constraint: if the shared representation preserves old-task output probabilities on a distribution
-    that overlaps the old-task feature manifold, old-task accuracy is approximately maintained without
-    ever seeing old-task data.
+  invariant_exploited: 'The softmax output function of the old model on new-task inputs
+    serves as a sufficient proxy constraint: if the shared representation preserves
+    old-task output probabilities on a distribution that overlaps the old-task feature
+    manifold, old-task accuracy is approximately maintained without ever seeing old-task
+    data.
 
     '
-  cost_paid: '(1) Storage of old-model outputs y_o on all new-task images (one forward pass, O(N_new ×
-    K_old) memory). (2) Slightly slower training due to backpropagation through the frozen old head θ_o.
-    (3) Temperature T=2 softens both distributions, introducing a bias-variance trade-off in the distillation
-    signal. (4) No theoretical guarantee of old-task preservation — the proxy distribution assumption
-    may fail for distant domains.
+  cost_paid: '(1) Storage of old-model outputs y_o on all new-task images (one forward
+    pass, O(N_new × K_old) memory). (2) Slightly slower training due to backpropagation
+    through the frozen old head θ_o. (3) Temperature T=2 softens both distributions,
+    introducing a bias-variance trade-off in the distillation signal. (4) No theoretical
+    guarantee of old-task preservation — the proxy distribution assumption may fail
+    for distant domains.
 
     '
   preconditions:
   - A pre-trained model with well-calibrated softmax outputs on old-task classes
-  - New-task input images available that share some feature-space overlap with old-task inputs
+  - New-task input images available that share some feature-space overlap with old-task
+    inputs
   - Discrete classification output space (softmax) for both old and new tasks
   - Ability to add new output nodes without modifying the shared backbone architecture
   failure_modes:
-  - New-task images are so distributionally disjoint from old-task inputs that the proxy constraint is
-    vacuous, leading to old-task forgetting
-  - Accumulated drift over many sequential tasks degrades old-task accuracy despite per-step distillation
-    loss
-  - Extension to non-softmax outputs (regression, structured prediction) is undefined without a different
-    distillation target
-  - Joint training with full old-task data remains an unattainable upper bound; LwF can never provably
-    match it
+  - New-task images are so distributionally disjoint from old-task inputs that the
+    proxy constraint is vacuous, leading to old-task forgetting
+  - Accumulated drift over many sequential tasks degrades old-task accuracy despite
+    per-step distillation loss
+  - Extension to non-softmax outputs (regression, structured prediction) is undefined
+    without a different distillation target
+  - Joint training with full old-task data remains an unattainable upper bound; LwF
+    can never provably match it
 sources:
 - id: ARXIV-1606.09282
   title: Learning without Forgetting
@@ -201,6 +218,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

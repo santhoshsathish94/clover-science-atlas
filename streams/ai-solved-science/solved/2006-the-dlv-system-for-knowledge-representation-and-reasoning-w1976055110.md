@@ -12,122 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7847bcb7ff218ace591ecca9849da687bc643712f885214975228e64e5c83cba
-one_sentence_insight: Disjunctive logic programming captures every problem decidable in ΣP₂ by allowing
-  disjunction in rule heads, strictly exceeding the NP ceiling of disjunction-free systems.
-the_trick: 'The GCO (Guess-Check-Optimize) methodology decomposes any hard problem into three declarative
-  phases: a disjunctive guessing part that generates candidate answer sets, a checking part with integrity
-  constraints that filters invalid candidates, and an optional weak-constraint optimization part that
-  selects minimum-cost solutions. The DLV engine then recognizes syntactic fragments (stratified, head-cycle-free)
-  and applies tailored algorithms with advanced pruning to exploit each fragment''s complexity profile.'
-counterfactual: Without disjunction in the checking part, programs solving ΣP₂-complete problems collapse
-  to ΔP₂ complexity, making it impossible to naturally encode problems like 2QBF or Strategic Companies
-  at their true complexity level. Encoding would require artificial workarounds that obscure problem structure
-  and inflate computational cost.
+one_sentence_insight: Disjunctive logic programming captures every problem decidable
+  in ΣP₂ by allowing disjunction in rule heads, strictly exceeding the NP ceiling
+  of disjunction-free systems.
+the_trick: 'The GCO (Guess-Check-Optimize) methodology decomposes any hard problem
+  into three declarative phases: a disjunctive guessing part that generates candidate
+  answer sets, a checking part with integrity constraints that filters invalid candidates,
+  and an optional weak-constraint optimization part that selects minimum-cost solutions.
+  The DLV engine then recognizes syntactic fragments (stratified, head-cycle-free)
+  and applies tailored algorithms with advanced pruning to exploit each fragment''s
+  complexity profile.'
+counterfactual: Without disjunction in the checking part, programs solving ΣP₂-complete
+  problems collapse to ΔP₂ complexity, making it impossible to naturally encode problems
+  like 2QBF or Strategic Companies at their true complexity level. Encoding would
+  require artificial workarounds that obscure problem structure and inflate computational
+  cost.
 enabling_conditions:
 - Disjunctive rules in rule heads enabling candidate generation beyond NP
-- Gelfond-Lifschitz reduct providing a sound and complete answer-set semantics for disjunctive programs
-- Weak constraints with priority levels and weights defining a lexicographic objective function over answer
-  sets
-- Syntactic fragment recognition (stratified, head-cycle-free) allowing tailored evaluation algorithms
+- Gelfond-Lifschitz reduct providing a sound and complete answer-set semantics for
+  disjunctive programs
+- Weak constraints with priority levels and weights defining a lexicographic objective
+  function over answer sets
+- Syntactic fragment recognition (stratified, head-cycle-free) allowing tailored evaluation
+  algorithms
 - Database-style instantiation techniques for efficient ground-program construction
 problem_structure:
-  objects: 'Disjunctive logic programs over finite structures: sets of rules with disjunctive heads, negation
-    in bodies, integrity constraints, and weak constraints with priority levels and weights.'
-  unknown: The answer sets (stable models) of a ground disjunctive program, or the minimum-cost answer
-    set under a weak-constraint objective function.
-  constraints: Programs must respect the Gelfond-Lifschitz reduct semantics; integrity constraints act
-    as hard filters; head-cycle-freeness and stratification determine which evaluation algorithms apply;
-    priority levels enforce lexicographic dominance among weak-constraint violations.
-  objective: Compute all answer sets (brave reasoning) or find the optimal answer set minimizing the weak-constraint
-    cost function, at the correct complexity class (NP for normal, ΣP₂ for disjunctive).
-  regime: Finite-structure, ground-program regime where reasoning complexity is characterized by polynomial
-    hierarchy classes (NP, ΣP₂, ΔP₂, ΔP₃).
-  invariants: The Gelfond-Lifschitz reduct P^X is deterministic given program P and candidate set X; answer-set
-    minimality is preserved under reduct; priority-level ordering of weak-constraint violations is invariant
-    across answer sets.
+  objects: 'Disjunctive logic programs over finite structures: sets of rules with
+    disjunctive heads, negation in bodies, integrity constraints, and weak constraints
+    with priority levels and weights.'
+  unknown: The answer sets (stable models) of a ground disjunctive program, or the
+    minimum-cost answer set under a weak-constraint objective function.
+  constraints: Programs must respect the Gelfond-Lifschitz reduct semantics; integrity
+    constraints act as hard filters; head-cycle-freeness and stratification determine
+    which evaluation algorithms apply; priority levels enforce lexicographic dominance
+    among weak-constraint violations.
+  objective: Compute all answer sets (brave reasoning) or find the optimal answer
+    set minimizing the weak-constraint cost function, at the correct complexity class
+    (NP for normal, ΣP₂ for disjunctive).
+  regime: Finite-structure, ground-program regime where reasoning complexity is characterized
+    by polynomial hierarchy classes (NP, ΣP₂, ΔP₂, ΔP₃).
+  invariants: The Gelfond-Lifschitz reduct P^X is deterministic given program P and
+    candidate set X; answer-set minimality is preserved under reduct; priority-level
+    ordering of weak-constraint violations is invariant across answer sets.
 failed_attempts:
 - approach: Normal (disjunction-free) logic programming
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Disjunction-free logic programming is limited to properties decidable in NP and cannot
-    naturally encode ΣP₂-complete problems like 2QBF or Strategic Companies, requiring artificial workarounds
-    that obscure problem structure.
+  why_it_failed: Disjunction-free logic programming is limited to properties decidable
+    in NP and cannot naturally encode ΣP₂-complete problems like 2QBF or Strategic
+    Companies, requiring artificial workarounds that obscure problem structure.
   span: s:001
 - approach: Non-disjunctive ASP systems such as Smodels
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing non-disjunctive ASP systems like Smodels were more limited in expressive power
-    and unable to solve ΣP₂-hard problems at all, leaving many real-world optimization and reasoning problems
-    without a declarative encoding.
+  why_it_failed: Existing non-disjunctive ASP systems like Smodels were more limited
+    in expressive power and unable to solve ΣP₂-hard problems at all, leaving many
+    real-world optimization and reasoning problems without a declarative encoding.
   span: s:005
 - approach: Encoding ΣP₂ problems without disjunction in the checking part
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without disjunction in the checking part, programs solving ΣP₂-complete problems are
-    restricted to ΔP₂ complexity, making it impossible to naturally encode problems like 2QBF or Strategic
-    Companies at their true complexity level.
+  why_it_failed: Without disjunction in the checking part, programs solving ΣP₂-complete
+    problems are restricted to ΔP₂ complexity, making it impossible to naturally encode
+    problems like 2QBF or Strategic Companies at their true complexity level.
   span: s:012
 operator_interface:
   requires:
-  - Problem must be declaratively encodable as a set of disjunctive rules over a finite ground domain
-  - Candidate solution space must be enumerable by the guessing part (G) of the GCO decomposition
-  - Validity predicate must be expressible as integrity constraints (C) or weak constraints (O)
+  - Problem must be declaratively encodable as a set of disjunctive rules over a finite
+    ground domain
+  - Candidate solution space must be enumerable by the guessing part (G) of the GCO
+    decomposition
+  - Validity predicate must be expressible as integrity constraints (C) or weak constraints
+    (O)
   produces:
-  - Minimum-cost answer set(s) under the weak-constraint objective function with priority-level dominance
-  - Complexity-class guarantee (NP or ΣP₂) determined by syntactic fragment recognition (stratified, head-cycle-free,
-    full)
+  - Minimum-cost answer set(s) under the weak-constraint objective function with priority-level
+    dominance
+  - Complexity-class guarantee (NP or ΣP₂) determined by syntactic fragment recognition
+    (stratified, head-cycle-free, full)
   conflicts_with:
-  - Programs whose checking part feeds back into guessing without head-cycle-freeness, breaking complexity
-    guarantees
-  - Problems exceeding ΣP₂ expressiveness without acknowledging higher complexity class membership
+  - Programs whose checking part feeds back into guessing without head-cycle-freeness,
+    breaking complexity guarantees
+  - Problems exceeding ΣP₂ expressiveness without acknowledging higher complexity
+    class membership
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A problem whose solution space is characterized by existential-universal quantification
-    over a finite domain is reduced to a unified declarative program decomposed into a guessing phase
-    (disjunctive generation of candidates), a checking phase (constraint-based filtering), and an optimization
-    phase (priority-weighted weak-constraint minimization), exploiting syntactic fragment analysis to
-    route evaluation to the tightest complexity-class algorithm.
+  abstract_form: 'A problem whose solution space is characterized by existential-universal
+    quantification over a finite domain is reduced to a unified declarative program
+    decomposed into a guessing phase (disjunctive generation of candidates), a checking
+    phase (constraint-based filtering), and an optimization phase (priority-weighted
+    weak-constraint minimization), exploiting syntactic fragment analysis to route
+    evaluation to the tightest complexity-class algorithm.
 
     '
-  before_state: 'A computational problem over a finite domain whose natural specification involves both
-    existential choices (which candidates satisfy the problem) and universal checks (all candidates must
-    pass validity constraints), potentially at the second level of the polynomial hierarchy (ΣP₂).
+  before_state: 'A computational problem over a finite domain whose natural specification
+    involves both existential choices (which candidates satisfy the problem) and universal
+    checks (all candidates must pass validity constraints), potentially at the second
+    level of the polynomial hierarchy (ΣP₂).
 
     '
-  obstacle: 'A restricted formalism (disjunction-free logic programming) can only express properties decidable
-    in NP; encoding ΣP₂-complete problems in such a formalism requires artificial workarounds that obscure
-    problem structure, inflate complexity, or fail entirely.
+  obstacle: 'A restricted formalism (disjunction-free logic programming) can only
+    express properties decidable in NP; encoding ΣP₂-complete problems in such a formalism
+    requires artificial workarounds that obscure problem structure, inflate complexity,
+    or fail entirely.
 
     '
-  transformation: 'Extend the rule language with disjunctive heads and weak constraints (priority levels
-    + weights), then apply the GCO methodology to partition the program into Guess (disjunctive candidate
-    generation), Check (integrity-constraint filtering), and Optimize (minimum-cost selection). The engine
-    recognizes syntactic fragments (stratified, locally stratified, head-cycle-free) and dispatches tailored
-    evaluation algorithms whose complexity matches the fragment''s theoretical bound.
+  transformation: 'Extend the rule language with disjunctive heads and weak constraints
+    (priority levels + weights), then apply the GCO methodology to partition the program
+    into Guess (disjunctive candidate generation), Check (integrity-constraint filtering),
+    and Optimize (minimum-cost selection). The engine recognizes syntactic fragments
+    (stratified, locally stratified, head-cycle-free) and dispatches tailored evaluation
+    algorithms whose complexity matches the fragment''s theoretical bound.
 
     '
-  invariant_exploited: 'The Gelfond-Lifschitz reduct: for a candidate set X, deleting rules with negative
-    body literals satisfied by X and stripping those literals yields a definite program whose unique minimal
-    model is the answer set—guaranteeing minimality and consistency without explicit minimality checks.
+  invariant_exploited: 'The Gelfond-Lifschitz reduct: for a candidate set X, deleting
+    rules with negative body literals satisfied by X and stripping those literals
+    yields a definite program whose unique minimal model is the answer set—guaranteeing
+    minimality and consistency without explicit minimality checks.
 
     '
-  cost_paid: 'Full disjunctive brave reasoning is ΣP₂-complete (inherent, not avoidable); the GCO decomposition
-    constrains program structure (checking must not feed back into guessing unless head-cycles are present)
-    to preserve complexity guarantees; ground instantiation can cause exponential program blowup for large
-    domains.
+  cost_paid: 'Full disjunctive brave reasoning is ΣP₂-complete (inherent, not avoidable);
+    the GCO decomposition constrains program structure (checking must not feed back
+    into guessing unless head-cycles are present) to preserve complexity guarantees;
+    ground instantiation can cause exponential program blowup for large domains.
 
     '
   preconditions:
   - Problem domain is finite and groundable
   - Solution validity is expressible as first-order constraints over the ground program
-  - The problem's complexity class is within ΣP₂ (or the user accepts higher-class handling)
-  - Program structure respects head-cycle-freeness or stratification for tailored algorithm dispatch
+  - The problem's complexity class is within ΣP₂ (or the user accepts higher-class
+    handling)
+  - Program structure respects head-cycle-freeness or stratification for tailored
+    algorithm dispatch
   failure_modes:
-  - Programs with cyclic dependencies between checking and guessing that are neither head-cycle-free nor
-    stratified lose complexity guarantees and may require exponential search
-  - Problems outside ΣP₂ (e.g., ΔP₃) are handled but at higher complexity with no tight algorithmic guarantee
-  - Non-ground programs may exhibit complexity behavior differing from the ground case, invalidating fragment-based
-    routing
+  - Programs with cyclic dependencies between checking and guessing that are neither
+    head-cycle-free nor stratified lose complexity guarantees and may require exponential
+    search
+  - Problems outside ΣP₂ (e.g., ΔP₃) are handled but at higher complexity with no
+    tight algorithmic guarantee
+  - Non-ground programs may exhibit complexity behavior differing from the ground
+    case, invalidating fragment-based routing
   - Very large ground domains cause instantiation blowup before any reasoning begins
 sources:
 - id: W1976055110
@@ -174,6 +197,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

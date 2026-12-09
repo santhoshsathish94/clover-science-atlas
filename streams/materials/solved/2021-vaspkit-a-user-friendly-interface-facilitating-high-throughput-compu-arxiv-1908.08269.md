@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1908.08269
 kind: solved_problem
-title: 'VASPKIT: A user-friendly interface facilitating high-throughput computing and analysis using VASP
-  code'
+title: 'VASPKIT: A user-friendly interface facilitating high-throughput computing
+  and analysis using VASP code'
 year: 2021
 streams:
 - materials
@@ -13,134 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9b909dc197dfa935a55d97a507bc5922debec16246b6d217a20d4473f556db47
-one_sentence_insight: VASPKIT eliminates the post-processing bottleneck in DFT workflows by providing
-  a unified, scriptable interface that automates symmetry-aware extraction of material properties from
-  raw VASP output.
-the_trick: It leverages symmetry-aware crystallographic analysis via Spglib to automatically determine
-  the minimal set of independent elastic constants, generate standard k-paths, and apply Voigt-Reuss-Hill
-  averaging, all while supporting batch execution through command-line mode for thousands of materials.
-counterfactual: Without VASPKIT, researchers would need to manually script each property extraction, risking
-  errors in symmetry handling, k-path selection, or elastic tensor reduction—especially critical when
-  screening hundreds of 2D semiconductors.
+one_sentence_insight: VASPKIT eliminates the post-processing bottleneck in DFT workflows
+  by providing a unified, scriptable interface that automates symmetry-aware extraction
+  of material properties from raw VASP output.
+the_trick: It leverages symmetry-aware crystallographic analysis via Spglib to automatically
+  determine the minimal set of independent elastic constants, generate standard k-paths,
+  and apply Voigt-Reuss-Hill averaging, all while supporting batch execution through
+  command-line mode for thousands of materials.
+counterfactual: Without VASPKIT, researchers would need to manually script each property
+  extraction, risking errors in symmetry handling, k-path selection, or elastic tensor
+  reduction—especially critical when screening hundreds of 2D semiconductors.
 enabling_conditions:
 - Spglib library for automated crystal symmetry detection and Bravais lattice identification
-- Unified dual-module architecture covering both pre-processing (input generation) and post-processing
-  (property extraction)
-- Command-line batch execution mode enabling seamless integration with bash scripts for high-throughput
-  workflows
-- Energy-strain method with symmetry-determined strain patterns reducing computational cost per crystal
-  system
+- Unified dual-module architecture covering both pre-processing (input generation)
+  and post-processing (property extraction)
+- Command-line batch execution mode enabling seamless integration with bash scripts
+  for high-throughput workflows
+- Energy-strain method with symmetry-determined strain patterns reducing computational
+  cost per crystal system
 problem_structure:
-  objects: Raw VASP output files (OUTCAR, vasprun.xml, POSCAR), crystal symmetry descriptors (space group,
-    Bravais lattice type), elastic tensors, band dispersion curves, energy-volume or energy-strain curves,
-    and k-point meshes in the Brillouin zone.
-  unknown: 'The map from unstructured raw DFT output to standardized, interpretable material properties:
-    independent elastic constants C_ij, polycrystalline bulk and shear moduli (K, G), carrier effective
-    masses m*, high-symmetry k-paths, and equations of state.'
-  constraints: Crystal symmetry must be correctly identified to determine the minimal independent elastic
-    constants per crystal system; energy-strain fitting requires small strains (±2%) to maintain harmonic
-    approximation; k-path generation assumes idealized lattice vectors; 2D calculations require sufficient
-    vacuum to prevent mirror interactions.
-  objective: Automate and standardize the extraction of physical properties from DFT outputs so that high-throughput
-    screening of hundreds to thousands of candidate materials proceeds without manual intervention or
-    per-property custom scripting.
-  regime: High-throughput computational materials discovery regime where thousands of DFT calculations
-    must be post-processed consistently; spans bulk 3D and 2D materials across all crystal systems.
-  invariants: Crystal symmetry (space group and Bravais lattice type) is invariant under coordinate transformations;
-    the number of independent elastic constants is fixed by crystal system; Voigt and Reuss bounds bracket
-    the true polycrystalline modulus; the quadratic energy-strain relation holds in the harmonic approximation.
+  objects: Raw VASP output files (OUTCAR, vasprun.xml, POSCAR), crystal symmetry descriptors
+    (space group, Bravais lattice type), elastic tensors, band dispersion curves,
+    energy-volume or energy-strain curves, and k-point meshes in the Brillouin zone.
+  unknown: 'The map from unstructured raw DFT output to standardized, interpretable
+    material properties: independent elastic constants C_ij, polycrystalline bulk
+    and shear moduli (K, G), carrier effective masses m*, high-symmetry k-paths, and
+    equations of state.'
+  constraints: Crystal symmetry must be correctly identified to determine the minimal
+    independent elastic constants per crystal system; energy-strain fitting requires
+    small strains (±2%) to maintain harmonic approximation; k-path generation assumes
+    idealized lattice vectors; 2D calculations require sufficient vacuum to prevent
+    mirror interactions.
+  objective: Automate and standardize the extraction of physical properties from DFT
+    outputs so that high-throughput screening of hundreds to thousands of candidate
+    materials proceeds without manual intervention or per-property custom scripting.
+  regime: High-throughput computational materials discovery regime where thousands
+    of DFT calculations must be post-processed consistently; spans bulk 3D and 2D
+    materials across all crystal systems.
+  invariants: Crystal symmetry (space group and Bravais lattice type) is invariant
+    under coordinate transformations; the number of independent elastic constants
+    is fixed by crystal system; Voigt and Reuss bounds bracket the true polycrystalline
+    modulus; the quadratic energy-strain relation holds in the harmonic approximation.
 failed_attempts:
-- approach: Commercial GUI packages (Materials Studio, QuantumATK) for structure building and result visualization
+- approach: Commercial GUI packages (Materials Studio, QuantumATK) for structure building
+    and result visualization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools offer intuitive interfaces for single calculations but become unproductive
-    for batch operations because they lack command-line automation, making them unable to scale to high-throughput
-    screening of hundreds of materials.
+  why_it_failed: These tools offer intuitive interfaces for single calculations but
+    become unproductive for batch operations because they lack command-line automation,
+    making them unable to scale to high-throughput screening of hundreds of materials.
   span: s:005
-- approach: Open-source Python libraries like pymatgen requiring significant Python expertise
+- approach: Open-source Python libraries like pymatgen requiring significant Python
+    expertise
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing open-source tools often require significant Python expertise and do not provide
-    a unified interface covering both pre-processing (input generation, symmetry analysis) and post-processing
-    (property extraction), forcing users to write custom scripts per property.
+  why_it_failed: Existing open-source tools often require significant Python expertise
+    and do not provide a unified interface covering both pre-processing (input generation,
+    symmetry analysis) and post-processing (property extraction), forcing users to
+    write custom scripts per property.
   span: s:005
 - approach: Manual post-processing scripts for individual property extraction
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Researchers must manually handle crystal symmetry, generate k-paths, and reduce raw curves
-    into standardized outputs for each property, creating a combinatorial explosion of custom scripts
-    that risk systematic errors in elastic tensors or band structures due to inconsistent coordinate systems
-    across thousands of calculations.
+  why_it_failed: Researchers must manually handle crystal symmetry, generate k-paths,
+    and reduce raw curves into standardized outputs for each property, creating a
+    combinatorial explosion of custom scripts that risk systematic errors in elastic
+    tensors or band structures due to inconsistent coordinate systems across thousands
+    of calculations.
   span: s:008
 operator_interface:
   requires:
-  - Raw unstructured output from a first-principles simulation engine (e.g., energy-volume curves, stress-strain
-    data, band eigenvalues on k-grids)
+  - Raw unstructured output from a first-principles simulation engine (e.g., energy-volume
+    curves, stress-strain data, band eigenvalues on k-grids)
   - Crystal structure in a standard file format with lattice vectors and atomic positions
-  - Access to a symmetry-detection library capable of identifying space group and Bravais lattice type
+  - Access to a symmetry-detection library capable of identifying space group and
+    Bravais lattice type
   produces:
-  - Reduced independent elastic constants per crystal system with polycrystalline Voigt-Reuss-Hill moduli
+  - Reduced independent elastic constants per crystal system with polycrystalline
+    Voigt-Reuss-Hill moduli
   - Standardized high-symmetry k-paths for band structure visualization
   - Carrier effective masses from parabolic band-dispersion fitting
   - Batch-scriptable command-line outputs for thousands of materials
   conflicts_with:
-  - Materials with non-parabolic (linear) band dispersion near extrema where second-derivative effective
-    mass is undefined
+  - Materials with non-parabolic (linear) band dispersion near extrema where second-derivative
+    effective mass is undefined
   - Structures with insufficient inter-layer vacuum causing spurious periodic interactions
-  - Highly distorted experimental structures where automated Bravais lattice identification fails
+  - Highly distorted experimental structures where automated Bravais lattice identification
+    fails
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified, scriptable interface that automates symmetry-aware extraction of standardized
-    physical quantities from unstructured simulation output, reducing heterogeneous post-processing tasks
-    into a single batch-compatible pipeline.
+  abstract_form: 'A unified, scriptable interface that automates symmetry-aware extraction
+    of standardized physical quantities from unstructured simulation output, reducing
+    heterogeneous post-processing tasks into a single batch-compatible pipeline.
 
     '
-  before_state: 'Raw, unstructured output from a first-principles simulation engine (energy-volume curves,
-    stress-strain tensors, band eigenvalues on dense k-grids) for a set of crystalline structures, with
-    no automated pathway to extract standardized physical properties at scale.
+  before_state: 'Raw, unstructured output from a first-principles simulation engine
+    (energy-volume curves, stress-strain tensors, band eigenvalues on dense k-grids)
+    for a set of crystalline structures, with no automated pathway to extract standardized
+    physical properties at scale.
 
     '
-  obstacle: 'Post-processing of simulation output requires manual, per-property scripting with error-prone
-    symmetry handling, k-path selection, and tensor reduction; existing GUI tools cannot batch-process,
-    and existing libraries lack a unified interface covering both input preparation and output extraction,
-    making high-throughput screening of hundreds of candidates impractical.
+  obstacle: 'Post-processing of simulation output requires manual, per-property scripting
+    with error-prone symmetry handling, k-path selection, and tensor reduction; existing
+    GUI tools cannot batch-process, and existing libraries lack a unified interface
+    covering both input preparation and output extraction, making high-throughput
+    screening of hundreds of candidates impractical.
 
     '
-  transformation: '(1) Detect crystal symmetry group and Bravais lattice type from input structure via
-    a symmetry library; (2) generate minimal independent perturbation patterns (strain modes or k-paths)
-    dictated by the identified symmetry; (3) apply quadratic fitting to energy-response curves to extract
-    reduced tensor components; (4) compute polycrystalline averages via Voigt-Reuss-Hill scheme; (5) expose
-    all steps as command-line-callable functions for batch orchestration.
+  transformation: '(1) Detect crystal symmetry group and Bravais lattice type from
+    input structure via a symmetry library; (2) generate minimal independent perturbation
+    patterns (strain modes or k-paths) dictated by the identified symmetry; (3) apply
+    quadratic fitting to energy-response curves to extract reduced tensor components;
+    (4) compute polycrystalline averages via Voigt-Reuss-Hill scheme; (5) expose all
+    steps as command-line-callable functions for batch orchestration.
 
     '
-  invariant_exploited: 'Crystallographic point-group symmetry determines which tensor components are independent
-    and which strain patterns are admissible, reducing the number of required calculations and eliminating
-    redundant or symmetry-forbidden degrees of freedom.
+  invariant_exploited: 'Crystallographic point-group symmetry determines which tensor
+    components are independent and which strain patterns are admissible, reducing
+    the number of required calculations and eliminating redundant or symmetry-forbidden
+    degrees of freedom.
 
     '
-  cost_paid: 'Requires accurate symmetry detection (fails for highly distorted or low-symmetry structures);
-    quadratic fitting assumes harmonic regime (small-strain limit); parabolic band fitting assumes non-degenerate,
-    non-linear dispersion is absent; batch mode requires pre-existing simulation outputs.
+  cost_paid: 'Requires accurate symmetry detection (fails for highly distorted or
+    low-symmetry structures); quadratic fitting assumes harmonic regime (small-strain
+    limit); parabolic band fitting assumes non-degenerate, non-linear dispersion is
+    absent; batch mode requires pre-existing simulation outputs.
 
     '
   preconditions:
-  - Input crystal structure must be expressible in a standard lattice-vector + atomic-position format
-  - Simulation output must contain sufficient data points (energy-volume, stress-strain, or band eigenvalues)
-    for curve fitting
+  - Input crystal structure must be expressible in a standard lattice-vector + atomic-position
+    format
+  - Simulation output must contain sufficient data points (energy-volume, stress-strain,
+    or band eigenvalues) for curve fitting
   - A reliable symmetry-detection library must be available for the input structure
   - For elastic constants, strains must remain in the harmonic (linear-response) regime
   failure_modes:
-  - Non-parabolic or linear band dispersion invalidates second-derivative effective mass extraction
-  - Highly distorted or experimentally relaxed structures may be misidentified by automated symmetry detection,
-    yielding wrong independent-component sets
-  - Insufficient inter-layer separation in low-dimensional structures causes spurious periodic interactions
-    that artificially soften extracted moduli
-  - Large applied strains violate the harmonic approximation, introducing anharmonic errors in fitted
-    tensor components
+  - Non-parabolic or linear band dispersion invalidates second-derivative effective
+    mass extraction
+  - Highly distorted or experimentally relaxed structures may be misidentified by
+    automated symmetry detection, yielding wrong independent-component sets
+  - Insufficient inter-layer separation in low-dimensional structures causes spurious
+    periodic interactions that artificially soften extracted moduli
+  - Large applied strains violate the harmonic approximation, introducing anharmonic
+    errors in fitted tensor components
 sources:
 - id: ARXIV-1908.08269
-  title: 'VASPKIT: A user-friendly interface facilitating high-throughput computing and analysis using
-    VASP code'
+  title: 'VASPKIT: A user-friendly interface facilitating high-throughput computing
+    and analysis using VASP code'
   url: https://doi.org/10.1016/j.cpc.2021.108033
 solves:
 - P-vaspkit-a-user-friendly-interface-facilitating-high-thro
@@ -188,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

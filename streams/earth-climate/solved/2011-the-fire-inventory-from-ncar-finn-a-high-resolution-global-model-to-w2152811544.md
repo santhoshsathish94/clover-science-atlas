@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2152811544
 kind: solved_problem
-title: 'The Fire INventory from NCAR (FINN): a high resolution global model to estimate the emissions
-  from open burning'
+title: 'The Fire INventory from NCAR (FINN): a high resolution global model to estimate
+  the emissions from open burning'
 year: 2011
 streams:
 - earth-climate
@@ -13,136 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d83e1b588e8cc39bec7b8e13823b85d321ecaf4aafbf7fc27fc826dae4eff65f
-one_sentence_insight: FINNv1 converts satellite-detected fire hotspots into daily, 1 km resolution global
-  trace gas and particle emissions by multiplying burned area by land-cover-specific biomass loading,
-  burn fraction, and emission factors.
-the_trick: Rather than relying on burned-area products that systematically miss small fires, FINNv1 uses
-  MODIS Thermal Anomalies (hotspot) detections to locate and time fires, then assigns area burned per
-  hotspot using land-cover-class-specific assumptions. This bypasses the burned-area detection bottleneck
-  entirely by treating each detected hotspot as a fire event and inferring its burned area from the vegetation
-  type it falls in.
-counterfactual: Without the hotspot-based approach, the standard MODIS burned-area product would have
-  reported zero hectares for 14 prescribed fires totaling 1843 ha in the US, leaving a critical emission
-  source completely invisible. FINNv1's ~500 ha estimate—while still an underestimate—provides a non-zero,
-  actionable emission signal where none existed before.
+one_sentence_insight: FINNv1 converts satellite-detected fire hotspots into daily,
+  1 km resolution global trace gas and particle emissions by multiplying burned area
+  by land-cover-specific biomass loading, burn fraction, and emission factors.
+the_trick: Rather than relying on burned-area products that systematically miss small
+  fires, FINNv1 uses MODIS Thermal Anomalies (hotspot) detections to locate and time
+  fires, then assigns area burned per hotspot using land-cover-class-specific assumptions.
+  This bypasses the burned-area detection bottleneck entirely by treating each detected
+  hotspot as a fire event and inferring its burned area from the vegetation type it
+  falls in.
+counterfactual: Without the hotspot-based approach, the standard MODIS burned-area
+  product would have reported zero hectares for 14 prescribed fires totaling 1843
+  ha in the US, leaving a critical emission source completely invisible. FINNv1's
+  ~500 ha estimate—while still an underestimate—provides a non-zero, actionable emission
+  signal where none existed before.
 enabling_conditions:
-- MODIS Thermal Anomalies Product provides daily global fire hotspot detections from NASA Terra and Aqua
-  satellites
-- MODIS Land Cover Type classifies each pixel into six generic vegetation types with distinct fuel and
-  emission properties
-- Land-cover-class-specific fuel loading values (g/m²) and emission factors (g/kg) compiled from field
-  campaigns and literature
-- Multiplicative emission equation structure allows modular substitution of any fire detection input
+- MODIS Thermal Anomalies Product provides daily global fire hotspot detections from
+  NASA Terra and Aqua satellites
+- MODIS Land Cover Type classifies each pixel into six generic vegetation types with
+  distinct fuel and emission properties
+- Land-cover-class-specific fuel loading values (g/m²) and emission factors (g/kg)
+  compiled from field campaigns and literature
+- Multiplicative emission equation structure allows modular substitution of any fire
+  detection input
 problem_structure:
-  objects: Satellite-detected fire hotspot pixels (location, date), land cover classification maps, fuel
-    loading tables per land-cover class and region, species-specific emission factor tables, and a burn
-    fraction scalar.
-  unknown: Daily, 1 km resolution global emission maps for 15+ trace gas and particle species (CO₂, CO,
-    CH₄, NOx, NMOC, PM2.5, OC, BC, etc.) as mass per unit area per day.
-  constraints: Emissions must be computed per pixel per day from a deterministic multiplicative chain
-    (area × loading × burn fraction × emission factor). Land cover classification drives all lookup tables.
-    Fire detection is limited to satellite overpass times and thermal detection thresholds.
-  objective: Produce continuous, global-scale, daily emission inventories at 1 km resolution suitable
-    for input into regional and global chemical transport models.
-  regime: Global scale, daily temporal resolution, 1 km spatial resolution, spanning multiple years (2005–2010),
-    covering all open-burning fire types (wildfire, agricultural, prescribed).
-  invariants: Each fire pixel maps to exactly one land cover class, which determines its fuel loading
-    and emission factor set. The multiplicative equation structure is fixed; only the input detection
-    source can be swapped.
+  objects: Satellite-detected fire hotspot pixels (location, date), land cover classification
+    maps, fuel loading tables per land-cover class and region, species-specific emission
+    factor tables, and a burn fraction scalar.
+  unknown: Daily, 1 km resolution global emission maps for 15+ trace gas and particle
+    species (CO₂, CO, CH₄, NOx, NMOC, PM2.5, OC, BC, etc.) as mass per unit area per
+    day.
+  constraints: Emissions must be computed per pixel per day from a deterministic multiplicative
+    chain (area × loading × burn fraction × emission factor). Land cover classification
+    drives all lookup tables. Fire detection is limited to satellite overpass times
+    and thermal detection thresholds.
+  objective: Produce continuous, global-scale, daily emission inventories at 1 km
+    resolution suitable for input into regional and global chemical transport models.
+  regime: Global scale, daily temporal resolution, 1 km spatial resolution, spanning
+    multiple years (2005–2010), covering all open-burning fire types (wildfire, agricultural,
+    prescribed).
+  invariants: Each fire pixel maps to exactly one land cover class, which determines
+    its fuel loading and emission factor set. The multiplicative equation structure
+    is fixed; only the input detection source can be swapped.
 failed_attempts:
-- approach: Site-specific emission inventories (e.g., Biscuit Fire 2002, Southern California 2003)
+- approach: Site-specific emission inventories (e.g., Biscuit Fire 2002, Southern
+    California 2003)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Site-specific studies could not scale globally because they depended on local measurements
-    and campaign-specific data that did not generalize to unmonitored regions.
+  why_it_failed: Site-specific studies could not scale globally because they depended
+    on local measurements and campaign-specific data that did not generalize to unmonitored
+    regions.
   span: s:002
 - approach: Regional inventories for specific campaigns (e.g., Asia March–May 2001)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Regional inventories covered specific time periods or regions but lacked the temporal
-    and spatial resolution needed for daily chemical transport modeling at global scale.
+  why_it_failed: Regional inventories covered specific time periods or regions but
+    lacked the temporal and spatial resolution needed for daily chemical transport
+    modeling at global scale.
   span: s:002
 - approach: Standard MODIS burned-area product for fire detection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard MODIS burned-area product systematically missed small fires, reporting zero
-    hectares for 14 prescribed US fires totaling 1843 ha actual burned area, because most global fires
-    are small and evade burned-area detection thresholds.
+  why_it_failed: The standard MODIS burned-area product systematically missed small
+    fires, reporting zero hectares for 14 prescribed US fires totaling 1843 ha actual
+    burned area, because most global fires are small and evade burned-area detection
+    thresholds.
   span: s:013
 operator_interface:
   requires:
-  - A binary or probabilistic fire-detection signal at pixel resolution with daily temporal cadence (e.g.,
-    satellite thermal anomalies)
-  - A discrete land-cover classification map assigning each pixel to a finite set of fuel-type categories
-  - Tabulated lookup tables of fuel loading (mass per unit area) and species-specific emission factors
-    indexed by land-cover class and region
-  - An assumed or measured burn fraction (fraction of available fuel consumed per detected fire pixel)
+  - A binary or probabilistic fire-detection signal at pixel resolution with daily
+    temporal cadence (e.g., satellite thermal anomalies)
+  - A discrete land-cover classification map assigning each pixel to a finite set
+    of fuel-type categories
+  - Tabulated lookup tables of fuel loading (mass per unit area) and species-specific
+    emission factors indexed by land-cover class and region
+  - An assumed or measured burn fraction (fraction of available fuel consumed per
+    detected fire pixel)
   produces:
-  - Daily, pixel-resolved, species-specific emission flux maps (mass per unit area per unit time per chemical
-    species)
-  - Chemical speciation partitioning of aggregate emissions into mechanism-ready species fractions
+  - Daily, pixel-resolved, species-specific emission flux maps (mass per unit area
+    per unit time per chemical species)
+  - Chemical speciation partitioning of aggregate emissions into mechanism-ready species
+    fractions
   conflicts_with:
-  - Regions where land-cover classification is ambiguous or inconsistent across products (classification
-    choice introduces factor-of-several variability in emissions)
-  - Fire regimes dominated by sub-pixel or smoldering combustion that evades thermal detection entirely
+  - Regions where land-cover classification is ambiguous or inconsistent across products
+    (classification choice introduces factor-of-several variability in emissions)
+  - Fire regimes dominated by sub-pixel or smoldering combustion that evades thermal
+    detection entirely
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a high-dimensional, spatiotemporally resolved emission estimation problem to
-    a deterministic multiplicative composition of four independent lookup quantities—detection signal,
-    categorical class label, scalar loading, and scalar yield factor—each sourced from a separate domain-specific
-    table, thereby unifying heterogeneous fire types (wildfire, agricultural, prescribed) under a single
-    pixel-level equation without requiring a dedicated physical combustion model.
+  abstract_form: 'Reduce a high-dimensional, spatiotemporally resolved emission estimation
+    problem to a deterministic multiplicative composition of four independent lookup
+    quantities—detection signal, categorical class label, scalar loading, and scalar
+    yield factor—each sourced from a separate domain-specific table, thereby unifying
+    heterogeneous fire types (wildfire, agricultural, prescribed) under a single pixel-level
+    equation without requiring a dedicated physical combustion model.
 
     '
-  before_state: 'A set of discrete detection events (binary fire flags) on a regular grid at daily cadence,
-    with no associated quantitative estimates of fuel consumed, species emitted, or emission rates; existing
-    area-based products return zero for the majority of small events.
+  before_state: 'A set of discrete detection events (binary fire flags) on a regular
+    grid at daily cadence, with no associated quantitative estimates of fuel consumed,
+    species emitted, or emission rates; existing area-based products return zero for
+    the majority of small events.
 
     '
-  obstacle: 'The standard area-based measurement product systematically fails to detect small-scale events
-    (returning zero for events that constitute the majority of occurrences), and site-specific physical
-    measurements cannot be scaled to global coverage, leaving a gap between detection and quantification.
+  obstacle: 'The standard area-based measurement product systematically fails to detect
+    small-scale events (returning zero for events that constitute the majority of
+    occurrences), and site-specific physical measurements cannot be scaled to global
+    coverage, leaving a gap between detection and quantification.
 
     '
-  transformation: 'Replace the missing area-based quantification with a categorical lookup chain: (1)
-    assign each detected event to a discrete class from a finite taxonomy, (2) retrieve a scalar loading
-    and a vector of species-specific yield factors from class-indexed tables, (3) multiply detection ×
-    loading × burn fraction × yield factor per pixel per day to produce a complete emission vector in
-    a single deterministic pass.
+  transformation: 'Replace the missing area-based quantification with a categorical
+    lookup chain: (1) assign each detected event to a discrete class from a finite
+    taxonomy, (2) retrieve a scalar loading and a vector of species-specific yield
+    factors from class-indexed tables, (3) multiply detection × loading × burn fraction
+    × yield factor per pixel per day to produce a complete emission vector in a single
+    deterministic pass.
 
     '
-  invariant_exploited: 'Multiplicative separability of the emission estimate into independent factors
-    (area, loading, combustion completeness, chemical yield), each of which can be estimated from a different
-    data source with different uncertainty structure, allowing the weakest link to be improved without
-    redesigning the entire pipeline.
+  invariant_exploited: 'Multiplicative separability of the emission estimate into
+    independent factors (area, loading, combustion completeness, chemical yield),
+    each of which can be estimated from a different data source with different uncertainty
+    structure, allowing the weakest link to be improved without redesigning the entire
+    pipeline.
 
     '
-  cost_paid: 'Large systematic underestimation of total event magnitude (factor ~3–4× for small fires);
-    high sensitivity to the choice of categorical classification system (different land-cover products
-    yield 3× differences in regional totals); compounding, non-quantifiable uncertainty from the product
-    of four independent error sources (detection probability, classification accuracy, loading variability,
+  cost_paid: 'Large systematic underestimation of total event magnitude (factor ~3–4×
+    for small fires); high sensitivity to the choice of categorical classification
+    system (different land-cover products yield 3× differences in regional totals);
+    compounding, non-quantifiable uncertainty from the product of four independent
+    error sources (detection probability, classification accuracy, loading variability,
     yield-factor variability).
 
     '
   preconditions:
-  - A detection product with sufficient sensitivity to register the majority of events of interest (even
-    if imperfect)
-  - A discrete land-cover taxonomy with known accuracy and a mapping to fuel-type categories
-  - Representative tabulated values for loading and yield factors per class per region, with known provenance
+  - A detection product with sufficient sensitivity to register the majority of events
+    of interest (even if imperfect)
+  - A discrete land-cover taxonomy with known accuracy and a mapping to fuel-type
+    categories
+  - Representative tabulated values for loading and yield factors per class per region,
+    with known provenance
   - An assumed or empirically constrained burn fraction applicable to the event class
   failure_modes:
-  - Events too small or too cool to trigger the detection product are entirely invisible, producing zero
-    emissions regardless of actual burning
-  - Misclassification of land-cover type assigns wrong loading and yield factor, producing large per-pixel
-    errors that compound regionally
-  - Regions with atypical fuel loading (not represented in lookup tables) receive systematically biased
-    estimates
-  - Temporal mismatch between detection cadence and actual burn duration leads to double-counting or under-counting
-    of multi-day events
+  - Events too small or too cool to trigger the detection product are entirely invisible,
+    producing zero emissions regardless of actual burning
+  - Misclassification of land-cover type assigns wrong loading and yield factor, producing
+    large per-pixel errors that compound regionally
+  - Regions with atypical fuel loading (not represented in lookup tables) receive
+    systematically biased estimates
+  - Temporal mismatch between detection cadence and actual burn duration leads to
+    double-counting or under-counting of multi-day events
 sources:
 - id: W2152811544
-  title: 'The Fire INventory from NCAR (FINN): a high resolution global model to estimate the emissions
-    from open burning'
+  title: 'The Fire INventory from NCAR (FINN): a high resolution global model to estimate
+    the emissions from open burning'
   url: https://doi.org/10.5194/gmd-4-625-2011
 solves:
 - P-the-fire-inventory-from-ncar-finn-a-high-resolution-glob
@@ -186,6 +208,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

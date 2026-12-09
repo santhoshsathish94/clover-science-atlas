@@ -12,120 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2d6fa701948636c5d33e876ec08966bb56bf54c3746386983b278923177e5a8e
-one_sentence_insight: A three-stage bailout game between a central government and municipalities collapses
-  to a one-dimensional screening problem where the optimal rescue cap equals marginal cost divided by
-  a hazard-rate-weighted virtual surplus term.
-the_trick: By restricting the payout rule to threshold (piecewise-constant) functions with continuous
-  audit noise, the marginal effect of grants on expected payouts vanishes almost everywhere, making the
-  effective grant weight constant and equal to a fixed parameter rather than a type-dependent endogenous
-  object. This decouples the grant and cap design problems, restoring quasi-linearity in the cap parameter
-  so that standard envelope and pointwise optimization arguments apply directly.
-counterfactual: Without threshold payout rules, the effort first-order condition couples to the report
-  through the payout rule's slope, creating a multi-dimensional moral hazard problem with no closed-form
-  characterization under generic convex rescue costs. The leader would face effort-report interactions
-  that defeat standard envelope arguments, leaving practitioners without an implementable two-instrument
-  benchmark.
+one_sentence_insight: A three-stage bailout game between a central government and
+  municipalities collapses to a one-dimensional screening problem where the optimal
+  rescue cap equals marginal cost divided by a hazard-rate-weighted virtual surplus
+  term.
+the_trick: By restricting the payout rule to threshold (piecewise-constant) functions
+  with continuous audit noise, the marginal effect of grants on expected payouts vanishes
+  almost everywhere, making the effective grant weight constant and equal to a fixed
+  parameter rather than a type-dependent endogenous object. This decouples the grant
+  and cap design problems, restoring quasi-linearity in the cap parameter so that
+  standard envelope and pointwise optimization arguments apply directly.
+counterfactual: Without threshold payout rules, the effort first-order condition couples
+  to the report through the payout rule's slope, creating a multi-dimensional moral
+  hazard problem with no closed-form characterization under generic convex rescue
+  costs. The leader would face effort-report interactions that defeat standard envelope
+  arguments, leaving practitioners without an implementable two-instrument benchmark.
 enabling_conditions:
-- Threshold (piecewise-constant) payout rule so that beta-prime equals zero almost everywhere
+- Threshold (piecewise-constant) payout rule so that beta-prime equals zero almost
+  everywhere
 - Continuous audit noise ensuring boundary sets are Lebesgue-null
 - Monotone likelihood ratio property on the signal family guaranteeing single-crossing
-- Finite and well-defined marginal rescue cost at zero rescue for the no-rescue knife-edge test
+- Finite and well-defined marginal rescue cost at zero rescue for the no-rescue knife-edge
+  test
 problem_structure:
-  objects: A three-stage Stackelberg game with an upper-tier government (leader) and municipalities (followers),
-    characterized by private fiscal-need types, noisy gap signals, endogenous local tax effort, ex-ante
-    grant schedules, and ex-post rescue caps under soft budget constraints.
-  unknown: The optimal rescue cap schedule b*(theta) mapping each type to a maximum bailout amount, jointly
-    with the grant schedule T(theta), both implementable under incentive compatibility and individual
-    rationality.
-  constraints: Incentive compatibility and individual rationality for municipalities; limited liability
-    (non-negative utility); rescue cap projected to [0, b_bar]; threshold payout rule with continuous
-    noise; monotone likelihood ratio on signal distributions; convex rescue cost function.
-  objective: Minimize expected total transfer cost (rescue cost plus grant cost) subject to IC, IR, and
-    limited-liability constraints, yielding a pointwise first-order condition equating marginal rescue
-    cost to a hazard-rate-scaled virtual weight.
-  regime: Single-period mechanism design with generic convex rescue costs, continuous signal noise, and
-    standard regularity (MLRP); does not extend to repeated games with dynamic commitment failures or
-    effort effects beyond the signal mean.
-  invariants: Under threshold beta, the effective grant weight lambda_T(theta) equals the constant omega_T
-    regardless of type, making the cap parameter quasi-linear and the envelope theorem applicable without
-    type-dependent coupling.
+  objects: A three-stage Stackelberg game with an upper-tier government (leader) and
+    municipalities (followers), characterized by private fiscal-need types, noisy
+    gap signals, endogenous local tax effort, ex-ante grant schedules, and ex-post
+    rescue caps under soft budget constraints.
+  unknown: The optimal rescue cap schedule b*(theta) mapping each type to a maximum
+    bailout amount, jointly with the grant schedule T(theta), both implementable under
+    incentive compatibility and individual rationality.
+  constraints: Incentive compatibility and individual rationality for municipalities;
+    limited liability (non-negative utility); rescue cap projected to [0, b_bar];
+    threshold payout rule with continuous noise; monotone likelihood ratio on signal
+    distributions; convex rescue cost function.
+  objective: Minimize expected total transfer cost (rescue cost plus grant cost) subject
+    to IC, IR, and limited-liability constraints, yielding a pointwise first-order
+    condition equating marginal rescue cost to a hazard-rate-scaled virtual weight.
+  regime: Single-period mechanism design with generic convex rescue costs, continuous
+    signal noise, and standard regularity (MLRP); does not extend to repeated games
+    with dynamic commitment failures or effort effects beyond the signal mean.
+  invariants: Under threshold beta, the effective grant weight lambda_T(theta) equals
+    the constant omega_T regardless of type, making the cap parameter quasi-linear
+    and the envelope theorem applicable without type-dependent coupling.
 failed_attempts:
-- approach: Simultaneous-move models (Bordignon-Montolio-Picconi style) ignoring leader-follower timing
+- approach: Simultaneous-move models (Bordignon-Montolio-Picconi style) ignoring leader-follower
+    timing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simultaneous-move frameworks cannot capture the sequential timing that characterizes
-    real intergovernmental finance, where the central government commits to a transfer rule before municipalities
-    choose effort and observe signals.
+  why_it_failed: Simultaneous-move frameworks cannot capture the sequential timing
+    that characterizes real intergovernmental finance, where the central government
+    commits to a transfer rule before municipalities choose effort and observe signals.
   span: s:009
-- approach: Limited-commitment and relational-contract models (Amador et al., Pavan-Segal, Acemoglu-Jackson)
+- approach: Limited-commitment and relational-contract models (Amador et al., Pavan-Segal,
+    Acemoglu-Jackson)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These models lack an implementable payout convention and cannot produce closed-form cap
-    rules under general convex rescue costs, leaving a gap between mechanism design theory and empirical
-    municipal finance practice.
+  why_it_failed: These models lack an implementable payout convention and cannot produce
+    closed-form cap rules under general convex rescue costs, leaving a gap between
+    mechanism design theory and empirical municipal finance practice.
   span: s:008
-- approach: Joint grant-and-bailout design with unrestricted payout rules and noisy signals
+- approach: Joint grant-and-bailout design with unrestricted payout rules and noisy
+    signals
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: When both grants and bailouts are present with noisy signals, the effort first-order
-    condition couples to the report through the payout rule's slope, creating a multi-dimensional screening
-    problem where standard envelope arguments fail unless the payout rule is restricted to threshold form.
+  why_it_failed: When both grants and bailouts are present with noisy signals, the
+    effort first-order condition couples to the report through the payout rule's slope,
+    creating a multi-dimensional screening problem where standard envelope arguments
+    fail unless the payout rule is restricted to threshold form.
   span: s:028
 operator_interface:
   requires:
-  - A leader-follower sequential structure with a single allocation index (scalar cap or threshold) parameterizing
-    the follower's payoff
-  - A payout or transfer rule restricted to piecewise-constant (threshold) form so that its derivative
-    vanishes almost everywhere
-  - Continuous noise distribution on the observable signal so that boundary sets are Lebesgue-null
-  - Monotone likelihood ratio property (or willingness to apply ironing) on the signal family conditional
-    on type
+  - A leader-follower sequential structure with a single allocation index (scalar
+    cap or threshold) parameterizing the follower's payoff
+  - A payout or transfer rule restricted to piecewise-constant (threshold) form so
+    that its derivative vanishes almost everywhere
+  - Continuous noise distribution on the observable signal so that boundary sets are
+    Lebesgue-null
+  - Monotone likelihood ratio property (or willingness to apply ironing) on the signal
+    family conditional on type
   produces:
-  - A pointwise closed-form optimal allocation schedule equating marginal cost to a hazard-rate-weighted
-    virtual surplus term
+  - A pointwise closed-form optimal allocation schedule equating marginal cost to
+    a hazard-rate-weighted virtual surplus term
   - A knife-edge condition separating full-allocation from zero-allocation regimes
   - Testable comparative statics linking cost curvature to allocation tightness
   conflicts_with:
-  - Payout rules with interior linear branches (non-zero a.e. derivative) that reintroduce type-dependent
-    incentive weights
-  - Discrete or finite-support noise distributions where boundary sets have positive measure
-  - Repeated-game settings with dynamic commitment failures or where effort shifts higher moments of the
-    signal distribution
+  - Payout rules with interior linear branches (non-zero a.e. derivative) that reintroduce
+    type-dependent incentive weights
+  - Discrete or finite-support noise distributions where boundary sets have positive
+    measure
+  - Repeated-game settings with dynamic commitment failures or where effort shifts
+    higher moments of the signal distribution
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A sequential leader-follower mechanism design problem with private types, noisy signals,
-    and two instruments collapses to a one-dimensional screening problem whose optimal allocation is characterized
-    pointwise by equating marginal cost to a hazard-rate-weighted virtual surplus, provided the payout
-    rule is restricted to threshold form.
+  abstract_form: 'A sequential leader-follower mechanism design problem with private
+    types, noisy signals, and two instruments collapses to a one-dimensional screening
+    problem whose optimal allocation is characterized pointwise by equating marginal
+    cost to a hazard-rate-weighted virtual surplus, provided the payout rule is restricted
+    to threshold form.
 
     '
-  before_state: 'A three-stage Stackelberg game where a leader designs a transfer schedule and a cap simultaneously,
-    facing followers with privately known types, endogenous effort responses, and noisy observable signals;
-    the incentive compatibility constraint couples the leader''s two instruments through a type-dependent
-    effective weight on each instrument.
+  before_state: 'A three-stage Stackelberg game where a leader designs a transfer
+    schedule and a cap simultaneously, facing followers with privately known types,
+    endogenous effort responses, and noisy observable signals; the incentive compatibility
+    constraint couples the leader''s two instruments through a type-dependent effective
+    weight on each instrument.
 
     '
-  obstacle: 'The effort first-order condition of the follower links to the leader''s report through the
-    payout rule''s slope, creating a multi-dimensional moral hazard problem where standard envelope arguments
-    fail and no closed-form implementable transfer rule exists under generic convex costs.
+  obstacle: 'The effort first-order condition of the follower links to the leader''s
+    report through the payout rule''s slope, creating a multi-dimensional moral hazard
+    problem where standard envelope arguments fail and no closed-form implementable
+    transfer rule exists under generic convex costs.
 
     '
-  transformation: 'Restrict the payout rule to piecewise-constant (threshold) functions with continuous
-    audit noise, which forces the payout derivative to vanish almost everywhere, collapsing the effective
-    instrument weight to a constant and decoupling the two instruments; then apply the envelope theorem
-    to reduce the leader''s program to a pointwise optimization over the single cap index, yielding a
-    hazard-rate characterization.
+  transformation: 'Restrict the payout rule to piecewise-constant (threshold) functions
+    with continuous audit noise, which forces the payout derivative to vanish almost
+    everywhere, collapsing the effective instrument weight to a constant and decoupling
+    the two instruments; then apply the envelope theorem to reduce the leader''s program
+    to a pointwise optimization over the single cap index, yielding a hazard-rate
+    characterization.
 
     '
-  invariant_exploited: 'The a.e.-vanishing derivative of a piecewise-constant function under continuous
-    noise (Lebesgue-null boundary sets) acts as an orthogonality condition that cancels the cross-instrument
-    coupling term, restoring quasi-linearity in the remaining allocation parameter.
+  invariant_exploited: 'The a.e.-vanishing derivative of a piecewise-constant function
+    under continuous noise (Lebesgue-null boundary sets) acts as an orthogonality
+    condition that cancels the cross-instrument coupling term, restoring quasi-linearity
+    in the remaining allocation parameter.
 
     '
-  cost_paid: 'Restricting to threshold payout rules sacrifices any informational rent extractable through
-    smooth payout schedules; the resulting mechanism is generally suboptimal within the unrestricted class
-    but achieves a clean closed-form benchmark. Ironing is required when the virtual surplus is non-monotone,
-    adding a further regularity cost.
+  cost_paid: 'Restricting to threshold payout rules sacrifices any informational rent
+    extractable through smooth payout schedules; the resulting mechanism is generally
+    suboptimal within the unrestricted class but achieves a clean closed-form benchmark.
+    Ironing is required when the virtual surplus is non-monotone, adding a further
+    regularity cost.
 
     '
   preconditions:
@@ -135,13 +153,16 @@ operator_card:
   - Monotone likelihood ratio property on the signal family (or ironing applied)
   - Convex rescue/allocation cost with well-defined marginal cost at the origin
   failure_modes:
-  - Interior linear branches in the payout rule reintroduce type-dependent effective weights, breaking
-    the pointwise characterization
-  - Discrete noise distributions produce positive-measure boundary sets requiring separate boundary control
-  - Without MLRP, ironing may be needed even for monotone virtual terms, complicating the closed form
-  - Kinks or infinite marginal cost at zero allocation invalidate the knife-edge no-allocation condition
-  - Does not extend to repeated games with dynamic commitment failures or to settings where effort shifts
-    higher moments of the signal distribution
+  - Interior linear branches in the payout rule reintroduce type-dependent effective
+    weights, breaking the pointwise characterization
+  - Discrete noise distributions produce positive-measure boundary sets requiring
+    separate boundary control
+  - Without MLRP, ironing may be needed even for monotone virtual terms, complicating
+    the closed form
+  - Kinks or infinite marginal cost at zero allocation invalidate the knife-edge no-allocation
+    condition
+  - Does not extend to repeated games with dynamic commitment failures or to settings
+    where effort shifts higher moments of the signal distribution
 sources:
 - id: ARXIV-2508.10724
   title: Two-Instrument Screening under Soft Budget Constraints
@@ -187,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

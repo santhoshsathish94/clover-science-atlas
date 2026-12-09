@@ -12,142 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a38ed6352a562f8728962dbcf96a35e11c0746f7915d72e71664768c2fadcc3d
-one_sentence_insight: Organolead trihalide perovskites achieve micron-scale charge-carrier diffusion lengths
-  by evading the Langevin recombination limit by four orders of magnitude while maintaining high mobilities.
-the_trick: 'The crystal electronic structure spatially separates electrons and holes: valence band maxima
-  are dominated by lead 6s and iodine 5p orbitals, while conduction band minima consist mainly of lead
-  6p orbitals. This orbital mismatch reduces electron-hole wavefunction overlap, suppressing bi-molecular
-  recombination without degrading charge mobility, so carriers survive long enough to diffuse over microns.'
-counterfactual: 'Without the non-Langevin recombination behavior, materials obeying the Langevin limit
-  would face a fundamental trade-off: achieving low recombination rates would require sacrificing charge
-  mobility, making simultaneous micron-scale diffusion lengths and high photocurrent extraction impossible.'
+one_sentence_insight: Organolead trihalide perovskites achieve micron-scale charge-carrier
+  diffusion lengths by evading the Langevin recombination limit by four orders of
+  magnitude while maintaining high mobilities.
+the_trick: 'The crystal electronic structure spatially separates electrons and holes:
+  valence band maxima are dominated by lead 6s and iodine 5p orbitals, while conduction
+  band minima consist mainly of lead 6p orbitals. This orbital mismatch reduces electron-hole
+  wavefunction overlap, suppressing bi-molecular recombination without degrading charge
+  mobility, so carriers survive long enough to diffuse over microns.'
+counterfactual: 'Without the non-Langevin recombination behavior, materials obeying
+  the Langevin limit would face a fundamental trade-off: achieving low recombination
+  rates would require sacrificing charge mobility, making simultaneous micron-scale
+  diffusion lengths and high photocurrent extraction impossible.'
 enabling_conditions:
-- Spatial separation of electron and hole wavefunctions via distinct orbital contributions to valence
-  and conduction bands (Pb 6s/I 5p vs Pb 6p)
-- Transient THz spectroscopy capable of resolving photoconductivity onset and recombination kinetics across
-  varying excitation fluences
-- Solution-processed thin-film deposition enabling mixed-halide composition tuning (I/Cl substitution)
-  to modulate electronic structure
-- Knowledge of dielectric constant and absorbed photon density to extract absolute mobility and recombination
-  constants from THz transmission changes
+- Spatial separation of electron and hole wavefunctions via distinct orbital contributions
+  to valence and conduction bands (Pb 6s/I 5p vs Pb 6p)
+- Transient THz spectroscopy capable of resolving photoconductivity onset and recombination
+  kinetics across varying excitation fluences
+- Solution-processed thin-film deposition enabling mixed-halide composition tuning
+  (I/Cl substitution) to modulate electronic structure
+- Knowledge of dielectric constant and absorbed photon density to extract absolute
+  mobility and recombination constants from THz transmission changes
 problem_structure:
-  objects: Charge carriers (electrons and holes) in organolead trihalide perovskite absorber layers, characterized
-    by mobility μ, bi-molecular recombination rate constant k₂, mono-molecular rate k₁, and Auger rate
-    k₃, within thin-film photovoltaic device stacks.
-  unknown: The effective charge-carrier mobility μ and bi-molecular recombination rate constant k₂, and
-    their ratio k₂/μ relative to the Langevin theoretical bound e/(ε₀εᵣ), to explain observed diffusion
-    lengths exceeding one micron.
-  constraints: Langevin recombination imposes a hard lower bound on k₂/μ for kinetic recombination; the
-    branching ratio φ of free carriers per absorbed photon is unknown (0 ≤ φ ≤ 1), making all extracted
-    values lower limits; dielectric constant εᵣ is bounded by constituent permittivities.
-  objective: Determine whether measured k₂/μ falls below the Langevin limit and quantify mobility and
-    recombination constants to explain anomalously long carrier diffusion lengths in perovskite photovoltaic
-    absorbers.
-  regime: Solution-processed polycrystalline thin films at room temperature under simulated AM1.5 solar
-    illumination, with carrier densities spanning low (mono-molecular dominated) to high (bi-molecular
-    and Auger significant) excitation fluences.
-  invariants: Crystal orbital character of valence and conduction band edges (Pb 6s/I 5p for VBM, Pb 6p
-    for CBM) remains fixed across halide compositions; the Langevin theoretical bound e/(ε₀εᵣ) is composition-independent
-    for a given εᵣ.
+  objects: Charge carriers (electrons and holes) in organolead trihalide perovskite
+    absorber layers, characterized by mobility μ, bi-molecular recombination rate
+    constant k₂, mono-molecular rate k₁, and Auger rate k₃, within thin-film photovoltaic
+    device stacks.
+  unknown: The effective charge-carrier mobility μ and bi-molecular recombination
+    rate constant k₂, and their ratio k₂/μ relative to the Langevin theoretical bound
+    e/(ε₀εᵣ), to explain observed diffusion lengths exceeding one micron.
+  constraints: Langevin recombination imposes a hard lower bound on k₂/μ for kinetic
+    recombination; the branching ratio φ of free carriers per absorbed photon is unknown
+    (0 ≤ φ ≤ 1), making all extracted values lower limits; dielectric constant εᵣ
+    is bounded by constituent permittivities.
+  objective: Determine whether measured k₂/μ falls below the Langevin limit and quantify
+    mobility and recombination constants to explain anomalously long carrier diffusion
+    lengths in perovskite photovoltaic absorbers.
+  regime: Solution-processed polycrystalline thin films at room temperature under
+    simulated AM1.5 solar illumination, with carrier densities spanning low (mono-molecular
+    dominated) to high (bi-molecular and Auger significant) excitation fluences.
+  invariants: Crystal orbital character of valence and conduction band edges (Pb 6s/I
+    5p for VBM, Pb 6p for CBM) remains fixed across halide compositions; the Langevin
+    theoretical bound e/(ε₀εᵣ) is composition-independent for a given εᵣ.
 failed_attempts:
-- approach: Prior transport studies on related tin halides and Hall-effect conductivity measurements on
-    CH₃NH₃PbI₃
+- approach: Prior transport studies on related tin halides and Hall-effect conductivity
+    measurements on CH₃NH₃PbI₃
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Hall-effect measurements and tin-halide transport studies could not resolve the bi-molecular
-    recombination constant or its ratio to mobility, leaving the mechanism behind micron-scale diffusion
-    lengths unexplained because the critical observable—k₂/μ relative to the Langevin bound—was never
-    measured.
+  why_it_failed: Hall-effect measurements and tin-halide transport studies could not
+    resolve the bi-molecular recombination constant or its ratio to mobility, leaving
+    the mechanism behind micron-scale diffusion lengths unexplained because the critical
+    observable—k₂/μ relative to the Langevin bound—was never measured.
   span: s:003
-- approach: Studies on lead halides focused on optical and excitonic properties or theoretical band structure
-    calculations
+- approach: Studies on lead halides focused on optical and excitonic properties or
+    theoretical band structure calculations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Optical and excitonic studies and DFT band-structure calculations did not probe charge-carrier
-    recombination kinetics or mobility, so they could not reveal whether the materials defied the Langevin
-    limit, which is the key quantity governing diffusion length.
+  why_it_failed: Optical and excitonic studies and DFT band-structure calculations
+    did not probe charge-carrier recombination kinetics or mobility, so they could
+    not reveal whether the materials defied the Langevin limit, which is the key quantity
+    governing diffusion length.
   span: s:003
-- approach: Attempting to satisfy both low recombination and high mobility within the Langevin kinetic
-    recombination framework
+- approach: Attempting to satisfy both low recombination and high mobility within
+    the Langevin kinetic recombination framework
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Langevin model assumes recombination occurs once an electron and hole enter their
-    joint capture radius, which holds for conventional conductors with mobilities below ~1–10 cm² V⁻¹
-    s⁻¹; perovskites operate in a regime where this kinetic assumption breaks down entirely, making the
-    Langevin framework inapplicable rather than merely suboptimal.
+  why_it_failed: The Langevin model assumes recombination occurs once an electron
+    and hole enter their joint capture radius, which holds for conventional conductors
+    with mobilities below ~1–10 cm² V⁻¹ s⁻¹; perovskites operate in a regime where
+    this kinetic assumption breaks down entirely, making the Langevin framework inapplicable
+    rather than merely suboptimal.
   span: s:016
 operator_interface:
   requires:
-  - A system where two interacting species (e.g., carriers, reactants, signals) are subject to a fundamental
-    kinetic or interaction limit that couples their encounter rate to their transport coefficient
-  - A structural or representational asymmetry that can spatially or functionally separate the two interacting
-    species within the same medium
-  - A measurable probe sensitive to the interaction rate independent of the transport property (e.g.,
-    transient spectroscopy decoupled from steady-state transport)
+  - A system where two interacting species (e.g., carriers, reactants, signals) are
+    subject to a fundamental kinetic or interaction limit that couples their encounter
+    rate to their transport coefficient
+  - A structural or representational asymmetry that can spatially or functionally
+    separate the two interacting species within the same medium
+  - A measurable probe sensitive to the interaction rate independent of the transport
+    property (e.g., transient spectroscopy decoupled from steady-state transport)
   produces:
-  - Simultaneous satisfaction of low interaction/recombination rate and high transport/mobility, breaking
-    a previously coupled trade-off by at least one order of magnitude
-  - A quantifiable ratio k₂/μ falling substantially below the fundamental kinetic limit, certifying the
-    system operates outside the Langevin-type regime
+  - Simultaneous satisfaction of low interaction/recombination rate and high transport/mobility,
+    breaking a previously coupled trade-off by at least one order of magnitude
+  - A quantifiable ratio k₂/μ falling substantially below the fundamental kinetic
+    limit, certifying the system operates outside the Langevin-type regime
   conflicts_with:
-  - Systems where the two interacting species occupy identical spatial distributions or orbitals, preventing
-    wavefunction overlap reduction
-  - Regimes where higher-order recombination (e.g., Auger, three-body) dominates over bi-molecular recombination,
-    nullifying the benefit of suppressed two-body encounters
-  - Cases where the structural asymmetry is destroyed by phase transitions, compositional disorder, or
-    external fields that restore symmetric orbital overlap
+  - Systems where the two interacting species occupy identical spatial distributions
+    or orbitals, preventing wavefunction overlap reduction
+  - Regimes where higher-order recombination (e.g., Auger, three-body) dominates over
+    bi-molecular recombination, nullifying the benefit of suppressed two-body encounters
+  - Cases where the structural asymmetry is destroyed by phase transitions, compositional
+    disorder, or external fields that restore symmetric orbital overlap
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'Exploit a structural asymmetry in the orbital or spatial distribution of two interacting
-    species within a shared medium to reduce their wavefunction overlap, thereby suppressing the bi-molecular
-    interaction rate by orders of magnitude while preserving individual transport properties.
+  abstract_form: 'Exploit a structural asymmetry in the orbital or spatial distribution
+    of two interacting species within a shared medium to reduce their wavefunction
+    overlap, thereby suppressing the bi-molecular interaction rate by orders of magnitude
+    while preserving individual transport properties.
 
     '
-  before_state: 'Two interacting species (electrons and holes, or analogous carriers) coexist in the same
-    medium and are subject to a fundamental kinetic limit (Langevin-type) that couples the bi-molecular
-    interaction rate to the transport mobility, making it impossible to achieve low interaction and high
-    transport simultaneously.
+  before_state: 'Two interacting species (electrons and holes, or analogous carriers)
+    coexist in the same medium and are subject to a fundamental kinetic limit (Langevin-type)
+    that couples the bi-molecular interaction rate to the transport mobility, making
+    it impossible to achieve low interaction and high transport simultaneously.
 
     '
-  obstacle: 'The Langevin recombination limit enforces a strict coupling between encounter-driven interaction
-    rate and mobility: any material with high mobility necessarily exhibits high bi-molecular interaction
-    rates, because the interaction cross-section is presumed to exceed the mean free path, making the
-    trade-off between low loss and high transport structurally unavoidable.
+  obstacle: 'The Langevin recombination limit enforces a strict coupling between encounter-driven
+    interaction rate and mobility: any material with high mobility necessarily exhibits
+    high bi-molecular interaction rates, because the interaction cross-section is
+    presumed to exceed the mean free path, making the trade-off between low loss and
+    high transport structurally unavoidable.
 
     '
-  transformation: 'Identify and exploit a spatial or orbital asymmetry in the band structure (e.g., valence
-    band maxima localized on one sublattice of orbitals, conduction band minima on a different sublattice)
-    that reduces the spatial overlap of the two species'' wavefunctions, thereby decoupling the bi-molecular
-    interaction rate from the mobility and allowing both to be simultaneously favorable.
+  transformation: 'Identify and exploit a spatial or orbital asymmetry in the band
+    structure (e.g., valence band maxima localized on one sublattice of orbitals,
+    conduction band minima on a different sublattice) that reduces the spatial overlap
+    of the two species'' wavefunctions, thereby decoupling the bi-molecular interaction
+    rate from the mobility and allowing both to be simultaneously favorable.
 
     '
-  invariant_exploited: 'The spatial orthogonality of the orbital characters constituting the two band
-    edges (e.g., s-p character on one sublattice vs. p character on another) acts as an effective symmetry
-    that annihilates the overlap integral governing bi-molecular encounters, reducing the interaction
-    rate without altering the individual band dispersions that determine mobility.
+  invariant_exploited: 'The spatial orthogonality of the orbital characters constituting
+    the two band edges (e.g., s-p character on one sublattice vs. p character on another)
+    acts as an effective symmetry that annihilates the overlap integral governing
+    bi-molecular encounters, reducing the interaction rate without altering the individual
+    band dispersions that determine mobility.
 
     '
-  cost_paid: 'The structural asymmetry must be preserved (no phase segregation, no compositional disorder
-    that restores symmetric overlap); the dielectric screening constant must be known to compute the Langevin
-    reference; the branching ratio of free carriers per absorbed excitation is uncertain (0 ≤ φ ≤ 1),
-    so all extracted mobility and recombination values are lower bounds.
+  cost_paid: 'The structural asymmetry must be preserved (no phase segregation, no
+    compositional disorder that restores symmetric overlap); the dielectric screening
+    constant must be known to compute the Langevin reference; the branching ratio
+    of free carriers per absorbed excitation is uncertain (0 ≤ φ ≤ 1), so all extracted
+    mobility and recombination values are lower bounds.
 
     '
   preconditions:
-  - Two interacting species must occupy distinguishable and spatially separated orbital or sublattice
-    regions within the same crystal structure
-  - A probe technique must exist that independently measures transport (mobility) and interaction (recombination
-    rate) without conflating them
-  - The fundamental kinetic limit (Langevin-type) must be expressible as a ratio of interaction constant
-    to mobility, enabling quantitative comparison
+  - Two interacting species must occupy distinguishable and spatially separated orbital
+    or sublattice regions within the same crystal structure
+  - A probe technique must exist that independently measures transport (mobility)
+    and interaction (recombination rate) without conflating them
+  - The fundamental kinetic limit (Langevin-type) must be expressible as a ratio of
+    interaction constant to mobility, enabling quantitative comparison
   failure_modes:
-  - If compositional tuning or phase transitions restore symmetric orbital overlap between the two species,
-    the interaction rate reverts to the Langevin limit and the trade-off re-emerges
-  - At very high excitation densities, higher-order (Auger, three-body) recombination processes dominate,
-    bypassing the bi-molecular suppression entirely
-  - If the structural asymmetry is an artifact of measurement conditions (e.g., excitonic vs. free-carrier
-    regime ambiguity), the extracted recombination constants may be systematically underestimated, overstating
-    the degree of Langevin violation
+  - If compositional tuning or phase transitions restore symmetric orbital overlap
+    between the two species, the interaction rate reverts to the Langevin limit and
+    the trade-off re-emerges
+  - At very high excitation densities, higher-order (Auger, three-body) recombination
+    processes dominate, bypassing the bi-molecular suppression entirely
+  - If the structural asymmetry is an artifact of measurement conditions (e.g., excitonic
+    vs. free-carrier regime ambiguity), the extracted recombination constants may
+    be systematically underestimated, overstating the degree of Langevin violation
 sources:
 - id: PMC-4722848
   title: High Charge Carrier Mobilities and Lifetimes in Organolead Trihalide Perovskites
@@ -191,6 +205,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

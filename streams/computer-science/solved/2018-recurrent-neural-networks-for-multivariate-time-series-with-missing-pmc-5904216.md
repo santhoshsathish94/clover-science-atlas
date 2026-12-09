@@ -12,146 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5059e4f98b7eb3082ec214846ff219c0e9c2d7821a98300585d1d411cd06e1f3
-one_sentence_insight: Missing values in multivariate time series carry predictive signal, and a modified
-  GRU with exponential decay on inputs and hidden states can exploit both which variables are missing
-  and how long they have been.
-the_trick: Replace each raw input with a decayed version that exponentially interpolates toward the empirical
-  mean over the elapsed time since last observation, and similarly decay the previous hidden state through
-  a learned full matrix so stale temporal features are forgotten. Feed the binary masking vector directly
-  into the GRU gates so the network explicitly knows which variables are observed versus missing at every
+one_sentence_insight: Missing values in multivariate time series carry predictive
+  signal, and a modified GRU with exponential decay on inputs and hidden states can
+  exploit both which variables are missing and how long they have been.
+the_trick: Replace each raw input with a decayed version that exponentially interpolates
+  toward the empirical mean over the elapsed time since last observation, and similarly
+  decay the previous hidden state through a learned full matrix so stale temporal
+  features are forgotten. Feed the binary masking vector directly into the GRU gates
+  so the network explicitly knows which variables are observed versus missing at every
   step, all trained end-to-end without any separate imputation.
-counterfactual: Without the decay mechanisms, simply concatenating masking and time-interval vectors (GRU-Simple)
-  still benefits from missingness awareness but cannot capture the temporal structure of how stale a missing
-  value is, yielding measurably lower AUC on real clinical datasets. External two-step imputation methods
-  collapse entirely on datasets with missing rates above 80%.
+counterfactual: Without the decay mechanisms, simply concatenating masking and time-interval
+  vectors (GRU-Simple) still benefits from missingness awareness but cannot capture
+  the temporal structure of how stale a missing value is, yielding measurably lower
+  AUC on real clinical datasets. External two-step imputation methods collapse entirely
+  on datasets with missing rates above 80%.
 enabling_conditions:
-- Missingness patterns are informative (correlated with target labels) rather than purely random
+- Missingness patterns are informative (correlated with target labels) rather than
+  purely random
 - Empirical means per variable are stable enough to serve as decay anchors
-- End-to-end joint training of decay rates, gate weights, and prediction layer is feasible via back-propagation
-- Time-interval vectors (how long since last observation) are available or computable per variable per
-  step
+- End-to-end joint training of decay rates, gate weights, and prediction layer is
+  feasible via back-propagation
+- Time-interval vectors (how long since last observation) are available or computable
+  per variable per step
 problem_structure:
-  objects: Multivariate time series of D variables observed at irregular time steps, each entry accompanied
-    by a binary observation mask and a time-interval vector recording staleness.
-  unknown: A discrete label (e.g., mortality risk, diagnosis category) predicted from the full time series
-    with missing entries.
-  constraints: Variables may be missing at arbitrary time steps with potentially very high missing rates
-    (>80%); no assumption of uniform sampling; the network must distinguish observed from imputed values
-    internally.
-  objective: Maximize classification AUC (or multi-task predictive accuracy) on the downstream label using
-    the time series representation.
-  regime: Clinical and physiological time series with irregular sampling, high missingness rates, and
-    moderate dimensionality (tens to ~100 variables).
-  invariants: The decayed input is a convex combination of the last observed value and the empirical mean,
-    so it always lies between them; when delta equals zero the input passes through unchanged.
+  objects: Multivariate time series of D variables observed at irregular time steps,
+    each entry accompanied by a binary observation mask and a time-interval vector
+    recording staleness.
+  unknown: A discrete label (e.g., mortality risk, diagnosis category) predicted from
+    the full time series with missing entries.
+  constraints: Variables may be missing at arbitrary time steps with potentially very
+    high missing rates (>80%); no assumption of uniform sampling; the network must
+    distinguish observed from imputed values internally.
+  objective: Maximize classification AUC (or multi-task predictive accuracy) on the
+    downstream label using the time series representation.
+  regime: Clinical and physiological time series with irregular sampling, high missingness
+    rates, and moderate dimensionality (tens to ~100 variables).
+  invariants: The decayed input is a convex combination of the last observed value
+    and the empirical mean, so it always lies between them; when delta equals zero
+    the input passes through unchanged.
 failed_attempts:
 - approach: Mean imputation (GRU-Mean)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Replacing missing values with the variable's training-set mean erases the distinction
-    between truly observed and imputed entries, so the network cannot learn from the missingness pattern
-    itself.
+  why_it_failed: Replacing missing values with the variable's training-set mean erases
+    the distinction between truly observed and imputed entries, so the network cannot
+    learn from the missingness pattern itself.
   span: s:012
 - approach: Forward imputation (GRU-Forward)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Carrying the last observed value forward also erases the distinction between real and
-    filled data, and provides no mechanism to account for how long a value has been stale.
+  why_it_failed: Carrying the last observed value forward also erases the distinction
+    between real and filled data, and provides no mechanism to account for how long
+    a value has been stale.
   span: s:012
 - approach: Concatenation of masking and time-interval vectors (GRU-Simple)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Appending binary masks and time-interval vectors to the input signals that a value is
-    missing but fails to exploit the temporal decay structure—how long a variable has been missing matters
-    for its relevance, and concatenation alone cannot capture this.
+  why_it_failed: Appending binary masks and time-interval vectors to the input signals
+    that a value is missing but fails to exploit the temporal decay structure—how
+    long a variable has been missing matters for its relevance, and concatenation
+    alone cannot capture this.
   span: s:013
-- approach: External two-step imputation (SoftImpute, KNN, MICE, MissForest, matrix factorization, PCA)
+- approach: External two-step imputation (SoftImpute, KNN, MICE, MissForest, matrix
+    factorization, PCA)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods were not designed for very high missing-rate regimes (>80%) and performed
-    poorly on such datasets, making the two-step pipeline worse than direct RNN approaches that avoid
-    imputation entirely.
+  why_it_failed: These methods were not designed for very high missing-rate regimes
+    (>80%) and performed poorly on such datasets, making the two-step pipeline worse
+    than direct RNN approaches that avoid imputation entirely.
   span: s:041
 operator_interface:
   requires:
   - Multivariate sequential input with per-variable binary observation masks and elapsed-time-since-last-observation
     vectors
   - A fixed empirical mean vector computable from training data for each variable
-  - A downstream task (classification or regression) whose target labels may correlate with missingness
-    patterns
+  - A downstream task (classification or regression) whose target labels may correlate
+    with missingness patterns
   produces:
-  - A single fixed-length hidden-state representation encoding both observed temporal dynamics and missingness-aware
-    decay signals
+  - A single fixed-length hidden-state representation encoding both observed temporal
+    dynamics and missingness-aware decay signals
   - End-to-end trainable parameters with no separate imputation pipeline required
   conflicts_with:
-  - Tasks where missingness is purely random (MCAR) and carries no label-correlated signal, making the
-    decay and mask-gating overhead unproductive
-  - Settings where the empirical mean is non-stationary or shifts significantly over the observation window,
-    invalidating the fixed-mean decay target
+  - Tasks where missingness is purely random (MCAR) and carries no label-correlated
+    signal, making the decay and mask-gating overhead unproductive
+  - Settings where the empirical mean is non-stationary or shifts significantly over
+    the observation window, invalidating the fixed-mean decay target
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: missingness_aware_exponential_decay_gating
-  abstract_form: 'A recurrent state-update operator in which both the input signal and the hidden state
-    are exponentially decayed toward a fixed prior (empirical mean) over the elapsed time since last observation,
-    while a binary availability mask is injected directly into the gating equations, so the network jointly
-    learns temporal forgetting and availability-aware representations without any separate imputation
-    step.
+  abstract_form: 'A recurrent state-update operator in which both the input signal
+    and the hidden state are exponentially decayed toward a fixed prior (empirical
+    mean) over the elapsed time since last observation, while a binary availability
+    mask is injected directly into the gating equations, so the network jointly learns
+    temporal forgetting and availability-aware representations without any separate
+    imputation step.
 
     '
-  before_state: 'A multivariate sequential signal with irregularly spaced observations, where each variable
-    at each time step is either observed or missing, and the elapsed time since last observation varies
-    per variable. A standard recurrent model expects a fully observed input at every step and has no mechanism
-    to distinguish real from imputed values or to forget stale features over long gaps.
+  before_state: 'A multivariate sequential signal with irregularly spaced observations,
+    where each variable at each time step is either observed or missing, and the elapsed
+    time since last observation varies per variable. A standard recurrent model expects
+    a fully observed input at every step and has no mechanism to distinguish real
+    from imputed values or to forget stale features over long gaps.
 
     '
-  obstacle: 'Naive imputation (mean-fill, forward-fill) erases the distinction between observed and missing
-    entries, destroying informative missingness patterns. Simple concatenation of mask and gap vectors
-    signals missingness but cannot capture the continuous temporal decay of input relevance or the decay
-    of hidden-state memory over variable-length gaps. External two-step imputation pipelines fail at very
+  obstacle: 'Naive imputation (mean-fill, forward-fill) erases the distinction between
+    observed and missing entries, destroying informative missingness patterns. Simple
+    concatenation of mask and gap vectors signals missingness but cannot capture the
+    continuous temporal decay of input relevance or the decay of hidden-state memory
+    over variable-length gaps. External two-step imputation pipelines fail at very
     high missing rates (>80%).
 
     '
-  transformation: '(1) Replace each variable''s input with a convex combination of its last observed value
-    and the empirical mean, weighted by a learnable per-variable exponential decay raised to the elapsed-time-since-last-observation
-    power. (2) Apply a learnable full-matrix exponential decay to the previous hidden state, raising it
-    to the power of the elapsed-time vector, enabling cross-variable forgetting of stale features. (3)
-    Feed the binary observation mask directly into each gate of the recurrent update via additional weight
-    matrices, so the gating dynamics are conditioned on which variables are currently observed. All parameters
-    are trained end-to-end by backpropagation.
+  transformation: '(1) Replace each variable''s input with a convex combination of
+    its last observed value and the empirical mean, weighted by a learnable per-variable
+    exponential decay raised to the elapsed-time-since-last-observation power. (2)
+    Apply a learnable full-matrix exponential decay to the previous hidden state,
+    raising it to the power of the elapsed-time vector, enabling cross-variable forgetting
+    of stale features. (3) Feed the binary observation mask directly into each gate
+    of the recurrent update via additional weight matrices, so the gating dynamics
+    are conditioned on which variables are currently observed. All parameters are
+    trained end-to-end by backpropagation.
 
     '
-  invariant_exploited: 'The convex-combination identity: when elapsed time is zero the input passes through
-    unchanged (decay factor equals one); as elapsed time grows the input converges to the empirical mean
-    (decay factor approaches zero). This monotone interpolation preserves the information content of recent
-    observations while smoothly degrading confidence in stale ones, without requiring any hard threshold
-    or discrete imputation rule.
+  invariant_exploited: 'The convex-combination identity: when elapsed time is zero
+    the input passes through unchanged (decay factor equals one); as elapsed time
+    grows the input converges to the empirical mean (decay factor approaches zero).
+    This monotone interpolation preserves the information content of recent observations
+    while smoothly degrading confidence in stale ones, without requiring any hard
+    threshold or discrete imputation rule.
 
     '
-  cost_paid: 'Additional parameters for two decay matrices (one diagonal for inputs, one full for hidden
-    states) and three extra weight matrices for mask-to-gate injection. The diagonal constraint on the
-    input decay matrix limits modeling of cross-variable correlations in the input decay process itself.
-    The fixed empirical mean as decay target assumes stationarity of the marginal distribution over the
-    observation window.
+  cost_paid: 'Additional parameters for two decay matrices (one diagonal for inputs,
+    one full for hidden states) and three extra weight matrices for mask-to-gate injection.
+    The diagonal constraint on the input decay matrix limits modeling of cross-variable
+    correlations in the input decay process itself. The fixed empirical mean as decay
+    target assumes stationarity of the marginal distribution over the observation
+    window.
 
     '
   preconditions:
-  - Per-variable binary observation masks and elapsed-time-since-last-observation vectors are available
-    at every time step
+  - Per-variable binary observation masks and elapsed-time-since-last-observation
+    vectors are available at every time step
   - A fixed empirical mean vector per variable can be estimated from training data
-  - The marginal distribution of each variable is approximately stationary over the observation window
-    (so the empirical mean is a valid decay target)
-  - Missingness patterns are potentially informative (correlated with the target), otherwise the decay
-    and mask-gating mechanisms add overhead without benefit
+  - The marginal distribution of each variable is approximately stationary over the
+    observation window (so the empirical mean is a valid decay target)
+  - Missingness patterns are potentially informative (correlated with the target),
+    otherwise the decay and mask-gating mechanisms add overhead without benefit
   failure_modes:
-  - If the true underlying distribution shifts over time, the fixed empirical mean becomes a poor decay
-    target and the input decay mechanism introduces systematic bias
-  - The diagonal constraint on the input decay matrix cannot capture cross-variable correlations in how
-    quickly different variables become stale relative to each other
-  - If missingness is purely random and uninformative, the mask-gating parameters learn near-zero weights,
-    wasting capacity without improving prediction
-  - At extremely high missing rates combined with very long gaps, all inputs converge to the empirical
-    mean, collapsing the input signal to a constant and relying entirely on the mask and gap features
-    for discrimination
+  - If the true underlying distribution shifts over time, the fixed empirical mean
+    becomes a poor decay target and the input decay mechanism introduces systematic
+    bias
+  - The diagonal constraint on the input decay matrix cannot capture cross-variable
+    correlations in how quickly different variables become stale relative to each
+    other
+  - If missingness is purely random and uninformative, the mask-gating parameters
+    learn near-zero weights, wasting capacity without improving prediction
+  - At extremely high missing rates combined with very long gaps, all inputs converge
+    to the empirical mean, collapsing the input signal to a constant and relying entirely
+    on the mask and gap features for discrimination
 sources:
 - id: PMC-5904216
   title: Recurrent Neural Networks for Multivariate Time Series with Missing Values
@@ -198,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

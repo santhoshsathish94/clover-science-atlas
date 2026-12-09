@@ -12,133 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: faa6d1cb41772af0bbf631a5fb2d9d6b0ef427ecdf78959cb21cdbea20579687
-one_sentence_insight: Perfusion-imaging selection of late-window stroke patients by penumbra-to-core ratio
-  enables safe thrombectomy up to 16 hours after onset.
-the_trick: Instead of extending the time window by brute force, the trial used quantitative perfusion
-  imaging to identify patients whose brains still contained a large salvageable penumbra relative to a
-  small already-infarcted core. Three imaging gates—core under 70 ml, ischemic-to-core ratio at least
-  1.8, and penumbra at least 15 ml—filtered the heterogeneous late-window population into a subgroup where
-  reperfusion could actually rescue tissue rather than reperfuse dead brain.
-counterfactual: Without perfusion-based selection, many late-window patients would have had already infarcted
-  tissue with little salvageable brain, making thrombectomy futile or harmful. The trial would have diluted
-  its signal across patients who could not benefit, likely failing to demonstrate efficacy.
+one_sentence_insight: Perfusion-imaging selection of late-window stroke patients by
+  penumbra-to-core ratio enables safe thrombectomy up to 16 hours after onset.
+the_trick: Instead of extending the time window by brute force, the trial used quantitative
+  perfusion imaging to identify patients whose brains still contained a large salvageable
+  penumbra relative to a small already-infarcted core. Three imaging gates—core under
+  70 ml, ischemic-to-core ratio at least 1.8, and penumbra at least 15 ml—filtered
+  the heterogeneous late-window population into a subgroup where reperfusion could
+  actually rescue tissue rather than reperfuse dead brain.
+counterfactual: Without perfusion-based selection, many late-window patients would
+  have had already infarcted tissue with little salvageable brain, making thrombectomy
+  futile or harmful. The trial would have diluted its signal across patients who could
+  not benefit, likely failing to demonstrate efficacy.
 enabling_conditions:
-- RAPID software quantifying ischemic core and penumbra volumes from CT perfusion or MRI diffusion-perfusion
-  scans
+- RAPID software quantifying ischemic core and penumbra volumes from CT perfusion
+  or MRI diffusion-perfusion scans
 - Proximal large-vessel occlusion (ICA or M1 MCA) confirmed on CTA or MRA
-- Three quantitative imaging gates (core < 70 ml, ischemic-to-core ratio >= 1.8, penumbra >= 15 ml)
+- Three quantitative imaging gates (core < 70 ml, ischemic-to-core ratio >= 1.8, penumbra
+  >= 15 ml)
 - Open-label randomized design with blinded outcome assessment at 90 days
 - Femoral puncture required within 90 minutes of qualifying imaging to limit delay
 problem_structure:
-  objects: Patients with acute ischemic stroke due to proximal large-vessel occlusion, characterized by
-    three scalar imaging volumes (core, hypoperfused tissue, penumbra) and a time-since-last-known-well
-    variable.
-  unknown: Whether adding endovascular thrombectomy to standard medical therapy shifts the 90-day modified
-    Rankin scale distribution toward functional independence compared to medical therapy alone.
-  constraints: Hard imaging gates (core < 70 ml, ratio >= 1.8, penumbra >= 15 ml) define the eligible
-    population; time window is 6 to 16 hours; occlusion must be proximal ICA or M1 MCA; intraarterial
-    t-PA is prohibited by protocol.
-  objective: Demonstrate a statistically significant favorable shift in the ordinal modified Rankin scale
-    at day 90, with functional independence (mRS 0-2) as the primary binary endpoint.
-  regime: Late reperfusion window (6-16 hours) with moderate sample size (N=182), stopped early for efficacy;
-    results apply only to the perfusion-selected subgroup, not to unselected late-window patients.
-  invariants: The penumbra-to-core ratio is invariant under the selection procedure—it is the defining
-    gate, not a post-hoc metric; the 90-day blinded mRS assessment is invariant to treatment assignment;
-    the occlusion anatomy (proximal LVO) is a fixed structural precondition.
+  objects: Patients with acute ischemic stroke due to proximal large-vessel occlusion,
+    characterized by three scalar imaging volumes (core, hypoperfused tissue, penumbra)
+    and a time-since-last-known-well variable.
+  unknown: Whether adding endovascular thrombectomy to standard medical therapy shifts
+    the 90-day modified Rankin scale distribution toward functional independence compared
+    to medical therapy alone.
+  constraints: Hard imaging gates (core < 70 ml, ratio >= 1.8, penumbra >= 15 ml)
+    define the eligible population; time window is 6 to 16 hours; occlusion must be
+    proximal ICA or M1 MCA; intraarterial t-PA is prohibited by protocol.
+  objective: Demonstrate a statistically significant favorable shift in the ordinal
+    modified Rankin scale at day 90, with functional independence (mRS 0-2) as the
+    primary binary endpoint.
+  regime: Late reperfusion window (6-16 hours) with moderate sample size (N=182),
+    stopped early for efficacy; results apply only to the perfusion-selected subgroup,
+    not to unselected late-window patients.
+  invariants: The penumbra-to-core ratio is invariant under the selection procedure—it
+    is the defining gate, not a post-hoc metric; the 90-day blinded mRS assessment
+    is invariant to treatment assignment; the occlusion anatomy (proximal LVO) is
+    a fixed structural precondition.
 failed_attempts:
-- approach: Extending the thrombectomy time window beyond 6-8 hours without perfusion-imaging selection
+- approach: Extending the thrombectomy time window beyond 6-8 hours without perfusion-imaging
+    selection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier thrombectomy trials suggested limited favorable outcomes when reperfusion began
-    later than 7 or 8 hours because unselected late-window patients included many whose ischemic tissue
-    had already infarcted, making the treatment effect indistinguishable from natural history.
+  why_it_failed: Earlier thrombectomy trials suggested limited favorable outcomes
+    when reperfusion began later than 7 or 8 hours because unselected late-window
+    patients included many whose ischemic tissue had already infarcted, making the
+    treatment effect indistinguishable from natural history.
   span: s:026
-- approach: Applying DAWN-style clinical-clinical mismatch criteria to the broader late-window population
+- approach: Applying DAWN-style clinical-clinical mismatch criteria to the broader
+    late-window population
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DAWN selection criteria were too narrow to capture the full late-window population; about
-    40% of DEFUSE 3 patients would not have met DAWN criteria, meaning a purely clinical-mismatch approach
-    would have excluded many patients who could still benefit from perfusion-guided selection.
+  why_it_failed: DAWN selection criteria were too narrow to capture the full late-window
+    population; about 40% of DEFUSE 3 patients would not have met DAWN criteria, meaning
+    a purely clinical-mismatch approach would have excluded many patients who could
+    still benefit from perfusion-guided selection.
   span: s:029
-- approach: Relying on high intravenous t-PA rates in the medical-therapy control arm as in earlier early-window
-    trials
+- approach: Relying on high intravenous t-PA rates in the medical-therapy control
+    arm as in earlier early-window trials
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier early-window trials had intravenous t-PA given to 87% of medical-therapy patients,
-    but in DEFUSE 3 only about 10% of patients in each arm received t-PA, so the control-arm baseline
-    shifted and the incremental benefit of thrombectomy had to be demonstrated against a much cleaner
-    medical-therapy-only comparator.
+  why_it_failed: Earlier early-window trials had intravenous t-PA given to 87% of
+    medical-therapy patients, but in DEFUSE 3 only about 10% of patients in each arm
+    received t-PA, so the control-arm baseline shifted and the incremental benefit
+    of thrombectomy had to be demonstrated against a much cleaner medical-therapy-only
+    comparator.
   span: s:028
 operator_interface:
   requires:
-  - A continuous quantitative biomarker measurable in vivo that partitions a heterogeneous population
-    into salvageable and non-salvageable sub-regions
-  - A fixed temporal or spatial exclusion boundary that currently prevents intervention on a subset of
-    cases
-  - A validated computational pipeline to derive the quantitative biomarker from raw sensor or imaging
-    data
+  - A continuous quantitative biomarker measurable in vivo that partitions a heterogeneous
+    population into salvageable and non-salvageable sub-regions
+  - A fixed temporal or spatial exclusion boundary that currently prevents intervention
+    on a subset of cases
+  - A validated computational pipeline to derive the quantitative biomarker from raw
+    sensor or imaging data
   produces:
-  - A stratified eligibility criterion that converts a blanket temporal exclusion into a quantitative
-    inclusion gate, expanding the treatable population without degrading per-patient outcome
-  - A randomized controlled comparison demonstrating efficacy of the expanded-window intervention relative
-    to standard care
+  - A stratified eligibility criterion that converts a blanket temporal exclusion
+    into a quantitative inclusion gate, expanding the treatable population without
+    degrading per-patient outcome
+  - A randomized controlled comparison demonstrating efficacy of the expanded-window
+    intervention relative to standard care
   conflicts_with:
-  - When the quantitative biomarker cannot be reliably computed within the operational time window, the
-    selection gate becomes infeasible
-  - When the target population has near-uniform biomarker values (no heterogeneity), the selection gate
-    provides no enrichment and the intervention reverts to unselected application
+  - When the quantitative biomarker cannot be reliably computed within the operational
+    time window, the selection gate becomes infeasible
+  - When the target population has near-uniform biomarker values (no heterogeneity),
+    the selection gate provides no enrichment and the intervention reverts to unselected
+    application
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: quantitative_biomarker_gate_for_temporal_window_expansion
-  abstract_form: 'Replace a fixed temporal exclusion boundary with a quantitative biomarker-based eligibility
-    gate that partitions a heterogeneous population into a salvageable subgroup, then apply the intervention
-    selectively to that subgroup under randomized comparison.
+  abstract_form: 'Replace a fixed temporal exclusion boundary with a quantitative
+    biomarker-based eligibility gate that partitions a heterogeneous population into
+    a salvageable subgroup, then apply the intervention selectively to that subgroup
+    under randomized comparison.
 
     '
-  before_state: 'A heterogeneous population is subject to a blanket exclusion rule based solely on elapsed
-    time or position, preventing intervention on all cases beyond a fixed boundary regardless of individual
-    state.
+  before_state: 'A heterogeneous population is subject to a blanket exclusion rule
+    based solely on elapsed time or position, preventing intervention on all cases
+    beyond a fixed boundary regardless of individual state.
 
     '
-  obstacle: 'The fixed boundary treats all post-boundary cases as uniformly non-benefiting, but the population
-    is in fact heterogeneous: a computable biomarker reveals that a substantial subgroup retains actionable
-    structure (salvageable tissue) that the blanket rule discards.
+  obstacle: 'The fixed boundary treats all post-boundary cases as uniformly non-benefiting,
+    but the population is in fact heterogeneous: a computable biomarker reveals that
+    a substantial subgroup retains actionable structure (salvageable tissue) that
+    the blanket rule discards.
 
     '
-  transformation: 'Define a multi-criterion quantitative eligibility gate from the biomarker (e.g., ratio
-    of affected-to-already-lost quantity >= threshold, affected quantity < upper bound, affected quantity
-    >= lower bound), apply the gate to select a salvageable subgroup from the post-boundary population,
-    and deliver the intervention to that subgroup under randomized controlled comparison against standard
-    care.
+  transformation: 'Define a multi-criterion quantitative eligibility gate from the
+    biomarker (e.g., ratio of affected-to-already-lost quantity >= threshold, affected
+    quantity < upper bound, affected quantity >= lower bound), apply the gate to select
+    a salvageable subgroup from the post-boundary population, and deliver the intervention
+    to that subgroup under randomized controlled comparison against standard care.
 
     '
-  invariant_exploited: 'The biomarker preserves a monotone relationship between its quantitative value
-    and the probability of benefit from intervention, so that a threshold on the biomarker reliably separates
-    responders from non-responders even when the temporal boundary cannot.
+  invariant_exploited: 'The biomarker preserves a monotone relationship between its
+    quantitative value and the probability of benefit from intervention, so that a
+    threshold on the biomarker reliably separates responders from non-responders even
+    when the temporal boundary cannot.
 
     '
-  cost_paid: 'Requires rapid acquisition and computational processing of the biomarker within the operational
-    window; introduces a multi-parameter eligibility gate that narrows the eligible population and may
-    exclude borderline cases; trial is open-label (blinding limited to outcome assessors), risking performance
-    and ascertainment bias.
+  cost_paid: 'Requires rapid acquisition and computational processing of the biomarker
+    within the operational window; introduces a multi-parameter eligibility gate that
+    narrows the eligible population and may exclude borderline cases; trial is open-label
+    (blinding limited to outcome assessors), risking performance and ascertainment
+    bias.
 
     '
   preconditions:
-  - A validated computational pipeline exists to derive the quantitative biomarker from raw in-vivo or
-    in-situ measurements within the operational time window
-  - The biomarker exhibits sufficient inter-individual variance to meaningfully partition the post-boundary
-    population
-  - The intervention remains feasible and safe when applied to the selected subgroup at the later time
-    point
+  - A validated computational pipeline exists to derive the quantitative biomarker
+    from raw in-vivo or in-situ measurements within the operational time window
+  - The biomarker exhibits sufficient inter-individual variance to meaningfully partition
+    the post-boundary population
+  - The intervention remains feasible and safe when applied to the selected subgroup
+    at the later time point
   failure_modes:
-  - Biomarker computation is unavailable or unreliable within the operational window, collapsing the gate
-    back to the original blanket exclusion
-  - The biomarker threshold is miscalibrated, admitting non-salvageable cases (false-positive gate) or
-    excluding salvageable cases (false-negative gate)
-  - The intervention's benefit is contingent on the early-window context (e.g., co-administered therapy
-    available only early), so late application to the selected subgroup yields no improvement or harm
-  - The eligible population under the gate is too small to power a definitive trial, leaving efficacy
-    unresolved
+  - Biomarker computation is unavailable or unreliable within the operational window,
+    collapsing the gate back to the original blanket exclusion
+  - The biomarker threshold is miscalibrated, admitting non-salvageable cases (false-positive
+    gate) or excluding salvageable cases (false-negative gate)
+  - The intervention's benefit is contingent on the early-window context (e.g., co-administered
+    therapy available only early), so late application to the selected subgroup yields
+    no improvement or harm
+  - The eligible population under the gate is too small to power a definitive trial,
+    leaving efficacy unresolved
 sources:
 - id: PMC-6590673
   title: Thrombectomy for Stroke at 6 to 16 Hours with Selection by Perfusion Imaging
@@ -183,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

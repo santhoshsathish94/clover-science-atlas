@@ -12,123 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 19f1917d0e46b55022a4c334ee046f4b3c97ab51d350aabd465f3908a63c46b5
-one_sentence_insight: Reshaping cross entropy loss to down-weight well-classified examples eliminates
-  the accuracy gap between dense one-stage and two-stage object detectors.
-the_trick: A modulating factor (1 − p_t)^γ is multiplied into the standard cross entropy loss so that
-  as the model's confidence p_t on the correct class approaches 1, the factor shrinks toward zero and
-  the loss contribution of that easy example vanishes. This dynamically focuses all gradient signal on
-  the sparse set of hard, misclassified examples without any sampling or mining heuristics.
-counterfactual: Without the focal loss modulation, the vast majority of easy negative anchors contribute
-  negligible per-example loss but collectively dominate the total loss and gradients, overwhelming the
-  rare hard positives and leading to degenerate or poorly calibrated detectors.
+one_sentence_insight: Reshaping cross entropy loss to down-weight well-classified
+  examples eliminates the accuracy gap between dense one-stage and two-stage object
+  detectors.
+the_trick: A modulating factor (1 − p_t)^γ is multiplied into the standard cross entropy
+  loss so that as the model's confidence p_t on the correct class approaches 1, the
+  factor shrinks toward zero and the loss contribution of that easy example vanishes.
+  This dynamically focuses all gradient signal on the sparse set of hard, misclassified
+  examples without any sampling or mining heuristics.
+counterfactual: Without the focal loss modulation, the vast majority of easy negative
+  anchors contribute negligible per-example loss but collectively dominate the total
+  loss and gradients, overwhelming the rare hard positives and leading to degenerate
+  or poorly calibrated detectors.
 enabling_conditions:
-- Extreme foreground-background class imbalance (roughly 1 to 1000) in dense anchor-based detection
-- A dense one-stage architecture that evaluates all anchors without a proposal-filtering cascade
-- A tunable focusing parameter γ that controls the rate at which easy examples are down-weighted
-- A prior initialization bias set so the model starts with low confidence on the rare class, preventing
-  early-training instability
+- Extreme foreground-background class imbalance (roughly 1 to 1000) in dense anchor-based
+  detection
+- A dense one-stage architecture that evaluates all anchors without a proposal-filtering
+  cascade
+- A tunable focusing parameter γ that controls the rate at which easy examples are
+  down-weighted
+- A prior initialization bias set so the model starts with low confidence on the rare
+  class, preventing early-training instability
 problem_structure:
-  objects: A dense set of approximately 100,000 candidate anchor locations per image, each assigned a
-    binary label (foreground or background) and a predicted probability p_t for the correct class.
-  unknown: A loss function whose gradient signal is concentrated on hard, informative examples rather
-    than diluted by the mass of easy negatives.
-  constraints: The foreground class is extremely rare (roughly 1 in 1000 anchors). The detector must process
-    all anchors densely without a proposal stage that filters candidates. The loss must remain differentiable
-    and trainable end-to-end.
-  objective: Minimize a reshaped cross entropy loss so that the aggregate gradient is dominated by hard
-    examples, maximizing detection accuracy (AP) on benchmarks like COCO.
-  regime: Dense prediction regime with extreme class imbalance (1:1000 ratio), where the number of easy
-    negatives scales superlinearly relative to hard positives.
-  invariants: The modulating factor (1 − p_t)^γ equals 1 when γ = 0, recovering standard cross entropy
-    exactly. The loss remains bounded and differentiable for all p_t in (0, 1). The α-balancing weight
-    preserves the ability to re-weight class importance independently of the focusing parameter.
+  objects: A dense set of approximately 100,000 candidate anchor locations per image,
+    each assigned a binary label (foreground or background) and a predicted probability
+    p_t for the correct class.
+  unknown: A loss function whose gradient signal is concentrated on hard, informative
+    examples rather than diluted by the mass of easy negatives.
+  constraints: The foreground class is extremely rare (roughly 1 in 1000 anchors).
+    The detector must process all anchors densely without a proposal stage that filters
+    candidates. The loss must remain differentiable and trainable end-to-end.
+  objective: Minimize a reshaped cross entropy loss so that the aggregate gradient
+    is dominated by hard examples, maximizing detection accuracy (AP) on benchmarks
+    like COCO.
+  regime: Dense prediction regime with extreme class imbalance (1:1000 ratio), where
+    the number of easy negatives scales superlinearly relative to hard positives.
+  invariants: The modulating factor (1 − p_t)^γ equals 1 when γ = 0, recovering standard
+    cross entropy exactly. The loss remains bounded and differentiable for all p_t
+    in (0, 1). The α-balancing weight preserves the ability to re-weight class importance
+    independently of the focusing parameter.
 failed_attempts:
 - approach: Two-stage proposal-driven detection (e.g., Faster R-CNN)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Two-stage detectors solved class imbalance by cascading a proposal stage that narrowed
-    100k candidates down to 1–2k, but this architecture is inherently slower and more complex, and the
-    proposal stage itself can miss objects, capping the accuracy ceiling for dense detection.
+  why_it_failed: Two-stage detectors solved class imbalance by cascading a proposal
+    stage that narrowed 100k candidates down to 1–2k, but this architecture is inherently
+    slower and more complex, and the proposal stage itself can miss objects, capping
+    the accuracy ceiling for dense detection.
   span: s:005
 - approach: Biased minibatch sampling (e.g., foreground-to-background ratio of 1:3)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sampling heuristics that enforce a fixed foreground-to-background ratio cannot be applied
-    efficiently in one-stage detectors because the training procedure is still dominated by easily classified
-    background examples that carry no useful learning signal.
+  why_it_failed: Sampling heuristics that enforce a fixed foreground-to-background
+    ratio cannot be applied efficiently in one-stage detectors because the training
+    procedure is still dominated by easily classified background examples that carry
+    no useful learning signal.
   span: s:008
 - approach: Hard negative mining / bootstrapping (e.g., OHEM)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Hard negative mining and bootstrapping were indirect workarounds that selected hard examples
-    during training but did not reshape the loss itself, leaving the fundamental imbalance in the gradient
-    distribution unresolved; focal loss outperforms the best OHEM variants by over 3 points AP.
+  why_it_failed: Hard negative mining and bootstrapping were indirect workarounds
+    that selected hard examples during training but did not reshape the loss itself,
+    leaving the fundamental imbalance in the gradient distribution unresolved; focal
+    loss outperforms the best OHEM variants by over 3 points AP.
   span: s:016
 operator_interface:
   requires:
   - A scalar confidence output p_t in [0,1] per sample from a probabilistic classifier
-  - Extreme class imbalance (rare positive class, e.g., ratio >= 1:100) where easy negatives dominate
-    aggregate loss
-  - A base loss function (e.g., cross entropy) that is differentiable with respect to p_t
+  - Extreme class imbalance (rare positive class, e.g., ratio >= 1:100) where easy
+    negatives dominate aggregate loss
+  - A base loss function (e.g., cross entropy) that is differentiable with respect
+    to p_t
   produces:
-  - A reweighted loss surface where gradient magnitude concentrates on low-confidence (hard) samples
-  - Training stability under extreme imbalance without explicit sampling heuristics or cascaded filtering
-    stages
+  - A reweighted loss surface where gradient magnitude concentrates on low-confidence
+    (hard) samples
+  - Training stability under extreme imbalance without explicit sampling heuristics
+    or cascaded filtering stages
   conflicts_with:
-  - Balanced or near-balanced classification tasks where the modulating factor uniformly down-weights
-    all samples without benefit
-  - Tasks requiring calibration of predicted probabilities (focal loss intentionally distorts the loss
-    landscape away from true likelihood)
+  - Balanced or near-balanced classification tasks where the modulating factor uniformly
+    down-weights all samples without benefit
+  - Tasks requiring calibration of predicted probabilities (focal loss intentionally
+    distorts the loss landscape away from true likelihood)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: confidence_modulated_loss_reweighting
-  abstract_form: 'Multiply a base loss L(p_t) by a confidence-dependent modulating factor (1 - p_t)^gamma
-    so that samples with high confidence in the correct label receive exponentially suppressed loss contribution,
-    dynamically concentrating gradient signal on hard (low-confidence) samples.
+  abstract_form: 'Multiply a base loss L(p_t) by a confidence-dependent modulating
+    factor (1 - p_t)^gamma so that samples with high confidence in the correct label
+    receive exponentially suppressed loss contribution, dynamically concentrating
+    gradient signal on hard (low-confidence) samples.
 
     '
-  before_state: 'A training set with extreme class imbalance where the vast majority of samples are trivially
-    classified by the majority class, causing their aggregate loss and gradient to dominate the optimization
-    objective and drown out the rare-class signal.
+  before_state: 'A training set with extreme class imbalance where the vast majority
+    of samples are trivially classified by the majority class, causing their aggregate
+    loss and gradient to dominate the optimization objective and drown out the rare-class
+    signal.
 
     '
-  obstacle: 'The aggregate gradient is dominated by a large volume of easy, well-classified majority-class
-    samples whose individual contributions are small but collectively overwhelm the sparse hard/rare-class
-    signal, leading to inefficient learning or degenerate models that collapse to predicting the majority
-    class.
+  obstacle: 'The aggregate gradient is dominated by a large volume of easy, well-classified
+    majority-class samples whose individual contributions are small but collectively
+    overwhelm the sparse hard/rare-class signal, leading to inefficient learning or
+    degenerate models that collapse to predicting the majority class.
 
     '
-  transformation: 'Introduce a tunable modulating factor (1 - p_t)^gamma (gamma >= 0) into the base loss,
-    so that as p_t -> 1 the factor -> 0 and easy samples are suppressed, while as p_t -> 0 the factor
-    -> 1 and hard samples retain full loss weight. Optionally add a class-balancing weight alpha_t for
-    the rare class. Initialize the output bias to b = -log((1-pi)/pi) with small pi to prevent early-training
+  transformation: 'Introduce a tunable modulating factor (1 - p_t)^gamma (gamma >=
+    0) into the base loss, so that as p_t -> 1 the factor -> 0 and easy samples are
+    suppressed, while as p_t -> 0 the factor -> 1 and hard samples retain full loss
+    weight. Optionally add a class-balancing weight alpha_t for the rare class. Initialize
+    the output bias to b = -log((1-pi)/pi) with small pi to prevent early-training
     instability.
 
     '
-  invariant_exploited: 'The monotone relationship between confidence p_t and informativeness: samples
-    with high p_t contribute diminishing marginal information to the gradient, so suppressing them preserves
-    the learning signal from the informative tail of the confidence distribution without discarding any
-    sample entirely.
+  invariant_exploited: 'The monotone relationship between confidence p_t and informativeness:
+    samples with high p_t contribute diminishing marginal information to the gradient,
+    so suppressing them preserves the learning signal from the informative tail of
+    the confidence distribution without discarding any sample entirely.
 
     '
-  cost_paid: 'Two additional hyperparameters (gamma, alpha) must be co-tuned; the modulating factor distorts
-    the loss away from true maximum-likelihood estimation, so predicted probabilities are no longer calibrated;
-    the approach is specifically beneficial under extreme imbalance and provides no advantage (and may
-    hurt) in balanced settings.
+  cost_paid: 'Two additional hyperparameters (gamma, alpha) must be co-tuned; the
+    modulating factor distorts the loss away from true maximum-likelihood estimation,
+    so predicted probabilities are no longer calibrated; the approach is specifically
+    beneficial under extreme imbalance and provides no advantage (and may hurt) in
+    balanced settings.
 
     '
   preconditions:
-  - A differentiable probabilistic classifier producing per-sample confidence p_t in [0,1]
-  - Extreme class imbalance where the majority class vastly outnumbers the minority (e.g., >= 100:1)
+  - A differentiable probabilistic classifier producing per-sample confidence p_t
+    in [0,1]
+  - Extreme class imbalance where the majority class vastly outnumbers the minority
+    (e.g., >= 100:1)
   - The base loss must be well-defined and differentiable with respect to p_t
   failure_modes:
-  - In balanced classification tasks the modulating factor uniformly down-weights all samples, providing
-    no selective benefit and potentially degrading convergence
-  - If gamma is set too high, the model may over-focus on a small set of noisy or mislabeled hard examples,
-    amplifying label noise
-  - Predicted probabilities are no longer calibrated (the loss distortion breaks the likelihood interpretation),
-    which is problematic for downstream tasks requiring calibrated confidence estimates
-  - The gamma and alpha hyperparameters interact non-trivially; poor joint selection can destabilize training
+  - In balanced classification tasks the modulating factor uniformly down-weights
+    all samples, providing no selective benefit and potentially degrading convergence
+  - If gamma is set too high, the model may over-focus on a small set of noisy or
+    mislabeled hard examples, amplifying label noise
+  - Predicted probabilities are no longer calibrated (the loss distortion breaks the
+    likelihood interpretation), which is problematic for downstream tasks requiring
+    calibrated confidence estimates
+  - The gamma and alpha hyperparameters interact non-trivially; poor joint selection
+    can destabilize training
 sources:
 - id: ARXIV-1708.02002
   title: Focal Loss for Dense Object Detection
@@ -173,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

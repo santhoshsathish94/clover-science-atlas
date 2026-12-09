@@ -12,138 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 930a97a807d9d9c5753d19b82bb4d37313c298e589122d617b0101b7decdbb21
-one_sentence_insight: Osimertinib, a mutant-selective irreversible EGFR inhibitor targeting the T790M
-  resistance mutation, nearly triples progression-free survival (10.1 vs 4.4 months) over chemotherapy
-  in resistant NSCLC.
-the_trick: Osimertinib was designed as a mutant-selective irreversible inhibitor that covalently binds
-  the EGFR ATP-binding pocket, restoring potent blockade of downstream proliferative signaling even when
-  the T790M gatekeeper mutation sterically reduces binding affinity of earlier-generation reversible TKIs.
-  This mutant selectivity also confers superior CNS penetration, addressing brain metastases that plagued
+one_sentence_insight: Osimertinib, a mutant-selective irreversible EGFR inhibitor
+  targeting the T790M resistance mutation, nearly triples progression-free survival
+  (10.1 vs 4.4 months) over chemotherapy in resistant NSCLC.
+the_trick: Osimertinib was designed as a mutant-selective irreversible inhibitor that
+  covalently binds the EGFR ATP-binding pocket, restoring potent blockade of downstream
+  proliferative signaling even when the T790M gatekeeper mutation sterically reduces
+  binding affinity of earlier-generation reversible TKIs. This mutant selectivity
+  also confers superior CNS penetration, addressing brain metastases that plagued
   patients on both prior TKIs and chemotherapy.
-counterfactual: Without osimertinib's mutant selectivity, patients would have received non-selective platinum–pemetrexed
-  chemotherapy yielding a median PFS of only 4.4 months, a 31% response rate, and grade ≥3 adverse events
-  in 47% of patients, with markedly inferior CNS penetration.
+counterfactual: Without osimertinib's mutant selectivity, patients would have received
+  non-selective platinum–pemetrexed chemotherapy yielding a median PFS of only 4.4
+  months, a 31% response rate, and grade ≥3 adverse events in 47% of patients, with
+  markedly inferior CNS penetration.
 enabling_conditions:
-- Histologically confirmed EGFR T790M positivity via central biomarker testing (cobas EGFR Mutation Test)
-  to ensure target mutation presence
-- Prior progression on first-line EGFR-TKI therapy establishing acquired resistance phenotype
-- Mutant-selective irreversible covalent binding chemistry that overcomes T790M steric hindrance in the
-  ATP-binding pocket
-- Randomized phase 3 design with blinded independent central review confirming investigator-assessed endpoints
+- Histologically confirmed EGFR T790M positivity via central biomarker testing (cobas
+  EGFR Mutation Test) to ensure target mutation presence
+- Prior progression on first-line EGFR-TKI therapy establishing acquired resistance
+  phenotype
+- Mutant-selective irreversible covalent binding chemistry that overcomes T790M steric
+  hindrance in the ATP-binding pocket
+- Randomized phase 3 design with blinded independent central review confirming investigator-assessed
+  endpoints
 problem_structure:
-  objects: Advanced EGFR-mutant non–small-cell lung cancer cells harboring the T790M gatekeeper mutation
-    in the EGFR ATP-binding pocket, after acquired resistance to first-line EGFR-TKI therapy.
-  unknown: Whether a mutant-selective irreversible EGFR-TKI (osimertinib) achieves clinically meaningful
-    superiority in progression-free survival and objective response rate compared with cytotoxic platinum-based
-    chemotherapy in T790M-positive NSCLC.
-  constraints: Patients must have centrally verified T790M positivity and documented progression on prior
-    first-line EGFR-TKI; the trial is open-label (no blinding); crossover from chemotherapy to osimertinib
-    is permitted after progression, confounding overall survival; enrollment is restricted to T790M-positive
-    patients only.
-  objective: Demonstrate statistically significant improvement in investigator-assessed progression-free
-    survival (primary endpoint) and objective response rate for osimertinib versus platinum–pemetrexed
-    chemotherapy, with acceptable safety and CNS activity.
-  regime: Phase 3 randomized controlled trial (N=419, 2:1 allocation) in a molecularly selected biomarker-positive
-    subpopulation; median follow-up 8.3 months at data cutoff; international multicenter setting.
-  invariants: The T790M mutation is the dominant acquired resistance mechanism (~60% of post-TKI progressions);
-    EGFR sensitizing mutations (exon 19 deletion, L858R) remain present as the underlying driver; CNS
-    metastasis prevalence (33–36%) is a fixed structural feature of this disease population.
+  objects: Advanced EGFR-mutant non–small-cell lung cancer cells harboring the T790M
+    gatekeeper mutation in the EGFR ATP-binding pocket, after acquired resistance
+    to first-line EGFR-TKI therapy.
+  unknown: Whether a mutant-selective irreversible EGFR-TKI (osimertinib) achieves
+    clinically meaningful superiority in progression-free survival and objective response
+    rate compared with cytotoxic platinum-based chemotherapy in T790M-positive NSCLC.
+  constraints: Patients must have centrally verified T790M positivity and documented
+    progression on prior first-line EGFR-TKI; the trial is open-label (no blinding);
+    crossover from chemotherapy to osimertinib is permitted after progression, confounding
+    overall survival; enrollment is restricted to T790M-positive patients only.
+  objective: Demonstrate statistically significant improvement in investigator-assessed
+    progression-free survival (primary endpoint) and objective response rate for osimertinib
+    versus platinum–pemetrexed chemotherapy, with acceptable safety and CNS activity.
+  regime: Phase 3 randomized controlled trial (N=419, 2:1 allocation) in a molecularly
+    selected biomarker-positive subpopulation; median follow-up 8.3 months at data
+    cutoff; international multicenter setting.
+  invariants: The T790M mutation is the dominant acquired resistance mechanism (~60%
+    of post-TKI progressions); EGFR sensitizing mutations (exon 19 deletion, L858R)
+    remain present as the underlying driver; CNS metastasis prevalence (33–36%) is
+    a fixed structural feature of this disease population.
 failed_attempts:
 - approach: First-generation reversible EGFR-TKIs (gefitinib, erlotinib)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The T790M substitution in the ATP-binding pocket of EGFR physically reduces the binding
-    affinity of first-generation TKIs, creating a sharp discontinuity in drug-target engagement so that
-    downstream proliferative signaling resumes and tumors progress within 9–13 months.
+  why_it_failed: The T790M substitution in the ATP-binding pocket of EGFR physically
+    reduces the binding affinity of first-generation TKIs, creating a sharp discontinuity
+    in drug-target engagement so that downstream proliferative signaling resumes and
+    tumors progress within 9–13 months.
   span: s:005
 - approach: Second-generation irreversible EGFR-TKIs (afatinib)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Despite irreversible binding chemistry, second-generation TKIs are still sterically hindered
-    by the T790M gatekeeper mutation, which reduces their binding affinity to the ATP-binding pocket and
-    fails to maintain downstream signaling blockade.
+  why_it_failed: Despite irreversible binding chemistry, second-generation TKIs are
+    still sterically hindered by the T790M gatekeeper mutation, which reduces their
+    binding affinity to the ATP-binding pocket and fails to maintain downstream signaling
+    blockade.
   span: s:005
 - approach: Cytotoxic platinum-based chemotherapy (cisplatin or carboplatin plus pemetrexed)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Platinum–pemetrexed chemotherapy is non-selective and yields only a median PFS of 4.4
-    months with a 31% response rate and grade ≥3 adverse events in 47% of patients, lacking the molecular
-    specificity to re-engage the EGFR pathway despite the T790M resistance mutation.
+  why_it_failed: Platinum–pemetrexed chemotherapy is non-selective and yields only
+    a median PFS of 4.4 months with a 31% response rate and grade ≥3 adverse events
+    in 47% of patients, lacking the molecular specificity to re-engage the EGFR pathway
+    despite the T790M resistance mutation.
   span: s:003
 - approach: Single-arm phase 1/2 AURA and AURA2 studies of osimertinib
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Although AURA and AURA2 showed a 61–66% response rate and 9.6–11.0 months median PFS
-    in T790M-positive patients, these were single-arm studies without a randomized chemotherapy comparator,
-    so regulators and clinicians lacked definitive evidence that osimertinib's mutant selectivity translated
-    into clinically meaningful superiority over standard of care.
+  why_it_failed: Although AURA and AURA2 showed a 61–66% response rate and 9.6–11.0
+    months median PFS in T790M-positive patients, these were single-arm studies without
+    a randomized chemotherapy comparator, so regulators and clinicians lacked definitive
+    evidence that osimertinib's mutant selectivity translated into clinically meaningful
+    superiority over standard of care.
   span: s:006
 operator_interface:
   requires:
-  - A confirmed targetable resistance mutation present in the tumor (biomarker-positive population)
+  - A confirmed targetable resistance mutation present in the tumor (biomarker-positive
+    population)
   - Prior failure of a first-line targeted agent that induced the resistance mutation
-  - A pre-existing non-targeted fallback therapy with known outcome distribution for randomized comparison
+  - A pre-existing non-targeted fallback therapy with known outcome distribution for
+    randomized comparison
   produces:
-  - Restored target-pathway blockade despite resistance mutation (PFS HR << 1 vs. non-targeted control)
+  - Restored target-pathway blockade despite resistance mutation (PFS HR << 1 vs.
+    non-targeted control)
   - Reduced severe toxicity relative to non-selective cytotoxic control
   - CNS-penetrant activity as a secondary benefit of molecular design
   conflicts_with:
-  - Tumors that have acquired resistance via alternative mechanisms (e.g., a second gatekeeper mutation
-    or histologic transformation) not addressed by the same selective inhibitor
-  - Populations where the target resistance mutation is absent (biomarker-negative patients will not benefit)
+  - Tumors that have acquired resistance via alternative mechanisms (e.g., a second
+    gatekeeper mutation or histologic transformation) not addressed by the same selective
+    inhibitor
+  - Populations where the target resistance mutation is absent (biomarker-negative
+    patients will not benefit)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Design a selective irreversible agent that covalently binds a mutated target site, restoring
-    pathway blockade that a reversible agent could not maintain due to a structural resistance mutation,
-    then validate superiority over a non-selective fallback via biomarker-stratified randomized comparison.
+  abstract_form: 'Design a selective irreversible agent that covalently binds a mutated
+    target site, restoring pathway blockade that a reversible agent could not maintain
+    due to a structural resistance mutation, then validate superiority over a non-selective
+    fallback via biomarker-stratified randomized comparison.
 
     '
-  before_state: 'A target pathway is initially inhibited by a reversible agent, but a structural mutation
-    at the binding interface reduces agent affinity, allowing downstream signaling to resume and the system
-    to progress. The only available fallback is a non-selective cytotoxic intervention with modest efficacy
-    and high toxicity.
+  before_state: 'A target pathway is initially inhibited by a reversible agent, but
+    a structural mutation at the binding interface reduces agent affinity, allowing
+    downstream signaling to resume and the system to progress. The only available
+    fallback is a non-selective cytotoxic intervention with modest efficacy and high
+    toxicity.
 
     '
-  obstacle: 'A single amino-acid substitution at the target''s binding pocket sterically and thermodynamically
-    reduces the binding affinity of existing reversible inhibitors, creating a resistance gatekeeper that
-    blocks all prior-generation agents while leaving the target pathway active.
+  obstacle: 'A single amino-acid substitution at the target''s binding pocket sterically
+    and thermodynamically reduces the binding affinity of existing reversible inhibitors,
+    creating a resistance gatekeeper that blocks all prior-generation agents while
+    leaving the target pathway active.
 
     '
-  transformation: 'Engineer a next-generation agent with covalent (irreversible) bond formation to the
-    mutant binding pocket, achieving selectivity for both the original sensitizing mutation and the resistance
-    mutation simultaneously, thereby restoring complete and durable pathway blockade. Validate via randomized
-    controlled trial against the non-selective fallback in the biomarker-positive subpopulation.
+  transformation: 'Engineer a next-generation agent with covalent (irreversible) bond
+    formation to the mutant binding pocket, achieving selectivity for both the original
+    sensitizing mutation and the resistance mutation simultaneously, thereby restoring
+    complete and durable pathway blockade. Validate via randomized controlled trial
+    against the non-selective fallback in the biomarker-positive subpopulation.
 
     '
-  invariant_exploited: 'The mutated binding pocket retains a reactive cysteine residue accessible to covalent
-    bond formation, and the mutant conformation is distinct enough from wild-type to permit selective
-    targeting — exploiting the structural asymmetry between mutant and wild-type binding sites as a selectivity
-    invariant.
+  invariant_exploited: 'The mutated binding pocket retains a reactive cysteine residue
+    accessible to covalent bond formation, and the mutant conformation is distinct
+    enough from wild-type to permit selective targeting — exploiting the structural
+    asymmetry between mutant and wild-type binding sites as a selectivity invariant.
 
     '
-  cost_paid: 'Irreversible covalent binding means off-target covalent modification cannot be reversed
-    pharmacologically; class-specific toxicities (e.g., interstitial lung disease at ~4%) are incurred.
-    Open-label trial design introduces assessment bias. Sponsor-funded trial introduces potential publication
-    and design bias.
+  cost_paid: 'Irreversible covalent binding means off-target covalent modification
+    cannot be reversed pharmacologically; class-specific toxicities (e.g., interstitial
+    lung disease at ~4%) are incurred. Open-label trial design introduces assessment
+    bias. Sponsor-funded trial introduces potential publication and design bias.
 
     '
   preconditions:
-  - The resistance mutation must be present and detectable in the target population (biomarker confirmation
-    required)
-  - A prior targeted agent must have been administered to create selective pressure for the resistance
-    mutation
-  - The mutated binding site must remain druggable (i.e., the resistance mutation must not eliminate the
-    reactive residue or the pocket entirely)
-  - A non-selective fallback therapy with established outcome data must exist to serve as randomized comparator
+  - The resistance mutation must be present and detectable in the target population
+    (biomarker confirmation required)
+  - A prior targeted agent must have been administered to create selective pressure
+    for the resistance mutation
+  - The mutated binding site must remain druggable (i.e., the resistance mutation
+    must not eliminate the reactive residue or the pocket entirely)
+  - A non-selective fallback therapy with established outcome data must exist to serve
+    as randomized comparator
   failure_modes:
-  - A second resistance mutation (e.g., a further gatekeeper substitution) eliminates the reactive cysteine
-    or sterically blocks covalent access, rendering the irreversible agent ineffective
-  - The tumor undergoes histologic transformation (e.g., to small-cell phenotype) bypassing the targeted
-    pathway entirely
-  - The resistance mutation is heterogeneous or subclonal, so only a fraction of tumor cells carry the
-    target mutation and the agent fails to control the resistant subclone
-  - Plasma-based biomarker detection yields false negatives, excluding patients who would benefit from
-    the intervention
+  - A second resistance mutation (e.g., a further gatekeeper substitution) eliminates
+    the reactive cysteine or sterically blocks covalent access, rendering the irreversible
+    agent ineffective
+  - The tumor undergoes histologic transformation (e.g., to small-cell phenotype)
+    bypassing the targeted pathway entirely
+  - The resistance mutation is heterogeneous or subclonal, so only a fraction of tumor
+    cells carry the target mutation and the agent fails to control the resistant subclone
+  - Plasma-based biomarker detection yields false negatives, excluding patients who
+    would benefit from the intervention
 sources:
 - id: PMC-6762027
   title: Osimertinib or Platinum–Pemetrexed in EGFR T790M–Positive Lung Cancer
@@ -189,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

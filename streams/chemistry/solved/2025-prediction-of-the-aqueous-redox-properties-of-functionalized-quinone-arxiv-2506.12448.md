@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2506.12448
 kind: solved_problem
-title: Prediction of the aqueous redox properties of functionalized quinones using a new QM/MM variational
-  formulation
+title: Prediction of the aqueous redox properties of functionalized quinones using
+  a new QM/MM variational formulation
 year: 2025
 streams:
 - chemistry
@@ -13,150 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0b74b5ba043aef0e775fd1ae63d637fa387a5408994351f4ecdb8f2d5e06d1a9
-one_sentence_insight: A variational grand-potential formulation for mixed quantum-classical systems lets
-  nuclei be treated quantum mechanically during geometry optimization of large solutes in molecular solvent.
-the_trick: 'By applying the Born-Oppenheimer and zero-electronic-entropy approximations, the full quantum-classical
-  density matrix factorizes into a classical solvent probability distribution times a quantum electronic-nuclear
-  density matrix that depends parametrically on solvent coordinates. This factorization reduces the intractable
-  variational problem over the full density matrix to an alternating optimization: first optimize solvent
-  and electronic densities for fixed nuclear geometry, then optimize nuclear geometry for fixed solvent
-  configuration.'
-counterfactual: Without treating nuclei quantum mechanically (i.e., using the clamped-nuclei approximation),
-  flexible functional groups on large quinone molecules cannot be properly relaxed in solution, leading
-  to inaccurate redox potentials. The variational grand-potential framework would collapse to a simpler
-  but insufficient fixed-geometry optimization.
+one_sentence_insight: A variational grand-potential formulation for mixed quantum-classical
+  systems lets nuclei be treated quantum mechanically during geometry optimization
+  of large solutes in molecular solvent.
+the_trick: 'By applying the Born-Oppenheimer and zero-electronic-entropy approximations,
+  the full quantum-classical density matrix factorizes into a classical solvent probability
+  distribution times a quantum electronic-nuclear density matrix that depends parametrically
+  on solvent coordinates. This factorization reduces the intractable variational problem
+  over the full density matrix to an alternating optimization: first optimize solvent
+  and electronic densities for fixed nuclear geometry, then optimize nuclear geometry
+  for fixed solvent configuration.'
+counterfactual: Without treating nuclei quantum mechanically (i.e., using the clamped-nuclei
+  approximation), flexible functional groups on large quinone molecules cannot be
+  properly relaxed in solution, leading to inaccurate redox potentials. The variational
+  grand-potential framework would collapse to a simpler but insufficient fixed-geometry
+  optimization.
 enabling_conditions:
-- Born-Oppenheimer approximation separates electronic and nuclear quantum degrees of freedom
-- Zero electronic entropy approximation retains only the ground electronic state at room temperature
-- Mean-field approximation decouples explicit quantum-classical dependencies into an effective potential
+- Born-Oppenheimer approximation separates electronic and nuclear quantum degrees
+  of freedom
+- Zero electronic entropy approximation retains only the ground electronic state at
+  room temperature
+- Mean-field approximation decouples explicit quantum-classical dependencies into
+  an effective potential
 - Pairwise additive QM/MM interaction terms keep the coupling tractable
 - Semi-grand canonical ensemble allows fluctuating solvent particle number
 problem_structure:
-  objects: A mixed quantum-classical density matrix for a system with quantum electrons and nuclei (solute)
-    coupled to classical solvent molecules, along with the grand potential functional defined over this
-    density matrix in a semi-grand canonical ensemble.
-  unknown: The equilibrium density matrix that minimizes the grand potential, from which aqueous redox
-    potentials and optimized solute geometries in molecular solvent are derived.
-  constraints: QM/MM interaction terms must be pairwise additive; the density matrix must factorize under
-    Born-Oppenheimer and zero-electronic-entropy approximations; the grand potential functional must be
-    minimized variationally over all valid density matrices.
-  objective: Minimize the grand potential functional ω[ρ^GC] = U[ρ^GC] − T⁻¹S[ρ^GC] to find the equilibrium
-    density matrix, then extract redox potentials from free-energy differences between oxidation states.
-  regime: Room-temperature aqueous solution with large solutes (dozens of atoms) having flexible functional
-    groups, where explicit molecular solvent matters and continuum models are insufficient.
-  invariants: Total particle number in the quantum subsystem is fixed; solvent particle number fluctuates
-    in the semi-grand canonical ensemble; the equilibrium density matrix is the unique minimizer of the
-    grand potential under the stated approximations.
+  objects: A mixed quantum-classical density matrix for a system with quantum electrons
+    and nuclei (solute) coupled to classical solvent molecules, along with the grand
+    potential functional defined over this density matrix in a semi-grand canonical
+    ensemble.
+  unknown: The equilibrium density matrix that minimizes the grand potential, from
+    which aqueous redox potentials and optimized solute geometries in molecular solvent
+    are derived.
+  constraints: QM/MM interaction terms must be pairwise additive; the density matrix
+    must factorize under Born-Oppenheimer and zero-electronic-entropy approximations;
+    the grand potential functional must be minimized variationally over all valid
+    density matrices.
+  objective: Minimize the grand potential functional ω[ρ^GC] = U[ρ^GC] − T⁻¹S[ρ^GC]
+    to find the equilibrium density matrix, then extract redox potentials from free-energy
+    differences between oxidation states.
+  regime: Room-temperature aqueous solution with large solutes (dozens of atoms) having
+    flexible functional groups, where explicit molecular solvent matters and continuum
+    models are insufficient.
+  invariants: Total particle number in the quantum subsystem is fixed; solvent particle
+    number fluctuates in the semi-grand canonical ensemble; the equilibrium density
+    matrix is the unique minimizer of the grand potential under the stated approximations.
 failed_attempts:
-- approach: Continuum solvent models (PCM) replacing discrete molecular interactions with a macroscopic
-    electrostatic picture
+- approach: Continuum solvent models (PCM) replacing discrete molecular interactions
+    with a macroscopic electrostatic picture
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Continuum solvent models miss specific solute-solvent correlations crucial for accurate
-    redox potential prediction because they replace discrete molecular interactions with a macroscopic
-    electrostatic picture.
+  why_it_failed: Continuum solvent models miss specific solute-solvent correlations
+    crucial for accurate redox potential prediction because they replace discrete
+    molecular interactions with a macroscopic electrostatic picture.
   span: s:011
-- approach: Previous QM/MDFT methods restricted to small molecules (water, formaldehyde) with trivial
-    geometry optimization
+- approach: Previous QM/MDFT methods restricted to small molecules (water, formaldehyde)
+    with trivial geometry optimization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous QM/MDFT work was restricted to small molecules where geometry optimization was
-    trivial, and extending to larger quinones with flexible functional groups required a fundamentally
-    new theoretical framework.
+  why_it_failed: Previous QM/MDFT work was restricted to small molecules where geometry
+    optimization was trivial, and extending to larger quinones with flexible functional
+    groups required a fundamentally new theoretical framework.
   span: s:013
 - approach: Clamped-nuclei approximation applied to large quinone molecules in solution
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: For larger quinones with flexible functional groups, the clamped-nuclei approximation
-    becomes inadequate because the solute geometry must be optimized in the presence of the solvent field,
-    which requires quantum treatment of nuclear degrees of freedom.
+  why_it_failed: For larger quinones with flexible functional groups, the clamped-nuclei
+    approximation becomes inadequate because the solute geometry must be optimized
+    in the presence of the solvent field, which requires quantum treatment of nuclear
+    degrees of freedom.
   span: s:014
-- approach: Full quantum treatment of large solutes in explicit solvent without a variational grand-potential
-    formulation
+- approach: Full quantum treatment of large solutes in explicit solvent without a
+    variational grand-potential formulation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Full quantum treatments of large solutes in explicit solvent are computationally prohibitive,
-    and the fundamental theoretical gap was the lack of a variational formulation for the grand potential
-    accounting for quantum nuclear degrees of freedom in a semi-grand canonical ensemble.
+  why_it_failed: Full quantum treatments of large solutes in explicit solvent are
+    computationally prohibitive, and the fundamental theoretical gap was the lack
+    of a variational formulation for the grand potential accounting for quantum nuclear
+    degrees of freedom in a semi-grand canonical ensemble.
   span: s:030
 operator_interface:
   requires:
-  - A mixed quantum-classical system where a subset of degrees of freedom (electrons, nuclei) are quantum
-    and the remainder (solvent) are classical
-  - A semi-grand canonical ensemble with fluctuating particle number for the classical subsystem
+  - A mixed quantum-classical system where a subset of degrees of freedom (electrons,
+    nuclei) are quantum and the remainder (solvent) are classical
+  - A semi-grand canonical ensemble with fluctuating particle number for the classical
+    subsystem
   - Pairwise-additive quantum-classical interaction terms
-  - A ground-state-accessible quantum subsystem (low-lying excited states negligible at operating temperature)
+  - A ground-state-accessible quantum subsystem (low-lying excited states negligible
+    at operating temperature)
   produces:
-  - A variational grand-potential functional whose minimum yields equilibrium densities for all quantum
-    and classical degrees of freedom
-  - Geometry-optimized quantum subsystem configurations consistent with the classical solvent environment
-  - Thermodynamic potentials (e.g., redox free energies) computable from the optimized densities
+  - A variational grand-potential functional whose minimum yields equilibrium densities
+    for all quantum and classical degrees of freedom
+  - Geometry-optimized quantum subsystem configurations consistent with the classical
+    solvent environment
+  - Thermodynamic potentials (e.g., redox free energies) computable from the optimized
+    densities
   conflicts_with:
-  - Systems with strong non-mean-field quantum-classical correlations where the mean-field decoupling
-    breaks down
-  - Systems with small electronic gaps or high temperatures where the zero-electronic-entropy approximation
-    fails
-  - Systems where many-body polarization beyond pairwise additivity dominates the quantum-classical interaction
+  - Systems with strong non-mean-field quantum-classical correlations where the mean-field
+    decoupling breaks down
+  - Systems with small electronic gaps or high temperatures where the zero-electronic-entropy
+    approximation fails
+  - Systems where many-body polarization beyond pairwise additivity dominates the
+    quantum-classical interaction
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A variational principle for a grand-potential functional over a factorized quantum-classical
-    density matrix, reducing equilibrium computation to alternating block minimization over quantum nuclear/electronic
-    densities and classical solvent densities under a semi-grand canonical ensemble.
+  abstract_form: 'A variational principle for a grand-potential functional over a
+    factorized quantum-classical density matrix, reducing equilibrium computation
+    to alternating block minimization over quantum nuclear/electronic densities and
+    classical solvent densities under a semi-grand canonical ensemble.
 
     '
-  before_state: 'A coupled quantum-classical system in a semi-grand canonical ensemble where quantum degrees
-    of freedom (electrons and nuclei) interact with classical degrees of freedom (solvent molecules) through
-    pairwise-additive terms, with no known efficient method to simultaneously optimize quantum geometry
-    and classical solvent configuration.
+  before_state: 'A coupled quantum-classical system in a semi-grand canonical ensemble
+    where quantum degrees of freedom (electrons and nuclei) interact with classical
+    degrees of freedom (solvent molecules) through pairwise-additive terms, with no
+    known efficient method to simultaneously optimize quantum geometry and classical
+    solvent configuration.
 
     '
-  obstacle: 'The full density matrix of the coupled quantum-classical system does not factorize in general,
-    and direct variational optimization over the full density matrix scales prohibitively with system
-    size; additionally, the clamped-nuclei approximation is inadequate when flexible quantum subsystem
-    geometries must relax self-consistently in the fluctuating classical environment.
+  obstacle: 'The full density matrix of the coupled quantum-classical system does
+    not factorize in general, and direct variational optimization over the full density
+    matrix scales prohibitively with system size; additionally, the clamped-nuclei
+    approximation is inadequate when flexible quantum subsystem geometries must relax
+    self-consistently in the fluctuating classical environment.
 
     '
-  transformation: '(1) Factorize the quantum density matrix into electronic and nuclear parts via the
-    Born-Oppenheimer approximation; (2) restrict to the electronic ground state via the zero-electronic-entropy
-    approximation; (3) apply a mean-field decoupling to separate parametric quantum-classical dependencies;
-    (4) formulate a variational grand-potential functional ω[ρ] = U[ρ] − T⁻¹S[ρ] whose minimum gives the
-    equilibrium; (5) solve by alternating optimization—minimize over solvent/electronic densities for
-    fixed nuclear geometry, then minimize over nuclear geometry for fixed solvent configuration.
+  transformation: '(1) Factorize the quantum density matrix into electronic and nuclear
+    parts via the Born-Oppenheimer approximation; (2) restrict to the electronic ground
+    state via the zero-electronic-entropy approximation; (3) apply a mean-field decoupling
+    to separate parametric quantum-classical dependencies; (4) formulate a variational
+    grand-potential functional ω[ρ] = U[ρ] − T⁻¹S[ρ] whose minimum gives the equilibrium;
+    (5) solve by alternating optimization—minimize over solvent/electronic densities
+    for fixed nuclear geometry, then minimize over nuclear geometry for fixed solvent
+    configuration.
 
     '
-  invariant_exploited: 'The Born-Oppenheimer separation of electronic and nuclear timescales factorizes
-    the quantum density matrix; the zero-electronic-entropy approximation collapses the electronic trace
-    to a single ground-state projector; the variational (Gibbs) inequality guarantees that the equilibrium
-    density matrix is the unique global minimizer of the grand-potential functional.
+  invariant_exploited: 'The Born-Oppenheimer separation of electronic and nuclear
+    timescales factorizes the quantum density matrix; the zero-electronic-entropy
+    approximation collapses the electronic trace to a single ground-state projector;
+    the variational (Gibbs) inequality guarantees that the equilibrium density matrix
+    is the unique global minimizer of the grand-potential functional.
 
     '
-  cost_paid: 'Mean-field decoupling neglects explicit quantum-classical correlations beyond the average
-    field; the zero-electronic-entropy approximation discards excited-state contributions; the alternating
-    optimization converges to a local (not global) minimum of the grand potential; pairwise-additive QM/MM
-    interactions miss many-body polarization.
+  cost_paid: 'Mean-field decoupling neglects explicit quantum-classical correlations
+    beyond the average field; the zero-electronic-entropy approximation discards excited-state
+    contributions; the alternating optimization converges to a local (not global)
+    minimum of the grand potential; pairwise-additive QM/MM interactions miss many-body
+    polarization.
 
     '
   preconditions:
-  - Quantum subsystem must have a well-separated ground electronic state at the operating temperature
-    (electronic gap >> kT)
+  - Quantum subsystem must have a well-separated ground electronic state at the operating
+    temperature (electronic gap >> kT)
   - Quantum-classical interactions must be expressible as pairwise-additive terms
-  - The classical subsystem must be large enough to be treated with classical statistical mechanics (MDFT
-    or equivalent)
-  - The Born-Oppenheimer approximation must hold (no avoided crossings or conical intersections in the
-    relevant energy range)
+  - The classical subsystem must be large enough to be treated with classical statistical
+    mechanics (MDFT or equivalent)
+  - The Born-Oppenheimer approximation must hold (no avoided crossings or conical
+    intersections in the relevant energy range)
   failure_modes:
-  - Strong quantum-classical correlations (e.g., solvent-mediated electron transfer with specific coordination)
-    invalidate the mean-field decoupling
-  - Small electronic gaps or high temperatures cause the zero-electronic-entropy approximation to break
-    down, requiring full electronic density-matrix optimization
-  - Many-body polarization or charge-transfer effects beyond pairwise additivity corrupt the QM/MM interaction
-    energy
-  - Alternating optimization converges to spurious local minima when the potential energy surface is strongly
-    coupled between quantum geometry and solvent configuration
+  - Strong quantum-classical correlations (e.g., solvent-mediated electron transfer
+    with specific coordination) invalidate the mean-field decoupling
+  - Small electronic gaps or high temperatures cause the zero-electronic-entropy approximation
+    to break down, requiring full electronic density-matrix optimization
+  - Many-body polarization or charge-transfer effects beyond pairwise additivity corrupt
+    the QM/MM interaction energy
+  - Alternating optimization converges to spurious local minima when the potential
+    energy surface is strongly coupled between quantum geometry and solvent configuration
 sources:
 - id: ARXIV-2506.12448
-  title: Prediction of the aqueous redox properties of functionalized quinones using a new QM/MM variational
-    formulation
+  title: Prediction of the aqueous redox properties of functionalized quinones using
+    a new QM/MM variational formulation
   url: https://arxiv.org/abs/2506.12448
 solves:
 - P-prediction-of-the-aqueous-redox-properties-of-functional
@@ -203,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

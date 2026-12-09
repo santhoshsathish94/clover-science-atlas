@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4820050
 kind: solved_problem
-title: The effect of malaria control on Plasmodium falciparum in Africa between 2000 and 2015
+title: The effect of malaria control on Plasmodium falciparum in Africa between 2000
+  and 2015
 year: 2015
 streams:
 - medicine
@@ -12,174 +13,207 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 14857f96bb758aade69323c7f8c1bcd6aee3101b7cad3e4394ab292b890eeec8
-one_sentence_insight: Malaria control interventions deployed across sub-Saharan Africa since 2000 halved
-  infection prevalence and averted 663 million clinical cases, with insecticide-treated nets contributing
-  68% of the total impact.
-the_trick: The authors built a spatiotemporal Bayesian geostatistical model linking 27,573 georeferenced
-  survey points to time-varying intervention coverage and environmental covariates, then compared real-world
-  predictions against a counterfactual scenario with zero intervention coverage to isolate each intervention's
-  attributable effect. This counterfactual differencing—subtracting a no-intervention prediction from
-  the observed trajectory—converted descriptive surveillance data into causal attribution without requiring
-  randomized trials.
-counterfactual: Without the counterfactual construction, one could only observe that malaria declined,
-  but could not decompose the decline into per-intervention contributions or quantify cases averted. National
-  health records alone, plagued by low care-seeking and incomplete reporting, would leave the causal question
-  entirely unanswered.
+one_sentence_insight: Malaria control interventions deployed across sub-Saharan Africa
+  since 2000 halved infection prevalence and averted 663 million clinical cases, with
+  insecticide-treated nets contributing 68% of the total impact.
+the_trick: The authors built a spatiotemporal Bayesian geostatistical model linking
+  27,573 georeferenced survey points to time-varying intervention coverage and environmental
+  covariates, then compared real-world predictions against a counterfactual scenario
+  with zero intervention coverage to isolate each intervention's attributable effect.
+  This counterfactual differencing—subtracting a no-intervention prediction from the
+  observed trajectory—converted descriptive surveillance data into causal attribution
+  without requiring randomized trials.
+counterfactual: Without the counterfactual construction, one could only observe that
+  malaria declined, but could not decompose the decline into per-intervention contributions
+  or quantify cases averted. National health records alone, plagued by low care-seeking
+  and incomplete reporting, would leave the causal question entirely unanswered.
 enabling_conditions:
-- 27,573 georeferenced PfPR survey points spanning 1995–2014 providing dense spatiotemporal coverage
-- Household survey data from over one million households combined with national programme data to reconstruct
-  intervention coverage time series
-- Bayesian framework capable of formally propagating uncertainty from survey density, covariate fitting,
-  and mechanistic model parameters into predictive posteriors
-- Ensemble of three independently developed mathematical transmission models re-fitted to 30 active-case
-  detection sites to link prevalence to clinical incidence
-- Flexible functional forms capturing each intervention's nonlinear effect as a function of coverage and
-  baseline transmission intensity
+- 27,573 georeferenced PfPR survey points spanning 1995–2014 providing dense spatiotemporal
+  coverage
+- Household survey data from over one million households combined with national programme
+  data to reconstruct intervention coverage time series
+- Bayesian framework capable of formally propagating uncertainty from survey density,
+  covariate fitting, and mechanistic model parameters into predictive posteriors
+- Ensemble of three independently developed mathematical transmission models re-fitted
+  to 30 active-case detection sites to link prevalence to clinical incidence
+- Flexible functional forms capturing each intervention's nonlinear effect as a function
+  of coverage and baseline transmission intensity
 problem_structure:
-  objects: Spatiotemporal surfaces of P. falciparum parasite rate (PfPR) at 5×5 km resolution, intervention
-    coverage time series (ITN, ACT, IRS), environmental and sociodemographic covariate grids, and age-specific
-    clinical incidence rates derived from an ensemble of mechanistic transmission models.
-  unknown: The attributable contribution of each intervention (ITN, ACT, IRS) to the observed decline
-    in prevalence and the cumulative number of clinical cases averted since 2000, with full posterior
-    uncertainty quantification.
-  constraints: Observations are georeferenced survey points with heterogeneous diagnostic types, age structures,
-    and seasonal variation; intervention coverage is reconstructed from heterogeneous household surveys
-    and programme data; the relationship between prevalence and clinical incidence is mediated by uncertain
-    immune status and transmission dynamics.
-  objective: Decompose the observed spatiotemporal decline in PfPR and clinical incidence into proportional
-    contributions attributable to each intervention by differencing real-world and counterfactual (zero-intervention)
-    model predictions.
-  regime: Continental scale across 32 high-burden sub-Saharan African countries over 15 years (2000–2015),
-    with survey density increasing over time and baseline transmission spanning highly endemic to low-transmission
-    settings.
-  invariants: Proportional contributions of all interventions to the PfPR decline must sum to unity; the
-    counterfactual baseline is anchored to the observed 2000 prevalence level; age-standardization to
-    PfPR₂₋₁₀ and diagnostic-type adjustments are applied consistently across real and counterfactual scenarios.
+  objects: Spatiotemporal surfaces of P. falciparum parasite rate (PfPR) at 5×5 km
+    resolution, intervention coverage time series (ITN, ACT, IRS), environmental and
+    sociodemographic covariate grids, and age-specific clinical incidence rates derived
+    from an ensemble of mechanistic transmission models.
+  unknown: The attributable contribution of each intervention (ITN, ACT, IRS) to the
+    observed decline in prevalence and the cumulative number of clinical cases averted
+    since 2000, with full posterior uncertainty quantification.
+  constraints: Observations are georeferenced survey points with heterogeneous diagnostic
+    types, age structures, and seasonal variation; intervention coverage is reconstructed
+    from heterogeneous household surveys and programme data; the relationship between
+    prevalence and clinical incidence is mediated by uncertain immune status and transmission
+    dynamics.
+  objective: Decompose the observed spatiotemporal decline in PfPR and clinical incidence
+    into proportional contributions attributable to each intervention by differencing
+    real-world and counterfactual (zero-intervention) model predictions.
+  regime: Continental scale across 32 high-burden sub-Saharan African countries over
+    15 years (2000–2015), with survey density increasing over time and baseline transmission
+    spanning highly endemic to low-transmission settings.
+  invariants: Proportional contributions of all interventions to the PfPR decline
+    must sum to unity; the counterfactual baseline is anchored to the observed 2000
+    prevalence level; age-standardization to PfPR₂₋₁₀ and diagnostic-type adjustments
+    are applied consistently across real and counterfactual scenarios.
 failed_attempts:
 - approach: National health record surveillance systems
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Low care-seeking rates meant many malaria cases never reached health facilities, record-keeping
-    was incomplete, and parasitological diagnosis was historically poor with cases often diagnosed presumptively
-    at low specificity, making recorded case counts a fundamentally biased and incomplete observable of
-    true disease burden.
+  why_it_failed: Low care-seeking rates meant many malaria cases never reached health
+    facilities, record-keeping was incomplete, and parasitological diagnosis was historically
+    poor with cases often diagnosed presumptively at low specificity, making recorded
+    case counts a fundamentally biased and incomplete observable of true disease burden.
   span: s:006
 - approach: WHO cartographic burden mapping using climatic suitability maps
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The cartographic framework used static climatic suitability maps that preceded the most
-    intense period of control effort from 2010 onward and were never designed to formally evaluate temporal
-    changes or explicitly account for intervention effects, making it impossible to causally attribute
-    observed declines to specific interventions.
+  why_it_failed: The cartographic framework used static climatic suitability maps
+    that preceded the most intense period of control effort from 2010 onward and were
+    never designed to formally evaluate temporal changes or explicitly account for
+    intervention effects, making it impossible to causally attribute observed declines
+    to specific interventions.
   span: s:007
 - approach: Earlier model-based geostatistical endemicity mapping
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior geostatistical studies improved endemicity mapping using thousands of geolocated
-    surveys but all preceded the most intense control effort from 2010 onward, and none were designed
-    to formally evaluate temporal changes in disease burden or to explicitly consider the effect of interventions,
-    leaving the causal attribution gap unresolved.
+  why_it_failed: Prior geostatistical studies improved endemicity mapping using thousands
+    of geolocated surveys but all preceded the most intense control effort from 2010
+    onward, and none were designed to formally evaluate temporal changes in disease
+    burden or to explicitly consider the effect of interventions, leaving the causal
+    attribution gap unresolved.
   span: s:007
 operator_interface:
   requires:
-  - Georeferenced observational data points spanning a temporal window with known covariates
-  - Time-varying intervention coverage series at a spatial resolution finer than the prediction grid
+  - Georeferenced observational data points spanning a temporal window with known
+    covariates
+  - Time-varying intervention coverage series at a spatial resolution finer than the
+    prediction grid
   - A baseline period with near-zero intervention coverage to anchor the counterfactual
-  - A mechanistic or empirical bridge model linking the observable proxy to the target outcome
+  - A mechanistic or empirical bridge model linking the observable proxy to the target
+    outcome
   produces:
-  - Spatiotemporal prediction surfaces of the target outcome under both real-world and counterfactual
-    scenarios
+  - Spatiotemporal prediction surfaces of the target outcome under both real-world
+    and counterfactual scenarios
   - Proportional attribution of outcome change to each intervention, summing to unity
   - Full posterior predictive distributions encoding all propagated uncertainty sources
   conflicts_with:
-  - When intervention-effect relationships are non-stationary (e.g., resistance emergence), static attribution
-    overestimates sustained impact
-  - When the observable proxy and target outcome have a weak or unstable coupling, attribution intervals
-    become uninformative
-  - When baseline-period intervention coverage is non-zero, the counterfactual anchor is biased
+  - When intervention-effect relationships are non-stationary (e.g., resistance emergence),
+    static attribution overestimates sustained impact
+  - When the observable proxy and target outcome have a weak or unstable coupling,
+    attribution intervals become uninformative
+  - When baseline-period intervention coverage is non-zero, the counterfactual anchor
+    is biased
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Fit a spatiotemporal Bayesian model to georeferenced observations with time-varying
-    treatment
+  abstract_form: 'Fit a spatiotemporal Bayesian model to georeferenced observations
+    with time-varying treatment
 
-    covariates, then difference real-world and zero-treatment counterfactual predictions to attribute
+    covariates, then difference real-world and zero-treatment counterfactual predictions
+    to attribute
 
-    observed outcome change proportionally to each treatment, propagating all uncertainty sources
+    observed outcome change proportionally to each treatment, propagating all uncertainty
+    sources
 
     through the posterior.
 
     '
-  before_state: 'A spatially distributed outcome variable observed at irregular georeferenced points over
-    time,
+  before_state: 'A spatially distributed outcome variable observed at irregular georeferenced
+    points over time,
 
-    with known time-varying treatment coverages and environmental covariates, but no reliable
+    with known time-varying treatment coverages and environmental covariates, but
+    no reliable
 
-    mechanism to separate treatment-driven change from confounding trends or to quantify each
+    mechanism to separate treatment-driven change from confounding trends or to quantify
+    each
 
     treatment''s proportional contribution.
 
     '
-  obstacle: 'Surveillance data are sparse, biased, and incomplete; prior descriptive mapping frameworks
+  obstacle: 'Surveillance data are sparse, biased, and incomplete; prior descriptive
+    mapping frameworks
 
-    capture spatial risk but cannot answer the causal question of how much observed temporal
+    capture spatial risk but cannot answer the causal question of how much observed
+    temporal
 
-    decline is attributable to specific interventions, because no counterfactual baseline exists
+    decline is attributable to specific interventions, because no counterfactual baseline
+    exists
 
     and no formal mechanism links the observable proxy to the target outcome.
 
     '
-  transformation: '(1) Fit a Bayesian geostatistical model to the georeferenced observations, conditioning
-    on
+  transformation: '(1) Fit a Bayesian geostatistical model to the georeferenced observations,
+    conditioning on
 
-    treatment coverage time series and covariates with flexible functional forms. (2) Predict the
+    treatment coverage time series and covariates with flexible functional forms.
+    (2) Predict the
 
-    outcome surface under both the observed treatment scenario and a counterfactual zero-treatment
+    outcome surface under both the observed treatment scenario and a counterfactual
+    zero-treatment
 
-    scenario. (3) Link the proxy outcome to the target outcome via an ensemble of mechanistic
+    scenario. (3) Link the proxy outcome to the target outcome via an ensemble of
+    mechanistic
 
-    models. (4) Difference real-world and counterfactual target-outcome predictions to compute
+    models. (4) Difference real-world and counterfactual target-outcome predictions
+    to compute
 
-    proportional attribution per intervention, summing to unity. (5) Propagate all uncertainty
+    proportional attribution per intervention, summing to unity. (5) Propagate all
+    uncertainty
 
     sources through the Bayesian posterior.
 
     '
-  invariant_exploited: 'Additive decomposition of proportional contributions: the total outcome change
-    partitions
+  invariant_exploited: 'Additive decomposition of proportional contributions: the
+    total outcome change partitions
 
-    exactly into intervention-specific components that sum to unity, enabled by the model''s
+    exactly into intervention-specific components that sum to unity, enabled by the
+    model''s
 
-    linear-in-coverage functional form and the well-defined zero-treatment counterfactual baseline.
+    linear-in-coverage functional form and the well-defined zero-treatment counterfactual
+    baseline.
 
     '
-  cost_paid: 'Requires dense georeferenced survey data (tens of thousands of points) and reliable intervention
+  cost_paid: 'Requires dense georeferenced survey data (tens of thousands of points)
+    and reliable intervention
 
-    coverage time series; assumes stable intervention-effect relationships over the observation
+    coverage time series; assumes stable intervention-effect relationships over the
+    observation
 
-    window; incurs large uncertainty in the proxy-to-outcome bridge model; cannot capture
+    window; incurs large uncertainty in the proxy-to-outcome bridge model; cannot
+    capture
 
     non-stationary effects such as resistance emergence without model extension.
 
     '
   preconditions:
-  - Georeferenced observational data with sufficient density and temporal span to fit a spatiotemporal
-    model
+  - Georeferenced observational data with sufficient density and temporal span to
+    fit a spatiotemporal model
   - Time-varying treatment coverage data at sub-grid resolution
   - A baseline period with near-zero treatment coverage to anchor the counterfactual
-  - A validated mechanistic or empirical bridge linking the observable proxy to the target outcome
-  - Environmental and sociodemographic covariate grids available at the prediction resolution
+  - A validated mechanistic or empirical bridge linking the observable proxy to the
+    target outcome
+  - Environmental and sociodemographic covariate grids available at the prediction
+    resolution
   failure_modes:
-  - Non-stationary intervention effects (e.g., resistance emergence) cause static attribution to overestimate
-    sustained impact
-  - Weak or unstable proxy-to-outcome coupling inflates posterior intervals on the target outcome to uninformative
-    widths
-  - Non-zero baseline treatment coverage biases the counterfactual anchor, inflating or deflating attribution
-  - Sparse survey coverage in certain regions produces unreliable prediction surfaces in those regions
-  - The proportional attribution reflects deployment scale and timing, not necessarily comparative biological
-    efficacy per unit coverage
+  - Non-stationary intervention effects (e.g., resistance emergence) cause static
+    attribution to overestimate sustained impact
+  - Weak or unstable proxy-to-outcome coupling inflates posterior intervals on the
+    target outcome to uninformative widths
+  - Non-zero baseline treatment coverage biases the counterfactual anchor, inflating
+    or deflating attribution
+  - Sparse survey coverage in certain regions produces unreliable prediction surfaces
+    in those regions
+  - The proportional attribution reflects deployment scale and timing, not necessarily
+    comparative biological efficacy per unit coverage
 sources:
 - id: PMC-4820050
-  title: The effect of malaria control on Plasmodium falciparum in Africa between 2000 and 2015
+  title: The effect of malaria control on Plasmodium falciparum in Africa between
+    2000 and 2015
   url: https://doi.org/10.1038/nature15535
 solves:
 - P-the-effect-of-malaria-control-on-plasmodium-falciparum-i
@@ -225,6 +259,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

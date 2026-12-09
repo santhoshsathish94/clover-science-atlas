@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2015857587
 kind: solved_problem
-title: 'ARTMAP: Supervised real-time learning and classification of nonstationary data by a self-organizing
-  neural network'
+title: 'ARTMAP: Supervised real-time learning and classification of nonstationary
+  data by a self-organizing neural network'
 year: 1991
 streams:
 - ai-solved-science
@@ -13,133 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d6bceecd9206473a7de9b77906989e5a3719740d1987cac0321ee067f6a45459
-one_sentence_insight: ARTMAP couples two ART modules through a Map Field whose orienting subsystem triggers
-  match tracking, forcing finer-grained categories whenever a prediction is wrong.
-the_trick: A Map Field between ART^a and ART^b predicts the output category from the input category using
-  learned associative weights and a 2/3 Rule. When the prediction mismatches the actual output, a match-tracking
-  mechanism raises ART^a's vigilance just enough to reject the current category and search for a better
-  one, guaranteeing that every ART^a category maps to a correct ART^b prediction without over-splitting.
-counterfactual: Without match tracking, ART^a would be forced to lump dissimilar inputs into the same
-  category whenever they map to the same ART^b prediction, destroying the ability to distinguish rare
-  but important events from common ones. The system would either over-generalize and misclassify or require
-  a fixed, pre-set vigilance that cannot adapt to the data.
+one_sentence_insight: ARTMAP couples two ART modules through a Map Field whose orienting
+  subsystem triggers match tracking, forcing finer-grained categories whenever a prediction
+  is wrong.
+the_trick: A Map Field between ART^a and ART^b predicts the output category from the
+  input category using learned associative weights and a 2/3 Rule. When the prediction
+  mismatches the actual output, a match-tracking mechanism raises ART^a's vigilance
+  just enough to reject the current category and search for a better one, guaranteeing
+  that every ART^a category maps to a correct ART^b prediction without over-splitting.
+counterfactual: Without match tracking, ART^a would be forced to lump dissimilar inputs
+  into the same category whenever they map to the same ART^b prediction, destroying
+  the ability to distinguish rare but important events from common ones. The system
+  would either over-generalize and misclassify or require a fixed, pre-set vigilance
+  that cannot adapt to the data.
 enabling_conditions:
-- Binary input vectors with known feature dimensions and a choice threshold z for bottom-up activation
-- Two ART modules (ART^a and ART^b) each with their own orienting subsystem and vigilance parameter
-- An inter-ART Map Field with learned associative weights and a 2/3 Rule for prediction selection
-- Match-tracking mechanism that dynamically raises vigilance by epsilon on prediction mismatch
-- One-shot adaptive weight learning law (outstar) that reaches asymptote on a single presentation
+- Binary input vectors with known feature dimensions and a choice threshold z for
+  bottom-up activation
+- Two ART modules (ART^a and ART^b) each with their own orienting subsystem and vigilance
+  parameter
+- An inter-ART Map Field with learned associative weights and a 2/3 Rule for prediction
+  selection
+- Match-tracking mechanism that dynamically raises vigilance by epsilon on prediction
+  mismatch
+- One-shot adaptive weight learning law (outstar) that reaches asymptote on a single
+  presentation
 problem_structure:
-  objects: Binary input vectors a (from ART^a) and b (from ART^b), top-down weight vectors z_J, learned
-    associative Map Field weights w_Jk, vigilance parameters rho_a, and recognition category nodes in
-    F^2_a and F^2_b.
-  unknown: The mapping from input recognition categories (ART^a nodes) to output prediction categories
-    (ART^b nodes), and the number and boundaries of those categories, both determined online without prior
-    knowledge.
-  constraints: Categories must form in real time from arbitrarily ordered input streams; the system must
-    balance stability (not forgetting old categories) with plasticity (forming new ones); bottom-up activation
-    requires both input presence and top-down weight exceeding threshold z; match ratio |I ∧ z_J| / |I|
-    must meet vigilance rho_a for resonance.
-  objective: Maximize correct prediction rate while minimizing the number of recognition categories (minimally-committal
-    code), achieving one-shot learning convergence in real time on nonstationary data.
-  regime: Online, real-time, single-pass or few-pass learning over high-dimensional binary feature spaces
-    with unknown category count; benchmarked on 8124 exemplars with 22 binary features and 2 output classes.
-  invariants: Each ART^a category must map to exactly one ART^b prediction (no category predicts two different
-    outputs); the match ratio for any committed category never falls below the dynamically raised vigilance;
-    adaptive weights reach their asymptotic value on a single presentation and do not drift.
+  objects: Binary input vectors a (from ART^a) and b (from ART^b), top-down weight
+    vectors z_J, learned associative Map Field weights w_Jk, vigilance parameters
+    rho_a, and recognition category nodes in F^2_a and F^2_b.
+  unknown: The mapping from input recognition categories (ART^a nodes) to output prediction
+    categories (ART^b nodes), and the number and boundaries of those categories, both
+    determined online without prior knowledge.
+  constraints: Categories must form in real time from arbitrarily ordered input streams;
+    the system must balance stability (not forgetting old categories) with plasticity
+    (forming new ones); bottom-up activation requires both input presence and top-down
+    weight exceeding threshold z; match ratio |I ∧ z_J| / |I| must meet vigilance
+    rho_a for resonance.
+  objective: Maximize correct prediction rate while minimizing the number of recognition
+    categories (minimally-committal code), achieving one-shot learning convergence
+    in real time on nonstationary data.
+  regime: Online, real-time, single-pass or few-pass learning over high-dimensional
+    binary feature spaces with unknown category count; benchmarked on 8124 exemplars
+    with 22 binary features and 2 output classes.
+  invariants: Each ART^a category must map to exactly one ART^b prediction (no category
+    predicts two different outputs); the match ratio for any committed category never
+    falls below the dynamically raised vigilance; adaptive weights reach their asymptotic
+    value on a single presentation and do not drift.
 failed_attempts:
 - approach: Supervised learning systems without a novelty-detecting orienting subsystem
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a mechanism to detect novelty, these systems either over-generalized by lumping
-    distinct inputs into one category causing catastrophic forgetting, or under-generalized by creating
-    a new category for every input preventing abstraction.
+  why_it_failed: Without a mechanism to detect novelty, these systems either over-generalized
+    by lumping distinct inputs into one category causing catastrophic forgetting,
+    or under-generalized by creating a new category for every input preventing abstraction.
   span: s:007
 - approach: Unsupervised ART (single-module Adaptive Resonance Theory)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ART addressed unsupervised stable recognition but no architecture existed that linked
-    two ART modules to perform supervised prediction while preserving the stability-plasticity balance.
+  why_it_failed: ART addressed unsupervised stable recognition but no architecture
+    existed that linked two ART modules to perform supervised prediction while preserving
+    the stability-plasticity balance.
   span: s:006
 operator_interface:
   requires:
-  - Binary or binarized input vectors presented as a stream of exemplars with associated target labels
-  - A vigilance parameter ρ ∈ [0,1] controlling minimum acceptable match ratio between bottom-up input
-    and top-down expectation
-  - A choice threshold z for bottom-up activation gating (features must exceed z to contribute)
+  - Binary or binarized input vectors presented as a stream of exemplars with associated
+    target labels
+  - A vigilance parameter ρ ∈ [0,1] controlling minimum acceptable match ratio between
+    bottom-up input and top-down expectation
+  - A choice threshold z for bottom-up activation gating (features must exceed z to
+    contribute)
   - Two coupled comparison modules sharing an associative inter-module map field
   produces:
-  - A minimally-committal category code that maximizes generalization subject to zero prediction error
-    on training exemplars
-  - Real-time one-shot category formation with stability-plasticity balance (no catastrophic forgetting)
-  - An option to abstain ("I don't know") on inputs that fail to match any existing category at the current
-    vigilance
+  - A minimally-committal category code that maximizes generalization subject to zero
+    prediction error on training exemplars
+  - Real-time one-shot category formation with stability-plasticity balance (no catastrophic
+    forgetting)
+  - An option to abstain ("I don't know") on inputs that fail to match any existing
+    category at the current vigilance
   conflicts_with:
-  - When ρ_a is fixed near 0, the first-committed category absorbs all inputs regardless of similarity,
-    destroying category specificity
-  - When ρ_a is fixed near 1, every novel input spawns a new category, preventing any generalization
-  - When the number of true categories vastly exceeds available F^2 nodes, the architecture saturates
-    and cannot form new categories
+  - When ρ_a is fixed near 0, the first-committed category absorbs all inputs regardless
+    of similarity, destroying category specificity
+  - When ρ_a is fixed near 1, every novel input spawns a new category, preventing
+    any generalization
+  - When the number of true categories vastly exceeds available F^2 nodes, the architecture
+    saturates and cannot form new categories
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A dual-module predictive architecture coupled through an associative map field employs
-    a match-tracking feedback loop that dynamically raises a vigilance threshold whenever a top-down prediction
-    mismatches the actual target, forcing the input module to refine its category granularity until prediction
-    error is eliminated.
+  abstract_form: 'A dual-module predictive architecture coupled through an associative
+    map field employs a match-tracking feedback loop that dynamically raises a vigilance
+    threshold whenever a top-down prediction mismatches the actual target, forcing
+    the input module to refine its category granularity until prediction error is
+    eliminated.
 
     '
-  before_state: 'A stream of input exemplars, each paired with a target label, arrives sequentially with
-    no prior knowledge of how many distinct categories exist or how large the input space is; a single-module
-    recognition system has committed to coarse categories that conflate distinct exemplars.
+  before_state: 'A stream of input exemplars, each paired with a target label, arrives
+    sequentially with no prior knowledge of how many distinct categories exist or
+    how large the input space is; a single-module recognition system has committed
+    to coarse categories that conflate distinct exemplars.
 
     '
-  obstacle: 'The stability-plasticity dilemma: without a mechanism to detect when a committed category
-    produces a wrong prediction, the system either over-generalizes (catastrophic conflation of distinct
-    exemplars into one category) or under-generalizes (a new category for every exemplar, preventing abstraction),
-    and no principled trigger exists for hypothesis testing against top-down expectations.
+  obstacle: 'The stability-plasticity dilemma: without a mechanism to detect when
+    a committed category produces a wrong prediction, the system either over-generalizes
+    (catastrophic conflation of distinct exemplars into one category) or under-generalizes
+    (a new category for every exemplar, preventing abstraction), and no principled
+    trigger exists for hypothesis testing against top-down expectations.
 
     '
-  transformation: 'Two recognition modules (input-side and target-side) are coupled via an associative
-    map field that learns to predict the target-side category from the input-side category. A match-tracking
-    orienting subsystem compares the predicted target category against the actual target; on mismatch,
-    it raises the input-side vigilance ρ_a by the minimal ε needed to force a reset, compelling the input
-    module to search for a finer-grained category. This loop repeats until the committed input category
-    consistently predicts the correct target category, yielding a minimally-committal code.
+  transformation: 'Two recognition modules (input-side and target-side) are coupled
+    via an associative map field that learns to predict the target-side category from
+    the input-side category. A match-tracking orienting subsystem compares the predicted
+    target category against the actual target; on mismatch, it raises the input-side
+    vigilance ρ_a by the minimal ε needed to force a reset, compelling the input module
+    to search for a finer-grained category. This loop repeats until the committed
+    input category consistently predicts the correct target category, yielding a minimally-committal
+    code.
 
     '
-  invariant_exploited: 'The match ratio |I ∧ z_J| / |I| provides a scalar measure of overlap between bottom-up
-    input and top-down expectation; raising ρ_a by ε guarantees that the previously accepted category
-    is rejected (|ρ_a·a| > |a ∧ z_J|) while leaving all other candidate categories'' competition unchanged,
-    ensuring a monotone refinement path toward the minimally-committal code.
+  invariant_exploited: 'The match ratio |I ∧ z_J| / |I| provides a scalar measure
+    of overlap between bottom-up input and top-down expectation; raising ρ_a by ε
+    guarantees that the previously accepted category is rejected (|ρ_a·a| > |a ∧ z_J|)
+    while leaving all other candidate categories'' competition unchanged, ensuring
+    a monotone refinement path toward the minimally-committal code.
 
     '
-  cost_paid: 'Each prediction mismatch triggers a search reset in the input module, costing O(N) comparisons
-    against existing F^2 nodes where N is the current category count; in the worst case (high vigilance,
-    many novel inputs), category count grows linearly with exemplar count, consuming memory proportional
-    to the number of distinct patterns.
+  cost_paid: 'Each prediction mismatch triggers a search reset in the input module,
+    costing O(N) comparisons against existing F^2 nodes where N is the current category
+    count; in the worst case (high vigilance, many novel inputs), category count grows
+    linearly with exemplar count, consuming memory proportional to the number of distinct
+    patterns.
 
     '
   preconditions:
-  - Input patterns are representable as binary or binarizable feature vectors with a well-defined overlap
-    ratio
-  - A target module exists whose categories are distinguishable and whose predictions can be compared
-    against actual inputs
-  - The vigilance parameter ρ_a is initialized low enough to permit initial category formation but is
-    dynamically adjustable via match tracking
-  - The associative map field has sufficient capacity to learn the input-to-target category mapping
+  - Input patterns are representable as binary or binarizable feature vectors with
+    a well-defined overlap ratio
+  - A target module exists whose categories are distinguishable and whose predictions
+    can be compared against actual inputs
+  - The vigilance parameter ρ_a is initialized low enough to permit initial category
+    formation but is dynamically adjustable via match tracking
+  - The associative map field has sufficient capacity to learn the input-to-target
+    category mapping
   failure_modes:
-  - If ρ_a is fixed at 0, no reset ever occurs; the first committed category recodes its weights to match
-    any subsequent input, destroying all category specificity
-  - If ρ_a is fixed near 1, resonance requires near-exact subset matching, causing excessive category
-    proliferation and preventing generalization
-  - If the map field saturates (all F^a_b weights learned), novel input-target associations cannot be
-    encoded, silently producing wrong predictions
-  - If input exemplars arrive in an order where early exemplars dominate category formation, later exemplars
-    may be forced into suboptimal categories (order dependence)
+  - If ρ_a is fixed at 0, no reset ever occurs; the first committed category recodes
+    its weights to match any subsequent input, destroying all category specificity
+  - If ρ_a is fixed near 1, resonance requires near-exact subset matching, causing
+    excessive category proliferation and preventing generalization
+  - If the map field saturates (all F^a_b weights learned), novel input-target associations
+    cannot be encoded, silently producing wrong predictions
+  - If input exemplars arrive in an order where early exemplars dominate category
+    formation, later exemplars may be forced into suboptimal categories (order dependence)
 sources:
 - id: W2015857587
-  title: 'ARTMAP: Supervised real-time learning and classification of nonstationary data by a self-organizing
-    neural network'
+  title: 'ARTMAP: Supervised real-time learning and classification of nonstationary
+    data by a self-organizing neural network'
   url: https://doi.org/10.1016/0893-6080(91)90012-t
 solves:
 - P-artmap-supervised-real-time-learning-and-classification-
@@ -182,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

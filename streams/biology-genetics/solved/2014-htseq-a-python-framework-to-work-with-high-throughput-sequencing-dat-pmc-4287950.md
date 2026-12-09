@@ -12,131 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 1e65df083f6a1396a8390b16035695b0cebbf92915946a42ee7a8aec3724c24e
-one_sentence_insight: HTSeq unifies high-throughput sequencing file parsing, genomic interval querying,
-  and RNA-Seq read counting into a single Python framework with a red-black-tree interval container.
-the_trick: Store piecewise-constant genomic annotations in a red-black tree of interval steps (GenomicArrayOfSets),
-  splitting the genome at every annotation boundary so each step carries a unique set of overlapping features.
-  A read-to-gene query then decomposes into a handful of interval lookups whose feature sets are unioned,
-  replacing a brute-force scan of all annotations with logarithmic-time tree traversal.
-counterfactual: Without the unified interval container and shared parsing layer, every custom bioinformatics
-  script must reimplement format-specific parsers, coordinate-convention conversions, and per-read overlap
-  logic from scratch, leading to combinatorial reimplementation burden and off-by-one errors across formats.
+one_sentence_insight: HTSeq unifies high-throughput sequencing file parsing, genomic
+  interval querying, and RNA-Seq read counting into a single Python framework with
+  a red-black-tree interval container.
+the_trick: Store piecewise-constant genomic annotations in a red-black tree of interval
+  steps (GenomicArrayOfSets), splitting the genome at every annotation boundary so
+  each step carries a unique set of overlapping features. A read-to-gene query then
+  decomposes into a handful of interval lookups whose feature sets are unioned, replacing
+  a brute-force scan of all annotations with logarithmic-time tree traversal.
+counterfactual: Without the unified interval container and shared parsing layer, every
+  custom bioinformatics script must reimplement format-specific parsers, coordinate-convention
+  conversions, and per-read overlap logic from scratch, leading to combinatorial reimplementation
+  burden and off-by-one errors across formats.
 enabling_conditions:
-- Python as a general-purpose scripting language with Cython and SWIG for performance-critical components
-- A fixed zero-based half-open interval convention adopted across all parsers to eliminate off-by-one
-  errors
-- CIGAR string decomposition into typed operations enabling precise gapped/spliced alignment handling
-- Red-black tree (or NumPy array) backing for genomic interval storage to achieve sublinear query time
-- Buffered mate-pair pairing function to handle position-sorted SAM files without requiring name-sorting
+- Python as a general-purpose scripting language with Cython and SWIG for performance-critical
+  components
+- A fixed zero-based half-open interval convention adopted across all parsers to eliminate
+  off-by-one errors
+- CIGAR string decomposition into typed operations enabling precise gapped/spliced
+  alignment handling
+- Red-black tree (or NumPy array) backing for genomic interval storage to achieve
+  sublinear query time
+- Buffered mate-pair pairing function to handle position-sorted SAM files without
+  requiring name-sorting
 problem_structure:
-  objects: High-throughput sequencing reads (with quality scores, CIGAR strings, alignment positions),
-    genomic feature annotations (genes, exons as half-open intervals), and per-position scalar or set-valued
-    data over a linear chromosome coordinate space.
-  unknown: The mapping from each sequenced read (or read pair) to the set of genomic features it unambiguously
-    overlaps, yielding a per-gene read count vector for differential expression analysis.
-  constraints: Reads may span multiple genes (ambiguous overlap), may be spliced (gapped CIGAR alignments),
-    and may arrive in position-sorted order requiring buffered mate-pairing. Coordinate conventions differ
-    across file formats (zero-based vs. one-based, closed vs. half-open). Annotation intervals may overlap
-    each other.
-  objective: Correctly and efficiently assign each read to zero, one, or multiple gene features, discarding
-    ambiguous assignments, and produce a count table suitable for downstream differential expression testing.
-  regime: Millions of reads per sample against tens of thousands of gene annotations on a mammalian-scale
-    genome (~3 Gb), processed on commodity hardware with limited RAM.
-  invariants: Each genomic step between consecutive annotation breakpoints carries a unique set of overlapping
-    features. A read's gene assignment is the union of feature sets across all steps it touches. Ambiguity
-    is determined by whether the union contains more than one gene or more than one genomic position.
+  objects: High-throughput sequencing reads (with quality scores, CIGAR strings, alignment
+    positions), genomic feature annotations (genes, exons as half-open intervals),
+    and per-position scalar or set-valued data over a linear chromosome coordinate
+    space.
+  unknown: The mapping from each sequenced read (or read pair) to the set of genomic
+    features it unambiguously overlaps, yielding a per-gene read count vector for
+    differential expression analysis.
+  constraints: Reads may span multiple genes (ambiguous overlap), may be spliced (gapped
+    CIGAR alignments), and may arrive in position-sorted order requiring buffered
+    mate-pairing. Coordinate conventions differ across file formats (zero-based vs.
+    one-based, closed vs. half-open). Annotation intervals may overlap each other.
+  objective: Correctly and efficiently assign each read to zero, one, or multiple
+    gene features, discarding ambiguous assignments, and produce a count table suitable
+    for downstream differential expression testing.
+  regime: Millions of reads per sample against tens of thousands of gene annotations
+    on a mammalian-scale genome (~3 Gb), processed on commodity hardware with limited
+    RAM.
+  invariants: Each genomic step between consecutive annotation breakpoints carries
+    a unique set of overlapping features. A read's gene assignment is the union of
+    feature sets across all steps it touches. Ambiguity is determined by whether the
+    union contains more than one gene or more than one genomic position.
 failed_attempts:
-- approach: Monolithic stand-alone bioinformatics tools (FastQC, Trimmomatic, etc.) that solve single
-    tasks in isolation
+- approach: Monolithic stand-alone bioinformatics tools (FastQC, Trimmomatic, etc.)
+    that solve single tasks in isolation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools solve specific tasks well but cannot be easily combined or extended for custom
-    pipelines, forcing researchers to write bespoke glue code for any intermediate or specialized analysis
-    step.
+  why_it_failed: These tools solve specific tasks well but cannot be easily combined
+    or extended for custom pipelines, forcing researchers to write bespoke glue code
+    for any intermediate or specialized analysis step.
   span: s:024
-- approach: Narrow single-format programming libraries (PySam, Picard) focused on one file type
+- approach: Narrow single-format programming libraries (PySam, Picard) focused on
+    one file type
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Libraries like PySam handle only SAM/BAM parsing and do not assist with GTF annotation
-    parsing, genomic interval queries, or cross-format data interchange, leaving the integration problem
-    unsolved.
+  why_it_failed: Libraries like PySam handle only SAM/BAM parsing and do not assist
+    with GTF annotation parsing, genomic interval queries, or cross-format data interchange,
+    leaving the integration problem unsolved.
   span: s:024
 - approach: R/Bioconductor GenomicRanges batch-overlap paradigm
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GenomicRanges uses a batch overlap paradigm between two interval lists rather than explicit
-    per-read looping, making it harder to handle special cases like split reads, gapped alignments, and
-    ambiguous mappings that require fine-grained per-read control flow.
+  why_it_failed: GenomicRanges uses a batch overlap paradigm between two interval
+    lists rather than explicit per-read looping, making it harder to handle special
+    cases like split reads, gapped alignments, and ambiguous mappings that require
+    fine-grained per-read control flow.
   span: s:027
-- approach: Writing custom parsers from scratch for each file format and coordinate convention
+- approach: Writing custom parsers from scratch for each file format and coordinate
+    convention
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each file format (FASTA, FASTQ, SAM/BAM, GFF/GTF, VCF, BED, Wiggle) has its own parser,
-    its own coordinate conventions, and its own data structures, creating a combinatorial explosion of
-    reimplementation work for every custom script.
+  why_it_failed: Each file format (FASTA, FASTQ, SAM/BAM, GFF/GTF, VCF, BED, Wiggle)
+    has its own parser, its own coordinate conventions, and its own data structures,
+    creating a combinatorial explosion of reimplementation work for every custom script.
   span: s:004
 operator_interface:
   requires:
-  - Position-dependent annotations representable as a set of half-open intervals on a linear coordinate
-    axis
-  - Query objects (e.g., read alignments) decomposable into start/end coordinates on the same axis
-  - A fixed, consistent coordinate convention (zero-based, half-open) enforced across all input parsers
+  - Position-dependent annotations representable as a set of half-open intervals on
+    a linear coordinate axis
+  - Query objects (e.g., read alignments) decomposable into start/end coordinates
+    on the same axis
+  - A fixed, consistent coordinate convention (zero-based, half-open) enforced across
+    all input parsers
   produces:
-  - Per-interval-set membership queries resolved in O(k) where k is the number of annotation breakpoints
-    touched by the query interval
-  - A unified typed record interface that hides source-format-specific parsing details from downstream
-    consumers
-  - Ambiguity-classified assignment labels (unambiguous vs. multi-feature) for each query object
+  - Per-interval-set membership queries resolved in O(k) where k is the number of
+    annotation breakpoints touched by the query interval
+  - A unified typed record interface that hides source-format-specific parsing details
+    from downstream consumers
+  - Ambiguity-classified assignment labels (unambiguous vs. multi-feature) for each
+    query object
   conflicts_with:
-  - Downstream logic requiring fractional or probabilistic assignment of ambiguous queries (the operator
-    hard-discards them)
-  - Coordinate systems that are not linear or cannot be decomposed into sorted breakpoints (e.g., circular
-    or multi-dimensional spaces without projection)
+  - Downstream logic requiring fractional or probabilistic assignment of ambiguous
+    queries (the operator hard-discards them)
+  - Coordinate systems that are not linear or cannot be decomposed into sorted breakpoints
+    (e.g., circular or multi-dimensional spaces without projection)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous set of format-specific parsers and coordinate conventions is reduced
-    to a single unified typed-record interface backed by an interval-tree container, collapsing N format-specific
-    parsing pipelines and M coordinate-convention mismatches into one consistent query API.
+  abstract_form: 'A heterogeneous set of format-specific parsers and coordinate conventions
+    is reduced to a single unified typed-record interface backed by an interval-tree
+    container, collapsing N format-specific parsing pipelines and M coordinate-convention
+    mismatches into one consistent query API.
 
     '
-  before_state: 'Multiple heterogeneous data sources, each with its own file format, parsing logic, and
-    coordinate convention (zero-based vs. one-based, closed vs. half-open), must be processed by separate
-    bespoke scripts with no shared record types or query primitives.
+  before_state: 'Multiple heterogeneous data sources, each with its own file format,
+    parsing logic, and coordinate convention (zero-based vs. one-based, closed vs.
+    half-open), must be processed by separate bespoke scripts with no shared record
+    types or query primitives.
 
     '
-  obstacle: 'Combinatorial explosion of format parsers × coordinate conventions × edge-case logic: every
-    custom pipeline must reimplement all three, and off-by-one or convention mismatches silently corrupt
-    downstream results.
+  obstacle: 'Combinatorial explosion of format parsers × coordinate conventions ×
+    edge-case logic: every custom pipeline must reimplement all three, and off-by-one
+    or convention mismatches silently corrupt downstream results.
 
     '
-  transformation: '(1) Each format-specific parser is wrapped to yield a common typed record object under
-    a single fixed coordinate convention. (2) Position-dependent annotations are loaded into an interval-tree
-    (or step-split set container) that partitions the coordinate axis at every annotation boundary. (3)
-    A query interval is resolved by decomposing it into the steps it touches and taking the union of their
-    associated sets, yielding both the answer and an ambiguity flag in a single lookup.
+  transformation: '(1) Each format-specific parser is wrapped to yield a common typed
+    record object under a single fixed coordinate convention. (2) Position-dependent
+    annotations are loaded into an interval-tree (or step-split set container) that
+    partitions the coordinate axis at every annotation boundary. (3) A query interval
+    is resolved by decomposing it into the steps it touches and taking the union of
+    their associated sets, yielding both the answer and an ambiguity flag in a single
+    lookup.
 
     '
-  invariant_exploited: 'Piecewise-constant structure: between any two consecutive annotation breakpoints,
-    the set of overlapping features is constant, so interval queries reduce to a sorted-breakpoint lookup
-    rather than a brute-force scan of all annotations.
+  invariant_exploited: 'Piecewise-constant structure: between any two consecutive
+    annotation breakpoints, the set of overlapping features is constant, so interval
+    queries reduce to a sorted-breakpoint lookup rather than a brute-force scan of
+    all annotations.
 
     '
-  cost_paid: 'Memory proportional to the number of annotation breakpoints (each step stores a set of feature
-    references); for very large annotation sets on large coordinate axes, dense storage or memory-mapped
-    fallback is needed. Parsing overhead is amortized by Cython/C++ backends.
+  cost_paid: 'Memory proportional to the number of annotation breakpoints (each step
+    stores a set of feature references); for very large annotation sets on large coordinate
+    axes, dense storage or memory-mapped fallback is needed. Parsing overhead is amortized
+    by Cython/C++ backends.
 
     '
   preconditions:
-  - All input annotations can be projected onto a single linear coordinate axis with a consistent half-open
-    interval convention
+  - All input annotations can be projected onto a single linear coordinate axis with
+    a consistent half-open interval convention
   - Query objects have well-defined start and end coordinates on the same axis
-  - The number of annotation breakpoints is manageable in memory (or dense/memmap storage is available)
+  - The number of annotation breakpoints is manageable in memory (or dense/memmap
+    storage is available)
   failure_modes:
-  - Queries requiring fractional or probabilistic assignment of ambiguous items cannot be served—the operator
-    hard-discards them
-  - Non-linear or multi-dimensional coordinate spaces cannot be directly indexed without a prior projection
-    to a single axis
-  - Extremely large annotation sets on very large axes may exceed memory if dense storage is not used
+  - Queries requiring fractional or probabilistic assignment of ambiguous items cannot
+    be served—the operator hard-discards them
+  - Non-linear or multi-dimensional coordinate spaces cannot be directly indexed without
+    a prior projection to a single axis
+  - Extremely large annotation sets on very large axes may exceed memory if dense
+    storage is not used
 sources:
 - id: PMC-4287950
   title: HTSeq—a Python framework to work with high-throughput sequencing data
@@ -183,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

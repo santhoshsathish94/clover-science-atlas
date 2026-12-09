@@ -12,141 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 42af3f06851e85833e5f967b20196dd6ecab337a38e864b3e4d38e8545172a12
-one_sentence_insight: Coarse-graining a quantum field into two spatial spheres and mapping continuous
-  variables onto pseudo-spins via GKMR lets you compute real-space Bell inequalities from Gaussian covariance
-  matrices alone.
-the_trick: The GKMR construction maps continuous field eigenstates into SU(2) pseudo-spin operators, which
-  are then Wigner-Weyl transformed so that all spin correlators reduce to Gaussian phase-space integrals
-  over the covariance matrix. This collapses the Bell expectation value B into a closed-form expression
-  depending only on six independent covariance-matrix entries built from the field's power spectra, bypassing
-  the need to diagonalize or explicitly construct entangled particle states.
-counterfactual: Without the GKMR mapping, quantum field observables remain continuous-valued and cannot
-  be fed into a Bell inequality, which requires dichotomic (two-outcome) measurements. One would be stuck
-  with Fourier-space Bell tests whose apparent violations reflect the non-locality of Fourier decomposition
-  rather than genuine spatial quantum correlations.
+one_sentence_insight: Coarse-graining a quantum field into two spatial spheres and
+  mapping continuous variables onto pseudo-spins via GKMR lets you compute real-space
+  Bell inequalities from Gaussian covariance matrices alone.
+the_trick: The GKMR construction maps continuous field eigenstates into SU(2) pseudo-spin
+  operators, which are then Wigner-Weyl transformed so that all spin correlators reduce
+  to Gaussian phase-space integrals over the covariance matrix. This collapses the
+  Bell expectation value B into a closed-form expression depending only on six independent
+  covariance-matrix entries built from the field's power spectra, bypassing the need
+  to diagonalize or explicitly construct entangled particle states.
+counterfactual: Without the GKMR mapping, quantum field observables remain continuous-valued
+  and cannot be fed into a Bell inequality, which requires dichotomic (two-outcome)
+  measurements. One would be stuck with Fourier-space Bell tests whose apparent violations
+  reflect the non-locality of Fourier decomposition rather than genuine spatial quantum
+  correlations.
 enabling_conditions:
-- The quantum state must be Gaussian (valid at linear order in cosmological perturbation theory), so the
-  Wigner function is fully specified by a covariance matrix.
-- A compact window function with finite smoothing parameter delta must be used to coarse-grain the field,
-  avoiding divergences from a sharp cutoff.
-- The two coarse-graining spheres must be spatially disjoint (non-overlapping) to define a genuine bipartition
-  of the field degrees of freedom.
+- The quantum state must be Gaussian (valid at linear order in cosmological perturbation
+  theory), so the Wigner function is fully specified by a covariance matrix.
+- A compact window function with finite smoothing parameter delta must be used to
+  coarse-grain the field, avoiding divergences from a sharp cutoff.
+- The two coarse-graining spheres must be spatially disjoint (non-overlapping) to
+  define a genuine bipartition of the field degrees of freedom.
 problem_structure:
-  objects: A scalar quantum field phi on a de Sitter (or Minkowski) background, coarse-grained into two
-    spatially separated spheres of radius R. The field's two-point functions (power spectra P_phiphi,
-    P_pipipi, P_phipi) enter through a 4x4 covariance matrix gamma_ab. GKMR pseudo-spin operators S_x,
-    S_y, S_z are built from field eigenstates at each sphere.
-  unknown: The Bell expectation value B as a function of sphere separation, coarse-graining scale R, and
-    cosmological parameters (Hubble rate H, window smoothing delta). Specifically, whether B exceeds the
-    classical bound of 2, signaling genuine quantum nonlocality in real space.
-  constraints: Bell operators require dichotomic observables satisfying SU(2) algebra (S_i^2 = 1). The
-    Wigner function of a Gaussian state is positive, so Bell violation demands improper operators whose
-    Wigner-Weyl transforms exceed their spectral range. Tracing over field modes outside the two spheres
-    produces a mixed state, diluting correlations.
-  objective: Determine whether real-space Bell inequality violation (B > 2) is achievable for quantum
-    fields in de Sitter space, and identify the parameter regimes (HR, separation, smoothing) where it
-    occurs or fails.
-  regime: Linear-order cosmological perturbation theory on a de Sitter background with Hubble rate H.
-    The coarse-graining scale R relative to the Hubble radius (HR < 1 vs HR > 1) defines qualitatively
-    distinct regimes. Minkowski vacuum serves as the zero-curvature baseline.
-  invariants: The covariance matrix gamma_ab is fully determined by the field power spectra and window
-    function, making it the sole carrier of all correlation information. The SU(2) algebra of GKMR operators
-    is preserved regardless of the state. In Minkowski vacuum, B never exceeds 2 regardless of separation
-    or coarse-graining parameters.
+  objects: A scalar quantum field phi on a de Sitter (or Minkowski) background, coarse-grained
+    into two spatially separated spheres of radius R. The field's two-point functions
+    (power spectra P_phiphi, P_pipipi, P_phipi) enter through a 4x4 covariance matrix
+    gamma_ab. GKMR pseudo-spin operators S_x, S_y, S_z are built from field eigenstates
+    at each sphere.
+  unknown: The Bell expectation value B as a function of sphere separation, coarse-graining
+    scale R, and cosmological parameters (Hubble rate H, window smoothing delta).
+    Specifically, whether B exceeds the classical bound of 2, signaling genuine quantum
+    nonlocality in real space.
+  constraints: Bell operators require dichotomic observables satisfying SU(2) algebra
+    (S_i^2 = 1). The Wigner function of a Gaussian state is positive, so Bell violation
+    demands improper operators whose Wigner-Weyl transforms exceed their spectral
+    range. Tracing over field modes outside the two spheres produces a mixed state,
+    diluting correlations.
+  objective: Determine whether real-space Bell inequality violation (B > 2) is achievable
+    for quantum fields in de Sitter space, and identify the parameter regimes (HR,
+    separation, smoothing) where it occurs or fails.
+  regime: Linear-order cosmological perturbation theory on a de Sitter background
+    with Hubble rate H. The coarse-graining scale R relative to the Hubble radius
+    (HR < 1 vs HR > 1) defines qualitatively distinct regimes. Minkowski vacuum serves
+    as the zero-curvature baseline.
+  invariants: The covariance matrix gamma_ab is fully determined by the field power
+    spectra and window function, making it the sole carrier of all correlation information.
+    The SU(2) algebra of GKMR operators is preserved regardless of the state. In Minkowski
+    vacuum, B never exceeds 2 regardless of separation or coarse-graining parameters.
 failed_attempts:
 - approach: Fourier-space Bell inequality tests for quantum fields
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fourier-space Bell violations could not distinguish genuine quantum correlations from
-    artifacts of the non-local Fourier decomposition itself, since locality is a real-space concept and
-    Fourier modes are delocalized over all space.
+  why_it_failed: Fourier-space Bell violations could not distinguish genuine quantum
+    correlations from artifacts of the non-local Fourier decomposition itself, since
+    locality is a real-space concept and Fourier modes are delocalized over all space.
   span: s:007
-- approach: Direct construction of spin operators from continuous field Fourier modes without coarse-graining
+- approach: Direct construction of spin operators from continuous field Fourier modes
+    without coarse-graining
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bell operators require spin-1/2 observables satisfying SU(2) algebra, but scalar-field
-    Fourier modes are continuous variables with infinite-dimensional spectra, making it impossible to
-    directly form dichotomic Bell operators without an intermediate mapping such as GKMR.
+  why_it_failed: Bell operators require spin-1/2 observables satisfying SU(2) algebra,
+    but scalar-field Fourier modes are continuous variables with infinite-dimensional
+    spectra, making it impossible to directly form dichotomic Bell operators without
+    an intermediate mapping such as GKMR.
   span: s:006
 - approach: Using quantum discord as a proxy for Bell violation in real space
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Quantum discord remains non-vanishing in the Minkowski vacuum where no entangled particles
-    exist, yet Bell violation is absent (B < 2), demonstrating that discord and Bell violation are confounded
-    indicators that do not reliably track each other across different spacetimes.
+  why_it_failed: Quantum discord remains non-vanishing in the Minkowski vacuum where
+    no entangled particles exist, yet Bell violation is absent (B < 2), demonstrating
+    that discord and Bell violation are confounded indicators that do not reliably
+    track each other across different spacetimes.
   span: s:030
 operator_interface:
   requires:
-  - A Gaussian (or near-Gaussian) state fully characterized by a finite covariance matrix in a continuous
-    phase space
-  - A spatially compact window function enabling coarse-graining into two disjoint subsystems
-  - An SU(2)-algebra-compatible mapping from continuous field eigenstates to dichotomic pseudo-spin operators
+  - A Gaussian (or near-Gaussian) state fully characterized by a finite covariance
+    matrix in a continuous phase space
+  - A spatially compact window function enabling coarse-graining into two disjoint
+    subsystems
+  - An SU(2)-algebra-compatible mapping from continuous field eigenstates to dichotomic
+    pseudo-spin operators
   produces:
-  - A Bell expectation value B computable entirely from covariance-matrix entries, enabling violation
-    tests without full Hilbert-space reconstruction
-  - Spin correlators expressed as closed-form transcendental functions (arctan, arctanh) of covariance
-    ratios
+  - A Bell expectation value B computable entirely from covariance-matrix entries,
+    enabling violation tests without full Hilbert-space reconstruction
+  - Spin correlators expressed as closed-form transcendental functions (arctan, arctanh)
+    of covariance ratios
   conflicts_with:
-  - Non-Gaussian states where the Wigner function is not fully specified by second moments
-  - Regimes where the coarse-graining window function is too sharp, causing divergences in intermediate
-    correlator integrals
-  - Settings where the traced-out environment introduces strong decoherence that drives B below the classical
-    bound regardless of intrinsic entanglement
+  - Non-Gaussian states where the Wigner function is not fully specified by second
+    moments
+  - Regimes where the coarse-graining window function is too sharp, causing divergences
+    in intermediate correlator integrals
+  - Settings where the traced-out environment introduces strong decoherence that drives
+    B below the classical bound regardless of intrinsic entanglement
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Coarse-grain a continuous-variable system into two spatially separated subsystems via
-    a compact window function, map the resulting continuous degrees of freedom onto dichotomic pseudo-spin
-    operators satisfying SU(2) algebra, and reduce all two-point correlators to closed-form expressions
-    in the subsystem covariance matrix.
+  abstract_form: 'Coarse-grain a continuous-variable system into two spatially separated
+    subsystems via a compact window function, map the resulting continuous degrees
+    of freedom onto dichotomic pseudo-spin operators satisfying SU(2) algebra, and
+    reduce all two-point correlators to closed-form expressions in the subsystem covariance
+    matrix.
 
     '
-  before_state: 'A continuous-variable system (infinite-dimensional phase space) filling a connected domain,
-    with no natural bipartition into space-like separated subsystems, and a Gaussian state specified by
-    a covariance matrix over the full phase space.
+  before_state: 'A continuous-variable system (infinite-dimensional phase space) filling
+    a connected domain, with no natural bipartition into space-like separated subsystems,
+    and a Gaussian state specified by a covariance matrix over the full phase space.
 
     '
-  obstacle: 'Bell-type inequalities require dichotomic (two-outcome) observables, but the system has continuous
-    amplitudes; moreover, restricting attention to two spatial regions implicitly traces over the complement,
-    producing a mixed state whose quantum correlations are diluted by effective decoherence, making it
-    unclear whether any violation survives.
+  obstacle: 'Bell-type inequalities require dichotomic (two-outcome) observables,
+    but the system has continuous amplitudes; moreover, restricting attention to two
+    spatial regions implicitly traces over the complement, producing a mixed state
+    whose quantum correlations are diluted by effective decoherence, making it unclear
+    whether any violation survives.
 
     '
-  transformation: '(1) Spatially average the continuous field over two disjoint compact regions using
-    a smooth window function, yielding coarse-grained canonical pairs per region. (2) Construct pseudo-spin
-    operators from the sign and delta functions of the coarse-grained field variable, satisfying SU(2)
-    commutation relations and eigenvalue constraint S_i^2 = 1. (3) Compute Wigner-Weyl transforms of the
-    pseudo-spin operators and integrate against the Gaussian Wigner function, reducing all spin correlators
-    to arctan/arctanh expressions in covariance-matrix entries. (4) Assemble the Bell parameter B from
-    optimized correlator combinations.
+  transformation: '(1) Spatially average the continuous field over two disjoint compact
+    regions using a smooth window function, yielding coarse-grained canonical pairs
+    per region. (2) Construct pseudo-spin operators from the sign and delta functions
+    of the coarse-grained field variable, satisfying SU(2) commutation relations and
+    eigenvalue constraint S_i^2 = 1. (3) Compute Wigner-Weyl transforms of the pseudo-spin
+    operators and integrate against the Gaussian Wigner function, reducing all spin
+    correlators to arctan/arctanh expressions in covariance-matrix entries. (4) Assemble
+    the Bell parameter B from optimized correlator combinations.
 
     '
-  invariant_exploited: 'The SU(2) algebra of the pseudo-spin operators ensures S_i^2 = 1 (bounded spectrum),
-    and the Gaussianity of the state guarantees that the Wigner function is a positive Gaussian in phase
-    space, so all operator expectation values factorize into products of covariance-matrix entries—eliminating
-    the need for full Hilbert-space computation.
+  invariant_exploited: 'The SU(2) algebra of the pseudo-spin operators ensures S_i^2
+    = 1 (bounded spectrum), and the Gaussianity of the state guarantees that the Wigner
+    function is a positive Gaussian in phase space, so all operator expectation values
+    factorize into products of covariance-matrix entries—eliminating the need for
+    full Hilbert-space computation.
 
     '
-  cost_paid: 'Information loss from spatial coarse-graining (degrees of freedom outside the window are
-    traced out, producing mixed-state dilution); regularization cost from the window-function smoothing
-    parameter (sharp cutoffs cause divergences); restriction to Gaussian states (non-Gaussian corrections
-    are inaccessible); and the computational overhead of evaluating transcendental correlator formulas
-    rather than simple matrix products.
+  cost_paid: 'Information loss from spatial coarse-graining (degrees of freedom outside
+    the window are traced out, producing mixed-state dilution); regularization cost
+    from the window-function smoothing parameter (sharp cutoffs cause divergences);
+    restriction to Gaussian states (non-Gaussian corrections are inaccessible); and
+    the computational overhead of evaluating transcendental correlator formulas rather
+    than simple matrix products.
 
     '
   preconditions:
-  - The quantum state must be Gaussian (fully specified by second moments / covariance matrix)
-  - A compact, smooth window function must be available to define spatially localized subsystems
-  - The two subsystems must be spatially disjoint (non-overlapping support of the window functions)
-  - The continuous-to-dichotomic mapping must preserve SU(2) commutation relations (valid for scalar fields
-    with Z_2 symmetry phi -> -phi)
+  - The quantum state must be Gaussian (fully specified by second moments / covariance
+    matrix)
+  - A compact, smooth window function must be available to define spatially localized
+    subsystems
+  - The two subsystems must be spatially disjoint (non-overlapping support of the
+    window functions)
+  - The continuous-to-dichotomic mapping must preserve SU(2) commutation relations
+    (valid for scalar fields with Z_2 symmetry phi -> -phi)
   failure_modes:
-  - Non-Gaussian states (e.g., beyond linear perturbation theory) where the Wigner function is not determined
-    by covariance alone
-  - Sharp window functions (zero smoothing width) causing divergences in intermediate integrals
-  - Extreme decoherence from tracing out large environments, driving B below the classical bound of 2
-    regardless of intrinsic entanglement
-  - Absence of Z_2 symmetry in the field, preventing the GKMR even/odd state construction from yielding
-    valid SU(2) pseudo-spins
+  - Non-Gaussian states (e.g., beyond linear perturbation theory) where the Wigner
+    function is not determined by covariance alone
+  - Sharp window functions (zero smoothing width) causing divergences in intermediate
+    integrals
+  - Extreme decoherence from tracing out large environments, driving B below the classical
+    bound of 2 regardless of intrinsic entanglement
+  - Absence of Z_2 symmetry in the field, preventing the GKMR even/odd state construction
+    from yielding valid SU(2) pseudo-spins
 sources:
 - id: ARXIV-2203.03505
   title: Real-space Bell inequalities in de Sitter
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

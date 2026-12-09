@@ -12,128 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: dbc621ad24deefe5bb79a3164a693e40965ba21c562a8ff4ee87839b034758cc
-one_sentence_insight: Google search volumes for finance-related terms spike before stock market drops,
-  and a contrarian trading rule based on those spikes nearly doubled returns versus buy-and-hold.
-the_trick: Compute the relative change Δn(t, Δt) in weekly search volume for a finance term against its
-  trailing Δt-week average, then trade the DJIA contrarian to that signal — buy when searches fall below
-  baseline, sell when they rise above it. The signal captures collective investor anxiety before it manifests
-  in price moves, and stabilizing the noisy Google Trends extraction by averaging over three independent
+one_sentence_insight: Google search volumes for finance-related terms spike before
+  stock market drops, and a contrarian trading rule based on those spikes nearly doubled
+  returns versus buy-and-hold.
+the_trick: Compute the relative change Δn(t, Δt) in weekly search volume for a finance
+  term against its trailing Δt-week average, then trade the DJIA contrarian to that
+  signal — buy when searches fall below baseline, sell when they rise above it. The
+  signal captures collective investor anxiety before it manifests in price moves,
+  and stabilizing the noisy Google Trends extraction by averaging over three independent
   data requests makes the signal robust enough to generate real profit.
-counterfactual: Without the contrarian search-volume signal, passive buy-and-hold yields only 16% profit
-  and even a price-momentum strategy yields just 33% over the same period. Raw Google Trends data without
-  multi-request averaging is too noisy to produce a reliable trading signal, so the predictive edge vanishes
-  entirely.
+counterfactual: Without the contrarian search-volume signal, passive buy-and-hold
+  yields only 16% profit and even a price-momentum strategy yields just 33% over the
+  same period. Raw Google Trends data without multi-request averaging is too noisy
+  to produce a reliable trading signal, so the predictive edge vanishes entirely.
 enabling_conditions:
-- Google Trends provides weekly search-volume time series for arbitrary terms at national and global granularity.
-- A finance-biased term set (98 terms via Google Sets) ensures semantic relevance to market behavior.
-- Multi-request averaging (three independent pulls) stabilizes Google's inherently variable extraction
-  procedure.
-- Weekly DJIA closing prices provide a clean execution benchmark for backtesting contrarian signals.
-- The 2004–2011 sample period includes both crisis and recovery regimes, stress-testing the contrarian
-  logic.
+- Google Trends provides weekly search-volume time series for arbitrary terms at national
+  and global granularity.
+- A finance-biased term set (98 terms via Google Sets) ensures semantic relevance
+  to market behavior.
+- Multi-request averaging (three independent pulls) stabilizes Google's inherently
+  variable extraction procedure.
+- Weekly DJIA closing prices provide a clean execution benchmark for backtesting contrarian
+  signals.
+- The 2004–2011 sample period includes both crisis and recovery regimes, stress-testing
+  the contrarian logic.
 problem_structure:
-  objects: Weekly search-volume time series n(t) for finance-related terms, trailing-window averages N(t−1,
-    Δt), relative change signals Δn(t, Δt), and DJIA weekly closing prices p(t).
-  unknown: Whether Δn(t, Δt) carries predictive information about future DJIA price movements, and whether
-    a contrarian trading rule built on Δn generates statistically significant cumulative returns above
-    random and price-momentum benchmarks.
-  constraints: Google Trends extraction is noisy and varies across access dates, requiring multi-request
-    averaging. Search terms must be finance-relevant to avoid dilution. The signal is computed at weekly
-    frequency only. Geographic scope matters — U.S. searches predict U.S. market moves better than global
-    searches.
-  objective: Maximize cumulative DJIA return via a contrarian weekly trading rule driven by search-volume
-    deviation from trailing average, validated against random and price-momentum null strategies.
-  regime: Weekly-frequency U.S. equity market data from January 2004 to February 2011, covering the global
-    financial crisis and its aftermath — a regime with high volatility and strong investor sentiment swings.
-  invariants: The contrarian direction (sell on rising searches, buy on falling searches) is assumed stable
-    across the sample period. The trailing-average baseline N(t−1, Δt) resets each week. Both long-only
-    and short-only components must independently beat random to confirm the signal is not an artifact
-    of one direction.
+  objects: Weekly search-volume time series n(t) for finance-related terms, trailing-window
+    averages N(t−1, Δt), relative change signals Δn(t, Δt), and DJIA weekly closing
+    prices p(t).
+  unknown: Whether Δn(t, Δt) carries predictive information about future DJIA price
+    movements, and whether a contrarian trading rule built on Δn generates statistically
+    significant cumulative returns above random and price-momentum benchmarks.
+  constraints: Google Trends extraction is noisy and varies across access dates, requiring
+    multi-request averaging. Search terms must be finance-relevant to avoid dilution.
+    The signal is computed at weekly frequency only. Geographic scope matters — U.S.
+    searches predict U.S. market moves better than global searches.
+  objective: Maximize cumulative DJIA return via a contrarian weekly trading rule
+    driven by search-volume deviation from trailing average, validated against random
+    and price-momentum null strategies.
+  regime: Weekly-frequency U.S. equity market data from January 2004 to February 2011,
+    covering the global financial crisis and its aftermath — a regime with high volatility
+    and strong investor sentiment swings.
+  invariants: The contrarian direction (sell on rising searches, buy on falling searches)
+    is assumed stable across the sample period. The trailing-average baseline N(t−1,
+    Δt) resets each week. Both long-only and short-only components must independently
+    beat random to confirm the signal is not an artifact of one direction.
 failed_attempts:
-- approach: Using Google Trends to track current economic indicators (automobile sales, unemployment claims,
-    consumer confidence) without testing predictive power for future market moves.
+- approach: Using Google Trends to track current economic indicators (automobile sales,
+    unemployment claims, consumer confidence) without testing predictive power for
+    future market moves.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work demonstrated that search volumes could track contemporaneous values of economic
-    indicators but never tested whether those volumes could anticipate future stock price changes, leaving
-    the predictive question entirely unaddressed.
+  why_it_failed: Prior work demonstrated that search volumes could track contemporaneous
+    values of economic indicators but never tested whether those volumes could anticipate
+    future stock price changes, leaving the predictive question entirely unaddressed.
   span: s:004
-- approach: Directly using raw Google Trends data as a trading signal without addressing extraction noise.
+- approach: Directly using raw Google Trends data as a trading signal without addressing
+    extraction noise.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Google Trends search volume changed slightly over time due to Google's extraction procedure,
-    making raw data too noisy to define a clean trading rule without first averaging over multiple independent
-    data requests to stabilize the signal.
+  why_it_failed: Google Trends search volume changed slightly over time due to Google's
+    extraction procedure, making raw data too noisy to define a clean trading rule
+    without first averaging over multiple independent data requests to stabilize the
+    signal.
   span: s:007
 operator_interface:
   requires:
-  - A noisy, non-stationary time series observable whose deviations from a trailing baseline carry predictive
-    information about a future target variable
-  - A binary or directional target whose sign can be predicted by the sign of the baseline deviation
+  - A noisy, non-stationary time series observable whose deviations from a trailing
+    baseline carry predictive information about a future target variable
+  - A binary or directional target whose sign can be predicted by the sign of the
+    baseline deviation
   - A sufficiently long trailing window to compute a stable baseline average
   produces:
-  - A binary contrarian trading or decision signal derived from the sign of the baseline-relative deviation
-    of the observable
+  - A binary contrarian trading or decision signal derived from the sign of the baseline-relative
+    deviation of the observable
   - A quantifiable return stream benchmarkable against random and naive strategies
   conflicts_with:
-  - When the observable's relationship to the target is contemporaneous rather than anticipatory, the
-    contrarian inversion destroys signal
-  - When the trailing window is shorter than the dominant noise period, the baseline average is itself
-    unstable and the signal degenerates
+  - When the observable's relationship to the target is contemporaneous rather than
+    anticipatory, the contrarian inversion destroys signal
+  - When the trailing window is shorter than the dominant noise period, the baseline
+    average is itself unstable and the signal degenerates
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: baseline_deviation_contrarian_signal
-  abstract_form: 'Compute the signed deviation of a noisy observable from its trailing-window average,
-    then invert the sign of that deviation to produce a predictive binary action signal for a target variable.
+  abstract_form: 'Compute the signed deviation of a noisy observable from its trailing-window
+    average, then invert the sign of that deviation to produce a predictive binary
+    action signal for a target variable.
 
     '
-  before_state: 'A noisy, non-stationary time series observable with no established mapping to future
-    target-variable movements; raw observations fluctuate due to both genuine signal and measurement-access
-    variability.
+  before_state: 'A noisy, non-stationary time series observable with no established
+    mapping to future target-variable movements; raw observations fluctuate due to
+    both genuine signal and measurement-access variability.
 
     '
-  obstacle: 'The observable is contaminated by access-dependent noise (repeated measurements of the same
-    quantity yield slightly different values), and no direct functional relationship between the observable
-    and the target variable has been established — only a correlational, sign-inverted relationship is
-    hypothesized.
+  obstacle: 'The observable is contaminated by access-dependent noise (repeated measurements
+    of the same quantity yield slightly different values), and no direct functional
+    relationship between the observable and the target variable has been established
+    — only a correlational, sign-inverted relationship is hypothesized.
 
     '
-  transformation: '(1) Average the observable over multiple independent access events to suppress access-dependent
-    noise. (2) For each time step t, compute Δn(t, Δt) = n(t) − mean(n[t−Δt : t]), the deviation of the
-    current value from the trailing Δt-step baseline. (3) Apply sign inversion: action = −sign(Δn), producing
-    a binary contrarian signal (buy when deviation is negative, sell when positive).
+  transformation: '(1) Average the observable over multiple independent access events
+    to suppress access-dependent noise. (2) For each time step t, compute Δn(t, Δt)
+    = n(t) − mean(n[t−Δt : t]), the deviation of the current value from the trailing
+    Δt-step baseline. (3) Apply sign inversion: action = −sign(Δn), producing a binary
+    contrarian signal (buy when deviation is negative, sell when positive).
 
     '
-  invariant_exploited: 'The sign of the baseline-relative deviation is a robust, scale-free indicator:
-    it is invariant to the absolute level of the observable and depends only on whether the current value
-    is above or below its recent average, making it insensitive to slow drifts in the observable''s mean
-    level.
+  invariant_exploited: 'The sign of the baseline-relative deviation is a robust, scale-free
+    indicator: it is invariant to the absolute level of the observable and depends
+    only on whether the current value is above or below its recent average, making
+    it insensitive to slow drifts in the observable''s mean level.
 
     '
-  cost_paid: 'A Δt-week lag is introduced (the signal at time t uses only data up to t−1), sacrificing
-    one period of responsiveness; the trailing-window average smooths out short-term fluctuations that
-    might carry genuine signal; and the finance-biased term selection introduces a selection bias that
-    limits generalizability to arbitrary observables.
+  cost_paid: 'A Δt-week lag is introduced (the signal at time t uses only data up
+    to t−1), sacrificing one period of responsiveness; the trailing-window average
+    smooths out short-term fluctuations that might carry genuine signal; and the finance-biased
+    term selection introduces a selection bias that limits generalizability to arbitrary
+    observables.
 
     '
   preconditions:
-  - The observable must be a time series with sufficient temporal resolution (e.g., weekly) to compute
-    meaningful deviations
-  - The observable must exhibit anticipatory (leading) rather than purely contemporaneous correlation
-    with the target variable
-  - Multiple independent measurements of the observable must be obtainable to average out access-dependent
-    noise
-  - The trailing window Δt must be long enough to stabilize the baseline but short enough to capture regime
-    changes
+  - The observable must be a time series with sufficient temporal resolution (e.g.,
+    weekly) to compute meaningful deviations
+  - The observable must exhibit anticipatory (leading) rather than purely contemporaneous
+    correlation with the target variable
+  - Multiple independent measurements of the observable must be obtainable to average
+    out access-dependent noise
+  - The trailing window Δt must be long enough to stabilize the baseline but short
+    enough to capture regime changes
   failure_modes:
-  - If the observable's relationship to the target is contemporaneous rather than anticipatory, the contrarian
-    inversion produces systematically wrong signals
-  - If the observable undergoes a structural level shift (e.g., a change in the platform's extraction
-    algorithm), the trailing baseline becomes stale and the deviation signal is corrupted
-  - If the observable is selected with a strong domain bias, the apparent predictive power may reflect
-    selection bias rather than a generalizable operator
-  - The strategy is bounded to the historical period studied; regime changes in the target variable's
-    dynamics can invalidate the sign-inversion assumption
+  - If the observable's relationship to the target is contemporaneous rather than
+    anticipatory, the contrarian inversion produces systematically wrong signals
+  - If the observable undergoes a structural level shift (e.g., a change in the platform's
+    extraction algorithm), the trailing baseline becomes stale and the deviation signal
+    is corrupted
+  - If the observable is selected with a strong domain bias, the apparent predictive
+    power may reflect selection bias rather than a generalizable operator
+  - The strategy is bounded to the historical period studied; regime changes in the
+    target variable's dynamics can invalidate the sign-inversion assumption
 sources:
 - id: PMC-3635219
   title: Quantifying Trading Behavior in Financial Markets Using Google Trends
@@ -178,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

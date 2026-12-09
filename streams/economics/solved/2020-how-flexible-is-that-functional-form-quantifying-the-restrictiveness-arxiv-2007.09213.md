@@ -12,128 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4a0884825ad08d28dacf8b25c6183e49083bb1fc69325aeb69d5ae8708e2b657
-one_sentence_insight: A model's good fit to real data is weak evidence unless we also know how much synthetic
-  data the model would have been able to fit.
-the_trick: Measure restrictiveness by sampling eligible synthetic prediction rules uniformly, computing
-  the model's average approximation error to those rules, and normalizing by a baseline model's average
-  error. This yields a ratio in [0,1] that is invariant to affine rescalings of the discrepancy metric
-  and completable with a real-data completeness score for Pareto comparison.
-counterfactual: Without this comparison, a flexible model with few parameters can look informative even
-  when it would fit many conceivable data sets well, making parameter count a misleading proxy for restrictiveness.
-  Exact-fit membership tests also fail because they cannot distinguish substantively different models
-  that explain the same fraction of eligible data.
+one_sentence_insight: A model's good fit to real data is weak evidence unless we also
+  know how much synthetic data the model would have been able to fit.
+the_trick: Measure restrictiveness by sampling eligible synthetic prediction rules
+  uniformly, computing the model's average approximation error to those rules, and
+  normalizing by a baseline model's average error. This yields a ratio in [0,1] that
+  is invariant to affine rescalings of the discrepancy metric and completable with
+  a real-data completeness score for Pareto comparison.
+counterfactual: Without this comparison, a flexible model with few parameters can
+  look informative even when it would fit many conceivable data sets well, making
+  parameter count a misleading proxy for restrictiveness. Exact-fit membership tests
+  also fail because they cannot distinguish substantively different models that explain
+  the same fraction of eligible data.
 enabling_conditions:
-- A well-defined eligible set of prediction rules satisfying known background constraints (e.g., payoff-range
-  bounds, first-order stochastic dominance)
-- A discrepancy function that is zero only for identical prediction rules, uniformly bounded, and continuous
-  almost everywhere
-- A baseline prediction rule lying within the model so that restrictiveness is bounded in [0,1]
-- Compact outcome space and covariate domain enabling uniform sampling of eligible rules
+- A well-defined eligible set of prediction rules satisfying known background constraints
+  (e.g., payoff-range bounds, first-order stochastic dominance)
+- A discrepancy function that is zero only for identical prediction rules, uniformly
+  bounded, and continuous almost everywhere
+- A baseline prediction rule lying within the model so that restrictiveness is bounded
+  in [0,1]
+- Compact outcome space and covariate domain enabling uniform sampling of eligible
+  rules
 problem_structure:
-  objects: Parametric economic models defined as sets of prediction rules mapping covariate vectors to
-    outcomes in a compact outcome space; eligible sets of prediction rules satisfying background constraints;
-    discrepancy functions measuring distance between prediction rules.
-  unknown: A scalar restrictiveness measure quantifying how much of the eligible data space a model rules
-    out, and a complementary completeness measure quantifying how much real-data loss the model closes
-    relative to baseline and best possible prediction rules.
-  constraints: Background constraints (e.g., payoff-range bounds, first-order stochastic dominance) define
-    the eligible set; discrepancy must be zero only for identical rules, uniformly bounded, and continuous
-    a.e.; baseline must lie in the model for [0,1] normalization; measure must be invariant to affine
-    rescalings of discrepancy units.
-  objective: Define a restrictiveness-completeness pair enabling Pareto comparison of models, preferring
-    those undominated in both dimensions, without requiring closed-form representation theorems.
-  regime: Finite-sample, non-asymptotic regime over a compact eligible set of prediction rules; no large-sample
-    or parametric-rate assumptions invoked.
-  invariants: Restrictiveness is invariant to affine rescalings of the discrepancy metric; comparative
-    restrictiveness between two models is invariant to baseline choice on the same domain; the axioms
-    pin down the uniform distribution (and broader weighted versions) as the justified sampling distribution.
+  objects: Parametric economic models defined as sets of prediction rules mapping
+    covariate vectors to outcomes in a compact outcome space; eligible sets of prediction
+    rules satisfying background constraints; discrepancy functions measuring distance
+    between prediction rules.
+  unknown: A scalar restrictiveness measure quantifying how much of the eligible data
+    space a model rules out, and a complementary completeness measure quantifying
+    how much real-data loss the model closes relative to baseline and best possible
+    prediction rules.
+  constraints: Background constraints (e.g., payoff-range bounds, first-order stochastic
+    dominance) define the eligible set; discrepancy must be zero only for identical
+    rules, uniformly bounded, and continuous a.e.; baseline must lie in the model
+    for [0,1] normalization; measure must be invariant to affine rescalings of discrepancy
+    units.
+  objective: Define a restrictiveness-completeness pair enabling Pareto comparison
+    of models, preferring those undominated in both dimensions, without requiring
+    closed-form representation theorems.
+  regime: Finite-sample, non-asymptotic regime over a compact eligible set of prediction
+    rules; no large-sample or parametric-rate assumptions invoked.
+  invariants: Restrictiveness is invariant to affine rescalings of the discrepancy
+    metric; comparative restrictiveness between two models is invariant to baseline
+    choice on the same domain; the axioms pin down the uniform distribution (and broader
+    weighted versions) as the justified sampling distribution.
 failed_attempts:
-- approach: Exact-fit restrictiveness counting the fraction of eligible data a model can fit exactly
+- approach: Exact-fit restrictiveness counting the fraction of eligible data a model
+    can fit exactly
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Exact-fit methods hide important differences between models that fit the same fraction
-    of eligible data; a model imposing a substantive ordering restriction and one fitting scattered grid
-    points can both explain 50% of eligible data yet are not equally restrictive.
+  why_it_failed: Exact-fit methods hide important differences between models that
+    fit the same fraction of eligible data; a model imposing a substantive ordering
+    restriction and one fitting scattered grid points can both explain 50% of eligible
+    data yet are not equally restrictive.
   span: s:017
 - approach: Counting free parameters as a proxy for model restrictiveness
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A three-parameter model such as CPT can still be very flexible on binary lotteries, so
-    parameter count does not capture how much of the eligible data space a model actually rules out.
+  why_it_failed: A three-parameter model such as CPT can still be very flexible on
+    binary lotteries, so parameter count does not capture how much of the eligible
+    data space a model actually rules out.
   span: s:013
-- approach: Requiring analytical representation theorems to characterize what a model can fit
+- approach: Requiring analytical representation theorems to characterize what a model
+    can fit
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Exact-fit methods require analytical guidance about what a model can fit, which is unavailable
-    for many applied functional forms that lack closed-form representation theorems.
+  why_it_failed: Exact-fit methods require analytical guidance about what a model
+    can fit, which is unavailable for many applied functional forms that lack closed-form
+    representation theorems.
   span: s:007
 operator_interface:
   requires:
-  - A compact outcome space and a well-defined eligible set of prediction rules satisfying background
-    constraints
-  - A discrepancy function that is zero iff two prediction rules are identical, uniformly bounded, and
-    continuous a.e.
+  - A compact outcome space and a well-defined eligible set of prediction rules satisfying
+    background constraints
+  - A discrepancy function that is zero iff two prediction rules are identical, uniformly
+    bounded, and continuous a.e.
   - A baseline prediction rule whose average discrepancy to eligible rules is nonzero
   produces:
-  - A scalar restrictiveness in [0,1] (when baseline is in model) measuring how much of the eligible space
-    the model rules out
-  - A scalar completeness measuring how much real-data loss the model closes relative to baseline and
-    optimum
+  - A scalar restrictiveness in [0,1] (when baseline is in model) measuring how much
+    of the eligible space the model rules out
+  - A scalar completeness measuring how much real-data loss the model closes relative
+    to baseline and optimum
   - A Pareto-comparable (restrictiveness, completeness) pair for ranking models
   conflicts_with:
-  - When no natural eligible set or background constraints can be specified, the restrictiveness measure
-    is undefined
-  - When the baseline lies outside the model, restrictiveness can exceed 1, breaking the [0,1] interpretation
-  - When the discrepancy function is unbounded or discontinuous, the expected ratios may not converge
+  - When no natural eligible set or background constraints can be specified, the restrictiveness
+    measure is undefined
+  - When the baseline lies outside the model, restrictiveness can exceed 1, breaking
+    the [0,1] interpretation
+  - When the discrepancy function is unbounded or discontinuous, the expected ratios
+    may not converge
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: normalized_approximation_error_ratio
-  abstract_form: 'Quantify how much of a feasible hypothesis space a given model rules out by computing
-    the ratio of the model''s expected approximation error over uniformly sampled feasible targets to
-    a baseline model''s expected approximation error, yielding a scale-invariant restrictiveness score.
+  abstract_form: 'Quantify how much of a feasible hypothesis space a given model rules
+    out by computing the ratio of the model''s expected approximation error over uniformly
+    sampled feasible targets to a baseline model''s expected approximation error,
+    yielding a scale-invariant restrictiveness score.
 
     '
-  before_state: 'A parametric model and a large feasible space of admissible input-output mappings, with
-    no analytical characterization of which mappings the model can exactly represent.
+  before_state: 'A parametric model and a large feasible space of admissible input-output
+    mappings, with no analytical characterization of which mappings the model can
+    exactly represent.
 
     '
-  obstacle: 'Exact-fit membership tests are either analytically intractable or insensitive to qualitative
-    differences in how a model constrains the feasible space (two models can explain the same fraction
-    of feasible targets yet impose radically different structural constraints).
+  obstacle: 'Exact-fit membership tests are either analytically intractable or insensitive
+    to qualitative differences in how a model constrains the feasible space (two models
+    can explain the same fraction of feasible targets yet impose radically different
+    structural constraints).
 
     '
-  transformation: 'Sample feasible targets uniformly from the eligible set, compute the model''s average
-    discrepancy to those targets under a bounded metric, divide by the baseline''s average discrepancy
-    to obtain a dimensionless restrictiveness ratio; complement with a completeness ratio computed on
-    observed data.
+  transformation: 'Sample feasible targets uniformly from the eligible set, compute
+    the model''s average discrepancy to those targets under a bounded metric, divide
+    by the baseline''s average discrepancy to obtain a dimensionless restrictiveness
+    ratio; complement with a completeness ratio computed on observed data.
 
     '
-  invariant_exploited: 'Scale invariance of the ratio under affine rescaling of the discrepancy metric;
-    boundedness of the discrepancy function ensures finite expectations; the ratio is invariant to the
-    choice of baseline when comparing two models on the same domain.
+  invariant_exploited: 'Scale invariance of the ratio under affine rescaling of the
+    discrepancy metric; boundedness of the discrepancy function ensures finite expectations;
+    the ratio is invariant to the choice of baseline when comparing two models on
+    the same domain.
 
     '
-  cost_paid: 'Monte Carlo sampling over the eligible set (computational cost proportional to sample size
-    and dimensionality of the outcome space); dependence on the choice of eligible set and discrepancy
-    function; no closed-form guarantee—accuracy depends on sampling resolution.
+  cost_paid: 'Monte Carlo sampling over the eligible set (computational cost proportional
+    to sample size and dimensionality of the outcome space); dependence on the choice
+    of eligible set and discrepancy function; no closed-form guarantee—accuracy depends
+    on sampling resolution.
 
     '
   preconditions:
-  - The eligible set of prediction rules must be non-empty, well-defined, and samplable (or approximable
-    by sampling)
-  - The discrepancy function must be zero only for identical prediction rules, uniformly bounded, and
-    continuous almost everywhere
-  - A baseline prediction rule with nonzero average discrepancy to eligible rules must be specified
+  - The eligible set of prediction rules must be non-empty, well-defined, and samplable
+    (or approximable by sampling)
+  - The discrepancy function must be zero only for identical prediction rules, uniformly
+    bounded, and continuous almost everywhere
+  - A baseline prediction rule with nonzero average discrepancy to eligible rules
+    must be specified
   failure_modes:
-  - If the eligible set is misspecified (too broad or too narrow), restrictiveness scores are misleading
-  - If the discrepancy function assigns near-zero values to structurally distinct prediction rules, the
-    measure loses discriminating power
-  - When the baseline is not in the model, restrictiveness can exceed 1, complicating interpretation
-  - The measure is context-specific: changing covariates, outcome spaces, or eligible sets changes the
-      score, preventing cross-context comparison
+  - If the eligible set is misspecified (too broad or too narrow), restrictiveness
+    scores are misleading
+  - If the discrepancy function assigns near-zero values to structurally distinct
+    prediction rules, the measure loses discriminating power
+  - When the baseline is not in the model, restrictiveness can exceed 1, complicating
+    interpretation
+  - The measure is context-specific: changing covariates, outcome spaces, or eligible
+      sets changes the score, preventing cross-context comparison
 sources:
 - id: ARXIV-2007.09213
-  title: How Flexible is that Functional Form? Quantifying the Restrictiveness of Theories
+  title: How Flexible is that Functional Form? Quantifying the Restrictiveness of
+    Theories
   url: https://arxiv.org/abs/2007.09213
 solves:
 - P-how-flexible-is-that-functional-form-quantifying-the-res
@@ -175,6 +200,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

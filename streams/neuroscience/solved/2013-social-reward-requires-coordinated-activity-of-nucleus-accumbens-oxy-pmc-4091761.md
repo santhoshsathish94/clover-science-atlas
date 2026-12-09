@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4091761
 kind: solved_problem
-title: Social reward requires coordinated activity of nucleus accumbens oxytocin and serotonin
+title: Social reward requires coordinated activity of nucleus accumbens oxytocin and
+  serotonin
 year: 2013
 streams:
 - neuroscience
@@ -12,146 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2e6a8a13500644b8a92993203c367da623eda60b3e0e351c9e58b609893a1562
-one_sentence_insight: Social reward in mice requires oxytocin acting on presynaptic receptors on serotonin
-  terminals in the nucleus accumbens to trigger serotonin-1b-dependent synaptic depression.
-the_trick: The authors used retrograde rabies virus to selectively delete oxytocin receptors from presynaptic
-  axon terminals while leaving postsynaptic receptors intact, proving the critical receptors sit on afferent
-  boutons rather than on local neuron cell bodies. By systematically ablating receptors from inputs of
-  different brain regions, they pinpointed the dorsal raphe as the sole critical source. They then showed
-  that oxytocin triggers serotonin release from those terminals, which activates serotonin-1b receptors
-  to induce long-term depression of excitatory synapses onto medium spiny neurons.
-counterfactual: Without presynaptic oxytocin receptors on dorsal-raphe serotonin terminals, or without
-  functional serotonin-1b receptors in the nucleus accumbens, social conditioned place preference is completely
-  abolished even though locomotion and drug reward remain intact.
+one_sentence_insight: Social reward in mice requires oxytocin acting on presynaptic
+  receptors on serotonin terminals in the nucleus accumbens to trigger serotonin-1b-dependent
+  synaptic depression.
+the_trick: The authors used retrograde rabies virus to selectively delete oxytocin
+  receptors from presynaptic axon terminals while leaving postsynaptic receptors intact,
+  proving the critical receptors sit on afferent boutons rather than on local neuron
+  cell bodies. By systematically ablating receptors from inputs of different brain
+  regions, they pinpointed the dorsal raphe as the sole critical source. They then
+  showed that oxytocin triggers serotonin release from those terminals, which activates
+  serotonin-1b receptors to induce long-term depression of excitatory synapses onto
+  medium spiny neurons.
+counterfactual: Without presynaptic oxytocin receptors on dorsal-raphe serotonin terminals,
+  or without functional serotonin-1b receptors in the nucleus accumbens, social conditioned
+  place preference is completely abolished even though locomotion and drug reward
+  remain intact.
 enabling_conditions:
-- Retrograde rabies virus capable of Cre-mediated gene deletion restricted to presynaptic terminals
+- Retrograde rabies virus capable of Cre-mediated gene deletion restricted to presynaptic
+  terminals
 - Conditional oxytocin receptor knockout mice allowing region-specific receptor ablation
-- Acute slice electrophysiology resolving presynaptic versus postsynaptic depression signatures (mEPSC
-  frequency, paired-pulse ratio, coefficient of variation)
-- Selective serotonin-1b agonist and antagonist tools (CP-93129, NAS-181) to test receptor necessity
+- Acute slice electrophysiology resolving presynaptic versus postsynaptic depression
+  signatures (mEPSC frequency, paired-pulse ratio, coefficient of variation)
+- Selective serotonin-1b agonist and antagonist tools (CP-93129, NAS-181) to test
+  receptor necessity
 problem_structure:
-  objects: Oxytocin receptors (GPCRs) on presynaptic axon terminals of serotonergic afferents; serotonin-1b
-    receptors on medium spiny neuron excitatory synapses; paraventricular nucleus projection neurons;
-    dorsal raphe nucleus projection neurons; medium spiny neurons in the nucleus accumbens.
-  unknown: The precise subcellular location (presynaptic vs postsynaptic) and anatomical source (which
-    afferent nucleus) of oxytocin receptors required for social reward, and the downstream receptor mechanism
-    mediating synaptic plasticity.
-  constraints: Global oxytocin receptor knockouts produce pleiotropic deficits (anxiety, stress, memory,
-    aggression) that confound region-specific attribution. Receptor autoradiography and mRNA tagging detect
-    only cell-body expression, not presynaptic bouton localization. Male mice only; sex differences untested.
-  objective: Identify the specific cell type, subcellular compartment, and molecular pathway through which
-    oxytocin signaling in the nucleus accumbens encodes social reward, isolating it from general motivational
-    or motor confounds.
-  regime: Consociate social species (mice living in small demes); mesocorticolimbic reward circuit shared
-    with drug-addiction pathways; presynaptic GPCR signaling regime where receptor density is too low
-    for conventional autoradiographic detection.
-  invariants: Locomotor activity and cocaine conditioned place preference remain unaffected by oxytocin
-    receptor manipulation, establishing that the circuit is specifically tuned to social reward rather
-    than general motivation or motor function.
+  objects: Oxytocin receptors (GPCRs) on presynaptic axon terminals of serotonergic
+    afferents; serotonin-1b receptors on medium spiny neuron excitatory synapses;
+    paraventricular nucleus projection neurons; dorsal raphe nucleus projection neurons;
+    medium spiny neurons in the nucleus accumbens.
+  unknown: The precise subcellular location (presynaptic vs postsynaptic) and anatomical
+    source (which afferent nucleus) of oxytocin receptors required for social reward,
+    and the downstream receptor mechanism mediating synaptic plasticity.
+  constraints: Global oxytocin receptor knockouts produce pleiotropic deficits (anxiety,
+    stress, memory, aggression) that confound region-specific attribution. Receptor
+    autoradiography and mRNA tagging detect only cell-body expression, not presynaptic
+    bouton localization. Male mice only; sex differences untested.
+  objective: Identify the specific cell type, subcellular compartment, and molecular
+    pathway through which oxytocin signaling in the nucleus accumbens encodes social
+    reward, isolating it from general motivational or motor confounds.
+  regime: Consociate social species (mice living in small demes); mesocorticolimbic
+    reward circuit shared with drug-addiction pathways; presynaptic GPCR signaling
+    regime where receptor density is too low for conventional autoradiographic detection.
+  invariants: Locomotor activity and cocaine conditioned place preference remain unaffected
+    by oxytocin receptor manipulation, establishing that the circuit is specifically
+    tuned to social reward rather than general motivation or motor function.
 failed_attempts:
-- approach: Receptor autoradiography and mRNA transcript tagging to locate oxytocin receptors in the nucleus
-    accumbens
+- approach: Receptor autoradiography and mRNA transcript tagging to locate oxytocin
+    receptors in the nucleus accumbens
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods detect mRNA or radiolabeled ligand binding on cell bodies but are blind
-    to G-protein-coupled receptors localized to presynaptic boutons, which are sparse and biochemically
-    invisible to those techniques, leading to the false conclusion that oxytocin receptors are essentially
-    absent from the nucleus accumbens.
+  why_it_failed: These methods detect mRNA or radiolabeled ligand binding on cell
+    bodies but are blind to G-protein-coupled receptors localized to presynaptic boutons,
+    which are sparse and biochemically invisible to those techniques, leading to the
+    false conclusion that oxytocin receptors are essentially absent from the nucleus
+    accumbens.
   span: s:017
 - approach: Global oxytocin receptor knockout mice to test social reward function
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Whole-animal oxytocin receptor knockouts produce broad pleiotropic deficits including
-    memory impairment, anxiety, stress, and aggressivity, making it impossible to isolate the specific
-    contribution of oxytocin signaling in any one brain region to social reward.
+  why_it_failed: Whole-animal oxytocin receptor knockouts produce broad pleiotropic
+    deficits including memory impairment, anxiety, stress, and aggressivity, making
+    it impossible to isolate the specific contribution of oxytocin signaling in any
+    one brain region to social reward.
   span: s:005
-- approach: Immunostaining in oxytocin receptor reporter mice to identify receptor-expressing cell types
+- approach: Immunostaining in oxytocin receptor reporter mice to identify receptor-expressing
+    cell types
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Immunostaining confirmed that the few cells expressing receptors in the nucleus accumbens
-    appeared to be inhibitory interneurons or glial cells, not projection neurons, failing to reveal the
-    presynaptic bouton localization that was the actual functional site.
+  why_it_failed: Immunostaining confirmed that the few cells expressing receptors
+    in the nucleus accumbens appeared to be inhibitory interneurons or glial cells,
+    not projection neurons, failing to reveal the presynaptic bouton localization
+    that was the actual functional site.
   span: s:011
 operator_interface:
   requires:
-  - A receptor whose expression is detectable at cell bodies but whose functional site is on presynaptic
-    terminals (spatial compartment ambiguity)
+  - A receptor whose expression is detectable at cell bodies but whose functional
+    site is on presynaptic terminals (spatial compartment ambiguity)
   - A conditional knockout allele for the target receptor
-  - A retrograde viral vector capable of Cre delivery to presynaptic terminals of identified projection
-    neurons
-  - Electrophysiological recording from postsynaptic target neurons to assay synaptic change
+  - A retrograde viral vector capable of Cre delivery to presynaptic terminals of
+    identified projection neurons
+  - Electrophysiological recording from postsynaptic target neurons to assay synaptic
+    change
   - A behavioral or functional readout specific to the circuit under investigation
   produces:
-  - Causal attribution of a specific receptor to a specific presynaptic subpopulation within a defined
-    circuit
-  - Electrophysiological signature (PPR increase, CV increase, mEPSC frequency decrease, amplitude unchanged)
-    confirming presynaptic locus of action
+  - Causal attribution of a specific receptor to a specific presynaptic subpopulation
+    within a defined circuit
+  - Electrophysiological signature (PPR increase, CV increase, mEPSC frequency decrease,
+    amplitude unchanged) confirming presynaptic locus of action
   - Downstream receptor mediation identified via occlusion and antagonist blockade
   conflicts_with:
-  - Systems where the receptor is postsynaptically dominant and presynaptic terminals lack expression
-  - Circuits where global knockout pleiotropy cannot be disentangled by any available conditional allele
-  - Behaviors where the readout is confounded by locomotor or motivational deficits from receptor loss
+  - Systems where the receptor is postsynaptically dominant and presynaptic terminals
+    lack expression
+  - Circuits where global knockout pleiotropy cannot be disentangled by any available
+    conditional allele
+  - Behaviors where the readout is confounded by locomotor or motivational deficits
+    from receptor loss
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate a molecular receptor from one spatial sub-compartment (presynaptic
-    terminals) of a multi-projection circuit while leaving the other sub-compartment (postsynaptic) intact,
-    using retrograde viral delivery of recombinase into conditional-knockout organisms, then identify
-    the upstream source population by iteratively testing candidate afferent regions.
+  abstract_form: 'Selectively ablate a molecular receptor from one spatial sub-compartment
+    (presynaptic terminals) of a multi-projection circuit while leaving the other
+    sub-compartment (postsynaptic) intact, using retrograde viral delivery of recombinase
+    into conditional-knockout organisms, then identify the upstream source population
+    by iteratively testing candidate afferent regions.
 
     '
-  before_state: 'A molecular receptor is known to be expressed in a brain region, but its functional locus
-    (presynaptic terminals vs. postsynaptic cell bodies) is ambiguous because standard detection methods
-    (autoradiography, mRNA tagging) only resolve cell-body expression. Global knockout of the receptor
-    produces pleiotropic deficits that confound attribution to any single circuit or sub-compartment.
+  before_state: 'A molecular receptor is known to be expressed in a brain region,
+    but its functional locus (presynaptic terminals vs. postsynaptic cell bodies)
+    is ambiguous because standard detection methods (autoradiography, mRNA tagging)
+    only resolve cell-body expression. Global knockout of the receptor produces pleiotropic
+    deficits that confound attribution to any single circuit or sub-compartment.
 
     '
-  obstacle: 'The receptor''s functional site is spatially segregated from its detectable expression site—presynaptic
-    boutons are biochemically invisible to cell-body-targeted assays—so the field cannot determine whether
-    the receptor acts locally on postsynaptic neurons or on distant afferent terminals, and global loss-of-function
-    cannot resolve this due to pleiotropic confounds.
+  obstacle: 'The receptor''s functional site is spatially segregated from its detectable
+    expression site—presynaptic boutons are biochemically invisible to cell-body-targeted
+    assays—so the field cannot determine whether the receptor acts locally on postsynaptic
+    neurons or on distant afferent terminals, and global loss-of-function cannot resolve
+    this due to pleiotropic confounds.
 
     '
-  transformation: '(1) Deliver Cre recombinase retrogradely via engineered virus to selectively delete
-    the receptor from presynaptic terminals of identified projection neurons in the target region. (2)
-    Compare against postsynaptic Cre delivery to the same region. (3) If only presynaptic deletion abolishes
-    function, iteratively inject Cre into each candidate upstream source region of conditional-knockout
-    animals to identify the critical afferent population. (4) Confirm downstream mediation by testing
-    whether pharmacological activation or blockade of a candidate downstream receptor occludes or prevents
-    the effect.
+  transformation: '(1) Deliver Cre recombinase retrogradely via engineered virus to
+    selectively delete the receptor from presynaptic terminals of identified projection
+    neurons in the target region. (2) Compare against postsynaptic Cre delivery to
+    the same region. (3) If only presynaptic deletion abolishes function, iteratively
+    inject Cre into each candidate upstream source region of conditional-knockout
+    animals to identify the critical afferent population. (4) Confirm downstream mediation
+    by testing whether pharmacological activation or blockade of a candidate downstream
+    receptor occludes or prevents the effect.
 
     '
-  invariant_exploited: 'Spatial compartment specificity of receptor function: a G-protein-coupled receptor
-    on a presynaptic terminal modulates neurotransmitter release probability without requiring expression
-    on the postsynaptic target neuron. This is detectable via the binomial release model identity CV =
-    1/√(n·p), where a decrease in release probability p increases CV while quantal amplitude remains unchanged.
+  invariant_exploited: 'Spatial compartment specificity of receptor function: a G-protein-coupled
+    receptor on a presynaptic terminal modulates neurotransmitter release probability
+    without requiring expression on the postsynaptic target neuron. This is detectable
+    via the binomial release model identity CV = 1/√(n·p), where a decrease in release
+    probability p increases CV while quantal amplitude remains unchanged.
 
     '
-  cost_paid: 'Requires generation and validation of conditional-knockout animal lines, stereotaxic viral
-    injections with retrograde specificity, acute slice electrophysiology, and multiple independent behavioral
-    assays with pharmacological specificity controls—each adding experimental overhead and requiring careful
-    viral titer/specificity validation.
+  cost_paid: 'Requires generation and validation of conditional-knockout animal lines,
+    stereotaxic viral injections with retrograde specificity, acute slice electrophysiology,
+    and multiple independent behavioral assays with pharmacological specificity controls—each
+    adding experimental overhead and requiring careful viral titer/specificity validation.
 
     '
   preconditions:
-  - A receptor whose functional site may be spatially distinct from its detectable expression (presynaptic
-    vs. postsynaptic ambiguity)
+  - A receptor whose functional site may be spatially distinct from its detectable
+    expression (presynaptic vs. postsynaptic ambiguity)
   - Availability of a conditional knockout allele for the target receptor
   - A retrograde viral vector system compatible with Cre-dependent recombination
   - At least one candidate upstream source region identifiable by anatomical tracing
-  - A functional readout (behavioral or electrophysiological) that is specific to the circuit under investigation
-    and not confounded by general motor or motivational deficits
+  - A functional readout (behavioral or electrophysiological) that is specific to
+    the circuit under investigation and not confounded by general motor or motivational
+    deficits
   failure_modes:
-  - If the receptor is postsynaptically dominant and presynaptic terminals lack expression, presynaptic
-    ablation will have no effect and the operator yields a false negative
-  - If multiple afferent populations carry the signal redundantly, ablating one source will not abolish
-    function, requiring exhaustive enumeration of all candidate sources
-  - If the conditional knockout allele has off-target or developmental effects, the ablation phenotype
-    may reflect developmental compensation rather than acute receptor loss
-  - If the behavioral readout is confounded by locomotor or motivational deficits from receptor loss,
-    the operator cannot distinguish specific circuit function from general impairment
+  - If the receptor is postsynaptically dominant and presynaptic terminals lack expression,
+    presynaptic ablation will have no effect and the operator yields a false negative
+  - If multiple afferent populations carry the signal redundantly, ablating one source
+    will not abolish function, requiring exhaustive enumeration of all candidate sources
+  - If the conditional knockout allele has off-target or developmental effects, the
+    ablation phenotype may reflect developmental compensation rather than acute receptor
+    loss
+  - If the behavioral readout is confounded by locomotor or motivational deficits
+    from receptor loss, the operator cannot distinguish specific circuit function
+    from general impairment
 sources:
 - id: PMC-4091761
-  title: Social reward requires coordinated activity of nucleus accumbens oxytocin and serotonin
+  title: Social reward requires coordinated activity of nucleus accumbens oxytocin
+    and serotonin
   url: https://doi.org/10.1038/nature12518
 solves:
 - P-social-reward-requires-coordinated-activity-of-nucleus-a
@@ -197,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

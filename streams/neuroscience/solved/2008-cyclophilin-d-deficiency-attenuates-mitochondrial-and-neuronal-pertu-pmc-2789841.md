@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2789841
 kind: solved_problem
-title: Cyclophilin D deficiency attenuates mitochondrial and neuronal perturbation and ameliorates learning
-  and memory in Alzheimer's disease
+title: Cyclophilin D deficiency attenuates mitochondrial and neuronal perturbation
+  and ameliorates learning and memory in Alzheimer's disease
 year: 2008
 streams:
 - neuroscience
@@ -13,141 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 142ab6f5502e7089c0745e5c08b6e0a3c0278f8ae099af8c9a5ffd3596266a72
-one_sentence_insight: Cyclophilin D binds mitochondrial amyloid-β with nanomolar affinity, triggering
-  pore opening, oxidative damage, and synaptic failure in Alzheimer's disease.
-the_trick: Genetic deletion of Cyclophilin D in an Alzheimer's mouse model simultaneously blocks the direct
-  CypD–Aβ interaction, prevents mitochondrial permeability transition pore opening, preserves membrane
-  potential, reduces reactive oxygen species, and restores long-term potentiation and spatial memory —
-  all from a single genetic intervention. The key insight is that CypD is the critical molecular bridge
-  connecting Aβ accumulation to the mitochondrial dysfunction cascade, so removing CypD severs the entire
-  pathogenic chain.
-counterfactual: Without CypD deficiency, Aβ accumulates in mitochondria, binds CypD, triggers pore opening,
-  collapses membrane potential, releases cytochrome c, generates excessive ROS, and drives synaptic and
-  cognitive decline — a cascade that remains fully intact in mAPP mice lacking the Ppif knockout.
+one_sentence_insight: Cyclophilin D binds mitochondrial amyloid-β with nanomolar affinity,
+  triggering pore opening, oxidative damage, and synaptic failure in Alzheimer's disease.
+the_trick: Genetic deletion of Cyclophilin D in an Alzheimer's mouse model simultaneously
+  blocks the direct CypD–Aβ interaction, prevents mitochondrial permeability transition
+  pore opening, preserves membrane potential, reduces reactive oxygen species, and
+  restores long-term potentiation and spatial memory — all from a single genetic intervention.
+  The key insight is that CypD is the critical molecular bridge connecting Aβ accumulation
+  to the mitochondrial dysfunction cascade, so removing CypD severs the entire pathogenic
+  chain.
+counterfactual: Without CypD deficiency, Aβ accumulates in mitochondria, binds CypD,
+  triggers pore opening, collapses membrane potential, releases cytochrome c, generates
+  excessive ROS, and drives synaptic and cognitive decline — a cascade that remains
+  fully intact in mAPP mice lacking the Ppif knockout.
 enabling_conditions:
-- CypD directly binds Aβ with high affinity (Kd as low as 4 nM for oligomeric Aβ42), establishing a specific
-  molecular interaction rather than a nonspecific association.
-- Genetic knockout of Ppif (CypD) is viable and does not produce confounding developmental or metabolic
-  defects in the mouse model.
-- The mAPP transgenic model reliably reproduces mitochondrial Aβ accumulation, oxidative stress, and cognitive
-  deficits seen in Alzheimer's disease.
-- Multiple orthogonal assays (surface plasmon resonance, co-immunoprecipitation, immunogold EM, TMRM,
-  MitoSox Red, radial arm water maze, LTP electrophysiology) converge on the same mechanistic chain.
+- CypD directly binds Aβ with high affinity (Kd as low as 4 nM for oligomeric Aβ42),
+  establishing a specific molecular interaction rather than a nonspecific association.
+- Genetic knockout of Ppif (CypD) is viable and does not produce confounding developmental
+  or metabolic defects in the mouse model.
+- The mAPP transgenic model reliably reproduces mitochondrial Aβ accumulation, oxidative
+  stress, and cognitive deficits seen in Alzheimer's disease.
+- Multiple orthogonal assays (surface plasmon resonance, co-immunoprecipitation, immunogold
+  EM, TMRM, MitoSox Red, radial arm water maze, LTP electrophysiology) converge on
+  the same mechanistic chain.
 problem_structure:
-  objects: Mitochondrial amyloid-β species (Aβ40, Aβ42, oligomeric forms), Cyclophilin D protein, mitochondrial
-    permeability transition pore complex, membrane potential, reactive oxygen species, cytochrome c, ATP
-    synthase substrates, synaptic long-term potentiation, spatial memory performance.
-  unknown: The direct molecular mechanism linking Aβ accumulation inside mitochondria to mPTP opening,
-    oxidative stress, neuronal apoptosis, and synaptic/cognitive failure in Alzheimer's disease.
-  constraints: Aβ species accumulate in mitochondria before extracellular plaque deposition; CypD resides
-    in the mitochondrial matrix and translocates to the inner membrane under stress; mPTP opening requires
-    CypD as a necessary component; the interaction must be specific (reversed-sequence Aβ does not bind
-    CypD).
-  objective: Identify and validate the molecular bridge between Aβ and mitochondrial dysfunction, then
-    demonstrate that interrupting this bridge rescues mitochondrial biochemistry, neuronal survival, synaptic
-    plasticity, and cognition.
-  regime: Mammalian neuronal tissue in vivo and isolated cortical mitochondria; Alzheimer's disease pathology
-    with intramitochondrial Aβ accumulation at picomolar-to-nanomolar concentrations.
-  invariants: CypD is required for mPTP opening under stress; Aβ binds CypD with affinity inversely proportional
-    to length and oligomerization state; ROS generation downstream of mPTP opening mediates synaptic impairment
-    (confirmed by SOD/catalase rescue).
+  objects: Mitochondrial amyloid-β species (Aβ40, Aβ42, oligomeric forms), Cyclophilin
+    D protein, mitochondrial permeability transition pore complex, membrane potential,
+    reactive oxygen species, cytochrome c, ATP synthase substrates, synaptic long-term
+    potentiation, spatial memory performance.
+  unknown: The direct molecular mechanism linking Aβ accumulation inside mitochondria
+    to mPTP opening, oxidative stress, neuronal apoptosis, and synaptic/cognitive
+    failure in Alzheimer's disease.
+  constraints: Aβ species accumulate in mitochondria before extracellular plaque deposition;
+    CypD resides in the mitochondrial matrix and translocates to the inner membrane
+    under stress; mPTP opening requires CypD as a necessary component; the interaction
+    must be specific (reversed-sequence Aβ does not bind CypD).
+  objective: Identify and validate the molecular bridge between Aβ and mitochondrial
+    dysfunction, then demonstrate that interrupting this bridge rescues mitochondrial
+    biochemistry, neuronal survival, synaptic plasticity, and cognition.
+  regime: Mammalian neuronal tissue in vivo and isolated cortical mitochondria; Alzheimer's
+    disease pathology with intramitochondrial Aβ accumulation at picomolar-to-nanomolar
+    concentrations.
+  invariants: CypD is required for mPTP opening under stress; Aβ binds CypD with affinity
+    inversely proportional to length and oligomerization state; ROS generation downstream
+    of mPTP opening mediates synaptic impairment (confirmed by SOD/catalase rescue).
 failed_attempts:
-- approach: Direct observation that Aβ disrupts mitochondrial function and causes oxidative stress, with
-    increased expression of amyloid-binding alcohol dehydrogenase exacerbating Aβ-mediated mitochondrial
-    and neuronal stress.
+- approach: Direct observation that Aβ disrupts mitochondrial function and causes
+    oxidative stress, with increased expression of amyloid-binding alcohol dehydrogenase
+    exacerbating Aβ-mediated mitochondrial and neuronal stress.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work established that Aβ can directly disrupt mitochondrial function but never
-    identified the essential intracellular molecular mechanism — specifically, whether CypD physically
-    binds Aβ inside mitochondria to drive the specific deficits — leaving therapeutic strategies targeting
-    the mPTP rationally disconnected from Aβ-driven pathology.
+  why_it_failed: Prior work established that Aβ can directly disrupt mitochondrial
+    function but never identified the essential intracellular molecular mechanism
+    — specifically, whether CypD physically binds Aβ inside mitochondria to drive
+    the specific deficits — leaving therapeutic strategies targeting the mPTP rationally
+    disconnected from Aβ-driven pathology.
   span: s:003
-- approach: Genetic deficiency of CypD shown to protect from Ca²⁺- and oxidative stress-induced cell death
-    in other (non-Alzheimer's) contexts.
+- approach: Genetic deficiency of CypD shown to protect from Ca²⁺- and oxidative stress-induced
+    cell death in other (non-Alzheimer's) contexts.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CypD deficiency was known to protect cells from generic stress-induced death, but without
-    establishing the direct CypD–Aβ interaction specific to Alzheimer's disease, it remained unclear whether
-    CypD was merely a general stress sensor or the specific molecular link between Aβ accumulation and
-    the mitochondrial, synaptic, and cognitive deficits seen in Alzheimer's pathogenesis.
+  why_it_failed: CypD deficiency was known to protect cells from generic stress-induced
+    death, but without establishing the direct CypD–Aβ interaction specific to Alzheimer's
+    disease, it remained unclear whether CypD was merely a general stress sensor or
+    the specific molecular link between Aβ accumulation and the mitochondrial, synaptic,
+    and cognitive deficits seen in Alzheimer's pathogenesis.
   span: s:005
 operator_interface:
   requires:
-  - A pathogenic molecular intermediate (high-affinity binder) that physically recruits a downstream effector
-    to trigger a destructive cascade
-  - A single essential effector molecule whose genetic or pharmacological removal can be tested across
-    multiple levels of a biological hierarchy (biochemical → cellular → synaptic → behavioral)
-  - Quantitative binding affinity measurements (e.g., Kd) confirming direct physical interaction between
-    the pathogenic intermediate and the effector
+  - A pathogenic molecular intermediate (high-affinity binder) that physically recruits
+    a downstream effector to trigger a destructive cascade
+  - A single essential effector molecule whose genetic or pharmacological removal
+    can be tested across multiple levels of a biological hierarchy (biochemical →
+    cellular → synaptic → behavioral)
+  - Quantitative binding affinity measurements (e.g., Kd) confirming direct physical
+    interaction between the pathogenic intermediate and the effector
   produces:
-  - Identification of a single-molecule bottleneck whose targeted deletion simultaneously interrupts a
-    multi-step pathogenic cascade and restores function at all downstream levels
-  - A validated mechanistic chain from molecular binding event through organelle dysfunction to organism-level
-    phenotype, with each link independently verifiable
+  - Identification of a single-molecule bottleneck whose targeted deletion simultaneously
+    interrupts a multi-step pathogenic cascade and restores function at all downstream
+    levels
+  - A validated mechanistic chain from molecular binding event through organelle dysfunction
+    to organism-level phenotype, with each link independently verifiable
   conflicts_with:
-  - When the pathogenic intermediate engages multiple parallel downstream effectors (redundancy), removing
-    a single effector yields only partial rescue
-  - When the pathogenic intermediate's toxic species is heterogeneous and the effector binds only a subset,
-    leaving alternative pathogenic routes intact
+  - When the pathogenic intermediate engages multiple parallel downstream effectors
+    (redundancy), removing a single effector yields only partial rescue
+  - When the pathogenic intermediate's toxic species is heterogeneous and the effector
+    binds only a subset, leaving alternative pathogenic routes intact
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a single high-affinity molecular mediator that physically bridges a pathogenic
-    upstream trigger to a destructive downstream effector, then genetically or pharmacologically remove
-    that mediator to simultaneously block the entire cascade from trigger to phenotype.
+  abstract_form: 'Identify a single high-affinity molecular mediator that physically
+    bridges a pathogenic upstream trigger to a destructive downstream effector, then
+    genetically or pharmacologically remove that mediator to simultaneously block
+    the entire cascade from trigger to phenotype.
 
     '
-  before_state: 'A pathogenic upstream trigger accumulates and is detected by a downstream effector molecule
-    via direct high-affinity binding, recruiting the effector to a critical subcellular site where it
-    triggers a destructive cascade (organelle dysfunction → cellular death → synaptic failure → behavioral
-    deficit).
+  before_state: 'A pathogenic upstream trigger accumulates and is detected by a downstream
+    effector molecule via direct high-affinity binding, recruiting the effector to
+    a critical subcellular site where it triggers a destructive cascade (organelle
+    dysfunction → cellular death → synaptic failure → behavioral deficit).
 
     '
-  obstacle: 'The pathogenic trigger acts through a poorly identified molecular intermediary, making it
-    impossible to rationally connect the upstream trigger to the downstream cascade; therapeutic strategies
-    targeting the downstream effector cannot be linked to the upstream cause without establishing the
-    direct physical interaction.
+  obstacle: 'The pathogenic trigger acts through a poorly identified molecular intermediary,
+    making it impossible to rationally connect the upstream trigger to the downstream
+    cascade; therapeutic strategies targeting the downstream effector cannot be linked
+    to the upstream cause without establishing the direct physical interaction.
 
     '
-  transformation: '(1) Demonstrate direct physical binding between the pathogenic trigger and the suspected
-    intermediary via quantitative affinity measurement and co-localization in the relevant subcellular
-    compartment. (2) Genetically or pharmacologically remove the intermediary. (3) Verify that removal
-    blocks each step of the cascade (binding → organelle dysfunction → cellular death → synaptic failure
-    → behavioral deficit) across all levels of biological organization.
+  transformation: '(1) Demonstrate direct physical binding between the pathogenic
+    trigger and the suspected intermediary via quantitative affinity measurement and
+    co-localization in the relevant subcellular compartment. (2) Genetically or pharmacologically
+    remove the intermediary. (3) Verify that removal blocks each step of the cascade
+    (binding → organelle dysfunction → cellular death → synaptic failure → behavioral
+    deficit) across all levels of biological organization.
 
     '
-  invariant_exploited: 'A single molecular entity serves as the necessary and sufficient mediator connecting
-    an upstream pathogenic trigger to a downstream destructive cascade; removing this one entity interrupts
-    all downstream consequences, exploiting the cascade''s serial (not parallel-redundant) architecture.
+  invariant_exploited: 'A single molecular entity serves as the necessary and sufficient
+    mediator connecting an upstream pathogenic trigger to a downstream destructive
+    cascade; removing this one entity interrupts all downstream consequences, exploiting
+    the cascade''s serial (not parallel-redundant) architecture.
 
     '
-  cost_paid: 'Complete genetic ablation of the mediator eliminates all of its physiological functions
-    (not only its pathogenic role), risking loss of beneficial activities; the approach is only valid
-    when the mediator''s pathogenic contribution dominates its physiological contribution in the disease
-    context.
+  cost_paid: 'Complete genetic ablation of the mediator eliminates all of its physiological
+    functions (not only its pathogenic role), risking loss of beneficial activities;
+    the approach is only valid when the mediator''s pathogenic contribution dominates
+    its physiological contribution in the disease context.
 
     '
   preconditions:
-  - The pathogenic trigger must directly and specifically bind the intermediary with quantifiable affinity
-    (Kd measurable by biophysical method)
-  - The intermediary must be essential for the downstream effector's activation at the critical subcellular
-    site (necessary component, not merely correlated)
-  - The downstream cascade must be serially dependent on the intermediary (not bypassable via parallel
-    redundant pathways)
-  - The system must permit genetic or pharmacological removal of the intermediary with sufficient specificity
-    to test causality
+  - The pathogenic trigger must directly and specifically bind the intermediary with
+    quantifiable affinity (Kd measurable by biophysical method)
+  - The intermediary must be essential for the downstream effector's activation at
+    the critical subcellular site (necessary component, not merely correlated)
+  - The downstream cascade must be serially dependent on the intermediary (not bypassable
+    via parallel redundant pathways)
+  - The system must permit genetic or pharmacological removal of the intermediary
+    with sufficient specificity to test causality
   failure_modes:
-  - Parallel downstream pathways activated by the same upstream trigger bypass the removed intermediary,
-    yielding only partial rescue
-  - The intermediary has essential physiological functions whose loss causes new pathology that masks
-    or mimics the original disease
-  - The pathogenic trigger is heterogeneous (multiple toxic species) and the intermediary mediates only
-    a subset of toxic routes, leaving others intact
-  - The binding interaction is an in vitro artifact not reproduced in the relevant in vivo compartment,
-    breaking the causal chain
+  - Parallel downstream pathways activated by the same upstream trigger bypass the
+    removed intermediary, yielding only partial rescue
+  - The intermediary has essential physiological functions whose loss causes new pathology
+    that masks or mimics the original disease
+  - The pathogenic trigger is heterogeneous (multiple toxic species) and the intermediary
+    mediates only a subset of toxic routes, leaving others intact
+  - The binding interaction is an in vitro artifact not reproduced in the relevant
+    in vivo compartment, breaking the causal chain
 sources:
 - id: PMC-2789841
-  title: Cyclophilin D deficiency attenuates mitochondrial and neuronal perturbation and ameliorates learning
-    and memory in Alzheimer's disease
+  title: Cyclophilin D deficiency attenuates mitochondrial and neuronal perturbation
+    and ameliorates learning and memory in Alzheimer's disease
   url: https://doi.org/10.1038/nm.1868
 solves:
 - P-cyclophilin-d-deficiency-attenuates-mitochondrial-and-ne
@@ -187,6 +200,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,118 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ff61fd8b1d7d4c6bef954e350f737d8f860a288051dd176de78f8121683e2f39
-one_sentence_insight: Substituting K⁺ for Ba²⁺ in BaFe₂As₂ injects holes into the FeAs layers, suppressing
-  the spin density wave and inducing bulk superconductivity at 38 K.
-the_trick: The essential ingredient for superconductivity is the charged (FeAs)⁻ layer itself, not the
-  specific oxygen-containing structure or spacer cation. By exploiting the known isostructural KFe₂As₂
-  and substituting monovalent K⁺ for divalent Ba²⁺, the authors achieved hole doping in a ThCr₂Si₂-type
-  compound, reaching the critical 0.15–0.2 holes per FeAs unit needed to suppress the spin density wave
-  and unlock superconductivity.
-counterfactual: Without the K⁺ substitution strategy, electron doping via La³⁺ on the Ba site could not
-  achieve sufficient carrier density due to ionic radius and valence mismatch, leaving ThCr₂Si₂-type iron
-  arsenides inert and delaying discovery of superconductivity in this structure family.
+one_sentence_insight: Substituting K⁺ for Ba²⁺ in BaFe₂As₂ injects holes into the
+  FeAs layers, suppressing the spin density wave and inducing bulk superconductivity
+  at 38 K.
+the_trick: The essential ingredient for superconductivity is the charged (FeAs)⁻ layer
+  itself, not the specific oxygen-containing structure or spacer cation. By exploiting
+  the known isostructural KFe₂As₂ and substituting monovalent K⁺ for divalent Ba²⁺,
+  the authors achieved hole doping in a ThCr₂Si₂-type compound, reaching the critical
+  0.15–0.2 holes per FeAs unit needed to suppress the spin density wave and unlock
+  superconductivity.
+counterfactual: Without the K⁺ substitution strategy, electron doping via La³⁺ on
+  the Ba site could not achieve sufficient carrier density due to ionic radius and
+  valence mismatch, leaving ThCr₂Si₂-type iron arsenides inert and delaying discovery
+  of superconductivity in this structure family.
 enabling_conditions:
 - Existence of isostructural KFe₂As₂ confirming K⁺ can occupy the Ba site
-- Ionic radius similarity between K⁺ and Ba²⁺ enabling 30–40% substitution without structural collapse
-- Parent compound BaFe₂As₂ already hosting identical charged (FeAs)⁻ layers with the same charge as LaFeAsO
-- Solid-state synthesis protocol (sealed argon tubes, slow ramp to 873–925 K) achieving phase-pure samples
-  with only ~6% FeAs impurity
+- Ionic radius similarity between K⁺ and Ba²⁺ enabling 30–40% substitution without
+  structural collapse
+- Parent compound BaFe₂As₂ already hosting identical charged (FeAs)⁻ layers with the
+  same charge as LaFeAsO
+- Solid-state synthesis protocol (sealed argon tubes, slow ramp to 873–925 K) achieving
+  phase-pure samples with only ~6% FeAs impurity
 problem_structure:
-  objects: Tetragonal ThCr₂Si₂-type crystal structure (space group I4/mmm) with alternating (FeAs)⁻ layers
-    and A-site cations (Ba²⁺), plus substituent cations (K⁺) at variable fraction x.
-  unknown: Whether sufficient hole doping in the (FeAs)⁻ layers of a ThCr₂Si₂-type compound can suppress
-    the spin density wave and induce bulk superconductivity, and at what critical temperature.
-  constraints: The (FeAs)⁻ layer charge is fixed by the parent structure; doping must be achieved by A-site
-    cation substitution without destroying the tetragonal symmetry; the substituent cation must have compatible
-    ionic radius and be chemically stable under synthesis conditions.
-  objective: Achieve bulk superconductivity (zero resistance and diamagnetic shielding) in an oxygen-free
-    ThCr₂Si₂-type iron arsenide by identifying the correct dopant and doping level.
-  regime: Quasi-two-dimensional iron arsenide regime at low temperatures (T < 140 K), moderate doping
-    levels (x = 0.3–0.4), ambient pressure, polycrystalline compacted powder samples.
-  invariants: The (FeAs)⁻ layer charge and Fe–As bonding geometry are preserved across the substitution
-    series; the tetragonal I4/mmm space group is maintained at x = 0.4 (confirmed by absence of peak splitting);
-    each K⁺ replacing Ba²⁺ injects exactly one hole per formula unit.
+  objects: Tetragonal ThCr₂Si₂-type crystal structure (space group I4/mmm) with alternating
+    (FeAs)⁻ layers and A-site cations (Ba²⁺), plus substituent cations (K⁺) at variable
+    fraction x.
+  unknown: Whether sufficient hole doping in the (FeAs)⁻ layers of a ThCr₂Si₂-type
+    compound can suppress the spin density wave and induce bulk superconductivity,
+    and at what critical temperature.
+  constraints: The (FeAs)⁻ layer charge is fixed by the parent structure; doping must
+    be achieved by A-site cation substitution without destroying the tetragonal symmetry;
+    the substituent cation must have compatible ionic radius and be chemically stable
+    under synthesis conditions.
+  objective: Achieve bulk superconductivity (zero resistance and diamagnetic shielding)
+    in an oxygen-free ThCr₂Si₂-type iron arsenide by identifying the correct dopant
+    and doping level.
+  regime: Quasi-two-dimensional iron arsenide regime at low temperatures (T < 140
+    K), moderate doping levels (x = 0.3–0.4), ambient pressure, polycrystalline compacted
+    powder samples.
+  invariants: The (FeAs)⁻ layer charge and Fe–As bonding geometry are preserved across
+    the substitution series; the tetragonal I4/mmm space group is maintained at x
+    = 0.4 (confirmed by absence of peak splitting); each K⁺ replacing Ba²⁺ injects
+    exactly one hole per formula unit.
 failed_attempts:
 - approach: Electron doping via lanthanum substitution on the barium site in BaFe₂As₂
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Lanthanum's ionic radius and valence did not permit achieving the required doping level
-    of 0.15–0.2 electrons per FeAs unit, so the spin density wave was never suppressed and no superconductivity
-    emerged.
+  why_it_failed: Lanthanum's ionic radius and valence did not permit achieving the
+    required doping level of 0.15–0.2 electrons per FeAs unit, so the spin density
+    wave was never suppressed and no superconductivity emerged.
   span: s:008
-- approach: Searching for superconductivity within the existing ThCr₂Si₂-type compound family without
-    targeted doping strategy
+- approach: Searching for superconductivity within the existing ThCr₂Si₂-type compound
+    family without targeted doping strategy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Across the vast ThCr₂Si₂-type family, superconductivity had only been observed below
-    5 K (with the rare borocarbide exception at 26 K), and no one had identified that hole doping of the
-    FeAs layers was the missing ingredient to unlock high T_c in this structure type.
+  why_it_failed: Across the vast ThCr₂Si₂-type family, superconductivity had only
+    been observed below 5 K (with the rare borocarbide exception at 26 K), and no
+    one had identified that hole doping of the FeAs layers was the missing ingredient
+    to unlock high T_c in this structure type.
   span: s:007
 operator_interface:
   requires:
   - A layered structure with an active sub-layer carrying net charge Q_active
-  - A spacer cation site hosting an ion whose valence differs from the original by ±1
-  - A known isostructural end-member compound with the substituting ion already in place
-  - A competing ordered phase (e.g., SDW or structural transition) that can be suppressed by carrier injection
+  - A spacer cation site hosting an ion whose valence differs from the original by
+    ±1
+  - A known isostructural end-member compound with the substituting ion already in
+    place
+  - A competing ordered phase (e.g., SDW or structural transition) that can be suppressed
+    by carrier injection
   produces:
-  - A new emergent phase (e.g., superconductivity) appearing below a critical temperature T_c
-  - Suppression of the competing ordered phase, confirmed by absence of symmetry-breaking signatures
-  - A tunable doping window bounded by loss of the emergent phase at both under- and over-doping limits
+  - A new emergent phase (e.g., superconductivity) appearing below a critical temperature
+    T_c
+  - Suppression of the competing ordered phase, confirmed by absence of symmetry-breaking
+    signatures
+  - A tunable doping window bounded by loss of the emergent phase at both under- and
+    over-doping limits
   conflicts_with:
   - Substituting ion has too large an ionic radius mismatch to maintain phase purity
-  - Valence mismatch does not inject carriers into the active layer (wrong sign or magnitude)
+  - Valence mismatch does not inject carriers into the active layer (wrong sign or
+    magnitude)
   - Doping level exceeds the structural stability window, causing phase decomposition
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selective substitution of one atomic species at a non-active lattice site with a chemically
-    similar species of different valence, thereby injecting or removing charge carriers into a spatially
-    separated active sub-layer and suppressing a competing ordered phase to reveal a new emergent phase.
+  abstract_form: 'Selective substitution of one atomic species at a non-active lattice
+    site with a chemically similar species of different valence, thereby injecting
+    or removing charge carriers into a spatially separated active sub-layer and suppressing
+    a competing ordered phase to reveal a new emergent phase.
 
     '
-  before_state: 'A layered crystalline structure in which an active sub-layer carries net charge and hosts
-    a competing ordered phase (spin-density-wave or structural distortion) at low temperature, while the
-    parent compound remains in a trivial metallic or insulating ground state with no emergent phase.
+  before_state: 'A layered crystalline structure in which an active sub-layer carries
+    net charge and hosts a competing ordered phase (spin-density-wave or structural
+    distortion) at low temperature, while the parent compound remains in a trivial
+    metallic or insulating ground state with no emergent phase.
 
     '
-  obstacle: 'The active sub-layer cannot be directly doped because it is structurally rigid and chemically
-    fixed; prior attempts to dope via the active layer or via electron-doping at the spacer site failed
-    to achieve sufficient carrier density, leaving the competing ordered phase intact and the emergent
-    phase inaccessible.
+  obstacle: 'The active sub-layer cannot be directly doped because it is structurally
+    rigid and chemically fixed; prior attempts to dope via the active layer or via
+    electron-doping at the spacer site failed to achieve sufficient carrier density,
+    leaving the competing ordered phase intact and the emergent phase inaccessible.
 
     '
-  transformation: 'Replace a fraction x of spacer-site cations (valence +2) with a chemically similar
-    cation of lower valence (+1) and comparable ionic radius, exploiting a known isostructural end-member
-    to ensure phase stability; this injects x holes per formula unit into the active sub-layer, linearly
-    suppressing the competing order parameter until it vanishes and a new ground state emerges.
+  transformation: 'Replace a fraction x of spacer-site cations (valence +2) with a
+    chemically similar cation of lower valence (+1) and comparable ionic radius, exploiting
+    a known isostructural end-member to ensure phase stability; this injects x holes
+    per formula unit into the active sub-layer, linearly suppressing the competing
+    order parameter until it vanishes and a new ground state emerges.
 
     '
-  invariant_exploited: 'Charge neutrality is preserved globally: each monovalent substitution at the spacer
-    site transfers exactly one hole to the active sub-layer, maintaining a strict linear relationship
-    between substitution fraction and carrier density (holes = x per formula unit, or x/2 per active-layer
-    unit in a two-unit-cell formula).
+  invariant_exploited: 'Charge neutrality is preserved globally: each monovalent substitution
+    at the spacer site transfers exactly one hole to the active sub-layer, maintaining
+    a strict linear relationship between substitution fraction and carrier density
+    (holes = x per formula unit, or x/2 per active-layer unit in a two-unit-cell formula).
 
     '
-  cost_paid: 'Substitutional disorder at the spacer site introduces lattice strain and potential impurity
-    scattering; phase purity is limited to ~94% with residual secondary-phase inclusions (~6%); the doping
-    window is narrow (x ≈ 0.3–0.4), beyond which the emergent phase is lost; the pairing mechanism remains
-    unconventional and not fully explained by any single theoretical framework.
+  cost_paid: 'Substitutional disorder at the spacer site introduces lattice strain
+    and potential impurity scattering; phase purity is limited to ~94% with residual
+    secondary-phase inclusions (~6%); the doping window is narrow (x ≈ 0.3–0.4), beyond
+    which the emergent phase is lost; the pairing mechanism remains unconventional
+    and not fully explained by any single theoretical framework.
 
     '
   preconditions:
-  - The active sub-layer must carry a well-defined net charge that can be tuned by remote doping
-  - A competing ordered phase must exist that is sensitive to carrier concentration and can be fully suppressed
-  - A chemically similar substituting ion of different valence and comparable ionic radius must be known
-    to form an isostructural end-member compound
-  - The substitution site must be structurally tolerant of disorder without collapsing the host lattice
+  - The active sub-layer must carry a well-defined net charge that can be tuned by
+    remote doping
+  - A competing ordered phase must exist that is sensitive to carrier concentration
+    and can be fully suppressed
+  - A chemically similar substituting ion of different valence and comparable ionic
+    radius must be known to form an isostructural end-member compound
+  - The substitution site must be structurally tolerant of disorder without collapsing
+    the host lattice
   failure_modes:
-  - Substituting ion has incompatible ionic radius, preventing sufficient solid-solution range or causing
-    phase decomposition
-  - Valence mismatch injects carriers of the wrong type or insufficient magnitude to suppress the competing
-    order
-  - Over-doping (x too large) drives the system past the optimal doping level into a non-emergent or structurally
-    unstable regime
-  - Under-doping (x too small) leaves the competing ordered phase partially intact, preventing the emergent
-    phase from appearing
+  - Substituting ion has incompatible ionic radius, preventing sufficient solid-solution
+    range or causing phase decomposition
+  - Valence mismatch injects carriers of the wrong type or insufficient magnitude
+    to suppress the competing order
+  - Over-doping (x too large) drives the system past the optimal doping level into
+    a non-emergent or structurally unstable regime
+  - Under-doping (x too small) leaves the competing ordered phase partially intact,
+    preventing the emergent phase from appearing
 sources:
 - id: ARXIV-0805.4630
   title: Superconductivity at 38 K in the Iron Arsenide (Ba1−xKx)Fe2As2
@@ -168,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,93 +12,105 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 56b8de1cf4f2cc616578d5c09732c62d825247b705262d98e833fc7e697d6226
-one_sentence_insight: Any two-state rate estimator's bias is controlled by a single overlap prefactor
-  alpha, and fitting the autocorrelation tail at multiple lag times eliminates the slow 1/tau error floor.
-the_trick: Expand the observed correlation function in the true eigenfunctions of the full-phase-space
-  transfer operator, so every estimator's bias becomes an explicit sum over overlaps and fast-mode contamination
-  terms. This decomposition separates the two independent error sources — trial-function quality (alpha)
-  and lag-time choice (tau) — making each analytically quantifiable and jointly optimizable.
-counterfactual: Without the spectral decomposition, one cannot see that transition-state theory always
-  overestimates the rate by capturing all fast modes, nor that single-lag estimators have error decaying
-  only as 1/tau. One would lack any principled way to choose a lag time or diagnose how poor a reaction
-  coordinate degrades a rate estimate.
+one_sentence_insight: Any two-state rate estimator's bias is controlled by a single
+  overlap prefactor alpha, and fitting the autocorrelation tail at multiple lag times
+  eliminates the slow 1/tau error floor.
+the_trick: Expand the observed correlation function in the true eigenfunctions of
+  the full-phase-space transfer operator, so every estimator's bias becomes an explicit
+  sum over overlaps and fast-mode contamination terms. This decomposition separates
+  the two independent error sources — trial-function quality (alpha) and lag-time
+  choice (tau) — making each analytically quantifiable and jointly optimizable.
+counterfactual: Without the spectral decomposition, one cannot see that transition-state
+  theory always overestimates the rate by capturing all fast modes, nor that single-lag
+  estimators have error decaying only as 1/tau. One would lack any principled way
+  to choose a lag time or diagnose how poor a reaction coordinate degrades a rate
+  estimate.
 enabling_conditions:
-- Full-phase-space dynamics are Markovian with detailed balance and a unique stationary density
+- Full-phase-space dynamics are Markovian with detailed balance and a unique stationary
+  density
 - The system is at equilibrium (no external driving or non-equilibrium forcing)
-- The observed signal is a projection of the full state, possibly blurred by measurement noise
-- The slowest non-trivial relaxation mode kappa_2 is well-separated from faster modes kappa_3 (spectral
-  gap exists)
+- The observed signal is a projection of the full state, possibly blurred by measurement
+  noise
+- The slowest non-trivial relaxation mode kappa_2 is well-separated from faster modes
+  kappa_3 (spectral gap exists)
 - Data-rich regime where statistical noise at large lag times is manageable
 problem_structure:
-  objects: Transition density over full phase space, its eigenfunctions psi_i and eigenvalues lambda_i(tau)
-    = exp(-kappa_i * tau) of the transfer operator; a trial function psi_tilde_2 projected onto the observed
-    coordinate y; the observed autocorrelation function lambda_tilde_2(tau).
-  unknown: The true slowest non-trivial rate kappa_2, or equivalently the exact two-state rate constant
-    recoverable from a possibly poor or noisy observed signal.
-  constraints: Detailed balance holds; stationary density mu(x) is unique; the trial function is normalized;
-    the autocorrelation lambda_tilde_2(tau) is not constrained to equal 1 at tau=0; measurement noise
-    convolves the projected signal but preserves the eigenvalue spectrum.
-  objective: Minimize the systematic (bias) error of the rate estimator by jointly optimizing the trial
-    function quality (alpha) and the lag-time strategy, proving that multi-lag tail fitting achieves exponentially
-    small error.
-  regime: Data-rich, equilibrium, Markovian regime with a clear spectral gap between the slow mode kappa_2
-    and faster modes kappa_3; systematic error dominates over statistical error.
-  invariants: The eigenvalue spectrum of the transfer operator is preserved under projection onto the
-    observed coordinate; the overlap alpha = <psi_tilde_2, psi_2>_mu^2 is invariant to the choice of lag
-    time; all estimators systematically overestimate the true rate.
+  objects: Transition density over full phase space, its eigenfunctions psi_i and
+    eigenvalues lambda_i(tau) = exp(-kappa_i * tau) of the transfer operator; a trial
+    function psi_tilde_2 projected onto the observed coordinate y; the observed autocorrelation
+    function lambda_tilde_2(tau).
+  unknown: The true slowest non-trivial rate kappa_2, or equivalently the exact two-state
+    rate constant recoverable from a possibly poor or noisy observed signal.
+  constraints: Detailed balance holds; stationary density mu(x) is unique; the trial
+    function is normalized; the autocorrelation lambda_tilde_2(tau) is not constrained
+    to equal 1 at tau=0; measurement noise convolves the projected signal but preserves
+    the eigenvalue spectrum.
+  objective: Minimize the systematic (bias) error of the rate estimator by jointly
+    optimizing the trial function quality (alpha) and the lag-time strategy, proving
+    that multi-lag tail fitting achieves exponentially small error.
+  regime: Data-rich, equilibrium, Markovian regime with a clear spectral gap between
+    the slow mode kappa_2 and faster modes kappa_3; systematic error dominates over
+    statistical error.
+  invariants: The eigenvalue spectrum of the transfer operator is preserved under
+    projection onto the observed coordinate; the overlap alpha = <psi_tilde_2, psi_2>_mu^2
+    is invariant to the choice of lag time; all estimators systematically overestimate
+    the true rate.
 failed_attempts:
 - approach: Transition-state theory (TST) with a dividing surface
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: TST requires a clean dividing surface that separates reactants from products, but when
-    the observed order parameter is a poor reaction coordinate or measurement noise blurs kinetically
-    distinct states, no such surface exists in the observed signal.
+  why_it_failed: TST requires a clean dividing surface that separates reactants from
+    products, but when the observed order parameter is a poor reaction coordinate
+    or measurement noise blurs kinetically distinct states, no such surface exists
+    in the observed signal.
   span: s:009
 - approach: Reactive flux and correlation-function integration at a single lag time
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Single-lag estimators have error bounded by -ln(alpha)/tau, which decays only as 1/tau,
-    and increasing tau to reduce this error is limited by growing statistical noise in the autocorrelation
-    tail.
+  why_it_failed: Single-lag estimators have error bounded by -ln(alpha)/tau, which
+    decays only as 1/tau, and increasing tau to reduce this error is limited by growing
+    statistical noise in the autocorrelation tail.
   span: s:039
 - approach: Hidden Markov Models for overlapping states
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: HMMs require specifying a probability model of the measurement process, and if this model
-    is misspecified the resulting rate estimate carries uncontrolled bias, making the approach model-dependent
-    rather than model-free.
+  why_it_failed: HMMs require specifying a probability model of the measurement process,
+    and if this model is misspecified the resulting rate estimate carries uncontrolled
+    bias, making the approach model-dependent rather than model-free.
   span: s:010
 - approach: Dividing-surface methods (number-correlation counting, MSM-based counting)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods implicitly or explicitly construct a trial function that is generally not
-    the true eigenfunction, so the autocorrelation is contaminated by a prefactor alpha < 1 and fast-mode
-    contributions, and no clean state separation may exist in the observed signal to define a dividing
-    surface at all.
+  why_it_failed: These methods implicitly or explicitly construct a trial function
+    that is generally not the true eigenfunction, so the autocorrelation is contaminated
+    by a prefactor alpha < 1 and fast-mode contributions, and no clean state separation
+    may exist in the observed signal to define a dividing surface at all.
   span: s:031
 operator_interface:
   requires:
-  - A scalar or low-dimensional observed time series y(t) sampled from a system with an underlying Markovian,
-    detailed-balance-satisfying dynamics
-  - A computable autocorrelation function c(tau) of the observed signal at multiple lag times
-  - A spectral gap between the slowest non-trivial rate kappa_2 and the next rate kappa_3 (kappa_3 > kappa_2)
-    so that fast modes decay before the fitting window
+  - A scalar or low-dimensional observed time series y(t) sampled from a system with
+    an underlying Markovian, detailed-balance-satisfying dynamics
+  - A computable autocorrelation function c(tau) of the observed signal at multiple
+    lag times
+  - A spectral gap between the slowest non-trivial rate kappa_2 and the next rate
+    kappa_3 (kappa_3 > kappa_2) so that fast modes decay before the fitting window
   produces:
-  - An unbiased estimate of the slowest non-trivial rate kappa_2 with systematic error decaying exponentially
-    in the first fitting lag tau_1
-  - A quality metric alpha (overlap prefactor) quantifying how well the trial observable captures the
-    true slow eigenmode
+  - An unbiased estimate of the slowest non-trivial rate kappa_2 with systematic error
+    decaying exponentially in the first fitting lag tau_1
+  - A quality metric alpha (overlap prefactor) quantifying how well the trial observable
+    captures the true slow eigenmode
   - Rigorous upper and lower error bounds on any single-lag rate estimator
   conflicts_with:
-  - Systems without detailed balance or with non-equilibrium driving (Markovianity of the transfer operator
-    is broken)
-  - Signals filtered with a memory window W comparable to the timescale of interest (filtering destroys
-    Markovianity)
-  - Systems with three or more kinetically distinct states (two-state projection is insufficient without
-    extension)
+  - Systems without detailed balance or with non-equilibrium driving (Markovianity
+    of the transfer operator is broken)
+  - Signals filtered with a memory window W comparable to the timescale of interest
+    (filtering destroys Markovianity)
+  - Systems with three or more kinetically distinct states (two-state projection is
+    insufficient without extension)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Expand a noisy observed autocorrelation function in the eigenbasis of a
+  abstract_form: 'Expand a noisy observed autocorrelation function in the eigenbasis
+    of a
 
     Markov transfer operator, identify the slowest non-trivial decay rate by
 
@@ -122,7 +134,8 @@ operator_card:
     with unknown weights.
 
     '
-  obstacle: 'Any trial function psi_tilde used to estimate the slowest rate kappa_2 has
+  obstacle: 'Any trial function psi_tilde used to estimate the slowest rate kappa_2
+    has
 
     overlap alpha < 1 with the true eigenfunction psi_2, so its autocorrelation
 
@@ -162,7 +175,8 @@ operator_card:
     c * ((1 - alpha)/alpha) * exp(-tau_1 * (kappa_3 - kappa_2)).
 
     '
-  invariant_exploited: 'Orthogonality of the transfer-operator eigenfunctions under the stationary
+  invariant_exploited: 'Orthogonality of the transfer-operator eigenfunctions under
+    the stationary
 
     measure mu: the eigenfunction expansion is exact, so the observed
 
@@ -189,23 +203,25 @@ operator_card:
 
     '
   preconditions:
-  - Full-phase-space dynamics are Markovian with detailed balance and a unique stationary density
-  - A spectral gap exists between the slowest non-trivial rate kappa_2 and the next rate kappa_3
-  - The observed signal is a projection (possibly noisy) of the full-phase-space state, not an externally
-    driven or non-equilibrium observable
-  - Any filtering applied to the signal has memory W much smaller than the timescale of interest (W <<
-    1/kappa_2)
+  - Full-phase-space dynamics are Markovian with detailed balance and a unique stationary
+    density
+  - A spectral gap exists between the slowest non-trivial rate kappa_2 and the next
+    rate kappa_3
+  - The observed signal is a projection (possibly noisy) of the full-phase-space state,
+    not an externally driven or non-equilibrium observable
+  - Any filtering applied to the signal has memory W much smaller than the timescale
+    of interest (W << 1/kappa_2)
   failure_modes:
-  - Non-equilibrium or externally driven dynamics violate detailed balance, invalidating the transfer-operator
-    eigenfunction expansion
-  - Signal filtering with memory comparable to the kinetic timescale destroys Markovianity and breaks
-    the spectral decomposition
-  - Systems with three or more kinetically distinct states require multi-state extension; the two-state
-    projection is insufficient
-  - If the measurement apparatus itself alters the kinetics (e.g., slow probe diffusion), the estimated
-    rate reflects the combined system, not the bare process
-  - In the data-poor regime (short trajectories), statistical noise dominates and the systematic-error
-    bounds become vacuous
+  - Non-equilibrium or externally driven dynamics violate detailed balance, invalidating
+    the transfer-operator eigenfunction expansion
+  - Signal filtering with memory comparable to the kinetic timescale destroys Markovianity
+    and breaks the spectral decomposition
+  - Systems with three or more kinetically distinct states require multi-state extension;
+    the two-state projection is insufficient
+  - If the measurement apparatus itself alters the kinetics (e.g., slow probe diffusion),
+    the estimated rate reflects the combined system, not the bare process
+  - In the data-poor regime (short trajectories), statistical noise dominates and
+    the systematic-error bounds become vacuous
 sources:
 - id: ARXIV-1207.0225
   title: Spectral rate theory for projected two-state kinetics
@@ -251,6 +267,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

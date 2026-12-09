@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6722431
 kind: solved_problem
-title: A clinically applicable approach to continuous prediction of future acute kidney injury
+title: A clinically applicable approach to continuous prediction of future acute kidney
+  injury
 year: 2019
 streams:
 - ai-solved-science
@@ -12,139 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5689f664db74576f11348575f3d1b386d746f7bb93fd51294657224efa7c4c24
-one_sentence_insight: A recurrent neural network reading electronic health records sequentially can continuously
-  predict acute kidney injury up to 48 hours ahead, catching over half of inpatient episodes.
-the_trick: The model uses a multi-layer Simple Recurrent Unit network with highway connections over 6-hour
-  event windows, processing each patient's record as a sequence rather than a static feature vector. A
-  cumulative distribution function layer enforces monotonicity across eight prediction horizons, and a
-  multitask auxiliary objective predicting seven future lab values improves generalisation under severe
-  class imbalance by roughly 3% PR AUC.
-counterfactual: Without the sequential RNN architecture, gradient-boosted trees on 3,599 manually curated
-  clinical features detect only 36.0% of inpatient AKI episodes at matched precision, a drop of nearly
-  20 percentage points. The curated feature set, selected by six clinicians, still falls substantially
-  short of what the end-to-end sequence model learns automatically.
+one_sentence_insight: A recurrent neural network reading electronic health records
+  sequentially can continuously predict acute kidney injury up to 48 hours ahead,
+  catching over half of inpatient episodes.
+the_trick: The model uses a multi-layer Simple Recurrent Unit network with highway
+  connections over 6-hour event windows, processing each patient's record as a sequence
+  rather than a static feature vector. A cumulative distribution function layer enforces
+  monotonicity across eight prediction horizons, and a multitask auxiliary objective
+  predicting seven future lab values improves generalisation under severe class imbalance
+  by roughly 3% PR AUC.
+counterfactual: Without the sequential RNN architecture, gradient-boosted trees on
+  3,599 manually curated clinical features detect only 36.0% of inpatient AKI episodes
+  at matched precision, a drop of nearly 20 percentage points. The curated feature
+  set, selected by six clinicians, still falls substantially short of what the end-to-end
+  sequence model learns automatically.
 enabling_conditions:
-- 703,782 adult patients from 172 inpatient and 1,062 outpatient VA sites providing approximately 6 billion
-  independent entries for training
-- Discrete presence features encoding normal, low, high, very low, and very high categories instead of
-  imputing missing values
-- KDIGO-based ground-truth labelling with states propagated forward for at most 4 days to capture the
-  lag between injury onset and creatinine elevation
-- Leakage prevention by shifting pre-confirmation diagnoses to the end of each admission, making reported
-  performance conservative
-- Isotonic regression calibration of ensemble predictions verified via Brier scores and reliability plots
+- 703,782 adult patients from 172 inpatient and 1,062 outpatient VA sites providing
+  approximately 6 billion independent entries for training
+- Discrete presence features encoding normal, low, high, very low, and very high categories
+  instead of imputing missing values
+- KDIGO-based ground-truth labelling with states propagated forward for at most 4
+  days to capture the lag between injury onset and creatinine elevation
+- Leakage prevention by shifting pre-confirmation diagnoses to the end of each admission,
+  making reported performance conservative
+- Isotonic regression calibration of ensemble predictions verified via Brier scores
+  and reliability plots
 problem_structure:
-  objects: Sequences of sparse, high-dimensional electronic health record events (lab values, diagnoses,
-    medications, vitals) grouped into 6-hour temporal windows per patient, with three historical aggregate
-    representations spanning 48 hours, 6 months, and 5 years.
-  unknown: A continuous, individual-level probability map from each 6-hour time step to the likelihood
-    of acute kidney injury occurring at any severity within the next 48 hours, monotonically non-decreasing
-    across eight prediction horizons from 6h to 72h.
-  constraints: Monotonicity across prediction horizons (shorter-window probability must not exceed longer-window
-    probability), no imputation of missing values, temporal causality enforced by shifting late-arriving
-    diagnoses, and severe class imbalance inherent to rare adverse events in inpatient populations.
-  objective: Maximize sensitivity (recall) of AKI detection at a fixed precision threshold, with particular
-    emphasis on catching severe outcomes such as episodes requiring dialysis, while maintaining calibrated
-    probability estimates.
-  regime: Large-scale clinical regime with approximately 700,000 patients and 6 billion data entries,
-    where the signal-to-noise ratio is low due to sparse, irregularly sampled observations and the base
-    rate of AKI is small relative to total admissions.
-  invariants: AKI presence in a shorter prediction window implies presence in any longer window (monotonicity),
-    serum creatinine elevation lags behind actual renal injury (temporal lag invariant), and the KDIGO
-    ground-truth definition is deterministic given creatinine trajectories.
+  objects: Sequences of sparse, high-dimensional electronic health record events (lab
+    values, diagnoses, medications, vitals) grouped into 6-hour temporal windows per
+    patient, with three historical aggregate representations spanning 48 hours, 6
+    months, and 5 years.
+  unknown: A continuous, individual-level probability map from each 6-hour time step
+    to the likelihood of acute kidney injury occurring at any severity within the
+    next 48 hours, monotonically non-decreasing across eight prediction horizons from
+    6h to 72h.
+  constraints: Monotonicity across prediction horizons (shorter-window probability
+    must not exceed longer-window probability), no imputation of missing values, temporal
+    causality enforced by shifting late-arriving diagnoses, and severe class imbalance
+    inherent to rare adverse events in inpatient populations.
+  objective: Maximize sensitivity (recall) of AKI detection at a fixed precision threshold,
+    with particular emphasis on catching severe outcomes such as episodes requiring
+    dialysis, while maintaining calibrated probability estimates.
+  regime: Large-scale clinical regime with approximately 700,000 patients and 6 billion
+    data entries, where the signal-to-noise ratio is low due to sparse, irregularly
+    sampled observations and the base rate of AKI is small relative to total admissions.
+  invariants: AKI presence in a shorter prediction window implies presence in any
+    longer window (monotonicity), serum creatinine elevation lags behind actual renal
+    injury (temporal lag invariant), and the KDIGO ground-truth definition is deterministic
+    given creatinine trajectories.
 failed_attempts:
 - approach: Rule-based alerts tied to serum creatinine thresholds
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Rule-based alerts depended on changes in serum creatinine, but creatinine elevation lags
-    behind actual renal injury, meaning the observable signal arrives too late for actionable intervention,
-    and there was no evidence these alerts improved patient outcomes.
+  why_it_failed: Rule-based alerts depended on changes in serum creatinine, but creatinine
+    elevation lags behind actual renal injury, meaning the observable signal arrives
+    too late for actionable intervention, and there was no evidence these alerts improved
+    patient outcomes.
   span: s:003
 - approach: Existing sequential AKI risk models from electronic health records
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior sequential models either did not demonstrate a clinically-applicable level of predictive
-    performance or focused on predictions across a short time horizon, leaving insufficient lead time
-    for clinical assessment and intervention.
+  why_it_failed: Prior sequential models either did not demonstrate a clinically-applicable
+    level of predictive performance or focused on predictions across a short time
+    horizon, leaving insufficient lead time for clinical assessment and intervention.
   span: s:004
 - approach: Gradient-boosted trees on 3,599 manually curated clinical features
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even with 3,599 clinically relevant features selected by six clinicians and extended
-    with 36 of the most salient features discovered by the deep learning model, the curated baseline detected
-    only 36.0% of inpatient AKI episodes at matched precision, substantially below the 55.8% achieved
-    by the sequential deep learning approach.
+  why_it_failed: Even with 3,599 clinically relevant features selected by six clinicians
+    and extended with 36 of the most salient features discovered by the deep learning
+    model, the curated baseline detected only 36.0% of inpatient AKI episodes at matched
+    precision, substantially below the 55.8% achieved by the sequential deep learning
+    approach.
   span: s:009
 operator_interface:
   requires:
-  - Temporally ordered event sequences with discrete presence/absence encoding (no imputation of missing
-    values)
-  - A monotonicity constraint on multi-horizon outputs (shorter-window event implies longer-window event)
-  - Auxiliary prediction targets correlated with the primary outcome to regularize under class imbalance
+  - Temporally ordered event sequences with discrete presence/absence encoding (no
+    imputation of missing values)
+  - A monotonicity constraint on multi-horizon outputs (shorter-window event implies
+    longer-window event)
+  - Auxiliary prediction targets correlated with the primary outcome to regularize
+    under class imbalance
   produces:
-  - Monotonically non-decreasing multi-horizon risk probabilities with calibrated isotonic outputs
-  - Continuous risk scores at fixed temporal resolution (6-hour steps) replacing discrete threshold alerts
+  - Monotonically non-decreasing multi-horizon risk probabilities with calibrated
+    isotonic outputs
+  - Continuous risk scores at fixed temporal resolution (6-hour steps) replacing discrete
+    threshold alerts
   conflicts_with:
-  - Systems where the ground-truth label definition itself lags behind the true onset of the target phenomenon
-    (ceiling on achievable lead time)
-  - Populations under-represented in training data where learned representations do not generalize
+  - Systems where the ground-truth label definition itself lags behind the true onset
+    of the target phenomenon (ceiling on achievable lead time)
+  - Populations under-represented in training data where learned representations do
+    not generalize
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A recurrent network amortizes sequential inference over high-dimensional sparse event
-    streams by embedding each time-step into a low-dimensional representation, propagating context through
-    a multi-layer recurrent architecture with highway connections, and enforcing monotonicity across multiple
-    prediction horizons via a cumulative-distribution-function output layer, while auxiliary prediction
-    tasks on correlated continuous targets regularize the shared representation under severe class imbalance.
+  abstract_form: 'A recurrent network amortizes sequential inference over high-dimensional
+    sparse event streams by embedding each time-step into a low-dimensional representation,
+    propagating context through a multi-layer recurrent architecture with highway
+    connections, and enforcing monotonicity across multiple prediction horizons via
+    a cumulative-distribution-function output layer, while auxiliary prediction tasks
+    on correlated continuous targets regularize the shared representation under severe
+    class imbalance.
 
     '
-  before_state: 'A stream of temporally ordered, high-dimensional sparse event records (discrete presence
-    indicators, capped-and-normalised numerical aggregates at multiple lookback scales) with a rare binary
-    outcome to be predicted at multiple future horizons.
+  before_state: 'A stream of temporally ordered, high-dimensional sparse event records
+    (discrete presence indicators, capped-and-normalised numerical aggregates at multiple
+    lookback scales) with a rare binary outcome to be predicted at multiple future
+    horizons.
 
     '
-  obstacle: 'Manually curated feature-engineered baselines plateau at a detection ceiling (≈36% recall
-    at matched precision) because the combinatorial space of clinically relevant temporal interactions
-    exceeds what hand-selected features can capture, and threshold-based rules on the primary biomarker
-    lag behind the true onset of the target phenomenon.
+  obstacle: 'Manually curated feature-engineered baselines plateau at a detection
+    ceiling (≈36% recall at matched precision) because the combinatorial space of
+    clinically relevant temporal interactions exceeds what hand-selected features
+    can capture, and threshold-based rules on the primary biomarker lag behind the
+    true onset of the target phenomenon.
 
     '
-  transformation: '(1) Embed each sparse feature group via a deep MLP with residual connections and L1
-    regularisation into a fixed-dimensional dense vector; (2) feed the embedded sequence into a stacked
-    multi-layer SRU with highway connections to build a context-aware hidden state; (3) project the hidden
-    state through a CDF layer that enforces monotonic non-decreasing risk across ordered prediction horizons;
-    (4) train end-to-end with a weighted-sum loss combining cross-entropy on the primary outcome and squared
-    loss on auxiliary continuous targets.
+  transformation: '(1) Embed each sparse feature group via a deep MLP with residual
+    connections and L1 regularisation into a fixed-dimensional dense vector; (2) feed
+    the embedded sequence into a stacked multi-layer SRU with highway connections
+    to build a context-aware hidden state; (3) project the hidden state through a
+    CDF layer that enforces monotonic non-decreasing risk across ordered prediction
+    horizons; (4) train end-to-end with a weighted-sum loss combining cross-entropy
+    on the primary outcome and squared loss on auxiliary continuous targets.
 
     '
-  invariant_exploited: 'Temporal monotonicity of cumulative event probability: if an event is predicted
-    within a shorter horizon, it must also be predicted within any longer horizon. This structural constraint
-    reduces the effective hypothesis space and improves sample efficiency under class imbalance.
+  invariant_exploited: 'Temporal monotonicity of cumulative event probability: if
+    an event is predicted within a shorter horizon, it must also be predicted within
+    any longer horizon. This structural constraint reduces the effective hypothesis
+    space and improves sample efficiency under class imbalance.
 
     '
-  cost_paid: 'Large-scale training on hundreds of thousands of patient sequences (billions of entries)
-    with deep recurrent architecture; auxiliary-task loss weighting requires tuning; isotonic calibration
-    adds a post-hoc fitting step; the model is opaque relative to rule-based thresholds, requiring calibration
-    diagnostics (Brier scores, reliability plots) for clinical trust.
+  cost_paid: 'Large-scale training on hundreds of thousands of patient sequences (billions
+    of entries) with deep recurrent architecture; auxiliary-task loss weighting requires
+    tuning; isotonic calibration adds a post-hoc fitting step; the model is opaque
+    relative to rule-based thresholds, requiring calibration diagnostics (Brier scores,
+    reliability plots) for clinical trust.
 
     '
   preconditions:
-  - Events must be representable as temporally ordered sequences with discrete presence/absence encoding
-    at a fixed temporal resolution
-  - The target event must satisfy a natural monotonicity constraint across prediction horizons (presence
-    in a shorter window implies presence in a longer window)
-  - Auxiliary continuous targets correlated with the primary outcome must be available for multitask regularization
-  - Training data must be large enough to amortize the recurrent architecture (order of 10^5–10^6 sequences)
+  - Events must be representable as temporally ordered sequences with discrete presence/absence
+    encoding at a fixed temporal resolution
+  - The target event must satisfy a natural monotonicity constraint across prediction
+    horizons (presence in a shorter window implies presence in a longer window)
+  - Auxiliary continuous targets correlated with the primary outcome must be available
+    for multitask regularization
+  - Training data must be large enough to amortize the recurrent architecture (order
+    of 10^5–10^6 sequences)
   failure_modes:
-  - If the ground-truth label definition itself lags behind true onset (e.g., biomarker-based criteria),
-    the model's achievable lead time is capped by the label lag
+  - If the ground-truth label definition itself lags behind true onset (e.g., biomarker-based
+    criteria), the model's achievable lead time is capped by the label lag
   - Performance degrades on demographic subgroups under-represented in training data
-  - The monotonicity constraint is violated if the target phenomenon can resolve and recur within the
-    prediction window, causing CDF-layer probability mass to be misallocated
-  - Auxiliary tasks that are uncorrelated with the primary outcome add noise rather than regularization
-    signal
+  - The monotonicity constraint is violated if the target phenomenon can resolve and
+    recur within the prediction window, causing CDF-layer probability mass to be misallocated
+  - Auxiliary tasks that are uncorrelated with the primary outcome add noise rather
+    than regularization signal
 sources:
 - id: PMC-6722431
-  title: A clinically applicable approach to continuous prediction of future acute kidney injury
+  title: A clinically applicable approach to continuous prediction of future acute
+    kidney injury
   url: https://doi.org/10.1038/s41586-019-1390-1
 solves:
 - P-a-clinically-applicable-approach-to-continuous-predictio
@@ -188,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

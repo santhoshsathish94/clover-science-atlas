@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2505.21357
 kind: solved_problem
-title: 'AgriFM: A multi-source temporal remote sensing foundation model for Agriculture mapping'
+title: 'AgriFM: A multi-source temporal remote sensing foundation model for Agriculture
+  mapping'
 year: 2026
 streams:
 - earth-climate
@@ -12,71 +13,82 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 25b621413220883b165b4731e0c0f214526b7504faf11474b2d132870993720c
-one_sentence_insight: AgriFM synchronizes spatial and temporal downsampling inside a Video Swin Transformer
-  so it can ingest variable-length satellite time series while preserving multi-scale phenological detail
-  for global agriculture mapping.
-the_trick: A patch merging operation simultaneously compresses spatial resolution (via strided sampling
-  patterns) and temporal resolution (via mean pooling across consecutive frames), doubling channel depth
-  at each stage. This lets the backbone dynamically accept time series of 3 to 32 frames without fixed-window
-  constraints, maintaining consistent feature-map dimensions for the decoder regardless of input length.
-counterfactual: Without synchronized downsampling, standard ViT architectures apply aggressive fixed patch
-  windows (e.g., 16×16) that destroy subtle spatial-temporal differences needed for pixel-wise field boundary
-  delineation, and they cannot process variable-length temporal sequences at all. Existing Swin-based
-  remote sensing models that ignore temporal information are severely limited for crop monitoring, which
+one_sentence_insight: AgriFM synchronizes spatial and temporal downsampling inside
+  a Video Swin Transformer so it can ingest variable-length satellite time series
+  while preserving multi-scale phenological detail for global agriculture mapping.
+the_trick: A patch merging operation simultaneously compresses spatial resolution
+  (via strided sampling patterns) and temporal resolution (via mean pooling across
+  consecutive frames), doubling channel depth at each stage. This lets the backbone
+  dynamically accept time series of 3 to 32 frames without fixed-window constraints,
+  maintaining consistent feature-map dimensions for the decoder regardless of input
+  length.
+counterfactual: Without synchronized downsampling, standard ViT architectures apply
+  aggressive fixed patch windows (e.g., 16×16) that destroy subtle spatial-temporal
+  differences needed for pixel-wise field boundary delineation, and they cannot process
+  variable-length temporal sequences at all. Existing Swin-based remote sensing models
+  that ignore temporal information are severely limited for crop monitoring, which
   inherently requires observing growth cycles over time.
 enabling_conditions:
-- Multi-source satellite data (MODIS 250m/500m, Landsat-8/9 30m, Sentinel-2 10m/20m) available at global
-  scale
-- Geo-referenced land cover fractions from GLC_FCS30D product usable as automatic supervised pre-training
-  targets
+- Multi-source satellite data (MODIS 250m/500m, Landsat-8/9 30m, Sentinel-2 10m/20m)
+  available at global scale
+- Geo-referenced land cover fractions from GLC_FCS30D product usable as automatic
+  supervised pre-training targets
 - Video Swin Transformer backbone capable of hierarchical 3D patch embedding via Conv3D
-- Auxiliary teacher network with exponential moving average updates to filter supervision noise from reference
-  labels
-- Pre-training corpus of over 25 million globally distributed images spanning multiple sensors and resolutions
+- Auxiliary teacher network with exponential moving average updates to filter supervision
+  noise from reference labels
+- Pre-training corpus of over 25 million globally distributed images spanning multiple
+  sensors and resolutions
 problem_structure:
-  objects: Multi-source, multi-temporal satellite image sequences (MODIS, Landsat, Sentinel-2) represented
-    as 4D feature tensors (T, H, W, C) where T is temporal frames, H×W is spatial grid, and C is channel
-    depth.
-  unknown: Per-pixel agricultural land cover class and crop type maps at field-level spatial resolution,
-    derived from fused spatiotemporal features across multiple sensors and time steps.
-  constraints: Input temporal sequence length varies dynamically (3–32 frames) across regions and sensors;
-    spatial resolution differs by sensor (10m to 500m); reference land cover labels contain noise; temporal
-    downsampling factors are fixed per stage (factor 2 for stages 2–4).
-  objective: Minimize pixel-wise classification error for agricultural land and crop type mapping while
-    preserving fine-grained spatial boundaries and long-term phenological temporal patterns.
-  regime: Global-scale, multi-sensor, multi-temporal regime with over 25 million pre-training images spanning
-    heterogeneous spatial resolutions (10m–500m) and variable temporal sampling densities.
-  invariants: Channel depth doubles at each downsampling stage (C_{i+1} = 2·C_i); spatial and temporal
-    dimensions are reduced by fixed integer factors per stage; feature maps maintain consistent dimensions
-    for decoder fusion regardless of input sequence length.
+  objects: Multi-source, multi-temporal satellite image sequences (MODIS, Landsat,
+    Sentinel-2) represented as 4D feature tensors (T, H, W, C) where T is temporal
+    frames, H×W is spatial grid, and C is channel depth.
+  unknown: Per-pixel agricultural land cover class and crop type maps at field-level
+    spatial resolution, derived from fused spatiotemporal features across multiple
+    sensors and time steps.
+  constraints: Input temporal sequence length varies dynamically (3–32 frames) across
+    regions and sensors; spatial resolution differs by sensor (10m to 500m); reference
+    land cover labels contain noise; temporal downsampling factors are fixed per stage
+    (factor 2 for stages 2–4).
+  objective: Minimize pixel-wise classification error for agricultural land and crop
+    type mapping while preserving fine-grained spatial boundaries and long-term phenological
+    temporal patterns.
+  regime: Global-scale, multi-sensor, multi-temporal regime with over 25 million pre-training
+    images spanning heterogeneous spatial resolutions (10m–500m) and variable temporal
+    sampling densities.
+  invariants: Channel depth doubles at each downsampling stage (C_{i+1} = 2·C_i);
+    spatial and temporal dimensions are reduced by fixed integer factors per stage;
+    feature maps maintain consistent dimensions for decoder fusion regardless of input
+    sequence length.
 failed_attempts:
 - approach: Phenology-based approaches relying on fixed physical attributes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches depended on fixed physical attributes of crop growth cycles and struggled
-    to adapt across different geographic regions, limiting their generalizability for global agriculture
-    mapping.
+  why_it_failed: These approaches depended on fixed physical attributes of crop growth
+    cycles and struggled to adapt across different geographic regions, limiting their
+    generalizability for global agriculture mapping.
   span: s:004
 - approach: Traditional machine learning methods (e.g., Random Forests)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Random Forest and similar methods required extensive ground truth training data that
-    is often unavailable at the scale needed for global mapping, and they could not simultaneously understand
-    spatial and temporal contexts.
+  why_it_failed: Random Forest and similar methods required extensive ground truth
+    training data that is often unavailable at the scale needed for global mapping,
+    and they could not simultaneously understand spatial and temporal contexts.
   span: s:005
-- approach: Vision Transformer (ViT)-based Remote Sensing Foundation Models with fixed patch windows
+- approach: Vision Transformer (ViT)-based Remote Sensing Foundation Models with fixed
+    patch windows
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ViT architectures use fixed spatiotemporal patch windows (e.g., 16×16) whose inherent
-    downsampling is too aggressive, destroying the subtle spatial-temporal differences needed for pixel-wise
-    classification tasks like field boundary delineation.
+  why_it_failed: ViT architectures use fixed spatiotemporal patch windows (e.g., 16×16)
+    whose inherent downsampling is too aggressive, destroying the subtle spatial-temporal
+    differences needed for pixel-wise classification tasks like field boundary delineation.
   span: s:009
-- approach: Existing Swin-based Remote Sensing Foundation Models ignoring temporal information
+- approach: Existing Swin-based Remote Sensing Foundation Models ignoring temporal
+    information
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models typically ignored temporal information entirely, severely limiting their
-    applicability for crop monitoring which requires observing growth cycles over time rather than single-snapshot
-    analysis.
+  why_it_failed: These models typically ignored temporal information entirely, severely
+    limiting their applicability for crop monitoring which requires observing growth
+    cycles over time rather than single-snapshot analysis.
   span: s:010
 operator_interface:
   requires:
@@ -84,17 +96,19 @@ operator_interface:
   - Multi-scale ground-truth or pseudo-label supervision available at coarse resolution
   - Variable-length temporal sequences within a bounded range (e.g., 3–32 frames)
   produces:
-  - Hierarchical multi-scale feature maps with simultaneously reduced spatial and temporal resolution
-    and expanded channel depth
+  - Hierarchical multi-scale feature maps with simultaneously reduced spatial and
+    temporal resolution and expanded channel depth
   - Unified representation compatible with variable-length temporal inputs
-  - Multi-scale decoder-ready features preserving both fine spatial detail and coarse temporal context
+  - Multi-scale decoder-ready features preserving both fine spatial detail and coarse
+    temporal context
   conflicts_with:
-  - Tasks requiring strict temporal resolution preservation at every stage (fixed temporal downsampling
-    factors constrain this)
+  - Tasks requiring strict temporal resolution preservation at every stage (fixed
+    temporal downsampling factors constrain this)
   - Domains where reference supervision labels are unavailable or systematically biased
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A hierarchical feature extractor applies synchronized downsampling across two
+  abstract_form: 'A hierarchical feature extractor applies synchronized downsampling
+    across two
 
     orthogonal axes (spatial and temporal) simultaneously at each stage, reducing
 
@@ -103,7 +117,8 @@ operator_card:
     of variable-length multi-axis inputs within a single unified backbone.
 
     '
-  before_state: 'A multi-axis input signal (spatial grid × temporal sequence) of variable length,
+  before_state: 'A multi-axis input signal (spatial grid × temporal sequence) of variable
+    length,
 
     where prior methods either fix the temporal window length or process axes
 
@@ -112,7 +127,8 @@ operator_card:
     cross-axis detail needed for pixel-level discrimination.
 
     '
-  obstacle: 'Fixed, aggressive spatial patching (e.g., 16×16) irreversibly destroys subtle
+  obstacle: 'Fixed, aggressive spatial patching (e.g., 16×16) irreversibly destroys
+    subtle
 
     spatial-temporal differences; processing spatial and temporal axes separately
 
@@ -121,18 +137,22 @@ operator_card:
     variable-length sequential inputs.
 
     '
-  transformation: 'At each stage transition, apply a patch-merging operator that (1) reduces spatial
+  transformation: 'At each stage transition, apply a patch-merging operator that (1)
+    reduces spatial
 
-    resolution by a stride-based sampling pattern, (2) reduces temporal resolution by
+    resolution by a stride-based sampling pattern, (2) reduces temporal resolution
+    by
 
     mean pooling over consecutive frames, and (3) concatenates and linearly projects
 
     to double the channel dimension, producing a four-stage feature pyramid with
 
-    coarser spatial-temporal resolution and richer channel representations at each level.
+    coarser spatial-temporal resolution and richer channel representations at each
+    level.
 
     '
-  invariant_exploited: 'The hierarchical multi-scale structure of the input signal: fine-grained local
+  invariant_exploited: 'The hierarchical multi-scale structure of the input signal:
+    fine-grained local
 
     patterns are captured at early stages while coarse global context emerges at
 
@@ -141,7 +161,8 @@ operator_card:
     preserves total information capacity across stages.
 
     '
-  cost_paid: 'Temporal resolution is progressively halved at each stage (fixed factor of 2),
+  cost_paid: 'Temporal resolution is progressively halved at each stage (fixed factor
+    of 2),
 
     constraining the finest temporal detail available at deeper stages; pre-training
 
@@ -155,17 +176,19 @@ operator_card:
   preconditions:
   - Input must be representable as a tensor with separable spatial and temporal axes
   - Temporal sequence length must fall within the supported range (e.g., 3–32 frames)
-  - Multi-scale supervision (coarse labels) must be available for pre-training or fine-tuning
+  - Multi-scale supervision (coarse labels) must be available for pre-training or
+    fine-tuning
   failure_modes:
-  - If reference supervision labels are systematically noisy or biased, pre-training degrades despite
-    auxiliary teacher mitigation
-  - If the task requires preserving fine temporal resolution at all stages, the fixed per-stage temporal
-    downsampling factor destroys critical detail
-  - If input temporal sequences exceed the supported length range, the downsampling ratios cannot maintain
-    consistent feature map dimensions for the decoder
+  - If reference supervision labels are systematically noisy or biased, pre-training
+    degrades despite auxiliary teacher mitigation
+  - If the task requires preserving fine temporal resolution at all stages, the fixed
+    per-stage temporal downsampling factor destroys critical detail
+  - If input temporal sequences exceed the supported length range, the downsampling
+    ratios cannot maintain consistent feature map dimensions for the decoder
 sources:
 - id: ARXIV-2505.21357
-  title: 'AgriFM: A multi-source temporal remote sensing foundation model for Agriculture mapping'
+  title: 'AgriFM: A multi-source temporal remote sensing foundation model for Agriculture
+    mapping'
   url: https://doi.org/10.1016/j.rse.2026.115234
 solves:
 - P-agrifm-a-multi-source-temporal-remote-sensing-foundation
@@ -209,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

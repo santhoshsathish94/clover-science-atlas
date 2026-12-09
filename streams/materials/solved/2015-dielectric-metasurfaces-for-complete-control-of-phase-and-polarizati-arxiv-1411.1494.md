@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1411.1494
 kind: solved_problem
-title: Dielectric metasurfaces for complete control of phase and polarization with subwavelength spatial
-  resolution and high transmission
+title: Dielectric metasurfaces for complete control of phase and polarization with
+  subwavelength spatial resolution and high transmission
 year: 2015
 streams:
 - materials
@@ -13,145 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 27660b7984170b7e0c8a929de9549ca4ccd1cdcf084ba0059c04071508609dba
-one_sentence_insight: Elliptical silicon nano-posts on a flat surface act as tiny tunable waveguides whose
-  shape and rotation independently control polarization and phase of light with high efficiency.
-the_trick: Each elliptical post confines light inside the high-index material, creating two distinct effective
-  refractive indices along the ellipse's major and minor axes—this birefringence imparts different phase
-  delays to the two polarization components. Rotating the post rotates those birefringence axes, so three
-  geometric parameters (two diameters and one rotation angle) suffice to realize any symmetric unitary
+one_sentence_insight: Elliptical silicon nano-posts on a flat surface act as tiny
+  tunable waveguides whose shape and rotation independently control polarization and
+  phase of light with high efficiency.
+the_trick: Each elliptical post confines light inside the high-index material, creating
+  two distinct effective refractive indices along the ellipse's major and minor axes—this
+  birefringence imparts different phase delays to the two polarization components.
+  Rotating the post rotates those birefringence axes, so three geometric parameters
+  (two diameters and one rotation angle) suffice to realize any symmetric unitary
   Jones matrix at each subwavelength pixel.
-counterfactual: Without the weak-coupling regime—where light stays mostly inside each high-index post—rotating
-  individual posts would not reproduce the Jones matrix of rotating the entire array, and the local-pixel
-  approximation would collapse, making independent subwavelength polarization control impossible.
+counterfactual: Without the weak-coupling regime—where light stays mostly inside each
+  high-index post—rotating individual posts would not reproduce the Jones matrix of
+  rotating the entire array, and the local-pixel approximation would collapse, making
+  independent subwavelength polarization control impossible.
 enabling_conditions:
-- High-refractive-index contrast material (amorphous silicon, n = 3.56 at 915 nm) ensuring light is confined
-  inside posts (weak-coupling regime)
-- Subwavelength lattice constant (650 nm < 915 nm) preventing diffraction into spurious orders
-- Elliptical (not circular) post cross-section to break polarization degeneracy and produce tunable birefringence
-- Sufficient post height (715 nm) to span multiple Fabry-Pérot round-trips for full 2π phase coverage
-- Low-loss dielectric material (amorphous silicon rather than metal) enabling high transmission efficiencies
-  of 72–97%
+- High-refractive-index contrast material (amorphous silicon, n = 3.56 at 915 nm)
+  ensuring light is confined inside posts (weak-coupling regime)
+- Subwavelength lattice constant (650 nm < 915 nm) preventing diffraction into spurious
+  orders
+- Elliptical (not circular) post cross-section to break polarization degeneracy and
+  produce tunable birefringence
+- Sufficient post height (715 nm) to span multiple Fabry-Pérot round-trips for full
+  2π phase coverage
+- Low-loss dielectric material (amorphous silicon rather than metal) enabling high
+  transmission efficiencies of 72–97%
 problem_structure:
-  objects: Spatially varying polarization and phase profiles of transmitted light, represented as position-dependent
-    symmetric unitary Jones matrices acting on a two-dimensional polarization vector at each subwavelength
-    pixel.
-  unknown: The set of three geometric parameters (D_x, D_y, θ) at every pixel position that collectively
-    produce a prescribed spatially varying Jones matrix distribution across the metasurface aperture.
-  constraints: Each pixel must be subwavelength (pitch < λ) to avoid spurious diffraction orders; the
-    Jones matrix must be symmetric and unitary (lossless, reciprocal); the structure is a single thin
-    layer so phase delay is bounded by post height and material index contrast.
-  objective: Maximize transmission efficiency while achieving complete (arbitrary) polarization-and-phase
-    control at subwavelength resolution in a single planar layer.
-  regime: Subwavelength-pitch dielectric metasurface at near-infrared wavelength (915 nm design), operating
-    in the weak-coupling / low-Q Fabry-Pérot resonance regime where each post behaves as a quasi-independent
-    truncated waveguide.
-  invariants: Total transmitted power is conserved (unitary Jones matrix implies |det T| = 1); reciprocity
-    enforces Jones matrix symmetry (T_xy = T_yx); the hexagonal lattice symmetry constrains the maximum
-    achievable pixel density.
+  objects: Spatially varying polarization and phase profiles of transmitted light,
+    represented as position-dependent symmetric unitary Jones matrices acting on a
+    two-dimensional polarization vector at each subwavelength pixel.
+  unknown: The set of three geometric parameters (D_x, D_y, θ) at every pixel position
+    that collectively produce a prescribed spatially varying Jones matrix distribution
+    across the metasurface aperture.
+  constraints: Each pixel must be subwavelength (pitch < λ) to avoid spurious diffraction
+    orders; the Jones matrix must be symmetric and unitary (lossless, reciprocal);
+    the structure is a single thin layer so phase delay is bounded by post height
+    and material index contrast.
+  objective: Maximize transmission efficiency while achieving complete (arbitrary)
+    polarization-and-phase control at subwavelength resolution in a single planar
+    layer.
+  regime: Subwavelength-pitch dielectric metasurface at near-infrared wavelength (915
+    nm design), operating in the weak-coupling / low-Q Fabry-Pérot resonance regime
+    where each post behaves as a quasi-independent truncated waveguide.
+  invariants: Total transmitted power is conserved (unitary Jones matrix implies |det
+    T| = 1); reciprocity enforces Jones matrix symmetry (T_xy = T_yx); the hexagonal
+    lattice symmetry constrains the maximum achievable pixel density.
 failed_attempts:
-- approach: Plasmonic metasurfaces using metallic nanostructures (e.g., gold or silver antennas) to control
-    phase and polarization
+- approach: Plasmonic metasurfaces using metallic nanostructures (e.g., gold or silver
+    antennas) to control phase and polarization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Metallic nanostructures suffer from inherent ohmic absorption losses that impose a fundamental
-    efficiency ceiling, making them unsuitable for high-transmission applications where most of the incident
-    light must pass through.
+  why_it_failed: Metallic nanostructures suffer from inherent ohmic absorption losses
+    that impose a fundamental efficiency ceiling, making them unsuitable for high-transmission
+    applications where most of the incident light must pass through.
   span: s:003
-- approach: Dielectric metasurfaces with circular or isotropic nanopost geometries lacking independent
-    polarization control
+- approach: Dielectric metasurfaces with circular or isotropic nanopost geometries
+    lacking independent polarization control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing dielectric designs had not achieved the combination of complete polarization-and-phase
-    control, subwavelength pixel pitch, and high transmission efficiency simultaneously, because achieving
-    arbitrary polarization transformation requires independent control over both the phase retardance
-    and the birefringence axis orientation at every pixel.
+  why_it_failed: Existing dielectric designs had not achieved the combination of complete
+    polarization-and-phase control, subwavelength pixel pitch, and high transmission
+    efficiency simultaneously, because achieving arbitrary polarization transformation
+    requires independent control over both the phase retardance and the birefringence
+    axis orientation at every pixel.
   span: s:002
-- approach: Bulk multi-element optical systems stacking wave plates, lenses, and polarizers to achieve
-    combined polarization and phase manipulation
+- approach: Bulk multi-element optical systems stacking wave plates, lenses, and polarizers
+    to achieve combined polarization and phase manipulation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Traditional free-space optics require stacking multiple bulky components—such as a Wollaston
-    prism combined with two aligned lenses for a polarization beam splitter and focuser—making the system
-    complex, alignment-sensitive, and impossible to miniaturize into a flat form factor.
+  why_it_failed: Traditional free-space optics require stacking multiple bulky components—such
+    as a Wollaston prism combined with two aligned lenses for a polarization beam
+    splitter and focuser—making the system complex, alignment-sensitive, and impossible
+    to miniaturize into a flat form factor.
   span: s:012
 operator_interface:
   requires:
-  - A high-index-contrast material system supporting confined resonant modes with tunable birefringence
-  - Target transformation expressible as a symmetric unitary Jones matrix (lossless, reciprocal)
-  - Subwavelength lattice constant relative to operating wavelength to suppress spurious diffraction orders
-  - Pre-computed lookup table mapping geometric parameters to phase/transmission pairs from full-wave
-    simulation
+  - A high-index-contrast material system supporting confined resonant modes with
+    tunable birefringence
+  - Target transformation expressible as a symmetric unitary Jones matrix (lossless,
+    reciprocal)
+  - Subwavelength lattice constant relative to operating wavelength to suppress spurious
+    diffraction orders
+  - Pre-computed lookup table mapping geometric parameters to phase/transmission pairs
+    from full-wave simulation
   produces:
-  - Spatially varying, single-layer planar element imparting arbitrary polarization-and-phase transformation
-    on transmitted wavefront
-  - Guaranteed unitarity (lossless) and reciprocity of the realized transformation at each pixel
+  - Spatially varying, single-layer planar element imparting arbitrary polarization-and-phase
+    transformation on transmitted wavefront
+  - Guaranteed unitarity (lossless) and reciprocity of the realized transformation
+    at each pixel
   conflicts_with:
   - Target transformation is non-unitary (absorptive or gain) or non-symmetric (non-reciprocal)
-  - Operating wavelength far from design wavelength (diffractive bandwidth limited to ~few percent)
-  - Material index contrast too low to confine modes, breaking the local-pixel weak-coupling approximation
-  - Fabrication diameter errors exceeding ~5 nm per pixel, causing >3% efficiency loss per 5 nm bias
+  - Operating wavelength far from design wavelength (diffractive bandwidth limited
+    to ~few percent)
+  - Material index contrast too low to confine modes, breaking the local-pixel weak-coupling
+    approximation
+  - Fabrication diameter errors exceeding ~5 nm per pixel, causing >3% efficiency
+    loss per 5 nm bias
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A spatially varying array of anisotropic resonant sub-units, each parameterized by three
-    independent geometric degrees of freedom, realizes any element of the group of symmetric unitary 2×2
-    matrices at each subwavelength location, thereby replacing a multi-element sequential transformation
-    with a single-layer local transformation.
+  abstract_form: 'A spatially varying array of anisotropic resonant sub-units, each
+    parameterized by three independent geometric degrees of freedom, realizes any
+    element of the group of symmetric unitary 2×2 matrices at each subwavelength location,
+    thereby replacing a multi-element sequential transformation with a single-layer
+    local transformation.
 
     '
-  before_state: 'A planar electromagnetic field with arbitrary spatially varying polarization state and
-    phase profile that cannot be independently controlled by a single homogeneous or isotropic interface.
+  before_state: 'A planar electromagnetic field with arbitrary spatially varying polarization
+    state and phase profile that cannot be independently controlled by a single homogeneous
+    or isotropic interface.
 
     '
-  obstacle: 'Simultaneous, independent, subwavelength-resolved control of both polarization transformation
-    and phase profile requires at least three independent local control parameters per pixel, but conventional
-    single-parameter or isotropic nanostructures provide fewer degrees of freedom, and metallic alternatives
-    impose fundamental absorption losses that cap transmission efficiency.
+  obstacle: 'Simultaneous, independent, subwavelength-resolved control of both polarization
+    transformation and phase profile requires at least three independent local control
+    parameters per pixel, but conventional single-parameter or isotropic nanostructures
+    provide fewer degrees of freedom, and metallic alternatives impose fundamental
+    absorption losses that cap transmission efficiency.
 
     '
-  transformation: 'Each subwavelength pixel is mapped to a birefringent resonant element whose two principal-axis
-    phase shifts (φ_x, φ_y) and orientation angle θ are set by three independent geometric parameters
-    (D_x, D_y, θ). The target symmetric unitary Jones matrix T is decomposed as T = V(θ) Δ V(θ)^T, and
-    each parameter is read from a pre-computed simulation lookup table, converting a global multi-element
+  transformation: 'Each subwavelength pixel is mapped to a birefringent resonant element
+    whose two principal-axis phase shifts (φ_x, φ_y) and orientation angle θ are set
+    by three independent geometric parameters (D_x, D_y, θ). The target symmetric
+    unitary Jones matrix T is decomposed as T = V(θ) Δ V(θ)^T, and each parameter
+    is read from a pre-computed simulation lookup table, converting a global multi-element
     optical design into a local three-parameter geometric assignment per pixel.
 
     '
-  invariant_exploited: 'The Euler-angle decomposition of any symmetric unitary 2×2 matrix into a rotation-conjugated
-    diagonal phase matrix (T = V Δ V^T) guarantees that three real parameters suffice to realize any lossless
-    reciprocal polarization-phase transformation; additionally, the weak-coupling confinement of modes
-    inside high-index sub-units ensures that rotating an individual element reproduces the Jones matrix
+  invariant_exploited: 'The Euler-angle decomposition of any symmetric unitary 2×2
+    matrix into a rotation-conjugated diagonal phase matrix (T = V Δ V^T) guarantees
+    that three real parameters suffice to realize any lossless reciprocal polarization-phase
+    transformation; additionally, the weak-coupling confinement of modes inside high-index
+    sub-units ensures that rotating an individual element reproduces the Jones matrix
     of rotating the entire array, validating the local-pixel approximation.
 
     '
-  cost_paid: '(1) Narrow optical bandwidth (~few percent of design wavelength) inherent to resonant phase
-    control; (2) fabrication tolerance of ~±5 nm before ~3% efficiency loss per 5 nm diameter bias; (3)
-    reliance on full-wave (RCWA) simulation to build the parameter-to-phase lookup table, which is computationally
-    expensive; (4) restriction to symmetric unitary (lossless, reciprocal) transformations only—non-unitary
-    or non-reciprocal targets are outside the design space.
+  cost_paid: '(1) Narrow optical bandwidth (~few percent of design wavelength) inherent
+    to resonant phase control; (2) fabrication tolerance of ~±5 nm before ~3% efficiency
+    loss per 5 nm diameter bias; (3) reliance on full-wave (RCWA) simulation to build
+    the parameter-to-phase lookup table, which is computationally expensive; (4) restriction
+    to symmetric unitary (lossless, reciprocal) transformations only—non-unitary or
+    non-reciprocal targets are outside the design space.
 
     '
   preconditions:
-  - Material system must provide sufficient refractive-index contrast to confine resonant modes within
-    individual sub-units (weak-coupling regime)
-  - Target transformation at each pixel must be a symmetric unitary Jones matrix (lossless and reciprocal)
-  - Lattice constant must be subwavelength at the design wavelength to avoid diffraction into spurious
-    orders
-  - A calibrated lookup table mapping three geometric parameters to (φ_x, φ_y, |t_x|², |t_y|²) must be
-    available from simulation or measurement
+  - Material system must provide sufficient refractive-index contrast to confine resonant
+    modes within individual sub-units (weak-coupling regime)
+  - Target transformation at each pixel must be a symmetric unitary Jones matrix (lossless
+    and reciprocal)
+  - Lattice constant must be subwavelength at the design wavelength to avoid diffraction
+    into spurious orders
+  - A calibrated lookup table mapping three geometric parameters to (φ_x, φ_y, |t_x|²,
+    |t_y|²) must be available from simulation or measurement
   failure_modes:
-  - If the material index contrast is too low, inter-element coupling invalidates the local-pixel approximation
-    and independent control is lost
-  - If the target transformation is non-unitary (absorptive) or non-symmetric (non-reciprocal), the three-parameter
-    birefringent model cannot represent it
-  - Operating wavelength shifted significantly from design wavelength causes both resonant phase drift
-    and onset of diffraction into non-zero orders
-  - Fabrication diameter errors beyond tolerance degrade transmission efficiency and phase accuracy uniformly
-    across the array
+  - If the material index contrast is too low, inter-element coupling invalidates
+    the local-pixel approximation and independent control is lost
+  - If the target transformation is non-unitary (absorptive) or non-symmetric (non-reciprocal),
+    the three-parameter birefringent model cannot represent it
+  - Operating wavelength shifted significantly from design wavelength causes both
+    resonant phase drift and onset of diffraction into non-zero orders
+  - Fabrication diameter errors beyond tolerance degrade transmission efficiency and
+    phase accuracy uniformly across the array
 sources:
 - id: ARXIV-1411.1494
-  title: Dielectric metasurfaces for complete control of phase and polarization with subwavelength spatial
-    resolution and high transmission
+  title: Dielectric metasurfaces for complete control of phase and polarization with
+    subwavelength spatial resolution and high transmission
   url: https://doi.org/10.1038/nnano.2015.186
 solves:
 - P-dielectric-metasurfaces-for-complete-control-of-phase-an
@@ -195,6 +220,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4447192
 kind: solved_problem
-title: 'Farnesoid X nuclear receptor ligand obeticholic acid for non-cirrhotic, non-alcoholic steatohepatitis
-  (FLINT): a multicentre, randomised, placebo-controlled trial'
+title: 'Farnesoid X nuclear receptor ligand obeticholic acid for non-cirrhotic, non-alcoholic
+  steatohepatitis (FLINT): a multicentre, randomised, placebo-controlled trial'
 year: 2014
 streams:
 - medicine
@@ -13,148 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e01bb7ecdc254c89b21331955425b4d12a82349c9f1b0cada8a103ccb581ee1c
-one_sentence_insight: Obeticholic acid, a synthetic farnesoid X receptor agonist, significantly improved
-  steatohepatitis histology including fibrosis over placebo in a 72-week randomised trial.
-the_trick: Obeticholic acid is a lipophilic bile acid derivative that potently activates the farnesoid
-  X nuclear receptor, triggering a cascade that suppresses hepatic lipogenesis via SREBP1c downregulation,
-  promotes insulin sensitivity, and accelerates reverse cholesterol transport through SR-B1 upregulation.
-  This single receptor-targeted mechanism simultaneously addresses steatosis, ballooning degeneration,
-  lobular inflammation, and fibrosis—the multiple pathogenic features of non-alcoholic steatohepatitis.
-counterfactual: Without potent farnesoid X receptor activation, the histological improvement endpoint
-  would not have been met; ursodeoxycholic acid, a less lipophilic bile acid that binds negligibly to
-  the receptor, showed no efficacy in steatohepatitis, confirming that the receptor pathway—not bile acid
-  chemistry per se—is the critical mechanism.
+one_sentence_insight: Obeticholic acid, a synthetic farnesoid X receptor agonist,
+  significantly improved steatohepatitis histology including fibrosis over placebo
+  in a 72-week randomised trial.
+the_trick: Obeticholic acid is a lipophilic bile acid derivative that potently activates
+  the farnesoid X nuclear receptor, triggering a cascade that suppresses hepatic lipogenesis
+  via SREBP1c downregulation, promotes insulin sensitivity, and accelerates reverse
+  cholesterol transport through SR-B1 upregulation. This single receptor-targeted
+  mechanism simultaneously addresses steatosis, ballooning degeneration, lobular inflammation,
+  and fibrosis—the multiple pathogenic features of non-alcoholic steatohepatitis.
+counterfactual: Without potent farnesoid X receptor activation, the histological improvement
+  endpoint would not have been met; ursodeoxycholic acid, a less lipophilic bile acid
+  that binds negligibly to the receptor, showed no efficacy in steatohepatitis, confirming
+  that the receptor pathway—not bile acid chemistry per se—is the critical mechanism.
 enabling_conditions:
 - Biopsy-proven non-cirrhotic non-alcoholic steatohepatitis diagnosis at enrollment
 - Central histological scoring by expert liver pathologists with blinded assessment
 - 72-week treatment duration sufficient for fibrosis-level histological change
 - Farnesoid X receptor expression in hepatocytes as a druggable metabolic target
-- Double-blind placebo-controlled design with 1:1 randomisation stratified by centre and diabetes status
+- Double-blind placebo-controlled design with 1:1 randomisation stratified by centre
+  and diabetes status
 problem_structure:
-  objects: 'Liver histology scores (NAFLD activity score components: steatosis grade, hepatocellular ballooning,
-    lobular inflammation), fibrosis stage, serum aminotransferase levels (ALT, AST), serum lipid panel
-    (total cholesterol, LDL, HDL), and hepatic insulin resistance index (HOMA).'
-  unknown: Whether oral obeticholic acid at 25 mg daily produces a statistically significant improvement
-    in the composite histological endpoint (≥2-point NAFLD activity score reduction without fibrosis worsening)
-    compared to placebo over 72 weeks.
-  constraints: Patients must have biopsy-proven non-cirrhotic non-alcoholic steatohepatitis; histological
-    scoring is centralised and blinded; stratification by clinical centre and diabetes status; intention-to-treat
-    analysis with multiple imputation for missing data; pre-specified interim analysis gate on ALT change
-    at 24 weeks.
-  objective: Maximise the proportion of patients achieving histological improvement (≥2-point NAFLD activity
-    score decrease without fibrosis worsening) relative to placebo, with secondary objectives including
-    fibrosis regression and resolution of steatohepatitis.
-  regime: Moderate-to-large randomised controlled trial (N=283) in a chronic progressive disease over
-    72 weeks; histological endpoints require long observation windows for fibrosis-level change to manifest.
-  invariants: Baseline histological severity (NAFLD activity score and fibrosis stage) is fixed at enrollment;
-    central blinded scoring eliminates inter-reader variability; randomisation preserves exchangeability
-    of prognostic factors between arms at baseline.
+  objects: 'Liver histology scores (NAFLD activity score components: steatosis grade,
+    hepatocellular ballooning, lobular inflammation), fibrosis stage, serum aminotransferase
+    levels (ALT, AST), serum lipid panel (total cholesterol, LDL, HDL), and hepatic
+    insulin resistance index (HOMA).'
+  unknown: Whether oral obeticholic acid at 25 mg daily produces a statistically significant
+    improvement in the composite histological endpoint (≥2-point NAFLD activity score
+    reduction without fibrosis worsening) compared to placebo over 72 weeks.
+  constraints: Patients must have biopsy-proven non-cirrhotic non-alcoholic steatohepatitis;
+    histological scoring is centralised and blinded; stratification by clinical centre
+    and diabetes status; intention-to-treat analysis with multiple imputation for
+    missing data; pre-specified interim analysis gate on ALT change at 24 weeks.
+  objective: Maximise the proportion of patients achieving histological improvement
+    (≥2-point NAFLD activity score decrease without fibrosis worsening) relative to
+    placebo, with secondary objectives including fibrosis regression and resolution
+    of steatohepatitis.
+  regime: Moderate-to-large randomised controlled trial (N=283) in a chronic progressive
+    disease over 72 weeks; histological endpoints require long observation windows
+    for fibrosis-level change to manifest.
+  invariants: Baseline histological severity (NAFLD activity score and fibrosis stage)
+    is fixed at enrollment; central blinded scoring eliminates inter-reader variability;
+    randomisation preserves exchangeability of prognostic factors between arms at
+    baseline.
 failed_attempts:
 - approach: Lifestyle intervention (dietary changes and sustained weight reduction)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Dietary changes and lifestyle modifications have debatable long-term effectiveness because
-    many patients are unable to initiate or maintain them, leaving a large residual population without
-    effective pharmacological treatment.
+  why_it_failed: Dietary changes and lifestyle modifications have debatable long-term
+    effectiveness because many patients are unable to initiate or maintain them, leaving
+    a large residual population without effective pharmacological treatment.
   span: s:005
 - approach: Vitamin E and thiazolidinediones (e.g., pioglitazone)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Vitamin E and thiazolidinediones improved liver histology in non-diabetic patients, but
-    their effects in diabetic patients remained unknown, and thiazolidinediones carried risks of weight
-    gain, fluid retention, increased fracture risk, and bladder cancer, making their long-term efficacy
-    and safety profile uncertain.
+  why_it_failed: Vitamin E and thiazolidinediones improved liver histology in non-diabetic
+    patients, but their effects in diabetic patients remained unknown, and thiazolidinediones
+    carried risks of weight gain, fluid retention, increased fracture risk, and bladder
+    cancer, making their long-term efficacy and safety profile uncertain.
   span: s:005
 - approach: Ursodeoxycholic acid (less lipophilic bile acid)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Ursodeoxycholic acid binds negligibly to the farnesoid X nuclear receptor and in a randomised
-    clinical trial did not show efficacy in non-alcoholic steatohepatitis, demonstrating that insufficient
-    receptor activation cannot engage the metabolic pathway needed to alter disease histology.
+  why_it_failed: Ursodeoxycholic acid binds negligibly to the farnesoid X nuclear
+    receptor and in a randomised clinical trial did not show efficacy in non-alcoholic
+    steatohepatitis, demonstrating that insufficient receptor activation cannot engage
+    the metabolic pathway needed to alter disease histology.
   span: s:007
 operator_interface:
   requires:
-  - A multi-component composite score (≥3 sub-components) whose aggregate can be thresholded for a binary
-    histological or functional endpoint
-  - A single molecular target whose activation simultaneously modulates multiple independent pathogenic
-    sub-pathways of a multifactorial disease
-  - A placebo arm with blinded central scoring to calibrate the natural-history baseline of each sub-component
-  - A pre-specified stratification scheme (e.g., site, key covariate) for Mantel-Haenszel or similar stratified
-    inference
+  - A multi-component composite score (≥3 sub-components) whose aggregate can be thresholded
+    for a binary histological or functional endpoint
+  - A single molecular target whose activation simultaneously modulates multiple independent
+    pathogenic sub-pathways of a multifactorial disease
+  - A placebo arm with blinded central scoring to calibrate the natural-history baseline
+    of each sub-component
+  - A pre-specified stratification scheme (e.g., site, key covariate) for Mantel-Haenszel
+    or similar stratified inference
   produces:
-  - Statistically significant improvement in composite histological score (RR ≈ 1.9, p = 0.0002) with
-    simultaneous improvement in all sub-components
-  - Dose- and time-dependent biomarker trajectory (aminotransferase decline over 36 weeks, sustained through
-    treatment)
-  - Quantified adverse-effect profile (pruritus, lipid changes, insulin resistance) enabling risk-benefit
-    calibration
+  - Statistically significant improvement in composite histological score (RR ≈ 1.9,
+    p = 0.0002) with simultaneous improvement in all sub-components
+  - Dose- and time-dependent biomarker trajectory (aminotransferase decline over 36
+    weeks, sustained through treatment)
+  - Quantified adverse-effect profile (pruritus, lipid changes, insulin resistance)
+    enabling risk-benefit calibration
   conflicts_with:
-  - When the molecular target's activation produces off-target metabolic perturbations (e.g., worsening
-    insulin resistance or adverse lipid shifts) that offset the primary therapeutic benefit at the clinical-outcome
-    level
-  - When the composite score's sub-components are not independently responsive to the targeted pathway,
-    yielding a statistically significant aggregate change driven by a single sub-component without true
-    multi-pathway efficacy
+  - When the molecular target's activation produces off-target metabolic perturbations
+    (e.g., worsening insulin resistance or adverse lipid shifts) that offset the primary
+    therapeutic benefit at the clinical-outcome level
+  - When the composite score's sub-components are not independently responsive to
+    the targeted pathway, yielding a statistically significant aggregate change driven
+    by a single sub-component without true multi-pathway efficacy
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A high-affinity exogenous ligand is introduced to selectively activate a single regulatory
-    node that sits upstream of multiple independent pathogenic sub-pathways, simultaneously suppressing
-    all of them and producing a measurable improvement in a composite multi-component disease score.
+  abstract_form: 'A high-affinity exogenous ligand is introduced to selectively activate
+    a single regulatory node that sits upstream of multiple independent pathogenic
+    sub-pathways, simultaneously suppressing all of them and producing a measurable
+    improvement in a composite multi-component disease score.
 
     '
-  before_state: 'A multifactorial disease state in which several independent pathogenic sub-processes
-    (metabolic, inflammatory, structural) are each driven by a shared upstream regulatory node, but no
-    pharmacological agent exists that potently and specifically activates that node. Existing interventions
-    either target only one sub-pathway or carry unacceptable off-target toxicity profiles.
+  before_state: 'A multifactorial disease state in which several independent pathogenic
+    sub-processes (metabolic, inflammatory, structural) are each driven by a shared
+    upstream regulatory node, but no pharmacological agent exists that potently and
+    specifically activates that node. Existing interventions either target only one
+    sub-pathway or carry unacceptable off-target toxicity profiles.
 
     '
   obstacle: 'The disease''s multifactorial architecture creates a targeted-panel-blindness-to-novel-agent:
-    each prior intervention addresses only a subset of the pathogenic sub-processes, and the upstream
-    regulatory node that coordinates all sub-processes has not been pharmacologically accessible with
-    sufficient potency and specificity.
+    each prior intervention addresses only a subset of the pathogenic sub-processes,
+    and the upstream regulatory node that coordinates all sub-processes has not been
+    pharmacologically accessible with sufficient potency and specificity.
 
     '
-  transformation: 'A synthetic lipophilic ligand is designed to bind with high affinity to the upstream
-    regulatory node, triggering a coordinated transcriptional program that simultaneously down-regulates
-    multiple downstream pathogenic sub-pathways (lipid accumulation, inflammation, fibrogenic signaling)
-    while up-regulating protective clearance mechanisms.
+  transformation: 'A synthetic lipophilic ligand is designed to bind with high affinity
+    to the upstream regulatory node, triggering a coordinated transcriptional program
+    that simultaneously down-regulates multiple downstream pathogenic sub-pathways
+    (lipid accumulation, inflammation, fibrogenic signaling) while up-regulating protective
+    clearance mechanisms.
 
     '
-  invariant_exploited: 'The upstream regulatory node acts as a shared control point whose activation propagates
-    through multiple downstream effector pathways via a conserved transcriptional cascade; activating
-    this single node therefore produces a multi-pathway therapeutic effect without requiring separate
-    agents for each sub-pathway.
+  invariant_exploited: 'The upstream regulatory node acts as a shared control point
+    whose activation propagates through multiple downstream effector pathways via
+    a conserved transcriptional cascade; activating this single node therefore produces
+    a multi-pathway therapeutic effect without requiring separate agents for each
+    sub-pathway.
 
     '
-  cost_paid: 'Off-target metabolic perturbations arise as a necessary consequence of the node''s broad
-    regulatory reach: the same transcriptional program that suppresses pathogenic sub-processes also alters
-    lipid metabolism and insulin signaling, producing adverse effects (pruritus in ~23%, unfavorable lipid
-    shifts, increased insulin resistance) that require separate monitoring and management.
+  cost_paid: 'Off-target metabolic perturbations arise as a necessary consequence
+    of the node''s broad regulatory reach: the same transcriptional program that suppresses
+    pathogenic sub-processes also alters lipid metabolism and insulin signaling, producing
+    adverse effects (pruritus in ~23%, unfavorable lipid shifts, increased insulin
+    resistance) that require separate monitoring and management.
 
     '
   preconditions:
-  - The upstream regulatory node must be pharmacologically druggable by a small-molecule ligand with sufficient
-    affinity and selectivity
-  - The disease must be driven by a shared regulatory node whose activation simultaneously modulates multiple
-    independent pathogenic sub-processes
-  - A validated composite scoring system with ≥3 independently scorable sub-components must exist to measure
-    multi-pathway efficacy
-  - A placebo-controlled, blinded, centrally scored trial design must be feasible to establish causal
-    attribution of histological improvement
+  - The upstream regulatory node must be pharmacologically druggable by a small-molecule
+    ligand with sufficient affinity and selectivity
+  - The disease must be driven by a shared regulatory node whose activation simultaneously
+    modulates multiple independent pathogenic sub-processes
+  - A validated composite scoring system with ≥3 independently scorable sub-components
+    must exist to measure multi-pathway efficacy
+  - A placebo-controlled, blinded, centrally scored trial design must be feasible
+    to establish causal attribution of histological improvement
   failure_modes:
-  - The regulatory node's broad transcriptional program produces off-target metabolic consequences (e.g.,
-    worsening insulin resistance, adverse lipid profile) that offset or negate the primary therapeutic
-    benefit at the level of hard clinical endpoints (mortality, progression to cirrhosis)
-  - The composite score improves statistically but insufficiently to cross the diagnostic threshold for
-    disease resolution in a clinically meaningful proportion of patients
-  - The ligand's adverse-effect burden (e.g., severe pruritus) leads to unacceptable discontinuation rates,
-    eroding the intention-to-treat benefit
-  - Long-term histological improvement does not translate into reduced rates of disease progression, liver-related
-    mortality, or malignant transformation, leaving the surrogate endpoint unvalidated against hard outcomes
+  - The regulatory node's broad transcriptional program produces off-target metabolic
+    consequences (e.g., worsening insulin resistance, adverse lipid profile) that
+    offset or negate the primary therapeutic benefit at the level of hard clinical
+    endpoints (mortality, progression to cirrhosis)
+  - The composite score improves statistically but insufficiently to cross the diagnostic
+    threshold for disease resolution in a clinically meaningful proportion of patients
+  - The ligand's adverse-effect burden (e.g., severe pruritus) leads to unacceptable
+    discontinuation rates, eroding the intention-to-treat benefit
+  - Long-term histological improvement does not translate into reduced rates of disease
+    progression, liver-related mortality, or malignant transformation, leaving the
+    surrogate endpoint unvalidated against hard outcomes
 sources:
 - id: PMC-4447192
-  title: 'Farnesoid X nuclear receptor ligand obeticholic acid for non-cirrhotic, non-alcoholic steatohepatitis
-    (FLINT): a multicentre, randomised, placebo-controlled trial'
+  title: 'Farnesoid X nuclear receptor ligand obeticholic acid for non-cirrhotic,
+    non-alcoholic steatohepatitis (FLINT): a multicentre, randomised, placebo-controlled
+    trial'
   url: https://doi.org/10.1016/s0140-6736(14)61933-4
 solves:
 - P-farnesoid-x-nuclear-receptor-ligand-obeticholic-acid-for
@@ -194,6 +211,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

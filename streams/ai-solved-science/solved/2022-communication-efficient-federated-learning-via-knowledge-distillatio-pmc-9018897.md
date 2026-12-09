@@ -12,147 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f6355daea22fd151b8add4699a13742f61bd2b13975435154606348134a6feed
-one_sentence_insight: FedKD cuts federated learning communication by up to 94.89% by distilling knowledge
-  between a large local mentor and a small shared mentee, then compressing only the mentee's gradients
-  via SVD.
-the_trick: 'Two mechanisms compound: adaptive mutual knowledge distillation lets a large local mentor
-  model and a small shared mentee model teach each other through soft labels and hidden states, with prediction-quality-weighted
-  loss preventing misleading transfer. SVD-based dynamic gradient compression then exploits the empirically
-  low-rank structure of model updates, tightening the singular-value energy threshold as training converges
-  so early rounds compress aggressively and later rounds preserve fine-grained signal.'
-counterfactual: 'Without FedKD, standard federated averaging must communicate full model parameters every
-  round—2.05 GB per client on MIND and 1.37 GB on ADR—making large-model deployment impractical for bandwidth-limited
-  clients. Simply shrinking the model (e.g., TinyBERT) causes notable accuracy drops: 69.4 AUC versus
-  70.9 on MIND and 58.3 Fscore versus 60.6 on ADR.'
+one_sentence_insight: FedKD cuts federated learning communication by up to 94.89%
+  by distilling knowledge between a large local mentor and a small shared mentee,
+  then compressing only the mentee's gradients via SVD.
+the_trick: 'Two mechanisms compound: adaptive mutual knowledge distillation lets a
+  large local mentor model and a small shared mentee model teach each other through
+  soft labels and hidden states, with prediction-quality-weighted loss preventing
+  misleading transfer. SVD-based dynamic gradient compression then exploits the empirically
+  low-rank structure of model updates, tightening the singular-value energy threshold
+  as training converges so early rounds compress aggressively and later rounds preserve
+  fine-grained signal.'
+counterfactual: 'Without FedKD, standard federated averaging must communicate full
+  model parameters every round—2.05 GB per client on MIND and 1.37 GB on ADR—making
+  large-model deployment impractical for bandwidth-limited clients. Simply shrinking
+  the model (e.g., TinyBERT) causes notable accuracy drops: 69.4 AUC versus 70.9 on
+  MIND and 58.3 Fscore versus 60.6 on ADR.'
 enabling_conditions:
 - Model updates exhibit empirically low-rank structure exploitable by truncated SVD
-- A public dataset or shared data distribution is NOT required (unlike codistillation methods)
+- A public dataset or shared data distribution is NOT required (unlike codistillation
+  methods)
 - Clients have sufficient local data to train an accurate mentor model
 - A trusted aggregation server with secure communication channels exists
-- Gradient energy distribution shifts from low-frequency to high-frequency as training converges, enabling
-  dynamic threshold scheduling
+- Gradient energy distribution shifts from low-frequency to high-frequency as training
+  converges, enabling dynamic threshold scheduling
 problem_structure:
-  objects: Distributed client-local model pairs (large mentor Θt, small mentee Θs), their gradient matrices
-    g of shape (P, Q), SVD factorizations (U, Σ, V), soft-label and hidden-state distillation losses,
-    and a central aggregation server.
-  unknown: The compressed mentee gradient representation that maximizes accuracy under a fixed communication
-    budget, and the optimal dynamic SVD threshold schedule T(t) from Tstart to Tend.
-  constraints: Raw data never leaves clients (privacy constraint). Communication cost scales as O(R|Θs|/ρ)
-    versus O(R|Θt|) for FedAvg. SVD compression requires PK + K² + KQ < PQ for net size reduction. Non-IID
-    data heterogeneity across clients.
-  objective: Minimize total communication bytes across all rounds while maintaining competitive model
-    accuracy relative to centralized or full-parameter federated baselines.
-  regime: Many-round federated training with large transformer-scale models (hundreds of millions of parameters)
-    on heterogeneous, privacy-sensitive datasets where per-client data is limited and non-IID.
-  invariants: Raw client data never leaves its local device. The mentee model architecture is shared and
-    fixed across all clients. The mentor model remains local and is never aggregated. Distillation loss
-    weighting is always gated by local prediction correctness.
+  objects: Distributed client-local model pairs (large mentor Θt, small mentee Θs),
+    their gradient matrices g of shape (P, Q), SVD factorizations (U, Σ, V), soft-label
+    and hidden-state distillation losses, and a central aggregation server.
+  unknown: The compressed mentee gradient representation that maximizes accuracy under
+    a fixed communication budget, and the optimal dynamic SVD threshold schedule T(t)
+    from Tstart to Tend.
+  constraints: Raw data never leaves clients (privacy constraint). Communication cost
+    scales as O(R|Θs|/ρ) versus O(R|Θt|) for FedAvg. SVD compression requires PK +
+    K² + KQ < PQ for net size reduction. Non-IID data heterogeneity across clients.
+  objective: Minimize total communication bytes across all rounds while maintaining
+    competitive model accuracy relative to centralized or full-parameter federated
+    baselines.
+  regime: Many-round federated training with large transformer-scale models (hundreds
+    of millions of parameters) on heterogeneous, privacy-sensitive datasets where
+    per-client data is limited and non-IID.
+  invariants: Raw client data never leaves its local device. The mentee model architecture
+    is shared and fixed across all clients. The mentor model remains local and is
+    never aggregated. Distillation loss weighting is always gated by local prediction
+    correctness.
 failed_attempts:
 - approach: Gradient compression alone (without dual-model distillation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Gradient compression directly reduces update size but suffers heavy performance sacrifice
-    at high compression ratios, and compressing global updates degrades the model's ability to handle
-    heterogeneous decentralized data.
+  why_it_failed: Gradient compression directly reduces update size but suffers heavy
+    performance sacrifice at high compression ratios, and compressing global updates
+    degrades the model's ability to handle heterogeneous decentralized data.
   span: s:007
 - approach: Codistillation methods sharing local predictions on a public dataset
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Codistillation requires a shared public dataset for communication, but in privacy-sensitive
-    domains like personalized recommendation and electronic medical records, the data is too sensitive
-    to share even after anonymization.
+  why_it_failed: Codistillation requires a shared public dataset for communication,
+    but in privacy-sensitive domains like personalized recommendation and electronic
+    medical records, the data is too sensitive to share even after anonymization.
   span: s:007
 - approach: Simply reducing model size (e.g., DistilBERT, TinyBERT)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Shrinking the model architecture leads to notable performance drops—TinyBERT4 achieves
-    69.4 AUC versus 70.9 for full UniLM on MIND, and 58.3 Fscore versus 60.6 on ADR—because the smaller
-    model lacks sufficient capacity.
+  why_it_failed: Shrinking the model architecture leads to notable performance drops—TinyBERT4
+    achieves 69.4 AUC versus 70.9 for full UniLM on MIND, and 58.3 Fscore versus 60.6
+    on ADR—because the smaller model lacks sufficient capacity.
   span: s:011
 operator_interface:
   requires:
-  - A distributed optimization setting where multiple agents hold heterogeneous local data and must jointly
-    improve a shared objective without centralizing raw data
-  - A capacity gap between a locally-maintained high-capacity model and a smaller model whose updates
-    are communicated across agents
-  - A communication channel whose bandwidth budget is strictly smaller than the full parameter payload
-    of the high-capacity model
-  - Local data sufficient to train the high-capacity model to at least marginal utility (otherwise the
-    mentor provides no distillation signal)
+  - A distributed optimization setting where multiple agents hold heterogeneous local
+    data and must jointly improve a shared objective without centralizing raw data
+  - A capacity gap between a locally-maintained high-capacity model and a smaller
+    model whose updates are communicated across agents
+  - A communication channel whose bandwidth budget is strictly smaller than the full
+    parameter payload of the high-capacity model
+  - Local data sufficient to train the high-capacity model to at least marginal utility
+    (otherwise the mentor provides no distillation signal)
   produces:
-  - A compressed low-rank representation of the communicated update whose size scales with the smaller
-    model's parameter count rather than the larger model's
-  - Bidirectional knowledge transfer between high-capacity local model and low-capacity shared model,
-    improving both beyond what either achieves alone under local data only
-  - Adaptive compression ratio that tightens as training converges, preserving fine-grained late-stage
-    updates
+  - A compressed low-rank representation of the communicated update whose size scales
+    with the smaller model's parameter count rather than the larger model's
+  - Bidirectional knowledge transfer between high-capacity local model and low-capacity
+    shared model, improving both beyond what either achieves alone under local data
+    only
+  - Adaptive compression ratio that tightens as training converges, preserving fine-grained
+    late-stage updates
   conflicts_with:
-  - When local data per agent is too scarce to train a meaningful high-capacity model, the mentor degenerates
-    and mutual distillation provides no signal
-  - When the update matrix is empirically full-rank (no exploitable low-rank structure), SVD compression
-    yields no size reduction at acceptable reconstruction error
-  - When the aggregation server is untrusted, compressed updates can still leak private information, negating
-    the privacy motivation
+  - When local data per agent is too scarce to train a meaningful high-capacity model,
+    the mentor degenerates and mutual distillation provides no signal
+  - When the update matrix is empirically full-rank (no exploitable low-rank structure),
+    SVD compression yields no size reduction at acceptable reconstruction error
+  - When the aggregation server is untrusted, compressed updates can still leak private
+    information, negating the privacy motivation
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A dual-model architecture where a high-capacity local model and a low-capacity shared
-    model exchange knowledge via adaptive mutual distillation, while only the low-capacity model''s updates
-    are communicated across agents after low-rank (SVD) compression with a dynamically tightening energy
-    threshold.
+  abstract_form: 'A dual-model architecture where a high-capacity local model and
+    a low-capacity shared model exchange knowledge via adaptive mutual distillation,
+    while only the low-capacity model''s updates are communicated across agents after
+    low-rank (SVD) compression with a dynamically tightening energy threshold.
 
     '
-  before_state: 'N distributed agents each hold heterogeneous local data and must collaboratively optimize
-    a shared objective. Each agent''s full model has Θ_t parameters, and standard aggregation requires
-    transmitting all Θ_t parameters per round, yielding O(R·|Θ_t|) total communication over R rounds.
+  before_state: 'N distributed agents each hold heterogeneous local data and must
+    collaboratively optimize a shared objective. Each agent''s full model has Θ_t
+    parameters, and standard aggregation requires transmitting all Θ_t parameters
+    per round, yielding O(R·|Θ_t|) total communication over R rounds.
 
     '
-  obstacle: 'The communication cost of transmitting full model parameters (O(R·|Θ_t|)) is prohibitive
-    when Θ_t is large and bandwidth is limited. Prior compression methods (gradient sparsification, quantization)
-    sacrifice accuracy at high compression ratios, and prior distillation-based communication methods
-    require sharing raw data on a public dataset, which is infeasible under strict privacy constraints.
-    Simply shrinking the shared model degrades accuracy without recovering cross-agent knowledge.
+  obstacle: 'The communication cost of transmitting full model parameters (O(R·|Θ_t|))
+    is prohibitive when Θ_t is large and bandwidth is limited. Prior compression methods
+    (gradient sparsification, quantization) sacrifice accuracy at high compression
+    ratios, and prior distillation-based communication methods require sharing raw
+    data on a public dataset, which is infeasible under strict privacy constraints.
+    Simply shrinking the shared model degrades accuracy without recovering cross-agent
+    knowledge.
 
     '
-  transformation: '(1) Decompose each agent into a large local mentor model (never communicated) and a
-    small shared mentee model (communicated via FedAvg). (2) Apply adaptive mutual knowledge distillation:
-    mentor→mentee via soft-label and hidden-state losses weighted by prediction correctness; mentee→mentor
-    reciprocally, injecting cross-agent information into the mentor. (3) Compress the mentee''s gradient
-    matrix g ∈ R^{P×Q} via truncated SVD to rank-K factors (U, Σ, V) with PK + K² + KQ < PQ, using a dynamic
-    energy threshold T that increases from T_start to T_end over training—coarse early, fine late.
+  transformation: '(1) Decompose each agent into a large local mentor model (never
+    communicated) and a small shared mentee model (communicated via FedAvg). (2) Apply
+    adaptive mutual knowledge distillation: mentor→mentee via soft-label and hidden-state
+    losses weighted by prediction correctness; mentee→mentor reciprocally, injecting
+    cross-agent information into the mentor. (3) Compress the mentee''s gradient matrix
+    g ∈ R^{P×Q} via truncated SVD to rank-K factors (U, Σ, V) with PK + K² + KQ <
+    PQ, using a dynamic energy threshold T that increases from T_start to T_end over
+    training—coarse early, fine late.
 
     '
-  invariant_exploited: 'Empirically observed low-rank structure of model update matrices: the singular
-    value spectrum of gradients concentrates energy in a small number of components, and this concentration
-    increases as training converges (gradients become more low-frequency / lower-rank), enabling tighter
-    compression at later stages without accuracy loss.
+  invariant_exploited: 'Empirically observed low-rank structure of model update matrices:
+    the singular value spectrum of gradients concentrates energy in a small number
+    of components, and this concentration increases as training converges (gradients
+    become more low-frequency / lower-rank), enabling tighter compression at later
+    stages without accuracy loss.
 
     '
-  cost_paid: '(1) Local compute overhead: each agent must train and maintain two models (mentor + mentee)
-    instead of one, roughly doubling per-round local computation. (2) SVD factorization cost per round:
-    O(min(P,Q)·PQ) for the truncated decomposition. (3) Approximation error from rank-K truncation, controlled
-    by the dynamic threshold but nonzero. (4) Requires a capacity gap (mentor ≫ mentee in parameters)
-    to be meaningful; if the capacity gap is too small, distillation signal is weak.
+  cost_paid: '(1) Local compute overhead: each agent must train and maintain two models
+    (mentor + mentee) instead of one, roughly doubling per-round local computation.
+    (2) SVD factorization cost per round: O(min(P,Q)·PQ) for the truncated decomposition.
+    (3) Approximation error from rank-K truncation, controlled by the dynamic threshold
+    but nonzero. (4) Requires a capacity gap (mentor ≫ mentee in parameters) to be
+    meaningful; if the capacity gap is too small, distillation signal is weak.
 
     '
   preconditions:
-  - Agents hold heterogeneous (non-IID) local data that cannot be centralized or shared on any public
-    dataset
-  - A meaningful capacity gap exists between the local high-capacity model and the shared low-capacity
-    model
-  - Gradient update matrices exhibit exploitable low-rank structure (singular value energy concentrates
-    in leading components)
-  - Each agent's local data is sufficient to train the high-capacity model to at least marginal predictive
-    utility
-  - The aggregation server is trusted (or additional secure-aggregation primitives are layered on top)
+  - Agents hold heterogeneous (non-IID) local data that cannot be centralized or shared
+    on any public dataset
+  - A meaningful capacity gap exists between the local high-capacity model and the
+    shared low-capacity model
+  - Gradient update matrices exhibit exploitable low-rank structure (singular value
+    energy concentrates in leading components)
+  - Each agent's local data is sufficient to train the high-capacity model to at least
+    marginal predictive utility
+  - The aggregation server is trusted (or additional secure-aggregation primitives
+    are layered on top)
   failure_modes:
-  - When local data per agent is extremely scarce, the mentor model cannot learn useful representations,
-    collapsing the mutual distillation signal to noise
-  - When gradient matrices are empirically full-rank (e.g., highly heterogeneous updates that cancel in
-    aggregation), SVD compression at any useful rank K introduces unacceptable reconstruction error
-  - On edge/mobile devices with constrained compute, maintaining two models simultaneously may be infeasible,
-    negating the communication savings with prohibitive local cost
-  - If the dynamic threshold schedule is misconfigured (T_start too high or T_end too low), compression
-    is either too aggressive early (destroying learning signal) or too conservative late (wasting bandwidth)
+  - When local data per agent is extremely scarce, the mentor model cannot learn useful
+    representations, collapsing the mutual distillation signal to noise
+  - When gradient matrices are empirically full-rank (e.g., highly heterogeneous updates
+    that cancel in aggregation), SVD compression at any useful rank K introduces unacceptable
+    reconstruction error
+  - On edge/mobile devices with constrained compute, maintaining two models simultaneously
+    may be infeasible, negating the communication savings with prohibitive local cost
+  - If the dynamic threshold schedule is misconfigured (T_start too high or T_end
+    too low), compression is either too aggressive early (destroying learning signal)
+    or too conservative late (wasting bandwidth)
 sources:
 - id: PMC-9018897
   title: Communication-efficient federated learning via knowledge distillation
@@ -196,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,131 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ecd3b1cf0114ed725c4aedf8c5f73ef090975c7e50cc82e1c2855ed09f08653c
-one_sentence_insight: The number of mistakes M made by the best expert is an intrinsic bottleneck that
-  forces deterministic streaming algorithms to use Ω(nM/RT) space.
-the_trick: The authors reduce the deterministic experts problem to the ε-diffdist communication problem,
-  then lower-bound the total information cost of any protocol via a chain-rule decomposition of mutual
-  information into per-round terms. They show that if the sum of "informative message" probabilities is
-  too small, Markov's inequality lets an adversary flip uninformative bits to force protocol failure,
+one_sentence_insight: The number of mistakes M made by the best expert is an intrinsic
+  bottleneck that forces deterministic streaming algorithms to use Ω(nM/RT) space.
+the_trick: The authors reduce the deterministic experts problem to the ε-diffdist
+  communication problem, then lower-bound the total information cost of any protocol
+  via a chain-rule decomposition of mutual information into per-round terms. They
+  show that if the sum of "informative message" probabilities is too small, Markov's
+  inequality lets an adversary flip uninformative bits to force protocol failure,
   yielding a contradiction with the required success probability.
-counterfactual: Without the information-complexity lower bound, one might hope a clever deterministic
-  algorithm could bypass the M-dependence entirely and achieve space efficiency independent of the best
-  expert's mistake count. The tight characterization would remain open, leaving the pool-based approach
-  as merely an upper bound with no proof of optimality.
+counterfactual: Without the information-complexity lower bound, one might hope a clever
+  deterministic algorithm could bypass the M-dependence entirely and achieve space
+  efficiency independent of the best expert's mistake count. The tight characterization
+  would remain open, leaving the pool-based approach as merely an upper bound with
+  no proof of optimality.
 enabling_conditions:
 - Reduction from experts problem to ε-diffdist communication complexity with ε = M/T
-- Chain-rule decomposition of mutual information into per-round conditional terms amenable to per-message
-  analysis
-- Definition of "informative messages" as those whose probability distribution shifts by at least a constant
-  c on the input bit
-- Markov's inequality applied to the distribution of informative-message probabilities to construct adversarial
-  input modifications
-- Differential privacy with advanced composition to build a robust randomized algorithm that tolerates
-  adaptive adversaries
+- Chain-rule decomposition of mutual information into per-round conditional terms
+  amenable to per-message analysis
+- Definition of "informative messages" as those whose probability distribution shifts
+  by at least a constant c on the input bit
+- Markov's inequality applied to the distribution of informative-message probabilities
+  to construct adversarial input modifications
+- Differential privacy with advanced composition to build a robust randomized algorithm
+  that tolerates adaptive adversaries
 problem_structure:
-  objects: A set of n experts making binary predictions over T rounds; a streaming algorithm with bounded
-    memory; a communication protocol over T players in the ε-diffdist problem; per-round messages and
-    their conditional mutual information terms.
-  unknown: The tight space complexity (in bits) for deterministic streaming algorithms achieving regret
-    R when the best expert makes M mistakes, as a function of n, M, R, and T.
-  constraints: The algorithm must be deterministic (or robust to adaptive adversaries); the adversary
-    may choose inputs adaptively based on past algorithm outputs; the lower bound holds for n = o(2^T);
-    the robust randomized algorithm requires R > 64 log²(n)/T and M ≤ R²T/(128 log²(n)).
-  objective: 'Prove a tight space-regret trade-off: show that Õ(nM/RT) space is both achievable (upper
-    bound via pool-based algorithm) and necessary (lower bound via communication complexity) for deterministic
-    algorithms.'
-  regime: Sublinear-space streaming regime where n is large relative to available memory, T is the time
-    horizon, M is the mistake count of the best expert, and R is the target regret; the bound is tight
-    up to polylogarithmic factors.
-  invariants: The mistake count M of the best expert is invariant across all algorithms; the total communication
-    cost Ω(nM) in the diffdist reduction is preserved through the chain-rule decomposition; the success
-    probability requirement (1 − 2^{−Θ(T)}) is maintained throughout the lower-bound argument.
+  objects: A set of n experts making binary predictions over T rounds; a streaming
+    algorithm with bounded memory; a communication protocol over T players in the
+    ε-diffdist problem; per-round messages and their conditional mutual information
+    terms.
+  unknown: The tight space complexity (in bits) for deterministic streaming algorithms
+    achieving regret R when the best expert makes M mistakes, as a function of n,
+    M, R, and T.
+  constraints: The algorithm must be deterministic (or robust to adaptive adversaries);
+    the adversary may choose inputs adaptively based on past algorithm outputs; the
+    lower bound holds for n = o(2^T); the robust randomized algorithm requires R >
+    64 log²(n)/T and M ≤ R²T/(128 log²(n)).
+  objective: 'Prove a tight space-regret trade-off: show that Õ(nM/RT) space is both
+    achievable (upper bound via pool-based algorithm) and necessary (lower bound via
+    communication complexity) for deterministic algorithms.'
+  regime: Sublinear-space streaming regime where n is large relative to available
+    memory, T is the time horizon, M is the mistake count of the best expert, and
+    R is the target regret; the bound is tight up to polylogarithmic factors.
+  invariants: The mistake count M of the best expert is invariant across all algorithms;
+    the total communication cost Ω(nM) in the diffdist reduction is preserved through
+    the chain-rule decomposition; the success probability requirement (1 − 2^{−Θ(T)})
+    is maintained throughout the lower-bound argument.
 failed_attempts:
-- approach: Randomized sampling-based algorithms from Srinivas, Woodruff, Xu, and Zhou (STOC 2022) that
-    sample a small number of experts to achieve space lower bounds for random-order streams.
+- approach: Randomized sampling-based algorithms from Srinivas, Woodruff, Xu, and
+    Zhou (STOC 2022) that sample a small number of experts to achieve space lower
+    bounds for random-order streams.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These randomized approaches crucially rely on sampling and internal randomness, making
-    them vulnerable to adaptive adversaries who can observe the algorithm's outputs or randomness seed
-    to manipulate future inputs, so they fail in the deterministic or robust setting where adversarial
-    adaptivity is allowed.
+  why_it_failed: These randomized approaches crucially rely on sampling and internal
+    randomness, making them vulnerable to adaptive adversaries who can observe the
+    algorithm's outputs or randomness seed to manipulate future inputs, so they fail
+    in the deterministic or robust setting where adversarial adaptivity is allowed.
   span: s:007
-- approach: Assuming the straightforward pool-based deterministic approach (iterating through pools of
-    experts) might be suboptimal and searching for more space-efficient deterministic algorithms without
-    first proving a matching lower bound.
+- approach: Assuming the straightforward pool-based deterministic approach (iterating
+    through pools of experts) might be suboptimal and searching for more space-efficient
+    deterministic algorithms without first proving a matching lower bound.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: It was unknown whether the pool-based approach was optimal or whether more space-efficient
-    deterministic algorithms existed, because no information-theoretic lower bound tying M to deterministic
-    space complexity had been established, leaving the fundamental limit uncharacterized.
+  why_it_failed: It was unknown whether the pool-based approach was optimal or whether
+    more space-efficient deterministic algorithms existed, because no information-theoretic
+    lower bound tying M to deterministic space complexity had been established, leaving
+    the fundamental limit uncharacterized.
   span: s:011
 operator_interface:
   requires:
   - A streaming decision problem with n candidates and T sequential rounds
-  - A known or bounded parameter M (mistakes of the best candidate) governing input difficulty
+  - A known or bounded parameter M (mistakes of the best candidate) governing input
+    difficulty
   - Communication complexity lower-bound framework applicable to the problem structure
   produces:
-  - Tight space-regret tradeoff characterization (Omega(nM/RT) for deterministic, O(n/(R*sqrt(T))) for
-    robust randomized)
+  - Tight space-regret tradeoff characterization (Omega(nM/RT) for deterministic,
+    O(n/(R*sqrt(T))) for robust randomized)
   - Proof that a simple pool-based strategy is optimal up to polylog factors
   - A differentially-private robust algorithm tolerating adaptive adversaries
   conflicts_with:
-  - When M = Omega(T) (best candidate makes linearly many mistakes), the tight bound weakens and requires
-    set-disjointness arguments instead
-  - When target regret R <= O(log^2(n)/T), the robust randomized construction's space guarantee does not
-    hold
+  - When M = Omega(T) (best candidate makes linearly many mistakes), the tight bound
+    weakens and requires set-disjointness arguments instead
+  - When target regret R <= O(log^2(n)/T), the robust randomized construction's space
+    guarantee does not hold
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A communication-complexity lower bound for a distributed hypothesis-testing problem
-    is established by decomposing mutual information via the chain rule, identifying "informative" messages
-    whose probability sum concentrates, and applying Markov''s inequality to derive a contradiction when
-    too few messages are informative—yielding a tight space-regret tradeoff for streaming algorithms.
+  abstract_form: 'A communication-complexity lower bound for a distributed hypothesis-testing
+    problem is established by decomposing mutual information via the chain rule, identifying
+    "informative" messages whose probability sum concentrates, and applying Markov''s
+    inequality to derive a contradiction when too few messages are informative—yielding
+    a tight space-regret tradeoff for streaming algorithms.
 
     '
-  before_state: 'A distributed protocol with T players must distinguish two input distributions (i.i.d.
-    fair vs. one-index biased) while minimizing total communication, with no known tight lower bound as
-    a function of the bias parameter.
+  before_state: 'A distributed protocol with T players must distinguish two input
+    distributions (i.i.d. fair vs. one-index biased) while minimizing total communication,
+    with no known tight lower bound as a function of the bias parameter.
 
     '
-  obstacle: 'Randomized protocols that achieve good average-case bounds are vulnerable to adaptive adversaries
-    who observe internal randomness; deterministic alternatives lack any proven space lower bound, leaving
-    open whether the naive pool-based approach is optimal or a fundamentally more space-efficient strategy
-    exists.
+  obstacle: 'Randomized protocols that achieve good average-case bounds are vulnerable
+    to adaptive adversaries who observe internal randomness; deterministic alternatives
+    lack any proven space lower bound, leaving open whether the naive pool-based approach
+    is optimal or a fundamentally more space-efficient strategy exists.
 
     '
-  transformation: 'Reduce the streaming problem to an epsilon-diffdist communication problem; decompose
-    the mutual information of the transcript into per-player conditional mutual information terms via
-    the chain rule; define each message as "informative" if it shifts the posterior probability of the
-    hidden index by at least a constant; show the total information cost is lower-bounded by the sum of
-    informative-message probabilities; apply Markov''s inequality to argue that if this sum is too small,
-    most indices are uninformative, and modifying those bits constructs a hard input that forces protocol
-    failure with constant probability.
+  transformation: 'Reduce the streaming problem to an epsilon-diffdist communication
+    problem; decompose the mutual information of the transcript into per-player conditional
+    mutual information terms via the chain rule; define each message as "informative"
+    if it shifts the posterior probability of the hidden index by at least a constant;
+    show the total information cost is lower-bounded by the sum of informative-message
+    probabilities; apply Markov''s inequality to argue that if this sum is too small,
+    most indices are uninformative, and modifying those bits constructs a hard input
+    that forces protocol failure with constant probability.
 
     '
-  invariant_exploited: 'The chain rule for mutual information provides an exact additive decomposition
-    across players, and the concentration of informative-message probabilities (via Markov''s inequality)
-    creates a tight information-cost bottleneck that cannot be circumvented by any protocol succeeding
-    with exponentially high probability.
+  invariant_exploited: 'The chain rule for mutual information provides an exact additive
+    decomposition across players, and the concentration of informative-message probabilities
+    (via Markov''s inequality) creates a tight information-cost bottleneck that cannot
+    be circumvented by any protocol succeeding with exponentially high probability.
 
     '
-  cost_paid: 'The lower bound holds only up to polylogarithmic factors; the robust randomized upper bound
-    incurs a sqrt(T) multiplicative overhead from running multiple oblivious copies and aggregating via
-    a private median; the construction requires M to satisfy M <= R^2*T / polylog^2(n) for the robust
-    algorithm''s space guarantee to apply.
+  cost_paid: 'The lower bound holds only up to polylogarithmic factors; the robust
+    randomized upper bound incurs a sqrt(T) multiplicative overhead from running multiple
+    oblivious copies and aggregating via a private median; the construction requires
+    M to satisfy M <= R^2*T / polylog^2(n) for the robust algorithm''s space guarantee
+    to apply.
 
     '
   preconditions:
-  - The problem admits a reduction to a distributed hypothesis-testing (diffdist or set-disjointness)
-    communication problem
-  - The difficulty parameter M (e.g., mistakes of the best expert) is bounded and known or estimable
-  - The number of candidates n satisfies n = o(2^T) for the diffdist-based bound to be tight
+  - The problem admits a reduction to a distributed hypothesis-testing (diffdist or
+    set-disjointness) communication problem
+  - The difficulty parameter M (e.g., mistakes of the best expert) is bounded and
+    known or estimable
+  - The number of candidates n satisfies n = o(2^T) for the diffdist-based bound to
+    be tight
   failure_modes:
-  - When M = Omega(T), the diffdist reduction weakens and set-disjointness arguments give only a weaker
-    bound
-  - When the target regret R is too small (R <= O(log^2(n)/T)), the robust randomized algorithm's space-efficiency
-    guarantee breaks down
-  - The deterministic lower bound does not extend to randomized algorithms in the random-order model,
-    where different techniques are needed
+  - When M = Omega(T), the diffdist reduction weakens and set-disjointness arguments
+    give only a weaker bound
+  - When the target regret R is too small (R <= O(log^2(n)/T)), the robust randomized
+    algorithm's space-efficiency guarantee breaks down
+  - The deterministic lower bound does not extend to randomized algorithms in the
+    random-order model, where different techniques are needed
 sources:
 - id: ARXIV-2303.01709
   title: 'Streaming Algorithms for Learning with Experts: Deterministic Versus Robust'
@@ -185,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

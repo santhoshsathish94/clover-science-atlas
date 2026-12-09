@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4159666
 kind: solved_problem
-title: Accurate Proteome-wide Label-free Quantification by Delayed Normalization and Maximal Peptide Ratio
-  Extraction, Termed MaxLFQ
+title: Accurate Proteome-wide Label-free Quantification by Delayed Normalization and
+  Maximal Peptide Ratio Extraction, Termed MaxLFQ
 year: 2014
 streams:
 - chemistry
@@ -13,154 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4d180eaa082e725ed85a544b981ac7376f80bfc647927fa3ef36a560aad73d3e
-one_sentence_insight: MaxLFQ solves label-free proteome-wide quantification by delaying normalization
-  until after peptide intensities are summed as free variables, then determining normalization coefficients
-  via global optimization while extracting maximal pairwise peptide ratios.
-the_trick: Instead of requiring uniform sample processing or up-front mixing, MaxLFQ treats normalization
-  coefficients as unknowns in a global optimization problem that minimizes overall proteome variation,
-  breaking the circular dependency between fraction summation and normalization. Simultaneously, it reconstructs
-  protein abundance by solving an overdetermined system of pairwise protein ratios derived from the median
-  of individual peptide ratios across all sample pairs, requiring only two shared peptides per pair for
-  validity.
-counterfactual: Without delayed normalization, prefractionated samples cannot be correctly normalized
-  because total peptide signals are spread across adjacent runs, making it impossible to sum intensities
-  before knowing normalization factors. Without maximal peptide ratio extraction, restricting to peptides
-  present in all samples eliminates nearly all peptides when comparing large sample sets, destroying quantification
+one_sentence_insight: MaxLFQ solves label-free proteome-wide quantification by delaying
+  normalization until after peptide intensities are summed as free variables, then
+  determining normalization coefficients via global optimization while extracting
+  maximal pairwise peptide ratios.
+the_trick: Instead of requiring uniform sample processing or up-front mixing, MaxLFQ
+  treats normalization coefficients as unknowns in a global optimization problem that
+  minimizes overall proteome variation, breaking the circular dependency between fraction
+  summation and normalization. Simultaneously, it reconstructs protein abundance by
+  solving an overdetermined system of pairwise protein ratios derived from the median
+  of individual peptide ratios across all sample pairs, requiring only two shared
+  peptides per pair for validity.
+counterfactual: Without delayed normalization, prefractionated samples cannot be correctly
+  normalized because total peptide signals are spread across adjacent runs, making
+  it impossible to sum intensities before knowing normalization factors. Without maximal
+  peptide ratio extraction, restricting to peptides present in all samples eliminates
+  nearly all peptides when comparing large sample sets, destroying quantification
   coverage.
 enabling_conditions:
-- Majority of the proteome does not change between compared conditions, providing a stable baseline for
-  global optimization
-- Accurate mass and recalibrated retention times enable identification transfer across runs, more than
-  doubling quantifiable isotope patterns
+- Majority of the proteome does not change between compared conditions, providing
+  a stable baseline for global optimization
+- Accurate mass and recalibrated retention times enable identification transfer across
+  runs, more than doubling quantifiable isotope patterns
 - Median-based pairwise ratio aggregation is robust to outlier peptide measurements
-- Least-squares reconstruction of overdetermined pairwise ratio systems yields optimal abundance profiles
-- Computational cost grows quadratically with sample count but is readily parallelizable at the protein
-  level
+- Least-squares reconstruction of overdetermined pairwise ratio systems yields optimal
+  abundance profiles
+- Computational cost grows quadratically with sample count but is readily parallelizable
+  at the protein level
 problem_structure:
-  objects: Sets of peptide intensity measurements across multiple LC-MS runs, each run containing a subset
-    of identified peptides with associated ion-current values; proteins as groupings of constituent peptides;
-    pairwise sample ratios as derived quantities from shared peptides.
-  unknown: Per-protein abundance profiles across all samples (relative concentrations), plus per-run normalization
-    coefficients N_j that correct for systematic intensity variation between runs.
-  constraints: Peptide identifications are stochastic and frequently missing in individual samples; fractionation
-    boundaries shift slightly between runs; normalization coefficients and summed intensities are circularly
-    dependent; a protein ratio requires at least two shared peptides to be valid; the majority of proteins
-    must remain unchanged between conditions for normalization to converge.
-  objective: Minimize overall proteome variation H(N) (sum of squared logarithmic changes) to determine
-    normalization coefficients, then minimize sum of squared differences between observed pairwise protein
-    ratios and reconstructed abundance ratios via least squares.
-  regime: Proteome-scale label-free quantification with tens to hundreds of samples, dynamic ranges spanning
-    up to two orders of magnitude reliably, fold changes below 1.6 causing coverage drop at 10% FDR, and
-    computational effort scaling quadratically with sample count.
-  invariants: Total summed intensity per protein is preserved after rescaling; the median of peptide ratios
-    is robust to individual peptide outliers; the overdetermined pairwise ratio system is internally consistent
-    when the transitive product of ratios holds (e.g., r_CA ≈ r_BA × r_CB); global shifts in normalization
-    do not affect downstream statistical tests.
+  objects: Sets of peptide intensity measurements across multiple LC-MS runs, each
+    run containing a subset of identified peptides with associated ion-current values;
+    proteins as groupings of constituent peptides; pairwise sample ratios as derived
+    quantities from shared peptides.
+  unknown: Per-protein abundance profiles across all samples (relative concentrations),
+    plus per-run normalization coefficients N_j that correct for systematic intensity
+    variation between runs.
+  constraints: Peptide identifications are stochastic and frequently missing in individual
+    samples; fractionation boundaries shift slightly between runs; normalization coefficients
+    and summed intensities are circularly dependent; a protein ratio requires at least
+    two shared peptides to be valid; the majority of proteins must remain unchanged
+    between conditions for normalization to converge.
+  objective: Minimize overall proteome variation H(N) (sum of squared logarithmic
+    changes) to determine normalization coefficients, then minimize sum of squared
+    differences between observed pairwise protein ratios and reconstructed abundance
+    ratios via least squares.
+  regime: Proteome-scale label-free quantification with tens to hundreds of samples,
+    dynamic ranges spanning up to two orders of magnitude reliably, fold changes below
+    1.6 causing coverage drop at 10% FDR, and computational effort scaling quadratically
+    with sample count.
+  invariants: Total summed intensity per protein is preserved after rescaling; the
+    median of peptide ratios is robust to individual peptide outliers; the overdetermined
+    pairwise ratio system is internally consistent when the transitive product of
+    ratios holds (e.g., r_CA ≈ r_BA × r_CB); global shifts in normalization do not
+    affect downstream statistical tests.
 failed_attempts:
-- approach: Up-front normalization requiring uniform sample processing and minimal fractionation
+- approach: Up-front normalization requiring uniform sample processing and minimal
+    fractionation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Any up-front separation of proteins or peptides poses serious problems because partitioning
-    into fractions changes slightly between samples, and the total peptide ion signals needed for normalization
-    are spread over several adjacent runs, creating a circular dependency where intensities cannot be
-    summed before knowing normalization coefficients.
+  why_it_failed: Any up-front separation of proteins or peptides poses serious problems
+    because partitioning into fractions changes slightly between samples, and the
+    total peptide ion signals needed for normalization are spread over several adjacent
+    runs, creating a circular dependency where intensities cannot be summed before
+    knowing normalization coefficients.
   span: s:006
 - approach: Restricting quantification to peptides with signals in all samples
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Due to stochastic MS/MS sequencing and abundance differences, peptide identifications
-    are often missing in specific samples; requiring a peptide signal in all samples works for two samples
-    but becomes impractical for large cohorts—for example, requiring presence in all 100 clinical samples
-    would likely eliminate nearly all peptides from quantification.
+  why_it_failed: Due to stochastic MS/MS sequencing and abundance differences, peptide
+    identifications are often missing in specific samples; requiring a peptide signal
+    in all samples works for two samples but becomes impractical for large cohorts—for
+    example, requiring presence in all 100 clinical samples would likely eliminate
+    nearly all peptides from quantification.
   span: s:023
 - approach: Simple summation or averaging of all peptide signals per protein
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adding up all peptide signals or averaging intensities discards individual peptide ratios
-    and does not extract the maximum possible quantification information, losing the pairwise ratio structure
-    that could resolve abundance profiles more accurately.
+  why_it_failed: Adding up all peptide signals or averaging intensities discards individual
+    peptide ratios and does not extract the maximum possible quantification information,
+    losing the pairwise ratio structure that could resolve abundance profiles more
+    accurately.
   span: s:022
-- approach: Methods tailored toward specific biological questions rather than generic proteome-scale quantification
+- approach: Methods tailored toward specific biological questions rather than generic
+    proteome-scale quantification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Many existing methods were tailored toward specific biological questions rather than
-    serving as generic tools, and their modest accuracy relative to stable-isotope-based methods often
-    prohibited their use for biological questions requiring detection of small changes such as proteome
-    changes upon stimulus.
+  why_it_failed: Many existing methods were tailored toward specific biological questions
+    rather than serving as generic tools, and their modest accuracy relative to stable-isotope-based
+    methods often prohibited their use for biological questions requiring detection
+    of small changes such as proteome changes upon stimulus.
   span: s:005
 operator_interface:
   requires:
-  - A set of observations where each entity is measured by multiple sub-entities, with sub-entities present
-    in varying subsets of samples
-  - A majority of entities assumed invariant across conditions (or at least a large non-changing subpopulation)
-  - Pairwise sub-entity ratios computable via a robust aggregator (e.g., median) from at least two co-observed
-    sub-entities per sample pair
+  - A set of observations where each entity is measured by multiple sub-entities,
+    with sub-entities present in varying subsets of samples
+  - A majority of entities assumed invariant across conditions (or at least a large
+    non-changing subpopulation)
+  - Pairwise sub-entity ratios computable via a robust aggregator (e.g., median) from
+    at least two co-observed sub-entities per sample pair
   produces:
-  - A consistent abundance profile per entity across all samples, reconstructed from an overdetermined
-    system of pairwise ratios
-  - Normalization coefficients for each sample that minimize global variation under the majority-invariance
-    assumption
+  - A consistent abundance profile per entity across all samples, reconstructed from
+    an overdetermined system of pairwise ratios
+  - Normalization coefficients for each sample that minimize global variation under
+    the majority-invariance assumption
   conflicts_with:
-  - When the changing population exceeds ~50% of measured entities, the majority-invariance assumption
-    fails and normalization coefficients become biased
-  - When fewer than two sub-entities are shared between a sample pair, no valid pairwise ratio can be
-    computed for that pair
-  - When sub-entity measurements are too sparse (e.g., requiring presence in all samples), coverage collapses
-    combinatorially with sample count
+  - When the changing population exceeds ~50% of measured entities, the majority-invariance
+    assumption fails and normalization coefficients become biased
+  - When fewer than two sub-entities are shared between a sample pair, no valid pairwise
+    ratio can be computed for that pair
+  - When sub-entity measurements are too sparse (e.g., requiring presence in all samples),
+    coverage collapses combinatorially with sample count
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Treat unknown normalization coefficients as free variables in a global energy-minimization
-    objective (sum of squared log-variations), then reconstruct entity-level abundance profiles by solving
-    an overdetermined system of pairwise ratios via least squares, exploiting the majority-invariance
-    assumption to break a circular dependency between normalization and aggregation.
+  abstract_form: 'Treat unknown normalization coefficients as free variables in a
+    global energy-minimization objective (sum of squared log-variations), then reconstruct
+    entity-level abundance profiles by solving an overdetermined system of pairwise
+    ratios via least squares, exploiting the majority-invariance assumption to break
+    a circular dependency between normalization and aggregation.
 
     '
-  before_state: 'A collection of sub-entity intensity measurements across multiple samples, where each
-    sub-entity is observed in only a varying subset of samples, and no valid normalization can be computed
-    because the total signal per sample is incomplete and spread across unaligned partitions.
+  before_state: 'A collection of sub-entity intensity measurements across multiple
+    samples, where each sub-entity is observed in only a varying subset of samples,
+    and no valid normalization can be computed because the total signal per sample
+    is incomplete and spread across unaligned partitions.
 
     '
-  obstacle: 'Circular dependency: normalization coefficients are needed to correctly sum sub-entity signals
-    into entity-level totals, but the total signals needed to compute normalization coefficients are unavailable
-    until normalization is applied. Additionally, stochastic missingness in sub-entity observations makes
-    complete-case filtering impractical at scale.
+  obstacle: 'Circular dependency: normalization coefficients are needed to correctly
+    sum sub-entity signals into entity-level totals, but the total signals needed
+    to compute normalization coefficients are unavailable until normalization is applied.
+    Additionally, stochastic missingness in sub-entity observations makes complete-case
+    filtering impractical at scale.
 
     '
-  transformation: '(1) Delay normalization by treating coefficients N_j as free variables and minimizing
-    H(N) = sum of squared log-changes across all entities and samples via global optimization, exploiting
-    that most entities are invariant. (2) For each sample pair, compute entity-level ratios as the median
-    of co-observed sub-entity ratios (requiring >= 2 shared sub-entities). (3) Assemble all pairwise ratios
-    into an overdetermined system and solve for abundance profiles by least squares, then rescale to preserve
-    total intensity.
+  transformation: '(1) Delay normalization by treating coefficients N_j as free variables
+    and minimizing H(N) = sum of squared log-changes across all entities and samples
+    via global optimization, exploiting that most entities are invariant. (2) For
+    each sample pair, compute entity-level ratios as the median of co-observed sub-entity
+    ratios (requiring >= 2 shared sub-entities). (3) Assemble all pairwise ratios
+    into an overdetermined system and solve for abundance profiles by least squares,
+    then rescale to preserve total intensity.
 
     '
-  invariant_exploited: 'Majority invariance: the assumption that most entities do not change between conditions,
-    so the global optimization objective is dominated by noise-free entities, allowing normalization coefficients
-    to be identified without external reference.
+  invariant_exploited: 'Majority invariance: the assumption that most entities do
+    not change between conditions, so the global optimization objective is dominated
+    by noise-free entities, allowing normalization coefficients to be identified without
+    external reference.
 
     '
-  cost_paid: 'Quadratic computational cost in the number of samples per entity for pairwise ratio construction;
-    reliance on majority-invariance assumption (fails when changing population exceeds ~50%); minimum
-    two co-observed sub-entities per sample pair for valid ratio estimation; reduced coverage at small
-    fold changes (below ~1.6-fold at 10% FDR).
+  cost_paid: 'Quadratic computational cost in the number of samples per entity for
+    pairwise ratio construction; reliance on majority-invariance assumption (fails
+    when changing population exceeds ~50%); minimum two co-observed sub-entities per
+    sample pair for valid ratio estimation; reduced coverage at small fold changes
+    (below ~1.6-fold at 10% FDR).
 
     '
   preconditions:
   - A majority of measured entities are invariant across compared conditions
-  - Each entity is measured by at least two sub-entities that co-occur in each sample pair of interest
-  - Sub-entity intensity measurements are on a consistent scale after retention-time alignment and identification
-    transfer
+  - Each entity is measured by at least two sub-entities that co-occur in each sample
+    pair of interest
+  - Sub-entity intensity measurements are on a consistent scale after retention-time
+    alignment and identification transfer
   failure_modes:
-  - When the changing population dominates (>50%), the normalization objective is biased and all downstream
-    quantification is systematically shifted
-  - When sub-entity sparsity is extreme (e.g., requiring presence in all N samples), the number of usable
-    entities drops combinatorially, eliminating nearly all quantification
-  - When fewer than two sub-entities are shared between a sample pair, no valid pairwise ratio exists
-    and that pair is excluded, fragmenting the overdetermined system
+  - When the changing population dominates (>50%), the normalization objective is
+    biased and all downstream quantification is systematically shifted
+  - When sub-entity sparsity is extreme (e.g., requiring presence in all N samples),
+    the number of usable entities drops combinatorially, eliminating nearly all quantification
+  - When fewer than two sub-entities are shared between a sample pair, no valid pairwise
+    ratio exists and that pair is excluded, fragmenting the overdetermined system
 sources:
 - id: PMC-4159666
-  title: Accurate Proteome-wide Label-free Quantification by Delayed Normalization and Maximal Peptide
-    Ratio Extraction, Termed MaxLFQ
+  title: Accurate Proteome-wide Label-free Quantification by Delayed Normalization
+    and Maximal Peptide Ratio Extraction, Termed MaxLFQ
   url: https://doi.org/10.1074/mcp.m113.031591
 solves:
 - P-accurate-proteome-wide-label-free-quantification-by-dela
@@ -202,6 +225,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

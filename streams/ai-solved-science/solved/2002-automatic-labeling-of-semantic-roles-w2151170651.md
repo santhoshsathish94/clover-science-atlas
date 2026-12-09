@@ -12,132 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2e32bc7a714c8deddc91a78555a0a8555c4f1d0553d4bdd3e670d1d1928c545e
-one_sentence_insight: Semantic role labeling can be cast as statistical classification over lexical and
-  syntactic features, using a lattice of interpolated probability distributions to beat data sparsity.
-the_trick: Multiple conditional probability distributions are computed over feature subsets of increasing
-  specificity (e.g., P(r | t) at the bottom, P(r | h, pt, t) at the top) and arranged into a lattice ordered
-  by conditioning richness. At prediction time the system selects every distribution whose conditioning
-  event has been observed in training data and combines them via linear interpolation, so that sparse
-  high-specificity estimates are regularized by denser low-specificity fallbacks.
-counterfactual: Without the lattice interpolation, relying on only the single most specific distribution
-  would cause severe data sparsity—many feature combinations appear in training data for only a handful
-  of observations, making any single high-specificity distribution unreliable. The system would collapse
-  toward the coverage-accuracy tradeoff where the most specific distributions cover only ~50% of cases
-  while the most general ones cover 100% but achieve only ~41% accuracy.
+one_sentence_insight: Semantic role labeling can be cast as statistical classification
+  over lexical and syntactic features, using a lattice of interpolated probability
+  distributions to beat data sparsity.
+the_trick: Multiple conditional probability distributions are computed over feature
+  subsets of increasing specificity (e.g., P(r | t) at the bottom, P(r | h, pt, t)
+  at the top) and arranged into a lattice ordered by conditioning richness. At prediction
+  time the system selects every distribution whose conditioning event has been observed
+  in training data and combines them via linear interpolation, so that sparse high-specificity
+  estimates are regularized by denser low-specificity fallbacks.
+counterfactual: Without the lattice interpolation, relying on only the single most
+  specific distribution would cause severe data sparsity—many feature combinations
+  appear in training data for only a handful of observations, making any single high-specificity
+  distribution unreliable. The system would collapse toward the coverage-accuracy
+  tradeoff where the most specific distributions cover only ~50% of cases while the
+  most general ones cover 100% but achieve only ~41% accuracy.
 enabling_conditions:
-- Large hand-annotated corpus (~50,000 FrameNet sentences) spanning many domains, providing enough co-occurrence
-  counts for multiple specificity levels
-- Automatic syntactic parsers producing parse trees from which rich lexical and structural features (phrase
-  type, head word, path, voice, governing category) can be extracted
-- A well-defined target predicate and semantic frame supplied as input, reducing the labeling problem
-  to constituent-level classification rather than full semantic interpretation
+- Large hand-annotated corpus (~50,000 FrameNet sentences) spanning many domains,
+  providing enough co-occurrence counts for multiple specificity levels
+- Automatic syntactic parsers producing parse trees from which rich lexical and structural
+  features (phrase type, head word, path, voice, governing category) can be extracted
+- A well-defined target predicate and semantic frame supplied as input, reducing the
+  labeling problem to constituent-level classification rather than full semantic interpretation
 problem_structure:
-  objects: Syntactic parse trees, annotated frame elements (semantic roles), target predicate words, FrameNet
-    semantic frames, and discrete feature vectors extracted from parse tree paths (phrase type, head word,
-    governing category, voice, relative position).
-  unknown: A mapping from each constituent in a parse tree to one of a finite set of semantic roles (Agent,
-    Patient, Theme, etc.), given a target predicate and its frame.
-  constraints: Each constituent receives exactly one role label; the role set is fixed per frame; features
-    are discrete and extracted from automatic (noisy) parse trees; 13% of true frame elements have no
-    matching parse constituent due to parser errors, capping achievable accuracy.
-  objective: Maximize classification accuracy (proportion of correctly labeled constituents) on held-out
-    data, measured against a majority-class baseline.
-  regime: Finite-sample regime with ~37,000 training sentences and ~8,000 test observations, where high-specificity
-    feature combinations are observed only a handful of times, creating a severe coverage-accuracy tradeoff.
-  invariants: Each interpolated distribution must sum to 1 (valid probability); the lattice ordering by
-    specificity is fixed; the feature extraction pipeline is deterministic given a parse tree; the target
-    predicate and frame are known inputs that do not change during labeling.
+  objects: Syntactic parse trees, annotated frame elements (semantic roles), target
+    predicate words, FrameNet semantic frames, and discrete feature vectors extracted
+    from parse tree paths (phrase type, head word, governing category, voice, relative
+    position).
+  unknown: A mapping from each constituent in a parse tree to one of a finite set
+    of semantic roles (Agent, Patient, Theme, etc.), given a target predicate and
+    its frame.
+  constraints: Each constituent receives exactly one role label; the role set is fixed
+    per frame; features are discrete and extracted from automatic (noisy) parse trees;
+    13% of true frame elements have no matching parse constituent due to parser errors,
+    capping achievable accuracy.
+  objective: Maximize classification accuracy (proportion of correctly labeled constituents)
+    on held-out data, measured against a majority-class baseline.
+  regime: Finite-sample regime with ~37,000 training sentences and ~8,000 test observations,
+    where high-specificity feature combinations are observed only a handful of times,
+    creating a severe coverage-accuracy tradeoff.
+  invariants: Each interpolated distribution must sum to 1 (valid probability); the
+    lattice ordering by specificity is fixed; the feature extraction pipeline is deterministic
+    given a parse tree; the target predicate and frame are known inputs that do not
+    change during labeling.
 failed_attempts:
-- approach: Hand-coded unification-based grammar rules (e.g., Head-Driven Phrase Structure Grammar) mapping
-    syntactic structures to semantic roles for each frame and domain
+- approach: Hand-coded unification-based grammar rules (e.g., Head-Driven Phrase Structure
+    Grammar) mapping syntactic structures to semantic roles for each frame and domain
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Every new semantic frame and application domain demanded a completely new set of manually
-    written grammar rules, making the approach brittle and non-portable across domains; the FrameNet corpus
-    spanned too many domains for any single deterministic rule set to cover.
+  why_it_failed: Every new semantic frame and application domain demanded a completely
+    new set of manually written grammar rules, making the approach brittle and non-portable
+    across domains; the FrameNet corpus spanned too many domains for any single deterministic
+    rule set to cover.
   span: s:007
-- approach: Domain-specific frame-and-slot templates (e.g., origcity/destcity for airline booking) with
-    hand-crafted slot definitions per application
+- approach: Domain-specific frame-and-slot templates (e.g., origcity/destcity for
+    airline booking) with hand-crafted slot definitions per application
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each new application domain required a completely new set of hand-crafted slots, preventing
-    generalization; the system could not transfer role-labeling knowledge from one domain to another because
-    slots were domain-specific rather than abstract.
+  why_it_failed: Each new application domain required a completely new set of hand-crafted
+    slots, preventing generalization; the system could not transfer role-labeling
+    knowledge from one domain to another because slots were domain-specific rather
+    than abstract.
   span: s:002
 operator_interface:
   requires:
-  - A discrete label set with a finite training corpus exhibiting co-occurrence statistics between features
-    and labels
-  - A partially ordered lattice of conditioning-event specificity (from most general to most specific)
+  - A discrete label set with a finite training corpus exhibiting co-occurrence statistics
+    between features and labels
+  - A partially ordered lattice of conditioning-event specificity (from most general
+    to most specific)
   - A mechanism to extract or define feature tuples from structured input representations
-  - Sufficient training data to estimate non-degenerate conditional distributions at multiple specificity
-    levels
+  - Sufficient training data to estimate non-degenerate conditional distributions
+    at multiple specificity levels
   produces:
-  - A calibrated discrete probability distribution over labels, normalized by construction, for each input
-    instance
-  - '{''A graceful degradation guarantee'': ''when the most specific conditioning event is unseen, the
-    system falls back to a more general (lower) distribution in the lattice''}'
+  - A calibrated discrete probability distribution over labels, normalized by construction,
+    for each input instance
+  - '{''A graceful degradation guarantee'': ''when the most specific conditioning
+    event is unseen, the system falls back to a more general (lower) distribution
+    in the lattice''}'
   conflicts_with:
-  - Tasks requiring continuous or unbounded output spaces (interpolation is over discrete distributions)
-  - Domains where the feature lattice cannot be meaningfully ordered by specificity (e.g., non-hierarchical
-    feature interactions)
-  - Settings where the upstream feature extractor has error rates that cap achievable accuracy below the
-    lattice's theoretical ceiling
+  - Tasks requiring continuous or unbounded output spaces (interpolation is over discrete
+    distributions)
+  - Domains where the feature lattice cannot be meaningfully ordered by specificity
+    (e.g., non-hierarchical feature interactions)
+  - Settings where the upstream feature extractor has error rates that cap achievable
+    accuracy below the lattice's theoretical ceiling
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A specificity-ordered lattice of conditional probability distributions is constructed
-    over a feature space; for each input, all distributions whose conditioning event has been observed
-    are selected and combined via linear interpolation, yielding a single normalized output distribution
-    that gracefully degrades from high-accuracy/low-coverage to low-accuracy/high-coverage as conditioning
-    becomes sparser.
+  abstract_form: 'A specificity-ordered lattice of conditional probability distributions
+    is constructed over a feature space; for each input, all distributions whose conditioning
+    event has been observed are selected and combined via linear interpolation, yielding
+    a single normalized output distribution that gracefully degrades from high-accuracy/low-coverage
+    to low-accuracy/high-coverage as conditioning becomes sparser.
 
     '
-  before_state: 'A set of input instances, each characterized by a tuple of discrete features of varying
-    granularity, and a discrete label set to predict. Training data exists but is finite, so conditioning
-    on the full feature tuple yields unreliable (high-variance) estimates for many instances.
+  before_state: 'A set of input instances, each characterized by a tuple of discrete
+    features of varying granularity, and a discrete label set to predict. Training
+    data exists but is finite, so conditioning on the full feature tuple yields unreliable
+    (high-variance) estimates for many instances.
 
     '
-  obstacle: 'The most informative conditioning (finest feature tuple) covers too few training instances
-    to yield reliable estimates, while the most general conditioning covers all instances but is too coarse
-    to discriminate—creating a coverage-vs-accuracy tradeoff with no single distribution that resolves
-    both.
+  obstacle: 'The most informative conditioning (finest feature tuple) covers too few
+    training instances to yield reliable estimates, while the most general conditioning
+    covers all instances but is too coarse to discriminate—creating a coverage-vs-accuracy
+    tradeoff with no single distribution that resolves both.
 
     '
-  transformation: '(1) Enumerate all conditioning events that form a partial order by specificity (subset
-    inclusion of conditioning features). (2) For each input, select every distribution in the lattice
-    whose conditioning event has been observed in training. (3) Compute each selected distribution by
-    empirical frequency counting. (4) Combine selected distributions via convex linear interpolation (weights
-    sum to 1, each in [0,1]), producing a single normalized output distribution.
+  transformation: '(1) Enumerate all conditioning events that form a partial order
+    by specificity (subset inclusion of conditioning features). (2) For each input,
+    select every distribution in the lattice whose conditioning event has been observed
+    in training. (3) Compute each selected distribution by empirical frequency counting.
+    (4) Combine selected distributions via convex linear interpolation (weights sum
+    to 1, each in [0,1]), producing a single normalized output distribution.
 
     '
-  invariant_exploited: 'Convexity of the probability simplex: any convex combination of valid discrete
-    distributions is itself a valid distribution (sums to 1, non-negative), so interpolation never produces
-    an invalid output regardless of the number or quality of constituent distributions.
+  invariant_exploited: 'Convexity of the probability simplex: any convex combination
+    of valid discrete distributions is itself a valid distribution (sums to 1, non-negative),
+    so interpolation never produces an invalid output regardless of the number or
+    quality of constituent distributions.
 
     '
-  cost_paid: '(1) Training cost scales with the number of lattice levels times the number of distinct
-    feature tuples—storage of all conditional distributions. (2) The lattice must be manually or semi-automatically
-    designed, requiring domain knowledge about which features are informative and how they nest. (3) Equal-weight
-    interpolation is suboptimal when distributions differ greatly in reliability; learned weights (e.g.,
-    via EM) may overfit on sparse data. (4) Upstream feature extraction errors impose a hard ceiling on
-    achievable accuracy.
+  cost_paid: '(1) Training cost scales with the number of lattice levels times the
+    number of distinct feature tuples—storage of all conditional distributions. (2)
+    The lattice must be manually or semi-automatically designed, requiring domain
+    knowledge about which features are informative and how they nest. (3) Equal-weight
+    interpolation is suboptimal when distributions differ greatly in reliability;
+    learned weights (e.g., via EM) may overfit on sparse data. (4) Upstream feature
+    extraction errors impose a hard ceiling on achievable accuracy.
 
     '
   preconditions:
   - Labels are discrete and drawn from a finite set
   - Features are discrete or discretizable, enabling frequency counting
-  - A meaningful specificity ordering over conditioning events exists (features can be nested from general
-    to specific)
-  - Training data is large enough that at least the most general distributions have non-degenerate support
+  - A meaningful specificity ordering over conditioning events exists (features can
+    be nested from general to specific)
+  - Training data is large enough that at least the most general distributions have
+    non-degenerate support
   failure_modes:
-  - If the lattice is too shallow (few specificity levels), the system cannot exploit fine-grained features
-    and underperforms a single well-chosen conditional
-  - If the lattice is too deep with no intermediate levels observed, the fallback chain has gaps and interpolation
-    degrades abruptly
-  - If upstream feature extraction has high error rates, the conditioning events fed to the lattice are
-    noisy, capping accuracy regardless of interpolation quality
-  - If the label distribution is extremely skewed, general distributions at the bottom of the lattice
-    collapse to a constant predictor, providing no discriminative signal for rare classes
+  - If the lattice is too shallow (few specificity levels), the system cannot exploit
+    fine-grained features and underperforms a single well-chosen conditional
+  - If the lattice is too deep with no intermediate levels observed, the fallback
+    chain has gaps and interpolation degrades abruptly
+  - If upstream feature extraction has high error rates, the conditioning events fed
+    to the lattice are noisy, capping accuracy regardless of interpolation quality
+  - If the label distribution is extremely skewed, general distributions at the bottom
+    of the lattice collapse to a constant predictor, providing no discriminative signal
+    for rare classes
 sources:
 - id: W2151170651
   title: Automatic Labeling of Semantic Roles
@@ -183,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,173 +12,198 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 225dbccea4f877c94db66df1b07009d654f842783e5055601d09675010e90794
-one_sentence_insight: Iron hydride generated from an iron salt and a silane delivers a hydrogen atom to
-  an olefin, creating a nucleophilic radical that adds into an electron-poor olefin to forge a new carbon–carbon
-  bond.
-the_trick: Replace unstable radical precursors (xanthates, iodides, boranes) with bench-stable olefins
-  activated by an Fe–H species formed in situ from Fe(acac)₃ or Fe(dibm)₃ and PhSiH₃. The Fe–H performs
-  Markovnikov hydrogen atom transfer to the less substituted carbon of a donor olefin, generating a nucleophilic
-  radical at the more substituted position that adds into an electron-deficient acceptor olefin at a long
-  bond-forming distance (2.55 Å), sidestepping steric congestion. Ligand tuning (dibm over acac) and mild
-  buffering (Na₂HPO₄) extend the scope to heteroatom-functionalized olefins without catalyst decomposition
-  or acid-mediated side reactions.
-counterfactual: Without the olefin-as-radical-precursor strategy, constructing sterically congested quaternary
-  carbon centers would require multistep preparations of unstable radical progenitors (xanthates, iodides,
-  boranes) or polar conjugate additions that fail under steric congestion. The unified donor–acceptor
-  olefin coupling would remain inaccessible, blocking practical entry to terpene-like scaffolds and new
-  chemical space.
+one_sentence_insight: Iron hydride generated from an iron salt and a silane delivers
+  a hydrogen atom to an olefin, creating a nucleophilic radical that adds into an
+  electron-poor olefin to forge a new carbon–carbon bond.
+the_trick: Replace unstable radical precursors (xanthates, iodides, boranes) with
+  bench-stable olefins activated by an Fe–H species formed in situ from Fe(acac)₃
+  or Fe(dibm)₃ and PhSiH₃. The Fe–H performs Markovnikov hydrogen atom transfer to
+  the less substituted carbon of a donor olefin, generating a nucleophilic radical
+  at the more substituted position that adds into an electron-deficient acceptor olefin
+  at a long bond-forming distance (2.55 Å), sidestepping steric congestion. Ligand
+  tuning (dibm over acac) and mild buffering (Na₂HPO₄) extend the scope to heteroatom-functionalized
+  olefins without catalyst decomposition or acid-mediated side reactions.
+counterfactual: Without the olefin-as-radical-precursor strategy, constructing sterically
+  congested quaternary carbon centers would require multistep preparations of unstable
+  radical progenitors (xanthates, iodides, boranes) or polar conjugate additions that
+  fail under steric congestion. The unified donor–acceptor olefin coupling would remain
+  inaccessible, blocking practical entry to terpene-like scaffolds and new chemical
+  space.
 enabling_conditions:
-- Iron catalyst (Fe(acac)₃ at 30 mol% for simple olefins; Fe(dibm)₃ at 5 mol% for heteroatom-functionalized
-  olefins)
+- Iron catalyst (Fe(acac)₃ at 30 mol% for simple olefins; Fe(dibm)₃ at 5 mol% for
+  heteroatom-functionalized olefins)
 - PhSiH₃ as stoichiometric terminal reductant to generate Fe–H in situ
 - Protic solvent system (5:1 EtOH/(CH₂OH)₂ or neat EtOH) at 60 °C
-- Na₂HPO₄ buffer (1 equiv) to prevent oxocarbenium ion formation from silyl enol ether protonation
-- Electronic differentiation between donor (electron-rich) and acceptor (electron-poor) olefin partners
+- Na₂HPO₄ buffer (1 equiv) to prevent oxocarbenium ion formation from silyl enol ether
+  protonation
+- Electronic differentiation between donor (electron-rich) and acceptor (electron-poor)
+  olefin partners
 problem_structure:
-  objects: 'Two olefins with complementary electronics: a nucleophilic donor olefin (electron-rich, substituted)
-    and an electrophilic acceptor olefin (Michael acceptor, electron-deficient). An iron–hydride (Fe–H)
-    species serves as the hydrogen atom shuttle. The radical intermediate is a carbon-centered species
-    whose stability is governed by substitution pattern (tertiary > secondary > primary) and heteroatom
+  objects: 'Two olefins with complementary electronics: a nucleophilic donor olefin
+    (electron-rich, substituted) and an electrophilic acceptor olefin (Michael acceptor,
+    electron-deficient). An iron–hydride (Fe–H) species serves as the hydrogen atom
+    shuttle. The radical intermediate is a carbon-centered species whose stability
+    is governed by substitution pattern (tertiary > secondary > primary) and heteroatom
     adjacency.'
-  unknown: The regioselective C–C bond connectivity between two olefins—specifically, which carbon of
-    the donor olefin receives the radical and which carbon of the acceptor olefin is attacked—yielding
-    a new σ-bond, potentially at a quaternary carbon center.
-  constraints: 'Markovnikov regioselectivity governs HAT placement (H adds to less substituted carbon).
-    Radical addition occurs at an early transition state with a long bond-forming distance (2.55 Å), tolerating
-    steric congestion. Bond formation is directed adjacent to heteroatoms (O, N, S) by radical stabilization.
-    Catalyst identity and ligand electronics constrain reactivity: excessive Lewis acidity (hfac) ablates
-    turnover entirely.'
-  objective: Maximize yield and regioselectivity of C–C bond construction between electronically differentiated
-    olefins, including formation of sterically congested quaternary carbon centers, under mild catalytic
-    conditions without pre-functionalized radical precursors.
-  regime: Catalytic radical regime at moderate temperatures (60 °C) with substoichiometric iron loading
-    (5–30 mol%). Operates in solution-phase protic solvents. Applicable to both intramolecular cyclizations
-    (terpene scaffolds) and intermolecular cross-couplings of small-molecule olefins.
-  invariants: 'The Markovnikov HAT regiochemistry is invariant: hydrogen always adds to the less substituted
-    carbon, placing the radical at the more substituted (more stable) position. The electronic complementarity
-    requirement (one donor, one acceptor olefin) is invariant. The long bond-forming distance of the early
-    transition state is invariant across substrates, which is the structural reason steric tolerance is
-    preserved.'
+  unknown: The regioselective C–C bond connectivity between two olefins—specifically,
+    which carbon of the donor olefin receives the radical and which carbon of the
+    acceptor olefin is attacked—yielding a new σ-bond, potentially at a quaternary
+    carbon center.
+  constraints: 'Markovnikov regioselectivity governs HAT placement (H adds to less
+    substituted carbon). Radical addition occurs at an early transition state with
+    a long bond-forming distance (2.55 Å), tolerating steric congestion. Bond formation
+    is directed adjacent to heteroatoms (O, N, S) by radical stabilization. Catalyst
+    identity and ligand electronics constrain reactivity: excessive Lewis acidity
+    (hfac) ablates turnover entirely.'
+  objective: Maximize yield and regioselectivity of C–C bond construction between
+    electronically differentiated olefins, including formation of sterically congested
+    quaternary carbon centers, under mild catalytic conditions without pre-functionalized
+    radical precursors.
+  regime: Catalytic radical regime at moderate temperatures (60 °C) with substoichiometric
+    iron loading (5–30 mol%). Operates in solution-phase protic solvents. Applicable
+    to both intramolecular cyclizations (terpene scaffolds) and intermolecular cross-couplings
+    of small-molecule olefins.
+  invariants: 'The Markovnikov HAT regiochemistry is invariant: hydrogen always adds
+    to the less substituted carbon, placing the radical at the more substituted (more
+    stable) position. The electronic complementarity requirement (one donor, one acceptor
+    olefin) is invariant. The long bond-forming distance of the early transition state
+    is invariant across substrates, which is the structural reason steric tolerance
+    is preserved.'
 failed_attempts:
-- approach: Polar conjugate addition (Michael addition under basic or nucleophilic catalysis)
+- approach: Polar conjugate addition (Michael addition under basic or nucleophilic
+    catalysis)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Polar conjugate additions require close approach for σ-bond formation, making them highly
-    susceptible to steric effects at congested quaternary carbon centers where radical processes succeed
-    due to their early transition state at 2.55 Å.
+  why_it_failed: Polar conjugate additions require close approach for σ-bond formation,
+    making them highly susceptible to steric effects at congested quaternary carbon
+    centers where radical processes succeed due to their early transition state at
+    2.55 Å.
   span: s:008
 - approach: Xanthate-based radical precursors (e.g., Barton–McCombie type)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Xanthates were chemically unstable and required multistep functional group interconversions
-    to access, making them impractical as general radical progenitors for constructing complex congested
-    scaffolds.
+  why_it_failed: Xanthates were chemically unstable and required multistep functional
+    group interconversions to access, making them impractical as general radical progenitors
+    for constructing complex congested scaffolds.
   span: s:009
 - approach: Alkyl iodide homolysis to generate α-heteroatom-bearing radicals
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Neighboring oxygen, nitrogen, and sulfur atoms adjacent to the iodide caused facile elimination
-    side reactions rather than clean radical generation, and the approach was generally inapplicable to
-    heteroatoms other than oxygen and nitrogen.
+  why_it_failed: Neighboring oxygen, nitrogen, and sulfur atoms adjacent to the iodide
+    caused facile elimination side reactions rather than clean radical generation,
+    and the approach was generally inapplicable to heteroatoms other than oxygen and
+    nitrogen.
   span: s:027
 - approach: Direct hydrogen atom abstraction adjacent to heteroatoms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Direct HAT adjacent to heteroatoms produced regioisomeric mixtures in unsymmetrical molecules
-    because the selectivity between adjacent C–H bonds was insufficient, and the method was generally
-    inapplicable to heteroatoms other than oxygen and nitrogen.
+  why_it_failed: Direct HAT adjacent to heteroatoms produced regioisomeric mixtures
+    in unsymmetrical molecules because the selectivity between adjacent C–H bonds
+    was insufficient, and the method was generally inapplicable to heteroatoms other
+    than oxygen and nitrogen.
   span: s:029
 - approach: Borane-based radical precursors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Boranes required multistep preparation from the corresponding olefin or alcohol, adding
-    synthetic overhead that negated the efficiency advantage of a radical coupling strategy.
+  why_it_failed: Boranes required multistep preparation from the corresponding olefin
+    or alcohol, adding synthetic overhead that negated the efficiency advantage of
+    a radical coupling strategy.
   span: s:009
 - approach: Fe(hfac)₃ catalyst (hexafluoroacetylacetonate ligand)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The excessive Lewis acidity of the hfac ligand completely ablated catalytic reactivity,
-    preventing any turnover of the iron catalyst through the radical cycle.
+  why_it_failed: The excessive Lewis acidity of the hfac ligand completely ablated
+    catalytic reactivity, preventing any turnover of the iron catalyst through the
+    radical cycle.
   span: s:032
 operator_interface:
   requires:
-  - A donor substrate bearing an unsaturated bond (π-system) that can accept a hydrogen atom at the less-substituted
-    position to generate a stabilized radical at the more-substituted position
-  - An acceptor substrate with an electron-deficient π-system (e.g., conjugate acceptor) capable of capturing
-    nucleophilic radicals at long bond-forming distances
-  - A catalytic metal precursor reducible by a stoichiometric silane reductant to form an active metal-hydride
-    HAT species in situ
-  - Buffered or neutral conditions when the donor bears acid-labile protecting groups or silyl ethers
+  - A donor substrate bearing an unsaturated bond (π-system) that can accept a hydrogen
+    atom at the less-substituted position to generate a stabilized radical at the
+    more-substituted position
+  - An acceptor substrate with an electron-deficient π-system (e.g., conjugate acceptor)
+    capable of capturing nucleophilic radicals at long bond-forming distances
+  - A catalytic metal precursor reducible by a stoichiometric silane reductant to
+    form an active metal-hydride HAT species in situ
+  - Buffered or neutral conditions when the donor bears acid-labile protecting groups
+    or silyl ethers
   produces:
-  - A new σ-bond formed between the more-substituted carbon of the donor unsaturated bond and the β-carbon
-    of the acceptor, with Markovnikov regioselectivity dictated by radical stability ordering
-  - Access to sterically congested quaternary carbon centers via early transition states (long bond-forming
-    distances ~2.55 Å)
+  - A new σ-bond formed between the more-substituted carbon of the donor unsaturated
+    bond and the β-carbon of the acceptor, with Markovnikov regioselectivity dictated
+    by radical stability ordering
+  - Access to sterically congested quaternary carbon centers via early transition
+    states (long bond-forming distances ~2.55 Å)
   conflicts_with:
   - Strongly Lewis-acidic metal centers that completely ablate catalytic turnover
-  - Substrates where the desired radical site is primary (insufficient stabilization for productive HAT
-    selectivity)
-  - Acceptor substrates with steric bulk adjacent to the reactive π-bond that override the early-TS advantage
+  - Substrates where the desired radical site is primary (insufficient stabilization
+    for productive HAT selectivity)
+  - Acceptor substrates with steric bulk adjacent to the reactive π-bond that override
+    the early-TS advantage
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a class of unstable, multistep-prepared reactive intermediates with a stable,
-    ubiquitous feedstock class by introducing a catalytic in-situ activation relay that generates the
-    reactive intermediate on-demand at a thermodynamically preferred site, then couples it to a complementary
-    reactive partner in a single pot.
+  abstract_form: 'Replace a class of unstable, multistep-prepared reactive intermediates
+    with a stable, ubiquitous feedstock class by introducing a catalytic in-situ activation
+    relay that generates the reactive intermediate on-demand at a thermodynamically
+    preferred site, then couples it to a complementary reactive partner in a single
+    pot.
 
     '
-  before_state: 'A target transformation requires generating a reactive intermediate from a precursor
-    that is either thermally/photochemically unstable, requires multistep functional-group installation,
-    or produces regioisomeric mixtures upon direct activation — making the transformation impractical
-    for sterically congested or functionally dense substrates.
+  before_state: 'A target transformation requires generating a reactive intermediate
+    from a precursor that is either thermally/photochemically unstable, requires multistep
+    functional-group installation, or produces regioisomeric mixtures upon direct
+    activation — making the transformation impractical for sterically congested or
+    functionally dense substrates.
 
     '
-  obstacle: 'The reactive intermediate cannot be stored or handled directly; its progenitors decompose,
-    require elaborate pre-functionalization, or generate regioisomeric mixtures. Polar (two-electron)
-    alternatives to the same transformation fail under steric congestion because σ-bond formation demands
-    close approach of bulky substituents.
+  obstacle: 'The reactive intermediate cannot be stored or handled directly; its progenitors
+    decompose, require elaborate pre-functionalization, or generate regioisomeric
+    mixtures. Polar (two-electron) alternatives to the same transformation fail under
+    steric congestion because σ-bond formation demands close approach of bulky substituents.
 
     '
-  transformation: 'Introduce a catalytic species that, activated by a stoichiometric reductant, delivers
-    a single atom (H•) to the kinetically accessible position of a stable feedstock, leaving behind a
-    stabilized reactive intermediate at the thermodynamically preferred position. This intermediate then
-    adds into a complementary electron-deficient partner at long bond-forming distance, exploiting the
-    early transition state to bypass steric congestion. The stable feedstock replaces all unstable progenitors,
-    unifying their reactivity under one catalytic interface.
+  transformation: 'Introduce a catalytic species that, activated by a stoichiometric
+    reductant, delivers a single atom (H•) to the kinetically accessible position
+    of a stable feedstock, leaving behind a stabilized reactive intermediate at the
+    thermodynamically preferred position. This intermediate then adds into a complementary
+    electron-deficient partner at long bond-forming distance, exploiting the early
+    transition state to bypass steric congestion. The stable feedstock replaces all
+    unstable progenitors, unifying their reactivity under one catalytic interface.
 
     '
-  invariant_exploited: 'Thermodynamic radical stability ordering (tertiary > secondary > primary) ensures
-    Markovnikov-selective HAT places the radical at the most substituted carbon; the early transition
-    state of radical addition to electron-deficient π-systems (bond-forming distance ~2.55 Å vs. ~1.5
-    Å for polar addition) provides inherent steric tolerance.
+  invariant_exploited: 'Thermodynamic radical stability ordering (tertiary > secondary
+    > primary) ensures Markovnikov-selective HAT places the radical at the most substituted
+    carbon; the early transition state of radical addition to electron-deficient π-systems
+    (bond-forming distance ~2.55 Å vs. ~1.5 Å for polar addition) provides inherent
+    steric tolerance.
 
     '
-  cost_paid: 'Requires stoichiometric silane reductant (atom-economy cost); catalytic metal loading (5–30
-    mol%) with turnover-limiting catalyst decomposition; regioselectivity is governed by radical stability
-    rather than arbitrary control, limiting scope to substrates where the desired radical site is thermodynamically
-    favored; chiral auxiliary approaches yield only modest diastereoselectivity (dr ~1:1.5).
+  cost_paid: 'Requires stoichiometric silane reductant (atom-economy cost); catalytic
+    metal loading (5–30 mol%) with turnover-limiting catalyst decomposition; regioselectivity
+    is governed by radical stability rather than arbitrary control, limiting scope
+    to substrates where the desired radical site is thermodynamically favored; chiral
+    auxiliary approaches yield only modest diastereoselectivity (dr ~1:1.5).
 
     '
   preconditions:
-  - Donor substrate must possess an unsaturated bond with at least one position where HAT generates a
-    thermodynamically stabilized (secondary or tertiary) radical
-  - Acceptor substrate must be electron-deficient enough to react with nucleophilic radicals at long bond-forming
-    distances
-  - Catalytic metal precursor must be compatible with the silane reductant to form an active metal-hydride
-    species without decomposition
-  - Reaction medium must not introduce competing protonation pathways that destroy acid-sensitive protecting
-    groups on the substrate
+  - Donor substrate must possess an unsaturated bond with at least one position where
+    HAT generates a thermodynamically stabilized (secondary or tertiary) radical
+  - Acceptor substrate must be electron-deficient enough to react with nucleophilic
+    radicals at long bond-forming distances
+  - Catalytic metal precursor must be compatible with the silane reductant to form
+    an active metal-hydride species without decomposition
+  - Reaction medium must not introduce competing protonation pathways that destroy
+    acid-sensitive protecting groups on the substrate
   failure_modes:
-  - Excessively Lewis-acidic metal centers increase catalyst decomposition rate and completely ablate
-    reactivity
-  - Primary-carbon radical sites lack sufficient thermodynamic stabilization, leading to poor regioselectivity
-    or unproductive HAT
-  - Bulky substituents adjacent to the acceptor π-bond override the early-TS steric advantage, decreasing
-    yields
-  - Acid-labile protecting groups (e.g., silyl enol ethers) undergo protonation and oxocarbenium ion formation
-    without adequate buffering
-  - Increasing steric bulk on the donor (e.g., larger silyl groups) monotonically decreases yield due
-    to hindered HAT approach
+  - Excessively Lewis-acidic metal centers increase catalyst decomposition rate and
+    completely ablate reactivity
+  - Primary-carbon radical sites lack sufficient thermodynamic stabilization, leading
+    to poor regioselectivity or unproductive HAT
+  - Bulky substituents adjacent to the acceptor π-bond override the early-TS steric
+    advantage, decreasing yields
+  - Acid-labile protecting groups (e.g., silyl enol ethers) undergo protonation and
+    oxocarbenium ion formation without adequate buffering
+  - Increasing steric bulk on the donor (e.g., larger silyl groups) monotonically
+    decreases yield due to hindered HAT approach
 sources:
 - id: PMC-5314431
   title: Fe-Catalyzed C–C Bond Construction from Olefins via Radicals
@@ -224,6 +249,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

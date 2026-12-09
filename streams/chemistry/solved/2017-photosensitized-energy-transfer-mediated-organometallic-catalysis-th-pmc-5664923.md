@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5664923
 kind: solved_problem
-title: Photosensitized, energy transfer-mediated organometallic catalysis through electronically excited
-  nickel(II)
+title: Photosensitized, energy transfer-mediated organometallic catalysis through
+  electronically excited nickel(II)
 year: 2017
 streams:
 - chemistry
@@ -13,163 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 677706793e7deb9ff6ddd4d8346a2772a12ed16a13925dab554ef33ff3f1b72d
-one_sentence_insight: Energy transfer from an iridium photosensitizer to a ground-state aryl–Ni(II) carboxylate
-  complex generates an electronically excited Ni(II) species that undergoes reductive elimination to form
-  C–O bonds.
-the_trick: Separating the light-harvesting role (Ir(ppy)₃) from the bond-forming catalyst (Ni) bypasses
-  the poor visible-light absorption cross-section of the nickel catalyst. The Ir sensitizer absorbs visible
-  light, reaches its triplet MLCT state, and transfers energy to the Ni(II) complex via Dexter (through-bond)
-  energy transfer, populating a reactive excited Ni(II) state that undergoes reductive elimination—fundamentally
+one_sentence_insight: Energy transfer from an iridium photosensitizer to a ground-state
+  aryl–Ni(II) carboxylate complex generates an electronically excited Ni(II) species
+  that undergoes reductive elimination to form C–O bonds.
+the_trick: Separating the light-harvesting role (Ir(ppy)₃) from the bond-forming catalyst
+  (Ni) bypasses the poor visible-light absorption cross-section of the nickel catalyst.
+  The Ir sensitizer absorbs visible light, reaches its triplet MLCT state, and transfers
+  energy to the Ni(II) complex via Dexter (through-bond) energy transfer, populating
+  a reactive excited Ni(II) state that undergoes reductive elimination—fundamentally
   distinct from single-electron transfer pathways.
-counterfactual: Without the Ir sensitizer, direct photoexcitation of the Ni(II) complex still produces
-  product but requires 120 hours at 45% yield versus 6 hours at 94% with the sensitizer, because the Ni(II)
-  complex's own absorption cross-section is vanishingly small in the visible region.
+counterfactual: Without the Ir sensitizer, direct photoexcitation of the Ni(II) complex
+  still produces product but requires 120 hours at 45% yield versus 6 hours at 94%
+  with the sensitizer, because the Ni(II) complex's own absorption cross-section is
+  vanishingly small in the visible region.
 enabling_conditions:
-- Ir(ppy)₃ triplet energy must match or exceed the Ni(II) complex's accessible excited-state energy for
-  Dexter transfer
-- Ground-state association between Ir sensitizer and Ni(II) complex (evidenced by new absorption at ~330
-  nm) enables through-bond Dexter energy transfer
-- SET oxidation of Ni(II) by Ir(III)* must be thermodynamically disfavored (Rehm-Weller ΔG°_ET > 0) to
-  ensure energy transfer dominates
-- dtbbpy ligand on Ni(0) and N-tert-butyl-isopropylamine base enable efficient oxidative addition and
-  catalytic turnover
+- Ir(ppy)₃ triplet energy must match or exceed the Ni(II) complex's accessible excited-state
+  energy for Dexter transfer
+- Ground-state association between Ir sensitizer and Ni(II) complex (evidenced by
+  new absorption at ~330 nm) enables through-bond Dexter energy transfer
+- SET oxidation of Ni(II) by Ir(III)* must be thermodynamically disfavored (Rehm-Weller
+  ΔG°_ET > 0) to ensure energy transfer dominates
+- dtbbpy ligand on Ni(0) and N-tert-butyl-isopropylamine base enable efficient oxidative
+  addition and catalytic turnover
 - NiBr₂·diglyme pre-catalyst outperforms Ni(cod)₂ (94% in 6 h vs 85% in 18 h)
 problem_structure:
-  objects: An aryl–Ni(II) carboxylate coordination complex (ground-state singlet), an Ir(III) polypyridyl
-    photosensitizer in its triplet MLCT excited state, and an aryl halide substrate. The catalytic cycle
-    involves Ni(0)/Ni(II) oxidation-state intermediates, ligand-bound carboxylate nucleophiles, and photophysically
-    excited states of both metal centers.
-  unknown: Whether energy transfer (not single-electron transfer) from a photocatalyst to a transition-metal
-    coordination complex can generate an electronically excited organometallic species competent for reductive
-    elimination bond formation, and under what conditions this pathway dominates.
-  constraints: Ni(II) lowest excited states are ligand-field (not charge-transfer) in nature, unlike Ru(II),
-    Ir(III), and Cu(I). Both Ir(ppy)₃ and Ni(II) absorb in the same visible-light region, complicating
-    spectroscopic discrimination. SET oxidation of Ni(II) by Ir(III)* is thermodynamically strongly disfavored
-    per Rehm-Weller analysis. Dexter energy transfer requires wavefunction overlap (through-bond), not
-    just Förster dipole coupling.
-  objective: Demonstrate and prove mechanistically that triplet-triplet energy transfer from Ir(ppy)₃
-    to an aryl–Ni(II) carboxylate complex produces an excited Ni(II) state that undergoes reductive elimination
-    to form C–O (ester) bonds, closing a photocatalytic cycle with high yield and functional-group tolerance.
-  regime: Visible-light photoredox / photoorganometallic regime at ambient temperature; dilute solution-phase
-    catalysis with sub-mol% photocatalyst loading; operates on timescales of minutes to hours under blue
-    LED irradiation.
-  invariants: Ni oxidation state cycles between 0 and +II across the catalytic cycle. Ir(ppy)₃ is regenerated
-    in its ground state after each energy-transfer event (no net redox change at Ir). The dtbbpy ligand
-    remains bound to Ni throughout. Product stereochemistry is preserved (no racemization of N–H-bearing
-    amino acids, >99% ee).
+  objects: An aryl–Ni(II) carboxylate coordination complex (ground-state singlet),
+    an Ir(III) polypyridyl photosensitizer in its triplet MLCT excited state, and
+    an aryl halide substrate. The catalytic cycle involves Ni(0)/Ni(II) oxidation-state
+    intermediates, ligand-bound carboxylate nucleophiles, and photophysically excited
+    states of both metal centers.
+  unknown: Whether energy transfer (not single-electron transfer) from a photocatalyst
+    to a transition-metal coordination complex can generate an electronically excited
+    organometallic species competent for reductive elimination bond formation, and
+    under what conditions this pathway dominates.
+  constraints: Ni(II) lowest excited states are ligand-field (not charge-transfer)
+    in nature, unlike Ru(II), Ir(III), and Cu(I). Both Ir(ppy)₃ and Ni(II) absorb
+    in the same visible-light region, complicating spectroscopic discrimination. SET
+    oxidation of Ni(II) by Ir(III)* is thermodynamically strongly disfavored per Rehm-Weller
+    analysis. Dexter energy transfer requires wavefunction overlap (through-bond),
+    not just Förster dipole coupling.
+  objective: Demonstrate and prove mechanistically that triplet-triplet energy transfer
+    from Ir(ppy)₃ to an aryl–Ni(II) carboxylate complex produces an excited Ni(II)
+    state that undergoes reductive elimination to form C–O (ester) bonds, closing
+    a photocatalytic cycle with high yield and functional-group tolerance.
+  regime: Visible-light photoredox / photoorganometallic regime at ambient temperature;
+    dilute solution-phase catalysis with sub-mol% photocatalyst loading; operates
+    on timescales of minutes to hours under blue LED irradiation.
+  invariants: Ni oxidation state cycles between 0 and +II across the catalytic cycle.
+    Ir(ppy)₃ is regenerated in its ground state after each energy-transfer event (no
+    net redox change at Ir). The dtbbpy ligand remains bound to Ni throughout. Product
+    stereochemistry is preserved (no racemization of N–H-bearing amino acids, >99%
+    ee).
 failed_attempts:
 - approach: Direct photoexcitation of Ni(II) cross-coupling catalysts without a photosensitizer
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Direct photoexcitation of Ni(II) complexes is possible but inefficient because of low
-    absorption cross-sections, requiring reaction times of 60–120 hours and high-intensity light sources,
-    making the approach impractical and non-general across catalyst-substrate pairs.
+  why_it_failed: Direct photoexcitation of Ni(II) complexes is possible but inefficient
+    because of low absorption cross-sections, requiring reaction times of 60–120 hours
+    and high-intensity light sources, making the approach impractical and non-general
+    across catalyst-substrate pairs.
   span: s:009
-- approach: Metallaphotoredox catalysis using transition metals for single-electron transfer (SET) with
-    organic substrates
+- approach: Metallaphotoredox catalysis using transition metals for single-electron
+    transfer (SET) with organic substrates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing metallaphotoredox strategies exploited SET pathways with second- and third-row
-    transition metals but never harnessed energy transfer from a photocatalyst to a transition-metal center
-    as a general activation pathway for organometallic catalysis, leaving an entire mechanistic regime
-    unexploited.
+  why_it_failed: Existing metallaphotoredox strategies exploited SET pathways with
+    second- and third-row transition metals but never harnessed energy transfer from
+    a photocatalyst to a transition-metal center as a general activation pathway for
+    organometallic catalysis, leaving an entire mechanistic regime unexploited.
   span: s:004
-- approach: Spectroscopic discrimination between energy transfer and SET using time-resolved absorption
-    spectroscopy
+- approach: Spectroscopic discrimination between energy transfer and SET using time-resolved
+    absorption spectroscopy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Because both Ir(ppy)₃ and Ni(II) species absorb in the same visible-light region, time-resolved
-    absorption spectroscopy could not easily distinguish energy transfer from single-electron transfer
-    under catalytically relevant conditions, creating a critical mechanistic ambiguity.
+  why_it_failed: Because both Ir(ppy)₃ and Ni(II) species absorb in the same visible-light
+    region, time-resolved absorption spectroscopy could not easily distinguish energy
+    transfer from single-electron transfer under catalytically relevant conditions,
+    creating a critical mechanistic ambiguity.
   span: s:010
-- approach: Photosensitized triplet activation applied to organic substrates (e.g., benzophenone-sensitized
-    reactions)
+- approach: Photosensitized triplet activation applied to organic substrates (e.g.,
+    benzophenone-sensitized reactions)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Triplet sensitization was well-established for organic substrates since the 1950s–1960s,
-    but quenching of excited Ru(II) or Ir(III) complexes by transition-metal coordination compounds—often
-    proceeding via energy transfer—had never been extended to generate excited-state organometallic catalysts
-    for bond-forming reactions.
+  why_it_failed: Triplet sensitization was well-established for organic substrates
+    since the 1950s–1960s, but quenching of excited Ru(II) or Ir(III) complexes by
+    transition-metal coordination compounds—often proceeding via energy transfer—had
+    never been extended to generate excited-state organometallic catalysts for bond-forming
+    reactions.
   span: s:006
 operator_interface:
   requires:
-  - A donor species with a strongly allowed optical absorption and a long-lived triplet excited state
-    of known energy E_T
-  - An acceptor species whose lowest excited states are ligand-field (not charge-transfer) in character,
-    enabling bond-forming rather than electron-transfer chemistry
-  - Thermodynamic window where E_T(donor) >= E_T(acceptor) for energy transfer AND SET pathways are thermodynamically
-    disfavored (Rehm-Weller ΔG°_ET > 0)
-  - Ground-state association (static quenching component) or close proximity enabling Dexter through-bond
-    exchange
+  - A donor species with a strongly allowed optical absorption and a long-lived triplet
+    excited state of known energy E_T
+  - An acceptor species whose lowest excited states are ligand-field (not charge-transfer)
+    in character, enabling bond-forming rather than electron-transfer chemistry
+  - Thermodynamic window where E_T(donor) >= E_T(acceptor) for energy transfer AND
+    SET pathways are thermodynamically disfavored (Rehm-Weller ΔG°_ET > 0)
+  - Ground-state association (static quenching component) or close proximity enabling
+    Dexter through-bond exchange
   produces:
-  - An electronically excited acceptor species in a reactive ligand-field state capable of bond-forming
-    elementary steps (e.g., reductive elimination)
+  - An electronically excited acceptor species in a reactive ligand-field state capable
+    of bond-forming elementary steps (e.g., reductive elimination)
   - Regeneration of the ground-state donor, closing a photocatalytic cycle
   conflicts_with:
-  - When SET from donor* to acceptor is thermodynamically favorable (ΔG°_ET < 0), electron transfer competes
-    with or dominates over energy transfer
-  - When the acceptor's lowest excited states are charge-transfer rather than ligand-field, the excited
-    state favors redox chemistry over bond-forming steps
-  - When no ground-state association exists and E_T(donor) < E_T(acceptor), energy transfer is endothermic
-    and cannot proceed
+  - When SET from donor* to acceptor is thermodynamically favorable (ΔG°_ET < 0),
+    electron transfer competes with or dominates over energy transfer
+  - When the acceptor's lowest excited states are charge-transfer rather than ligand-field,
+    the excited state favors redox chemistry over bond-forming steps
+  - When no ground-state association exists and E_T(donor) < E_T(acceptor), energy
+    transfer is endothermic and cannot proceed
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A strongly-absorbing donor species harvests external energy and transfers it non-radiatively
-    to a weakly-absorbing acceptor species, reducing the problem of direct excitation of the acceptor
-    to the simpler problem of exciting the donor, while unifying three distinct functional roles (light
-    harvesting, energy relay, bond-forming catalysis) into a single coupled catalytic cycle.
+  abstract_form: 'A strongly-absorbing donor species harvests external energy and
+    transfers it non-radiatively to a weakly-absorbing acceptor species, reducing
+    the problem of direct excitation of the acceptor to the simpler problem of exciting
+    the donor, while unifying three distinct functional roles (light harvesting, energy
+    relay, bond-forming catalysis) into a single coupled catalytic cycle.
 
     '
-  before_state: 'A weakly-absorbing acceptor species in its electronic ground state, unable to access
-    a reactive excited state efficiently under direct irradiation due to vanishingly small absorption
-    cross-section at available photon energies.
+  before_state: 'A weakly-absorbing acceptor species in its electronic ground state,
+    unable to access a reactive excited state efficiently under direct irradiation
+    due to vanishingly small absorption cross-section at available photon energies.
 
     '
-  obstacle: 'The acceptor''s own absorption cross-section is too low for efficient direct photoexcitation,
-    and the spectral overlap between donor and acceptor makes mechanistic discrimination between energy
-    transfer and electron transfer pathways experimentally ambiguous.
+  obstacle: 'The acceptor''s own absorption cross-section is too low for efficient
+    direct photoexcitation, and the spectral overlap between donor and acceptor makes
+    mechanistic discrimination between energy transfer and electron transfer pathways
+    experimentally ambiguous.
 
     '
-  transformation: '(1) Donor absorbs photon → donor triplet excited state. (2) Dexter-type triplet-triplet
-    energy transfer from donor* to acceptor (requires ground-state association or wavefunction overlap).
-    (3) Acceptor reaches reactive excited state and undergoes bond-forming elementary step. (4) Ground-state
-    donor regenerated, closing cycle.
+  transformation: '(1) Donor absorbs photon → donor triplet excited state. (2) Dexter-type
+    triplet-triplet energy transfer from donor* to acceptor (requires ground-state
+    association or wavefunction overlap). (3) Acceptor reaches reactive excited state
+    and undergoes bond-forming elementary step. (4) Ground-state donor regenerated,
+    closing cycle.
 
     '
-  invariant_exploited: 'Spin-conservation in Dexter energy transfer (triplet → triplet) and the thermodynamic
-    inequality E_T(donor) ≥ E_T(acceptor) ensure selective energy transfer; the ligand-field character
-    of the acceptor''s excited-state manifold biases reactivity toward bond-forming rather than electron-transfer
-    pathways.
+  invariant_exploited: 'Spin-conservation in Dexter energy transfer (triplet → triplet)
+    and the thermodynamic inequality E_T(donor) ≥ E_T(acceptor) ensure selective energy
+    transfer; the ligand-field character of the acceptor''s excited-state manifold
+    biases reactivity toward bond-forming rather than electron-transfer pathways.
 
     '
-  cost_paid: 'Requires a separate donor species with a strongly allowed absorption band and a suitably
-    tuned triplet energy; partial spectral overlap between donor and acceptor complicates mechanistic
-    characterization; energy transfer is distance-dependent (Dexter exponential decay), requiring ground-state
-    association or very close proximity for efficient quenching.
+  cost_paid: 'Requires a separate donor species with a strongly allowed absorption
+    band and a suitably tuned triplet energy; partial spectral overlap between donor
+    and acceptor complicates mechanistic characterization; energy transfer is distance-dependent
+    (Dexter exponential decay), requiring ground-state association or very close proximity
+    for efficient quenching.
 
     '
   preconditions:
-  - Donor has a high-molar-absorptivity spin-allowed transition to a long-lived triplet state with E_T
-    ≥ E_T(acceptor)
-  - Acceptor's lowest excited states are ligand-field in character (not charge-transfer), favoring bond-forming
-    over redox pathways
-  - Single-electron transfer pathways between donor* and acceptor are thermodynamically disfavored (verified
-    by Rehm-Weller or equivalent analysis)
-  - Ground-state association or sufficient wavefunction overlap exists for Dexter exchange to compete
-    with radiative decay of donor*
+  - Donor has a high-molar-absorptivity spin-allowed transition to a long-lived triplet
+    state with E_T ≥ E_T(acceptor)
+  - Acceptor's lowest excited states are ligand-field in character (not charge-transfer),
+    favoring bond-forming over redox pathways
+  - Single-electron transfer pathways between donor* and acceptor are thermodynamically
+    disfavored (verified by Rehm-Weller or equivalent analysis)
+  - Ground-state association or sufficient wavefunction overlap exists for Dexter
+    exchange to compete with radiative decay of donor*
   failure_modes:
-  - If SET becomes thermodynamically favorable (ΔG°_ET < 0), electron transfer outcompetes energy transfer
-    and produces unproductive redox products
-  - If E_T(donor) < E_T(acceptor), energy transfer is endothermic and the donor triplet decays radiatively
-    or non-radiatively without activating the acceptor
-  - If the acceptor's excited-state manifold is charge-transfer in character, the excited state favors
-    redox chemistry over the desired bond-forming step
-  - If no ground-state association exists and diffusion is slow, Dexter energy transfer is inefficient
-    due to its exponential distance dependence
+  - If SET becomes thermodynamically favorable (ΔG°_ET < 0), electron transfer outcompetes
+    energy transfer and produces unproductive redox products
+  - If E_T(donor) < E_T(acceptor), energy transfer is endothermic and the donor triplet
+    decays radiatively or non-radiatively without activating the acceptor
+  - If the acceptor's excited-state manifold is charge-transfer in character, the
+    excited state favors redox chemistry over the desired bond-forming step
+  - If no ground-state association exists and diffusion is slow, Dexter energy transfer
+    is inefficient due to its exponential distance dependence
 sources:
 - id: PMC-5664923
-  title: Photosensitized, energy transfer-mediated organometallic catalysis through electronically excited
-    nickel(II)
+  title: Photosensitized, energy transfer-mediated organometallic catalysis through
+    electronically excited nickel(II)
   url: https://doi.org/10.1126/science.aal2490
 solves:
 - P-photosensitized-energy-transfer-mediated-organometallic-
@@ -212,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

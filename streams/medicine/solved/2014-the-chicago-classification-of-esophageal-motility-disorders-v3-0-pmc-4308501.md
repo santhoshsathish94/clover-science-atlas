@@ -12,152 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 963a411929da242b9c37d1c6f67c0ed6a884bf4ec42bf1dc7f8ab6f4c9f52252
-one_sentence_insight: A strict three-tier hierarchical algorithm that separates contractile vigor from
-  contraction pattern makes esophageal motility diagnosis reproducible worldwide.
-the_trick: Decouple two previously conflated dimensions—contractile vigor (measured solely by DCI thresholds)
-  and contraction pattern (breaks in the 20-mmHg isobaric contour)—so each swallow is scored independently
-  on both axes. This allows a weak-but-intact swallow and a strong-but-fragmented swallow to receive distinct,
-  unambiguous labels instead of collapsing into a single vague category.
-counterfactual: Without separating vigor from pattern, swallows with normal DCI but large breaks were
-  mislabeled as weak peristalsis, while swallows with low DCI but intact contours were called normal,
-  producing a heterogeneous diagnostic bucket that Xiao et al. showed mapped to a mix of ineffective,
-  weak, and failed contractions.
+one_sentence_insight: A strict three-tier hierarchical algorithm that separates contractile
+  vigor from contraction pattern makes esophageal motility diagnosis reproducible
+  worldwide.
+the_trick: Decouple two previously conflated dimensions—contractile vigor (measured
+  solely by DCI thresholds) and contraction pattern (breaks in the 20-mmHg isobaric
+  contour)—so each swallow is scored independently on both axes. This allows a weak-but-intact
+  swallow and a strong-but-fragmented swallow to receive distinct, unambiguous labels
+  instead of collapsing into a single vague category.
+counterfactual: Without separating vigor from pattern, swallows with normal DCI but
+  large breaks were mislabeled as weak peristalsis, while swallows with low DCI but
+  intact contours were called normal, producing a heterogeneous diagnostic bucket
+  that Xiao et al. showed mapped to a mix of ineffective, weak, and failed contractions.
 enabling_conditions:
-- High-resolution manometry providing color pressure topography (Clouse plots) with spatial detail sufficient
-  to measure DCI and isobaric contour breaks per swallow
-- Consensus of an International HRM Working Group empowered to set technology-specific normative tables
-  and version-controlled thresholds
-- Empirical validation studies (e.g., Xiao et al.) linking DCI thresholds to conventional manometry categories
-  with quantified agreement rates
-- Adoption of median IRP instead of mean IRP to resist outlier contamination from coughing or artifacts
+- High-resolution manometry providing color pressure topography (Clouse plots) with
+  spatial detail sufficient to measure DCI and isobaric contour breaks per swallow
+- Consensus of an International HRM Working Group empowered to set technology-specific
+  normative tables and version-controlled thresholds
+- Empirical validation studies (e.g., Xiao et al.) linking DCI thresholds to conventional
+  manometry categories with quantified agreement rates
+- Adoption of median IRP instead of mean IRP to resist outlier contamination from
+  coughing or artifacts
 problem_structure:
-  objects: Sets of ten supine 5-ml water swallows, each characterized by DCI (mmHg·s·cm), IRP (mmHg),
-    distal latency (s), contractile front velocity, and isobaric contour break length (cm), plus EGJ morphology
-    and respiratory pressures.
-  unknown: A deterministic diagnostic label mapping each patient's swallow ensemble to one of a finite
-    set of motility disorder categories (achalasia subtypes, EGJ outflow obstruction, absent contractility,
-    DES, hypercontractile esophagus, IEM, fragmented peristalsis, or normal).
-  constraints: IRP cutoffs are technology-specific (Sierra 15 mmHg to Unisensor 28 mmHg); DCI thresholds
-    are strict inequalities (<450, <100, >8000); percentage thresholds (≥20%, ≥50%) apply across the swallow
-    ensemble; tiers must be evaluated sequentially with no back-tracking.
-  objective: Maximize inter-observer and inter-center reproducibility of esophageal motility diagnosis
-    while maintaining sensitivity and specificity against conventional manometry ground truth.
-  regime: Clinical diagnostic regime with small sample sizes (typically 10 swallows per study), moderate
-    measurement noise from catheter position and patient effort, and heterogeneous manometry hardware
-    in widespread use.
-  invariants: DCI is invariant to catheter brand and isobaric display technology; the median IRP is invariant
-    to single-swallow outliers; the hierarchical tier ordering (EGJ obstruction → major peristaltic →
-    minor) is invariant across all patient presentations.
+  objects: Sets of ten supine 5-ml water swallows, each characterized by DCI (mmHg·s·cm),
+    IRP (mmHg), distal latency (s), contractile front velocity, and isobaric contour
+    break length (cm), plus EGJ morphology and respiratory pressures.
+  unknown: A deterministic diagnostic label mapping each patient's swallow ensemble
+    to one of a finite set of motility disorder categories (achalasia subtypes, EGJ
+    outflow obstruction, absent contractility, DES, hypercontractile esophagus, IEM,
+    fragmented peristalsis, or normal).
+  constraints: IRP cutoffs are technology-specific (Sierra 15 mmHg to Unisensor 28
+    mmHg); DCI thresholds are strict inequalities (<450, <100, >8000); percentage
+    thresholds (≥20%, ≥50%) apply across the swallow ensemble; tiers must be evaluated
+    sequentially with no back-tracking.
+  objective: Maximize inter-observer and inter-center reproducibility of esophageal
+    motility diagnosis while maintaining sensitivity and specificity against conventional
+    manometry ground truth.
+  regime: Clinical diagnostic regime with small sample sizes (typically 10 swallows
+    per study), moderate measurement noise from catheter position and patient effort,
+    and heterogeneous manometry hardware in widespread use.
+  invariants: DCI is invariant to catheter brand and isobaric display technology;
+    the median IRP is invariant to single-swallow outliers; the hierarchical tier
+    ordering (EGJ obstruction → major peristaltic → minor) is invariant across all
+    patient presentations.
 failed_attempts:
-- approach: Conflation of contractile vigor and contraction pattern in CC v2.0, where breaks in the isobaric
-    contour were the primary integrity metric and DCI was used mainly for hypercontractility.
+- approach: Conflation of contractile vigor and contraction pattern in CC v2.0, where
+    breaks in the isobaric contour were the primary integrity metric and DCI was used
+    mainly for hypercontractility.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A swallow with normal DCI but a large break was labeled weak peristalsis, while a swallow
-    with low DCI but an intact contour was called normal, because the old scheme could not distinguish
-    vigor from pattern; Xiao et al. showed these mislabeled swallows mapped to a heterogeneous mixture
-    of intact, weak-with-breaks, and failed contractions on Clouse plots.
+  why_it_failed: A swallow with normal DCI but a large break was labeled weak peristalsis,
+    while a swallow with low DCI but an intact contour was called normal, because
+    the old scheme could not distinguish vigor from pattern; Xiao et al. showed these
+    mislabeled swallows mapped to a heterogeneous mixture of intact, weak-with-breaks,
+    and failed contractions on Clouse plots.
   span: s:021
-- approach: Retention of contractile front velocity (CFV) as a defining metric for distal esophageal spasm
-    in CC v2.0.
+- approach: Retention of contractile front velocity (CFV) as a defining metric for
+    distal esophageal spasm in CC v2.0.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pandolfino et al. showed that among 67 patients with rapid CFV and normal latency, only
-    11% had EGJ outflow obstruction, 61% had weak peristalsis, 7% had hypertensive peristalsis, and 21%
-    had entirely normal peristalsis, demonstrating that rapid CFV lacked specificity for spasm and instead
-    identified a confounded mix of unrelated conditions.
+  why_it_failed: Pandolfino et al. showed that among 67 patients with rapid CFV and
+    normal latency, only 11% had EGJ outflow obstruction, 61% had weak peristalsis,
+    7% had hypertensive peristalsis, and 21% had entirely normal peristalsis, demonstrating
+    that rapid CFV lacked specificity for spasm and instead identified a confounded
+    mix of unrelated conditions.
   span: s:010
-- approach: Flagging small breaks (2–5 cm) in the isobaric contour as abnormal peristaltic abnormalities
-    in CC v2.0.
+- approach: Flagging small breaks (2–5 cm) in the isobaric contour as abnormal peristaltic
+    abnormalities in CC v2.0.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Small breaks of 2–5 cm were frequently encountered in normal subjects, so labeling them
-    as abnormal introduced false positives that inflated the peristaltic-abnormality category without
-    clinical discriminative value.
+  why_it_failed: Small breaks of 2–5 cm were frequently encountered in normal subjects,
+    so labeling them as abnormal introduced false positives that inflated the peristaltic-abnormality
+    category without clinical discriminative value.
   span: s:023
 - approach: Computing IRP as a mean across swallows in CC v2.0.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The mean IRP was vulnerable to outlier swallows caused by coughing or artifacts, making
-    EGJ outflow obstruction detection unstable; switching to the median in CC v3.0 minimized the impact
-    of these outliers.
+  why_it_failed: The mean IRP was vulnerable to outlier swallows caused by coughing
+    or artifacts, making EGJ outflow obstruction detection unstable; switching to
+    the median in CC v3.0 minimized the impact of these outliers.
   span: s:008
-- approach: Requiring only a single swallow with DCI > 8000 mmHg·s·cm to diagnose hypercontractile esophagus
-    in CC v2.0.
+- approach: Requiring only a single swallow with DCI > 8000 mmHg·s·cm to diagnose
+    hypercontractile esophagus in CC v2.0.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single DCI value of 8000 mmHg·s·cm was observed in a healthy control subject, meaning
-    the one-swallow threshold could not reliably distinguish true hypercontractility from normal variation,
-    prompting the ≥20% threshold in v3.0.
+  why_it_failed: A single DCI value of 8000 mmHg·s·cm was observed in a healthy control
+    subject, meaning the one-swallow threshold could not reliably distinguish true
+    hypercontractility from normal variation, prompting the ≥20% threshold in v3.0.
   span: s:031
 operator_interface:
   requires:
-  - A multi-dimensional measurement space where independent axes (vigor vs. pattern) are conflated in
-    a single composite label
-  - A robust central-tendency estimator (median) available for each axis to suppress outlier contamination
+  - A multi-dimensional measurement space where independent axes (vigor vs. pattern)
+    are conflated in a single composite label
+  - A robust central-tendency estimator (median) available for each axis to suppress
+    outlier contamination
   - Technology-specific normative reference tables for each measurement device
   produces:
-  - A strict hierarchical decision tree yielding mutually exclusive diagnostic categories from a single
-    measurement session
-  - Orthogonal sub-scores (vigor score, pattern score) that can be independently thresholded without cross-contamination
+  - A strict hierarchical decision tree yielding mutually exclusive diagnostic categories
+    from a single measurement session
+  - Orthogonal sub-scores (vigor score, pattern score) that can be independently thresholded
+    without cross-contamination
   conflicts_with:
-  - Systems where the conflated composite label is the only actionable output (e.g., binary pass/fail
-    gates)
-  - Domains where the measurement device lacks stable normative ranges, making technology-specific cutoffs
-    infeasible
+  - Systems where the conflated composite label is the only actionable output (e.g.,
+    binary pass/fail gates)
+  - Domains where the measurement device lacks stable normative ranges, making technology-specific
+    cutoffs infeasible
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a tangled flat taxonomy of overlapping labels with a strict hierarchical decision
-    tree that first rules out a gate-level obstruction, then partitions remaining cases by a single vigor
-    metric into major categories, then assigns minor sub-categories by an independent pattern metric—decomposing
-    a conflated multi-axis classification into sequential single-axis tiers.
+  abstract_form: 'Replace a tangled flat taxonomy of overlapping labels with a strict
+    hierarchical decision tree that first rules out a gate-level obstruction, then
+    partitions remaining cases by a single vigor metric into major categories, then
+    assigns minor sub-categories by an independent pattern metric—decomposing a conflated
+    multi-axis classification into sequential single-axis tiers.
 
     '
-  before_state: 'A set of observations each scored on multiple overlapping criteria (vigor, pattern, velocity,
-    morphology) simultaneously, producing a flat taxonomy where labels conflate independent dimensions;
-    a single observation can satisfy criteria for multiple labels or none, yielding non-reproducible and
-    site-dependent diagnoses.
+  before_state: 'A set of observations each scored on multiple overlapping criteria
+    (vigor, pattern, velocity, morphology) simultaneously, producing a flat taxonomy
+    where labels conflate independent dimensions; a single observation can satisfy
+    criteria for multiple labels or none, yielding non-reproducible and site-dependent
+    diagnoses.
 
     '
-  obstacle: 'Two or more independent measurement dimensions are entangled in a single composite scoring
-    function, so that a high-vigor/abnormal-pattern case and a low-vigor/normal-pattern case receive the
-    same label, making the taxonomy non-specific and non-reproducible across sites.
+  obstacle: 'Two or more independent measurement dimensions are entangled in a single
+    composite scoring function, so that a high-vigor/abnormal-pattern case and a low-vigor/normal-pattern
+    case receive the same label, making the taxonomy non-specific and non-reproducible
+    across sites.
 
     '
-  transformation: '(1) Identify the set of independent measurement axes (e.g., vigor, pattern, morphology).
-    (2) Order them by clinical priority into a strict hierarchy: gate-level exclusion first, then major-category
-    partition by the primary axis, then minor-category refinement by secondary axes. (3) At each tier,
-    assign a single scalar metric per axis with a technology-specific threshold. (4) Replace fragile central-tendency
-    estimators (mean) with robust ones (median) at each tier to suppress outlier contamination. (5) Eliminate
-    any metric that lacks specificity for its assigned category.
+  transformation: '(1) Identify the set of independent measurement axes (e.g., vigor,
+    pattern, morphology). (2) Order them by clinical priority into a strict hierarchy:
+    gate-level exclusion first, then major-category partition by the primary axis,
+    then minor-category refinement by secondary axes. (3) At each tier, assign a single
+    scalar metric per axis with a technology-specific threshold. (4) Replace fragile
+    central-tendency estimators (mean) with robust ones (median) at each tier to suppress
+    outlier contamination. (5) Eliminate any metric that lacks specificity for its
+    assigned category.
 
     '
-  invariant_exploited: 'The independence of the measurement axes: once vigor and pattern are measured
-    on orthogonal scales (e.g., DCI for vigor, isobaric-contour breaks for pattern), thresholding each
-    axis independently cannot produce the cross-contamination that a conflated composite score produces.
-    The median''s breakdown point (50%) is the invariant that guarantees robustness against outlier swallows.
+  invariant_exploited: 'The independence of the measurement axes: once vigor and pattern
+    are measured on orthogonal scales (e.g., DCI for vigor, isobaric-contour breaks
+    for pattern), thresholding each axis independently cannot produce the cross-contamination
+    that a conflated composite score produces. The median''s breakdown point (50%)
+    is the invariant that guarantees robustness against outlier swallows.
 
     '
-  cost_paid: 'Requires technology-specific normative tables (cutoffs vary by device), reducing universality;
-    the strict hierarchy forces a single primary axis per tier, potentially discarding information from
-    secondary axes at higher tiers; the ≥20% and ≥50% prevalence thresholds for major and minor categories
-    are consensus compromises, not exact optima, and may misclassify borderline cases.
+  cost_paid: 'Requires technology-specific normative tables (cutoffs vary by device),
+    reducing universality; the strict hierarchy forces a single primary axis per tier,
+    potentially discarding information from secondary axes at higher tiers; the ≥20%
+    and ≥50% prevalence thresholds for major and minor categories are consensus compromises,
+    not exact optima, and may misclassify borderline cases.
 
     '
   preconditions:
-  - At least two measurement axes that are empirically or physically independent (not collinear)
-  - A robust central-tendency estimator (median) available for each axis to resist outlier contamination
+  - At least two measurement axes that are empirically or physically independent (not
+    collinear)
+  - A robust central-tendency estimator (median) available for each axis to resist
+    outlier contamination
   - Sufficient inter-observer agreement data to calibrate technology-specific thresholds
-  - A finite, enumerable set of diagnostic categories that can be strictly ordered by clinical priority
+  - A finite, enumerable set of diagnostic categories that can be strictly ordered
+    by clinical priority
   failure_modes:
-  - When measurement axes are strongly correlated (collinear), the hierarchy artificially privileges one
-    axis and discards genuine information in the other
-  - When a new measurement device lacks validated normative ranges, technology-specific cutoffs cannot
-    be set and the hierarchy collapses to guesswork
-  - When the number of categories grows beyond what a strict hierarchy can represent without arbitrary
-    ordering, the hierarchy becomes as tangled as the flat taxonomy it replaced
-  - When prevalence thresholds (e.g., ≥50% ineffective swallows) are set too high or too low relative
-    to true population distributions, sensitivity or specificity degrades silently
+  - When measurement axes are strongly correlated (collinear), the hierarchy artificially
+    privileges one axis and discards genuine information in the other
+  - When a new measurement device lacks validated normative ranges, technology-specific
+    cutoffs cannot be set and the hierarchy collapses to guesswork
+  - When the number of categories grows beyond what a strict hierarchy can represent
+    without arbitrary ordering, the hierarchy becomes as tangled as the flat taxonomy
+    it replaced
+  - When prevalence thresholds (e.g., ≥50% ineffective swallows) are set too high
+    or too low relative to true population distributions, sensitivity or specificity
+    degrades silently
 sources:
 - id: PMC-4308501
   title: The Chicago Classification of esophageal motility disorders, v3.0
@@ -200,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

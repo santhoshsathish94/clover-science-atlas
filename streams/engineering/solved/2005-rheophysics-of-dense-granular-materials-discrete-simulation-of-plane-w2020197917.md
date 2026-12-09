@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2020197917
 kind: solved_problem
-title: 'Rheophysics of dense granular materials: Discrete simulation of plane shear flows'
+title: 'Rheophysics of dense granular materials: Discrete simulation of plane shear
+  flows'
 year: 2005
 streams:
 - engineering
@@ -12,163 +13,190 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9c270a3a23f8d7155a408a90dfe8f01870f6c021c99d326ff6ea132aa6d4de87
-one_sentence_insight: A single dimensionless inertial number, combining shear rate, pressure, grain size,
-  and mass, governs dense granular rheology across all flow regimes from quasi-static to collisional.
-the_trick: The authors prescribed pressure independently of cell height by letting the boundary height
-  evolve dynamically so that dilatancy never altered the confining stress, producing a spatially homogeneous
-  shear state. This clean control allowed the inertial number I to emerge as the sole governing parameter,
-  yielding simple linear constitutive laws for solid fraction and effective friction that bridge soil
+one_sentence_insight: A single dimensionless inertial number, combining shear rate,
+  pressure, grain size, and mass, governs dense granular rheology across all flow
+  regimes from quasi-static to collisional.
+the_trick: The authors prescribed pressure independently of cell height by letting
+  the boundary height evolve dynamically so that dilatancy never altered the confining
+  stress, producing a spatially homogeneous shear state. This clean control allowed
+  the inertial number I to emerge as the sole governing parameter, yielding simple
+  linear constitutive laws for solid fraction and effective friction that bridge soil
   mechanics and kinetic theory.
-counterfactual: Without independent pressure control, dilatancy would change the normal stress during
-  shearing, making it impossible to isolate I as the single governing parameter and conflating density
-  changes with rate effects. The stress state would become heterogeneous and history-dependent, destroying
-  the clean constitutive relations.
+counterfactual: Without independent pressure control, dilatancy would change the normal
+  stress during shearing, making it impossible to isolate I as the single governing
+  parameter and conflating density changes with rate effects. The stress state would
+  become heterogeneous and history-dependent, destroying the clean constitutive relations.
 enabling_conditions:
-- Pressure-controlled boundary condition via dynamic cell height evolution (H-dot = (P - P_w)*L / g_p)
+- Pressure-controlled boundary condition via dynamic cell height evolution (H-dot
+  = (P - P_w)*L / g_p)
 - Gravity-free plane shear geometry ensuring spatial homogeneity in the bulk
-- Rigid-grain limit (high contact rigidity kappa) so that contact deformations are negligible
-- Frictional, inelastic discrete-element disks with controlled inter-particle friction coefficient
+- Rigid-grain limit (high contact rigidity kappa) so that contact deformations are
+  negligible
+- Frictional, inelastic discrete-element disks with controlled inter-particle friction
+  coefficient
 problem_structure:
-  objects: Dense assemblies of frictional, inelastic disks (2D granular material) undergoing simple plane
-    shear flow between two parallel walls, characterized by solid fraction, shear stress, normal stress,
-    and grain-scale contact network.
-  unknown: The constitutive relations mapping the inertial number I to the effective friction coefficient
-    mu*(I) and the solid fraction nu(I), valid across the full spectrum from quasi-static to collisional
-    flow.
-  constraints: Rigid-grain limit (contact overlap negligible); spatial homogeneity enforced by pressure-controlled
-    boundaries; no gravity; steady-state plane shear with prescribed normal stress P and shear rate gamma-dot.
-  objective: Identify a single dimensionless governing parameter and derive continuous, validated constitutive
-    laws for stress ratio and density that unify quasi-static and collisional granular rheology.
-  regime: 'Dense granular flow in the rigid-grain limit, spanning three sub-regimes defined by I: elastic
-    quasi-static (I << 10^-2), intermediate (10^-2 <= I <= 0.2), and collisional (I >= 0.2).'
-  invariants: Prescribed normal stress P; equality of normal stress components Sigma_xx approximately
-    equal to Sigma_yy in steady state; maximum packing fraction nu_max approximately 0.81 for mu = 0.4;
-    insensitivity of friction law to restitution coefficient for frictional grains.
+  objects: Dense assemblies of frictional, inelastic disks (2D granular material)
+    undergoing simple plane shear flow between two parallel walls, characterized by
+    solid fraction, shear stress, normal stress, and grain-scale contact network.
+  unknown: The constitutive relations mapping the inertial number I to the effective
+    friction coefficient mu*(I) and the solid fraction nu(I), valid across the full
+    spectrum from quasi-static to collisional flow.
+  constraints: Rigid-grain limit (contact overlap negligible); spatial homogeneity
+    enforced by pressure-controlled boundaries; no gravity; steady-state plane shear
+    with prescribed normal stress P and shear rate gamma-dot.
+  objective: Identify a single dimensionless governing parameter and derive continuous,
+    validated constitutive laws for stress ratio and density that unify quasi-static
+    and collisional granular rheology.
+  regime: 'Dense granular flow in the rigid-grain limit, spanning three sub-regimes
+    defined by I: elastic quasi-static (I << 10^-2), intermediate (10^-2 <= I <= 0.2),
+    and collisional (I >= 0.2).'
+  invariants: Prescribed normal stress P; equality of normal stress components Sigma_xx
+    approximately equal to Sigma_yy in steady state; maximum packing fraction nu_max
+    approximately 0.81 for mu = 0.4; insensitivity of friction law to restitution
+    coefficient for frictional grains.
 failed_attempts:
 - approach: Soil mechanics critical-state framework applied to all shear rates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Critical-state concepts like internal friction angle and critical solid fraction described
-    slow quasi-static flows but broke down at higher shear rates where inertial effects became significant,
-    with no mechanism to smoothly transition between regimes.
+  why_it_failed: Critical-state concepts like internal friction angle and critical
+    solid fraction described slow quasi-static flows but broke down at higher shear
+    rates where inertial effects became significant, with no mechanism to smoothly
+    transition between regimes.
   span: s:002
 - approach: Kinetic theory of granular gases applied to dense flows
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Kinetic theory assumed dilute systems where binary collisions dominate, leaving dense
-    intermediate flows — where enduring multi-grain contacts govern stress — entirely unexplained and
-    outside the theory's domain of validity.
+  why_it_failed: Kinetic theory assumed dilute systems where binary collisions dominate,
+    leaving dense intermediate flows — where enduring multi-grain contacts govern
+    stress — entirely unexplained and outside the theory's domain of validity.
   span: s:001
-- approach: Discrete-element simulations and experiments in confined geometries (annular cells, chutes,
-    inclined planes)
+- approach: Discrete-element simulations and experiments in confined geometries (annular
+    cells, chutes, inclined planes)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Shear localized near walls into thin exponential velocity bands over a few grain diameters,
-    making stress distributions heterogeneous and preventing observation of the true bulk critical state;
-    observed stress-strain relations could not be attributed to intrinsic rheology versus boundary artifacts.
+  why_it_failed: Shear localized near walls into thin exponential velocity bands over
+    a few grain diameters, making stress distributions heterogeneous and preventing
+    observation of the true bulk critical state; observed stress-strain relations
+    could not be attributed to intrinsic rheology versus boundary artifacts.
   span: s:003
-- approach: Classification of granular flows as simply slow versus rapid without a unified dimensionless
-    parameter
+- approach: Classification of granular flows as simply slow versus rapid without a
+    unified dimensionless parameter
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Inertial effects require combining both shear rate and pressure into a single dimensionless
-    number; without the inertial number, slow and rapid flows were misclassified because inertial relevance
-    depends on the ratio of grain inertia to confining pressure, not shear rate alone.
+  why_it_failed: Inertial effects require combining both shear rate and pressure into
+    a single dimensionless number; without the inertial number, slow and rapid flows
+    were misclassified because inertial relevance depends on the ratio of grain inertia
+    to confining pressure, not shear rate alone.
   span: s:006
 operator_interface:
   requires:
-  - A many-body interacting system whose macroscopic behavior depends on at least two independently tunable
-    control parameters (e.g., driving rate and confining stress)
-  - A boundary condition that can enforce spatial homogeneity by actively relaxing a conjugate variable
-    (e.g., height or volume) toward a prescribed target rather than fixing it rigidly
-  - A rigid or near-rigid particle limit where microscopic contact timescales are negligible compared
-    to macroscopic deformation timescales
+  - A many-body interacting system whose macroscopic behavior depends on at least
+    two independently tunable control parameters (e.g., driving rate and confining
+    stress)
+  - A boundary condition that can enforce spatial homogeneity by actively relaxing
+    a conjugate variable (e.g., height or volume) toward a prescribed target rather
+    than fixing it rigidly
+  - A rigid or near-rigid particle limit where microscopic contact timescales are
+    negligible compared to macroscopic deformation timescales
   produces:
-  - A single dimensionless control parameter that collapses constitutive relations (stress, density, friction)
-    onto universal curves independent of individual control-parameter values
-  - Spatially homogeneous bulk profiles of all macroscopic fields, with boundary artifacts confined to
-    a thin near-wall layer
-  - Continuous interpolation between two previously disconnected dynamical regimes via monotone constitutive
-    laws in the dimensionless parameter
+  - A single dimensionless control parameter that collapses constitutive relations
+    (stress, density, friction) onto universal curves independent of individual control-parameter
+    values
+  - Spatially homogeneous bulk profiles of all macroscopic fields, with boundary artifacts
+    confined to a thin near-wall layer
+  - Continuous interpolation between two previously disconnected dynamical regimes
+    via monotone constitutive laws in the dimensionless parameter
   conflicts_with:
-  - Systems where an external body force (e.g., gravity) introduces a second independent dimensionless
-    number that breaks homogeneity and creates static zones
-  - Systems where particle compliance is large enough that contact deformation contributes non-negligibly
-    to macroscopic strain, violating the rigid-limit assumption
-  - Geometries or boundary conditions that cannot enforce spatial homogeneity, causing shear to localize
-    into thin bands
+  - Systems where an external body force (e.g., gravity) introduces a second independent
+    dimensionless number that breaks homogeneity and creates static zones
+  - Systems where particle compliance is large enough that contact deformation contributes
+    non-negligibly to macroscopic strain, violating the rigid-limit assumption
+  - Geometries or boundary conditions that cannot enforce spatial homogeneity, causing
+    shear to localize into thin bands
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-parameter driven many-body system is reduced to a single dimensionless control
-    parameter by identifying the unique combination of independently tunable rates and conjugate stresses
-    that governs the ratio of microscopic to macroscopic timescales, then enforcing spatial homogeneity
-    via an active boundary condition that relaxes a conjugate variable toward a prescribed target.
+  abstract_form: 'A multi-parameter driven many-body system is reduced to a single
+    dimensionless control parameter by identifying the unique combination of independently
+    tunable rates and conjugate stresses that governs the ratio of microscopic to
+    macroscopic timescales, then enforcing spatial homogeneity via an active boundary
+    condition that relaxes a conjugate variable toward a prescribed target.
 
     '
-  before_state: 'A many-body interacting system whose macroscopic constitutive behavior depends on at
-    least two independently tunable control parameters (e.g., driving rate and confining stress), with
-    no known single parameter that collapses the behavior across regimes. Prior analyses are fragmented
-    into separate regime-specific theories, each valid only in a narrow parameter range, and boundary
-    heterogeneity prevents clean measurement of bulk constitutive laws.
+  before_state: 'A many-body interacting system whose macroscopic constitutive behavior
+    depends on at least two independently tunable control parameters (e.g., driving
+    rate and confining stress), with no known single parameter that collapses the
+    behavior across regimes. Prior analyses are fragmented into separate regime-specific
+    theories, each valid only in a narrow parameter range, and boundary heterogeneity
+    prevents clean measurement of bulk constitutive laws.
 
     '
-  obstacle: 'Two independent control parameters produce a two-dimensional constitutive surface that cannot
-    be collapsed onto a single curve without identifying the correct dimensionless combination. Simultaneously,
-    rigid or fixed boundaries induce spatial localization of the driven response into thin near-boundary
-    layers, making bulk constitutive measurement impossible because the interior never reaches a homogeneous
+  obstacle: 'Two independent control parameters produce a two-dimensional constitutive
+    surface that cannot be collapsed onto a single curve without identifying the correct
+    dimensionless combination. Simultaneously, rigid or fixed boundaries induce spatial
+    localization of the driven response into thin near-boundary layers, making bulk
+    constitutive measurement impossible because the interior never reaches a homogeneous
     steady state.
 
     '
-  transformation: '(1) Identify the unique dimensionless group formed from the ratio of the microscopic
-    inertial timescale (particle mass / confining stress) to the macroscopic advective timescale (inverse
-    driving rate), scaled by the microscopic length. (2) Replace the rigid boundary condition on the conjugate
-    variable (e.g., height) with a feedback-driven relaxation law that drives the measured conjugate stress
-    toward a prescribed target, thereby decoupling density changes from stress changes. (3) Verify spatial
-    homogeneity of all macroscopic fields in the bulk, confirming the dimensionless parameter is locally
-    constant. (4) Measure constitutive laws (stress ratio, density) as functions of the single dimensionless
-    parameter, recovering both limiting regimes as asymptotic limits.
+  transformation: '(1) Identify the unique dimensionless group formed from the ratio
+    of the microscopic inertial timescale (particle mass / confining stress) to the
+    macroscopic advective timescale (inverse driving rate), scaled by the microscopic
+    length. (2) Replace the rigid boundary condition on the conjugate variable (e.g.,
+    height) with a feedback-driven relaxation law that drives the measured conjugate
+    stress toward a prescribed target, thereby decoupling density changes from stress
+    changes. (3) Verify spatial homogeneity of all macroscopic fields in the bulk,
+    confirming the dimensionless parameter is locally constant. (4) Measure constitutive
+    laws (stress ratio, density) as functions of the single dimensionless parameter,
+    recovering both limiting regimes as asymptotic limits.
 
     '
-  invariant_exploited: 'Scale separation in the rigid limit: the ratio of microscopic contact duration
-    to macroscopic deformation time is asymptotically small, so the only relevant microscopic timescale
-    is the inertial time set by the confining stress. This makes the dimensionless parameter the sole
-    governing variable, collapsing the two-parameter constitutive surface onto a single curve. The active
-    boundary condition exploits the fact that in a spatially homogeneous state, the mean stress on the
-    boundary equals the prescribed target, so the feedback law converges to a steady state where dilatancy
-    does not alter the confining stress.
+  invariant_exploited: 'Scale separation in the rigid limit: the ratio of microscopic
+    contact duration to macroscopic deformation time is asymptotically small, so the
+    only relevant microscopic timescale is the inertial time set by the confining
+    stress. This makes the dimensionless parameter the sole governing variable, collapsing
+    the two-parameter constitutive surface onto a single curve. The active boundary
+    condition exploits the fact that in a spatially homogeneous state, the mean stress
+    on the boundary equals the prescribed target, so the feedback law converges to
+    a steady state where dilatancy does not alter the confining stress.
 
     '
-  cost_paid: 'The active boundary condition requires a feedback loop (viscous damping parameter) whose
-    timescale must be slower than the macroscopic deformation but faster than any intrinsic instability,
-    adding a tunable numerical parameter. Spatial homogeneity is only approximate: boundary artifacts
-    persist over several particle diameters near walls, reducing the effective sample size. The rigid-grain
-    limit is an approximation; finite compliance introduces a second dimensionless number (rigidity) that
-    becomes relevant near boundaries or at very low driving rates. The reduction to one parameter holds
-    only in the intermediate regime between the two asymptotic limits; at extreme values of the dimensionless
-    parameter, additional physics (e.g., intermittent flow, collisional dissipation) may require supplementary
+  cost_paid: 'The active boundary condition requires a feedback loop (viscous damping
+    parameter) whose timescale must be slower than the macroscopic deformation but
+    faster than any intrinsic instability, adding a tunable numerical parameter. Spatial
+    homogeneity is only approximate: boundary artifacts persist over several particle
+    diameters near walls, reducing the effective sample size. The rigid-grain limit
+    is an approximation; finite compliance introduces a second dimensionless number
+    (rigidity) that becomes relevant near boundaries or at very low driving rates.
+    The reduction to one parameter holds only in the intermediate regime between the
+    two asymptotic limits; at extreme values of the dimensionless parameter, additional
+    physics (e.g., intermittent flow, collisional dissipation) may require supplementary
     parameters.
 
     '
   preconditions:
-  - The system must have a clear separation between microscopic interaction timescales and macroscopic
-    deformation timescales (rigid or near-rigid limit)
-  - At least two independently tunable control parameters must exist whose ratio defines a natural dimensionless
-    group
-  - A boundary condition must be implementable that actively relaxes a conjugate variable toward a prescribed
-    target (feedback-controlled boundary)
-  - The system must be sufficiently large that a spatially homogeneous bulk region exists away from boundaries
+  - The system must have a clear separation between microscopic interaction timescales
+    and macroscopic deformation timescales (rigid or near-rigid limit)
+  - At least two independently tunable control parameters must exist whose ratio defines
+    a natural dimensionless group
+  - A boundary condition must be implementable that actively relaxes a conjugate variable
+    toward a prescribed target (feedback-controlled boundary)
+  - The system must be sufficiently large that a spatially homogeneous bulk region
+    exists away from boundaries
   failure_modes:
-  - Introduction of an external body force (e.g., gravity) adds a second independent dimensionless number,
-    creating static zones that break spatial homogeneity and invalidate the single-parameter reduction
-  - Large particle compliance violates the rigid-grain limit, introducing a rigidity-dependent correction
-    that becomes significant near boundaries or at very low driving rates
-  - For frictionless particles, energy dissipation rate becomes an additional relevant parameter in the
-    dynamic regime, breaking the universality of the constitutive curves
-  - At very low driving rates, the flow becomes intermittent and time-averaged constitutive laws lose
-    meaning due to non-stationary dynamics
+  - Introduction of an external body force (e.g., gravity) adds a second independent
+    dimensionless number, creating static zones that break spatial homogeneity and
+    invalidate the single-parameter reduction
+  - Large particle compliance violates the rigid-grain limit, introducing a rigidity-dependent
+    correction that becomes significant near boundaries or at very low driving rates
+  - For frictionless particles, energy dissipation rate becomes an additional relevant
+    parameter in the dynamic regime, breaking the universality of the constitutive
+    curves
+  - At very low driving rates, the flow becomes intermittent and time-averaged constitutive
+    laws lose meaning due to non-stationary dynamics
 sources:
 - id: W2020197917
-  title: 'Rheophysics of dense granular materials: Discrete simulation of plane shear flows'
+  title: 'Rheophysics of dense granular materials: Discrete simulation of plane shear
+    flows'
   url: https://doi.org/10.1103/physreve.72.021309
 solves:
 - P-rheophysics-of-dense-granular-materials-discrete-simulat
@@ -210,6 +238,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

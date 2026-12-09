@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4242436
 kind: solved_problem
-title: Aggregation and morphology control enables multiple cases of high-efficiency polymer solar cells
+title: Aggregation and morphology control enables multiple cases of high-efficiency
+  polymer solar cells
 year: 2014
 streams:
 - engineering
@@ -12,167 +13,194 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bec3371ffa5882c716505c58bd1fdb7dcbf63659ae830a1e21e66effca6c75f9
-one_sentence_insight: Warm-casting donor polymers with second-position branched alkyl chains controls
-  aggregation during drying, producing a near-ideal crystalline morphology that works across many fullerene
-  acceptors and film thicknesses.
-the_trick: 'Dissolving the polymer at 110 °C and spin-casting onto preheated substrates at moderate speed
-  (800 r.p.m.) lets the film cool slowly, giving polymer chains time to aggregate and crystallize into
-  domains of ~30–40 nm with ~90 % purity and ~8.5 nm coherence length. The second-position branching is
-  the sweet spot: it enables pronounced yet gradual temperature-dependent aggregation, unlike first-position
+one_sentence_insight: Warm-casting donor polymers with second-position branched alkyl
+  chains controls aggregation during drying, producing a near-ideal crystalline morphology
+  that works across many fullerene acceptors and film thicknesses.
+the_trick: 'Dissolving the polymer at 110 °C and spin-casting onto preheated substrates
+  at moderate speed (800 r.p.m.) lets the film cool slowly, giving polymer chains
+  time to aggregate and crystallize into domains of ~30–40 nm with ~90 % purity and
+  ~8.5 nm coherence length. The second-position branching is the sweet spot: it enables
+  pronounced yet gradual temperature-dependent aggregation, unlike first-position
   branching (no aggregation) or third-position branching (premature gelation).'
-counterfactual: Without second-position branching, structurally similar polymers either stay fully disaggregated
-  (first-position, ~0.6 % efficiency) or gel before casting (third-position), and longer second-position
-  chains produce domains that are too large (~100 nm) and insufficiently pure, capping efficiency at 7.64
-  %.
+counterfactual: Without second-position branching, structurally similar polymers either
+  stay fully disaggregated (first-position, ~0.6 % efficiency) or gel before casting
+  (third-position), and longer second-position chains produce domains that are too
+  large (~100 nm) and insufficiently pure, capping efficiency at 7.64 %.
 enabling_conditions:
-- Second-position branched alkyl chains on a quaterthiophene backbone providing tunable temperature-dependent
-  aggregation
-- Warm casting onto preheated substrates (~110 °C) at moderate spin speed (800 r.p.m.) to allow slow cooling
-  and controlled crystallization
-- Active-layer thickness of 250–300 nm requiring high hole mobility (≥1.5 × 10⁻² cm² V⁻¹ s⁻¹) to sustain
-  fill factors above 73 %
-- UV-Vis temperature-dependent absorption as a practical pre-screening tool for aggregation propensity
+- Second-position branched alkyl chains on a quaterthiophene backbone providing tunable
+  temperature-dependent aggregation
+- Warm casting onto preheated substrates (~110 °C) at moderate spin speed (800 r.p.m.)
+  to allow slow cooling and controlled crystallization
+- Active-layer thickness of 250–300 nm requiring high hole mobility (≥1.5 × 10⁻² cm²
+  V⁻¹ s⁻¹) to sustain fill factors above 73 %
+- UV-Vis temperature-dependent absorption as a practical pre-screening tool for aggregation
+  propensity
 problem_structure:
-  objects: Donor–acceptor polymer:fullerene blend films characterized by molecular aggregation state,
-    crystalline domain size, domain purity, and charge-carrier mobility, parameterized by alkyl-chain
-    branching position and chain length on a conjugated backbone.
-  unknown: The optimal combination of polymer side-chain architecture and thermal processing protocol
-    that simultaneously maximizes crystallinity, domain purity, domain size, and hole mobility across
-    multiple acceptor chemistries and film thicknesses.
-  constraints: Domain size must remain near the exciton diffusion length (~10–40 nm) to balance charge
-    generation and extraction; domain purity must exceed ~90 % to suppress bimolecular recombination;
-    hole mobility must be high enough to sustain fill factor >70 % at 250–300 nm thickness; branching
-    position must avoid both complete disaggregation and premature gelation.
-  objective: Maximize power-conversion efficiency (and fill factor) in thick-film polymer solar cells
-    while maintaining robustness across multiple donor–acceptor pairings.
-  regime: Thick-film (250–300 nm) bulk-heterojunction regime where charge transport losses dominate over
-    optical losses, requiring high mobility and controlled nanoscale phase separation.
-  invariants: The polymer aggregation state during cooling is governed by the branching position on the
-    alkyl chain; the resulting domain morphology is insensitive to the choice of fullerene acceptor, making
-    polymer aggregation the controlling variable rather than acceptor chemistry.
+  objects: Donor–acceptor polymer:fullerene blend films characterized by molecular
+    aggregation state, crystalline domain size, domain purity, and charge-carrier
+    mobility, parameterized by alkyl-chain branching position and chain length on
+    a conjugated backbone.
+  unknown: The optimal combination of polymer side-chain architecture and thermal
+    processing protocol that simultaneously maximizes crystallinity, domain purity,
+    domain size, and hole mobility across multiple acceptor chemistries and film thicknesses.
+  constraints: Domain size must remain near the exciton diffusion length (~10–40 nm)
+    to balance charge generation and extraction; domain purity must exceed ~90 % to
+    suppress bimolecular recombination; hole mobility must be high enough to sustain
+    fill factor >70 % at 250–300 nm thickness; branching position must avoid both
+    complete disaggregation and premature gelation.
+  objective: Maximize power-conversion efficiency (and fill factor) in thick-film
+    polymer solar cells while maintaining robustness across multiple donor–acceptor
+    pairings.
+  regime: Thick-film (250–300 nm) bulk-heterojunction regime where charge transport
+    losses dominate over optical losses, requiring high mobility and controlled nanoscale
+    phase separation.
+  invariants: The polymer aggregation state during cooling is governed by the branching
+    position on the alkyl chain; the resulting domain morphology is insensitive to
+    the choice of fullerene acceptor, making polymer aggregation the controlling variable
+    rather than acceptor chemistry.
 failed_attempts:
 - approach: PTB7-family polymers with low crystallinity for thick-film devices
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: PTB7-family polymers exhibited only ~2 nm (010) coherence length and hole mobility of
-    ~6 × 10⁻⁴ cm² V⁻¹ s⁻¹, causing severe recombination losses that prevented high fill factors in thick
-    (300 nm) films, and their morphology was sensitive to the choice of fullerene acceptor.
+  why_it_failed: PTB7-family polymers exhibited only ~2 nm (010) coherence length
+    and hole mobility of ~6 × 10⁻⁴ cm² V⁻¹ s⁻¹, causing severe recombination losses
+    that prevented high fill factors in thick (300 nm) films, and their morphology
+    was sensitive to the choice of fullerene acceptor.
   span: s:005
 - approach: First-position branched alkyl chains (PffBT4T-1ON)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Polymers with first-position branching remained disaggregated in solution at all temperatures,
-    producing poorly crystalline films and only ~0.6 % efficiency because the branching position was too
-    close to the backbone to enable the intermolecular interactions needed for aggregation.
+  why_it_failed: Polymers with first-position branching remained disaggregated in
+    solution at all temperatures, producing poorly crystalline films and only ~0.6
+    % efficiency because the branching position was too close to the backbone to enable
+    the intermolecular interactions needed for aggregation.
   span: s:015
 - approach: Third-position branched alkyl chains (PffBT4T-3OT)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Polymers with third-position branching aggregated excessively and gelled before spin
-    casting could even begin, representing a discontinuous failure mode where the processing window collapsed
-    entirely.
+  why_it_failed: Polymers with third-position branching aggregated excessively and
+    gelled before spin casting could even begin, representing a discontinuous failure
+    mode where the processing window collapsed entirely.
   span: s:015
 - approach: Longer second-position alkyl chains (PffBT4T-2DT)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Longer second-position chains achieved 7.64 % efficiency but produced domain sizes that
-    were too large (~100 nm) and domain purity that was lower (~87 % relative to PffBT4T-2OD), causing
-    recombination losses that scaled unfavourably in thick films.
+  why_it_failed: Longer second-position chains achieved 7.64 % efficiency but produced
+    domain sizes that were too large (~100 nm) and domain purity that was lower (~87
+    % relative to PffBT4T-2OD), causing recombination losses that scaled unfavourably
+    in thick films.
   span: s:016
 operator_interface:
   requires:
-  - A molecular building block whose intermolecular interaction strength is tunable via a structural parameter
-    (e.g., side-chain branching position) to enable a gradual, temperature-dependent aggregation transition
-  - A processing protocol with a controlled thermal trajectory (dissolution temperature, substrate preheat,
-    cooling rate) that spans the aggregation onset temperature
-  - Characterization feedback (spectroscopic or scattering) confirming the aggregation state at processing
-    temperatures
+  - A molecular building block whose intermolecular interaction strength is tunable
+    via a structural parameter (e.g., side-chain branching position) to enable a gradual,
+    temperature-dependent aggregation transition
+  - A processing protocol with a controlled thermal trajectory (dissolution temperature,
+    substrate preheat, cooling rate) that spans the aggregation onset temperature
+  - Characterization feedback (spectroscopic or scattering) confirming the aggregation
+    state at processing temperatures
   produces:
-  - A multi-scale morphology with high crystallinity (large coherence length), domain size in the optimal
-    transport-vs-recombination window, and high domain purity, robust across multiple acceptor species
-  - A processing-temperature window within which the aggregation state is reversible and controllable,
-    enabling reproducible film formation
+  - A multi-scale morphology with high crystallinity (large coherence length), domain
+    size in the optimal transport-vs-recombination window, and high domain purity,
+    robust across multiple acceptor species
+  - A processing-temperature window within which the aggregation state is reversible
+    and controllable, enabling reproducible film formation
   conflicts_with:
-  - Structural parameters that shift the aggregation temperature outside the processing window (too low
-    → irreversible gelation; too high → no aggregation)
-  - Systems where the optimal domain size is extremely sensitive to domain purity (in which case the trade-off
-    between chain length and purity cannot be simultaneously optimized)
+  - Structural parameters that shift the aggregation temperature outside the processing
+    window (too low → irreversible gelation; too high → no aggregation)
+  - Systems where the optimal domain size is extremely sensitive to domain purity
+    (in which case the trade-off between chain length and purity cannot be simultaneously
+    optimized)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: tunable_interaction_thermal_quench
-  abstract_form: 'Tune a molecular-level interaction strength via a discrete structural parameter so that
-    a gradual, reversible aggregation transition occurs within a controllable thermal processing window,
-    then exploit the cooling trajectory to kinetically select a target mesoscale morphology (domain size,
-    crystallinity, purity) that is insensitive to downstream compositional variations.
+  abstract_form: 'Tune a molecular-level interaction strength via a discrete structural
+    parameter so that a gradual, reversible aggregation transition occurs within a
+    controllable thermal processing window, then exploit the cooling trajectory to
+    kinetically select a target mesoscale morphology (domain size, crystallinity,
+    purity) that is insensitive to downstream compositional variations.
 
     '
-  before_state: 'A set of molecular building blocks whose intermolecular interaction strength is fixed
-    at a value that either prevents aggregation entirely (yielding disordered, low-crystallinity assemblies)
-    or drives it too aggressively (yielding irreversible gelation or oversized domains), with no controllable
-    thermal window for morphology selection.
+  before_state: 'A set of molecular building blocks whose intermolecular interaction
+    strength is fixed at a value that either prevents aggregation entirely (yielding
+    disordered, low-crystallinity assemblies) or drives it too aggressively (yielding
+    irreversible gelation or oversized domains), with no controllable thermal window
+    for morphology selection.
 
     '
-  obstacle: 'The interaction strength is a single scalar that must simultaneously satisfy two conflicting
-    requirements: strong enough to drive crystallization (high coherence length, high charge-carrier mobility)
-    yet weak enough to remain processable and to yield domain sizes in the optimal transport-vs-recombination
-    window. A discrete structural parameter (e.g., branching position) shifts the interaction strength,
-    but only specific values produce a gradual, reversible aggregation transition within a usable thermal
-    range; values that are too weak or too strong collapse the processing window entirely.
+  obstacle: 'The interaction strength is a single scalar that must simultaneously
+    satisfy two conflicting requirements: strong enough to drive crystallization (high
+    coherence length, high charge-carrier mobility) yet weak enough to remain processable
+    and to yield domain sizes in the optimal transport-vs-recombination window. A
+    discrete structural parameter (e.g., branching position) shifts the interaction
+    strength, but only specific values produce a gradual, reversible aggregation transition
+    within a usable thermal range; values that are too weak or too strong collapse
+    the processing window entirely.
 
     '
-  transformation: '(1) Identify a discrete structural parameter that modulates intermolecular interaction
-    strength in a tunable, non-monotonic fashion. (2) Select the parameter value at which the interaction
-    strength produces a sharp but reversible aggregation onset within a temperature range accessible by
-    the processing protocol. (3) Apply a controlled thermal trajectory—dissolve above the aggregation
-    onset, then cool through it during film formation—so that the cooling rate and thermal gradient kinetically
-    select domain size, crystallinity, and purity. (4) The resulting morphology is governed by the polymer''s
-    own aggregation thermodynamics rather than by the specific acceptor or secondary component, decoupling
-    morphology control from compositional choice.
+  transformation: '(1) Identify a discrete structural parameter that modulates intermolecular
+    interaction strength in a tunable, non-monotonic fashion. (2) Select the parameter
+    value at which the interaction strength produces a sharp but reversible aggregation
+    onset within a temperature range accessible by the processing protocol. (3) Apply
+    a controlled thermal trajectory—dissolve above the aggregation onset, then cool
+    through it during film formation—so that the cooling rate and thermal gradient
+    kinetically select domain size, crystallinity, and purity. (4) The resulting morphology
+    is governed by the polymer''s own aggregation thermodynamics rather than by the
+    specific acceptor or secondary component, decoupling morphology control from compositional
+    choice.
 
     '
-  invariant_exploited: 'The temperature-dependent aggregation transition is a sharp, reversible phase-separation-like
-    threshold in interaction strength vs. temperature space. By placing the structural parameter so that
-    this threshold falls within the processing thermal window, the system exploits the steepness of the
-    transition to produce a well-defined, reproducible morphology from a narrow temperature range, while
-    the gradual nature of the transition (as opposed to a cliff) prevents kinetic trapping in disordered
-    states.
+  invariant_exploited: 'The temperature-dependent aggregation transition is a sharp,
+    reversible phase-separation-like threshold in interaction strength vs. temperature
+    space. By placing the structural parameter so that this threshold falls within
+    the processing thermal window, the system exploits the steepness of the transition
+    to produce a well-defined, reproducible morphology from a narrow temperature range,
+    while the gradual nature of the transition (as opposed to a cliff) prevents kinetic
+    trapping in disordered states.
 
     '
-  cost_paid: 'The structural parameter must be precisely tuned: a small change in branching position or
-    chain length shifts the aggregation temperature outside the processing window, collapsing the morphology
-    control (first-position branching → no aggregation; third-position branching → gelation; longer chains
-    → oversized domains). The thermal processing protocol requires elevated temperatures (dissolution
-    and substrate preheating), adding energy cost and limiting substrate/material choices. The optimal
-    domain size and purity are coupled through the chain-length parameter, so a single structural knob
-    cannot independently maximize both.
+  cost_paid: 'The structural parameter must be precisely tuned: a small change in
+    branching position or chain length shifts the aggregation temperature outside
+    the processing window, collapsing the morphology control (first-position branching
+    → no aggregation; third-position branching → gelation; longer chains → oversized
+    domains). The thermal processing protocol requires elevated temperatures (dissolution
+    and substrate preheating), adding energy cost and limiting substrate/material
+    choices. The optimal domain size and purity are coupled through the chain-length
+    parameter, so a single structural knob cannot independently maximize both.
 
     '
   preconditions:
-  - The molecular building block must possess a structural parameter that continuously or semi-continuously
-    modulates intermolecular interaction strength (e.g., side-chain branching position, chain length,
-    or substitution pattern)
-  - The interaction strength must exhibit a threshold-like, reversible aggregation transition as a function
-    of temperature, with the transition temperature falling within a practically accessible processing
-    range
-  - The processing protocol must provide a controlled cooling trajectory (not a quench) through the aggregation
-    window, with sufficient time for kinetic selection of domain morphology
-  - The target application must benefit from a morphology with domain size in a specific optimal window
-    (large enough for phase separation, small enough to avoid recombination or scattering losses)
+  - The molecular building block must possess a structural parameter that continuously
+    or semi-continuously modulates intermolecular interaction strength (e.g., side-chain
+    branching position, chain length, or substitution pattern)
+  - The interaction strength must exhibit a threshold-like, reversible aggregation
+    transition as a function of temperature, with the transition temperature falling
+    within a practically accessible processing range
+  - The processing protocol must provide a controlled cooling trajectory (not a quench)
+    through the aggregation window, with sufficient time for kinetic selection of
+    domain morphology
+  - The target application must benefit from a morphology with domain size in a specific
+    optimal window (large enough for phase separation, small enough to avoid recombination
+    or scattering losses)
   failure_modes:
-  - Structural parameter shifts the aggregation temperature below the processing window → building blocks
-    remain fully disaggregated, yielding disordered films with no crystallinity advantage (analogous to
-    first-position branching yielding ~0.6% efficiency)
-  - Structural parameter shifts the aggregation temperature above the processing window → building blocks
-    aggregate irreversibly before processing can begin (analogous to third-position branching causing
-    gelation)
-  - Structural parameter produces aggregation but with excessively long chains → domain size overshoots
-    the optimal window, reducing domain purity and increasing recombination losses (analogous to longer
-    second-position chains yielding ~100 nm domains and 7.64% efficiency)
-  - The thermal trajectory is too rapid (e.g., fast spin-casting) → kinetic quenching prevents aggregation
-    and crystallization, producing poorly ordered films regardless of structural tuning
+  - Structural parameter shifts the aggregation temperature below the processing window
+    → building blocks remain fully disaggregated, yielding disordered films with no
+    crystallinity advantage (analogous to first-position branching yielding ~0.6%
+    efficiency)
+  - Structural parameter shifts the aggregation temperature above the processing window
+    → building blocks aggregate irreversibly before processing can begin (analogous
+    to third-position branching causing gelation)
+  - Structural parameter produces aggregation but with excessively long chains → domain
+    size overshoots the optimal window, reducing domain purity and increasing recombination
+    losses (analogous to longer second-position chains yielding ~100 nm domains and
+    7.64% efficiency)
+  - The thermal trajectory is too rapid (e.g., fast spin-casting) → kinetic quenching
+    prevents aggregation and crystallization, producing poorly ordered films regardless
+    of structural tuning
 sources:
 - id: PMC-4242436
-  title: Aggregation and morphology control enables multiple cases of high-efficiency polymer solar cells
+  title: Aggregation and morphology control enables multiple cases of high-efficiency
+    polymer solar cells
   url: https://doi.org/10.1038/ncomms6293
 solves:
 - P-aggregation-and-morphology-control-enables-multiple-case
@@ -216,6 +244,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

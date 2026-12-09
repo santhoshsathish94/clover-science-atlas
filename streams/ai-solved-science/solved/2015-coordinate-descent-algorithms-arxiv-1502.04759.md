@@ -12,125 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4ca20cd37fbb59f7218311ab6c0517b518ff1628161fb3ec2ad93cfd0c6845a3
-one_sentence_insight: Coordinate descent solves high-dimensional optimization by minimizing one coordinate
-  at a time, reducing each step to a cheap scalar subproblem with closed-form updates.
-the_trick: When the nonsmooth regularizer is separable across coordinates (e.g., the ℓ₁-norm), each scalar
-  subproblem admits a closed-form soft-threshold (shrink) solution, eliminating any need for line search
-  or iterative inner solvers. Combined with randomized coordinate selection and steplengths tied to per-coordinate
-  Lipschitz constants, this yields provable linear convergence for strongly convex objectives while keeping
+one_sentence_insight: Coordinate descent solves high-dimensional optimization by minimizing
+  one coordinate at a time, reducing each step to a cheap scalar subproblem with closed-form
+  updates.
+the_trick: When the nonsmooth regularizer is separable across coordinates (e.g., the
+  ℓ₁-norm), each scalar subproblem admits a closed-form soft-threshold (shrink) solution,
+  eliminating any need for line search or iterative inner solvers. Combined with randomized
+  coordinate selection and steplengths tied to per-coordinate Lipschitz constants,
+  this yields provable linear convergence for strongly convex objectives while keeping
   per-iteration cost near O(1).
-counterfactual: Without separable-regularizer structure, every coordinate update requires an explicit
-  one-dimensional search, making per-iteration cost high enough that full-gradient or quasi-Newton methods
-  dominate for large-scale problems. Without randomized selection, cyclic coordinate descent can fail
-  to converge to a stationary point even in three dimensions, as Powell's cycling example demonstrates.
+counterfactual: Without separable-regularizer structure, every coordinate update requires
+  an explicit one-dimensional search, making per-iteration cost high enough that full-gradient
+  or quasi-Newton methods dominate for large-scale problems. Without randomized selection,
+  cyclic coordinate descent can fail to converge to a stationary point even in three
+  dimensions, as Powell's cycling example demonstrates.
 enabling_conditions:
-- The objective decomposes as a smooth part plus a separable (or block-separable) nonsmooth regularizer,
-  so each coordinate subproblem is independently solvable in closed form.
-- The smooth component has uniformly Lipschitz-continuous gradients with known or estimable per-coordinate
-  constants L_i, enabling principled steplength selection.
-- Only a single gradient component needs to be evaluated per iteration, which is cheap for structured
-  problems like linear models or empirical risk minimization.
-- The feasible region or level set is bounded, ensuring the minimum is attained and the descent sequence
-  remains well-defined.
+- The objective decomposes as a smooth part plus a separable (or block-separable)
+  nonsmooth regularizer, so each coordinate subproblem is independently solvable in
+  closed form.
+- The smooth component has uniformly Lipschitz-continuous gradients with known or
+  estimable per-coordinate constants L_i, enabling principled steplength selection.
+- Only a single gradient component needs to be evaluated per iteration, which is cheap
+  for structured problems like linear models or empirical risk minimization.
+- The feasible region or level set is bounded, ensuring the minimum is attained and
+  the descent sequence remains well-defined.
 problem_structure:
-  objects: 'A smooth convex (or strongly convex) objective f: R^n → R, a separable nonsmooth regularizer
-    Ω(x) = Σ Ω_i(x_i), and a vector of coordinates x ∈ R^n representing model parameters or signal coefficients.'
-  unknown: The minimizer x* of F(x) = f(x) + λΩ(x), or equivalently a sequence of iterates whose expected
-    suboptimality converges to zero at a provable rate.
-  constraints: The regularizer must be separable across coordinates (or block-separable) so that fixing
-    all coordinates except one yields a scalar subproblem with a closed-form solution; the smooth part
-    must have Lipschitz-continuous partial derivatives.
-  objective: Minimize the composite objective F(x) = f(x) + λΩ(x), achieving expected suboptimality E[f(x^k)]
-    − f* that contracts geometrically at rate (1 − μ/(nL_max))^k for strongly convex f with modulus μ.
-  regime: High-dimensional (n large) settings where computing a single gradient component is cheap and
-    only modest solution accuracy is needed, typical of large-scale regularized empirical risk minimization
-    in statistics and machine learning.
-  invariants: Each coordinate update guarantees monotone descent of the objective (the update never increases
-    F), and at convergence the variance of gradient estimates shrinks to zero, distinguishing coordinate
-    descent from general stochastic gradient methods.
+  objects: 'A smooth convex (or strongly convex) objective f: R^n → R, a separable
+    nonsmooth regularizer Ω(x) = Σ Ω_i(x_i), and a vector of coordinates x ∈ R^n representing
+    model parameters or signal coefficients.'
+  unknown: The minimizer x* of F(x) = f(x) + λΩ(x), or equivalently a sequence of
+    iterates whose expected suboptimality converges to zero at a provable rate.
+  constraints: The regularizer must be separable across coordinates (or block-separable)
+    so that fixing all coordinates except one yields a scalar subproblem with a closed-form
+    solution; the smooth part must have Lipschitz-continuous partial derivatives.
+  objective: Minimize the composite objective F(x) = f(x) + λΩ(x), achieving expected
+    suboptimality E[f(x^k)] − f* that contracts geometrically at rate (1 − μ/(nL_max))^k
+    for strongly convex f with modulus μ.
+  regime: High-dimensional (n large) settings where computing a single gradient component
+    is cheap and only modest solution accuracy is needed, typical of large-scale regularized
+    empirical risk minimization in statistics and machine learning.
+  invariants: Each coordinate update guarantees monotone descent of the objective
+    (the update never increases F), and at convergence the variance of gradient estimates
+    shrinks to zero, distinguishing coordinate descent from general stochastic gradient
+    methods.
 failed_attempts:
-- approach: Full-gradient and quasi-Newton methods applied to the full n-dimensional problem
+- approach: Full-gradient and quasi-Newton methods applied to the full n-dimensional
+    problem
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods compute or approximate the full gradient (or Hessian) at every iteration,
-    costing O(n) or more per step, which is wasteful when only a single coordinate needs updating and
-    only modest accuracy is required; researchers preferred these sophisticated alternatives rather than
-    studying coordinate descent carefully.
+  why_it_failed: These methods compute or approximate the full gradient (or Hessian)
+    at every iteration, costing O(n) or more per step, which is wasteful when only
+    a single coordinate needs updating and only modest accuracy is required; researchers
+    preferred these sophisticated alternatives rather than studying coordinate descent
+    carefully.
   span: s:004
 - approach: Cyclic coordinate descent on nonconvex objectives (deterministic cycling)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Powell's example in R³ shows that cyclic coordinate descent can cycle indefinitely around
-    six non-optimal vertices of the unit cube without converging to a stationary point, demonstrating
-    that deterministic cyclic selection provides no convergence guarantee for nonconvex objectives.
+  why_it_failed: Powell's example in R³ shows that cyclic coordinate descent can cycle
+    indefinitely around six non-optimal vertices of the unit cube without converging
+    to a stationary point, demonstrating that deterministic cyclic selection provides
+    no convergence guarantee for nonconvex objectives.
   span: s:032
-- approach: Isolated convergence results from Luo–Tseng, Tseng, and Bertsekas–Tsitsiklis without a unified
-    framework
+- approach: Isolated convergence results from Luo–Tseng, Tseng, and Bertsekas–Tsitsiklis
+    without a unified framework
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Key convergence contributions from the 1980s–1990s existed as isolated results rather
-    than a unified theory, leaving the relationship between coordinate descent and stochastic gradient
-    methods unclear and preventing systematic understanding of when and why CD converges under various
-    assumptions on f.
+  why_it_failed: Key convergence contributions from the 1980s–1990s existed as isolated
+    results rather than a unified theory, leaving the relationship between coordinate
+    descent and stochastic gradient methods unclear and preventing systematic understanding
+    of when and why CD converges under various assumptions on f.
   span: s:004
 operator_interface:
   requires:
-  - Objective decomposes as smooth part plus separable (or block-separable) nonsmooth part
+  - Objective decomposes as smooth part plus separable (or block-separable) nonsmooth
+    part
   - Component-wise or global Lipschitz constant of the gradient is available or estimable
   - Coordinate-wise gradient evaluation is cheap (O(1) or O(d/n) for block CD)
   produces:
   - Expected-suboptimality contraction bound for convex or strongly convex objectives
-  - Sparse or structured solution when separable nonsmooth regularizer admits closed-form proximal step
+  - Sparse or structured solution when separable nonsmooth regularizer admits closed-form
+    proximal step
   conflicts_with:
   - Nonsmooth part is non-separable (no closed-form scalar subproblem)
   - Objective is nonconvex and selection is purely cyclic (cycling failure possible)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a high-dimensional minimization into a sequence of low-dimensional (ideally
-    scalar) subproblems by fixing all but one coordinate block, solve each subproblem exactly or approximately,
-    and cycle or randomly sample through coordinates to recover a global solution.
+  abstract_form: 'Decompose a high-dimensional minimization into a sequence of low-dimensional
+    (ideally scalar) subproblems by fixing all but one coordinate block, solve each
+    subproblem exactly or approximately, and cycle or randomly sample through coordinates
+    to recover a global solution.
 
     '
-  before_state: 'A single coupled optimization problem over R^n with a smooth objective plus a separable
-    nonsmooth regularizer, where joint minimization is expensive or blocked by nonsmoothness.
+  before_state: 'A single coupled optimization problem over R^n with a smooth objective
+    plus a separable nonsmooth regularizer, where joint minimization is expensive
+    or blocked by nonsmoothness.
 
     '
-  obstacle: 'The nonsmooth regularizer prevents a single joint gradient step, and the high dimensionality
-    makes full-gradient or quasi-Newton methods cost-prohibitive per iteration; prior convergence theory
-    for nonconvex cyclic CD was absent or fragmented.
+  obstacle: 'The nonsmooth regularizer prevents a single joint gradient step, and
+    the high dimensionality makes full-gradient or quasi-Newton methods cost-prohibitive
+    per iteration; prior convergence theory for nonconvex cyclic CD was absent or
+    fragmented.
 
     '
-  transformation: 'At each iteration, select one coordinate (or block), compute only its gradient component,
-    and apply either a scalar gradient step or a closed-form proximal (shrink) operator S_beta(v) = sign(v)
-    max(|v| - beta, 0) when the regularizer is separable, thereby reducing the n-dimensional problem to
-    a sequence of trivially solvable scalar subproblems.
+  transformation: 'At each iteration, select one coordinate (or block), compute only
+    its gradient component, and apply either a scalar gradient step or a closed-form
+    proximal (shrink) operator S_beta(v) = sign(v) max(|v| - beta, 0) when the regularizer
+    is separable, thereby reducing the n-dimensional problem to a sequence of trivially
+    solvable scalar subproblems.
 
     '
-  invariant_exploited: 'Separability of the regularizer across coordinates ensures that fixing all coordinates
-    except one decouples the subproblem, and the component-wise Lipschitz constant L_i provides a tight
-    per-coordinate steplength that yields a contraction factor (1 - mu/(n L_max)) in expectation under
-    random selection.
+  invariant_exploited: 'Separability of the regularizer across coordinates ensures
+    that fixing all coordinates except one decouples the subproblem, and the component-wise
+    Lipschitz constant L_i provides a tight per-coordinate steplength that yields
+    a contraction factor (1 - mu/(n L_max)) in expectation under random selection.
 
     '
-  cost_paid: 'Convergence rate degrades by a factor of n in the exponent (dimension penalty), and each
-    iteration uses only partial gradient information, requiring more iterations than a full-gradient method
-    of comparable accuracy; for nonconvex objectives with cyclic selection, convergence to a stationary
-    point is not guaranteed.
+  cost_paid: 'Convergence rate degrades by a factor of n in the exponent (dimension
+    penalty), and each iteration uses only partial gradient information, requiring
+    more iterations than a full-gradient method of comparable accuracy; for nonconvex
+    objectives with cyclic selection, convergence to a stationary point is not guaranteed.
 
     '
   preconditions:
-  - Smooth part f is convex (or strongly convex with modulus sigma > 0) and has uniformly Lipschitz-continuous
-    gradient
-  - Nonsmooth regularizer Omega is separable across coordinates (Omega(x) = sum_i Omega_i(x_i))
+  - Smooth part f is convex (or strongly convex with modulus sigma > 0) and has uniformly
+    Lipschitz-continuous gradient
+  - Nonsmooth regularizer Omega is separable across coordinates (Omega(x) = sum_i
+    Omega_i(x_i))
   - Level set of f is bounded (or strong convexity ensures coercivity)
   - Coordinate-wise gradient component can be evaluated in O(1) or low cost
   failure_modes:
-  - Non-separable regularizer eliminates the closed-form scalar subproblem, forcing an explicit inner
-    solver per coordinate
-  - Purely cyclic selection on a nonconvex objective can cycle indefinitely among non-stationary points
-    (Powell's counterexample in R^3)
-  - Highly non-uniform coordinate Lipschitz constants (large ratio L / L_max) slow randomized CD relative
-    to coordinate-specific steplengths
+  - Non-separable regularizer eliminates the closed-form scalar subproblem, forcing
+    an explicit inner solver per coordinate
+  - Purely cyclic selection on a nonconvex objective can cycle indefinitely among
+    non-stationary points (Powell's counterexample in R^3)
+  - Highly non-uniform coordinate Lipschitz constants (large ratio L / L_max) slow
+    randomized CD relative to coordinate-specific steplengths
 sources:
 - id: ARXIV-1502.04759
   title: Coordinate descent algorithms
@@ -176,6 +193,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

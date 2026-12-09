@@ -12,140 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 07084d2babd21a49b8acff286ce770977734bc08c29b9f0b16ed30606ebbb38a
-one_sentence_insight: Firms optimally split a bounded information budget across aggregate and firm-specific
-  signals, producing large individual price swings yet a slow-moving aggregate price level.
-the_trick: Replace the Lucas delayed-information assumption with a rational-inattention constraint that
-  bounds the information flow a firm's signal carries about the economy's state. Firms then choose which
-  signals to attend to—aggregate conditions versus idiosyncratic conditions—under that flow bound, and
-  set prices as the profit-maximizing response conditional on the chosen signal. This lets publicly available
-  information still diverge from the information actually reflected in pricing decisions.
-counterfactual: Without the information-flow constraint, firms would observe all available signals perfectly
-  and set fully profit-maximizing prices, eliminating the joint pattern of large individual price variation
-  and dampened aggregate response. The model would collapse to a frictionless rational-expectations benchmark
-  that cannot match the empirical data.
+one_sentence_insight: Firms optimally split a bounded information budget across aggregate
+  and firm-specific signals, producing large individual price swings yet a slow-moving
+  aggregate price level.
+the_trick: Replace the Lucas delayed-information assumption with a rational-inattention
+  constraint that bounds the information flow a firm's signal carries about the economy's
+  state. Firms then choose which signals to attend to—aggregate conditions versus
+  idiosyncratic conditions—under that flow bound, and set prices as the profit-maximizing
+  response conditional on the chosen signal. This lets publicly available information
+  still diverge from the information actually reflected in pricing decisions.
+counterfactual: Without the information-flow constraint, firms would observe all available
+  signals perfectly and set fully profit-maximizing prices, eliminating the joint
+  pattern of large individual price variation and dampened aggregate response. The
+  model would collapse to a frictionless rational-expectations benchmark that cannot
+  match the empirical data.
 enabling_conditions:
-- Prices are physically fully flexible, so the pricing problem is static once the firm's information is
-  given.
-- Idiosyncratic state variables are cross-sectionally independent and independent of the aggregate deviation,
-  so integrating across firms eliminates idiosyncratic noise from the aggregate price level.
-- A log-quadratic profit approximation yields a log-linear optimal price rule and a quadratic loss from
-  suboptimal pricing, making the signal-choice problem analytically tractable.
-- The firm's signal is partitioned into aggregate and idiosyncratic components, formalizing attention
-  allocation as a separable design choice.
+- Prices are physically fully flexible, so the pricing problem is static once the
+  firm's information is given.
+- Idiosyncratic state variables are cross-sectionally independent and independent
+  of the aggregate deviation, so integrating across firms eliminates idiosyncratic
+  noise from the aggregate price level.
+- A log-quadratic profit approximation yields a log-linear optimal price rule and
+  a quadratic loss from suboptimal pricing, making the signal-choice problem analytically
+  tractable.
+- The firm's signal is partitioned into aggregate and idiosyncratic components, formalizing
+  attention allocation as a separable design choice.
 problem_structure:
-  objects: A continuum of price-setting firms indexed l ∈ [0,1], each holding a signal partitioned into
-    aggregate and idiosyncratic components. The aggregate environment includes nominal aggregate demand,
-    the price level (integral of log individual prices), and real aggregate demand.
-  unknown: The optimal signal process each firm chooses in period zero, and the resulting price-setting
-    rule that maps the received signal into a profit-maximizing price in each later period.
-  constraints: An information-flow bound limits the average per-period information the signal carries
-    about aggregate and idiosyncratic conditions. Idiosyncratic variables are cross-sectionally independent
-    and independent of the aggregate deviation. The signal choice must be mutually consistent with equilibrium
-    prices, the price level, and real aggregate demand.
-  objective: Each firm maximizes expected discounted profits over its price choices, conditional on the
-    information its chosen signal provides. The equilibrium must clear the goods market with mutually
-    consistent signal processes, prices, and aggregate quantities.
-  regime: Log-quadratic approximation regime where profits are expanded in log-deviations from steady
-    state, yielding a log-linear price rule and quadratic profit loss. The white-noise signal case provides
-    an analytically transparent special case.
-  invariants: Cross-sectional independence of idiosyncratic deviations ensures they integrate to zero
-    in the aggregate price level. The information-flow bound is fixed ex ante, so total attention capacity
-    does not change across firms or periods.
+  objects: A continuum of price-setting firms indexed l ∈ [0,1], each holding a signal
+    partitioned into aggregate and idiosyncratic components. The aggregate environment
+    includes nominal aggregate demand, the price level (integral of log individual
+    prices), and real aggregate demand.
+  unknown: The optimal signal process each firm chooses in period zero, and the resulting
+    price-setting rule that maps the received signal into a profit-maximizing price
+    in each later period.
+  constraints: An information-flow bound limits the average per-period information
+    the signal carries about aggregate and idiosyncratic conditions. Idiosyncratic
+    variables are cross-sectionally independent and independent of the aggregate deviation.
+    The signal choice must be mutually consistent with equilibrium prices, the price
+    level, and real aggregate demand.
+  objective: Each firm maximizes expected discounted profits over its price choices,
+    conditional on the information its chosen signal provides. The equilibrium must
+    clear the goods market with mutually consistent signal processes, prices, and
+    aggregate quantities.
+  regime: Log-quadratic approximation regime where profits are expanded in log-deviations
+    from steady state, yielding a log-linear price rule and quadratic profit loss.
+    The white-noise signal case provides an analytically transparent special case.
+  invariants: Cross-sectional independence of idiosyncratic deviations ensures they
+    integrate to zero in the aggregate price level. The information-flow bound is
+    fixed ex ante, so total attention capacity does not change across firms or periods.
 failed_attempts:
 - approach: Lucas delayed-information (imperfect-information) model
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The delayed-information approach assumed agents observe monetary policy with a lag, but
-    in reality information about monetary policy is published with little delay, making the delay assumption
-    empirically unrealistic.
+  why_it_failed: The delayed-information approach assumed agents observe monetary
+    policy with a lag, but in reality information about monetary policy is published
+    with little delay, making the delay assumption empirically unrealistic.
   span: s:007
 - approach: Mankiw-Reis-style staggered (slow-information) price adjustment
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Mankiw-Reis-style prices react with equal speed to all disturbances, which cannot simultaneously
-    generate large individual price moves and a slow aggregate price-level response to nominal shocks.
+  why_it_failed: Mankiw-Reis-style prices react with equal speed to all disturbances,
+    which cannot simultaneously generate large individual price moves and a slow aggregate
+    price-level response to nominal shocks.
   span: s:012
 - approach: Calibration of the information-flow bound parameter
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: It is difficult to choose the parameter that bounds information flow, so the authors
-    resort to selecting a value that makes prices close to profit-maximizing prices rather than deriving
-    it from first principles.
+  why_it_failed: It is difficult to choose the parameter that bounds information flow,
+    so the authors resort to selecting a value that makes prices close to profit-maximizing
+    prices rather than deriving it from first principles.
   span: s:011
 operator_interface:
   requires:
-  - A separable state space decomposable into aggregate and idiosyncratic components with cross-sectional
-    independence of idiosyncratic terms
-  - A quadratic (or log-quadratic) objective so that conditional expectations are sufficient statistics
-    for optimal decisions
-  - A bounded information-flow capacity (channel capacity or equivalent constraint) on the decision-maker's
-    signal
+  - A separable state space decomposable into aggregate and idiosyncratic components
+    with cross-sectional independence of idiosyncratic terms
+  - A quadratic (or log-quadratic) objective so that conditional expectations are
+    sufficient statistics for optimal decisions
+  - A bounded information-flow capacity (channel capacity or equivalent constraint)
+    on the decision-maker's signal
   produces:
-  - A signal process allocating bounded attention across state components, yielding decision responses
-    that track high-variance components more closely than low-variance ones
-  - A separation between fast idiosyncratic response and slow aggregate response in the decision variable,
-    even when aggregate information is publicly available
+  - A signal process allocating bounded attention across state components, yielding
+    decision responses that track high-variance components more closely than low-variance
+    ones
+  - A separation between fast idiosyncratic response and slow aggregate response in
+    the decision variable, even when aggregate information is publicly available
   conflicts_with:
-  - Models requiring uniform adjustment speed across all state dimensions (e.g., fixed-cost staggered
-    contracts with equal re-optimization probability)
-  - Settings where idiosyncratic and aggregate components are strongly correlated, breaking the independence
-    assumption that enables clean signal decomposition
+  - Models requiring uniform adjustment speed across all state dimensions (e.g., fixed-cost
+    staggered contracts with equal re-optimization probability)
+  - Settings where idiosyncratic and aggregate components are strongly correlated,
+    breaking the independence assumption that enables clean signal decomposition
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A decision-maker with bounded information flow allocates a constrained signal across
-    orthogonal state components, producing a low-rank projection of the full state onto the decision variable
-    that tracks high-variance dimensions more faithfully than low-variance ones.
+  abstract_form: 'A decision-maker with bounded information flow allocates a constrained
+    signal across orthogonal state components, producing a low-rank projection of
+    the full state onto the decision variable that tracks high-variance dimensions
+    more faithfully than low-variance ones.
 
     '
-  before_state: 'A full-dimensional state vector (aggregate + idiosyncratic components) with known dynamics,
-    and a decision-maker who could in principle observe all components but faces a hard bound on per-period
-    information flow (channel capacity).
+  before_state: 'A full-dimensional state vector (aggregate + idiosyncratic components)
+    with known dynamics, and a decision-maker who could in principle observe all components
+    but faces a hard bound on per-period information flow (channel capacity).
 
     '
-  obstacle: 'Without an information-flow bound, the decision-maker observes the full state and responds
-    optimally to all components equally, producing uniform response speed across dimensions. This cannot
-    reproduce the empirical pattern of large idiosyncratic variation coexisting with slow aggregate response,
-    even when aggregate information is publicly available at no delay.
+  obstacle: 'Without an information-flow bound, the decision-maker observes the full
+    state and responds optimally to all components equally, producing uniform response
+    speed across dimensions. This cannot reproduce the empirical pattern of large
+    idiosyncratic variation coexisting with slow aggregate response, even when aggregate
+    information is publicly available at no delay.
 
     '
-  transformation: 'Impose a mutual-information constraint on the signal the decision-maker receives about
-    the state. The decision-maker then solves a rate-distortion problem: choose which state components
-    to encode in the signal to minimize expected loss (quadratic in decision error). The optimal signal
-    is a noisy, component-weighted projection of the full state, where weights are proportional to the
-    sensitivity of the objective to each component relative to its variance. The decision-maker then acts
-    on this projected signal as if it were the full state.
+  transformation: 'Impose a mutual-information constraint on the signal the decision-maker
+    receives about the state. The decision-maker then solves a rate-distortion problem:
+    choose which state components to encode in the signal to minimize expected loss
+    (quadratic in decision error). The optimal signal is a noisy, component-weighted
+    projection of the full state, where weights are proportional to the sensitivity
+    of the objective to each component relative to its variance. The decision-maker
+    then acts on this projected signal as if it were the full state.
 
     '
-  invariant_exploited: 'Cross-sectional independence of idiosyncratic components from the aggregate component:
-    integrating over the continuum of idiosyncratic realizations annihilates idiosyncratic deviations
-    in the aggregate, so the aggregate and idiosyncratic attention problems decouple and can be solved
-    independently under the shared information-flow budget.
+  invariant_exploited: 'Cross-sectional independence of idiosyncratic components from
+    the aggregate component: integrating over the continuum of idiosyncratic realizations
+    annihilates idiosyncratic deviations in the aggregate, so the aggregate and idiosyncratic
+    attention problems decouple and can be solved independently under the shared information-flow
+    budget.
 
     '
-  cost_paid: 'The decision-maker pays a quadratic loss proportional to the variance of state components
-    that are under-represented in the signal. The loss is minimized subject to the information-flow bound
-    but never zero unless the bound is infinite. The calibration of the bound is itself a free parameter
-    chosen to match observed response magnitudes.
+  cost_paid: 'The decision-maker pays a quadratic loss proportional to the variance
+    of state components that are under-represented in the signal. The loss is minimized
+    subject to the information-flow bound but never zero unless the bound is infinite.
+    The calibration of the bound is itself a free parameter chosen to match observed
+    response magnitudes.
 
     '
   preconditions:
-  - State decomposes into mutually independent aggregate and idiosyncratic sub-states (or the correlation
-    is weak enough to approximate independence)
-  - The objective is quadratic (or log-quadratic) in decision deviations from the optimal response, so
-    that conditional expectations are sufficient statistics
-  - A well-defined information-flow bound (e.g., mutual information or channel capacity) constrains the
-    signal
-  - The decision-maker commits to a signal process before observing the signal realization (Sims-style
-    rational inattention timing)
+  - State decomposes into mutually independent aggregate and idiosyncratic sub-states
+    (or the correlation is weak enough to approximate independence)
+  - The objective is quadratic (or log-quadratic) in decision deviations from the
+    optimal response, so that conditional expectations are sufficient statistics
+  - A well-defined information-flow bound (e.g., mutual information or channel capacity)
+    constrains the signal
+  - The decision-maker commits to a signal process before observing the signal realization
+    (Sims-style rational inattention timing)
   failure_modes:
-  - If aggregate and idiosyncratic components are strongly correlated, the clean decomposition fails and
-    attention must be jointly optimized, potentially collapsing toward uniform attention
-  - If the information-flow bound is very large, the signal approaches the full state and the model reverts
-    to perfect-information rational expectations, losing the slow-aggregate-response prediction
-  - If the objective is far from quadratic (e.g., kinked or non-concave profit functions), conditional
-    expectations are no longer sufficient statistics and the Gaussian signal assumption breaks down
-  - If idiosyncratic variance is very small relative to aggregate variance, all attention shifts to the
-    aggregate and the model predicts uniform fast aggregate response, contradicting the empirical pattern
+  - If aggregate and idiosyncratic components are strongly correlated, the clean decomposition
+    fails and attention must be jointly optimized, potentially collapsing toward uniform
+    attention
+  - If the information-flow bound is very large, the signal approaches the full state
+    and the model reverts to perfect-information rational expectations, losing the
+    slow-aggregate-response prediction
+  - If the objective is far from quadratic (e.g., kinked or non-concave profit functions),
+    conditional expectations are no longer sufficient statistics and the Gaussian
+    signal assumption breaks down
+  - If idiosyncratic variance is very small relative to aggregate variance, all attention
+    shifts to the aggregate and the model predicts uniform fast aggregate response,
+    contradicting the empirical pattern
 sources:
 - id: W3111554765
   title: Optimal Sticky Prices under Rational Inattention
@@ -192,6 +212,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

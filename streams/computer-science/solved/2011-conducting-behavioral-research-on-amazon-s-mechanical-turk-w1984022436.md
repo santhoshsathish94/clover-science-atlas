@@ -12,144 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4eb7734a86631a687cd009ab37c74294d0700ed094c1b5ee36f5c419c0a10c60
-one_sentence_insight: Amazon's Mechanical Turk can serve as a rigorous, low-cost behavioral research platform
-  by layering external HIT hosting, qualification thresholds, and attention checks onto its existing microtask
-  infrastructure.
-the_trick: Host HITs on the researcher's own external server rather than Amazon's internal templates,
-  giving full control over random assignment, data collection, and security while leveraging Mechanical
-  Turk's built-in reputation system—where every rejection is permanently recorded on the worker's profile—to
-  filter out spammers and bots. Combine this with qualification thresholds (e.g., >90% approval rate),
-  embedded attention checks, and a single-HIT-multiple-assignments configuration so each worker completes
-  exactly one task instance.
-counterfactual: Without external HIT hosting and reputation-based qualification thresholds, researchers
-  would have no reliable mechanism to ensure data quality, prevent repeat participation, or protect sensitive
-  data from Amazon's access, making synchronous experiments and longitudinal panel studies impossible
-  on the platform.
+one_sentence_insight: Amazon's Mechanical Turk can serve as a rigorous, low-cost behavioral
+  research platform by layering external HIT hosting, qualification thresholds, and
+  attention checks onto its existing microtask infrastructure.
+the_trick: Host HITs on the researcher's own external server rather than Amazon's
+  internal templates, giving full control over random assignment, data collection,
+  and security while leveraging Mechanical Turk's built-in reputation system—where
+  every rejection is permanently recorded on the worker's profile—to filter out spammers
+  and bots. Combine this with qualification thresholds (e.g., >90% approval rate),
+  embedded attention checks, and a single-HIT-multiple-assignments configuration so
+  each worker completes exactly one task instance.
+counterfactual: Without external HIT hosting and reputation-based qualification thresholds,
+  researchers would have no reliable mechanism to ensure data quality, prevent repeat
+  participation, or protect sensitive data from Amazon's access, making synchronous
+  experiments and longitudinal panel studies impossible on the platform.
 enabling_conditions:
-- External HIT architecture giving researchers full server-side control over task flow and data
-- Mechanical Turk reputation system recording rejections on worker profiles for quality filtering
-- Qualification thresholds (e.g., >90% approval rate) to pre-screen workers before assignment
-- Single-HIT-multiple-assignments configuration guaranteeing one-condition-per-worker assignment
-- Programmatic API (NotifyWorkers, HIT management) enabling automation and longitudinal panel building
-- HTTPS and server-side security measures (SQL injection prevention, XSS protection) for data integrity
+- External HIT architecture giving researchers full server-side control over task
+  flow and data
+- Mechanical Turk reputation system recording rejections on worker profiles for quality
+  filtering
+- Qualification thresholds (e.g., >90% approval rate) to pre-screen workers before
+  assignment
+- Single-HIT-multiple-assignments configuration guaranteeing one-condition-per-worker
+  assignment
+- Programmatic API (NotifyWorkers, HIT management) enabling automation and longitudinal
+  panel building
+- HTTPS and server-side security measures (SQL injection prevention, XSS protection)
+  for data integrity
 problem_structure:
-  objects: Human computation tasks (HITs) posted on a marketplace platform, each with worker assignments,
-    qualification requirements, wage parameters, and embedded survey/experiment logic. Workers are anonymous
-    agents with reputation scores (approval ratings) and participation histories.
-  unknown: A valid experimental design mapping—random condition assignment, quality-filtered worker pool,
-    and clean data collection—that produces replicable behavioral results indistinguishable from traditional
-    laboratory studies.
-  constraints: Workers are anonymous and unverified; bots and spammers exist in the pool; Amazon retains
-    access to internal HIT data; each worker must complete exactly one assignment; synchronous interaction
-    is not natively supported; the platform was designed for asynchronous microtasks, not controlled experiments.
-  objective: Maximize data quality and experimental validity (replication fidelity to known lab results)
-    while minimizing cost and recruitment time, subject to the constraint that the platform provides no
-    native experimental controls.
-  regime: Large-scale online recruitment regime with a stable but non-representative worker pool; results
-    are valid for pilot studies and theory testing but not for population-level generalizability claims.
-  invariants: Each worker's approval rating is permanently recorded and visible across all requesters;
-    a worker can complete only one assignment per HIT when configured as single-HIT-multiple-assignments;
-    external HIT data never passes through Amazon's servers; qualification thresholds are enforced by
-    the platform before assignment.
+  objects: Human computation tasks (HITs) posted on a marketplace platform, each with
+    worker assignments, qualification requirements, wage parameters, and embedded
+    survey/experiment logic. Workers are anonymous agents with reputation scores (approval
+    ratings) and participation histories.
+  unknown: A valid experimental design mapping—random condition assignment, quality-filtered
+    worker pool, and clean data collection—that produces replicable behavioral results
+    indistinguishable from traditional laboratory studies.
+  constraints: Workers are anonymous and unverified; bots and spammers exist in the
+    pool; Amazon retains access to internal HIT data; each worker must complete exactly
+    one assignment; synchronous interaction is not natively supported; the platform
+    was designed for asynchronous microtasks, not controlled experiments.
+  objective: Maximize data quality and experimental validity (replication fidelity
+    to known lab results) while minimizing cost and recruitment time, subject to the
+    constraint that the platform provides no native experimental controls.
+  regime: Large-scale online recruitment regime with a stable but non-representative
+    worker pool; results are valid for pilot studies and theory testing but not for
+    population-level generalizability claims.
+  invariants: Each worker's approval rating is permanently recorded and visible across
+    all requesters; a worker can complete only one assignment per HIT when configured
+    as single-HIT-multiple-assignments; external HIT data never passes through Amazon's
+    servers; qualification thresholds are enforced by the platform before assignment.
 failed_attempts:
-- approach: Using Amazon's internal HIT templates (single-page HTML forms hosted by Amazon)
+- approach: Using Amazon's internal HIT templates (single-page HTML forms hosted by
+    Amazon)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Internal HITs were limited to single-page HTML forms, making complex experimental designs—random
-    assignment, multi-step tasks, longitudinal panels—structurally impossible within Amazon's template
-    constraints.
+  why_it_failed: Internal HITs were limited to single-page HTML forms, making complex
+    experimental designs—random assignment, multi-step tasks, longitudinal panels—structurally
+    impossible within Amazon's template constraints.
   span: s:008
-- approach: Relying on Mechanical Turk's native infrastructure without external controls for behavioral
-    experiments
+- approach: Relying on Mechanical Turk's native infrastructure without external controls
+    for behavioral experiments
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The platform had no built-in random assignment mechanism, no native way to prevent repeat
-    participation, and no quality filter against spammers, leaving researchers unable to observe or control
-    experimental validity.
+  why_it_failed: The platform had no built-in random assignment mechanism, no native
+    way to prevent repeat participation, and no quality filter against spammers, leaving
+    researchers unable to observe or control experimental validity.
   span: s:006
-- approach: Using Mechanical Turk for its original purpose (human computation microtasks) as a proxy for
-    experimental research
+- approach: Using Mechanical Turk for its original purpose (human computation microtasks)
+    as a proxy for experimental research
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Mechanical Turk was invented for asynchronous human-computation tasks like image extraction
-    and audio transcription, which are fundamentally different from controlled synchronous behavioral
-    experiments; the platform's design assumptions broke down when applied to experimental research.
+  why_it_failed: Mechanical Turk was invented for asynchronous human-computation tasks
+    like image extraction and audio transcription, which are fundamentally different
+    from controlled synchronous behavioral experiments; the platform's design assumptions
+    broke down when applied to experimental research.
   span: s:002
-- approach: Collecting sensitive behavioral data via internal HITs where Amazon retains access
+- approach: Collecting sensitive behavioral data via internal HITs where Amazon retains
+    access
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Internal HITs gave Amazon access to all submitted data, creating privacy and confidentiality
-    violations that made sensitive behavioral research ethically and practically unviable without external
-    hosting.
+  why_it_failed: Internal HITs gave Amazon access to all submitted data, creating
+    privacy and confidentiality violations that made sensitive behavioral research
+    ethically and practically unviable without external hosting.
   span: s:017
 operator_interface:
   requires:
   - A large heterogeneous pool of independent agents accessible through a shared marketplace
-  - A persistent per-agent reputation or approval signal that survives across task instances
-  - An external server or controller capable of hosting task logic, random assignment, and data collection
-    outside the marketplace
-  - A mechanism to enforce one-condition-per-agent assignment (e.g., single-assignment-per-worker constraint)
+  - A persistent per-agent reputation or approval signal that survives across task
+    instances
+  - An external server or controller capable of hosting task logic, random assignment,
+    and data collection outside the marketplace
+  - A mechanism to enforce one-condition-per-agent assignment (e.g., single-assignment-per-worker
+    constraint)
   produces:
-  - A controlled experimental pipeline with random assignment, quality-filtered agent responses, and researcher-owned
-    data at low marginal cost per trial
-  - A reusable opt-in agent panel enabling longitudinal or repeated-measure designs across successive
-    task instances
+  - A controlled experimental pipeline with random assignment, quality-filtered agent
+    responses, and researcher-owned data at low marginal cost per trial
+  - A reusable opt-in agent panel enabling longitudinal or repeated-measure designs
+    across successive task instances
   conflicts_with:
-  - Tasks requiring population-representative sampling from a known target distribution (selection bias
-    uncorrected)
-  - Tasks where the marketplace platform retains access to sensitive participant data (privacy breach
-    via internal hosting)
-  - Tasks requiring synchronous multi-agent interaction without engineering to discard bot-contaminated
-    sessions
+  - Tasks requiring population-representative sampling from a known target distribution
+    (selection bias uncorrected)
+  - Tasks where the marketplace platform retains access to sensitive participant data
+    (privacy breach via internal hosting)
+  - Tasks requiring synchronous multi-agent interaction without engineering to discard
+    bot-contaminated sessions
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Repurpose an existing marketplace infrastructure—designed for a different task class—into
-    a controlled experimental platform by layering external hosting, reputation-based quality gating,
-    and programmatic assignment control on top of its existing primitives.
+  abstract_form: 'Repurpose an existing marketplace infrastructure—designed for a
+    different task class—into a controlled experimental platform by layering external
+    hosting, reputation-based quality gating, and programmatic assignment control
+    on top of its existing primitives.
 
     '
-  before_state: 'A marketplace platform exists with a large pool of independent agents and a reputation
-    system, but lacks any native experimental framework: no random assignment, no quality filtering, no
-    external data control, and no mechanism to prevent repeat participation.
+  before_state: 'A marketplace platform exists with a large pool of independent agents
+    and a reputation system, but lacks any native experimental framework: no random
+    assignment, no quality filtering, no external data control, and no mechanism to
+    prevent repeat participation.
 
     '
-  obstacle: 'The platform''s built-in primitives (internal templates, single-page forms, no assignment
-    guarantees) are structurally incompatible with controlled experimental design; the bottleneck is not
-    agent availability but the absence of experimental controls on infrastructure built for a different
-    purpose.
+  obstacle: 'The platform''s built-in primitives (internal templates, single-page
+    forms, no assignment guarantees) are structurally incompatible with controlled
+    experimental design; the bottleneck is not agent availability but the absence
+    of experimental controls on infrastructure built for a different purpose.
 
     '
-  transformation: '(1) Shift task hosting from the platform''s internal templates to an external server,
-    giving the researcher full control over presentation, random assignment, and data storage. (2) Configure
-    tasks as single-assignment-per-agent to enforce one-condition-per-agent. (3) Apply reputation-threshold
-    qualification filters (e.g., approval rate > threshold) to gate agent access. (4) Embed attention
-    checks and post-hoc rejection to filter low-quality responses. (5) Use programmatic APIs to automate
-    task lifecycle management and build opt-in longitudinal panels.
+  transformation: '(1) Shift task hosting from the platform''s internal templates
+    to an external server, giving the researcher full control over presentation, random
+    assignment, and data storage. (2) Configure tasks as single-assignment-per-agent
+    to enforce one-condition-per-agent. (3) Apply reputation-threshold qualification
+    filters (e.g., approval rate > threshold) to gate agent access. (4) Embed attention
+    checks and post-hoc rejection to filter low-quality responses. (5) Use programmatic
+    APIs to automate task lifecycle management and build opt-in longitudinal panels.
 
     '
-  invariant_exploited: 'The marketplace''s persistent per-agent reputation signal (approval/rejection
-    history) is a stable, cross-task observable that can serve as a quality gate; the one-assignment-per-agent
-    constraint is a platform primitive that, when activated, guarantees non-repeat participation without
-    additional infrastructure.
+  invariant_exploited: 'The marketplace''s persistent per-agent reputation signal
+    (approval/rejection history) is a stable, cross-task observable that can serve
+    as a quality gate; the one-assignment-per-agent constraint is a platform primitive
+    that, when activated, guarantees non-repeat participation without additional infrastructure.
 
     '
-  cost_paid: 'Selection bias is uncorrected—the agent pool is not representative of any known population.
-    External hosting introduces security overhead (HTTPS, SQL injection prevention, XSS protection, backups).
-    Synchronous experiments require discarding contaminated sessions (e.g., 22% discard rate observed).
-    Privacy is compromised if internal hosting is used.
+  cost_paid: 'Selection bias is uncorrected—the agent pool is not representative of
+    any known population. External hosting introduces security overhead (HTTPS, SQL
+    injection prevention, XSS protection, backups). Synchronous experiments require
+    discarding contaminated sessions (e.g., 22% discard rate observed). Privacy is
+    compromised if internal hosting is used.
 
     '
   preconditions:
-  - A marketplace with a sufficiently large and diverse agent pool accessible at low cost
+  - A marketplace with a sufficiently large and diverse agent pool accessible at low
+    cost
   - A persistent, cross-task reputation or approval signal per agent
-  - An external server or controller available for hosting task logic and collecting data
-  - Platform API support for programmatic task creation, qualification management, and agent communication
+  - An external server or controller available for hosting task logic and collecting
+    data
+  - Platform API support for programmatic task creation, qualification management,
+    and agent communication
   failure_modes:
   - Agent pool is too small or too homogeneous to yield statistically meaningful samples
-  - Reputation signal is absent, sparse, or manipulable (e.g., collusion rings inflate approval rates)
-  - Task complexity exceeds what external hosting can reliably deliver (e.g., requires specialized hardware
-    or low-latency synchronous interaction)
-  - Sensitive data collected through internal hosting paths where the platform retains access
+  - Reputation signal is absent, sparse, or manipulable (e.g., collusion rings inflate
+    approval rates)
+  - Task complexity exceeds what external hosting can reliably deliver (e.g., requires
+    specialized hardware or low-latency synchronous interaction)
+  - Sensitive data collected through internal hosting paths where the platform retains
+    access
 sources:
 - id: W1984022436
   title: Conducting behavioral research on Amazon’s Mechanical Turk
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

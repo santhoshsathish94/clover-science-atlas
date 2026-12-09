@@ -12,143 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cecf25ca92cbc143f7842505bc5aee158a7855839462df8f0a1f567c8247e434
-one_sentence_insight: Normalized difference of red and near-infrared radiances isolates green vegetation
-  from soil background, outperforming all other spectral combinations tested.
-the_trick: Chlorophyll strongly absorbs red light (extinction coefficients ~40–90) while leaf cellular
-  structure scatters near-infrared light with negligible absorption, creating a large spectral contrast
-  between vegetated and bare surfaces. Dividing the difference (IR − Red) by the sum (IR + Red) partially
-  cancels multiplicative illumination and soil-brightness effects, producing a bounded index robust to
-  varying solar geometry.
-counterfactual: Without the normalized ratio form, raw red or raw IR radiance alone remains confounded
-  by soil brightness differences and illumination geometry, making cross-scene comparison unreliable.
-  The denominator (IR + Red) is essential for cancelling multiplicative effects such as solar elevation
-  differences between satellite overpasses.
+one_sentence_insight: Normalized difference of red and near-infrared radiances isolates
+  green vegetation from soil background, outperforming all other spectral combinations
+  tested.
+the_trick: Chlorophyll strongly absorbs red light (extinction coefficients ~40–90)
+  while leaf cellular structure scatters near-infrared light with negligible absorption,
+  creating a large spectral contrast between vegetated and bare surfaces. Dividing
+  the difference (IR − Red) by the sum (IR + Red) partially cancels multiplicative
+  illumination and soil-brightness effects, producing a bounded index robust to varying
+  solar geometry.
+counterfactual: Without the normalized ratio form, raw red or raw IR radiance alone
+  remains confounded by soil brightness differences and illumination geometry, making
+  cross-scene comparison unreliable. The denominator (IR + Red) is essential for cancelling
+  multiplicative effects such as solar elevation differences between satellite overpasses.
 enabling_conditions:
-- Chlorophyll absorption in the 0.63–0.69 µm red band provides a vegetation-sensitive signal inversely
-  proportional to green biomass.
-- Leaf cellular structure scatters near-infrared radiation (0.75–0.90 µm) with negligible absorption,
-  producing a vegetation-sensitive IR signal.
-- Soil reflectance is relatively flat and moderate across both bands, creating exploitable spectral contrast
-  against green vegetation.
-- Ground-truthed biophysical plot data (wet biomass, dry biomass, leaf water content, chlorophyll, green
-  leaf area, canopy cover) available for regression validation.
+- Chlorophyll absorption in the 0.63–0.69 µm red band provides a vegetation-sensitive
+  signal inversely proportional to green biomass.
+- Leaf cellular structure scatters near-infrared radiation (0.75–0.90 µm) with negligible
+  absorption, producing a vegetation-sensitive IR signal.
+- Soil reflectance is relatively flat and moderate across both bands, creating exploitable
+  spectral contrast against green vegetation.
+- Ground-truthed biophysical plot data (wet biomass, dry biomass, leaf water content,
+  chlorophyll, green leaf area, canopy cover) available for regression validation.
 problem_structure:
-  objects: Spectral radiance measurements in discrete wavelength bands (red 0.63–0.69 µm, green ~0.545
-    µm, near-infrared 0.75–0.80 µm) collected over grass canopy plots, plus six biophysical canopy variables
-    per plot.
-  unknown: Which of eighteen candidate spectral transformations (nine IR-red, nine green-red) maximizes
-    regression significance against six canopy biophysical variables (total wet biomass, total dry biomass,
-    leaf water content, chlorophyll content, green leaf area, percent canopy cover).
-  constraints: Each spectral variable must be a linear or nonlinear combination of only red, green, and
-    IR radiances. Comparisons must be made across three distinct seasonal sampling periods with different
-    plot counts (35, 40, 18 plots). The index must remain bounded and stable under varying solar elevation
-    and soil brightness.
-  objective: Identify the spectral transformation yielding the highest regression significance (R² or
-    equivalent) against biophysical canopy variables across all sampling periods, minimizing total comparisons
-    (288) with statistical rigor.
-  regime: Grass canopy plots (blue grama) at moderate-to-high biomass densities across three seasonal
-    windows (June 1972, September 1971, October 1972), with sensor nadir viewing and natural solar illumination.
-  invariants: Chlorophyll absorption in the red band and leaf scattering in the near-infrared band are
-    physically invariant optical properties of green vegetation regardless of season or plot density.
-    Soil reflectance remains relatively flat across both bands, providing a consistent background reference.
+  objects: Spectral radiance measurements in discrete wavelength bands (red 0.63–0.69
+    µm, green ~0.545 µm, near-infrared 0.75–0.80 µm) collected over grass canopy plots,
+    plus six biophysical canopy variables per plot.
+  unknown: Which of eighteen candidate spectral transformations (nine IR-red, nine
+    green-red) maximizes regression significance against six canopy biophysical variables
+    (total wet biomass, total dry biomass, leaf water content, chlorophyll content,
+    green leaf area, percent canopy cover).
+  constraints: Each spectral variable must be a linear or nonlinear combination of
+    only red, green, and IR radiances. Comparisons must be made across three distinct
+    seasonal sampling periods with different plot counts (35, 40, 18 plots). The index
+    must remain bounded and stable under varying solar elevation and soil brightness.
+  objective: Identify the spectral transformation yielding the highest regression
+    significance (R² or equivalent) against biophysical canopy variables across all
+    sampling periods, minimizing total comparisons (288) with statistical rigor.
+  regime: Grass canopy plots (blue grama) at moderate-to-high biomass densities across
+    three seasonal windows (June 1972, September 1971, October 1972), with sensor
+    nadir viewing and natural solar illumination.
+  invariants: Chlorophyll absorption in the red band and leaf scattering in the near-infrared
+    band are physically invariant optical properties of green vegetation regardless
+    of season or plot density. Soil reflectance remains relatively flat across both
+    bands, providing a consistent background reference.
 failed_attempts:
-- approach: Jordan (1969) — single-bandwidth near-infrared/red ratio (0.800/0.675 µm) for tropical rain
-    forest leaf area index
+- approach: Jordan (1969) — single-bandwidth near-infrared/red ratio (0.800/0.675
+    µm) for tropical rain forest leaf area index
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Jordan's method used a single fixed bandwidth ratio without systematic comparison to
-    alternative linear combinations, leaving open whether other transformations (differences, normalized
-    differences, square roots) might better isolate vegetation signal from soil and illumination confounders.
+  why_it_failed: Jordan's method used a single fixed bandwidth ratio without systematic
+    comparison to alternative linear combinations, leaving open whether other transformations
+    (differences, normalized differences, square roots) might better isolate vegetation
+    signal from soil and illumination confounders.
   span: s:011
 - approach: Colwell (1973, 1974) — IR/red ratio with acknowledged angular sensitivity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Colwell showed the IR/red ratio somewhat normalized soil background reflectance variation
-    but cautioned that ratios may worsen angular effects rather than alleviate them under certain viewing
-    and illumination geometries, meaning the normalization is not universally robust across all sensor
-    geometries.
+  why_it_failed: Colwell showed the IR/red ratio somewhat normalized soil background
+    reflectance variation but cautioned that ratios may worsen angular effects rather
+    than alleviate them under certain viewing and illumination geometries, meaning
+    the normalization is not universally robust across all sensor geometries.
   span: s:012
 - approach: Kanemasu (1974) — green/red ratio (0.545/0.655 µm) for crop monitoring
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Kanemasu's claim that the green/red ratio was more desirable than near-infrared reflectance
-    alone was based on crop types rather than grass canopies and lacked the full suite of linear combination
-    comparisons needed to establish statistical superiority.
+  why_it_failed: Kanemasu's claim that the green/red ratio was more desirable than
+    near-infrared reflectance alone was based on crop types rather than grass canopies
+    and lacked the full suite of linear combination comparisons needed to establish
+    statistical superiority.
   span: s:017
-- approach: Rouse et al. (1974) — VI and TVI introduced for Landsat MSS rangeland monitoring
+- approach: Rouse et al. (1974) — VI and TVI introduced for Landsat MSS rangeland
+    monitoring
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Rouse et al. introduced VI and TVI and showed they could monitor rangelands, but no ground-based
-    spectrometer regression analysis had been performed to determine which of nine candidate IR-red or
-    green-red linear combinations was statistically superior against biophysical canopy variables.
+  why_it_failed: Rouse et al. introduced VI and TVI and showed they could monitor
+    rangelands, but no ground-based spectrometer regression analysis had been performed
+    to determine which of nine candidate IR-red or green-red linear combinations was
+    statistically superior against biophysical canopy variables.
   span: s:013
 operator_interface:
   requires:
-  - Two co-registered scalar channels measured over the same spatial footprint, where one channel is strongly
-    absorbed by the target signal and the other is predominantly scattered by the target signal
-  - Both channels share a common multiplicative nuisance factor (illumination geometry, sensor gain) that
-    can be partially cancelled by a ratio or normalized-difference form
-  - Target signal produces a monotonic spectral contrast (one channel depressed, one elevated) relative
-    to the background, with background showing flat moderate response in both channels
+  - Two co-registered scalar channels measured over the same spatial footprint, where
+    one channel is strongly absorbed by the target signal and the other is predominantly
+    scattered by the target signal
+  - Both channels share a common multiplicative nuisance factor (illumination geometry,
+    sensor gain) that can be partially cancelled by a ratio or normalized-difference
+    form
+  - Target signal produces a monotonic spectral contrast (one channel depressed, one
+    elevated) relative to the background, with background showing flat moderate response
+    in both channels
   produces:
-  - A bounded scalar index in [-1, 1] (or [0, 1] after variance-stabilizing transform) that monotonically
-    orders surfaces by target-signal density, with background near zero and maximal signal near unity
-  - Partial cancellation of multiplicative nuisance factors (illumination, gain) via the normalized-difference
-    denominator
+  - A bounded scalar index in [-1, 1] (or [0, 1] after variance-stabilizing transform)
+    that monotonically orders surfaces by target-signal density, with background near
+    zero and maximal signal near unity
+  - Partial cancellation of multiplicative nuisance factors (illumination, gain) via
+    the normalized-difference denominator
   conflicts_with:
-  - When the absorbing channel saturates at high target density, the dynamic range of the index compresses
-    and monotonicity is lost at the upper end
-  - When viewing or illumination geometry varies widely, the ratio normalization may amplify rather than
-    cancel angular effects
+  - When the absorbing channel saturates at high target density, the dynamic range
+    of the index compresses and monotonicity is lost at the upper end
+  - When viewing or illumination geometry varies widely, the ratio normalization may
+    amplify rather than cancel angular effects
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A normalized difference of two co-registered scalar channels — one strongly attenuated
-    by the target signal, one predominantly scattered — divided by their sum, partially cancels a shared
-    multiplicative nuisance factor and isolates the target-signal contrast as a bounded index.
+  abstract_form: 'A normalized difference of two co-registered scalar channels — one
+    strongly attenuated by the target signal, one predominantly scattered — divided
+    by their sum, partially cancels a shared multiplicative nuisance factor and isolates
+    the target-signal contrast as a bounded index.
 
     '
-  before_state: 'Two raw scalar measurements per spatial unit, each confounded by a shared multiplicative
-    nuisance factor (e.g., illumination intensity, sensor gain) and by a flat background response, with
-    the target signal differentially depressing one channel and elevating the other.
+  before_state: 'Two raw scalar measurements per spatial unit, each confounded by
+    a shared multiplicative nuisance factor (e.g., illumination intensity, sensor
+    gain) and by a flat background response, with the target signal differentially
+    depressing one channel and elevating the other.
 
     '
-  obstacle: 'The target signal is entangled with a multiplicative nuisance factor that scales both channels
-    equally, so neither raw channel nor a simple difference can isolate the target without also carrying
-    nuisance variation; a simple ratio cancels the nuisance but is unbounded and sensitive to denominator
-    noise.
+  obstacle: 'The target signal is entangled with a multiplicative nuisance factor
+    that scales both channels equally, so neither raw channel nor a simple difference
+    can isolate the target without also carrying nuisance variation; a simple ratio
+    cancels the nuisance but is unbounded and sensitive to denominator noise.
 
     '
-  transformation: 'Compute the normalized difference D = (A − B)/(A + B) where A is the scattered channel
-    and B is the absorbed channel. The denominator (A + B) captures the shared multiplicative nuisance
-    scale; the numerator (A − B) captures the differential target-signal contrast. Optionally apply a
-    variance-stabilizing transform T = √(D + c) with a suitable constant c to avoid negative values and
-    heteroscedastic variance.
+  transformation: 'Compute the normalized difference D = (A − B)/(A + B) where A is
+    the scattered channel and B is the absorbed channel. The denominator (A + B) captures
+    the shared multiplicative nuisance scale; the numerator (A − B) captures the differential
+    target-signal contrast. Optionally apply a variance-stabilizing transform T =
+    √(D + c) with a suitable constant c to avoid negative values and heteroscedastic
+    variance.
 
     '
-  invariant_exploited: 'The nuisance factor enters both channels as a common multiplicative scale; in
-    the ratio (A − B)/(A + B), this scale cancels to first order because it appears identically in numerator
-    and denominator, leaving a quantity invariant to the nuisance while preserving the differential contrast.
+  invariant_exploited: 'The nuisance factor enters both channels as a common multiplicative
+    scale; in the ratio (A − B)/(A + B), this scale cancels to first order because
+    it appears identically in numerator and denominator, leaving a quantity invariant
+    to the nuisance while preserving the differential contrast.
 
     '
-  cost_paid: 'The normalization is only approximate — additive background contributions and higher-order
-    angular effects are not fully cancelled. At high target density, saturation of the absorbed channel
-    compresses the dynamic range, reducing sensitivity. The variance-stabilizing transform introduces
-    a bias constant c that shifts the index away from its natural zero point.
+  cost_paid: 'The normalization is only approximate — additive background contributions
+    and higher-order angular effects are not fully cancelled. At high target density,
+    saturation of the absorbed channel compresses the dynamic range, reducing sensitivity.
+    The variance-stabilizing transform introduces a bias constant c that shifts the
+    index away from its natural zero point.
 
     '
   preconditions:
-  - Two channels must be measured over the same spatial footprint with co-registered geometry
-  - The target signal must produce a monotonic, opposite-sign contrast in the two channels (one absorbed,
-    one scattered) relative to background
-  - The shared multiplicative nuisance factor must affect both channels proportionally (same spectral
-    region or well-calibrated cross-band registration)
+  - Two channels must be measured over the same spatial footprint with co-registered
+    geometry
+  - The target signal must produce a monotonic, opposite-sign contrast in the two
+    channels (one absorbed, one scattered) relative to background
+  - The shared multiplicative nuisance factor must affect both channels proportionally
+    (same spectral region or well-calibrated cross-band registration)
   failure_modes:
-  - Saturation of the absorbed channel at high target density causes the index to plateau, losing monotonicity
-    and compressing dynamic range at the upper end
-  - Under varying viewing or illumination geometry, angular scattering effects may not cancel in the ratio,
-    potentially amplifying rather than reducing nuisance variation
-  - If the background is not spectrally flat across both channels (e.g., bright vs. dark substrate with
-    different spectral slopes), the normalization does not fully remove background variation
+  - Saturation of the absorbed channel at high target density causes the index to
+    plateau, losing monotonicity and compressing dynamic range at the upper end
+  - Under varying viewing or illumination geometry, angular scattering effects may
+    not cancel in the ratio, potentially amplifying rather than reducing nuisance
+    variation
+  - If the background is not spectrally flat across both channels (e.g., bright vs.
+    dark substrate with different spectral slopes), the normalization does not fully
+    remove background variation
 sources:
 - id: W2063623478
   title: Red and photographic infrared linear combinations for monitoring vegetation
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

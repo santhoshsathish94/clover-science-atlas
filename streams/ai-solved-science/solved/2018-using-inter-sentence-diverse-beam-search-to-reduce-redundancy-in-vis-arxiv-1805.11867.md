@@ -12,124 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 39a07fecaacfe2b263afb7448233f1d2cc17197e0460871ffc4a1dcbf607800e
-one_sentence_insight: Penalizing token reuse across previously generated sentences during beam search
-  eliminates repetitive stories caused by visually similar image inputs.
-the_trick: At each decoding step for image i, a Hamming diversity penalty proportional to how often each
-  candidate token appeared in the bag-of-words of all prior sentences is subtracted from the log-probability
-  score, with strength hyperparameter lambda set to 2. This is a purely decoding-time intervention that
-  requires no model retraining — the encoder-decoder weights stay frozen while the scoring function is
-  augmented to discourage vocabulary reuse.
-counterfactual: Without the inter-sentence penalty, similar visual inputs produce nearly identical decoder
-  hidden states, causing the model to emit degenerate repetition loops like "we had a great time" across
-  multiple consecutive sentences. The baseline max METEOR score drops from 31.7 to 29.3 and qualitative
-  story quality collapses into mechanical redundancy.
+one_sentence_insight: Penalizing token reuse across previously generated sentences
+  during beam search eliminates repetitive stories caused by visually similar image
+  inputs.
+the_trick: At each decoding step for image i, a Hamming diversity penalty proportional
+  to how often each candidate token appeared in the bag-of-words of all prior sentences
+  is subtracted from the log-probability score, with strength hyperparameter lambda
+  set to 2. This is a purely decoding-time intervention that requires no model retraining
+  — the encoder-decoder weights stay frozen while the scoring function is augmented
+  to discourage vocabulary reuse.
+counterfactual: Without the inter-sentence penalty, similar visual inputs produce
+  nearly identical decoder hidden states, causing the model to emit degenerate repetition
+  loops like "we had a great time" across multiple consecutive sentences. The baseline
+  max METEOR score drops from 31.7 to 29.3 and qualitative story quality collapses
+  into mechanical redundancy.
 enabling_conditions:
-- A pretrained encoder-decoder (ResNet-152 + bidirectional GRU + decoder GRU) that already produces fluent
-  individual sentences but lacks inter-sentence awareness.
-- A multi-image sequential input where consecutive images are visually similar enough to trigger redundant
-  decoding.
-- A beam search decoding framework flexible enough to inject a token-level penalty term without modifying
-  model weights.
+- A pretrained encoder-decoder (ResNet-152 + bidirectional GRU + decoder GRU) that
+  already produces fluent individual sentences but lacks inter-sentence awareness.
+- A multi-image sequential input where consecutive images are visually similar enough
+  to trigger redundant decoding.
+- A beam search decoding framework flexible enough to inject a token-level penalty
+  term without modifying model weights.
 problem_structure:
-  objects: A sequence of N images (each represented as a 2048-d feature vector from ResNet-152), a vocabulary
-    V, and a set of previously generated sentences Y^1 through Y^{i-1} represented as bag-of-words token
-    frequency vectors.
-  unknown: The optimal token sequence for each sentence in the story, selected to maximize narrative quality
-    while minimizing inter-sentence lexical redundancy.
-  constraints: Each sentence must be grounded in its corresponding image's visual features; the model
-    cannot retrain weights — only the decoding-time scoring function is modified; the diversity penalty
-    must balance novelty against fluency via a single hyperparameter lambda.
-  objective: Maximize METEOR score against reference stories while reducing token-level repetition across
-    sentences in the generated narrative.
-  regime: Multi-image sequential generation (2–5 images per story) with a fixed vocabulary and moderate
-    sentence length, evaluated on the VIST dataset of ~50,000 sequences.
-  invariants: The encoder-decoder model weights remain frozen; the first sentence is always generated
-    without penalty; the penalty is computed solely from the bag-of-words of previously generated sentences,
-    making it order-independent within the prior context.
+  objects: A sequence of N images (each represented as a 2048-d feature vector from
+    ResNet-152), a vocabulary V, and a set of previously generated sentences Y^1 through
+    Y^{i-1} represented as bag-of-words token frequency vectors.
+  unknown: The optimal token sequence for each sentence in the story, selected to
+    maximize narrative quality while minimizing inter-sentence lexical redundancy.
+  constraints: Each sentence must be grounded in its corresponding image's visual
+    features; the model cannot retrain weights — only the decoding-time scoring function
+    is modified; the diversity penalty must balance novelty against fluency via a
+    single hyperparameter lambda.
+  objective: Maximize METEOR score against reference stories while reducing token-level
+    repetition across sentences in the generated narrative.
+  regime: Multi-image sequential generation (2–5 images per story) with a fixed vocabulary
+    and moderate sentence length, evaluated on the VIST dataset of ~50,000 sequences.
+  invariants: The encoder-decoder model weights remain frozen; the first sentence
+    is always generated without penalty; the penalty is computed solely from the bag-of-words
+    of previously generated sentences, making it order-independent within the prior
+    context.
 failed_attempts:
 - approach: Retrieval-based methods modeling discourse entities for coherence
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Retrieval-based methods could only produce sentences seen during training and could not
-    generalize to novel outputs, limiting their ability to generate diverse, contextually appropriate
-    narratives for unseen image sequences.
+  why_it_failed: Retrieval-based methods could only produce sentences seen during
+    training and could not generalize to novel outputs, limiting their ability to
+    generate diverse, contextually appropriate narratives for unseen image sequences.
   span: s:003
-- approach: Purely generative seq2seq (encode all images, decode story) without inter-sentence conditioning
+- approach: Purely generative seq2seq (encode all images, decode story) without inter-sentence
+    conditioning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The baseline encoder-decoder produced fluent individual sentences but had no mechanism
-    to condition sentence generation on previously produced text, so similar visual inputs yielded nearly
-    identical decoder hidden states and degenerate repetition.
+  why_it_failed: The baseline encoder-decoder produced fluent individual sentences
+    but had no mechanism to condition sentence generation on previously produced text,
+    so similar visual inputs yielded nearly identical decoder hidden states and degenerate
+    repetition.
   span: s:009
 - approach: Existing diverse beam search (intra-sentence diversity only)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The existing diverse beam search addressed diversity within a single sentence by making
-    different beams diverge, but did not penalize repetition across separate sentences in a multi-image
-    story, leaving inter-sentence redundancy unaddressed.
+  why_it_failed: The existing diverse beam search addressed diversity within a single
+    sentence by making different beams diverge, but did not penalize repetition across
+    separate sentences in a multi-image story, leaving inter-sentence redundancy unaddressed.
   span: s:010
 operator_interface:
   requires:
-  - A sequential generation pipeline where multiple outputs are produced from similar inputs using a shared
-    autoregressive decoder
-  - A previously generated output history (bag-of-words or token-frequency profile) available at each
-    decoding step
-  - A scoring function (e.g., log-probability) that admits additive penalty terms without retraining
+  - A sequential generation pipeline where multiple outputs are produced from similar
+    inputs using a shared autoregressive decoder
+  - A previously generated output history (bag-of-words or token-frequency profile)
+    available at each decoding step
+  - A scoring function (e.g., log-probability) that admits additive penalty terms
+    without retraining
   produces:
-  - A set of sequentially generated outputs with reduced lexical overlap across outputs, while each output
-    remains grounded in its own input
+  - A set of sequentially generated outputs with reduced lexical overlap across outputs,
+    while each output remains grounded in its own input
   conflicts_with:
-  - Tasks where high lexical repetition across outputs is semantically required (e.g., boilerplate, formulaic
-    text)
-  - Cases where the diversity penalty strength is too large, causing selection of low-relevance tokens
-    that sacrifice output quality for novelty
+  - Tasks where high lexical repetition across outputs is semantically required (e.g.,
+    boilerplate, formulaic text)
+  - Cases where the diversity penalty strength is too large, causing selection of
+    low-relevance tokens that sacrifice output quality for novelty
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: history_aware_diversity_penalty_decoding
-  abstract_form: 'At each step of a greedy or beam-search decoding process, add a penalty to the candidate
-    score proportional to the frequency of that candidate in the accumulated output history of all previously
-    generated outputs, thereby steering selection away from overused elements without modifying model
-    weights.
+  abstract_form: 'At each step of a greedy or beam-search decoding process, add a
+    penalty to the candidate score proportional to the frequency of that candidate
+    in the accumulated output history of all previously generated outputs, thereby
+    steering selection away from overused elements without modifying model weights.
 
     '
-  before_state: 'A sequential decoder generates multiple outputs from similar inputs using a shared scoring
-    function, with no mechanism to track or penalize reuse of elements across outputs, resulting in degenerate
-    repetition.
+  before_state: 'A sequential decoder generates multiple outputs from similar inputs
+    using a shared scoring function, with no mechanism to track or penalize reuse
+    of elements across outputs, resulting in degenerate repetition.
 
     '
-  obstacle: 'Similar inputs produce nearly identical decoder hidden states, causing the decoder to select
-    the same high-probability tokens for every output; the scoring function is stateless with respect
-    to previously generated outputs, so there is no backward-looking signal to discourage redundancy.
+  obstacle: 'Similar inputs produce nearly identical decoder hidden states, causing
+    the decoder to select the same high-probability tokens for every output; the scoring
+    function is stateless with respect to previously generated outputs, so there is
+    no backward-looking signal to discourage redundancy.
 
     '
-  transformation: 'Augment the per-step log-probability score by subtracting λ × (count of candidate token
-    in the bag-of-words of all previously generated outputs), where λ is a manually tuned diversity strength
-    hyperparameter; this is applied purely at decoding time without retraining the model.
+  transformation: 'Augment the per-step log-probability score by subtracting λ × (count
+    of candidate token in the bag-of-words of all previously generated outputs), where
+    λ is a manually tuned diversity strength hyperparameter; this is applied purely
+    at decoding time without retraining the model.
 
     '
-  invariant_exploited: 'The additive separability of the scoring function: a per-token penalty computed
-    from a global frequency histogram can be composed with any per-token likelihood score without requiring
-    joint re-optimization, exploiting the linearity of the log-probability scoring surface.
+  invariant_exploited: 'The additive separability of the scoring function: a per-token
+    penalty computed from a global frequency histogram can be composed with any per-token
+    likelihood score without requiring joint re-optimization, exploiting the linearity
+    of the log-probability scoring surface.
 
     '
-  cost_paid: 'A manually tuned hyperparameter λ that trades off diversity against output quality; the
-    penalty is lexical (bag-of-words) and does not capture semantic redundancy, so semantically equivalent
-    but lexically distinct outputs are not penalized.
+  cost_paid: 'A manually tuned hyperparameter λ that trades off diversity against
+    output quality; the penalty is lexical (bag-of-words) and does not capture semantic
+    redundancy, so semantically equivalent but lexically distinct outputs are not
+    penalized.
 
     '
   preconditions:
-  - Multiple outputs are generated sequentially from a shared decoder with similar inputs
-  - A token-level vocabulary and frequency histogram of previously generated outputs is available at each
-    decoding step
-  - The scoring function supports additive modification (e.g., log-probability scores in beam search)
+  - Multiple outputs are generated sequentially from a shared decoder with similar
+    inputs
+  - A token-level vocabulary and frequency histogram of previously generated outputs
+    is available at each decoding step
+  - The scoring function supports additive modification (e.g., log-probability scores
+    in beam search)
   failure_modes:
-  - If λ is too large, the penalty overwhelms the likelihood signal and selects irrelevant or incoherent
-    tokens purely for novelty
-  - If λ is too small, redundancy persists because the penalty is insufficient to overcome strong likelihood
-    peaks
-  - Lexical-level diversity does not prevent semantic redundancy (different words, same meaning)
-  - The method assumes a flat vocabulary; it does not generalize to structured or hierarchical output
-    spaces without redefining the diversity function
+  - If λ is too large, the penalty overwhelms the likelihood signal and selects irrelevant
+    or incoherent tokens purely for novelty
+  - If λ is too small, redundancy persists because the penalty is insufficient to
+    overcome strong likelihood peaks
+  - Lexical-level diversity does not prevent semantic redundancy (different words,
+    same meaning)
+  - The method assumes a flat vocabulary; it does not generalize to structured or
+    hierarchical output spaces without redefining the diversity function
 sources:
 - id: ARXIV-1805.11867
   title: Using Inter-Sentence Diverse Beam Search to Reduce Redundancy in Visual Storytelling
@@ -173,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

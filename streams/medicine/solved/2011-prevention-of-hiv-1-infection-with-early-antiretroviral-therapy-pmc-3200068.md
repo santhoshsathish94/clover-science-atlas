@@ -12,160 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d6400dc8cf7e6caec7bc8f97602aafe643c32249e3b01b268b621623b41a94f4
-one_sentence_insight: Starting antiretroviral therapy early in HIV-1–positive people reduced linked sexual
-  transmission to uninfected partners by 96% and serious clinical events by 41%.
-the_trick: Randomize HIV-1–positive partners in serodiscordant couples to immediate versus deferred antiretroviral
-  therapy, then use viral phylogenetic linkage analysis to determine whether each partner's seroconversion
-  was genuinely transmitted from the infected partner rather than acquired externally. This combination
-  of randomization and genetic fingerprinting eliminates confounding and rules out background transmission
+one_sentence_insight: Starting antiretroviral therapy early in HIV-1–positive people
+  reduced linked sexual transmission to uninfected partners by 96% and serious clinical
+  events by 41%.
+the_trick: Randomize HIV-1–positive partners in serodiscordant couples to immediate
+  versus deferred antiretroviral therapy, then use viral phylogenetic linkage analysis
+  to determine whether each partner's seroconversion was genuinely transmitted from
+  the infected partner rather than acquired externally. This combination of randomization
+  and genetic fingerprinting eliminates confounding and rules out background transmission
   as a false signal.
-counterfactual: Without randomization, confounders like condom use and behavioral changes could inflate
-  or mask the apparent treatment effect. Without phylogenetic linkage, seroconversions acquired outside
-  the relationship would be misattributed, making it impossible to isolate the true transmission-blocking
-  effect of therapy.
+counterfactual: Without randomization, confounders like condom use and behavioral
+  changes could inflate or mask the apparent treatment effect. Without phylogenetic
+  linkage, seroconversions acquired outside the relationship would be misattributed,
+  making it impossible to isolate the true transmission-blocking effect of therapy.
 enabling_conditions:
-- Randomized 1:1 assignment of infected partners to immediate versus deferred therapy with permuted-block
-  stratification by site
-- Phylogenetic linkage analysis of HIV-1 pol gene sequences using Bayes' theorem to distinguish linked
-  from unlinked seroconversions
-- Sustained viral suppression in genital secretions as the operative biological mechanism blocking transmission
-- Independent data and safety monitoring board with prespecified Lan–DeMets O'Brien–Fleming stopping boundary
-- Stable serodiscordant couples enrolled with ongoing counseling and condom provision reducing background
-  transmission noise
+- Randomized 1:1 assignment of infected partners to immediate versus deferred therapy
+  with permuted-block stratification by site
+- Phylogenetic linkage analysis of HIV-1 pol gene sequences using Bayes' theorem to
+  distinguish linked from unlinked seroconversions
+- Sustained viral suppression in genital secretions as the operative biological mechanism
+  blocking transmission
+- Independent data and safety monitoring board with prespecified Lan–DeMets O'Brien–Fleming
+  stopping boundary
+- Stable serodiscordant couples enrolled with ongoing counseling and condom provision
+  reducing background transmission noise
 problem_structure:
-  objects: Serodiscordant couples (one HIV-1–positive, one HIV-1–negative), antiretroviral therapy regimens,
-    CD4 cell counts, plasma and genital-tract viral loads, HIV-1 pol gene sequences, and phylogenetic
-    trees linking viral genomes between partners.
-  unknown: The causal hazard ratio for linked HIV-1 transmission and serious clinical events comparing
-    immediate versus deferred antiretroviral therapy initiation, and whether each observed seroconversion
-    in the uninfected partner was phylogenetically linked to the infected partner.
-  constraints: Infected partner must have CD4 count between 350 and 550 cells/mm³ at enrollment; couples
-    must be stable and serodiscordant; therapy initiation in the deferred arm is gated by CD4 falling
-    to 250 or below or AIDS-related illness onset; phylogenetic linkage requires sufficient viral sequence
-    divergence to distinguish transmission from external acquisition.
-  objective: Determine whether early antiretroviral therapy significantly reduces the hazard of linked
-    HIV-1 transmission and serious clinical events compared to deferred therapy, as measured by a prespecified
-    composite endpoint with a formal stopping boundary.
-  regime: Moderate CD4 count range (350–550 cells/mm³) in a multi-country cohort of 1763 couples with
-    median follow-up of 1.7 years; event rates are low enough that phylogenetic linkage is essential to
-    avoid noise from unlinked seroconversions.
-  invariants: Randomization balances baseline covariates (CD4 count, viral load, sexual behavior, condom
-    use) across arms; viral suppression in genital secretions is the conserved mechanistic pathway through
-    which therapy blocks transmission regardless of arm assignment.
+  objects: Serodiscordant couples (one HIV-1–positive, one HIV-1–negative), antiretroviral
+    therapy regimens, CD4 cell counts, plasma and genital-tract viral loads, HIV-1
+    pol gene sequences, and phylogenetic trees linking viral genomes between partners.
+  unknown: The causal hazard ratio for linked HIV-1 transmission and serious clinical
+    events comparing immediate versus deferred antiretroviral therapy initiation,
+    and whether each observed seroconversion in the uninfected partner was phylogenetically
+    linked to the infected partner.
+  constraints: Infected partner must have CD4 count between 350 and 550 cells/mm³
+    at enrollment; couples must be stable and serodiscordant; therapy initiation in
+    the deferred arm is gated by CD4 falling to 250 or below or AIDS-related illness
+    onset; phylogenetic linkage requires sufficient viral sequence divergence to distinguish
+    transmission from external acquisition.
+  objective: Determine whether early antiretroviral therapy significantly reduces
+    the hazard of linked HIV-1 transmission and serious clinical events compared to
+    deferred therapy, as measured by a prespecified composite endpoint with a formal
+    stopping boundary.
+  regime: Moderate CD4 count range (350–550 cells/mm³) in a multi-country cohort of
+    1763 couples with median follow-up of 1.7 years; event rates are low enough that
+    phylogenetic linkage is essential to avoid noise from unlinked seroconversions.
+  invariants: Randomization balances baseline covariates (CD4 count, viral load, sexual
+    behavior, condom use) across arms; viral suppression in genital secretions is
+    the conserved mechanistic pathway through which therapy blocks transmission regardless
+    of arm assignment.
 failed_attempts:
-- approach: Observational studies comparing transmission rates in treated versus untreated partners
+- approach: Observational studies comparing transmission rates in treated versus untreated
+    partners
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Observational studies could not control for confounders such as condom use, changes in
-    sexual behavior, and differences in baseline viral load between treated and untreated patients, making
-    it impossible to isolate the causal effect of therapy on transmission.
+  why_it_failed: Observational studies could not control for confounders such as condom
+    use, changes in sexual behavior, and differences in baseline viral load between
+    treated and untreated patients, making it impossible to isolate the causal effect
+    of therapy on transmission.
   span: s:004
-- approach: Ecologic studies showing population-level declines in HIV-1 incidence after expanded therapy
-    access
+- approach: Ecologic studies showing population-level declines in HIV-1 incidence
+    after expanded therapy access
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Ecologic studies could not isolate the effect of individual-level treatment from other
-    concurrent interventions occurring at the population level, so they could not establish causation
-    for the observed incidence declines.
+  why_it_failed: Ecologic studies could not isolate the effect of individual-level
+    treatment from other concurrent interventions occurring at the population level,
+    so they could not establish causation for the observed incidence declines.
   span: s:004
-- approach: Retrospective analyses in developed countries suggesting clinical benefit of earlier therapy
-    initiation
+- approach: Retrospective analyses in developed countries suggesting clinical benefit
+    of earlier therapy initiation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Retrospective analyses had limited ability to control for bias in determining the effect
-    of therapy timing on clinical outcomes, leaving the question of whether early initiation reduced both
-    transmission and clinical events unresolved.
+  why_it_failed: Retrospective analyses had limited ability to control for bias in
+    determining the effect of therapy timing on clinical outcomes, leaving the question
+    of whether early initiation reduced both transmission and clinical events unresolved.
   span: s:005
-- approach: Any prior study attempting to determine transmission without viral genetic linkage analysis
+- approach: Any prior study attempting to determine transmission without viral genetic
+    linkage analysis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without phylogenetic linkage analysis, background transmission from outside the relationship
-    could have inflated or obscured the apparent treatment effect, making it impossible to determine whether
-    seroconversions in uninfected partners were truly transmitted from the infected partner.
+  why_it_failed: Without phylogenetic linkage analysis, background transmission from
+    outside the relationship could have inflated or obscured the apparent treatment
+    effect, making it impossible to determine whether seroconversions in uninfected
+    partners were truly transmitted from the infected partner.
   span: s:016
 operator_interface:
   requires:
-  - A binary-outcome event stream where each event may originate from an internal or external source and
-    source labels are unobservable at the time of observation
-  - A randomized two-arm assignment mechanism over a population with a measurable biomarker threshold
-    for treatment initiation
-  - A molecular or sequence-level fingerprinting assay capable of distinguishing endogenous from exogenous
-    event sources post hoc
-  - A prespecified sequential testing boundary with a composite endpoint combining the primary outcome
-    and a secondary clinical endpoint
+  - A binary-outcome event stream where each event may originate from an internal
+    or external source and source labels are unobservable at the time of observation
+  - A randomized two-arm assignment mechanism over a population with a measurable
+    biomarker threshold for treatment initiation
+  - A molecular or sequence-level fingerprinting assay capable of distinguishing endogenous
+    from exogenous event sources post hoc
+  - A prespecified sequential testing boundary with a composite endpoint combining
+    the primary outcome and a secondary clinical endpoint
   produces:
-  - A causal estimate of treatment effect on transmission (or propagation) of the outcome, purged of confounding
-    and external-source contamination
-  - A phylogenetically verified subset of outcome events attributable to the treated population, enabling
-    a clean numerator for the treatment arm
-  - A stopping decision governed by a prespecified statistical boundary, eliminating adaptive-peeking
-    bias
+  - A causal estimate of treatment effect on transmission (or propagation) of the
+    outcome, purged of confounding and external-source contamination
+  - A phylogenetically verified subset of outcome events attributable to the treated
+    population, enabling a clean numerator for the treatment arm
+  - A stopping decision governed by a prespecified statistical boundary, eliminating
+    adaptive-peeking bias
   conflicts_with:
-  - When the molecular fingerprinting assay lacks sufficient resolution to distinguish endogenous from
-    exogenous sources, the linkage-attribution step collapses and the causal estimate reverts to an unlinked
-    intention-to-treat analysis
-  - When the treatment mechanism requires a latency period before achieving full efficacy, early events
-    in the treated arm may be misattributed to treatment failure rather than pharmacodynamic lag
+  - When the molecular fingerprinting assay lacks sufficient resolution to distinguish
+    endogenous from exogenous sources, the linkage-attribution step collapses and
+    the causal estimate reverts to an unlinked intention-to-treat analysis
+  - When the treatment mechanism requires a latency period before achieving full efficacy,
+    early events in the treated arm may be misattributed to treatment failure rather
+    than pharmacodynamic lag
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Randomize a binary treatment assignment in a serodiscordant (or discordant-source) population,
-    then apply post-hoc genetic fingerprinting to partition observed outcome events into endogenous (from
-    the treated unit) versus exogenous (from outside the system) categories, yielding a confounding-free
-    and source-purified causal estimate of treatment effect on propagation.
+  abstract_form: 'Randomize a binary treatment assignment in a serodiscordant (or
+    discordant-source) population, then apply post-hoc genetic fingerprinting to partition
+    observed outcome events into endogenous (from the treated unit) versus exogenous
+    (from outside the system) categories, yielding a confounding-free and source-purified
+    causal estimate of treatment effect on propagation.
 
     '
-  before_state: 'A population of discordant pairs where the treated unit carries a transmissible agent,
-    outcome events (partner seroconversions) are observed but their causal origin (treated unit vs. external
-    source) is unobservable, and prior observational evidence is confounded by behavioral and ecological
-    variables.
+  before_state: 'A population of discordant pairs where the treated unit carries a
+    transmissible agent, outcome events (partner seroconversions) are observed but
+    their causal origin (treated unit vs. external source) is unobservable, and prior
+    observational evidence is confounded by behavioral and ecological variables.
 
     '
-  obstacle: 'Outcome events cannot be attributed to the treated unit versus external sources without a
-    genetic or molecular linkage assay, and observational comparisons cannot control for confounders (behavioral
-    changes, baseline differences), making causal identification of the treatment effect on propagation
-    impossible.
+  obstacle: 'Outcome events cannot be attributed to the treated unit versus external
+    sources without a genetic or molecular linkage assay, and observational comparisons
+    cannot control for confounders (behavioral changes, baseline differences), making
+    causal identification of the treatment effect on propagation impossible.
 
     '
-  transformation: '(1) Randomize treated units to immediate vs. deferred intervention via permuted-block
-    stratified assignment, eliminating confounding by design. (2) Apply a molecular phylogenetic linkage
-    analysis to each observed outcome event, using population sequencing and Bayesian inference to classify
-    it as genetically linked (endogenous) or unlinked (exogenous). (3) Compute the treatment effect on
-    the linkage-filtered outcome subset, yielding a source-purified causal hazard ratio. (4) Monitor a
-    composite endpoint (transmission + clinical deterioration) against a prespecified sequential boundary
-    to enable early stopping without alpha inflation.
+  transformation: '(1) Randomize treated units to immediate vs. deferred intervention
+    via permuted-block stratified assignment, eliminating confounding by design. (2)
+    Apply a molecular phylogenetic linkage analysis to each observed outcome event,
+    using population sequencing and Bayesian inference to classify it as genetically
+    linked (endogenous) or unlinked (exogenous). (3) Compute the treatment effect
+    on the linkage-filtered outcome subset, yielding a source-purified causal hazard
+    ratio. (4) Monitor a composite endpoint (transmission + clinical deterioration)
+    against a prespecified sequential boundary to enable early stopping without alpha
+    inflation.
 
     '
-  invariant_exploited: 'The genetic sequence of a transmitted agent is a near-unique molecular fingerprint
-    inherited from the source; under randomization, the distribution of exogenous-source events is balanced
-    across arms, so the difference in linked-event rates isolates the causal treatment effect on endogenous
-    propagation.
+  invariant_exploited: 'The genetic sequence of a transmitted agent is a near-unique
+    molecular fingerprint inherited from the source; under randomization, the distribution
+    of exogenous-source events is balanced across arms, so the difference in linked-event
+    rates isolates the causal treatment effect on endogenous propagation.
 
     '
-  cost_paid: 'Requires enrollment of a large cohort (1763 participants) to achieve sufficient statistical
-    power on a low-incidence endpoint; requires a specialized molecular sequencing and phylogenetic analysis
-    pipeline; requires prespecified sequential monitoring infrastructure; the single transmission event
-    in the treated arm occurred during a pharmacodynamic lag (~3 months), meaning the operator cannot
+  cost_paid: 'Requires enrollment of a large cohort (1763 participants) to achieve
+    sufficient statistical power on a low-incidence endpoint; requires a specialized
+    molecular sequencing and phylogenetic analysis pipeline; requires prespecified
+    sequential monitoring infrastructure; the single transmission event in the treated
+    arm occurred during a pharmacodynamic lag (~3 months), meaning the operator cannot
     guarantee zero early failures.
 
     '
   preconditions:
-  - The outcome event must carry a molecular or sequence-level signature that permits post-hoc source
-    attribution with high specificity
-  - Randomization must be feasible and must balance baseline covariates including the key prognostic biomarker
-  - The treatment mechanism must act by suppressing the transmissible agent (not by altering the detection
-    or reporting of events)
-  - A composite endpoint and prespecified stopping boundary must be defined before unblinding to prevent
-    adaptive-peeking bias
+  - The outcome event must carry a molecular or sequence-level signature that permits
+    post-hoc source attribution with high specificity
+  - Randomization must be feasible and must balance baseline covariates including
+    the key prognostic biomarker
+  - The treatment mechanism must act by suppressing the transmissible agent (not by
+    altering the detection or reporting of events)
+  - A composite endpoint and prespecified stopping boundary must be defined before
+    unblinding to prevent adaptive-peeking bias
   failure_modes:
-  - If the molecular fingerprinting assay lacks resolution (e.g., high diversity or recombination in the
-    source population), linkage classification becomes noisy and the source-purified causal estimate degrades
-    toward the unlinked intention-to-treat estimate
-  - If the treatment has a long pharmacodynamic lag, early events in the treated arm inflate the apparent
-    failure rate and the operator underestimates the steady-state treatment effect
-  - If the study population is not representative (e.g., stable couples with counseling), the absolute
-    effect size may not generalize to higher-incidence or less-monitored populations
-  - If the sequential monitoring boundary is not prespecified or is violated by unplanned interim looks,
-    the stopping decision introduces alpha inflation and the causal estimate loses its type-I error guarantee
+  - If the molecular fingerprinting assay lacks resolution (e.g., high diversity or
+    recombination in the source population), linkage classification becomes noisy
+    and the source-purified causal estimate degrades toward the unlinked intention-to-treat
+    estimate
+  - If the treatment has a long pharmacodynamic lag, early events in the treated arm
+    inflate the apparent failure rate and the operator underestimates the steady-state
+    treatment effect
+  - If the study population is not representative (e.g., stable couples with counseling),
+    the absolute effect size may not generalize to higher-incidence or less-monitored
+    populations
+  - If the sequential monitoring boundary is not prespecified or is violated by unplanned
+    interim looks, the stopping decision introduces alpha inflation and the causal
+    estimate loses its type-I error guarantee
 sources:
 - id: PMC-3200068
   title: Prevention of HIV-1 Infection with Early Antiretroviral Therapy
@@ -210,6 +232,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

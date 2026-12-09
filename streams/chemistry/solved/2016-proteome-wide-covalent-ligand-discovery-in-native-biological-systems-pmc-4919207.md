@@ -12,136 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3bb3ad5b89767a0ec1dbb9201beca8d9682f5dcbd0aafd14785ce01dd9d7c5e7
-one_sentence_insight: Covalent fragment electrophiles can discover ligands for over 700 cysteines across
-  thousands of native human proteins, including transcription factors and uncharacterized proteins that
-  lack small-molecule probes.
-the_trick: Competitive isoTOP-ABPP measures cysteine reactivity blockade in native proteomes by comparing
-  heavy/light isotope ratios of IA-alkyne labeling with and without fragment electrophile pre-treatment.
-  A fragment-competed cysteine showing an R value ≥ 4 (≥75% reduction in probe labeling) across multiple
-  datasets is called liganded, enabling proteome-wide covalent fragment-based ligand discovery without
+one_sentence_insight: Covalent fragment electrophiles can discover ligands for over
+  700 cysteines across thousands of native human proteins, including transcription
+  factors and uncharacterized proteins that lack small-molecule probes.
+the_trick: Competitive isoTOP-ABPP measures cysteine reactivity blockade in native
+  proteomes by comparing heavy/light isotope ratios of IA-alkyne labeling with and
+  without fragment electrophile pre-treatment. A fragment-competed cysteine showing
+  an R value ≥ 4 (≥75% reduction in probe labeling) across multiple datasets is called
+  liganded, enabling proteome-wide covalent fragment-based ligand discovery without
   purified protein.
-counterfactual: Without native-system screening, fragment-based ligand discovery would remain restricted
-  to proteins producible in large quantities ex vivo, leaving entire protein classes such as transcription
-  factors and scaffolding proteins "undruggable" and unexplored. The quantitative competition readout
-  in native lysates is the sole enabler of proteome-scale covalent FBLD.
+counterfactual: Without native-system screening, fragment-based ligand discovery would
+  remain restricted to proteins producible in large quantities ex vivo, leaving entire
+  protein classes such as transcription factors and scaffolding proteins "undruggable"
+  and unexplored. The quantitative competition readout in native lysates is the sole
+  enabler of proteome-scale covalent FBLD.
 enabling_conditions:
-- Cysteine residues serve as accessible nucleophilic handles on a large fraction of human proteins, present
-  at shallow surface pockets reachable by small electrophiles.
-- IsoTOP-ABPP provides a quantitative heavy/light isotope ratio readout that distinguishes fragment-competed
-  cysteines from background reactivity in complex native proteomes.
-- A fragment library of chloroacetamide and acrylamide electrophiles appended to diverse recognition elements
-  (average MW 284 Da) provides sufficient chemical diversity for broad proteome coverage.
-- LC-MS/MS sensitivity and streptavidin enrichment allow detection of biotinylated cysteine peptides from
-  complex tryptic digests of whole-cell lysates.
+- Cysteine residues serve as accessible nucleophilic handles on a large fraction of
+  human proteins, present at shallow surface pockets reachable by small electrophiles.
+- IsoTOP-ABPP provides a quantitative heavy/light isotope ratio readout that distinguishes
+  fragment-competed cysteines from background reactivity in complex native proteomes.
+- A fragment library of chloroacetamide and acrylamide electrophiles appended to diverse
+  recognition elements (average MW 284 Da) provides sufficient chemical diversity
+  for broad proteome coverage.
+- LC-MS/MS sensitivity and streptavidin enrichment allow detection of biotinylated
+  cysteine peptides from complex tryptic digests of whole-cell lysates.
 problem_structure:
-  objects: Cysteine residues on native human proteins within whole-cell lysates, small-molecule covalent
-    fragment electrophiles (chloroacetamide/acrylamide warheads), and a broad-spectrum cysteine-reactive
-    probe (IA-alkyne) used as a competitive labeling reagent.
-  unknown: The map from fragment electrophiles to liganded cysteines across the proteome — i.e., which
-    of ~6,150 quantified cysteines on ~2,900 proteins are selectively competed by each fragment, and whether
-    those interactions correspond to functional sites.
-  constraints: Screening is restricted to cysteine nucleophiles; fragment library is limited to sub-300
-    Da electrophiles at 500 µM; competition must be detected in native proteomes without protein purification;
-    false-positive rate must be controlled via reproducibility across ≥2 datasets and ≥3 total quantifications.
-  objective: Maximize the number of native human proteins accessible to small-molecule covalent probes
-    while maintaining selectivity (R ≥ 4 threshold) and functional relevance (confirmed enzymatic or cellular
-    inhibition).
-  regime: 'Proteome-scale screening regime: thousands of cysteines across thousands of proteins assayed
-    simultaneously in native lysate, with fragment concentrations at 500 µM (weak affinity regime where
-    covalent bond formation, not reversible binding, drives detection).'
-  invariants: The R-value competition ratio is invariant to labeling efficiency and enrichment yield because
-    heavy and light isotopes are combined before enrichment and digestion; covalent bond formation (not
-    reversible affinity) is the dominant interaction mode, confirmed by non-electrophilic acetamide controls
-    showing negligible activity.
+  objects: Cysteine residues on native human proteins within whole-cell lysates, small-molecule
+    covalent fragment electrophiles (chloroacetamide/acrylamide warheads), and a broad-spectrum
+    cysteine-reactive probe (IA-alkyne) used as a competitive labeling reagent.
+  unknown: The map from fragment electrophiles to liganded cysteines across the proteome
+    — i.e., which of ~6,150 quantified cysteines on ~2,900 proteins are selectively
+    competed by each fragment, and whether those interactions correspond to functional
+    sites.
+  constraints: Screening is restricted to cysteine nucleophiles; fragment library
+    is limited to sub-300 Da electrophiles at 500 µM; competition must be detected
+    in native proteomes without protein purification; false-positive rate must be
+    controlled via reproducibility across ≥2 datasets and ≥3 total quantifications.
+  objective: Maximize the number of native human proteins accessible to small-molecule
+    covalent probes while maintaining selectivity (R ≥ 4 threshold) and functional
+    relevance (confirmed enzymatic or cellular inhibition).
+  regime: 'Proteome-scale screening regime: thousands of cysteines across thousands
+    of proteins assayed simultaneously in native lysate, with fragment concentrations
+    at 500 µM (weak affinity regime where covalent bond formation, not reversible
+    binding, drives detection).'
+  invariants: The R-value competition ratio is invariant to labeling efficiency and
+    enrichment yield because heavy and light isotopes are combined before enrichment
+    and digestion; covalent bond formation (not reversible affinity) is the dominant
+    interaction mode, confirmed by non-electrophilic acetamide controls showing negligible
+    activity.
 failed_attempts:
-- approach: Traditional fragment-based ligand discovery (FBLD) requiring purified protein assays ex vivo
+- approach: Traditional fragment-based ligand discovery (FBLD) requiring purified
+    protein assays ex vivo
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: FBLD methods required purified proteins assayed outside their native context, restricting
-    the scope to abundant, readily expressible proteins and leaving entire classes of difficult targets
-    — transcription factors, adaptor proteins, scaffolding proteins — unobservable and undruggable.
+  why_it_failed: FBLD methods required purified proteins assayed outside their native
+    context, restricting the scope to abundant, readily expressible proteins and leaving
+    entire classes of difficult targets — transcription factors, adaptor proteins,
+    scaffolding proteins — unobservable and undruggable.
   span: s:003
-- approach: Reversible small-molecule binding strategies targeting deep hydrophobic pockets
+- approach: Reversible small-molecule binding strategies targeting deep hydrophobic
+    pockets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Many protein surfaces lack the deep hydrophobic pockets needed for high-affinity reversible
-    binding, making them inaccessible to conventional ligand discovery approaches that depend on binding
-    affinity alone rather than covalent bond formation.
+  why_it_failed: Many protein surfaces lack the deep hydrophobic pockets needed for
+    high-affinity reversible binding, making them inaccessible to conventional ligand
+    discovery approaches that depend on binding affinity alone rather than covalent
+    bond formation.
   span: s:002
 - approach: Glutathione adduction potential as a surrogate assay for cysteine ligandability
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fragment proteomic reactivity was only marginally correlated with glutathione adduction
-    potential, a commonly used surrogate assay, indicating that glutathione reactivity is a poor predictor
-    of actual protein cysteine ligandability and cannot serve as a reliable proxy.
+  why_it_failed: Fragment proteomic reactivity was only marginally correlated with
+    glutathione adduction potential, a commonly used surrogate assay, indicating that
+    glutathione reactivity is a poor predictor of actual protein cysteine ligandability
+    and cannot serve as a reliable proxy.
   span: s:007
 operator_interface:
   requires:
-  - A target system containing a reactive nucleophilic site accessible in native (unpurified) state
-  - A competitive displacement assay design with isotopically distinguishable heavy/light reporter arms
+  - A target system containing a reactive nucleophilic site accessible in native (unpurified)
+    state
+  - A competitive displacement assay design with isotopically distinguishable heavy/light
+    reporter arms
   - A library of electrophilic probes with tunable reactivity and structural diversity
-  - Quantitative readout platform capable of resolving site-level occupancy ratios (e.g., mass spectrometry)
+  - Quantitative readout platform capable of resolving site-level occupancy ratios
+    (e.g., mass spectrometry)
   produces:
-  - Site-resolved ligandability map (which reactive sites are targetable by which probes) across the full
-    native system without purification
-  - Binary competition ratio per site enabling threshold-based classification of liganded vs. unliganded
-    sites
+  - Site-resolved ligandability map (which reactive sites are targetable by which
+    probes) across the full native system without purification
+  - Binary competition ratio per site enabling threshold-based classification of liganded
+    vs. unliganded sites
   - Functional validation pathway from site occupancy to phenotypic effect
   conflicts_with:
   - Systems lacking accessible reactive nucleophilic sites (no capture handle)
   - Conditions where non-specific background reactivity dominates signal (low signal-to-noise)
-  - Targets requiring reversible (non-covalent) binding selectivity for downstream optimization
+  - Targets requiring reversible (non-covalent) binding selectivity for downstream
+    optimization
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A competitive displacement assay using isotopically labeled reporter pairs measures
-    site-specific reactivity blockade in a complex native mixture, converting an intractable whole-system
-    screening problem into a quantitative per-site competition ratio against a broad-spectrum probe.
+  abstract_form: 'A competitive displacement assay using isotopically labeled reporter
+    pairs measures site-specific reactivity blockade in a complex native mixture,
+    converting an intractable whole-system screening problem into a quantitative per-site
+    competition ratio against a broad-spectrum probe.
 
     '
-  before_state: 'A complex heterogeneous mixture containing many reactive sites of unknown ligandability,
-    with no prior knowledge of which sites can be selectively targeted by small-molecule probes.
+  before_state: 'A complex heterogeneous mixture containing many reactive sites of
+    unknown ligandability, with no prior knowledge of which sites can be selectively
+    targeted by small-molecule probes.
 
     '
-  obstacle: 'Direct screening of each site individually requires isolation/purification of each component,
-    which is infeasible at scale when the number of components is large and many resist purification or
-    lack known binding pockets for reversible ligands.
+  obstacle: 'Direct screening of each site individually requires isolation/purification
+    of each component, which is infeasible at scale when the number of components
+    is large and many resist purification or lack known binding pockets for reversible
+    ligands.
 
     '
-  transformation: 'Pre-treat the native mixture with a candidate electrophilic probe, then apply a broad-spectrum
-    isotopically labeled reporter. Sites blocked by the candidate show reduced reporter labeling in the
-    light channel relative to the heavy (control) channel. The ratio of heavy-to-light reporter abundance
-    per site yields a competition metric that identifies which sites are selectively targetable, all without
-    isolating any individual component.
+  transformation: 'Pre-treat the native mixture with a candidate electrophilic probe,
+    then apply a broad-spectrum isotopically labeled reporter. Sites blocked by the
+    candidate show reduced reporter labeling in the light channel relative to the
+    heavy (control) channel. The ratio of heavy-to-light reporter abundance per site
+    yields a competition metric that identifies which sites are selectively targetable,
+    all without isolating any individual component.
 
     '
-  invariant_exploited: 'Isotopic mass difference is chemically invariant — heavy and light reporter tags
-    are chemically identical and co-elute, co-enrich, and co-fragment, so their abundance ratio at each
-    site purely reflects differential reactivity blockade, canceling all systematic losses in enrichment,
-    digestion, and ionization.
+  invariant_exploited: 'Isotopic mass difference is chemically invariant — heavy and
+    light reporter tags are chemically identical and co-elute, co-enrich, and co-fragment,
+    so their abundance ratio at each site purely reflects differential reactivity
+    blockade, canceling all systematic losses in enrichment, digestion, and ionization.
 
     '
-  cost_paid: 'Requires mass-spectrometric quantification at peptide/site resolution (high instrument time);
-    restricted to systems with a single dominant reactive nucleophile type; competition ratio threshold
-    (R ≥ 4) sacrifices sensitivity for specificity, potentially missing weakly liganded sites; aggregate
-    screening at fixed concentration may miss kinetically slow reactants.
+  cost_paid: 'Requires mass-spectrometric quantification at peptide/site resolution
+    (high instrument time); restricted to systems with a single dominant reactive
+    nucleophile type; competition ratio threshold (R ≥ 4) sacrifices sensitivity for
+    specificity, potentially missing weakly liganded sites; aggregate screening at
+    fixed concentration may miss kinetically slow reactants.
 
     '
   preconditions:
-  - The target system must contain a class of reactive nucleophilic sites accessible in native (folded
-    or lysed) state
-  - A broad-spectrum reporter probe must exist that labels all accessible sites under identical conditions
-  - Isotopically distinguishable reporter variants must be chemically identical in all respects except
-    mass
-  - A quantitative site-resolved readout (e.g., tandem mass spectrometry) must be available
+  - The target system must contain a class of reactive nucleophilic sites accessible
+    in native (folded or lysed) state
+  - A broad-spectrum reporter probe must exist that labels all accessible sites under
+    identical conditions
+  - Isotopically distinguishable reporter variants must be chemically identical in
+    all respects except mass
+  - A quantitative site-resolved readout (e.g., tandem mass spectrometry) must be
+    available
   failure_modes:
-  - If the candidate probe is non-selective and labels many sites promiscuously, the competition ratio
-    cannot distinguish specific from non-specific reactivity
-  - If a site is buried or kinetically inaccessible in the native conformation, it will appear unliganded
-    even if thermodynamically targetable
-  - Sites whose reactivity is dominated by non-covalent proximity effects rather than covalent capture
-    will produce misleading competition ratios
-  - Extension beyond the single dominant nucleophile class (e.g., to other amino acid side chains) requires
-    a new reporter probe and is not covered by the same operator
+  - If the candidate probe is non-selective and labels many sites promiscuously, the
+    competition ratio cannot distinguish specific from non-specific reactivity
+  - If a site is buried or kinetically inaccessible in the native conformation, it
+    will appear unliganded even if thermodynamically targetable
+  - Sites whose reactivity is dominated by non-covalent proximity effects rather than
+    covalent capture will produce misleading competition ratios
+  - Extension beyond the single dominant nucleophile class (e.g., to other amino acid
+    side chains) requires a new reporter probe and is not covered by the same operator
 sources:
 - id: PMC-4919207
   title: Proteome-wide covalent ligand discovery in native biological systems
@@ -186,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

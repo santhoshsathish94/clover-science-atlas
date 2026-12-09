@@ -12,129 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7b73b12023c49741140d24e99b1e0873f863240809264ff46ff31a1f4e94b4f4
-one_sentence_insight: A clathrate-structured lanthanum decahydride (LaH₁₀) synthesized under ~170 GPa
-  in a diamond anvil cell exhibits superconductivity at a record 250 K.
-the_trick: The team targeted a specific predicted clathrate structure—LaH₁₀ with a face-centered cubic
-  Fm-3m lattice where lanthanum atoms sit at the center of hydrogen cages—rather than searching blindly
-  among hydrides. By synthesizing LaH₁₀ from a La + H₂ mixture inside a diamond anvil cell and compressing
-  to ~170 GPa, they stabilized the predicted phase and observed a sharp superconducting transition at
-  250 K, confirming first-principles predictions.
-counterfactual: Without the DFT-predicted clathrate structure for LaH₁₀, experimentalists would have lacked
-  a concrete high-symmetry target, making the search space of possible hydride stoichiometries and pressures
-  effectively unbounded. The specific Fm-3m phase prediction was the necessary guide that turned a theoretical
-  possibility into a targeted synthesis.
+one_sentence_insight: A clathrate-structured lanthanum decahydride (LaH₁₀) synthesized
+  under ~170 GPa in a diamond anvil cell exhibits superconductivity at a record 250
+  K.
+the_trick: The team targeted a specific predicted clathrate structure—LaH₁₀ with a
+  face-centered cubic Fm-3m lattice where lanthanum atoms sit at the center of hydrogen
+  cages—rather than searching blindly among hydrides. By synthesizing LaH₁₀ from a
+  La + H₂ mixture inside a diamond anvil cell and compressing to ~170 GPa, they stabilized
+  the predicted phase and observed a sharp superconducting transition at 250 K, confirming
+  first-principles predictions.
+counterfactual: Without the DFT-predicted clathrate structure for LaH₁₀, experimentalists
+  would have lacked a concrete high-symmetry target, making the search space of possible
+  hydride stoichiometries and pressures effectively unbounded. The specific Fm-3m
+  phase prediction was the necessary guide that turned a theoretical possibility into
+  a targeted synthesis.
 enabling_conditions:
 - Diamond anvil cell capable of generating and sustaining pressures up to ~170 GPa
-- Prior DFT prediction identifying LaH₁₀ clathrate structure with expected Tc of 240–320 K
-- Availability of high-frequency hydrogen lattice vibrations enabling high phonon-mediated pairing (BCS/Migdal-Eliashberg
-  regime)
-- X-ray diffraction verification confirming the dominant Fm-3m phase with lattice constant a = 5.1019(5)
-  Å
+- Prior DFT prediction identifying LaH₁₀ clathrate structure with expected Tc of 240–320
+  K
+- Availability of high-frequency hydrogen lattice vibrations enabling high phonon-mediated
+  pairing (BCS/Migdal-Eliashberg regime)
+- X-ray diffraction verification confirming the dominant Fm-3m phase with lattice
+  constant a = 5.1019(5) Å
 problem_structure:
-  objects: Crystal structures of lanthanum hydride (LaH₁₀) in a face-centered cubic Fm-3m lattice, hydrogen
-    cage geometry (H₃₂ cages around La), and pressure-temperature phase space accessed via diamond anvil
-    cells.
-  unknown: The critical temperature Tc as a function of pressure P, and confirmation that a specific clathrate
-    phase of LaH₁₀ sustains superconductivity near room temperature.
-  constraints: Extreme pressures (~145–170 GPa) required to stabilize the phase; sample inhomogeneity
-    and impurity phases (e.g., P4/nmm symmetry) inevitably present; Tc exhibits a dome-shaped pressure
-    dependence with abrupt decrease above 170 GPa.
-  objective: Experimentally realize and verify a superconducting transition at the highest possible Tc,
-    confirming theoretical predictions for clathrate superhydrides.
-  regime: High-pressure condensed-matter regime (~170 GPa), phonon-mediated superconductivity at temperatures
-    approaching room temperature (250 K), within the Migdal-Eliashberg framework for hydrogen-rich metals.
-  invariants: The Fm-3m crystal symmetry of the dominant LaH₁₀ phase; the sodalite-like clathrate topology
-    with La at cage centers; the dome-shaped Tc(P) relationship with a maximum near 170 GPa.
+  objects: Crystal structures of lanthanum hydride (LaH₁₀) in a face-centered cubic
+    Fm-3m lattice, hydrogen cage geometry (H₃₂ cages around La), and pressure-temperature
+    phase space accessed via diamond anvil cells.
+  unknown: The critical temperature Tc as a function of pressure P, and confirmation
+    that a specific clathrate phase of LaH₁₀ sustains superconductivity near room
+    temperature.
+  constraints: Extreme pressures (~145–170 GPa) required to stabilize the phase; sample
+    inhomogeneity and impurity phases (e.g., P4/nmm symmetry) inevitably present;
+    Tc exhibits a dome-shaped pressure dependence with abrupt decrease above 170 GPa.
+  objective: Experimentally realize and verify a superconducting transition at the
+    highest possible Tc, confirming theoretical predictions for clathrate superhydrides.
+  regime: High-pressure condensed-matter regime (~170 GPa), phonon-mediated superconductivity
+    at temperatures approaching room temperature (250 K), within the Migdal-Eliashberg
+    framework for hydrogen-rich metals.
+  invariants: The Fm-3m crystal symmetry of the dominant LaH₁₀ phase; the sodalite-like
+    clathrate topology with La at cage centers; the dome-shaped Tc(P) relationship
+    with a maximum near 170 GPa.
 failed_attempts:
-- approach: General theoretical searches for high-Tc superconductors using BCS and Migdal-Eliashberg frameworks
-    without targeting specific crystal structures
+- approach: General theoretical searches for high-Tc superconductors using BCS and
+    Migdal-Eliashberg frameworks without targeting specific crystal structures
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: General BCS and Migdal-Eliashberg theories predict that high Tc is possible in metals
-    with high-frequency lattice vibrations, but these broad theoretical frameworks do not suffice to identify
-    which real materials will actually superconduct at high temperatures, leaving experimentalists without
-    concrete targets.
+  why_it_failed: General BCS and Migdal-Eliashberg theories predict that high Tc is
+    possible in metals with high-frequency lattice vibrations, but these broad theoretical
+    frameworks do not suffice to identify which real materials will actually superconduct
+    at high temperatures, leaving experimentalists without concrete targets.
   span: s:003
-- approach: Reliance on cuprate superconductors as the pathway to room-temperature superconductivity
+- approach: Reliance on cuprate superconductors as the pathway to room-temperature
+    superconductivity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The maximum Tc for cuprates remained at 164 K for 25 years despite tremendous effort,
-    indicating that the cuprate family had reached a natural ceiling and could not be pushed further toward
-    room temperature within that material class.
+  why_it_failed: The maximum Tc for cuprates remained at 164 K for 25 years despite
+    tremendous effort, indicating that the cuprate family had reached a natural ceiling
+    and could not be pushed further toward room temperature within that material class.
   span: s:004
-- approach: DFT-predicted clathrate hydrides (CaH₆, YH₆) that remained purely theoretical without experimental
-    synthesis
+- approach: DFT-predicted clathrate hydrides (CaH₆, YH₆) that remained purely theoretical
+    without experimental synthesis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Theoretical searches using DFT had identified a family of hydrides with clathrate structures
-    like CaH₆ and YH₆, but these remained predictions without experimental synthesis and verification,
-    so the critical observable—actual superconducting transition—had never been measured for these specific
-    structures.
+  why_it_failed: Theoretical searches using DFT had identified a family of hydrides
+    with clathrate structures like CaH₆ and YH₆, but these remained predictions without
+    experimental synthesis and verification, so the critical observable—actual superconducting
+    transition—had never been measured for these specific structures.
   span: s:005
 operator_interface:
   requires:
-  - A theoretical prediction identifying a specific high-symmetry crystal structure with a predicted property
-    maximum
-  - Ability to apply extreme external control parameter (pressure) to stabilize a metastable phase
+  - A theoretical prediction identifying a specific high-symmetry crystal structure
+    with a predicted property maximum
+  - Ability to apply extreme external control parameter (pressure) to stabilize a
+    metastable phase
   - A synthesis pathway combining constituent elements into the predicted stoichiometry
-  - Characterization probes (diffraction, transport) capable of resolving the target phase against impurities
+  - Characterization probes (diffraction, transport) capable of resolving the target
+    phase against impurities
   produces:
-  - Experimental confirmation of a predicted property maximum at a specific control-parameter value
-  - A dome-shaped dependence of the target property on the control parameter, with a well-defined peak
+  - Experimental confirmation of a predicted property maximum at a specific control-parameter
+    value
+  - A dome-shaped dependence of the target property on the control parameter, with
+    a well-defined peak
   - Structural identification of the dominant phase with refined lattice parameters
   conflicts_with:
-  - When sample inhomogeneity or impurity phases dominate, the transition is distorted and the true peak
-    value cannot be reliably extracted
-  - When the control parameter exceeds the stability boundary of the target phase, the property drops
-    abruptly and the dome model breaks down
+  - When sample inhomogeneity or impurity phases dominate, the transition is distorted
+    and the true peak value cannot be reliably extracted
+  - When the control parameter exceeds the stability boundary of the target phase,
+    the property drops abruptly and the dome model breaks down
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A theoretically predicted high-symmetry structure is experimentally synthesized under
-    extreme external conditions that stabilize the metastable phase, reducing an open-ended search problem
-    to a targeted verification of a specific predicted configuration.
+  abstract_form: 'A theoretically predicted high-symmetry structure is experimentally
+    synthesized under extreme external conditions that stabilize the metastable phase,
+    reducing an open-ended search problem to a targeted verification of a specific
+    predicted configuration.
 
     '
-  before_state: 'A theoretical model predicts a specific high-symmetry structure with a property maximum
-    in a range of an external control parameter, but no experimental realization exists; the search space
-    of candidate materials is vast and unconstrained.
+  before_state: 'A theoretical model predicts a specific high-symmetry structure with
+    a property maximum in a range of an external control parameter, but no experimental
+    realization exists; the search space of candidate materials is vast and unconstrained.
 
     '
-  obstacle: 'The gap between theoretical prediction and experimental realization: the predicted structure
-    is thermodynamically metastable under ambient conditions and requires simultaneous control of composition,
-    pressure, and temperature to nucleate and verify, while impurity phases and inhomogeneity can obscure
-    or distort the target signal.
+  obstacle: 'The gap between theoretical prediction and experimental realization:
+    the predicted structure is thermodynamically metastable under ambient conditions
+    and requires simultaneous control of composition, pressure, and temperature to
+    nucleate and verify, while impurity phases and inhomogeneity can obscure or distort
+    the target signal.
 
     '
-  transformation: 'Map the predicted structural configuration into physical reality by (1) selecting the
-    stoichiometry from theory, (2) applying extreme external control parameter to stabilize the target
-    phase, (3) verifying structure via diffraction, and (4) measuring the target property to confirm the
-    predicted maximum.
+  transformation: 'Map the predicted structural configuration into physical reality
+    by (1) selecting the stoichiometry from theory, (2) applying extreme external
+    control parameter to stabilize the target phase, (3) verifying structure via diffraction,
+    and (4) measuring the target property to confirm the predicted maximum.
 
     '
-  invariant_exploited: 'The high-symmetry crystal structure (specific space group and lattice constant)
-    is invariant under the synthesis conditions and serves as a fingerprint that uniquely identifies the
-    target phase against competing impurity phases.
+  invariant_exploited: 'The high-symmetry crystal structure (specific space group
+    and lattice constant) is invariant under the synthesis conditions and serves as
+    a fingerprint that uniquely identifies the target phase against competing impurity
+    phases.
 
     '
-  cost_paid: 'Extreme external control parameter (up to ~170 GPa) is required; sample inhomogeneity is
-    inevitable; secondary phases with different stoichiometries coexist; the property drops abruptly beyond
-    the optimal control-parameter value, limiting the operational window.
+  cost_paid: 'Extreme external control parameter (up to ~170 GPa) is required; sample
+    inhomogeneity is inevitable; secondary phases with different stoichiometries coexist;
+    the property drops abruptly beyond the optimal control-parameter value, limiting
+    the operational window.
 
     '
   preconditions:
-  - A first-principles prediction must identify a specific structure and predict a property maximum within
-    an accessible range of the control parameter
-  - The constituent elements must be combinable into the predicted stoichiometry under the applied control
-    parameter
-  - Characterization probes must be capable of distinguishing the target phase from competing phases at
-    the relevant length and energy scales
+  - A first-principles prediction must identify a specific structure and predict a
+    property maximum within an accessible range of the control parameter
+  - The constituent elements must be combinable into the predicted stoichiometry under
+    the applied control parameter
+  - Characterization probes must be capable of distinguishing the target phase from
+    competing phases at the relevant length and energy scales
   failure_modes:
-  - If the external control parameter is insufficient to stabilize the target phase, only impurity or
-    competing phases form and the predicted property is never observed
-  - If sample inhomogeneity is severe, the transition is broadened or multi-stepped, making the true property
-    maximum ambiguous
-  - If the control parameter exceeds the thermodynamic stability boundary of the target phase, the property
-    drops abruptly and disagrees with extrapolated predictions
+  - If the external control parameter is insufficient to stabilize the target phase,
+    only impurity or competing phases form and the predicted property is never observed
+  - If sample inhomogeneity is severe, the transition is broadened or multi-stepped,
+    making the true property maximum ambiguous
+  - If the control parameter exceeds the thermodynamic stability boundary of the target
+    phase, the property drops abruptly and disagrees with extrapolated predictions
 sources:
 - id: ARXIV-1812.01561
   title: Superconductivity at 250 K in lanthanum hydride under high pressures
@@ -181,6 +197,7 @@ provenance:
     exec_on: eng-10
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

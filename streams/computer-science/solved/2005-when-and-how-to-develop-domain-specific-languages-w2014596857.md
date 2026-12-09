@@ -12,128 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: dd4b8d6abc99be715387c478669aecbe05a23042ca8694d6cf891eec78a72379
-one_sentence_insight: DSL development stalls because it demands domain expertise and language-design expertise
-  simultaneously, yet few people possess both, so teams postpone or abandon at the library stage.
-the_trick: Decompose DSL development into four distinct phases—decision, analysis, design, and implementation—and
-  supply a catalog of reusable patterns for each phase, thereby lowering the combined expertise barrier.
-  Teams that individually lack either domain or language expertise can now follow structured guidance
-  through each phase instead of facing the full problem at once.
-counterfactual: Without the four-phase pattern framework, developers continue to postpone DSL decisions
-  indefinitely or abandon them at the application-library stage, leaving substantial expressiveness and
-  usability gains unrealized within the target domain.
+one_sentence_insight: DSL development stalls because it demands domain expertise and
+  language-design expertise simultaneously, yet few people possess both, so teams
+  postpone or abandon at the library stage.
+the_trick: Decompose DSL development into four distinct phases—decision, analysis,
+  design, and implementation—and supply a catalog of reusable patterns for each phase,
+  thereby lowering the combined expertise barrier. Teams that individually lack either
+  domain or language expertise can now follow structured guidance through each phase
+  instead of facing the full problem at once.
+counterfactual: Without the four-phase pattern framework, developers continue to postpone
+  DSL decisions indefinitely or abandon them at the application-library stage, leaving
+  substantial expressiveness and usability gains unrealized within the target domain.
 enabling_conditions:
 - A sufficiently well-understood target domain to perform domain analysis
 - Domain stability so that the DSL's abstractions remain valid over its lifetime
-- Expected volume of programs large enough that cumulative expressiveness gain exceeds development cost
-- Availability of language development systems and tools (compiler-compilers, interpretation frameworks)
-  to reduce implementation effort
-- Existence of a catalog of reusable patterns spanning decision, analysis, design, and implementation
-  phases
+- Expected volume of programs large enough that cumulative expressiveness gain exceeds
+  development cost
+- Availability of language development systems and tools (compiler-compilers, interpretation
+  frameworks) to reduce implementation effort
+- Existence of a catalog of reusable patterns spanning decision, analysis, design,
+  and implementation phases
 problem_structure:
-  objects: Domain-specific languages, general-purpose languages, application libraries, domain concepts
-    and abstractions, language development systems, and design patterns across four development phases.
-  unknown: Whether to build a DSL (decision), what core concepts to capture (analysis), how to structure
-    syntax and semantics (design), and which tools to use (implementation).
-  constraints: Few practitioners possess both domain knowledge and language-development expertise; domain
-    must be sufficiently characterized for analysis; implementation tools evolve rapidly and may become
-    outdated; patterns are descriptive rather than prescriptive.
-  objective: Maximize net benefit B = N × (E_dsl − E_gpl) − C, where N is expected program count, E_dsl
-    and E_gpl are per-program expressiveness of DSL and GPL, and C is development cost, subject to feasibility
-    given available expertise.
-  regime: Regime where domain complexity is moderate-to-high and expected program volume is large enough
-    that cumulative expressiveness gain can amortize fixed development cost.
-  invariants: The fundamental requirement for both domain knowledge and language expertise persists regardless
-    of pattern support; the four-phase decomposition (decision, analysis, design, implementation) remains
-    the structural backbone of the methodology.
+  objects: Domain-specific languages, general-purpose languages, application libraries,
+    domain concepts and abstractions, language development systems, and design patterns
+    across four development phases.
+  unknown: Whether to build a DSL (decision), what core concepts to capture (analysis),
+    how to structure syntax and semantics (design), and which tools to use (implementation).
+  constraints: Few practitioners possess both domain knowledge and language-development
+    expertise; domain must be sufficiently characterized for analysis; implementation
+    tools evolve rapidly and may become outdated; patterns are descriptive rather
+    than prescriptive.
+  objective: Maximize net benefit B = N × (E_dsl − E_gpl) − C, where N is expected
+    program count, E_dsl and E_gpl are per-program expressiveness of DSL and GPL,
+    and C is development cost, subject to feasibility given available expertise.
+  regime: Regime where domain complexity is moderate-to-high and expected program
+    volume is large enough that cumulative expressiveness gain can amortize fixed
+    development cost.
+  invariants: The fundamental requirement for both domain knowledge and language expertise
+    persists regardless of pattern support; the four-phase decomposition (decision,
+    analysis, design, implementation) remains the structural backbone of the methodology.
 failed_attempts:
 - approach: Ad-hoc DSL development without structured methodology
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Teams recognized the need for a DSL but lacked the combined domain and language-development
-    expertise to begin, creating a chicken-and-egg dilemma that led to indefinite postponement of the
-    decision.
+  why_it_failed: Teams recognized the need for a DSL but lacked the combined domain
+    and language-development expertise to begin, creating a chicken-and-egg dilemma
+    that led to indefinite postponement of the decision.
   span: s:003
-- approach: Building DSLs as application libraries without progressing to full language design
+- approach: Building DSLs as application libraries without progressing to full language
+    design
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most DSL attempts never progressed beyond the application-library stage, meaning the
-    investment in domain modeling and language design never paid off and the full expressiveness gains
-    of a true DSL were never realized.
+  why_it_failed: Most DSL attempts never progressed beyond the application-library
+    stage, meaning the investment in domain modeling and language design never paid
+    off and the full expressiveness gains of a true DSL were never realized.
   span: s:003
 - approach: Relying on scattered individual case studies as development guidance
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The literature consisted of many articles describing particular DSL implementations but
-    very limited generalizable methodology, leaving practitioners without reusable guidance for any of
-    the four development phases.
+  why_it_failed: The literature consisted of many articles describing particular DSL
+    implementations but very limited generalizable methodology, leaving practitioners
+    without reusable guidance for any of the four development phases.
   span: s:003
 operator_interface:
   requires:
-  - A monolithic problem requiring simultaneous mastery of two or more disjoint expertise domains
-  - A decomposable problem structure admitting at least four sequential or parallel sub-phases
+  - A monolithic problem requiring simultaneous mastery of two or more disjoint expertise
+    domains
+  - A decomposable problem structure admitting at least four sequential or parallel
+    sub-phases
   - A reusable pattern catalog (or the ability to construct one) for each sub-phase
   produces:
-  - A phased decomposition where each phase demands only one expertise domain, lowering the combined-skill
-    barrier
-  - A decision criterion (cost-benefit threshold) for whether to commit to the specialized approach at
-    all
-  - A structured pattern library that converts ad-hoc case-study knowledge into reusable cross-project
-    guidance
+  - A phased decomposition where each phase demands only one expertise domain, lowering
+    the combined-skill barrier
+  - A decision criterion (cost-benefit threshold) for whether to commit to the specialized
+    approach at all
+  - A structured pattern library that converts ad-hoc case-study knowledge into reusable
+    cross-project guidance
   conflicts_with:
-  - Domains too immature or poorly characterized for any phase to be analyzed (analysis-phase precondition
-    fails)
-  - Problems where the sub-phases are tightly coupled and cannot be decomposed without loss of global
-    optimality
+  - Domains too immature or poorly characterized for any phase to be analyzed (analysis-phase
+    precondition fails)
+  - Problems where the sub-phases are tightly coupled and cannot be decomposed without
+    loss of global optimality
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a monolithic development problem requiring multiple disjoint expertise domains
-    into a sequence of phases, each isolating one expertise domain, and supply a reusable pattern catalog
-    per phase to lower the combined-skill barrier.
+  abstract_form: 'Decompose a monolithic development problem requiring multiple disjoint
+    expertise domains into a sequence of phases, each isolating one expertise domain,
+    and supply a reusable pattern catalog per phase to lower the combined-skill barrier.
 
     '
-  before_state: 'A single indivisible problem demanding simultaneous mastery of two or more orthogonal
-    expertise domains; no structured methodology exists; the problem is recognized as valuable but development
-    is postponed indefinitely or stalls at a shallow intermediate stage.
+  before_state: 'A single indivisible problem demanding simultaneous mastery of two
+    or more orthogonal expertise domains; no structured methodology exists; the problem
+    is recognized as valuable but development is postponed indefinitely or stalls
+    at a shallow intermediate stage.
 
     '
-  obstacle: 'The combined expertise required exceeds what any single agent or team possesses, creating
-    a chicken-and-egg deadlock: the problem is acknowledged but cannot be initiated because no decomposition
-    or reusable guidance exists to bridge the expertise gap.
+  obstacle: 'The combined expertise required exceeds what any single agent or team
+    possesses, creating a chicken-and-egg deadlock: the problem is acknowledged but
+    cannot be initiated because no decomposition or reusable guidance exists to bridge
+    the expertise gap.
 
     '
-  transformation: 'Partition the problem into K sequential phases (decision, analysis, design, implementation),
-    each requiring only one expertise domain; populate each phase with a catalog of reusable patterns
-    distilled from prior case studies; apply a cost-benefit threshold criterion at the decision phase
-    to gate commitment.
+  transformation: 'Partition the problem into K sequential phases (decision, analysis,
+    design, implementation), each requiring only one expertise domain; populate each
+    phase with a catalog of reusable patterns distilled from prior case studies; apply
+    a cost-benefit threshold criterion at the decision phase to gate commitment.
 
     '
-  invariant_exploited: 'The expertise domains required by the problem are approximately orthogonal (low
-    cross-correlation), so that decomposing along the domain boundary does not destroy the information
-    needed to solve each sub-problem; the cost-benefit threshold B = N × ΔE − C provides a scalar decision
-    boundary separating viable from non-viable commitments.
+  invariant_exploited: 'The expertise domains required by the problem are approximately
+    orthogonal (low cross-correlation), so that decomposing along the domain boundary
+    does not destroy the information needed to solve each sub-problem; the cost-benefit
+    threshold B = N × ΔE − C provides a scalar decision boundary separating viable
+    from non-viable commitments.
 
     '
-  cost_paid: 'Overhead of maintaining and updating the pattern catalog across phases; risk that the decomposition
-    boundary is imperfect and cross-phase feedback is lost; pattern catalogs may become stale as tools
-    and domains evolve.
+  cost_paid: 'Overhead of maintaining and updating the pattern catalog across phases;
+    risk that the decomposition boundary is imperfect and cross-phase feedback is
+    lost; pattern catalogs may become stale as tools and domains evolve.
 
     '
   preconditions:
-  - The problem admits a natural decomposition into at least two orthogonal expertise domains
-  - At least one phase (e.g., decision) can be evaluated with a scalar cost-benefit criterion
-  - Prior case studies exist from which reusable patterns can be extracted (or enough data to synthesize
-    them)
-  - The target domain is sufficiently well-characterized to permit analysis-phase decomposition
+  - The problem admits a natural decomposition into at least two orthogonal expertise
+    domains
+  - At least one phase (e.g., decision) can be evaluated with a scalar cost-benefit
+    criterion
+  - Prior case studies exist from which reusable patterns can be extracted (or enough
+    data to synthesize them)
+  - The target domain is sufficiently well-characterized to permit analysis-phase
+    decomposition
   failure_modes:
-  - The domain is too immature or poorly characterized, causing the analysis phase to fail (no stable
-    concepts to extract)
-  - The sub-phases are tightly coupled such that sequential decomposition loses global optimality or introduces
-    unresolvable integration errors
-  - The pattern catalog becomes outdated relative to rapidly evolving tooling, reducing its reusability
-  - The cost-benefit threshold is mis-estimated (e.g., N or ΔE poorly calibrated), leading to premature
-    or indefinitely postponed commitment
-  - The expertise domains are not truly orthogonal, so phase decomposition still requires cross-domain
-    expertise at every boundary
+  - The domain is too immature or poorly characterized, causing the analysis phase
+    to fail (no stable concepts to extract)
+  - The sub-phases are tightly coupled such that sequential decomposition loses global
+    optimality or introduces unresolvable integration errors
+  - The pattern catalog becomes outdated relative to rapidly evolving tooling, reducing
+    its reusability
+  - The cost-benefit threshold is mis-estimated (e.g., N or ΔE poorly calibrated),
+    leading to premature or indefinitely postponed commitment
+  - The expertise domains are not truly orthogonal, so phase decomposition still requires
+    cross-domain expertise at every boundary
 sources:
 - id: W2014596857
   title: When and how to develop domain-specific languages
@@ -176,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

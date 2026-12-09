@@ -12,141 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: d01aaeac5a03ce1c978942a85a63b5dfe2fbf026eb0b310818f17ecde453e9e3
-one_sentence_insight: Tobin's q explains physical and intangible investment roughly equally well at the
-  firm level, and explains total investment even better, once intangible capital is included in the denominator
-  of q.
-the_trick: Construct "total q" by scaling firm value by the sum of physical and intangible capital stocks
-  (knowledge capital from accumulated R&D and organization capital from accumulated SG&A), rather than
-  by physical capital alone. This yields a theoretically grounded proxy for marginal q under constant
-  returns to scale, where marginal q equals average q for both capital types, so a single OLS regression
-  on total q identifies adjustment-cost parameters for each capital type simultaneously.
-counterfactual: Without intangibles in the denominator, standard q is a mismeasured proxy whose errors
-  correlate with errors in the standard investment proxy, violating the cumulant estimator's independence
-  assumption and producing lower R² values. The q-slope for physical investment is roughly halved, implying
-  spuriously high convex adjustment costs.
+one_sentence_insight: Tobin's q explains physical and intangible investment roughly
+  equally well at the firm level, and explains total investment even better, once
+  intangible capital is included in the denominator of q.
+the_trick: Construct "total q" by scaling firm value by the sum of physical and intangible
+  capital stocks (knowledge capital from accumulated R&D and organization capital
+  from accumulated SG&A), rather than by physical capital alone. This yields a theoretically
+  grounded proxy for marginal q under constant returns to scale, where marginal q
+  equals average q for both capital types, so a single OLS regression on total q identifies
+  adjustment-cost parameters for each capital type simultaneously.
+counterfactual: Without intangibles in the denominator, standard q is a mismeasured
+  proxy whose errors correlate with errors in the standard investment proxy, violating
+  the cumulant estimator's independence assumption and producing lower R² values.
+  The q-slope for physical investment is roughly halved, implying spuriously high
+  convex adjustment costs.
 enabling_conditions:
-- Constant returns to scale in production so that marginal q equals average q (total q)
-- Perfect competition and perfect substitutability between physical and intangible capital in production
-  and depreciation
-- Ability to construct intangible capital stocks via perpetual inventory method on R&D and SG&A spending
+- Constant returns to scale in production so that marginal q equals average q (total
+  q)
+- Perfect competition and perfect substitutability between physical and intangible
+  capital in production and depreciation
+- Ability to construct intangible capital stocks via perpetual inventory method on
+  R&D and SG&A spending
 - Panel data with firm and time fixed effects to absorb unobserved heterogeneity
 problem_structure:
-  objects: Firm-level capital stocks (physical K_phy and intangible K_int), firm value V, investment flows
-    (physical, intangible, total), convex adjustment-cost parameters (γ_phy, γ_int), and the q ratio (firm
-    value divided by capital stock).
-  unknown: The correct q proxy that identifies adjustment-cost parameters for both physical and intangible
-    investment, and the relative magnitudes of those parameters.
-  constraints: Internally created intangibles are expensed and absent from balance sheets (mean firm purchases
-    only 19% of intangible capital externally). Constant returns to scale, perfect competition, and perfect
-    substitutability in production and depreciation are assumed. Measurement errors in standard q and
-    standard investment proxies are correlated, violating cumulant estimator independence.
-  objective: Identify convex adjustment-cost parameters γ_phy and γ_int from OLS slopes of investment
-    rates on total q, and verify internal consistency via the steady-state capital-intensity ratio identity.
-  regime: Large panel of U.S. firms over recent decades, a period when intangible capital has grown to
-    roughly 34% of total capital, making omission increasingly costly.
-  invariants: Under constant returns to scale, marginal q equals average q for both capital types. The
-    steady-state ratio of intangible to physical capital equals γ_phy/(γ_phy + γ_int), which must equal
-    β_int/(β_int + β_phy) from regression slopes. The sum of individual OLS slopes equals the slope from
-    the total-investment regression.
+  objects: Firm-level capital stocks (physical K_phy and intangible K_int), firm value
+    V, investment flows (physical, intangible, total), convex adjustment-cost parameters
+    (γ_phy, γ_int), and the q ratio (firm value divided by capital stock).
+  unknown: The correct q proxy that identifies adjustment-cost parameters for both
+    physical and intangible investment, and the relative magnitudes of those parameters.
+  constraints: Internally created intangibles are expensed and absent from balance
+    sheets (mean firm purchases only 19% of intangible capital externally). Constant
+    returns to scale, perfect competition, and perfect substitutability in production
+    and depreciation are assumed. Measurement errors in standard q and standard investment
+    proxies are correlated, violating cumulant estimator independence.
+  objective: Identify convex adjustment-cost parameters γ_phy and γ_int from OLS slopes
+    of investment rates on total q, and verify internal consistency via the steady-state
+    capital-intensity ratio identity.
+  regime: Large panel of U.S. firms over recent decades, a period when intangible
+    capital has grown to roughly 34% of total capital, making omission increasingly
+    costly.
+  invariants: Under constant returns to scale, marginal q equals average q for both
+    capital types. The steady-state ratio of intangible to physical capital equals
+    γ_phy/(γ_phy + γ_int), which must equal β_int/(β_int + β_phy) from regression
+    slopes. The sum of individual OLS slopes equals the slope from the total-investment
+    regression.
 failed_attempts:
-- approach: Standard Tobin's q proxy scaling firm value by physical capital (PP&E) alone, excluding intangible
-    capital from the denominator
+- approach: Standard Tobin's q proxy scaling firm value by physical capital (PP&E)
+    alone, excluding intangible capital from the denominator
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard q proxy omits intangible capital from the denominator entirely, making it
-    a mismeasured proxy for investment opportunities whose measurement errors correlate with errors in
-    the standard investment proxy, violating the cumulant estimator's independence assumption and yielding
-    lower explanatory power.
+  why_it_failed: The standard q proxy omits intangible capital from the denominator
+    entirely, making it a mismeasured proxy for investment opportunities whose measurement
+    errors correlate with errors in the standard investment proxy, violating the cumulant
+    estimator's independence assumption and yielding lower explanatory power.
   span: s:007
-- approach: Relying on balance-sheet-reported intangible assets to capture firms' intangible capital
+- approach: Relying on balance-sheet-reported intangible assets to capture firms'
+    intangible capital
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Internally created intangible assets are expensed on the income statement and almost
-    never appear as assets on the balance sheet—R&D, advertising within SG&A, and employee training are
-    all expensed—so the vast majority of firms' intangible capital is simply unobservable from balance-sheet
-    data.
+  why_it_failed: Internally created intangible assets are expensed on the income statement
+    and almost never appear as assets on the balance sheet—R&D, advertising within
+    SG&A, and employee training are all expensed—so the vast majority of firms' intangible
+    capital is simply unobservable from balance-sheet data.
   span: s:014
-- approach: Setting intangible capital to zero and testing q theory on physical capital alone
+- approach: Setting intangible capital to zero and testing q theory on physical capital
+    alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Excluding intangible capital entirely from the q denominator conflates the adjustment-cost
-    structure of physical capital with the omitted intangible channel, producing a q-slope for physical
-    investment that is roughly double what it should be and implying spuriously high convex adjustment
-    costs for physical capital.
+  why_it_failed: Excluding intangible capital entirely from the q denominator conflates
+    the adjustment-cost structure of physical capital with the omitted intangible
+    channel, producing a q-slope for physical investment that is roughly double what
+    it should be and implying spuriously high convex adjustment costs for physical
+    capital.
   span: s:005
 operator_interface:
   requires:
-  - A composite denominator where one or more constituent components are unobserved or systematically
-    omitted
-  - A theoretical model guaranteeing that the marginal value of each component equals the average value
-    of the full composite (constant returns to scale, perfect competition)
-  - Measurable proxies for each omitted component (e.g., via perpetual inventory accumulation of historically
-    expensed flows)
+  - A composite denominator where one or more constituent components are unobserved
+    or systematically omitted
+  - A theoretical model guaranteeing that the marginal value of each component equals
+    the average value of the full composite (constant returns to scale, perfect competition)
+  - Measurable proxies for each omitted component (e.g., via perpetual inventory accumulation
+    of historically expensed flows)
   produces:
-  - A corrected ratio statistic whose denominator spans all productive components, reducing measurement-error
-    variance and improving explanatory power
-  - Identifiable structural parameters (e.g., adjustment-cost coefficients) from OLS slopes on the corrected
-    ratio, with cross-component consistency checks
+  - A corrected ratio statistic whose denominator spans all productive components,
+    reducing measurement-error variance and improving explanatory power
+  - Identifiable structural parameters (e.g., adjustment-cost coefficients) from OLS
+    slopes on the corrected ratio, with cross-component consistency checks
   conflicts_with:
-  - When omitted components cannot be proxied at all (no accumulation path from expensed flows)
-  - When the theoretical assumption of equal marginal-to-average value across components is violated (e.g.,
-    increasing returns, market power)
+  - When omitted components cannot be proxied at all (no accumulation path from expensed
+    flows)
+  - When the theoretical assumption of equal marginal-to-average value across components
+    is violated (e.g., increasing returns, market power)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Redefine a ratio statistic by expanding its denominator to include previously omitted
-    components, reducing two separate investment-ratio problems into a single unified regression on the
-    corrected ratio, with cross-component consistency checks that validate the expansion.
+  abstract_form: 'Redefine a ratio statistic by expanding its denominator to include
+    previously omitted components, reducing two separate investment-ratio problems
+    into a single unified regression on the corrected ratio, with cross-component
+    consistency checks that validate the expansion.
 
     '
-  before_state: 'A ratio statistic whose denominator covers only a subset of productive components; the
-    omitted components are systematically unobserved (expensed rather than capitalized), causing correlated
-    measurement errors in both numerator and denominator that degrade explanatory power and bias structural
-    parameter estimates.
+  before_state: 'A ratio statistic whose denominator covers only a subset of productive
+    components; the omitted components are systematically unobserved (expensed rather
+    than capitalized), causing correlated measurement errors in both numerator and
+    denominator that degrade explanatory power and bias structural parameter estimates.
 
     '
-  obstacle: 'The denominator is incomplete: a large and growing share of productive assets is absent from
-    the measurement base because they are expensed rather than capitalized, so the ratio is a mismeasured
-    proxy for the true opportunity-cost signal, and the measurement errors in the ratio and in the outcome
-    variable are correlated, violating standard estimation assumptions.
+  obstacle: 'The denominator is incomplete: a large and growing share of productive
+    assets is absent from the measurement base because they are expensed rather than
+    capitalized, so the ratio is a mismeasured proxy for the true opportunity-cost
+    signal, and the measurement errors in the ratio and in the outcome variable are
+    correlated, violating standard estimation assumptions.
 
     '
-  transformation: '(1) Construct proxies for each omitted component by accumulating historically expensed
-    flows via perpetual inventory. (2) Redefine the denominator as the sum of observed and proxied component
-    stocks. (3) Derive a unified theoretical model under constant returns to scale and perfect competition
-    in which marginal value equals average value for all components, yielding a single corrected ratio
-    that explains all component-level investment rates and their aggregate. (4) Identify structural parameters
-    from OLS slopes on the corrected ratio and verify cross-component consistency via a capital-intensity
-    identity.
+  transformation: '(1) Construct proxies for each omitted component by accumulating
+    historically expensed flows via perpetual inventory. (2) Redefine the denominator
+    as the sum of observed and proxied component stocks. (3) Derive a unified theoretical
+    model under constant returns to scale and perfect competition in which marginal
+    value equals average value for all components, yielding a single corrected ratio
+    that explains all component-level investment rates and their aggregate. (4) Identify
+    structural parameters from OLS slopes on the corrected ratio and verify cross-component
+    consistency via a capital-intensity identity.
 
     '
-  invariant_exploited: 'Under constant returns to scale and perfect competition, marginal value equals
-    average value for every component type, so a single corrected ratio simultaneously governs investment
-    in all components; additionally, the steady-state capital-intensity ratio equals the ratio of structural
-    parameters, providing an over-identifying restriction.
+  invariant_exploited: 'Under constant returns to scale and perfect competition, marginal
+    value equals average value for every component type, so a single corrected ratio
+    simultaneously governs investment in all components; additionally, the steady-state
+    capital-intensity ratio equals the ratio of structural parameters, providing an
+    over-identifying restriction.
 
     '
-  cost_paid: 'Proxies for omitted components are imperfect (internally generated components are never
-    directly observed on balance sheets), introducing residual measurement error; the perpetual inventory
-    method requires assumptions about depreciation rates and the fraction of expensed flows that constitute
-    investment; the theoretical simplification (perfect competition, perfect substitutability in production)
-    may not hold in all settings.
+  cost_paid: 'Proxies for omitted components are imperfect (internally generated components
+    are never directly observed on balance sheets), introducing residual measurement
+    error; the perpetual inventory method requires assumptions about depreciation
+    rates and the fraction of expensed flows that constitute investment; the theoretical
+    simplification (perfect competition, perfect substitutability in production) may
+    not hold in all settings.
 
     '
   preconditions:
-  - Omitted components must be proxied by accumulating historically expensed flows (a perpetual-inventory
-    path must exist)
-  - A theoretical framework must guarantee equal marginal-to-average value across all components (constant
-    returns to scale, perfect competition)
-  - Components must be perfect substitutes in production and depreciation for the unified ratio to apply
-    to each component individually
+  - Omitted components must be proxied by accumulating historically expensed flows
+    (a perpetual-inventory path must exist)
+  - A theoretical framework must guarantee equal marginal-to-average value across
+    all components (constant returns to scale, perfect competition)
+  - Components must be perfect substitutes in production and depreciation for the
+    unified ratio to apply to each component individually
   failure_modes:
-  - When omitted components cannot be proxied (no accumulation path from expensed flows), the denominator
-    remains incomplete and the correction fails
-  - When the equal-marginal-to-average-value assumption is violated (e.g., increasing returns, market
-    power, component-specific adjustment costs not captured by the model), the unified ratio does not
-    simultaneously explain all component investment rates
-  - When proxies for omitted components are so noisy that the corrected ratio's measurement error is not
-    strictly smaller than the original, the correction may worsen rather than improve estimation
+  - When omitted components cannot be proxied (no accumulation path from expensed
+    flows), the denominator remains incomplete and the correction fails
+  - When the equal-marginal-to-average-value assumption is violated (e.g., increasing
+    returns, market power, component-specific adjustment costs not captured by the
+    model), the unified ratio does not simultaneously explain all component investment
+    rates
+  - When proxies for omitted components are so noisy that the corrected ratio's measurement
+    error is not strictly smaller than the original, the correction may worsen rather
+    than improve estimation
 sources:
 - id: W3121847382
   title: Intangible capital and the investment-q relation
@@ -189,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

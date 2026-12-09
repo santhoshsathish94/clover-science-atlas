@@ -12,150 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c5235635f9fe1e0716008119b582e3a64475ca85bc0f0292092d69defdaff2c0
-one_sentence_insight: The gut bacterial pathway that strips the 7α-hydroxyl from primary bile acids splits
-  its reductive arm into two sequential two-electron reductions by distinct flavin/[4Fe-4S] enzymes, with
-  two enzymes each serving in both oxidative and.
-the_trick: Rather than a single enzyme removing the 7α-hydroxyl in one shot, the pathway distributes the
-  reductive work across two dedicated enzymes—BaiH and BaiCD—each performing a clean two-electron reduction
-  of one double bond in the steroid A-B ring system. BaiA2 and BaiCD each participate twice in the overall
-  pathway, catalyzing the first two oxidative steps and the last two reductive steps respectively, creating
-  an unusual redox economy where the same enzyme operates in both directions. This was unlocked by purifying
-  all eight enzymes anaerobically and reconstituting the full pathway in vitro, then confirming each step
-  by stepwise enzyme addition and LC-MS intermediate tracking.
-counterfactual: Without BaiH, the pathway stalls irreversibly at the highly oxidized intermediate 3-oxo-4,5–6,7-didehydro-DCA,
-  because no other enzyme in the mixture can substitute for its unexpected reductive role. The entire
-  dehydroxylation process halts, and no DCA or LCA is produced regardless of how much of the remaining
-  enzyme set is present.
+one_sentence_insight: The gut bacterial pathway that strips the 7α-hydroxyl from primary
+  bile acids splits its reductive arm into two sequential two-electron reductions
+  by distinct flavin/[4Fe-4S] enzymes, with two enzymes each serving in both oxidative
+  and.
+the_trick: Rather than a single enzyme removing the 7α-hydroxyl in one shot, the pathway
+  distributes the reductive work across two dedicated enzymes—BaiH and BaiCD—each
+  performing a clean two-electron reduction of one double bond in the steroid A-B
+  ring system. BaiA2 and BaiCD each participate twice in the overall pathway, catalyzing
+  the first two oxidative steps and the last two reductive steps respectively, creating
+  an unusual redox economy where the same enzyme operates in both directions. This
+  was unlocked by purifying all eight enzymes anaerobically and reconstituting the
+  full pathway in vitro, then confirming each step by stepwise enzyme addition and
+  LC-MS intermediate tracking.
+counterfactual: Without BaiH, the pathway stalls irreversibly at the highly oxidized
+  intermediate 3-oxo-4,5–6,7-didehydro-DCA, because no other enzyme in the mixture
+  can substitute for its unexpected reductive role. The entire dehydroxylation process
+  halts, and no DCA or LCA is produced regardless of how much of the remaining enzyme
+  set is present.
 enabling_conditions:
-- Anaerobic purification of all eight Bai enzymes as N-terminal His₆ fusions from E. coli, preserving
-  oxygen-sensitive flavin and [4Fe-4S] cofactors
-- Stepwise in vitro reconstitution with LC-MS monitoring, enabling direct observation of each intermediate
-  by selectively omitting downstream enzymes
-- Splitting the eight-gene bai operon into three shuttle vector fragments (pMF01, pMF02, pMF03) to achieve
-  heterologous expression in a tractable Clostridium host
+- Anaerobic purification of all eight Bai enzymes as N-terminal His₆ fusions from
+  E. coli, preserving oxygen-sensitive flavin and [4Fe-4S] cofactors
+- Stepwise in vitro reconstitution with LC-MS monitoring, enabling direct observation
+  of each intermediate by selectively omitting downstream enzymes
+- Splitting the eight-gene bai operon into three shuttle vector fragments (pMF01,
+  pMF02, pMF03) to achieve heterologous expression in a tractable Clostridium host
 problem_structure:
-  objects: A steroid core (four-ring bile acid scaffold) bearing a 7α-hydroxyl group, a set of eight purified
-    protein enzymes (BaiB through BaiI) each with specific cofactor requirements (NAD⁺, NADH, FMN/FAD,
-    [4Fe-4S] clusters, CoA, ATP), and a collection of redox intermediates differing in the number and
-    position of double bonds in the A-B ring system.
-  unknown: The complete sequential order of enzymatic reactions converting primary bile acid (CA) to secondary
-    bile acid (DCA), the identity and substrate specificity of each enzyme in the reductive arm, and whether
-    the six-enzyme subset (BaiB, BaiCD, BaiA2, BaiE, BaiF, BaiH) is both necessary and sufficient for
-    full conversion.
-  constraints: All reactions must proceed under strictly anaerobic conditions to preserve Fe-S cluster
-    enzymes; the steroid core's ring geometry constrains which positions can be oxidized or reduced; intermediate
-    isomers (allo vs. normal configuration) complicate LC-MS identification; authentic chemical standards
-    for most intermediates are unavailable.
-  objective: Establish a complete, verified enzyme-by-enzyme reaction sequence from CA to DCA, confirm
-    sufficiency of the minimal enzyme set, and demonstrate functional heterologous expression in a genetically
-    tractable host organism.
-  regime: In vitro reconstituted enzymology at physiological bile acid concentrations (~1 mM substrate
-    pool, ~500 μM product), with enzyme kinetics characterized in the 0.78–500 μM substrate range under
-    anaerobic conditions.
-  invariants: 'Total electron count is conserved: the reductive arm consumes exactly 4 electrons (2 NADH)
-    to remove 2 double bonds from the A-B ring system; the steroid carbon skeleton is preserved throughout
-    (no ring cleavage); each enzyme acts catalytically and is not consumed; the oxidative arm and reductive
-    arm are stoichiometrically coupled through the shared oxidized intermediate.'
+  objects: A steroid core (four-ring bile acid scaffold) bearing a 7α-hydroxyl group,
+    a set of eight purified protein enzymes (BaiB through BaiI) each with specific
+    cofactor requirements (NAD⁺, NADH, FMN/FAD, [4Fe-4S] clusters, CoA, ATP), and
+    a collection of redox intermediates differing in the number and position of double
+    bonds in the A-B ring system.
+  unknown: The complete sequential order of enzymatic reactions converting primary
+    bile acid (CA) to secondary bile acid (DCA), the identity and substrate specificity
+    of each enzyme in the reductive arm, and whether the six-enzyme subset (BaiB,
+    BaiCD, BaiA2, BaiE, BaiF, BaiH) is both necessary and sufficient for full conversion.
+  constraints: All reactions must proceed under strictly anaerobic conditions to preserve
+    Fe-S cluster enzymes; the steroid core's ring geometry constrains which positions
+    can be oxidized or reduced; intermediate isomers (allo vs. normal configuration)
+    complicate LC-MS identification; authentic chemical standards for most intermediates
+    are unavailable.
+  objective: Establish a complete, verified enzyme-by-enzyme reaction sequence from
+    CA to DCA, confirm sufficiency of the minimal enzyme set, and demonstrate functional
+    heterologous expression in a genetically tractable host organism.
+  regime: In vitro reconstituted enzymology at physiological bile acid concentrations
+    (~1 mM substrate pool, ~500 μM product), with enzyme kinetics characterized in
+    the 0.78–500 μM substrate range under anaerobic conditions.
+  invariants: 'Total electron count is conserved: the reductive arm consumes exactly
+    4 electrons (2 NADH) to remove 2 double bonds from the A-B ring system; the steroid
+    carbon skeleton is preserved throughout (no ring cleavage); each enzyme acts catalytically
+    and is not consumed; the oxidative arm and reductive arm are stoichiometrically
+    coupled through the shared oxidized intermediate.'
 failed_attempts:
-- approach: Heterologous expression of individual bai genes in E. coli to identify enzyme activities in
-    isolation
+- approach: Heterologous expression of individual bai genes in E. coli to identify
+    enzyme activities in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Expressing single bai genes in E. coli could reveal an enzyme's catalytic activity in
-    isolation but could not establish the sequential order of reactions or demonstrate that any given
-    subset of enzymes was sufficient for the full pathway, leaving the reductive arm's mechanism unassigned.
+  why_it_failed: Expressing single bai genes in E. coli could reveal an enzyme's catalytic
+    activity in isolation but could not establish the sequential order of reactions
+    or demonstrate that any given subset of enzymes was sufficient for the full pathway,
+    leaving the reductive arm's mechanism unassigned.
   span: s:007
-- approach: Genetic manipulation of the native producer Clostridium scindens via conjugation-based ClosTron
-    group II intron system
+- approach: Genetic manipulation of the native producer Clostridium scindens via conjugation-based
+    ClosTron group II intron system
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Conjugation-based DNA delivery via the ClosTron group II intron system failed completely
-    in C. scindens, and no pathway from the human microbiome had previously been successfully mobilized
-    from one Clostridium species to another, making the native organism genetically intractable for pathway
-    dissection.
+  why_it_failed: Conjugation-based DNA delivery via the ClosTron group II intron system
+    failed completely in C. scindens, and no pathway from the human microbiome had
+    previously been successfully mobilized from one Clostridium species to another,
+    making the native organism genetically intractable for pathway dissection.
   span: s:011
 - approach: Prior assignment of BaiH to the oxidative arm (proposed to oxidize 3-oxo-4,5-dehydro-UDCA)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: BaiH's function was misassigned in prior work because it was proposed to participate
-    in the oxidative arm rather than the reductive arm, so its actual role in catalyzing the first two-electron
-    reduction of 3-oxo-4,5–6,7-didehydro-DCA went unrecognized and the reductive mechanism remained incomplete.
+  why_it_failed: BaiH's function was misassigned in prior work because it was proposed
+    to participate in the oxidative arm rather than the reductive arm, so its actual
+    role in catalyzing the first two-electron reduction of 3-oxo-4,5–6,7-didehydro-DCA
+    went unrecognized and the reductive mechanism remained incomplete.
   span: s:009
 operator_interface:
   requires:
-  - A multi-step transformation whose net change exceeds the capacity of any single catalytic module,
-    decomposable into sequential sub-steps each within one module's capability
-  - A substrate with a removable functional group whose elimination requires both oxidative activation
-    and reductive completion phases
-  - An expression host amenable to multi-fragment plasmid assembly with functional promoter compatibility
+  - A multi-step transformation whose net change exceeds the capacity of any single
+    catalytic module, decomposable into sequential sub-steps each within one module's
+    capability
+  - A substrate with a removable functional group whose elimination requires both
+    oxidative activation and reductive completion phases
+  - An expression host amenable to multi-fragment plasmid assembly with functional
+    promoter compatibility
   produces:
-  - Complete conversion of substrate to product via a reconstituted multi-enzyme cascade with verified
-    intermediate sequence
-  - Transferable catalytic capability installed in a naïve host organism, validated in vivo
+  - Complete conversion of substrate to product via a reconstituted multi-enzyme cascade
+    with verified intermediate sequence
+  - Transferable catalytic capability installed in a naïve host organism, validated
+    in vivo
   conflicts_with:
-  - When downstream catalytic modules operate faster than upstream ones, intermediates do not accumulate
-    and cannot be individually characterized by mass spectrometry alone
-  - When the host lacks native cofactor-coupling or membrane-bound electron transport components, catalytic
-    throughput drops below wild-type levels
+  - When downstream catalytic modules operate faster than upstream ones, intermediates
+    do not accumulate and cannot be individually characterized by mass spectrometry
+    alone
+  - When the host lacks native cofactor-coupling or membrane-bound electron transport
+    components, catalytic throughput drops below wild-type levels
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A multi-step catalytic cascade is decomposed into sequential sub-transformations, each
-    handled by a dedicated enzymatic module; the full cascade is then reconstituted in a naïve host by
-    fragmenting the genetic encoding into modular plasmid segments and expressing them under compatible
-    regulatory elements.
+  abstract_form: 'A multi-step catalytic cascade is decomposed into sequential sub-transformations,
+    each handled by a dedicated enzymatic module; the full cascade is then reconstituted
+    in a naïve host by fragmenting the genetic encoding into modular plasmid segments
+    and expressing them under compatible regulatory elements.
 
     '
-  before_state: 'A substrate bearing a removable functional group at a specific position, requiring both
-    oxidative activation (converting the group into a leaving group via progressive ring oxidation) and
-    reductive completion (removing the activated group via sequential electron-pair reductions), with
-    no known enzyme capable of performing the full transformation in a single step.
+  before_state: 'A substrate bearing a removable functional group at a specific position,
+    requiring both oxidative activation (converting the group into a leaving group
+    via progressive ring oxidation) and reductive completion (removing the activated
+    group via sequential electron-pair reductions), with no known enzyme capable of
+    performing the full transformation in a single step.
 
     '
-  obstacle: 'The net transformation requires a redox trajectory that passes through a highly oxidized
-    intermediate state; no single catalytic module can traverse the full oxidative-to-reductive arc, and
-    the native producer organism is genetically intractable, preventing direct manipulation. Prior functional
-    assignments for individual catalytic modules were incorrect, compounding the mechanistic ambiguity.
+  obstacle: 'The net transformation requires a redox trajectory that passes through
+    a highly oxidized intermediate state; no single catalytic module can traverse
+    the full oxidative-to-reductive arc, and the native producer organism is genetically
+    intractable, preventing direct manipulation. Prior functional assignments for
+    individual catalytic modules were incorrect, compounding the mechanistic ambiguity.
 
     '
-  transformation: '(1) Purify each catalytic module independently under oxygen-free conditions. (2) Reconstitute
-    the full cascade in vitro by combining all required modules with substrate and cofactors, confirming
-    sufficiency and necessity via stepwise addition and intermediate detection. (3) Fragment the multi-gene
-    operon encoding the cascade into sub-operon plasmid segments, each under a compatible promoter, and
-    transfer the composite construct into a naïve host organism. (4) Validate product formation in vivo.
+  transformation: '(1) Purify each catalytic module independently under oxygen-free
+    conditions. (2) Reconstitute the full cascade in vitro by combining all required
+    modules with substrate and cofactors, confirming sufficiency and necessity via
+    stepwise addition and intermediate detection. (3) Fragment the multi-gene operon
+    encoding the cascade into sub-operon plasmid segments, each under a compatible
+    promoter, and transfer the composite construct into a naïve host organism. (4)
+    Validate product formation in vivo.
 
     '
-  invariant_exploited: 'The electron stoichiometry of each sub-step is conserved: each double bond removed
-    in the ring system corresponds to exactly one two-electron reduction consuming one electron-donor
-    equivalent, so the total redox budget is additive and path-decomposable. Additionally, two catalytic
-    modules each serve dual roles (one oxidative step and one reductive step), exploiting the reversibility
+  invariant_exploited: 'The electron stoichiometry of each sub-step is conserved:
+    each double bond removed in the ring system corresponds to exactly one two-electron
+    reduction consuming one electron-donor equivalent, so the total redox budget is
+    additive and path-decomposable. Additionally, two catalytic modules each serve
+    dual roles (one oxidative step and one reductive step), exploiting the reversibility
     of the cofactor oxidation states across the two arms of the cascade.
 
     '
-  cost_paid: 'Requires anaerobic purification of all catalytic modules (oxygen-sensitive cofactors including
-    flavin and iron-sulfur clusters). The engineered host produces product at substantially lower throughput
-    than the native producer, likely due to missing cofactor-coupling or electron-transport genes. Authentic
-    standards for all intermediates are unavailable, and analytical methods cannot always distinguish
+  cost_paid: 'Requires anaerobic purification of all catalytic modules (oxygen-sensitive
+    cofactors including flavin and iron-sulfur clusters). The engineered host produces
+    product at substantially lower throughput than the native producer, likely due
+    to missing cofactor-coupling or electron-transport genes. Authentic standards
+    for all intermediates are unavailable, and analytical methods cannot always distinguish
     structural isomers, limiting mechanistic certainty at branch points.
 
     '
   preconditions:
-  - All catalytic modules must be expressible as recombinant proteins in a common heterologous host under
-    oxygen-free conditions
-  - Cofactor requirements (electron donors, metal clusters, flavin cofactors) must be satisfiable in the
-    reconstitution buffer or the final host
-  - The genetic encoding must be fragmentable into sub-operon segments that remain functionally compatible
-    when co-expressed from separate plasmids
-  - The naïve host must support anaerobic growth and accept the plasmid constructs via a viable delivery
-    method
+  - All catalytic modules must be expressible as recombinant proteins in a common
+    heterologous host under oxygen-free conditions
+  - Cofactor requirements (electron donors, metal clusters, flavin cofactors) must
+    be satisfiable in the reconstitution buffer or the final host
+  - The genetic encoding must be fragmentable into sub-operon segments that remain
+    functionally compatible when co-expressed from separate plasmids
+  - The naïve host must support anaerobic growth and accept the plasmid constructs
+    via a viable delivery method
   failure_modes:
-  - If a catalytic module is misassigned (wrong enzyme linked to wrong redox step), the cascade stalls
-    at the intermediate that the misassigned module was expected to process
-  - If the host lacks native membrane-bound electron transport components, reductive steps depending on
-    membrane-coupled electron donors proceed at drastically reduced rates
-  - If downstream modules act faster than upstream modules, intermediates do not accumulate, preventing
-    stepwise verification of pathway order by mass spectrometry alone
-  - If compensatory non-enzymatic side reactions (e.g., spontaneous thioester hydrolysis) bypass a required
-    module, the apparent necessity of that module is obscured
+  - If a catalytic module is misassigned (wrong enzyme linked to wrong redox step),
+    the cascade stalls at the intermediate that the misassigned module was expected
+    to process
+  - If the host lacks native membrane-bound electron transport components, reductive
+    steps depending on membrane-coupled electron donors proceed at drastically reduced
+    rates
+  - If downstream modules act faster than upstream modules, intermediates do not accumulate,
+    preventing stepwise verification of pathway order by mass spectrometry alone
+  - If compensatory non-enzymatic side reactions (e.g., spontaneous thioester hydrolysis)
+    bypass a required module, the apparent necessity of that module is obscured
 sources:
 - id: PMC-7319900
   title: A metabolic pathway for bile acid dehydroxylation by the gut microbiome
@@ -202,6 +223,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

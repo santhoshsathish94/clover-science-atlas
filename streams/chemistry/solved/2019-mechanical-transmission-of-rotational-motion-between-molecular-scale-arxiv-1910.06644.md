@@ -12,146 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 67c9c33d1ea567a4d3ed0d6dea8fbaaa19297c85e1140915f2bccf3b54166622
-one_sentence_insight: Molecular gears interlock and transmit rotation when their center-of-mass distance
-  is small enough for twelve potential minima to align, and the applied torque stays within a narrow driving
-  window.
-the_trick: A nearly rigid-body approximation collapses each gear's full atomic coordinates onto a single
-  rotational angle θ_α about a fixed axis, reducing thousands of degrees of freedom to one collective
-  variable per gear. This enables direct extraction of the inter-gear potential V(θ₁, θ₂) from MD trajectories
-  via Boltzmann inversion of the joint probability distribution, revealing twelve metastable interlocking
+one_sentence_insight: Molecular gears interlock and transmit rotation when their center-of-mass
+  distance is small enough for twelve potential minima to align, and the applied torque
+  stays within a narrow driving window.
+the_trick: A nearly rigid-body approximation collapses each gear's full atomic coordinates
+  onto a single rotational angle θ_α about a fixed axis, reducing thousands of degrees
+  of freedom to one collective variable per gear. This enables direct extraction of
+  the inter-gear potential V(θ₁, θ₂) from MD trajectories via Boltzmann inversion
+  of the joint probability distribution, revealing twelve metastable interlocking
   minima along the anti-parallel diagonal θ₁ + θ₂ = 0.
-counterfactual: Without the rigid-body reduction, the high-dimensional atomic dynamics would obscure the
-  collective rotational variable, making it impossible to identify the three distinct driving regimes
-  or to extract a clean inter-gear potential from simulation data. One would remain stuck between intractable
-  full-atom simulations and a reduced model with no empirically grounded potential.
+counterfactual: Without the rigid-body reduction, the high-dimensional atomic dynamics
+  would obscure the collective rotational variable, making it impossible to identify
+  the three distinct driving regimes or to extract a clean inter-gear potential from
+  simulation data. One would remain stuck between intractable full-atom simulations
+  and a reduced model with no empirically grounded potential.
 enabling_conditions:
-- Center-of-mass distance d_CM ≤ 1.67 nm so that twelve potential minima align along the anti-parallel
-  diagonal θ₁ + θ₂ = 0
-- Applied torque within the driving window 1.6–2.0 nN·Å (between underdriving and overdriving thresholds)
-- Nearly rigid molecular structure so internal degrees of freedom do not significantly alter the moment
-  of inertia
-- Langevin thermostatted MD with sufficient trajectories (50) for reliable kernel-density estimation of
-  P(θ₁, θ₂)
+- Center-of-mass distance d_CM ≤ 1.67 nm so that twelve potential minima align along
+  the anti-parallel diagonal θ₁ + θ₂ = 0
+- Applied torque within the driving window 1.6–2.0 nN·Å (between underdriving and
+  overdriving thresholds)
+- Nearly rigid molecular structure so internal degrees of freedom do not significantly
+  alter the moment of inertia
+- Langevin thermostatted MD with sufficient trajectories (50) for reliable kernel-density
+  estimation of P(θ₁, θ₂)
 problem_structure:
-  objects: Two (or more) hexa(4-tert-butylphenyl)benzene molecules adsorbed on a Pb(111) surface, each
-    modeled as a rigid rotor with rotational angle θ_α about a fixed axis n_α, coupled by an intermolecular
-    interaction potential V(θ₁, θ₂) extracted from MD.
-  unknown: The inter-gear interaction potential V(θ₁, θ₂) and the critical torque thresholds (underdriving
-    and overdriving) that determine whether collective rotation is achieved.
-  constraints: Gears must satisfy the anti-parallel interlocking condition θ₁ + θ₂ = 0 at potential minima;
-    center-of-mass distance controls interlocking quality; external torque acts on gear 1 only; system
-    is thermostatted via Langevin dynamics at fixed temperature.
-  objective: Identify the parameter regime (d_CM, τ_ext) where the locking coefficient L₁₂ = −1, indicating
-    perfect anti-parallel mechanical transmission of rotation between molecular gears.
-  regime: Molecular-scale (sub-nanometer to few-nanometer distances), low-temperature (10–150 K), classical
-    overdamped Langevin dynamics on a solid surface; relevant to single-molecule manipulation experiments.
-  invariants: The moment of inertia I = 2.13 × 10⁻⁴¹ kg·m² is preserved under the rigid-body approximation;
-    the Brownian rotor relation ⟨θ²⟩ = (2k_BTτ/I)t holds for a single gear; the twelve-fold symmetry of
-    the interlocking potential along θ₁ + θ₂ = 0 is robust at small d_CM.
+  objects: Two (or more) hexa(4-tert-butylphenyl)benzene molecules adsorbed on a Pb(111)
+    surface, each modeled as a rigid rotor with rotational angle θ_α about a fixed
+    axis n_α, coupled by an intermolecular interaction potential V(θ₁, θ₂) extracted
+    from MD.
+  unknown: The inter-gear interaction potential V(θ₁, θ₂) and the critical torque
+    thresholds (underdriving and overdriving) that determine whether collective rotation
+    is achieved.
+  constraints: Gears must satisfy the anti-parallel interlocking condition θ₁ + θ₂
+    = 0 at potential minima; center-of-mass distance controls interlocking quality;
+    external torque acts on gear 1 only; system is thermostatted via Langevin dynamics
+    at fixed temperature.
+  objective: Identify the parameter regime (d_CM, τ_ext) where the locking coefficient
+    L₁₂ = −1, indicating perfect anti-parallel mechanical transmission of rotation
+    between molecular gears.
+  regime: Molecular-scale (sub-nanometer to few-nanometer distances), low-temperature
+    (10–150 K), classical overdamped Langevin dynamics on a solid surface; relevant
+    to single-molecule manipulation experiments.
+  invariants: The moment of inertia I = 2.13 × 10⁻⁴¹ kg·m² is preserved under the
+    rigid-body approximation; the Brownian rotor relation ⟨θ²⟩ = (2k_BTτ/I)t holds
+    for a single gear; the twelve-fold symmetry of the interlocking potential along
+    θ₁ + θ₂ = 0 is robust at small d_CM.
 failed_attempts:
 - approach: Direct DFT calculations of molecule-gear systems
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: DFT calculations for molecule-gears are computationally demanding, limiting the system
-    sizes and time-scales that can be realized compared to experimentally relevant scales, making it impossible
-    to simulate the long trajectories needed to observe collective rotational behavior.
+  why_it_failed: DFT calculations for molecule-gears are computationally demanding,
+    limiting the system sizes and time-scales that can be realized compared to experimentally
+    relevant scales, making it impossible to simulate the long trajectories needed
+    to observe collective rotational behavior.
   span: s:007
 - approach: Model-based approaches with assumed inter-gear potential forms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Model-based approaches that reduce degrees of freedom to rotational angles exist, but
-    the form of the effective inter-gear potential plays a crucial role for the ability to transmit rotation,
-    yet this potential had not been extracted from realistic simulations, leaving the model parameters
-    ungrounded and the predictive power indeterminate.
+  why_it_failed: Model-based approaches that reduce degrees of freedom to rotational
+    angles exist, but the form of the effective inter-gear potential plays a crucial
+    role for the ability to transmit rotation, yet this potential had not been extracted
+    from realistic simulations, leaving the model parameters ungrounded and the predictive
+    power indeterminate.
   span: s:007
-- approach: Bridging atomistic simulation to reduced collective-variable description without a systematic
-    extraction method
+- approach: Bridging atomistic simulation to reduced collective-variable description
+    without a systematic extraction method
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No method existed to systematically extract the inter-gear potential from MD trajectories
-    and connect it to a predictive model of gear-train behavior, leaving a gap between the high-dimensional
-    atomic simulation and the low-dimensional collective-variable description needed to predict torque
-    thresholds.
+  why_it_failed: No method existed to systematically extract the inter-gear potential
+    from MD trajectories and connect it to a predictive model of gear-train behavior,
+    leaving a gap between the high-dimensional atomic simulation and the low-dimensional
+    collective-variable description needed to predict torque thresholds.
   span: s:012
 operator_interface:
   requires:
-  - A many-body system whose dominant slow degree of freedom is a single collective coordinate (e.g.,
-    rotation angle) about a fixed axis
-  - Sufficient equilibrium sampling (multiple independent trajectories) to construct a reliable joint
-    probability distribution over the collective coordinates
-  - A known or estimable temperature and damping coefficient for Boltzmann inversion and Langevin modeling
+  - A many-body system whose dominant slow degree of freedom is a single collective
+    coordinate (e.g., rotation angle) about a fixed axis
+  - Sufficient equilibrium sampling (multiple independent trajectories) to construct
+    a reliable joint probability distribution over the collective coordinates
+  - A known or estimable temperature and damping coefficient for Boltzmann inversion
+    and Langevin modeling
   produces:
-  - A low-dimensional effective inter-body potential V(q1, q2, ...) extracted via Boltzmann inversion
-    of the joint probability
-  - Predictive thresholds (e.g., driving-window boundaries) for collective behavior derived from the reduced
-    model
-  - A simplified analytic potential parameterization that reproduces all observed dynamical regimes
+  - A low-dimensional effective inter-body potential V(q1, q2, ...) extracted via
+    Boltzmann inversion of the joint probability
+  - Predictive thresholds (e.g., driving-window boundaries) for collective behavior
+    derived from the reduced model
+  - A simplified analytic potential parameterization that reproduces all observed
+    dynamical regimes
   conflicts_with:
-  - Systems where internal (non-collective) degrees of freedom couple strongly to the collective coordinate,
-    invalidating the rigid-body projection
-  - Coupling distances or interaction strengths so large that the inter-body potential has no metastable
-    interlocking minima (interlocking vanishes)
-  - Three-body or higher coupling where pairwise additive potentials fail to capture the collective dynamics
-    due to geometric stiffness or frustration
+  - Systems where internal (non-collective) degrees of freedom couple strongly to
+    the collective coordinate, invalidating the rigid-body projection
+  - Coupling distances or interaction strengths so large that the inter-body potential
+    has no metastable interlocking minima (interlocking vanishes)
+  - Three-body or higher coupling where pairwise additive potentials fail to capture
+    the collective dynamics due to geometric stiffness or frustration
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Project a high-dimensional many-body system onto a low-dimensional collective coordinate
-    by minimizing structural deviation from a reference configuration, then extract an effective inter-body
-    potential via Boltzmann inversion of the joint probability distribution of the collective coordinates
-    sampled from equilibrium dynamics.
+  abstract_form: 'Project a high-dimensional many-body system onto a low-dimensional
+    collective coordinate by minimizing structural deviation from a reference configuration,
+    then extract an effective inter-body potential via Boltzmann inversion of the
+    joint probability distribution of the collective coordinates sampled from equilibrium
+    dynamics.
 
     '
-  before_state: 'A many-body system with N degrees of freedom per body, coupled through a complex interaction
-    potential, where the slow collective variable (e.g., a single rotational angle per body) is buried
-    within fast internal modes and thermal fluctuations.
+  before_state: 'A many-body system with N degrees of freedom per body, coupled through
+    a complex interaction potential, where the slow collective variable (e.g., a single
+    rotational angle per body) is buried within fast internal modes and thermal fluctuations.
 
     '
-  obstacle: 'The high-dimensional atomic configuration space obscures the collective rotational variable,
-    making it impossible to directly identify inter-body coupling structure, metastable interlocking minima,
-    or torque thresholds from raw trajectories.
+  obstacle: 'The high-dimensional atomic configuration space obscures the collective
+    rotational variable, making it impossible to directly identify inter-body coupling
+    structure, metastable interlocking minima, or torque thresholds from raw trajectories.
 
     '
-  transformation: '(1) For each body, find the single collective angle θ_α and axis n_α that minimize
-    the deviation of all atomic coordinates from a rigid reference structure (rigid-body projection).
-    (2) Verify the projection by confirming that the ensemble-averaged angle variance grows linearly in
-    time consistent with a Brownian rotor. (3) Compute the joint probability P(θ_1, θ_2) from equilibrium
-    MD trajectories via kernel-density estimation. (4) Boltzmann-invert to obtain V(θ_1, θ_2) = −k_BT
-    ln P(θ_1, θ_2). (5) Fit a simplified analytic potential to V(θ_1, θ_2) and derive coupled Langevin
-    equations for the reduced model.
+  transformation: '(1) For each body, find the single collective angle θ_α and axis
+    n_α that minimize the deviation of all atomic coordinates from a rigid reference
+    structure (rigid-body projection). (2) Verify the projection by confirming that
+    the ensemble-averaged angle variance grows linearly in time consistent with a
+    Brownian rotor. (3) Compute the joint probability P(θ_1, θ_2) from equilibrium
+    MD trajectories via kernel-density estimation. (4) Boltzmann-invert to obtain
+    V(θ_1, θ_2) = −k_BT ln P(θ_1, θ_2). (5) Fit a simplified analytic potential to
+    V(θ_1, θ_2) and derive coupled Langevin equations for the reduced model.
 
     '
-  invariant_exploited: 'The Boltzmann relation P ∝ exp(−V/k_BT) holds at thermal equilibrium, allowing
-    exact inversion of the sampled joint distribution into an effective potential; additionally, the near-rigidity
-    of each body ensures that internal degrees of freedom do not significantly alter the moment of inertia,
-    so the single-angle description remains valid.
+  invariant_exploited: 'The Boltzmann relation P ∝ exp(−V/k_BT) holds at thermal equilibrium,
+    allowing exact inversion of the sampled joint distribution into an effective potential;
+    additionally, the near-rigidity of each body ensures that internal degrees of
+    freedom do not significantly alter the moment of inertia, so the single-angle
+    description remains valid.
 
     '
-  cost_paid: 'The rigid-body projection discards all internal vibrational and conformational degrees of
-    freedom, introducing an approximation error proportional to the deviation from rigidity; the Boltzmann
-    inversion assumes thermal equilibrium sampling and may fail for strongly nonequilibrium or driven
-    dynamics; the simplified analytic fit introduces parameterization error relative to the full extracted
-    potential.
+  cost_paid: 'The rigid-body projection discards all internal vibrational and conformational
+    degrees of freedom, introducing an approximation error proportional to the deviation
+    from rigidity; the Boltzmann inversion assumes thermal equilibrium sampling and
+    may fail for strongly nonequilibrium or driven dynamics; the simplified analytic
+    fit introduces parameterization error relative to the full extracted potential.
 
     '
   preconditions:
-  - Each body must be approximately rigid so that a single collective coordinate captures the dominant
-    slow dynamics
-  - The system must be sampled at thermal equilibrium (or near-equilibrium) to enable valid Boltzmann
-    inversion
-  - The inter-body coupling must be strong enough to produce metastable interlocking minima in the extracted
-    potential (i.e., bodies must be within a critical interaction distance)
-  - The damping and temperature must be known or estimable to validate the Brownian rotor description
-    and to parameterize the reduced Langevin model
+  - Each body must be approximately rigid so that a single collective coordinate captures
+    the dominant slow dynamics
+  - The system must be sampled at thermal equilibrium (or near-equilibrium) to enable
+    valid Boltzmann inversion
+  - The inter-body coupling must be strong enough to produce metastable interlocking
+    minima in the extracted potential (i.e., bodies must be within a critical interaction
+    distance)
+  - The damping and temperature must be known or estimable to validate the Brownian
+    rotor description and to parameterize the reduced Langevin model
   failure_modes:
-  - If internal degrees of freedom are soft or strongly coupled to the collective coordinate, the rigid-body
-    projection breaks down and the single-angle description becomes inaccurate
-  - If the inter-body distance exceeds a critical threshold, interlocking minima vanish from the potential
-    and collective rotation cannot be sustained at any torque
-  - If the external driving torque exceeds the overdriving threshold, the driven body rotates too fast
-    for the coupling potential to entrain the follower body, and the locking coefficient collapses to
-    zero
-  - For three or more coupled bodies, pairwise additive potentials may fail to capture geometric frustration
-    or stiffness effects, preventing full collective rotation even when pairwise interlocking is achieved
+  - If internal degrees of freedom are soft or strongly coupled to the collective
+    coordinate, the rigid-body projection breaks down and the single-angle description
+    becomes inaccurate
+  - If the inter-body distance exceeds a critical threshold, interlocking minima vanish
+    from the potential and collective rotation cannot be sustained at any torque
+  - If the external driving torque exceeds the overdriving threshold, the driven body
+    rotates too fast for the coupling potential to entrain the follower body, and
+    the locking coefficient collapses to zero
+  - For three or more coupled bodies, pairwise additive potentials may fail to capture
+    geometric frustration or stiffness effects, preventing full collective rotation
+    even when pairwise interlocking is achieved
 sources:
 - id: ARXIV-1910.06644
   title: Mechanical transmission of rotational motion between molecular-scale gears
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

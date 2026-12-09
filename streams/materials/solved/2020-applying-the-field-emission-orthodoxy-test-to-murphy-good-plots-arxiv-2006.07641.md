@@ -12,143 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 05b4fd2dde32197473bf8ec7a171577121e21a9bbdc1d2b8d993c6ee6a6eae0d
-one_sentence_insight: The Fowler-Nordheim orthodoxy test for validating field-emission devices can be
-  extended to Murphy-Good plots by deriving a new extraction formula for scaled-field values from MG slope
-  and intercept.
-the_trick: By rewriting the Extended Murphy-Good equation in scaled form using the parameters η(φ) and
-  θ(φ), then converting to measured voltage via the reference voltage and voltage conversion length, one
-  obtains a linear MG plot equation whose fitted slope and intercept feed directly into a closed-form
-  extraction formula (Eq. 31) for the scaled field f_C at any voltage. This formula is structurally analogous
-  to the existing FN extraction formula, so the orthodoxy test—comparing extracted f_C against physically
-  allowed ranges—applies unchanged to MG data.
-counterfactual: Without the revised extraction formula, Murphy-Good plots would deliver improved linearity
-  for parameter extraction but no built-in quality-control mechanism, leaving researchers unable to flag
-  non-ideal devices from MG data alone. All extracted emission-area and enhancement-factor values would
-  remain unvalidated.
+one_sentence_insight: The Fowler-Nordheim orthodoxy test for validating field-emission
+  devices can be extended to Murphy-Good plots by deriving a new extraction formula
+  for scaled-field values from MG slope and intercept.
+the_trick: By rewriting the Extended Murphy-Good equation in scaled form using the
+  parameters η(φ) and θ(φ), then converting to measured voltage via the reference
+  voltage and voltage conversion length, one obtains a linear MG plot equation whose
+  fitted slope and intercept feed directly into a closed-form extraction formula (Eq.
+  31) for the scaled field f_C at any voltage. This formula is structurally analogous
+  to the existing FN extraction formula, so the orthodoxy test—comparing extracted
+  f_C against physically allowed ranges—applies unchanged to MG data.
+counterfactual: Without the revised extraction formula, Murphy-Good plots would deliver
+  improved linearity for parameter extraction but no built-in quality-control mechanism,
+  leaving researchers unable to flag non-ideal devices from MG data alone. All extracted
+  emission-area and enhancement-factor values would remain unvalidated.
 enabling_conditions:
-- The Extended Murphy-Good equation must be expressible in a scaled form using the barrier-form correction
-  factor υ(f) and its simple approximation (Eq. 6) with error below 8×10⁻¹⁰.
-- The voltage exponent κ (replacing 2 − η/6) must be well-defined for the Schottky-Nordheim barrier so
-  the MG plot vertical axis log(I_m / V_m^κ) is nearly linear in 1/V_m.
-- The reference voltage V_mR and voltage conversion length ζ_C must be known or extractable to map measured
-  voltage to characteristic field F_C and then to scaled field f_C.
-- Pre-existing allowed and disallowed f_C range tables (Tables 2–3) from the FN orthodoxy test must remain
-  valid for MG-extracted values.
+- The Extended Murphy-Good equation must be expressible in a scaled form using the
+  barrier-form correction factor υ(f) and its simple approximation (Eq. 6) with error
+  below 8×10⁻¹⁰.
+- The voltage exponent κ (replacing 2 − η/6) must be well-defined for the Schottky-Nordheim
+  barrier so the MG plot vertical axis log(I_m / V_m^κ) is nearly linear in 1/V_m.
+- The reference voltage V_mR and voltage conversion length ζ_C must be known or extractable
+  to map measured voltage to characteristic field F_C and then to scaled field f_C.
+- Pre-existing allowed and disallowed f_C range tables (Tables 2–3) from the FN orthodoxy
+  test must remain valid for MG-extracted values.
 problem_structure:
-  objects: Measured current-voltage data I_m(V_m) from a field-emission device; Fowler-Nordheim, Millikan-Lauritsen,
-    and Murphy-Good plot forms; Schottky-Nordheim barrier parameters (work function φ, Schottky constant
-    c_S, barrier constants a, b, υ_F); scaling parameters η(φ) and θ(φ); voltage exponent κ; formal emission
-    area A_f^SN; field enhancement factor γ_f^SN; voltage conversion length ζ_C; reference voltage V_mR.
-  unknown: The scaled-field value f_C at each measured voltage point, extractable from the fitted MG plot
-    slope S_MG^fit and intercept ln(R_MG) via a closed-form formula, enabling comparison against physically
-    allowed ranges.
-  constraints: The MG plot equation must be linear in 1/V_m with slope β and intercept ln(α); the approximation
-    for υ(f) introduces a small systematic error (~0.27%); extracted f_C must fall within pre-tabulated
-    allowed ranges (e.g., 0.15–0.35 for orthodox devices) or the device is flagged non-orthodox; the Schottky-Nordheim
+  objects: Measured current-voltage data I_m(V_m) from a field-emission device; Fowler-Nordheim,
+    Millikan-Lauritsen, and Murphy-Good plot forms; Schottky-Nordheim barrier parameters
+    (work function φ, Schottky constant c_S, barrier constants a, b, υ_F); scaling
+    parameters η(φ) and θ(φ); voltage exponent κ; formal emission area A_f^SN; field
+    enhancement factor γ_f^SN; voltage conversion length ζ_C; reference voltage V_mR.
+  unknown: The scaled-field value f_C at each measured voltage point, extractable
+    from the fitted MG plot slope S_MG^fit and intercept ln(R_MG) via a closed-form
+    formula, enabling comparison against physically allowed ranges.
+  constraints: The MG plot equation must be linear in 1/V_m with slope β and intercept
+    ln(α); the approximation for υ(f) introduces a small systematic error (~0.27%);
+    extracted f_C must fall within pre-tabulated allowed ranges (e.g., 0.15–0.35 for
+    orthodox devices) or the device is flagged non-orthodox; the Schottky-Nordheim
     barrier model underpins all voltage scaling.
-  objective: Produce a validated extraction formula for f_C from MG plot parameters such that the orthodoxy
-    test (plausibility check against known f_C ranges) can be applied identically to MG data as it already
-    is to FN and ML data.
-  regime: Field-electron emission regime with moderate to high applied voltages (hundreds to thousands
-    of volts), characteristic fields in the GV/m range, and scaled fields f_C typically between 0.1 and
-    0.4; assumes Schottky-Nordheim barrier and no significant series-resistance or non-emission effects.
-  invariants: The reference field F_R = c_S⁻² φ² is fixed by the material's work function; the voltage
-    exponent κ is fixed by the barrier type; the round-trip mapping from f_C to V_m and back to f_C is
-    exact by construction; the MG plot slope S_MG^fit is independent of the particular f_C sub-range used
-    for fitting.
+  objective: Produce a validated extraction formula for f_C from MG plot parameters
+    such that the orthodoxy test (plausibility check against known f_C ranges) can
+    be applied identically to MG data as it already is to FN and ML data.
+  regime: Field-electron emission regime with moderate to high applied voltages (hundreds
+    to thousands of volts), characteristic fields in the GV/m range, and scaled fields
+    f_C typically between 0.1 and 0.4; assumes Schottky-Nordheim barrier and no significant
+    series-resistance or non-emission effects.
+  invariants: The reference field F_R = c_S⁻² φ² is fixed by the material's work function;
+    the voltage exponent κ is fixed by the barrier type; the round-trip mapping from
+    f_C to V_m and back to f_C is exact by construction; the MG plot slope S_MG^fit
+    is independent of the particular f_C sub-range used for fitting.
 failed_attempts:
-- approach: Direct application of the Fowler-Nordheim extraction formula to Murphy-Good plot data
+- approach: Direct application of the Fowler-Nordheim extraction formula to Murphy-Good
+    plot data
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The standard FN extraction formula assumes a voltage exponent k = 2, but the MG plot
-    uses k = κ (the Schottky-Nordheim barrier voltage exponent), so the FN formula does not map MG slope
-    and intercept to a valid scaled-field value, making the orthodoxy test inapplicable.
+  why_it_failed: The standard FN extraction formula assumes a voltage exponent k =
+    2, but the MG plot uses k = κ (the Schottky-Nordheim barrier voltage exponent),
+    so the FN formula does not map MG slope and intercept to a valid scaled-field
+    value, making the orthodoxy test inapplicable.
   span: s:008
 - approach: Relying on FN plot linearity for parameter extraction and quality control
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The FN plot is not expected to be an exactly straight line—it curves slightly downwards—so
-    a fitted straight line introduces systematic errors in extracted parameters, and the ML plot curves
-    upwards for the same underlying reason, compounding extraction uncertainty.
+  why_it_failed: The FN plot is not expected to be an exactly straight line—it curves
+    slightly downwards—so a fitted straight line introduces systematic errors in extracted
+    parameters, and the ML plot curves upwards for the same underlying reason, compounding
+    extraction uncertainty.
   span: s:040
 - approach: Using Murphy-Good plots for extraction without any orthodoxy test
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although MG plots were designed to be very nearly straight and improve extraction precision,
-    no formula existed to extract scaled-field values f_C from MG data, so researchers had no means to
-    validate whether their device or system was orthodox using MG plots alone.
+  why_it_failed: Although MG plots were designed to be very nearly straight and improve
+    extraction precision, no formula existed to extract scaled-field values f_C from
+    MG data, so researchers had no means to validate whether their device or system
+    was orthodox using MG plots alone.
   span: s:003
 operator_interface:
   requires:
-  - A linearized plot form whose vertical axis absorbs a non-integer exponent into the dependent variable
-  - A known reference voltage and voltage-conversion length mapping measured voltage to characteristic
-    field
-  - A work-function-dependent scaling pair (η, θ) that relates the linearized plot equation to the scaled-field
-    variable
-  - Pre-computed allowed and disallowed ranges for the scaled-field parameter under the relevant physical
-    model
+  - A linearized plot form whose vertical axis absorbs a non-integer exponent into
+    the dependent variable
+  - A known reference voltage and voltage-conversion length mapping measured voltage
+    to characteristic field
+  - A work-function-dependent scaling pair (η, θ) that relates the linearized plot
+    equation to the scaled-field variable
+  - Pre-computed allowed and disallowed ranges for the scaled-field parameter under
+    the relevant physical model
   produces:
-  - A direct extraction formula mapping any point on the linearized plot to an apparent scaled-field value
-  - A plausibility verdict (orthodox vs non-orthodox) by comparing extracted scaled-field values against
-    known physical bounds
+  - A direct extraction formula mapping any point on the linearized plot to an apparent
+    scaled-field value
+  - A plausibility verdict (orthodox vs non-orthodox) by comparing extracted scaled-field
+    values against known physical bounds
   conflicts_with:
-  - Devices where non-emission effects (e.g., series resistance) distort the current-voltage relation,
-    causing extracted scaled-field values to fall outside physical bounds
-  - Plot forms where the vertical-axis exponent is not absorbed, preventing a closed-form extraction formula
-    from the fitted slope and intercept
+  - Devices where non-emission effects (e.g., series resistance) distort the current-voltage
+    relation, causing extracted scaled-field values to fall outside physical bounds
+  - Plot forms where the vertical-axis exponent is not absorbed, preventing a closed-form
+    extraction formula from the fitted slope and intercept
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Derive a closed-form extraction formula that maps fitted slope and intercept of a re-linearized
-    plot back to a physically meaningful scaled parameter, thereby extending an existing plausibility-bound
-    validation test to a new plot representation without re-deriving the test itself.
+  abstract_form: 'Derive a closed-form extraction formula that maps fitted slope and
+    intercept of a re-linearized plot back to a physically meaningful scaled parameter,
+    thereby extending an existing plausibility-bound validation test to a new plot
+    representation without re-deriving the test itself.
 
     '
-  before_state: 'A linearized plot form exists that improves fit quality over a legacy form, but no extraction
-    formula connects its fitted parameters to the scaled physical variable needed by the existing plausibility
-    test; the test is therefore inapplicable to data plotted in the new form.
+  before_state: 'A linearized plot form exists that improves fit quality over a legacy
+    form, but no extraction formula connects its fitted parameters to the scaled physical
+    variable needed by the existing plausibility test; the test is therefore inapplicable
+    to data plotted in the new form.
 
     '
-  obstacle: 'The new plot form absorbs a non-integer exponent into the vertical axis, breaking the algebraic
-    identity that the legacy extraction formula relies on; the standard extraction formula assumes a fixed
-    integer exponent and cannot be reused, leaving the improved plot without any built-in quality-control
-    mechanism.
+  obstacle: 'The new plot form absorbs a non-integer exponent into the vertical axis,
+    breaking the algebraic identity that the legacy extraction formula relies on;
+    the standard extraction formula assumes a fixed integer exponent and cannot be
+    reused, leaving the improved plot without any built-in quality-control mechanism.
 
     '
   transformation: 'Re-express the governing equation in scaled variables using work-function-dependent
-    scaling parameters, substitute the reference voltage and voltage-conversion length to convert from
-    characteristic to measured voltage, absorb the non-integer exponent into a single composite parameter,
-    and solve the resulting linear relation for the scaled physical variable as a function of the independent-axis
-    coordinate—yielding a formula structurally identical to the legacy extraction formula but adapted
+    scaling parameters, substitute the reference voltage and voltage-conversion length
+    to convert from characteristic to measured voltage, absorb the non-integer exponent
+    into a single composite parameter, and solve the resulting linear relation for
+    the scaled physical variable as a function of the independent-axis coordinate—yielding
+    a formula structurally identical to the legacy extraction formula but adapted
     to the new exponent.
 
     '
-  invariant_exploited: 'The linear relation between the re-expressed dependent variable and the inverse
-    of the independent variable is preserved under the change of exponent; the same algebraic structure
-    (slope × abscissa + intercept) that the legacy formula exploits remains valid, so only the coefficient-to-scaled-variable
-    mapping needs re-derivation.
+  invariant_exploited: 'The linear relation between the re-expressed dependent variable
+    and the inverse of the independent variable is preserved under the change of exponent;
+    the same algebraic structure (slope × abscissa + intercept) that the legacy formula
+    exploits remains valid, so only the coefficient-to-scaled-variable mapping needs
+    re-derivation.
 
     '
-  cost_paid: 'A small systematic approximation error (~0.27%) is introduced by the approximate barrier-form
-    correction used in the linearization step; this error is bounded and attributable entirely to the
-    approximation, not to the extraction formula itself.
+  cost_paid: 'A small systematic approximation error (~0.27%) is introduced by the
+    approximate barrier-form correction used in the linearization step; this error
+    is bounded and attributable entirely to the approximation, not to the extraction
+    formula itself.
 
     '
   preconditions:
-  - The governing physical equation must admit a linearization where a non-integer exponent is absorbed
-    into the vertical axis
-  - A bijective mapping between measured voltage and characteristic field (via a known conversion length)
-    must exist
+  - The governing physical equation must admit a linearization where a non-integer
+    exponent is absorbed into the vertical axis
+  - A bijective mapping between measured voltage and characteristic field (via a known
+    conversion length) must exist
   - Work-function-dependent scaling parameters must be available in closed form
-  - Pre-computed allowed and disallowed ranges for the scaled variable must exist under the relevant physical
-    model
+  - Pre-computed allowed and disallowed ranges for the scaled variable must exist
+    under the relevant physical model
   failure_modes:
-  - If the device exhibits non-ideal transport (e.g., series resistance), the current-voltage relation
-    is distorted and extracted scaled-field values fall outside physical bounds, correctly flagging the
-    device as non-orthodox but rendering all extracted parameters spurious
-  - If the approximation for the barrier-form correction factor is too crude for the operating regime,
-    the systematic error in extracted values may exceed acceptable tolerance
-  - If the linear fit range is chosen poorly, the extracted slope and intercept may not represent the
-    local behavior, degrading extraction accuracy
+  - If the device exhibits non-ideal transport (e.g., series resistance), the current-voltage
+    relation is distorted and extracted scaled-field values fall outside physical
+    bounds, correctly flagging the device as non-orthodox but rendering all extracted
+    parameters spurious
+  - If the approximation for the barrier-form correction factor is too crude for the
+    operating regime, the systematic error in extracted values may exceed acceptable
+    tolerance
+  - If the linear fit range is chosen poorly, the extracted slope and intercept may
+    not represent the local behavior, degrading extraction accuracy
 sources:
 - id: ARXIV-2006.07641
   title: Applying the field emission orthodoxy test to Murphy-Good plots
@@ -192,6 +210,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

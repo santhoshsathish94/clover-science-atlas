@@ -12,144 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 46a7663d5ec14f9fbef658549b2a798e4612aa81c6726f3e8ef0e78c53994881
-one_sentence_insight: PepGB treats peptide–protein interaction prediction as link prediction on a heterogeneous
-  graph, using attention-based message passing with random message masking and contrastive pre-training
-  to generalize to novel targets.
-the_trick: A DropMessage module randomly masks individual elements of the message-passing matrix during
-  GNN training via a Bernoulli distribution, then rescales by 1/(1−p) to preserve expectation, which prevents
-  the model from overfitting to redundant interaction patterns. This is combined with a contrastive pre-training
-  strategy on ~3.9 million unlabeled peptide sequences that produces robust node embeddings, and a dual-view
-  loss blending BCE with an AUC min-max-margin term for robustness to noisy and imbalanced labels.
-counterfactual: Without the graph formulation and DropMessage perturbation, the model overfits to redundant
-  interaction data and fails catastrophically on dissimilar test distributions, as prior sequence-based
-  deep learning approaches already demonstrate poor performance on novel targets or ligands. Without contrastive
-  pre-training, peptide embeddings lack the robustness needed to generalize across unseen biochemical
+one_sentence_insight: PepGB treats peptide–protein interaction prediction as link
+  prediction on a heterogeneous graph, using attention-based message passing with
+  random message masking and contrastive pre-training to generalize to novel targets.
+the_trick: A DropMessage module randomly masks individual elements of the message-passing
+  matrix during GNN training via a Bernoulli distribution, then rescales by 1/(1−p)
+  to preserve expectation, which prevents the model from overfitting to redundant
+  interaction patterns. This is combined with a contrastive pre-training strategy
+  on ~3.9 million unlabeled peptide sequences that produces robust node embeddings,
+  and a dual-view loss blending BCE with an AUC min-max-margin term for robustness
+  to noisy and imbalanced labels.
+counterfactual: Without the graph formulation and DropMessage perturbation, the model
+  overfits to redundant interaction data and fails catastrophically on dissimilar
+  test distributions, as prior sequence-based deep learning approaches already demonstrate
+  poor performance on novel targets or ligands. Without contrastive pre-training,
+  peptide embeddings lack the robustness needed to generalize across unseen biochemical
   space.
 enabling_conditions:
-- Heterogeneous graph with both peptide and protein nodes plus supplementary PPI edges to enable cross-protein
-  message passing of binding patterns.
-- Pre-trained protein language model (ESM) embeddings as initial node features, refined by contrastive
-  pre-training on millions of unlabeled sequences.
-- Cluster-based cross-validation splits ensuring no similar sequences leak between training and test sets.
-- Sufficient PPI edge density in the heterogeneous graph to support meaningful attention-weighted message
-  propagation.
+- Heterogeneous graph with both peptide and protein nodes plus supplementary PPI edges
+  to enable cross-protein message passing of binding patterns.
+- Pre-trained protein language model (ESM) embeddings as initial node features, refined
+  by contrastive pre-training on millions of unlabeled sequences.
+- Cluster-based cross-validation splits ensuring no similar sequences leak between
+  training and test sets.
+- Sufficient PPI edge density in the heterogeneous graph to support meaningful attention-weighted
+  message propagation.
 problem_structure:
-  objects: A heterogeneous bipartite graph with peptide nodes (sequences ≤50 residues) and protein nodes,
-    connected by known peptide–protein interaction (PepPI) edges (prime prediction targets) and supplementary
-    protein–protein interaction (PPI) edges. Each node carries a high-dimensional embedding initialized
-    from a protein language model.
-  unknown: A binary link-prediction map assigning interaction probability to every potential peptide–protein
-    pair, with a secondary variant predicting relative binding affinity rankings among peptide analogs.
-  constraints: Experimental interaction data is limited in size, imbalanced in distribution, and noisy
-    (including unreliable "unknown" negatives). Peptides are partially unstructured in isolation and undergo
-    large conformational changes upon binding, precluding reliable structure-based modeling. In lead optimization,
-    binding affinity assays produce extremely uneven local graph topology.
-  objective: Maximize AUC and AUPR for predicting novel peptide–protein interactions under strict cluster-based
-    splits (novel protein, novel peptide, novel pair) where no similar sequences appear in both train
-    and test sets.
-  regime: Small-data, high-noise, class-imbalanced regime with limited labeled interactions relative to
-    the vast unexplored biochemical space; the model must extrapolate to dissimilar distributions rather
-    than interpolate within seen data.
-  invariants: The expectation of the message matrix is preserved under DropMessage masking (E[M_dropped]
-    = M). The dual-view loss maintains a convex combination structure L = η·L_BCE + (1−η)·L_AUC. Attention
-    coefficients remain normalized over each node's neighborhood.
+  objects: A heterogeneous bipartite graph with peptide nodes (sequences ≤50 residues)
+    and protein nodes, connected by known peptide–protein interaction (PepPI) edges
+    (prime prediction targets) and supplementary protein–protein interaction (PPI)
+    edges. Each node carries a high-dimensional embedding initialized from a protein
+    language model.
+  unknown: A binary link-prediction map assigning interaction probability to every
+    potential peptide–protein pair, with a secondary variant predicting relative binding
+    affinity rankings among peptide analogs.
+  constraints: Experimental interaction data is limited in size, imbalanced in distribution,
+    and noisy (including unreliable "unknown" negatives). Peptides are partially unstructured
+    in isolation and undergo large conformational changes upon binding, precluding
+    reliable structure-based modeling. In lead optimization, binding affinity assays
+    produce extremely uneven local graph topology.
+  objective: Maximize AUC and AUPR for predicting novel peptide–protein interactions
+    under strict cluster-based splits (novel protein, novel peptide, novel pair) where
+    no similar sequences appear in both train and test sets.
+  regime: Small-data, high-noise, class-imbalanced regime with limited labeled interactions
+    relative to the vast unexplored biochemical space; the model must extrapolate
+    to dissimilar distributions rather than interpolate within seen data.
+  invariants: The expectation of the message matrix is preserved under DropMessage
+    masking (E[M_dropped] = M). The dual-view loss maintains a convex combination
+    structure L = η·L_BCE + (1−η)·L_AUC. Attention coefficients remain normalized
+    over each node's neighborhood.
 failed_attempts:
 - approach: Structure-based docking tools (GalaxyPepDock, MDockPeP, HPEPDOCK)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Docking tools are computationally time-consuming and unsuitable for high-throughput virtual
-    screening across vast biochemical space, making them impractical for early-stage discovery where millions
-    of candidates must be evaluated.
+  why_it_failed: Docking tools are computationally time-consuming and unsuitable for
+    high-throughput virtual screening across vast biochemical space, making them impractical
+    for early-stage discovery where millions of candidates must be evaluated.
   span: s:006
 - approach: Advanced structure-based methods including AlphaFold-multimers
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Peptides are often partially unstructured in isolation and exhibit huge conformational
-    changes upon binding, which creates a discontinuity between the unbound structural input and the bound
-    conformation, hindering systematic modeling of binding activities from structural perspectives.
+  why_it_failed: Peptides are often partially unstructured in isolation and exhibit
+    huge conformational changes upon binding, which creates a discontinuity between
+    the unbound structural input and the bound conformation, hindering systematic
+    modeling of binding activities from structural perspectives.
   span: s:006
-- approach: Sequence-based deep learning approaches (CNN and self-attention models like CAMP)
+- approach: Sequence-based deep learning approaches (CNN and self-attention models
+    like CAMP)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Despite strong performance on random-split benchmarks, these models perform poorly on
-    dissimilar data compared to their training sets, particularly for novel targets or ligands, because
-    biological data contains redundant interactions that leak between train and test sets, leading to
-    over-optimistic evaluation and inability to extrapolate to truly novel biochemical space.
+  why_it_failed: Despite strong performance on random-split benchmarks, these models
+    perform poorly on dissimilar data compared to their training sets, particularly
+    for novel targets or ligands, because biological data contains redundant interactions
+    that leak between train and test sets, leading to over-optimistic evaluation and
+    inability to extrapolate to truly novel biochemical space.
   span: s:006
 operator_interface:
   requires:
-  - A heterogeneous graph with typed node sets and typed edge sets supporting attention-weighted message
-    passing
-  - Pre-trained node embeddings from a sequence or feature encoder (e.g., a language model) providing
-    initial representations
-  - A binary or ranked link-prediction target with potentially imbalanced positive/negative edge distributions
+  - A heterogeneous graph with typed node sets and typed edge sets supporting attention-weighted
+    message passing
+  - Pre-trained node embeddings from a sequence or feature encoder (e.g., a language
+    model) providing initial representations
+  - A binary or ranked link-prediction target with potentially imbalanced positive/negative
+    edge distributions
   produces:
   - Robust node embeddings that generalize to dissimilar (cluster-held-out) test distributions
   - Link-prediction scores with improved AUC/AUPR under strict cluster-based cross-validation
-  - Error-tolerated directed edges for imbalanced affinity data via significance-thresholded analog connections
+  - Error-tolerated directed edges for imbalanced affinity data via significance-thresholded
+    analog connections
   conflicts_with:
   - Graphs with insufficient inter-node edges to enable meaningful message propagation
-  - Tasks where all candidate pairs are structurally isolated (zero-degree nodes receive no neighborhood
-    signal)
-  - Regimes where affinity differences between analogs fall below the significance threshold needed for
-    directed edge construction
+  - Tasks where all candidate pairs are structurally isolated (zero-degree nodes receive
+    no neighborhood signal)
+  - Regimes where affinity differences between analogs fall below the significance
+    threshold needed for directed edge construction
 operator_card:
   operator_class: equivariant_message_passing
-  abstract_form: 'A heterogeneous graph attention network with stochastic element-wise masking on the
-    message-passing matrix (preserving expectation via inverse-dropout rescaling), a dual-view loss combining
-    pointwise and ranking objectives, and contrastive pre-training on unlabeled nodes to produce robust
-    link-prediction embeddings that generalize under strict distribution-shift evaluation.
+  abstract_form: 'A heterogeneous graph attention network with stochastic element-wise
+    masking on the message-passing matrix (preserving expectation via inverse-dropout
+    rescaling), a dual-view loss combining pointwise and ranking objectives, and contrastive
+    pre-training on unlabeled nodes to produce robust link-prediction embeddings that
+    generalize under strict distribution-shift evaluation.
 
     '
-  before_state: 'A heterogeneous graph of typed nodes and edges with initial feature embeddings from a
-    pre-trained encoder, where training data is limited, imbalanced, and contains redundant similar entries
-    that cause naive message-passing models to overfit and fail to extrapolate to dissimilar test distributions.
+  before_state: 'A heterogeneous graph of typed nodes and edges with initial feature
+    embeddings from a pre-trained encoder, where training data is limited, imbalanced,
+    and contains redundant similar entries that cause naive message-passing models
+    to overfit and fail to extrapolate to dissimilar test distributions.
 
     '
-  obstacle: 'Standard message passing on a graph with redundant training entries overfits to local topology;
-    imbalanced edge distributions create uneven local neighborhoods that collapse inter-node information
-    flow; and sequence-based models without graph structure cannot share binding patterns across related
-    nodes, yielding poor generalization to novel entities.
+  obstacle: 'Standard message passing on a graph with redundant training entries overfits
+    to local topology; imbalanced edge distributions create uneven local neighborhoods
+    that collapse inter-node information flow; and sequence-based models without graph
+    structure cannot share binding patterns across related nodes, yielding poor generalization
+    to novel entities.
 
     '
-  transformation: '(1) Construct a heterogeneous graph with typed nodes and edges; (2) pre-train node
-    embeddings via contrastive learning (InfoNCE with embedding-level dropout augmentations) on a large
-    unlabeled corpus; (3) run graph attention message passing where each element of the message matrix
-    is independently masked by a Bernoulli(p) process and rescaled by 1/(1−p) to preserve expectation;
-    (4) optimize a dual-view loss combining binary cross-entropy with an AUC min-max-margin ranking loss;
-    (5) for imbalanced affinity data, construct directed edges between analogs exceeding a significance
-    threshold to restore message-passing connectivity.
+  transformation: '(1) Construct a heterogeneous graph with typed nodes and edges;
+    (2) pre-train node embeddings via contrastive learning (InfoNCE with embedding-level
+    dropout augmentations) on a large unlabeled corpus; (3) run graph attention message
+    passing where each element of the message matrix is independently masked by a
+    Bernoulli(p) process and rescaled by 1/(1−p) to preserve expectation; (4) optimize
+    a dual-view loss combining binary cross-entropy with an AUC min-max-margin ranking
+    loss; (5) for imbalanced affinity data, construct directed edges between analogs
+    exceeding a significance threshold to restore message-passing connectivity.
 
     '
-  invariant_exploited: 'Expectation preservation under Bernoulli masking (E[M·mask/(1−p)] = M) ensures
-    that stochastic perturbation does not bias the aggregated signal, allowing the model to regularize
-    by forcing redundancy-breaking feature diversity without shifting the expected message distribution.
+  invariant_exploited: 'Expectation preservation under Bernoulli masking (E[M·mask/(1−p)]
+    = M) ensures that stochastic perturbation does not bias the aggregated signal,
+    allowing the model to regularize by forcing redundancy-breaking feature diversity
+    without shifting the expected message distribution.
 
     '
-  cost_paid: 'Additional compute for contrastive pre-training on a large unlabeled corpus (~millions of
-    sequences); hyperparameter tuning of masking probability p and dual-loss mixing coefficient η; a cluster-based
-    evaluation protocol that reduces effective training set size by holding out entire similarity clusters;
-    and a minimum affinity-difference threshold (e.g., threefold) below which directed edges cannot be
-    constructed.
+  cost_paid: 'Additional compute for contrastive pre-training on a large unlabeled
+    corpus (~millions of sequences); hyperparameter tuning of masking probability
+    p and dual-loss mixing coefficient η; a cluster-based evaluation protocol that
+    reduces effective training set size by holding out entire similarity clusters;
+    and a minimum affinity-difference threshold (e.g., threefold) below which directed
+    edges cannot be constructed.
 
     '
   preconditions:
-  - Nodes must be representable as sequences or features encodable by a pre-trained model into initial
-    embeddings
-  - The graph must contain sufficient inter-node edges (of at least two types) to enable cross-type message
-    passing
-  - Training and test splits must be constructed via cluster-based partitioning to avoid redundant leakage
-  - For imbalanced affinity data, analog pairs must exhibit measurable differences exceeding a defined
-    significance threshold
+  - Nodes must be representable as sequences or features encodable by a pre-trained
+    model into initial embeddings
+  - The graph must contain sufficient inter-node edges (of at least two types) to
+    enable cross-type message passing
+  - Training and test splits must be constructed via cluster-based partitioning to
+    avoid redundant leakage
+  - For imbalanced affinity data, analog pairs must exhibit measurable differences
+    exceeding a defined significance threshold
   failure_modes:
-  - When the graph is too sparse (insufficient edges), message passing degenerates to isolated-node prediction
-    with no relational signal
-  - When analog affinity differences fall below the significance threshold, directed edge construction
-    fails and imbalanced topology remains unmitigated
-  - When node entities exceed the defined length/complexity bound, the pre-trained encoder may not produce
-    informative embeddings
-  - When the masking probability p is set too high, the variance of the rescaled messages becomes excessive,
-    destabilizing training
+  - When the graph is too sparse (insufficient edges), message passing degenerates
+    to isolated-node prediction with no relational signal
+  - When analog affinity differences fall below the significance threshold, directed
+    edge construction fails and imbalanced topology remains unmitigated
+  - When node entities exceed the defined length/complexity bound, the pre-trained
+    encoder may not produce informative embeddings
+  - When the masking probability p is set too high, the variance of the rescaled messages
+    becomes excessive, destabilizing training
 sources:
 - id: ARXIV-2401.14665
   title: 'PepGB: Facilitating peptide drug discovery via graph neural networks'
@@ -197,6 +217,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

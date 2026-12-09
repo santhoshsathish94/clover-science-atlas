@@ -12,110 +12,125 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d3e0af2c16ea14e0137a287a0fd8e4178b4468adc7e26fc89563660c5d993681
-one_sentence_insight: Any divergence function canonically induces a metric, a pair of conjugate connections,
-  and a cubic tensor by taking mixed third-order partial derivatives evaluated on the diagonal.
-the_trick: The asymmetry of a divergence's mixed third-order partials—comparing ∂_{ij,k}D versus ∂_{k,ij}D
-  at coincidence—directly yields a pair of conjugate connections whose difference is a totally symmetric
-  cubic tensor C. This cubic tensor then generates an entire one-parameter family of α-connections, all
-  mutually compatible with the metric derived from the same divergence.
-counterfactual: Without the divergence-to-connection pipeline, one would need to independently postulate
-  a metric and connection and then verify their conjugacy by brute-force checking the identity for all
-  vector-field triples. The construction guarantees conjugacy by design because all three geometric objects
-  are derived from the same scalar function D.
+one_sentence_insight: Any divergence function canonically induces a metric, a pair
+  of conjugate connections, and a cubic tensor by taking mixed third-order partial
+  derivatives evaluated on the diagonal.
+the_trick: The asymmetry of a divergence's mixed third-order partials—comparing ∂_{ij,k}D
+  versus ∂_{k,ij}D at coincidence—directly yields a pair of conjugate connections
+  whose difference is a totally symmetric cubic tensor C. This cubic tensor then generates
+  an entire one-parameter family of α-connections, all mutually compatible with the
+  metric derived from the same divergence.
+counterfactual: Without the divergence-to-connection pipeline, one would need to independently
+  postulate a metric and connection and then verify their conjugacy by brute-force
+  checking the identity for all vector-field triples. The construction guarantees
+  conjugacy by design because all three geometric objects are derived from the same
+  scalar function D.
 enabling_conditions:
 - Divergence D satisfies non-negativity with equality iff arguments coincide
 - First partials of D vanish on the diagonal θ = θ'
 - Negative cross-Hessian −∂_{·,i}∂_{·,j}D|_{θ=θ'} is positive-definite
 problem_structure:
-  objects: 'A smooth divergence function D(θ : θ'') on a differentiable manifold M × M, which induces
-    a Riemannian metric g, two affine connections ∇ and ∇*, and a cubic tensor C.'
-  unknown: The full conjugate-connection metric manifold (CCM) structure (M, g, ∇, ∇*) and the α-family
-    of connections extracted from D.
-  constraints: The conjugacy identity X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) must hold for all smooth vector
-    fields X, Y, Z. The induced metric must be positive-definite.
-  objective: Construct a canonical CCM from any valid divergence and characterize the resulting α-connection
-    family and flatness conditions.
-  regime: Finite-dimensional smooth statistical manifolds with arbitrary divergence functions; no asymptotic
-    or large-sample regime required.
-  invariants: The cubic tensor C_{ijk} is totally symmetric. Conjugate connections share the same constant
-    curvature κ. The Riemann tensors of α and −α connections satisfy a duality relation.
+  objects: 'A smooth divergence function D(θ : θ'') on a differentiable manifold M
+    × M, which induces a Riemannian metric g, two affine connections ∇ and ∇*, and
+    a cubic tensor C.'
+  unknown: The full conjugate-connection metric manifold (CCM) structure (M, g, ∇,
+    ∇*) and the α-family of connections extracted from D.
+  constraints: The conjugacy identity X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) must hold
+    for all smooth vector fields X, Y, Z. The induced metric must be positive-definite.
+  objective: Construct a canonical CCM from any valid divergence and characterize
+    the resulting α-connection family and flatness conditions.
+  regime: Finite-dimensional smooth statistical manifolds with arbitrary divergence
+    functions; no asymptotic or large-sample regime required.
+  invariants: The cubic tensor C_{ijk} is totally symmetric. Conjugate connections
+    share the same constant curvature κ. The Riemann tensors of α and −α connections
+    satisfy a duality relation.
 failed_attempts:
-- approach: Postulating a metric and connection independently and verifying conjugacy by brute-force
+- approach: Postulating a metric and connection independently and verifying conjugacy
+    by brute-force
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The conjugacy condition X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) is a strong constraint
-    that must hold for all triples of vector fields, making it nontrivial to ensure compatibility without
-    a constructive recipe that builds both connections from a single source.
+  why_it_failed: The conjugacy condition X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) is
+    a strong constraint that must hold for all triples of vector fields, making it
+    nontrivial to ensure compatibility without a constructive recipe that builds both
+    connections from a single source.
   span: s:002
-- approach: Deriving a metric from D and then separately searching for a compatible connection
+- approach: Deriving a metric from D and then separately searching for a compatible
+    connection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A divergence is a priori just a scalar function on M × M carrying no explicit connection
-    or parallel transport, so there is no natural pathway from the analytic data of D to a differentiable-manifold
-    structure with well-defined parallel transport without the third-order derivative construction.
+  why_it_failed: A divergence is a priori just a scalar function on M × M carrying
+    no explicit connection or parallel transport, so there is no natural pathway from
+    the analytic data of D to a differentiable-manifold structure with well-defined
+    parallel transport without the third-order derivative construction.
   span: s:027
 operator_interface:
   requires:
-  - A smooth divergence D on a manifold M satisfying non-negativity with diagonal equality, vanishing
-    first partials on the diagonal, and positive-definite negative cross-Hessian at coincidence
-  - The divergence must be at least C³ in both argument slots so that mixed third-order partials exist
-    at θ = θ'
+  - A smooth divergence D on a manifold M satisfying non-negativity with diagonal
+    equality, vanishing first partials on the diagonal, and positive-definite negative
+    cross-Hessian at coincidence
+  - The divergence must be at least C³ in both argument slots so that mixed third-order
+    partials exist at θ = θ'
   produces:
-  - A conjugate connection manifold (M, g, ∇, ∇*) with metric g derived from second cross-partials of
-    D and connections from third mixed partials
+  - A conjugate connection manifold (M, g, ∇, ∇*) with metric g derived from second
+    cross-partials of D and connections from third mixed partials
   - A totally symmetric cubic tensor C encoding the asymmetry of D
   - A one-parameter family of α-connections Γ^α interpolating between ∇ and ∇*
   conflicts_with:
-  - D is symmetric in its arguments, causing C to vanish and collapsing the α-family to a single self-conjugate
-    connection
-  - The cross-Hessian of D at coincidence is not positive-definite, so the induced g is not a valid Riemannian
-    metric
+  - D is symmetric in its arguments, causing C to vanish and collapsing the α-family
+    to a single self-conjugate connection
+  - The cross-Hessian of D at coincidence is not positive-definite, so the induced
+    g is not a valid Riemannian metric
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A scalar asymmetric divergence function on a product space is canonically re-represented
-    as a full conjugate-connection manifold structure (metric, dual affine connections, cubic tensor,
-    and a one-parameter α-family) by extracting mixed third-order partial derivatives evaluated at the
-    diagonal coincidence point.
+  abstract_form: 'A scalar asymmetric divergence function on a product space is canonically
+    re-represented as a full conjugate-connection manifold structure (metric, dual
+    affine connections, cubic tensor, and a one-parameter α-family) by extracting
+    mixed third-order partial derivatives evaluated at the diagonal coincidence point.
 
     '
-  before_state: 'A smooth, potentially asymmetric, non-negative scalar function D(θ, θ'') on M × M vanishing
-    on the diagonal, with no explicit metric, connection, or parallel transport defined.
+  before_state: 'A smooth, potentially asymmetric, non-negative scalar function D(θ,
+    θ'') on M × M vanishing on the diagonal, with no explicit metric, connection,
+    or parallel transport defined.
 
     '
-  obstacle: 'A divergence is a priori just a scalar on M × M; constructing a conjugate pair of connections
-    compatible with a metric via the identity X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) requires satisfying
-    a strong constraint for all vector-field triples, which cannot be met by independently postulating
-    metric and connections.
+  obstacle: 'A divergence is a priori just a scalar on M × M; constructing a conjugate
+    pair of connections compatible with a metric via the identity X g(Y,Z) = g(∇_X
+    Y, Z) + g(Y, ∇*_X Z) requires satisfying a strong constraint for all vector-field
+    triples, which cannot be met by independently postulating metric and connections.
 
     '
-  transformation: 'Evaluate mixed second-order cross-partials −∂_i∂_j D at θ = θ'' to obtain the metric
-    g; evaluate mixed third-order partials −∂_{ij,k} D and −∂_{k,ij} D at coincidence to obtain a pair
-    of conjugate affine connections; their difference yields a totally symmetric cubic tensor C; the α-family
-    Γ^α = Γ^0 − (α/2)C interpolates continuously between the two connections.
+  transformation: 'Evaluate mixed second-order cross-partials −∂_i∂_j D at θ = θ''
+    to obtain the metric g; evaluate mixed third-order partials −∂_{ij,k} D and −∂_{k,ij}
+    D at coincidence to obtain a pair of conjugate affine connections; their difference
+    yields a totally symmetric cubic tensor C; the α-family Γ^α = Γ^0 − (α/2)C interpolates
+    continuously between the two connections.
 
     '
-  invariant_exploited: 'Symmetry of mixed partial derivatives (Schwarz''s theorem) guarantees that the
-    conjugacy identity X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) is automatically satisfied, because both
-    sides reduce to the same third-order partials of D rearranged by permutation symmetry.
+  invariant_exploited: 'Symmetry of mixed partial derivatives (Schwarz''s theorem)
+    guarantees that the conjugacy identity X g(Y,Z) = g(∇_X Y, Z) + g(Y, ∇*_X Z) is
+    automatically satisfied, because both sides reduce to the same third-order partials
+    of D rearranged by permutation symmetry.
 
     '
-  cost_paid: 'Requires D to be at least C³-smooth in both argument slots; the construction is local (defined
-    by derivatives at coincidence) so global topological information of M is not captured; when D is symmetric
-    the cubic tensor vanishes and the α-family degenerates, losing the dual-connection richness.
+  cost_paid: 'Requires D to be at least C³-smooth in both argument slots; the construction
+    is local (defined by derivatives at coincidence) so global topological information
+    of M is not captured; when D is symmetric the cubic tensor vanishes and the α-family
+    degenerates, losing the dual-connection richness.
 
     '
   preconditions:
-  - D is a smooth divergence (non-negative, diagonal-zero, positive-definite cross-Hessian at coincidence)
+  - D is a smooth divergence (non-negative, diagonal-zero, positive-definite cross-Hessian
+    at coincidence)
   - D is at least three-times continuously differentiable in both argument slots
   failure_modes:
-  - Cross-Hessian of D at coincidence is not positive-definite, so the induced metric is degenerate or
-    indefinite
-  - D is symmetric in its arguments, causing the cubic tensor C to vanish and the α-family to collapse
-    to a single self-conjugate (Levi-Civita) connection
-  - D fails the non-negativity or diagonal-vanishing axioms, so the extracted metric or connections are
-    ill-defined
+  - Cross-Hessian of D at coincidence is not positive-definite, so the induced metric
+    is degenerate or indefinite
+  - D is symmetric in its arguments, causing the cubic tensor C to vanish and the
+    α-family to collapse to a single self-conjugate (Levi-Civita) connection
+  - D fails the non-negativity or diagonal-vanishing axioms, so the extracted metric
+    or connections are ill-defined
 sources:
 - id: ARXIV-1808.08271
   title: An elementary introduction to information geometry
@@ -163,6 +178,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,147 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c342a86c017e4db6f28d341a80fc423833bfab180cde61623ed0e0b3f5eab271
-one_sentence_insight: Bariatric surgery tripled the rate of achieving near-normal blood sugar in obese
-  diabetic patients compared to intensive medication alone, with benefits appearing before significant
-  weight loss.
-the_trick: The trial demonstrated that bariatric surgery produces rapid glycemic improvement within 3
-  months—before maximal weight loss is achieved—proving the mechanism involves physiologic alterations
-  in gut hormones and insulin sensitivity beyond mere caloric restriction. This temporal dissociation
-  between weight loss and glucose normalization was the key evidence that surgery works through metabolic
-  reprogramming, not just reduced intake.
-counterfactual: Without the surgical physiological intervention, patients receiving intensive medical
-  therapy alone showed only gradual improvement that attenuated over the final 6 months, requiring increased
-  use of hypoglycemic medications to achieve modest HbA1c reduction. The pharmacological approach could
-  not replicate the rapid gut-hormone-driven insulin sensitization that surgery provided.
+one_sentence_insight: Bariatric surgery tripled the rate of achieving near-normal
+  blood sugar in obese diabetic patients compared to intensive medication alone, with
+  benefits appearing before significant weight loss.
+the_trick: The trial demonstrated that bariatric surgery produces rapid glycemic improvement
+  within 3 months—before maximal weight loss is achieved—proving the mechanism involves
+  physiologic alterations in gut hormones and insulin sensitivity beyond mere caloric
+  restriction. This temporal dissociation between weight loss and glucose normalization
+  was the key evidence that surgery works through metabolic reprogramming, not just
+  reduced intake.
+counterfactual: Without the surgical physiological intervention, patients receiving
+  intensive medical therapy alone showed only gradual improvement that attenuated
+  over the final 6 months, requiring increased use of hypoglycemic medications to
+  achieve modest HbA1c reduction. The pharmacological approach could not replicate
+  the rapid gut-hormone-driven insulin sensitization that surgery provided.
 enabling_conditions:
-- Randomized controlled trial design with intensive medical therapy as active comparator rather than placebo
-- Moderately obese population (BMI 27–43) with established uncontrolled type 2 diabetes (mean HbA1c 9.2%)
-- Two distinct surgical procedures (Roux-en-Y gastric bypass and sleeve gastrectomy) enabling cross-validation
-  of mechanism
+- Randomized controlled trial design with intensive medical therapy as active comparator
+  rather than placebo
+- Moderately obese population (BMI 27–43) with established uncontrolled type 2 diabetes
+  (mean HbA1c 9.2%)
+- Two distinct surgical procedures (Roux-en-Y gastric bypass and sleeve gastrectomy)
+  enabling cross-validation of mechanism
 - Objective primary endpoint (HbA1c ≤ 6.0%) resistant to open-label performance bias
-- 12-month follow-up sufficient to capture temporal dissociation between weight loss and glycemic improvement
+- 12-month follow-up sufficient to capture temporal dissociation between weight loss
+  and glycemic improvement
 problem_structure:
-  objects: Obese patients with uncontrolled type 2 diabetes (BMI 27–43, mean disease duration >8 years,
-    mean HbA1c 9.2%), three treatment arms (intensive medical therapy, Roux-en-Y gastric bypass + medical
-    therapy, sleeve gastrectomy + medical therapy), and measured biomarkers (HbA1c, fasting glucose, insulin,
-    HOMA-IR, lipids, blood pressure, high-sensitivity CRP).
-  unknown: The proportion of patients achieving HbA1c ≤ 6.0% at 12 months in each arm, and whether bariatric
-    surgery provides superior glycemic control to optimized pharmacological management in moderately obese
-    patients with established diabetes.
-  constraints: Patients had advanced disease (mean duration >8 years) with coexisting microvascular complications
-    (retinopathy 14–22%, nephropathy 14–29%), making reversal of insulin resistance a non-trivial physiological
-    challenge. Open-label design precluded blinding but objective lab endpoints mitigated assessment bias.
-  objective: Maximize the proportion of patients achieving HbA1c ≤ 6.0% at 12 months while reducing dependence
-    on glucose-lowering, lipid-lowering, and antihypertensive medications.
-  regime: Moderate obesity (BMI 27–43) with established, uncontrolled type 2 diabetes over 12 months of
-    follow-up—a population where prior observational evidence was ambiguous and pharmacological optimization
-    had not been rigorously compared to surgical intervention.
-  invariants: Baseline HbA1c, diabetes duration, and medication burden were balanced across randomized
-    arms. The primary endpoint (HbA1c ≤ 6.0%) was identical across arms. Insulin resistance (HOMA-IR)
-    and systemic inflammation (hsCRP) served as mechanistic invariants tracked across all groups.
+  objects: Obese patients with uncontrolled type 2 diabetes (BMI 27–43, mean disease
+    duration >8 years, mean HbA1c 9.2%), three treatment arms (intensive medical therapy,
+    Roux-en-Y gastric bypass + medical therapy, sleeve gastrectomy + medical therapy),
+    and measured biomarkers (HbA1c, fasting glucose, insulin, HOMA-IR, lipids, blood
+    pressure, high-sensitivity CRP).
+  unknown: The proportion of patients achieving HbA1c ≤ 6.0% at 12 months in each
+    arm, and whether bariatric surgery provides superior glycemic control to optimized
+    pharmacological management in moderately obese patients with established diabetes.
+  constraints: Patients had advanced disease (mean duration >8 years) with coexisting
+    microvascular complications (retinopathy 14–22%, nephropathy 14–29%), making reversal
+    of insulin resistance a non-trivial physiological challenge. Open-label design
+    precluded blinding but objective lab endpoints mitigated assessment bias.
+  objective: Maximize the proportion of patients achieving HbA1c ≤ 6.0% at 12 months
+    while reducing dependence on glucose-lowering, lipid-lowering, and antihypertensive
+    medications.
+  regime: Moderate obesity (BMI 27–43) with established, uncontrolled type 2 diabetes
+    over 12 months of follow-up—a population where prior observational evidence was
+    ambiguous and pharmacological optimization had not been rigorously compared to
+    surgical intervention.
+  invariants: Baseline HbA1c, diabetes duration, and medication burden were balanced
+    across randomized arms. The primary endpoint (HbA1c ≤ 6.0%) was identical across
+    arms. Insulin resistance (HOMA-IR) and systemic inflammation (hsCRP) served as
+    mechanistic invariants tracked across all groups.
 failed_attempts:
-- approach: Observational studies reporting bariatric surgery remission rates of 55–95% using liberal
-    definitions of remission
+- approach: Observational studies reporting bariatric surgery remission rates of 55–95%
+    using liberal definitions of remission
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Observational studies used liberal definitions of remission (e.g., fasting plasma glucose
-    ≤125 mg/dL) or lacked biochemical evidence, and could not control for confounding factors such as
-    patient selection bias, postoperative lifestyle changes, or regression to the mean, making it impossible
-    to isolate the causal effect of surgery from intensive medical therapy.
+  why_it_failed: Observational studies used liberal definitions of remission (e.g.,
+    fasting plasma glucose ≤125 mg/dL) or lacked biochemical evidence, and could not
+    control for confounding factors such as patient selection bias, postoperative
+    lifestyle changes, or regression to the mean, making it impossible to isolate
+    the causal effect of surgery from intensive medical therapy.
   span: s:024
-- approach: Single prior randomized trial comparing medical therapy with gastric banding in early-stage
-    diabetes
+- approach: Single prior randomized trial comparing medical therapy with gastric banding
+    in early-stage diabetes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The prior randomized trial involved patients with early diabetes (<2 years duration)
-    and mild severity (HbA1c <7.5%), making it difficult to generalize to more advanced disease; the STAMPEDE
-    population had average disease duration >8 years with major coexisting illnesses, representing a fundamentally
-    different regime where prior results could not be extrapolated.
+  why_it_failed: The prior randomized trial involved patients with early diabetes
+    (<2 years duration) and mild severity (HbA1c <7.5%), making it difficult to generalize
+    to more advanced disease; the STAMPEDE population had average disease duration
+    >8 years with major coexisting illnesses, representing a fundamentally different
+    regime where prior results could not be extrapolated.
   span: s:024
-- approach: Intensive medical therapy alone (lifestyle counseling, home monitoring, newer drugs including
-    incretin analogues)
+- approach: Intensive medical therapy alone (lifestyle counseling, home monitoring,
+    newer drugs including incretin analogues)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Patients receiving intensive medical therapy alone showed only gradual improvement with
-    attenuation over the final 6 months, and required increased use of hypoglycemic medications to achieve
-    modest HbA1c reduction, indicating that pharmacological optimization hits a ceiling in advanced disease
-    where the underlying insulin resistance cannot be overcome by drug escalation alone.
+  why_it_failed: Patients receiving intensive medical therapy alone showed only gradual
+    improvement with attenuation over the final 6 months, and required increased use
+    of hypoglycemic medications to achieve modest HbA1c reduction, indicating that
+    pharmacological optimization hits a ceiling in advanced disease where the underlying
+    insulin resistance cannot be overcome by drug escalation alone.
   span: s:017
 operator_interface:
   requires:
-  - A chronic homeostatic-regulation failure where incremental pharmacological escalation shows diminishing
-    returns (attenuation over time)
+  - A chronic homeostatic-regulation failure where incremental pharmacological escalation
+    shows diminishing returns (attenuation over time)
   - A measurable biomarker with a clear threshold for success (e.g., HbA1c ≤ 6.0%)
-  - A comparator arm receiving optimized standard-of-care to establish the incremental benefit
+  - A comparator arm receiving optimized standard-of-care to establish the incremental
+    benefit
   - Sufficient baseline disease severity to demonstrate differential improvement
   produces:
-  - Rapid biomarker normalization (within 3 months) exceeding the trajectory achievable by incremental
-    pharmacological escalation alone
-  - Quantified reduction in medication burden (fewer agents per day) alongside biomarker improvement
-  - Multi-parameter cardiometabolic risk-factor co-improvement (glucose, lipids, blood pressure, inflammation)
+  - Rapid biomarker normalization (within 3 months) exceeding the trajectory achievable
+    by incremental pharmacological escalation alone
+  - Quantified reduction in medication burden (fewer agents per day) alongside biomarker
+    improvement
+  - Multi-parameter cardiometabolic risk-factor co-improvement (glucose, lipids, blood
+    pressure, inflammation)
   conflicts_with:
-  - Cases where the structural intervention carries unacceptable procedural risk relative to the disease
-    severity
-  - Situations where the biomarker improvement is solely attributable to the secondary effect (e.g., weight
-    loss) rather than the primary mechanistic pathway, invalidating the claimed mechanism
+  - Cases where the structural intervention carries unacceptable procedural risk relative
+    to the disease severity
+  - Situations where the biomarker improvement is solely attributable to the secondary
+    effect (e.g., weight loss) rather than the primary mechanistic pathway, invalidating
+    the claimed mechanism
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: structural_physiological_reprogramming
-  abstract_form: 'A structural anatomical intervention reprograms the underlying physiological control
-    system—altering hormonal signaling, organ-level feedback loops, and inflammatory tone—producing rapid
-    multi-parameter homeostatic correction that exceeds the asymptotic ceiling of incremental pharmacological
-    escalation on the same regulatory loop.
+  abstract_form: 'A structural anatomical intervention reprograms the underlying physiological
+    control system—altering hormonal signaling, organ-level feedback loops, and inflammatory
+    tone—producing rapid multi-parameter homeostatic correction that exceeds the asymptotic
+    ceiling of incremental pharmacological escalation on the same regulatory loop.
 
     '
-  before_state: 'A chronic homeostatic-regulation failure in a multi-variable physiological system, where
-    incremental pharmacological inputs to the same regulatory loop produce diminishing returns over time
-    (glycemic control attenuates despite increasing medication burden).
+  before_state: 'A chronic homeostatic-regulation failure in a multi-variable physiological
+    system, where incremental pharmacological inputs to the same regulatory loop produce
+    diminishing returns over time (glycemic control attenuates despite increasing
+    medication burden).
 
     '
-  obstacle: 'The regulatory loop has become refractory to incremental pharmacological inputs: each additional
-    drug pushes the system marginally but the loop''s gain decreases, and the medication burden itself
-    introduces adverse feedback (hypoglycemia, polypharmacy). No amount of dose escalation on the existing
-    input channel can restore set-point regulation.
+  obstacle: 'The regulatory loop has become refractory to incremental pharmacological
+    inputs: each additional drug pushes the system marginally but the loop''s gain
+    decreases, and the medication burden itself introduces adverse feedback (hypoglycemia,
+    polypharmacy). No amount of dose escalation on the existing input channel can
+    restore set-point regulation.
 
     '
-  transformation: 'Apply a structural anatomical modification that physically reconfigures the signaling
-    topology of the regulatory system—altering the anatomical pathway through which endogenous signals
-    propagate—thereby changing the system''s transfer function rather than merely adding an external input
-    to the existing (saturated) loop.
+  transformation: 'Apply a structural anatomical modification that physically reconfigures
+    the signaling topology of the regulatory system—altering the anatomical pathway
+    through which endogenous signals propagate—thereby changing the system''s transfer
+    function rather than merely adding an external input to the existing (saturated)
+    loop.
 
     '
-  invariant_exploited: 'The temporal dissociation between the intervention and the secondary downstream
-    effect (maximal weight loss) proves that the primary mechanism operates through direct alteration
-    of the regulatory loop''s structure (gut-hormone signaling, insulin sensitivity, inflammatory tone)
-    rather than through the secondary caloric-restriction pathway, establishing a causal decomposition
-    of the intervention''s effects.
+  invariant_exploited: 'The temporal dissociation between the intervention and the
+    secondary downstream effect (maximal weight loss) proves that the primary mechanism
+    operates through direct alteration of the regulatory loop''s structure (gut-hormone
+    signaling, insulin sensitivity, inflammatory tone) rather than through the secondary
+    caloric-restriction pathway, establishing a causal decomposition of the intervention''s
+    effects.
 
     '
-  cost_paid: 'Irreversible structural anatomical alteration; procedural risk including reoperation (4
-    reoperations observed); open-label design introducing performance bias; short follow-up (12 months)
-    leaving long-term durability and late complication profiles unverified.
+  cost_paid: 'Irreversible structural anatomical alteration; procedural risk including
+    reoperation (4 reoperations observed); open-label design introducing performance
+    bias; short follow-up (12 months) leaving long-term durability and late complication
+    profiles unverified.
 
     '
   preconditions:
-  - The target regulatory system must be in a state of chronic maladaptation where incremental pharmacological
-    inputs show diminishing returns
-  - A measurable biomarker with a defined threshold must exist to quantify the system's return to homeostasis
-  - The structural intervention must produce a temporal signature (rapid onset) distinguishable from the
-    secondary downstream effects
-  - A rigorous comparator arm receiving optimized standard-of-care must be available to isolate the incremental
-    benefit
+  - The target regulatory system must be in a state of chronic maladaptation where
+    incremental pharmacological inputs show diminishing returns
+  - A measurable biomarker with a defined threshold must exist to quantify the system's
+    return to homeostasis
+  - The structural intervention must produce a temporal signature (rapid onset) distinguishable
+    from the secondary downstream effects
+  - A rigorous comparator arm receiving optimized standard-of-care must be available
+    to isolate the incremental benefit
   failure_modes:
-  - If the biomarker improvement is driven entirely by the secondary effect (e.g., weight loss) rather
-    than the primary structural mechanism, the claimed causal pathway is invalidated
-  - Long-term durability may degrade as compensatory physiological adaptations override the initial structural
-    reprogramming
-  - Procedural complications (leaks, strictures, nutritional deficiencies) may offset the metabolic benefit
-    in higher-risk populations
-  - The intervention may fail to address the root cause if the regulatory failure is driven by factors
-    outside the restructured anatomical pathway
+  - If the biomarker improvement is driven entirely by the secondary effect (e.g.,
+    weight loss) rather than the primary structural mechanism, the claimed causal
+    pathway is invalidated
+  - Long-term durability may degrade as compensatory physiological adaptations override
+    the initial structural reprogramming
+  - Procedural complications (leaks, strictures, nutritional deficiencies) may offset
+    the metabolic benefit in higher-risk populations
+  - The intervention may fail to address the root cause if the regulatory failure
+    is driven by factors outside the restructured anatomical pathway
 sources:
 - id: PMC-3372918
-  title: Bariatric Surgery versus Intensive Medical Therapy in Obese Patients with Diabetes
+  title: Bariatric Surgery versus Intensive Medical Therapy in Obese Patients with
+    Diabetes
   url: https://doi.org/10.1056/nejmoa1200225
 solves:
 - P-bariatric-surgery-versus-intensive-medical-therapy-in-ob
@@ -194,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

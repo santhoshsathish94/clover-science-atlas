@@ -12,135 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7daaf12b909a9a89b1775087422fbe121984b13afae5fbccfa06dd119e812808
-one_sentence_insight: PDLP reformulates large-scale linear programming as a matrix-free primal-dual minimax
-  optimization problem, enabling solutions with billions of nonzeros on a single machine.
-the_trick: 'The algorithm layers five targeted enhancements onto standard PDHG: diagonal preconditioning
-  to balance the constraint matrix, adaptive step sizes that grow or shrink dynamically, a restart scheme
-  triggered by normalized duality gap decay to force linear convergence, primal weight updates that balance
-  iterate movement, and a feasibility polishing step. Together these convert a slow-converging first-order
-  method into one that reaches 1% optimality gaps with near-exact feasibility on instances up to 6.3 billion
-  nonzeros.'
-counterfactual: Without the restart scheme, adaptive step sizes, and preconditioning, PDLP suffers roughly
-  a 75× speed penalty compared to its enhanced version on standard benchmarks, making it impractical for
-  large instances. Standard PDHG alone converges too slowly and cannot reliably produce feasible solutions
-  to useful precision.
+one_sentence_insight: PDLP reformulates large-scale linear programming as a matrix-free
+  primal-dual minimax optimization problem, enabling solutions with billions of nonzeros
+  on a single machine.
+the_trick: 'The algorithm layers five targeted enhancements onto standard PDHG: diagonal
+  preconditioning to balance the constraint matrix, adaptive step sizes that grow
+  or shrink dynamically, a restart scheme triggered by normalized duality gap decay
+  to force linear convergence, primal weight updates that balance iterate movement,
+  and a feasibility polishing step. Together these convert a slow-converging first-order
+  method into one that reaches 1% optimality gaps with near-exact feasibility on instances
+  up to 6.3 billion nonzeros.'
+counterfactual: Without the restart scheme, adaptive step sizes, and preconditioning,
+  PDLP suffers roughly a 75× speed penalty compared to its enhanced version on standard
+  benchmarks, making it impractical for large instances. Standard PDHG alone converges
+  too slowly and cannot reliably produce feasible solutions to useful precision.
 enabling_conditions:
-- The LP must be expressible in a primal-dual minimax formulation amenable to first-order methods.
-- The constraint matrix must be sparse enough that matrix-free operations (sparse matvec) are cheap relative
-  to dense factorizations.
+- The LP must be expressible in a primal-dual minimax formulation amenable to first-order
+  methods.
+- The constraint matrix must be sparse enough that matrix-free operations (sparse
+  matvec) are cheap relative to dense factorizations.
 - Diagonal preconditioning must be able to meaningfully balance the matrix entries.
-- A normalized duality gap metric must be computable to trigger restarts and monitor convergence.
-- A post-hoc feasibility polishing step must exist to recover near-exact primal and dual feasibility from
-  approximate iterates.
+- A normalized duality gap metric must be computable to trigger restarts and monitor
+  convergence.
+- A post-hoc feasibility polishing step must exist to recover near-exact primal and
+  dual feasibility from approximate iterates.
 problem_structure:
-  objects: 'A large sparse linear program in standard form: minimize c^T x subject to Ax = b, x >= 0,
-    with dual variables y for the equality constraints. The constraint matrix A can have up to 6.3 billion
-    nonzeros.'
-  unknown: The primal-dual optimal pair (x*, y*) that minimizes the objective c^T x while satisfying primal
-    feasibility (Ax = b, x >= 0) and dual feasibility (A^T y + s = c, s >= 0) to a specified optimality
-    gap (e.g., 1%).
-  constraints: Primal feasibility (Ax = b, x >= 0) and dual feasibility (A^T y + s = c, s >= 0) must hold.
-    Memory is bounded by single-machine RAM, ruling out dense factorizations. The method must be matrix-free
-    to exploit sparsity.
-  objective: Minimize the duality gap (primal objective minus dual objective) to below a target tolerance
-    (e.g., 1% relative gap) while driving primal and dual feasibility violations below 10^{-8}.
-  regime: Extremely large-scale sparse LPs with millions to billions of nonzeros, where memory (not iteration
-    count) is the primary bottleneck and traditional factorization-based methods exceed available RAM.
-  invariants: The duality gap is non-negative and monotonically decreases under PDHG updates. The normalized
-    duality gap serves as a restart trigger. The weighted distance between primal and dual iterates is
-    balanced via the primal weight ω.
+  objects: 'A large sparse linear program in standard form: minimize c^T x subject
+    to Ax = b, x >= 0, with dual variables y for the equality constraints. The constraint
+    matrix A can have up to 6.3 billion nonzeros.'
+  unknown: The primal-dual optimal pair (x*, y*) that minimizes the objective c^T
+    x while satisfying primal feasibility (Ax = b, x >= 0) and dual feasibility (A^T
+    y + s = c, s >= 0) to a specified optimality gap (e.g., 1%).
+  constraints: Primal feasibility (Ax = b, x >= 0) and dual feasibility (A^T y + s
+    = c, s >= 0) must hold. Memory is bounded by single-machine RAM, ruling out dense
+    factorizations. The method must be matrix-free to exploit sparsity.
+  objective: Minimize the duality gap (primal objective minus dual objective) to below
+    a target tolerance (e.g., 1% relative gap) while driving primal and dual feasibility
+    violations below 10^{-8}.
+  regime: Extremely large-scale sparse LPs with millions to billions of nonzeros,
+    where memory (not iteration count) is the primary bottleneck and traditional factorization-based
+    methods exceed available RAM.
+  invariants: The duality gap is non-negative and monotonically decreases under PDHG
+    updates. The normalized duality gap serves as a restart trigger. The weighted
+    distance between primal and dual iterates is balanced via the primal weight ω.
 failed_attempts:
 - approach: Interior-point methods (IPMs) with sparse matrix factorization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: IPMs require sparse matrix factorizations whose memory consumption grows superlinearly
-    with problem size, frequently exceeding available RAM on instances with millions or billions of nonzeros,
-    making them infeasible for the largest LPs.
+  why_it_failed: IPMs require sparse matrix factorizations whose memory consumption
+    grows superlinearly with problem size, frequently exceeding available RAM on instances
+    with millions or billions of nonzeros, making them infeasible for the largest
+    LPs.
   span: s:004
 - approach: Simplex method
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While more memory-efficient than IPMs, simplex methods often require prohibitively many
-    iterations to converge on very large instances, and they are difficult to parallelize on modern multithreaded
-    or GPU hardware.
+  why_it_failed: While more memory-efficient than IPMs, simplex methods often require
+    prohibitively many iterations to converge on very large instances, and they are
+    difficult to parallelize on modern multithreaded or GPU hardware.
   span: s:004
-- approach: Standard first-order methods (e.g., SCS 3.27) without restart or adaptive enhancements
+- approach: Standard first-order methods (e.g., SCS 3.27) without restart or adaptive
+    enhancements
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Standard PDHG-based solvers converge slowly without restarts and adaptive step sizes,
-    and they fail to reach high numerical precision in reasonable timeframes; for example, SCS terminated
-    quickly on the irish-electricity instance but returned a solution with significant objective value
-    error.
+  why_it_failed: Standard PDHG-based solvers converge slowly without restarts and
+    adaptive step sizes, and they fail to reach high numerical precision in reasonable
+    timeframes; for example, SCS terminated quickly on the irish-electricity instance
+    but returned a solution with significant objective value error.
   span: s:006
 operator_interface:
   requires:
-  - Problem expressible as a convex-concave minimax (saddle-point) formulation with a linear coupling
-    operator
-  - Coupling operator admits cheap matrix-free matvec and transpose-matvec (sparse or structured)
-  - Diagonal preconditioners exist that can approximately balance row and column scales of the coupling
-    operator
+  - Problem expressible as a convex-concave minimax (saddle-point) formulation with
+    a linear coupling operator
+  - Coupling operator admits cheap matrix-free matvec and transpose-matvec (sparse
+    or structured)
+  - Diagonal preconditioners exist that can approximately balance row and column scales
+    of the coupling operator
   produces:
-  - Approximately optimal primal-dual pair with controllable duality gap (e.g., 1%) and near-exact primal/dual
-    feasibility (error < 1e-8)
-  - Memory footprint scaling linearly in nonzeros of the coupling operator, independent of factorization
-    fill-in
+  - Approximately optimal primal-dual pair with controllable duality gap (e.g., 1%)
+    and near-exact primal/dual feasibility (error < 1e-8)
+  - Memory footprint scaling linearly in nonzeros of the coupling operator, independent
+    of factorization fill-in
   conflicts_with:
   - Problems requiring exact (machine-precision) feasibility or exact optimality certification
-  - Coupling operators where diagonal preconditioning cannot achieve sufficient balance (extreme ill-conditioning
-    beyond diagonal scaling)
+  - Coupling operators where diagonal preconditioning cannot achieve sufficient balance
+    (extreme ill-conditioning beyond diagonal scaling)
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Reformulate a constrained optimization problem as a convex-concave saddle-point problem
-    and solve it via a preconditioned, adaptively restarted primal-dual splitting iteration with dynamic
-    step-size control and feasibility polishing.
+  abstract_form: 'Reformulate a constrained optimization problem as a convex-concave
+    saddle-point problem and solve it via a preconditioned, adaptively restarted primal-dual
+    splitting iteration with dynamic step-size control and feasibility polishing.
 
     '
-  before_state: 'A constrained optimization problem whose constraint coupling operator is too large for
-    dense or sparse factorization within available memory, and whose standard decomposition-based solvers
-    either stall in iteration count or exhaust memory during factorization.
+  before_state: 'A constrained optimization problem whose constraint coupling operator
+    is too large for dense or sparse factorization within available memory, and whose
+    standard decomposition-based solvers either stall in iteration count or exhaust
+    memory during factorization.
 
     '
-  obstacle: 'First-order splitting methods on saddle-point formulations converge sublinearly and lack
-    a reliable stopping criterion, making them unable to reach high-precision feasibility or optimality
-    in practice; the step size must satisfy a spectral-norm bound that is pessimistic or intractable to
-    estimate, causing either divergence or glacial convergence.
+  obstacle: 'First-order splitting methods on saddle-point formulations converge sublinearly
+    and lack a reliable stopping criterion, making them unable to reach high-precision
+    feasibility or optimality in practice; the step size must satisfy a spectral-norm
+    bound that is pessimistic or intractable to estimate, causing either divergence
+    or glacial convergence.
 
     '
-  transformation: '(1) Diagonal preconditioning rescales the coupling operator to approximate row-column
-    balance. (2) An adaptive step-size rule grows the step when a local stability condition holds and
-    shrinks it (with abort) when violated, replacing the static spectral-norm bound. (3) A restart scheme
-    triggered by sufficient or necessary decay of a normalized duality gap forces linear convergence.
-    (4) A primal weight updated by log-scale exponential smoothing balances the weighted distance traveled
-    by primal and dual iterates. (5) A final feasibility-polishing step projects the iterate onto near-exact
-    primal and dual feasibility.
+  transformation: '(1) Diagonal preconditioning rescales the coupling operator to
+    approximate row-column balance. (2) An adaptive step-size rule grows the step
+    when a local stability condition holds and shrinks it (with abort) when violated,
+    replacing the static spectral-norm bound. (3) A restart scheme triggered by sufficient
+    or necessary decay of a normalized duality gap forces linear convergence. (4)
+    A primal weight updated by log-scale exponential smoothing balances the weighted
+    distance traveled by primal and dual iterates. (5) A final feasibility-polishing
+    step projects the iterate onto near-exact primal and dual feasibility.
 
     '
-  invariant_exploited: 'The convex-concave minimax structure guarantees that the normalized duality gap
-    upper-bounds both primal and dual suboptimality, enabling a single scalar to govern restart decisions;
-    the saddle-point geometry ensures that balanced primal-dual weighting (via the adaptive weight) yields
-    a contraction in the weighted distance metric.
+  invariant_exploited: 'The convex-concave minimax structure guarantees that the normalized
+    duality gap upper-bounds both primal and dual suboptimality, enabling a single
+    scalar to govern restart decisions; the saddle-point geometry ensures that balanced
+    primal-dual weighting (via the adaptive weight) yields a contraction in the weighted
+    distance metric.
 
     '
-  cost_paid: 'Each iteration costs only two sparse matvecs (no factorization), but achieving 1% optimality
-    gap on billion-nonzero instances requires millions of iterations over days of wall-clock time; the
-    method trades iteration cost for memory scalability, and the final solution is approximate (not exact)
-    before polishing.
+  cost_paid: 'Each iteration costs only two sparse matvecs (no factorization), but
+    achieving 1% optimality gap on billion-nonzero instances requires millions of
+    iterations over days of wall-clock time; the method trades iteration cost for
+    memory scalability, and the final solution is approximate (not exact) before polishing.
 
     '
   preconditions:
-  - Problem admits a convex-concave saddle-point (minimax) formulation with a linear coupling operator
+  - Problem admits a convex-concave saddle-point (minimax) formulation with a linear
+    coupling operator
   - Coupling operator supports efficient matrix-free matvec and transpose-matvec
-  - Diagonal (row/column) scaling can meaningfully improve the condition number of the coupling operator
+  - Diagonal (row/column) scaling can meaningfully improve the condition number of
+    the coupling operator
   - A normalized duality gap can be computed cheaply from current iterates
   failure_modes:
-  - Coupling operator is so ill-conditioned that diagonal preconditioning provides negligible improvement,
-    causing extremely slow convergence
-  - Problem requires exact feasibility (e.g., strict flow conservation) and the polishing step fails to
-    reach machine-precision satisfaction
-  - The minimax formulation is not available or the problem lacks convex-concave structure (e.g., nonconvex
-    constraints)
-  - Adaptive step-size oscillation prevents sustained growth, trapping the method at a small step size
-    with negligible progress
+  - Coupling operator is so ill-conditioned that diagonal preconditioning provides
+    negligible improvement, causing extremely slow convergence
+  - Problem requires exact feasibility (e.g., strict flow conservation) and the polishing
+    step fails to reach machine-precision satisfaction
+  - The minimax formulation is not available or the problem lacks convex-concave structure
+    (e.g., nonconvex constraints)
+  - Adaptive step-size oscillation prevents sustained growth, trapping the method
+    at a small step size with negligible progress
 sources:
 - id: ARXIV-2501.07018
   title: 'PDLP: a practical first-order method for large-scale linear programming'
@@ -188,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

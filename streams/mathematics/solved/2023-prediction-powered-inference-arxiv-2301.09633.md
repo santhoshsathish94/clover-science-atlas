@@ -12,132 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a43d3c10a76027e21bb4e39d8d32124ff1e1f07c46b47098785160d47b687114
-one_sentence_insight: A rectifier built from a small labeled dataset corrects the bias of abundant ML
-  predictions, yielding valid confidence intervals that shrink as prediction accuracy improves.
-the_trick: Define a problem-specific rectifier Δ that measures the expected prediction error on the small
-  gold-standard labeled set, then construct a confidence set for Δ using standard off-the-shelf tools.
-  Form the prediction-powered confidence set by Minkowski-summing the rectifier's confidence set with
-  a confidence set built from the large unlabeled prediction pool, so that every source of prediction
-  bias is systematically subtracted out without any assumptions on the ML model.
-counterfactual: Without the rectifier, one must either blindly trust predictions as ground truth—producing
-  intervals that are invalid because uncorrected biases go undetected—or discard predictions entirely,
-  yielding valid but unnecessarily wide intervals that waste the abundant unlabeled data.
+one_sentence_insight: A rectifier built from a small labeled dataset corrects the
+  bias of abundant ML predictions, yielding valid confidence intervals that shrink
+  as prediction accuracy improves.
+the_trick: Define a problem-specific rectifier Δ that measures the expected prediction
+  error on the small gold-standard labeled set, then construct a confidence set for
+  Δ using standard off-the-shelf tools. Form the prediction-powered confidence set
+  by Minkowski-summing the rectifier's confidence set with a confidence set built
+  from the large unlabeled prediction pool, so that every source of prediction bias
+  is systematically subtracted out without any assumptions on the ML model.
+counterfactual: Without the rectifier, one must either blindly trust predictions as
+  ground truth—producing intervals that are invalid because uncorrected biases go
+  undetected—or discard predictions entirely, yielding valid but unnecessarily wide
+  intervals that waste the abundant unlabeled data.
 enabling_conditions:
-- The prediction rule f must be trained independently of the observed labeled and unlabeled data used
-  at inference time.
-- The target estimand must be expressible as the solution to a convex optimization problem with a nondegenerate
-  subgradient optimality condition.
-- Standard mild regularity conditions for the central limit theorem must hold so that off-the-shelf confidence
-  intervals are asymptotically valid.
+- The prediction rule f must be trained independently of the observed labeled and
+  unlabeled data used at inference time.
+- The target estimand must be expressible as the solution to a convex optimization
+  problem with a nondegenerate subgradient optimality condition.
+- Standard mild regularity conditions for the central limit theorem must hold so that
+  off-the-shelf confidence intervals are asymptotically valid.
 problem_structure:
-  objects: A small labeled dataset of n gold-standard observations (Xᵢ, Yᵢ) paired with ML predictions
-    f(Xᵢ), and a large unlabeled dataset of N predictions f(X̃ᵢ) with no gold-standard outcomes.
-  unknown: A population parameter θ* (e.g., mean, quantile, mode, or regression coefficient) defined as
-    the solution to a convex estimation problem.
-  constraints: The prediction function f is a black box with no distributional or parametric assumptions
-    allowed; the labeled and unlabeled sets are independent of f's training data; the convex problem must
-    be nondegenerate at θ*.
-  objective: Construct a confidence set C^PP for θ* that achieves coverage at least 1 − α with no assumptions
-    on the data distribution or ML model, while minimizing interval width.
-  regime: Semi-supervised regime where n (labeled) is small relative to N (unlabeled predictions); asymptotic
-    validity relies on CLT-based intervals in both n and N.
-  invariants: The rectifier Δ captures the systematic prediction bias; the Minkowski-sum construction
-    guarantees that the final confidence set contains θ* with probability ≥ 1 − α regardless of prediction
-    quality.
+  objects: A small labeled dataset of n gold-standard observations (Xᵢ, Yᵢ) paired
+    with ML predictions f(Xᵢ), and a large unlabeled dataset of N predictions f(X̃ᵢ)
+    with no gold-standard outcomes.
+  unknown: A population parameter θ* (e.g., mean, quantile, mode, or regression coefficient)
+    defined as the solution to a convex estimation problem.
+  constraints: The prediction function f is a black box with no distributional or
+    parametric assumptions allowed; the labeled and unlabeled sets are independent
+    of f's training data; the convex problem must be nondegenerate at θ*.
+  objective: Construct a confidence set C^PP for θ* that achieves coverage at least
+    1 − α with no assumptions on the data distribution or ML model, while minimizing
+    interval width.
+  regime: Semi-supervised regime where n (labeled) is small relative to N (unlabeled
+    predictions); asymptotic validity relies on CLT-based intervals in both n and
+    N.
+  invariants: The rectifier Δ captures the systematic prediction bias; the Minkowski-sum
+    construction guarantees that the final confidence set contains θ* with probability
+    ≥ 1 − α regardless of prediction quality.
 failed_attempts:
 - approach: Imputation approach (treat ML predictions as gold-standard measurements)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Treating predictions as ground truth produces confidence intervals that are far too narrow
-    and systematically biased because prediction errors go uncorrected, leading to invalid statistical
-    conclusions.
+  why_it_failed: Treating predictions as ground truth produces confidence intervals
+    that are far too narrow and systematically biased because prediction errors go
+    uncorrected, leading to invalid statistical conclusions.
   span: s:003
 - approach: Classical approach (ignore predictions, use only the small labeled dataset)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Discarding abundant predictions and relying solely on the scarce labeled data yields
-    valid but wide confidence intervals that severely limit the scope of possible discoveries.
+  why_it_failed: Discarding abundant predictions and relying solely on the scarce
+    labeled data yields valid but wide confidence intervals that severely limit the
+    scope of possible discoveries.
   span: s:003
 - approach: Semiparametric / AIPW-style debiasing methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work on semiparametric inference and missing data required parametric assumptions
-    about the relationship between the prediction model and the true response, preventing a fully black-box
-    protocol that works with any ML system without case-by-case analysis.
+  why_it_failed: Prior work on semiparametric inference and missing data required
+    parametric assumptions about the relationship between the prediction model and
+    the true response, preventing a fully black-box protocol that works with any ML
+    system without case-by-case analysis.
   span: s:019
 - approach: Semi-supervised estimation with many unlabeled points
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing semi-supervised methods focused on efficiency in semiparametric or high-dimensional
-    regimes and made assumptions about the predictive model or the data-generating distribution, rather
-    than providing a standardized black-box protocol.
+  why_it_failed: Existing semi-supervised methods focused on efficiency in semiparametric
+    or high-dimensional regimes and made assumptions about the predictive model or
+    the data-generating distribution, rather than providing a standardized black-box
+    protocol.
   span: s:018
 operator_interface:
   requires:
-  - A convex estimation problem whose solution θ* satisfies a subgradient optimality condition (nondegeneracy)
+  - A convex estimation problem whose solution θ* satisfies a subgradient optimality
+    condition (nondegeneracy)
   - A prediction function f independent of the labeled data (trained on separate data)
-  - A small labeled dataset of size n with gold-standard outcomes and a large unlabeled dataset of size
-    N with predictions only
-  - Off-the-shelf confidence-interval machinery (CLT-based or otherwise) applicable to both the rectifier
-    and the prediction-based subgradient mean
+  - A small labeled dataset of size n with gold-standard outcomes and a large unlabeled
+    dataset of size N with predictions only
+  - Off-the-shelf confidence-interval machinery (CLT-based or otherwise) applicable
+    to both the rectifier and the prediction-based subgradient mean
   produces:
-  - A confidence set C^PP containing θ* with probability ≥ 1 − α, valid under zero assumptions on the
-    ML model or data distribution
-  - Interval widths proportional to σ²_{f−Y} (prediction-error variance), strictly tighter than classical
-    widths proportional to σ²_Y whenever the predictor is informative
+  - A confidence set C^PP containing θ* with probability ≥ 1 − α, valid under zero
+    assumptions on the ML model or data distribution
+  - Interval widths proportional to σ²_{f−Y} (prediction-error variance), strictly
+    tighter than classical widths proportional to σ²_Y whenever the predictor is informative
   conflicts_with:
-  - Prediction function f is trained on the same labeled data used for rectification (dependence invalidates
-    the CLT argument)
-  - Estimation problem is non-convex or degenerate (subgradient optimality condition fails)
-  - Predictions are uninformative (σ²_{f−Y} ≈ σ²_Y), yielding no variance reduction over the classical
-    approach
+  - Prediction function f is trained on the same labeled data used for rectification
+    (dependence invalidates the CLT argument)
+  - Estimation problem is non-convex or degenerate (subgradient optimality condition
+    fails)
+  - Predictions are uninformative (σ²_{f−Y} ≈ σ²_Y), yielding no variance reduction
+    over the classical approach
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Reparameterize a noisy estimator as the sum of a cheap large-sample proxy and a small-sample
-    residual correction, so that the variance of the final estimate scales with the residual variance
-    rather than the raw outcome variance.
+  abstract_form: 'Reparameterize a noisy estimator as the sum of a cheap large-sample
+    proxy and a small-sample residual correction, so that the variance of the final
+    estimate scales with the residual variance rather than the raw outcome variance.
 
     '
-  before_state: 'A target parameter θ* defined as the solution to a convex estimation problem, with access
-    to a small labeled dataset (size n) and a large unlabeled dataset (size N) accompanied by imperfect
-    predictions from an arbitrary black-box model.
+  before_state: 'A target parameter θ* defined as the solution to a convex estimation
+    problem, with access to a small labeled dataset (size n) and a large unlabeled
+    dataset (size N) accompanied by imperfect predictions from an arbitrary black-box
+    model.
 
     '
-  obstacle: 'The only unbiased estimator uses the small labeled set and yields wide confidence intervals;
-    the only low-variance estimator uses predictions as ground truth but carries uncorrected bias proportional
-    to prediction error. No method simultaneously achieves validity and variance reduction without parametric
-    assumptions on the predictor.
+  obstacle: 'The only unbiased estimator uses the small labeled set and yields wide
+    confidence intervals; the only low-variance estimator uses predictions as ground
+    truth but carries uncorrected bias proportional to prediction error. No method
+    simultaneously achieves validity and variance reduction without parametric assumptions
+    on the predictor.
 
     '
-  transformation: 'Define a rectifier Δ as the expected prediction error on labeled data, construct a
-    confidence set for Δ from the small labeled sample, construct a confidence set for the prediction-based
-    subgradient mean from the large unlabeled sample, then form the Minkowski sum of these two confidence
-    sets to yield a prediction-powered confidence set that is valid by construction.
+  transformation: 'Define a rectifier Δ as the expected prediction error on labeled
+    data, construct a confidence set for Δ from the small labeled sample, construct
+    a confidence set for the prediction-based subgradient mean from the large unlabeled
+    sample, then form the Minkowski sum of these two confidence sets to yield a prediction-powered
+    confidence set that is valid by construction.
 
     '
-  invariant_exploited: 'The algebraic identity θ* = E[f(X)] − Δ decomposes the target into a term estimable
-    from abundant unlabeled predictions and a correction term estimable from scarce labeled data; the
-    variance of the correction scales as σ²_{f−Y}/n rather than σ²_Y/n, exploiting the inequality σ²_{f−Y}
-    ≤ σ²_Y whenever predictions carry signal.
+  invariant_exploited: 'The algebraic identity θ* = E[f(X)] − Δ decomposes the target
+    into a term estimable from abundant unlabeled predictions and a correction term
+    estimable from scarce labeled data; the variance of the correction scales as σ²_{f−Y}/n
+    rather than σ²_Y/n, exploiting the inequality σ²_{f−Y} ≤ σ²_Y whenever predictions
+    carry signal.
 
     '
-  cost_paid: 'Requires a small labeled dataset (size n) to estimate the rectifier; when predictions are
-    uninformative (σ²_{f−Y} ≈ σ²_Y) the variance reduction vanishes and the method reverts to classical
-    efficiency, though validity is never compromised.
+  cost_paid: 'Requires a small labeled dataset (size n) to estimate the rectifier;
+    when predictions are uninformative (σ²_{f−Y} ≈ σ²_Y) the variance reduction vanishes
+    and the method reverts to classical efficiency, though validity is never compromised.
 
     '
   preconditions:
-  - The estimation problem is convex and nondegenerate (θ* satisfies the subgradient optimality condition)
-  - The prediction function f is independent of the labeled data used to estimate the rectifier
-  - Standard CLT regularity conditions hold for both the rectifier and the prediction-based subgradient
-    mean
+  - The estimation problem is convex and nondegenerate (θ* satisfies the subgradient
+    optimality condition)
+  - The prediction function f is independent of the labeled data used to estimate
+    the rectifier
+  - Standard CLT regularity conditions hold for both the rectifier and the prediction-based
+    subgradient mean
   failure_modes:
-  - Prediction function is trained on the same labeled data, breaking the independence assumption and
-    invalidating the CLT-based confidence sets
-  - Estimation problem is non-convex or degenerate, so the subgradient optimality condition fails and
-    the Minkowski-sum construction does not guarantee coverage
-  - Predictions are pure noise (σ²_{f−Y} ≈ σ²_Y), yielding no variance reduction over the classical approach
-    (validity preserved, efficiency lost)
+  - Prediction function is trained on the same labeled data, breaking the independence
+    assumption and invalidating the CLT-based confidence sets
+  - Estimation problem is non-convex or degenerate, so the subgradient optimality
+    condition fails and the Minkowski-sum construction does not guarantee coverage
+  - Predictions are pure noise (σ²_{f−Y} ≈ σ²_Y), yielding no variance reduction over
+    the classical approach (validity preserved, efficiency lost)
 sources:
 - id: ARXIV-2301.09633
   title: Prediction-powered inference
@@ -181,6 +198,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

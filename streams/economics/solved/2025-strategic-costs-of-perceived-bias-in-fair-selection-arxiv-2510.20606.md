@@ -12,134 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 718a040a6c0d0c5e8b0b84305b9e1a7e71d58cee60f4111bb57e7b725b041853
-one_sentence_insight: When groups differ in perceived post-selection value, rational effort gaps propagate
-  backward through fair selection to reproduce disparities.
-the_trick: Model the valuation gap as a single scaling parameter ρ ∈ (0,1] applied to the advantaged group's
-  distribution, then solve for the unique symmetric Nash equilibrium in the large-agent limit. This yields
-  closed-form effort thresholds that expose exactly how ρ, selectivity c, and group proportion α jointly
-  determine representation and welfare without any institutional bias.
-counterfactual: Without the valuation-scaling lens, disparities under fair selection are attributed entirely
-  to structural barriers or entirely to individual choice, with no quantitative bridge connecting perceived
-  opportunity differences to measurable effort gaps.
+one_sentence_insight: When groups differ in perceived post-selection value, rational
+  effort gaps propagate backward through fair selection to reproduce disparities.
+the_trick: Model the valuation gap as a single scaling parameter ρ ∈ (0,1] applied
+  to the advantaged group's distribution, then solve for the unique symmetric Nash
+  equilibrium in the large-agent limit. This yields closed-form effort thresholds
+  that expose exactly how ρ, selectivity c, and group proportion α jointly determine
+  representation and welfare without any institutional bias.
+counterfactual: Without the valuation-scaling lens, disparities under fair selection
+  are attributed entirely to structural barriers or entirely to individual choice,
+  with no quantitative bridge connecting perceived opportunity differences to measurable
+  effort gaps.
 enabling_conditions:
-- Institutions have perfect, unbiased information about observable merit (no noisy group-dependent beliefs)
-- Effort translates perfectly into observable merit with no measurement noise or differential evaluation
-  quality
-- Large-agent limit (n → ∞) admits a unique symmetric Nash equilibrium with closed-form thresholds
-- Valuation bias is captured by a single interpretable scaling parameter ρ applied to one group's distribution
+- Institutions have perfect, unbiased information about observable merit (no noisy
+  group-dependent beliefs)
+- Effort translates perfectly into observable merit with no measurement noise or differential
+  evaluation quality
+- Large-agent limit (n → ∞) admits a unique symmetric Nash equilibrium with closed-form
+  thresholds
+- Valuation bias is captured by a single interpretable scaling parameter ρ applied
+  to one group's distribution
 problem_structure:
-  objects: Two-group contest with n rational agents split into advantaged (G₁, proportion 1−α) and disadvantaged
-    (G₂, proportion α) groups, each drawing private valuations from group-specific distributions p₁ and
-    p₂(v) = (1/ρ)p₁(v/ρ), competing for c·n indistinguishable spots via effort-based merit.
-  unknown: 'Equilibrium effort thresholds as closed-form functions of (c, α, p₁, p₂), plus derived macro
-    metrics: representation ratio, social welfare ratio, and institutional revenue.'
-  constraints: Selection is based solely on observable merit (symmetric, group-blind). Valuation distributions
-    are linked by a single scaling parameter ρ ∈ (0,1]. Equilibrium must be symmetric Nash in the large-agent
-    limit with finite-n convergence at rate O(√(log n / n)).
-  objective: Prove existence and uniqueness of symmetric Nash equilibrium, derive closed-form macro metrics,
-    and formulate fairness-aware constrained optimization trading off selectivity c against bias reduction
-    ρ.
-  regime: Large-population asymptotic regime (n → ∞) with finite-n convergence guarantees; static single-stage
-    contest with perfect institutional information.
-  invariants: Expected valuation ratio E[v|G₂]/E[v|G₁] = ρ is preserved by construction. Maximum effort
-    ratio between groups scales as (1/ρ)², a quadratic amplification invariant of the uniform-valuation
-    case. Total selected agents equals c·n by design.
+  objects: Two-group contest with n rational agents split into advantaged (G₁, proportion
+    1−α) and disadvantaged (G₂, proportion α) groups, each drawing private valuations
+    from group-specific distributions p₁ and p₂(v) = (1/ρ)p₁(v/ρ), competing for c·n
+    indistinguishable spots via effort-based merit.
+  unknown: 'Equilibrium effort thresholds as closed-form functions of (c, α, p₁, p₂),
+    plus derived macro metrics: representation ratio, social welfare ratio, and institutional
+    revenue.'
+  constraints: Selection is based solely on observable merit (symmetric, group-blind).
+    Valuation distributions are linked by a single scaling parameter ρ ∈ (0,1]. Equilibrium
+    must be symmetric Nash in the large-agent limit with finite-n convergence at rate
+    O(√(log n / n)).
+  objective: Prove existence and uniqueness of symmetric Nash equilibrium, derive
+    closed-form macro metrics, and formulate fairness-aware constrained optimization
+    trading off selectivity c against bias reduction ρ.
+  regime: Large-population asymptotic regime (n → ∞) with finite-n convergence guarantees;
+    static single-stage contest with perfect institutional information.
+  invariants: Expected valuation ratio E[v|G₂]/E[v|G₁] = ρ is preserved by construction.
+    Maximum effort ratio between groups scales as (1/ρ)², a quadratic amplification
+    invariant of the uniform-valuation case. Total selected agents equals c·n by design.
 failed_attempts:
 - approach: Statistical discrimination models (Arrow, Phelps, Coate-Loury)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These models generate disparities through imperfect and group-dependent beliefs about
-    identical underlying abilities, but they assume noisy institutional information, making it impossible
-    to isolate perception-driven effort gaps from belief-driven discrimination.
+  why_it_failed: These models generate disparities through imperfect and group-dependent
+    beliefs about identical underlying abilities, but they assume noisy institutional
+    information, making it impossible to isolate perception-driven effort gaps from
+    belief-driven discrimination.
   span: s:023
 - approach: All-pay auction and Tullock contest literature
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This literature characterizes Nash equilibria and optimal contest design but typically
-    assumes bias in efforts (headstarts, multiplicative biases) rather than in valuations, and often assumes
-    all agents' valuations are known, leaving the valuation-gap mechanism unmodeled.
+  why_it_failed: This literature characterizes Nash equilibria and optimal contest
+    design but typically assumes bias in efforts (headstarts, multiplicative biases)
+    rather than in valuations, and often assumes all agents' valuations are known,
+    leaving the valuation-gap mechanism unmodeled.
   span: s:027
 - approach: Strategic classification and strategic ranking frameworks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Strategic classification lets agents alter features to game a published classifier but
-    has no competition among agents; strategic ranking has competition but assumes all agents share the
-    same valuation, so neither captures asymmetric group valuations under competitive dynamics.
+  why_it_failed: Strategic classification lets agents alter features to game a published
+    classifier but has no competition among agents; strategic ranking has competition
+    but assumes all agents share the same valuation, so neither captures asymmetric
+    group valuations under competitive dynamics.
   span: s:034
 operator_interface:
   requires:
-  - Two or more competing populations whose post-selection value distributions differ by a known or estimable
-    scaling parameter ρ ∈ (0,1]
-  - A competitive selection mechanism with a known selectivity fraction c and group proportions α, 1−α
-  - Large-population (or sufficiently large finite-n) regime where symmetric Nash equilibrium exists and
-    is unique
-  - Effort-to-merit translation is noiseless (observable merit is a deterministic function of effort)
+  - Two or more competing populations whose post-selection value distributions differ
+    by a known or estimable scaling parameter ρ ∈ (0,1]
+  - A competitive selection mechanism with a known selectivity fraction c and group
+    proportions α, 1−α
+  - Large-population (or sufficiently large finite-n) regime where symmetric Nash
+    equilibrium exists and is unique
+  - Effort-to-merit translation is noiseless (observable merit is a deterministic
+    function of effort)
   produces:
   - Closed-form equilibrium effort thresholds as explicit functions of (c, α, ρ, p₁)
   - Closed-form representation ratio, social welfare ratio, and institutional revenue
-  - Finite-n convergence guarantee at rate O(√(log n / n)) to the large-population equilibrium
-  - Actionable policy frontier trading selectivity against bias reduction under fairness constraints
+  - Finite-n convergence guarantee at rate O(√(log n / n)) to the large-population
+    equilibrium
+  - Actionable policy frontier trading selectivity against bias reduction under fairness
+    constraints
   conflicts_with:
-  - Settings where effort-to-merit translation involves measurement noise or differential evaluation quality
-    across groups
-  - Dynamic settings where beliefs about post-selection value evolve endogenously over time (feedback
-    loops)
-  - Bias structures that are not captured by a single multiplicative scaling parameter (e.g., variance-based
-    or additive skews)
-  - Small-population regimes where finite-n equilibrium may not converge to the symmetric solution
+  - Settings where effort-to-merit translation involves measurement noise or differential
+    evaluation quality across groups
+  - Dynamic settings where beliefs about post-selection value evolve endogenously
+    over time (feedback loops)
+  - Bias structures that are not captured by a single multiplicative scaling parameter
+    (e.g., variance-based or additive skews)
+  - Small-population regimes where finite-n equilibrium may not converge to the symmetric
+    solution
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Model a competitive selection process as a two-population all-pay contest where asymmetric
-    valuation distributions (related by a single scaling parameter) drive rational effort divergence,
-    then solve for the unique symmetric Nash equilibrium in the large-agent limit to obtain closed-form
-    macro-level outcome ratios.
+  abstract_form: 'Model a competitive selection process as a two-population all-pay
+    contest where asymmetric valuation distributions (related by a single scaling
+    parameter) drive rational effort divergence, then solve for the unique symmetric
+    Nash equilibrium in the large-agent limit to obtain closed-form macro-level outcome
+    ratios.
 
     '
-  before_state: 'Two populations with different valuation distributions compete for a fixed fraction of
-    indistinguishable slots under a merit-blind selection rule; observed outcome disparities exist but
-    cannot be decomposed into perception-driven versus belief-driven components.
+  before_state: 'Two populations with different valuation distributions compete for
+    a fixed fraction of indistinguishable slots under a merit-blind selection rule;
+    observed outcome disparities exist but cannot be decomposed into perception-driven
+    versus belief-driven components.
 
     '
-  obstacle: 'No existing framework simultaneously incorporates (a) asymmetric group-specific valuations,
-    (b) competitive contest dynamics among agents, and (c) perfect unbiased institutional information—each
-    prior tradition captures at most two of these, leaving perception-driven effort gaps unquantifiable.
+  obstacle: 'No existing framework simultaneously incorporates (a) asymmetric group-specific
+    valuations, (b) competitive contest dynamics among agents, and (c) perfect unbiased
+    institutional information—each prior tradition captures at most two of these,
+    leaving perception-driven effort gaps unquantifiable.
 
     '
-  transformation: 'Encode the valuation asymmetry as a single scaling parameter ρ applied to one group''s
-    distribution, set up a large-population contest with selectivity c and group proportions α, prove
-    existence and uniqueness of a symmetric Nash equilibrium, derive closed-form effort thresholds, and
-    propagate these through the selection rule to yield closed-form representation, welfare, and revenue
-    ratios; then formulate a constrained optimization over (c, ρ) under fairness rules.
+  transformation: 'Encode the valuation asymmetry as a single scaling parameter ρ
+    applied to one group''s distribution, set up a large-population contest with selectivity
+    c and group proportions α, prove existence and uniqueness of a symmetric Nash
+    equilibrium, derive closed-form effort thresholds, and propagate these through
+    the selection rule to yield closed-form representation, welfare, and revenue ratios;
+    then formulate a constrained optimization over (c, ρ) under fairness rules.
 
     '
-  invariant_exploited: 'The symmetric Nash equilibrium in the large-agent limit is unique and converges
-    at rate O(√(log n / n)), allowing exact finite-population corrections; the scaling structure of the
-    valuation distributions preserves a single degree of freedom (ρ) that governs all downstream macro
-    metrics through polynomial amplification (effort ratio scales as 1/ρ²).
+  invariant_exploited: 'The symmetric Nash equilibrium in the large-agent limit is
+    unique and converges at rate O(√(log n / n)), allowing exact finite-population
+    corrections; the scaling structure of the valuation distributions preserves a
+    single degree of freedom (ρ) that governs all downstream macro metrics through
+    polynomial amplification (effort ratio scales as 1/ρ²).
 
     '
-  cost_paid: 'Requires large-population approximation (finite-n corrections exist but add logarithmic
-    factors); assumes static one-shot interaction with no belief updating; restricts bias to a single
-    multiplicative scaling parameter, excluding richer distributional distortions; assumes noiseless effort-to-merit
-    translation.
+  cost_paid: 'Requires large-population approximation (finite-n corrections exist
+    but add logarithmic factors); assumes static one-shot interaction with no belief
+    updating; restricts bias to a single multiplicative scaling parameter, excluding
+    richer distributional distortions; assumes noiseless effort-to-merit translation.
 
     '
   preconditions:
-  - Valuation distributions for competing populations are known or estimable and related by a tractable
-    parametric family (e.g., scaling)
-  - Selection mechanism is merit-blind and competitive with a well-defined selectivity fraction
+  - Valuation distributions for competing populations are known or estimable and related
+    by a tractable parametric family (e.g., scaling)
+  - Selection mechanism is merit-blind and competitive with a well-defined selectivity
+    fraction
   - Population is large enough for symmetric Nash equilibrium to exist and be unique
-  - Effort translates deterministically into observable merit without group-dependent noise
+  - Effort translates deterministically into observable merit without group-dependent
+    noise
   failure_modes:
-  - Dynamic feedback loops where perceived value updates based on realized outcomes are not captured (static
-    model only)
-  - Bias structures involving variance changes, additive shifts, or non-parametric distributional distortions
-    that a single ρ cannot represent
-  - Noisy or group-dependent measurement of effort-to-merit translation invalidates the perfect-information
-    assumption
-  - Small-population regimes where finite-n equilibrium deviates significantly from the asymptotic solution
-  - Multi-stage or multi-dimensional selection where a single cutoff and single valuation dimension are
-    insufficient
+  - Dynamic feedback loops where perceived value updates based on realized outcomes
+    are not captured (static model only)
+  - Bias structures involving variance changes, additive shifts, or non-parametric
+    distributional distortions that a single ρ cannot represent
+  - Noisy or group-dependent measurement of effort-to-merit translation invalidates
+    the perfect-information assumption
+  - Small-population regimes where finite-n equilibrium deviates significantly from
+    the asymptotic solution
+  - Multi-stage or multi-dimensional selection where a single cutoff and single valuation
+    dimension are insufficient
 sources:
 - id: ARXIV-2510.20606
   title: Strategic Costs of Perceived Bias in Fair Selection
@@ -186,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

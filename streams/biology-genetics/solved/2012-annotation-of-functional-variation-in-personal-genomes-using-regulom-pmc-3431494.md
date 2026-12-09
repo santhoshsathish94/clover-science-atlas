@@ -12,132 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 00fd2bb04b5c3ae95d91b2845402a28d2ac8947e48ec09bd912247306da9ea10
-one_sentence_insight: Integrating heterogeneous regulatory data into a single heuristic scoring database
-  lets researchers systematically prioritize which noncoding genomic variants are likely to disrupt regulatory
-  function.
-the_trick: Build a unified database of ~425 million regulatory annotations from diverse experimental and
-  computational sources (ChIP-seq, DNase-seq, eQTL, motif scans), then assign each variant a confidence-tiered
-  score (Categories 1–6) based on the convergence of independent evidence types. Higher-confidence categories
-  show increasing enrichment for GWAS-linked SNVs, turning undifferentiated overlap lists into an actionable
-  prioritization hierarchy.
-counterfactual: Without integrated scoring, a researcher examining a GWAS risk locus would have no systematic
-  way to identify the most likely functional variant among many candidates, and would miss specific mechanistic
-  hypotheses such as a BCL motif disruption at the lupus-associated TNFAIP3 locus.
+one_sentence_insight: Integrating heterogeneous regulatory data into a single heuristic
+  scoring database lets researchers systematically prioritize which noncoding genomic
+  variants are likely to disrupt regulatory function.
+the_trick: Build a unified database of ~425 million regulatory annotations from diverse
+  experimental and computational sources (ChIP-seq, DNase-seq, eQTL, motif scans),
+  then assign each variant a confidence-tiered score (Categories 1–6) based on the
+  convergence of independent evidence types. Higher-confidence categories show increasing
+  enrichment for GWAS-linked SNVs, turning undifferentiated overlap lists into an
+  actionable prioritization hierarchy.
+counterfactual: Without integrated scoring, a researcher examining a GWAS risk locus
+  would have no systematic way to identify the most likely functional variant among
+  many candidates, and would miss specific mechanistic hypotheses such as a BCL motif
+  disruption at the lupus-associated TNFAIP3 locus.
 enabling_conditions:
-- Large-scale experimental regulatory data from ENCODE and other consortia (962 datasets, 100+ tissues)
+- Large-scale experimental regulatory data from ENCODE and other consortia (962 datasets,
+  100+ tissues)
 - Genome-wide computational motif scanning with 1158 PWMs yielding 365M+ annotations
 - Availability of eQTL datasets to anchor the highest-confidence category
 - GWAS summary statistics for independent validation of the scoring hierarchy
-- Standardized variant formats (VCF, BED, rsIDs) enabling batch upload of personal genomes
+- Standardized variant formats (VCF, BED, rsIDs) enabling batch upload of personal
+  genomes
 problem_structure:
-  objects: Genomic variants (SNVs, indels) mapped to a reference genome, each associated with a set of
-    binary evidence flags drawn from heterogeneous regulatory annotation sources (TF ChIP-seq peaks, DNase
-    hypersensitivity sites, eQTL associations, PWM motif matches, DNase footprints).
-  unknown: A per-variant functional confidence score (Category 1–6) that ranks each noncoding variant
-    by the likelihood it disrupts regulatory function, enabling prioritization for experimental follow-up.
-  constraints: Evidence sources are heterogeneous in scale, cell-type coverage, and noise level; no single
-    source is sufficient alone. The scoring must be deterministic and hierarchical, with strict priority
-    ordering (eQTL > TF binding > motif > DNase > footprint). Data is frozen at a specific ENCODE release,
-    limiting cell-type and condition coverage.
-  objective: Maximize the enrichment of GWAS-linked variants in higher-confidence categories, producing
-    a monotonic relationship between category rank and disease-association enrichment.
-  regime: 'Population-scale genomics: ~3.87 million variants per individual genome, ~95% noncoding, intersected
-    against ~425 million regulatory annotations across 100+ tissue types.'
-  invariants: Category distributions are stable across individuals (standard deviations < 0.004 across
-    69 genomes), indicating the scoring is robust to individual genetic variation and reflects systematic
-    properties of the regulatory annotation landscape rather than sample-specific artifacts.
+  objects: Genomic variants (SNVs, indels) mapped to a reference genome, each associated
+    with a set of binary evidence flags drawn from heterogeneous regulatory annotation
+    sources (TF ChIP-seq peaks, DNase hypersensitivity sites, eQTL associations, PWM
+    motif matches, DNase footprints).
+  unknown: A per-variant functional confidence score (Category 1–6) that ranks each
+    noncoding variant by the likelihood it disrupts regulatory function, enabling
+    prioritization for experimental follow-up.
+  constraints: Evidence sources are heterogeneous in scale, cell-type coverage, and
+    noise level; no single source is sufficient alone. The scoring must be deterministic
+    and hierarchical, with strict priority ordering (eQTL > TF binding > motif > DNase
+    > footprint). Data is frozen at a specific ENCODE release, limiting cell-type
+    and condition coverage.
+  objective: Maximize the enrichment of GWAS-linked variants in higher-confidence
+    categories, producing a monotonic relationship between category rank and disease-association
+    enrichment.
+  regime: 'Population-scale genomics: ~3.87 million variants per individual genome,
+    ~95% noncoding, intersected against ~425 million regulatory annotations across
+    100+ tissue types.'
+  invariants: Category distributions are stable across individuals (standard deviations
+    < 0.004 across 69 genomes), indicating the scoring is robust to individual genetic
+    variation and reflects systematic properties of the regulatory annotation landscape
+    rather than sample-specific artifacts.
 failed_attempts:
 - approach: PolyPhen-2 and similar coding-variant predictors applied to all variants
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: PolyPhen-2 and equivalent tools were designed exclusively for coding variants and could
-    not assess the ~95% of variants falling outside protein-coding regions, leaving the vast noncoding
-    majority with no functional interpretation whatsoever.
+  why_it_failed: PolyPhen-2 and equivalent tools were designed exclusively for coding
+    variants and could not assess the ~95% of variants falling outside protein-coding
+    regions, leaving the vast noncoding majority with no functional interpretation
+    whatsoever.
   span: s:002
-- approach: Fragmented manual inspection of scattered regulatory databases (ENCODE ChIP-seq, DNase-seq,
-    eQTL in separate resources)
+- approach: Fragmented manual inspection of scattered regulatory databases (ENCODE
+    ChIP-seq, DNase-seq, eQTL in separate resources)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Regulatory data existed across many independent online resources with no unified method
-    to intersect them for a given variant, making it impossible to systematically combine heterogeneous
-    evidence types into a per-variant functional assessment.
+  why_it_failed: Regulatory data existed across many independent online resources
+    with no unified method to intersect them for a given variant, making it impossible
+    to systematically combine heterogeneous evidence types into a per-variant functional
+    assessment.
   span: s:003
 - approach: HaploReg (Ward and Kellis 2012) chromatin-state intersection approach
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: HaploReg provided chromatin state intersections but lacked the multi-layer evidence integration
-    (TF binding, motif matching, DNase footprints, eQTL linkage) that RegulomeDB offered, and did not
-    support querying personal SNP sets, yielding undifferentiated overlap lists with no actionable prioritization.
+  why_it_failed: HaploReg provided chromatin state intersections but lacked the multi-layer
+    evidence integration (TF binding, motif matching, DNase footprints, eQTL linkage)
+    that RegulomeDB offered, and did not support querying personal SNP sets, yielding
+    undifferentiated overlap lists with no actionable prioritization.
   span: s:036
 operator_interface:
   requires:
-  - A set of heterogeneous evidence sources, each mapping elements of a shared domain to binary or categorical
-    annotations over a common coordinate system
-  - A defined priority ordering over evidence types reflecting their independent reliability or informativeness
+  - A set of heterogeneous evidence sources, each mapping elements of a shared domain
+    to binary or categorical annotations over a common coordinate system
+  - A defined priority ordering over evidence types reflecting their independent reliability
+    or informativeness
   - A finite, enumerable set of target elements (e.g., discrete loci) to be scored
   produces:
-  - A totally ordered confidence tier assignment for each target element, where higher tiers reflect strictly
-    greater convergence of independent evidence types
-  - '{''A monotone enrichment guarantee'': ''higher tiers show increasing association with an external
-    ground-truth signal, provided evidence sources are approximately independent''}'
+  - A totally ordered confidence tier assignment for each target element, where higher
+    tiers reflect strictly greater convergence of independent evidence types
+  - '{''A monotone enrichment guarantee'': ''higher tiers show increasing association
+    with an external ground-truth signal, provided evidence sources are approximately
+    independent''}'
   conflicts_with:
-  - When evidence sources are highly correlated (shared bias or shared technical artifact), tier convergence
-    inflates confidence without adding independent information
-  - When the target element creates a novel feature absent from all evidence sources (e.g., a gain-of-function
-    event), no existing annotation can corroborate it and the operator assigns the lowest tier by default
+  - When evidence sources are highly correlated (shared bias or shared technical artifact),
+    tier convergence inflates confidence without adding independent information
+  - When the target element creates a novel feature absent from all evidence sources
+    (e.g., a gain-of-function event), no existing annotation can corroborate it and
+    the operator assigns the lowest tier by default
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Map each element of a large discrete domain to a confidence-tiered score by intersecting
-    it against multiple heterogeneous binary evidence layers and applying a deterministic priority-ordered
-    set-membership rule, thereby reducing an otherwise unrankable annotation problem to a unified, queryable
-    scoring interface.
+  abstract_form: 'Map each element of a large discrete domain to a confidence-tiered
+    score by intersecting it against multiple heterogeneous binary evidence layers
+    and applying a deterministic priority-ordered set-membership rule, thereby reducing
+    an otherwise unrankable annotation problem to a unified, queryable scoring interface.
 
     '
-  before_state: 'A large set of discrete elements (e.g., genomic loci) for which multiple independent,
-    heterogeneous evidence sources exist but are stored in fragmented, non-intersectable formats, yielding
-    no per-element functional ranking.
+  before_state: 'A large set of discrete elements (e.g., genomic loci) for which multiple
+    independent, heterogeneous evidence sources exist but are stored in fragmented,
+    non-intersectable formats, yielding no per-element functional ranking.
 
     '
-  obstacle: 'Heterogeneous evidence fragmentation: each evidence source covers a different subset of the
-    domain in a different representation, and no existing framework intersects them to produce a per-element
-    confidence ranking, leaving thousands of candidate elements indistinguishable.
+  obstacle: 'Heterogeneous evidence fragmentation: each evidence source covers a different
+    subset of the domain in a different representation, and no existing framework
+    intersects them to produce a per-element confidence ranking, leaving thousands
+    of candidate elements indistinguishable.
 
     '
-  transformation: '(1) Normalize all evidence sources into a common coordinate system of binary per-element
-    annotations. (2) For each element, compute the set of evidence flags indicating which sources annotate
-    it. (3) Apply a deterministic, priority-ordered set-membership scoring function that maps each distinct
-    evidence-flag combination to a discrete confidence tier, with higher tiers requiring convergence of
-    more independent evidence types.
+  transformation: '(1) Normalize all evidence sources into a common coordinate system
+    of binary per-element annotations. (2) For each element, compute the set of evidence
+    flags indicating which sources annotate it. (3) Apply a deterministic, priority-ordered
+    set-membership scoring function that maps each distinct evidence-flag combination
+    to a discrete confidence tier, with higher tiers requiring convergence of more
+    independent evidence types.
 
     '
-  invariant_exploited: 'Monotone evidence-convergence: the assumption that independent evidence sources
-    are approximately uncorrelated, so that co-occurrence of annotations from multiple sources is exponentially
-    more informative than any single source alone, yielding a strictly increasing enrichment signal with
-    tier confidence.
+  invariant_exploited: 'Monotone evidence-convergence: the assumption that independent
+    evidence sources are approximately uncorrelated, so that co-occurrence of annotations
+    from multiple sources is exponentially more informative than any single source
+    alone, yielding a strictly increasing enrichment signal with tier confidence.
 
     '
-  cost_paid: 'Massive upfront integration cost (hundreds of heterogeneous datasets must be harmonized
-    into a common coordinate system); static data freeze (the operator cannot incorporate evidence published
-    after the integration snapshot); inherent bias toward common elements when the highest-tier evidence
-    source carries sampling or ascertainment bias; inability to detect novel features absent from all
-    existing evidence sources.
+  cost_paid: 'Massive upfront integration cost (hundreds of heterogeneous datasets
+    must be harmonized into a common coordinate system); static data freeze (the operator
+    cannot incorporate evidence published after the integration snapshot); inherent
+    bias toward common elements when the highest-tier evidence source carries sampling
+    or ascertainment bias; inability to detect novel features absent from all existing
+    evidence sources.
 
     '
   preconditions:
-  - At least two or more approximately independent evidence sources must exist over the same domain
+  - At least two or more approximately independent evidence sources must exist over
+    the same domain
   - A common coordinate system or mapping must be definable across all evidence sources
-  - The external ground-truth signal used for validation must be approximately independent of the evidence
-    sources
+  - The external ground-truth signal used for validation must be approximately independent
+    of the evidence sources
   failure_modes:
-  - If all evidence sources share a common technical or sampling bias, tier convergence is spurious and
-    enrichment does not increase with tier
-  - If a target element represents a genuinely novel feature (e.g., a newly created binding site), no
-    existing evidence source annotates it, and the operator assigns the lowest confidence tier despite
-    true functionality
-  - If the evidence sources are too sparse over a subdomain, most elements receive identical low tiers
-    and the ranking provides no discriminative power
-  - If the priority ordering of evidence types is incorrect (e.g., a less reliable source is ranked above
-    a more reliable one), the tier assignment systematically misranks elements
+  - If all evidence sources share a common technical or sampling bias, tier convergence
+    is spurious and enrichment does not increase with tier
+  - If a target element represents a genuinely novel feature (e.g., a newly created
+    binding site), no existing evidence source annotates it, and the operator assigns
+    the lowest confidence tier despite true functionality
+  - If the evidence sources are too sparse over a subdomain, most elements receive
+    identical low tiers and the ranking provides no discriminative power
+  - If the priority ordering of evidence types is incorrect (e.g., a less reliable
+    source is ranked above a more reliable one), the tier assignment systematically
+    misranks elements
 sources:
 - id: PMC-3431494
   title: Annotation of functional variation in personal genomes using RegulomeDB
@@ -180,6 +201,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

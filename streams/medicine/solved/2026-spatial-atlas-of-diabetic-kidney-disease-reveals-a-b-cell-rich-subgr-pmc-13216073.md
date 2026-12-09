@@ -12,150 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 29e2e867ea6cd79bfbe2b96c29caa532150e743719fb71c3b6b1a0b8027ca882
-one_sentence_insight: Spatial transcriptomics of 64 kidney samples reveals a B cell-rich microenvironment
-  embedded in profibrotic tubular niches that identifies DKD patients with rapid progression to kidney
-  failure.
-the_trick: The team defined "microenvironments"—clusters of a given cell type characterized by their local
-  cellular neighbourhoods across 20–80 µm radii—rather than profiling bulk tissue or isolated cell suspensions.
-  This spatially resolved neighbourhood composition enabled discovery of a TLS-like B cell aggregate with
-  strong CXCL13–CXCR5 co-expression and proliferating Ki-67⁺ B cells that was invisible to prior methods
+one_sentence_insight: Spatial transcriptomics of 64 kidney samples reveals a B cell-rich
+  microenvironment embedded in profibrotic tubular niches that identifies DKD patients
+  with rapid progression to kidney failure.
+the_trick: The team defined "microenvironments"—clusters of a given cell type characterized
+  by their local cellular neighbourhoods across 20–80 µm radii—rather than profiling
+  bulk tissue or isolated cell suspensions. This spatially resolved neighbourhood
+  composition enabled discovery of a TLS-like B cell aggregate with strong CXCL13–CXCR5
+  co-expression and proliferating Ki-67⁺ B cells that was invisible to prior methods
   lacking spatial context.
-counterfactual: Without spatial resolution, the B cell-predominant microenvironment would remain undetected
-  because B cells form localized clusters with the highest proportion of immune neighbours—a structural
-  feature only visible when cell identity is coupled to tissue position. Bulk or dissociated approaches
-  destroy the neighbourhood geometry that defines this disease-relevant niche.
+counterfactual: Without spatial resolution, the B cell-predominant microenvironment
+  would remain undetected because B cells form localized clusters with the highest
+  proportion of immune neighbours—a structural feature only visible when cell identity
+  is coupled to tissue position. Bulk or dissociated approaches destroy the neighbourhood
+  geometry that defines this disease-relevant niche.
 enabling_conditions:
-- Cross-platform spatial transcriptomics (CosMx 1000-gene and Xenium 5100-gene panels) on 64 FFPE samples
-  from 58 patients spanning full GFR range
-- Integration with a 150-patient snRNA-seq reference atlas via scANVI producing a unified atlas of over
-  5 million cells from over 200 patients
-- Multiscale neighbourhood computation at 20, 40, 60, and 80 µm radii enabling systematic niche discovery
-- Independent niche validation frameworks (COVET and NicheCompass) confirming robustness of discovered
-  niches
-- Multi-modal protein-level confirmation via IMC, IgA immunoprecipitation mass spectrometry, and Sirius
-  Red histology
-- External clinical validation cohorts (TRIDENT and UK Biobank with 3309 diabetic participants) for biomarker
-  translation
+- Cross-platform spatial transcriptomics (CosMx 1000-gene and Xenium 5100-gene panels)
+  on 64 FFPE samples from 58 patients spanning full GFR range
+- Integration with a 150-patient snRNA-seq reference atlas via scANVI producing a
+  unified atlas of over 5 million cells from over 200 patients
+- Multiscale neighbourhood computation at 20, 40, 60, and 80 µm radii enabling systematic
+  niche discovery
+- Independent niche validation frameworks (COVET and NicheCompass) confirming robustness
+  of discovered niches
+- Multi-modal protein-level confirmation via IMC, IgA immunoprecipitation mass spectrometry,
+  and Sirius Red histology
+- External clinical validation cohorts (TRIDENT and UK Biobank with 3309 diabetic
+  participants) for biomarker translation
 problem_structure:
-  objects: Single-cell spatial transcriptomic profiles from kidney tissue sections, each cell annotated
-    with identity, gene expression, and spatial coordinates within a tissue microenvironment. Cellular
-    neighbourhoods defined as multiscale compositions of cell-type proportions within 20–80 µm radii.
-  unknown: The spatially resolved map of recurring cellular niches and microenvironments across health
-    and DKD, and the identification of disease-associated subgroups (specifically B cell-predominant microenvironments)
-    that predict rapid progression to kidney failure.
-  constraints: FFPE tissue at 5 µm section thickness limits transcript detection sensitivity. Spatial
-    resolution is bounded by platform capabilities (CosMx and Xenium with 656 overlapping transcripts).
-    Niche definitions require a fixed spatial scale (20–80 µm) and are validated by independent computational
-    frameworks. Clinical translation requires external cohort validation.
-  objective: Identify recurring spatial niches and microenvironments, determine which are expanded or
-    contracted in DKD, correlate niche frequencies with eGFR, and derive a spatially informed biomarker
-    that stratifies patients by kidney failure risk.
-  regime: Human post-mortem and biopsy FFPE kidney tissue across the full spectrum of GFR, from healthy
-    to end-stage renal disease, profiled at single-cell spatial resolution with over 5 million cells from
-    over 200 patients.
-  invariants: The 11 recurring cellular niches (glomerular, vascular, PT, iPT, DCT, immune, etc.) are
-    consistent across both CosMx and Xenium platforms. Niche-specific gene programmes (e.g., APOE in PT,
-    IL-32 in iPT) are reproducible. The directional correlation signs between niche frequencies and eGFR
-    (positive for DCT and PT, negative for immune and iPT) are stable across the cohort.
+  objects: Single-cell spatial transcriptomic profiles from kidney tissue sections,
+    each cell annotated with identity, gene expression, and spatial coordinates within
+    a tissue microenvironment. Cellular neighbourhoods defined as multiscale compositions
+    of cell-type proportions within 20–80 µm radii.
+  unknown: The spatially resolved map of recurring cellular niches and microenvironments
+    across health and DKD, and the identification of disease-associated subgroups
+    (specifically B cell-predominant microenvironments) that predict rapid progression
+    to kidney failure.
+  constraints: FFPE tissue at 5 µm section thickness limits transcript detection sensitivity.
+    Spatial resolution is bounded by platform capabilities (CosMx and Xenium with
+    656 overlapping transcripts). Niche definitions require a fixed spatial scale
+    (20–80 µm) and are validated by independent computational frameworks. Clinical
+    translation requires external cohort validation.
+  objective: Identify recurring spatial niches and microenvironments, determine which
+    are expanded or contracted in DKD, correlate niche frequencies with eGFR, and
+    derive a spatially informed biomarker that stratifies patients by kidney failure
+    risk.
+  regime: Human post-mortem and biopsy FFPE kidney tissue across the full spectrum
+    of GFR, from healthy to end-stage renal disease, profiled at single-cell spatial
+    resolution with over 5 million cells from over 200 patients.
+  invariants: The 11 recurring cellular niches (glomerular, vascular, PT, iPT, DCT,
+    immune, etc.) are consistent across both CosMx and Xenium platforms. Niche-specific
+    gene programmes (e.g., APOE in PT, IL-32 in iPT) are reproducible. The directional
+    correlation signs between niche frequencies and eGFR (positive for DCT and PT,
+    negative for immune and iPT) are stable across the cohort.
 failed_attempts:
-- approach: Spot-level spatial transcriptomics or small-sample spatial studies of kidney disease
+- approach: Spot-level spatial transcriptomics or small-sample spatial studies of
+    kidney disease
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous spatial studies of kidney disease were limited by spot-level resolution or small
-    sample size, preventing single-cell-level mapping of the tissue and making it impossible to resolve
-    individual cell identities and their fine-grained neighbourhood relationships.
+  why_it_failed: Previous spatial studies of kidney disease were limited by spot-level
+    resolution or small sample size, preventing single-cell-level mapping of the tissue
+    and making it impossible to resolve individual cell identities and their fine-grained
+    neighbourhood relationships.
   span: s:030
 - approach: Bulk RNA-seq and dissociated single-cell RNA-seq approaches
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Bulk RNA-seq and dissociated single-cell approaches destroy spatial context, making it
-    impossible to determine whether immune cells are diffusely distributed or organized into structured
-    aggregates that drive disease progression.
+  why_it_failed: Bulk RNA-seq and dissociated single-cell approaches destroy spatial
+    context, making it impossible to determine whether immune cells are diffusely
+    distributed or organized into structured aggregates that drive disease progression.
   span: s:015
 - approach: Prior immune profiling without spatial neighbourhood resolution
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although immune involvement in DKD was well recognized, B cell organization had not been
-    fully appreciated because earlier technologies could not resolve the local cellular neighbourhoods
-    surrounding each immune cell, leaving structured B cell aggregates undetected.
+  why_it_failed: Although immune involvement in DKD was well recognized, B cell organization
+    had not been fully appreciated because earlier technologies could not resolve
+    the local cellular neighbourhoods surrounding each immune cell, leaving structured
+    B cell aggregates undetected.
   span: s:034
-- approach: Non-integrated single-platform spatial profiling without reference atlas anchoring
+- approach: Non-integrated single-platform spatial profiling without reference atlas
+    anchoring
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No platform had simultaneously profiled enough genes, enough cells, and enough patients
-    to capture both the canonical kidney structures and the novel disease-associated microenvironments
-    that emerge in DKD, creating a fundamental bottleneck of resolution and integration.
+  why_it_failed: No platform had simultaneously profiled enough genes, enough cells,
+    and enough patients to capture both the canonical kidney structures and the novel
+    disease-associated microenvironments that emerge in DKD, creating a fundamental
+    bottleneck of resolution and integration.
   span: s:030
 operator_interface:
   requires:
-  - Spatially resolved single-cell expression data with known 2D/3D coordinates for each cell
-  - A reference single-cell atlas (dissociated) to anchor cell-type labels via latent-space integration
-  - A tunable neighbourhood radius parameter (or set of radii) defining the spatial scale of niche computation
-  - Sufficient sample size (patients/conditions) to establish that discovered niches are reproducible,
-    not sampling artifacts
+  - Spatially resolved single-cell expression data with known 2D/3D coordinates for
+    each cell
+  - A reference single-cell atlas (dissociated) to anchor cell-type labels via latent-space
+    integration
+  - A tunable neighbourhood radius parameter (or set of radii) defining the spatial
+    scale of niche computation
+  - Sufficient sample size (patients/conditions) to establish that discovered niches
+    are reproducible, not sampling artifacts
   produces:
-  - A discrete set of recurring niche labels per cell, each defined by local neighbourhood composition
-    at multiple spatial scales
-  - Microenvironment sub-clusters within each niche, capturing how spatial context modulates cell state
-  - Niche-frequency vectors per sample that can be correlated with continuous clinical or outcome variables
+  - A discrete set of recurring niche labels per cell, each defined by local neighbourhood
+    composition at multiple spatial scales
+  - Microenvironment sub-clusters within each niche, capturing how spatial context
+    modulates cell state
+  - Niche-frequency vectors per sample that can be correlated with continuous clinical
+    or outcome variables
   - A spatial gene signature transferable to bulk or non-spatial data via deconvolution
   conflicts_with:
-  - Tissue architectures where functionally equivalent cells operate at spatial scales outside the chosen
-    radius range (too fine or too coarse)
-  - Platforms with insufficient gene-panel breadth to resolve cell states that differentiate within a
-    niche
-  - Conditions where the disease-relevant structure is a diffuse gradient rather than a discrete neighbourhood
-    composition
+  - Tissue architectures where functionally equivalent cells operate at spatial scales
+    outside the chosen radius range (too fine or too coarse)
+  - Platforms with insufficient gene-panel breadth to resolve cell states that differentiate
+    within a niche
+  - Conditions where the disease-relevant structure is a diffuse gradient rather than
+    a discrete neighbourhood composition
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a spatially embedded point set into recurring local neighbourhood compositions
-    at multiple radii, then recursively sub-cluster each neighbourhood to reveal context-dependent sub-states
-    invisible to global or single-scale analysis.
+  abstract_form: 'Partition a spatially embedded point set into recurring local neighbourhood
+    compositions at multiple radii, then recursively sub-cluster each neighbourhood
+    to reveal context-dependent sub-states invisible to global or single-scale analysis.
 
     '
-  before_state: 'A set of individual elements (cells) each annotated with a type label and embedded in
-    a spatial domain with known coordinates, but with no characterization of how local composition varies
-    across the domain or how composition modulates element state.
+  before_state: 'A set of individual elements (cells) each annotated with a type label
+    and embedded in a spatial domain with known coordinates, but with no characterization
+    of how local composition varies across the domain or how composition modulates
+    element state.
 
     '
-  obstacle: 'Elements of the same type can exhibit radically different functional states depending on
-    their local neighbourhood composition, but bulk or dissociated profiling destroys spatial context,
-    and single-scale neighbourhood analysis misses structures that only emerge at specific radii.
+  obstacle: 'Elements of the same type can exhibit radically different functional
+    states depending on their local neighbourhood composition, but bulk or dissociated
+    profiling destroys spatial context, and single-scale neighbourhood analysis misses
+    structures that only emerge at specific radii.
 
     '
-  transformation: '(1) For each element, compute the composition of neighbouring element types within
-    a set of radii {r₁, r₂, …, rₖ}. (2) Apply unsupervised clustering on the multiscale composition vectors
-    to identify a discrete set of recurring niche types. (3) Within each niche, re-cluster elements by
-    their local composition to discover microenvironment sub-states. (4) Correlate niche-frequency vectors
+  transformation: '(1) For each element, compute the composition of neighbouring element
+    types within a set of radii {r₁, r₂, …, rₖ}. (2) Apply unsupervised clustering
+    on the multiscale composition vectors to identify a discrete set of recurring
+    niche types. (3) Within each niche, re-cluster elements by their local composition
+    to discover microenvironment sub-states. (4) Correlate niche-frequency vectors
     with external outcome variables to identify clinically relevant niches.
 
     '
-  invariant_exploited: 'The assumption that recurring local neighbourhood compositions are reproducible
-    across samples and platforms, reflecting genuine tissue-organizational principles rather than sampling
-    noise; validated by independent computational frameworks recovering consistent niche labels.
+  invariant_exploited: 'The assumption that recurring local neighbourhood compositions
+    are reproducible across samples and platforms, reflecting genuine tissue-organizational
+    principles rather than sampling noise; validated by independent computational
+    frameworks recovering consistent niche labels.
 
     '
-  cost_paid: 'Requires a tunable radius hyperparameter (or set of radii) whose choice affects which structures
-    are detected; computational cost scales with the number of elements times the number of radii; integration
-    with a reference atlas introduces potential batch-effect residuals; niche boundaries are soft and
-    may not capture continuous transitions.
+  cost_paid: 'Requires a tunable radius hyperparameter (or set of radii) whose choice
+    affects which structures are detected; computational cost scales with the number
+    of elements times the number of radii; integration with a reference atlas introduces
+    potential batch-effect residuals; niche boundaries are soft and may not capture
+    continuous transitions.
 
     '
   preconditions:
   - Spatial coordinates are available for each element at sub-tissue resolution
-  - Element type labels are reliable (from a validated reference atlas or platform-specific panel)
-  - The spatial scale of functionally relevant neighbourhoods falls within the chosen radius range
-  - Sufficient sample diversity (multiple conditions/patients) to distinguish reproducible niches from
-    idiosyncratic local structure
+  - Element type labels are reliable (from a validated reference atlas or platform-specific
+    panel)
+  - The spatial scale of functionally relevant neighbourhoods falls within the chosen
+    radius range
+  - Sufficient sample diversity (multiple conditions/patients) to distinguish reproducible
+    niches from idiosyncratic local structure
   failure_modes:
-  - If the biologically relevant interaction distance is outside the chosen radius range, the niche decomposition
-    will miss or misattribute the critical structure
-  - If element type labels are noisy or incomplete, neighbourhood composition vectors become unreliable
-    and clustering recovers spurious niches
-  - If the tissue architecture is dominated by continuous gradients rather than discrete neighbourhoods,
-    hard niche assignment loses information
-  - Cross-platform integration may fail when gene panels have minimal overlap, degrading the reference-anchored
-    cell-type labels
+  - If the biologically relevant interaction distance is outside the chosen radius
+    range, the niche decomposition will miss or misattribute the critical structure
+  - If element type labels are noisy or incomplete, neighbourhood composition vectors
+    become unreliable and clustering recovers spurious niches
+  - If the tissue architecture is dominated by continuous gradients rather than discrete
+    neighbourhoods, hard niche assignment loses information
+  - Cross-platform integration may fail when gene panels have minimal overlap, degrading
+    the reference-anchored cell-type labels
 sources:
 - id: PMC-13216073
   title: Spatial atlas of diabetic kidney disease reveals a B cell-rich subgroup
@@ -200,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

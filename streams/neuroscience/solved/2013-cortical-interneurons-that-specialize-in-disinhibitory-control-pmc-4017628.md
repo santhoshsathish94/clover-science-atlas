@@ -12,158 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5325645add5a7684731cf1bd58b15ac5dfdcfbaedd6ea89489eee6e98fbc1279
-one_sentence_insight: A genetically identified class of VIP interneurons specializes in disinhibitory
-  control by suppressing other inhibitory neurons, thereby amplifying cortical processing in a circuit
-  motif conserved across brain regions.
-the_trick: The authors crossed VIP-ires-Cre knock-in mice with ChR2 reporter lines to express channelrhodopsin-2
-  exclusively in the sparse (1–2%) VIP interneuron population, then combined selective optical activation
-  with single-cell extracellular recordings in awake, behaving mice across two cortical areas. This was
-  paired with in vitro slice electrophysiology using GFP-labeling lines for Som and Pv neurons to map
-  monosynaptic targets at the synaptic level, yielding causal circuit-level evidence that VIP neurons
+one_sentence_insight: A genetically identified class of VIP interneurons specializes
+  in disinhibitory control by suppressing other inhibitory neurons, thereby amplifying
+  cortical processing in a circuit motif conserved across brain regions.
+the_trick: The authors crossed VIP-ires-Cre knock-in mice with ChR2 reporter lines
+  to express channelrhodopsin-2 exclusively in the sparse (1–2%) VIP interneuron population,
+  then combined selective optical activation with single-cell extracellular recordings
+  in awake, behaving mice across two cortical areas. This was paired with in vitro
+  slice electrophysiology using GFP-labeling lines for Som and Pv neurons to map monosynaptic
+  targets at the synaptic level, yielding causal circuit-level evidence that VIP neurons
   specifically inhibit other interneurons rather than pyramidal cells directly.
-counterfactual: Without optogenetic specificity, bulk cortical stimulation would activate all interneuron
-  types simultaneously, making it impossible to attribute any disinhibitory effect to VIP neurons alone.
-  The disinhibitory motif would have remained a theoretical possibility inferred from connectivity data,
-  indistinguishable from the many other interneuron populations that target other interneurons to varying
-  degrees.
+counterfactual: Without optogenetic specificity, bulk cortical stimulation would activate
+  all interneuron types simultaneously, making it impossible to attribute any disinhibitory
+  effect to VIP neurons alone. The disinhibitory motif would have remained a theoretical
+  possibility inferred from connectivity data, indistinguishable from the many other
+  interneuron populations that target other interneurons to varying degrees.
 enabling_conditions:
-- VIP-ires-Cre knock-in mouse line enabling genetic targeting of the sparse VIP interneuron population
-  (1–2% of cortical neurons)
-- Cross with Ai32 ChR2 reporter line for selective optical activation of VIP neurons in vivo
-- Custom microdrives combining optical fibers and tetrodes for simultaneous perturbation and multi-unit
-  recording in awake mice
-- In vitro slice electrophysiology with GIN-GFP (Som) and G42-GFP (Pv) labeling lines for cell-type-resolved
-  monosynaptic target mapping
-- Testing across two functionally distinct cortical areas (auditory cortex and medial prefrontal cortex)
-  to establish motif conservation
+- VIP-ires-Cre knock-in mouse line enabling genetic targeting of the sparse VIP interneuron
+  population (1–2% of cortical neurons)
+- Cross with Ai32 ChR2 reporter line for selective optical activation of VIP neurons
+  in vivo
+- Custom microdrives combining optical fibers and tetrodes for simultaneous perturbation
+  and multi-unit recording in awake mice
+- In vitro slice electrophysiology with GIN-GFP (Som) and G42-GFP (Pv) labeling lines
+  for cell-type-resolved monosynaptic target mapping
+- Testing across two functionally distinct cortical areas (auditory cortex and medial
+  prefrontal cortex) to establish motif conservation
 problem_structure:
-  objects: Sparse subpopulation of cortical inhibitory interneurons (VIP-expressing, 1–2% of total), their
-    monosynaptic targets (Som interneurons, Pv interneurons, pyramidal neurons), and the synaptic weights
-    governing inhibition between these three classes in a three-neuron disinhibitory motif (V→I→P).
-  unknown: Whether a specific molecularly defined interneuron class (VIP) specializes in disinhibition,
-    which cell types it synapses onto at the monosynaptic level, what gain modulation it produces on downstream
-    neurons, and under which behavioral conditions it is recruited.
-  constraints: VIP neurons constitute only 1–2% of cortical neurons, making them extremely difficult to
-    target without genetic specificity. Bulk stimulation activates all interneuron types simultaneously,
-    confounding attribution. Distinguishing monosynaptic targets requires cell-type-resolved electrophysiology
-    combined with molecular labeling. The disinhibitory circuit must operate in awake, behaving animals
-    to be behaviorally relevant.
-  objective: Identify a specific interneuron subtype that specializes in disinhibitory control, map its
-    monosynaptic targets, demonstrate its causal in vivo function in gain modulation of principal neurons,
-    and determine the behavioral conditions under which it is recruited.
-  regime: In vivo awake mouse neocortex across two functionally distinct areas (auditory cortex and medial
-    prefrontal cortex), with complementary in vitro acute slice electrophysiology for synaptic-level resolution.
-  invariants: The disinhibitory motif (VIP→Som/Pv→Pyramidal) is conserved across cortical areas. VIP neurons
-    show homogeneous response profiles to reinforcement signals. The additive baseline shift on disinhibited
-    pyramidal neurons is proportional to the original inhibitory drive, consistent across ACx and mPFC.
+  objects: Sparse subpopulation of cortical inhibitory interneurons (VIP-expressing,
+    1–2% of total), their monosynaptic targets (Som interneurons, Pv interneurons,
+    pyramidal neurons), and the synaptic weights governing inhibition between these
+    three classes in a three-neuron disinhibitory motif (V→I→P).
+  unknown: Whether a specific molecularly defined interneuron class (VIP) specializes
+    in disinhibition, which cell types it synapses onto at the monosynaptic level,
+    what gain modulation it produces on downstream neurons, and under which behavioral
+    conditions it is recruited.
+  constraints: VIP neurons constitute only 1–2% of cortical neurons, making them extremely
+    difficult to target without genetic specificity. Bulk stimulation activates all
+    interneuron types simultaneously, confounding attribution. Distinguishing monosynaptic
+    targets requires cell-type-resolved electrophysiology combined with molecular
+    labeling. The disinhibitory circuit must operate in awake, behaving animals to
+    be behaviorally relevant.
+  objective: Identify a specific interneuron subtype that specializes in disinhibitory
+    control, map its monosynaptic targets, demonstrate its causal in vivo function
+    in gain modulation of principal neurons, and determine the behavioral conditions
+    under which it is recruited.
+  regime: In vivo awake mouse neocortex across two functionally distinct areas (auditory
+    cortex and medial prefrontal cortex), with complementary in vitro acute slice
+    electrophysiology for synaptic-level resolution.
+  invariants: The disinhibitory motif (VIP→Som/Pv→Pyramidal) is conserved across cortical
+    areas. VIP neurons show homogeneous response profiles to reinforcement signals.
+    The additive baseline shift on disinhibited pyramidal neurons is proportional
+    to the original inhibitory drive, consistent across ACx and mPFC.
 failed_attempts:
 - approach: Bulk cortical tissue stimulation without genetic specificity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Traditional stimulation of bulk cortical tissue activates all interneuron types simultaneously,
-    making it impossible to attribute any disinhibitory effect to a specific interneuron subtype such
-    as VIP neurons.
+  why_it_failed: Traditional stimulation of bulk cortical tissue activates all interneuron
+    types simultaneously, making it impossible to attribute any disinhibitory effect
+    to a specific interneuron subtype such as VIP neurons.
   span: s:004
 - approach: Pharmacological or lesion methods to dissect disinhibitory circuits
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pharmacological and lesion approaches lack the cell-type specificity needed to isolate
-    the contribution of a single interneuron class, leaving disinhibition as a theoretical possibility
-    indistinguishable from other interneuron-mediated inhibitory effects.
+  why_it_failed: Pharmacological and lesion approaches lack the cell-type specificity
+    needed to isolate the contribution of a single interneuron class, leaving disinhibition
+    as a theoretical possibility indistinguishable from other interneuron-mediated
+    inhibitory effects.
   span: s:002
-- approach: Connectivity-based inference of disinhibitory function without causal in vivo validation
+- approach: Connectivity-based inference of disinhibitory function without causal
+    in vivo validation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: While several interneuron populations were known to target other interneurons to varying
-    degrees, no study had demonstrated the in vivo functional role of a disinhibitory-specific interneuron
-    class in awake animals, leaving the circuit motif unverified at the behavioral level.
+  why_it_failed: While several interneuron populations were known to target other
+    interneurons to varying degrees, no study had demonstrated the in vivo functional
+    role of a disinhibitory-specific interneuron class in awake animals, leaving the
+    circuit motif unverified at the behavioral level.
   span: s:003
 - approach: Targeting sparse VIP neurons without genetic tools
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: VIP neurons constitute only 1–2% of cortical neurons, making them extremely difficult
-    to target selectively without genetic specificity, so their individual contributions to cortical circuit
-    dynamics remained unobservable.
+  why_it_failed: VIP neurons constitute only 1–2% of cortical neurons, making them
+    extremely difficult to target selectively without genetic specificity, so their
+    individual contributions to cortical circuit dynamics remained unobservable.
   span: s:005
 operator_interface:
   requires:
-  - A target subpopulation that is sparse relative to the full network but has identified molecular markers
-    enabling selective perturbation
-  - A network topology containing at least one inhibitory-to-inhibitory edge along a path to a downstream
-    readout population
-  - Ability to resolve cell-type identity in both perturbation and readout (genetic or equivalent labeling)
-  - Sufficient temporal resolution to distinguish direct from disynaptic responses (latency gap between
-    monosynaptic and disynaptic effects)
+  - A target subpopulation that is sparse relative to the full network but has identified
+    molecular markers enabling selective perturbation
+  - A network topology containing at least one inhibitory-to-inhibitory edge along
+    a path to a downstream readout population
+  - Ability to resolve cell-type identity in both perturbation and readout (genetic
+    or equivalent labeling)
+  - Sufficient temporal resolution to distinguish direct from disynaptic responses
+    (latency gap between monosynaptic and disynaptic effects)
   produces:
-  - Causal attribution of a specific sparse subpopulation to a network-level gain modulation effect on
-    a distinct downstream population
-  - Quantitative decomposition of network response into directly-perturbed, suppressed, and disinhibited
-    (delayed-activated) response classes
-  - Additive baseline shift on downstream readout proportional to the original inhibitory drive times
-    suppression strength
+  - Causal attribution of a specific sparse subpopulation to a network-level gain
+    modulation effect on a distinct downstream population
+  - Quantitative decomposition of network response into directly-perturbed, suppressed,
+    and disinhibited (delayed-activated) response classes
+  - Additive baseline shift on downstream readout proportional to the original inhibitory
+    drive times suppression strength
   conflicts_with:
-  - When the target subpopulation lacks a unique molecular marker, selective perturbation is impossible
-    and effects are confounded by co-activated populations
-  - When the inhibitory-to-inhibitory edge is absent or negligible, the disinhibitory pathway cannot propagate
-    and only direct suppression is observed
-  - When downstream readout populations are themselves inhibitory, the disinhibitory signal is further
-    suppressed rather than amplified, collapsing the gain effect
+  - When the target subpopulation lacks a unique molecular marker, selective perturbation
+    is impossible and effects are confounded by co-activated populations
+  - When the inhibitory-to-inhibitory edge is absent or negligible, the disinhibitory
+    pathway cannot propagate and only direct suppression is observed
+  - When downstream readout populations are themselves inhibitory, the disinhibitory
+    signal is further suppressed rather than amplified, collapsing the gain effect
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively perturb a sparse, molecularly identifiable subpopulation whose primary connectivity
-    is inhibitory-to-inhibitory, thereby isolating a disynaptic disinhibitory pathway that amplifies a
-    downstream population''s response by suppressing its upstream inhibitor.
+  abstract_form: 'Selectively perturb a sparse, molecularly identifiable subpopulation
+    whose primary connectivity is inhibitory-to-inhibitory, thereby isolating a disynaptic
+    disinhibitory pathway that amplifies a downstream population''s response by suppressing
+    its upstream inhibitor.
 
     '
-  before_state: 'A network with multiple interacting subpopulations where a sparse subpopulation (1–2%
-    of total) is known to inhibit other inhibitory subpopulations, but its causal contribution to network-level
-    gain modulation cannot be isolated because bulk perturbation activates all subpopulations simultaneously.
+  before_state: 'A network with multiple interacting subpopulations where a sparse
+    subpopulation (1–2% of total) is known to inhibit other inhibitory subpopulations,
+    but its causal contribution to network-level gain modulation cannot be isolated
+    because bulk perturbation activates all subpopulations simultaneously.
 
     '
-  obstacle: 'The target subpopulation is too sparse to be selectively addressed by non-specific perturbation
-    methods; activating the full network conflates direct, disynaptic, and polysynaptic effects, making
-    it impossible to attribute any observed downstream change to the specific disinhibitory pathway.
+  obstacle: 'The target subpopulation is too sparse to be selectively addressed by
+    non-specific perturbation methods; activating the full network conflates direct,
+    disynaptic, and polysynaptic effects, making it impossible to attribute any observed
+    downstream change to the specific disinhibitory pathway.
 
     '
-  transformation: 'Apply a molecularly targeted perturbation (genetic marker-driven selective activation)
-    to the sparse inhibitory subpopulation, then measure downstream population responses with cell-type-resolved
-    readout. The disynaptic pathway (perturbed-inhibitory → other-inhibitory → downstream) produces a
-    delayed activation of the downstream population, distinguishable from the immediate suppression of
-    the directly-inhibited population by latency and sign of the response.
+  transformation: 'Apply a molecularly targeted perturbation (genetic marker-driven
+    selective activation) to the sparse inhibitory subpopulation, then measure downstream
+    population responses with cell-type-resolved readout. The disynaptic pathway (perturbed-inhibitory
+    → other-inhibitory → downstream) produces a delayed activation of the downstream
+    population, distinguishable from the immediate suppression of the directly-inhibited
+    population by latency and sign of the response.
 
     '
-  invariant_exploited: 'The sign-alternating structure of the disynaptic path: inhibition of an inhibitor
-    produces net disinhibition (double negative = positive effect on downstream). This sign inversion
-    is preserved only along paths of even inhibitory length; odd-length paths produce net suppression.
-    Latency separation (monosynaptic vs. disynaptic conduction delay) provides an independent temporal
-    signature confirming the disynaptic route.
+  invariant_exploited: 'The sign-alternating structure of the disynaptic path: inhibition
+    of an inhibitor produces net disinhibition (double negative = positive effect
+    on downstream). This sign inversion is preserved only along paths of even inhibitory
+    length; odd-length paths produce net suppression. Latency separation (monosynaptic
+    vs. disynaptic conduction delay) provides an independent temporal signature confirming
+    the disynaptic route.
 
     '
-  cost_paid: 'Requires transgenic or viral engineering to achieve molecular specificity (weeks of animal
-    work or culture engineering). The perturbation activates only the targeted subpopulation, so effects
-    on other disinhibitory pathways remain unmeasured. Quantitative gain-modulation models fitted at the
-    population-average level may obscure substantial single-cell heterogeneity.
+  cost_paid: 'Requires transgenic or viral engineering to achieve molecular specificity
+    (weeks of animal work or culture engineering). The perturbation activates only
+    the targeted subpopulation, so effects on other disinhibitory pathways remain
+    unmeasured. Quantitative gain-modulation models fitted at the population-average
+    level may obscure substantial single-cell heterogeneity.
 
     '
   preconditions:
-  - The sparse subpopulation must express a unique molecular marker enabling selective genetic or viral
-    targeting with verified high overlap (≥85% specificity)
-  - The subpopulation must have a non-negligible monosynaptic projection onto at least one other inhibitory
-    subpopulation
-  - The downstream readout population must be distinguishable from the perturbed and intermediate populations
-    (by marker, morphology, or physiology)
-  - The experimental system must support simultaneous perturbation and cell-type-resolved readout at sufficient
-    temporal resolution to separate direct from disynaptic latencies
+  - The sparse subpopulation must express a unique molecular marker enabling selective
+    genetic or viral targeting with verified high overlap (≥85% specificity)
+  - The subpopulation must have a non-negligible monosynaptic projection onto at least
+    one other inhibitory subpopulation
+  - The downstream readout population must be distinguishable from the perturbed and
+    intermediate populations (by marker, morphology, or physiology)
+  - The experimental system must support simultaneous perturbation and cell-type-resolved
+    readout at sufficient temporal resolution to separate direct from disynaptic latencies
   failure_modes:
-  - If molecular targeting specificity is low (off-target expression in non-VIP neurons), the disinhibitory
-    effect is confounded by direct activation of downstream or intermediate populations
-  - If the inhibitory-to-inhibitory synaptic weight is too weak relative to inhibitory-to-downstream weights,
-    the disinhibitory signal is negligible compared to direct suppression
-  - If the downstream population is itself inhibitory and receives strong direct inhibition from the perturbed
-    subpopulation, the disynaptic disinhibition may be overwhelmed by monosynaptic suppression, yielding
-    no net gain
-  - Population-average gain-modulation fits (one-parameter divisive or additive models) may fail to capture
-    heterogeneous single-cell responses, masking the true circuit mechanism in averaged data
+  - If molecular targeting specificity is low (off-target expression in non-VIP neurons),
+    the disinhibitory effect is confounded by direct activation of downstream or intermediate
+    populations
+  - If the inhibitory-to-inhibitory synaptic weight is too weak relative to inhibitory-to-downstream
+    weights, the disinhibitory signal is negligible compared to direct suppression
+  - If the downstream population is itself inhibitory and receives strong direct inhibition
+    from the perturbed subpopulation, the disynaptic disinhibition may be overwhelmed
+    by monosynaptic suppression, yielding no net gain
+  - Population-average gain-modulation fits (one-parameter divisive or additive models)
+    may fail to capture heterogeneous single-cell responses, masking the true circuit
+    mechanism in averaged data
 sources:
 - id: PMC-4017628
   title: Cortical interneurons that specialize in disinhibitory control
@@ -207,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

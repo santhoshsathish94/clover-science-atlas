@@ -12,137 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c0f57f147e9b562d8532e0684fca28ceee54b2af162635fe12b1b8f2a95c8c3b
-one_sentence_insight: SCAN is the first meta-GGA that satisfies all 17 known exact constraints while being
-  exact for rare-gas atoms and nonbonded interactions, using a dimensionless kinetic-energy ratio to distinguish
-  bonding regimes.
-the_trick: The key variable α = (τ − τ_W)/τ_unif cleanly separates covalent (α = 0), metallic (α ≈ 1),
-  and weak (α ≫ 1) bonding regimes, allowing the exchange enhancement factor to interpolate and extrapolate
-  across all three without abandoning any exact constraint. A strongly tightened bound F_x ≤ 1.174 at
-  α = 0 — violated by PBE, TPSS, and revTPSS — anchors the functional in the regime where semilocal approximations
+one_sentence_insight: SCAN is the first meta-GGA that satisfies all 17 known exact
+  constraints while being exact for rare-gas atoms and nonbonded interactions, using
+  a dimensionless kinetic-energy ratio to distinguish bonding regimes.
+the_trick: The key variable α = (τ − τ_W)/τ_unif cleanly separates covalent (α = 0),
+  metallic (α ≈ 1), and weak (α ≫ 1) bonding regimes, allowing the exchange enhancement
+  factor to interpolate and extrapolate across all three without abandoning any exact
+  constraint. A strongly tightened bound F_x ≤ 1.174 at α = 0 — violated by PBE, TPSS,
+  and revTPSS — anchors the functional in the regime where semilocal approximations
   can be exact.
-counterfactual: Without α as the organizing variable, earlier meta-GGAs like TPSS and revTPSS suffered
-  a spurious order-of-limits problem and were less accurate than the simpler PBE GGA for critical pressures
-  of structural phase transitions. Any interpolation between bonding regimes that abandons exact constraints
-  — for example using a GGA correlation not free of one-electron self-interaction — reintroduces systematic
-  errors.
+counterfactual: Without α as the organizing variable, earlier meta-GGAs like TPSS
+  and revTPSS suffered a spurious order-of-limits problem and were less accurate than
+  the simpler PBE GGA for critical pressures of structural phase transitions. Any
+  interpolation between bonding regimes that abandons exact constraints — for example
+  using a GGA correlation not free of one-electron self-interaction — reintroduces
+  systematic errors.
 enabling_conditions:
-- All 17 known exact constraints on the exchange-correlation energy functional must be simultaneously
-  satisfiable by a semilocal form.
-- The kinetic energy density τ must be available as an additional ingredient beyond density and its gradient.
-- The dimensionless ratio α must cleanly separate covalent, metallic, and weak bonding regimes so that
-  interpolation does not violate constraints.
-- Appropriate norms (rare-gas atoms, compressed Ar₂, jellium surface energies) must be chosen as calibration
-  targets rather than real bonded systems.
+- All 17 known exact constraints on the exchange-correlation energy functional must
+  be simultaneously satisfiable by a semilocal form.
+- The kinetic energy density τ must be available as an additional ingredient beyond
+  density and its gradient.
+- The dimensionless ratio α must cleanly separate covalent, metallic, and weak bonding
+  regimes so that interpolation does not violate constraints.
+- Appropriate norms (rare-gas atoms, compressed Ar₂, jellium surface energies) must
+  be chosen as calibration targets rather than real bonded systems.
 problem_structure:
-  objects: The exchange-correlation energy functional E_xc[n], parameterized by electron density n, its
-    gradient ∇n, and the kinetic energy density τ, evaluated as a semilocal integral over space.
-  unknown: The exchange enhancement factor F_x(s, α) and the correlation enhancement factor F_c(s, α)
-    as functions of the reduced density gradient s and the kinetic-energy ratio α.
-  constraints: Seventeen known exact constraints on E_xc must hold simultaneously, including the uniform-gas
-    limit, correct scaling under coordinate rescaling, one-electron self-correlation freedom, and the
-    strongly tightened bound F_x ≤ 1.174 at α = 0.
-  objective: Construct a nonempirical semilocal functional that satisfies all exact constraints by construction
-    and is exact or nearly exact for systems where semilocal functionals can be exact (rare-gas atoms,
-    nonbonded interactions).
-  regime: Semilocal density-functional regime spanning slowly-varying densities (gradient expansion),
-    strongly localized one-electron densities, and intermediate bonding regimes from covalent to metallic
-    to weak.
-  invariants: The uniform electron gas limit (F_x = F_c = 1 for α = 1, s = 0), the one-electron limit
-    (correlation vanishes for any fully spin-polarized one-electron density at α = 0), and the fourth-order
-    gradient expansion recovery for α ≈ 1.
+  objects: The exchange-correlation energy functional E_xc[n], parameterized by electron
+    density n, its gradient ∇n, and the kinetic energy density τ, evaluated as a semilocal
+    integral over space.
+  unknown: The exchange enhancement factor F_x(s, α) and the correlation enhancement
+    factor F_c(s, α) as functions of the reduced density gradient s and the kinetic-energy
+    ratio α.
+  constraints: Seventeen known exact constraints on E_xc must hold simultaneously,
+    including the uniform-gas limit, correct scaling under coordinate rescaling, one-electron
+    self-correlation freedom, and the strongly tightened bound F_x ≤ 1.174 at α =
+    0.
+  objective: Construct a nonempirical semilocal functional that satisfies all exact
+    constraints by construction and is exact or nearly exact for systems where semilocal
+    functionals can be exact (rare-gas atoms, nonbonded interactions).
+  regime: Semilocal density-functional regime spanning slowly-varying densities (gradient
+    expansion), strongly localized one-electron densities, and intermediate bonding
+    regimes from covalent to metallic to weak.
+  invariants: The uniform electron gas limit (F_x = F_c = 1 for α = 1, s = 0), the
+    one-electron limit (correlation vanishes for any fully spin-polarized one-electron
+    density at α = 0), and the fourth-order gradient expansion recovery for α ≈ 1.
 failed_attempts:
 - approach: Local Spin-Density Approximation (LSDA)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LSDA was exact only for the uniform electron gas and, while surprisingly useful for surfaces
-    and atoms, could not incorporate density-gradient information needed to satisfy all known exact constraints
-    for real inhomogeneous systems.
+  why_it_failed: LSDA was exact only for the uniform electron gas and, while surprisingly
+    useful for surfaces and atoms, could not incorporate density-gradient information
+    needed to satisfy all known exact constraints for real inhomogeneous systems.
   span: s:004
 - approach: Generalized Gradient Approximation (GGA, e.g., PBE)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GGAs added spin-density gradients but still could not satisfy all known exact constraints
-    simultaneously, and PBE violated the strongly tightened bound F_x ≤ 1.174 at α = 0.
+  why_it_failed: GGAs added spin-density gradients but still could not satisfy all
+    known exact constraints simultaneously, and PBE violated the strongly tightened
+    bound F_x ≤ 1.174 at α = 0.
   span: s:004
 - approach: Early meta-GGAs (TPSS, revTPSS) using kinetic energy density τ directly
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: TPSS and revTPSS used τ directly but suffered a spurious order-of-limits problem, making
-    them less accurate than the simpler PBE GGA for critical pressures of structural phase transitions,
-    and their interpolations between bonding regimes abandoned some exact constraints such as one-electron
-    self-correlation freedom.
+  why_it_failed: TPSS and revTPSS used τ directly but suffered a spurious order-of-limits
+    problem, making them less accurate than the simpler PBE GGA for critical pressures
+    of structural phase transitions, and their interpolations between bonding regimes
+    abandoned some exact constraints such as one-electron self-correlation freedom.
   span: s:005
 operator_interface:
   requires:
-  - A scalar field whose local invariants (density, gradient, kinetic-energy density) are computable pointwise
-  - A known dimensionless ratio that cleanly separates distinct physical regimes (e.g., α distinguishing
-    covalent, metallic, and weak bonding)
-  - A set of exact constraints (boundary conditions, sum rules, known limits) that the functional must
-    satisfy by construction
+  - A scalar field whose local invariants (density, gradient, kinetic-energy density)
+    are computable pointwise
+  - A known dimensionless ratio that cleanly separates distinct physical regimes (e.g.,
+    α distinguishing covalent, metallic, and weak bonding)
+  - A set of exact constraints (boundary conditions, sum rules, known limits) that
+    the functional must satisfy by construction
   produces:
   - A semilocal energy functional satisfying all known exact constraints simultaneously
-  - A smooth interpolation/extrapolation across regime boundaries without constraint violation
-  - Exact recovery of known limits (uniform-density, slowly-varying, single-orbital) at regime endpoints
+  - A smooth interpolation/extrapolation across regime boundaries without constraint
+    violation
+  - Exact recovery of known limits (uniform-density, slowly-varying, single-orbital)
+    at regime endpoints
   conflicts_with:
-  - Systems where the relevant physical quantity is delocalized over multiple centers (non-localized regime),
-    breaking the locality assumption
+  - Systems where the relevant physical quantity is delocalized over multiple centers
+    (non-localized regime), breaking the locality assumption
   - Regimes requiring long-range correlations beyond the semilocal approximation horizon
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: constraint_saturating_regime_interpolation
-  abstract_form: 'Construct a semilocal approximation by identifying a dimensionless regime-indicator
-    variable, imposing all known exact constraints at regime endpoints by construction, and smoothly interpolating/extrapolating
-    between endpoints via a parameterized switching function, thereby achieving constraint satisfaction
-    and regime coverage simultaneously without empirical fitting to intermediate-regime data.
+  abstract_form: 'Construct a semilocal approximation by identifying a dimensionless
+    regime-indicator variable, imposing all known exact constraints at regime endpoints
+    by construction, and smoothly interpolating/extrapolating between endpoints via
+    a parameterized switching function, thereby achieving constraint satisfaction
+    and regime coverage simultaneously without empirical fitting to intermediate-regime
+    data.
 
     '
-  before_state: 'A semilocal approximation framework where known exact constraints exist but cannot be
-    simultaneously satisfied by any single functional; prior functionals either violate constraints when
-    interpolating between regimes or abandon exactness at regime boundaries.
+  before_state: 'A semilocal approximation framework where known exact constraints
+    exist but cannot be simultaneously satisfied by any single functional; prior functionals
+    either violate constraints when interpolating between regimes or abandon exactness
+    at regime boundaries.
 
     '
-  obstacle: 'The structural obstruction is that satisfying all exact constraints simultaneously is incompatible
-    with accurate interpolation across distinct physical regimes: prior approaches that interpolate between
-    regimes abandon some constraints (e.g., self-interaction error), while those that satisfy constraints
-    fail to capture regime-specific physics (e.g., order-of-limits pathology at phase-transition pressures).
+  obstacle: 'The structural obstruction is that satisfying all exact constraints simultaneously
+    is incompatible with accurate interpolation across distinct physical regimes:
+    prior approaches that interpolate between regimes abandon some constraints (e.g.,
+    self-interaction error), while those that satisfy constraints fail to capture
+    regime-specific physics (e.g., order-of-limits pathology at phase-transition pressures).
 
     '
-  transformation: '(1) Define a dimensionless regime-indicator α from local invariants that cleanly separates
-    distinct regimes (α = 0, α ≈ 1, α → ∞). (2) At each regime endpoint, construct the functional to satisfy
-    all exact constraints by design (e.g., tightened bound at α = 0, gradient-expansion recovery at α
-    ≈ 1). (3) Build a smooth interpolation/extrapolation between endpoints using a parameterized switching
-    function f(α) with step-function control, where parameters are determined solely by endpoint norms
-    (not intermediate-regime data). (4) Apply the same architecture to both exchange and correlation components
-    with regime-appropriate constraint sets.
+  transformation: '(1) Define a dimensionless regime-indicator α from local invariants
+    that cleanly separates distinct regimes (α = 0, α ≈ 1, α → ∞). (2) At each regime
+    endpoint, construct the functional to satisfy all exact constraints by design
+    (e.g., tightened bound at α = 0, gradient-expansion recovery at α ≈ 1). (3) Build
+    a smooth interpolation/extrapolation between endpoints using a parameterized switching
+    function f(α) with step-function control, where parameters are determined solely
+    by endpoint norms (not intermediate-regime data). (4) Apply the same architecture
+    to both exchange and correlation components with regime-appropriate constraint
+    sets.
 
     '
-  invariant_exploited: 'The dimensionless regime-indicator α is invariant under uniform density scaling
-    and cleanly partitions the physical domain into regimes where different exact constraints are active;
-    the constraint set at each endpoint is closed under the interpolation, meaning the switching function
-    never violates a constraint that holds at either endpoint.
+  invariant_exploited: 'The dimensionless regime-indicator α is invariant under uniform
+    density scaling and cleanly partitions the physical domain into regimes where
+    different exact constraints are active; the constraint set at each endpoint is
+    closed under the interpolation, meaning the switching function never violates
+    a constraint that holds at either endpoint.
 
     '
-  cost_paid: 'Three to four additional parameters determined by endpoint norms (rare-gas atoms, compressed
-    dimer, jellium surface) rather than fitted to real bonded systems; the functional remains semilocal
-    and cannot capture long-range (van der Waals) correlations; the interpolation introduces a small regime-boundary
-    sensitivity that is mitigated but not eliminated by the switching function design.
+  cost_paid: 'Three to four additional parameters determined by endpoint norms (rare-gas
+    atoms, compressed dimer, jellium surface) rather than fitted to real bonded systems;
+    the functional remains semilocal and cannot capture long-range (van der Waals)
+    correlations; the interpolation introduces a small regime-boundary sensitivity
+    that is mitigated but not eliminated by the switching function design.
 
     '
   preconditions:
-  - A dimensionless regime-indicator variable exists that cleanly separates physically distinct regimes
-    via local invariants
-  - All relevant exact constraints are known and can be imposed at regime endpoints by construction
-  - The regime endpoints are physically realizable and computable (e.g., uniform-density limit, single-orbital
-    limit)
-  - The interpolation between endpoints does not require knowledge of intermediate-regime physics to determine
-    parameters
+  - A dimensionless regime-indicator variable exists that cleanly separates physically
+    distinct regimes via local invariants
+  - All relevant exact constraints are known and can be imposed at regime endpoints
+    by construction
+  - The regime endpoints are physically realizable and computable (e.g., uniform-density
+    limit, single-orbital limit)
+  - The interpolation between endpoints does not require knowledge of intermediate-regime
+    physics to determine parameters
   failure_modes:
-  - When the physical quantity of interest is inherently non-local (e.g., long-range dispersion), the
-    semilocal approximation cannot capture it regardless of constraint satisfaction
-  - When the regime-indicator α does not cleanly separate regimes (e.g., intermediate bonding with mixed
-    character), the interpolation may be inaccurate
-  - When new exact constraints are discovered that are incompatible with the endpoint constructions, the
-    functional must be rebuilt rather than patched
+  - When the physical quantity of interest is inherently non-local (e.g., long-range
+    dispersion), the semilocal approximation cannot capture it regardless of constraint
+    satisfaction
+  - When the regime-indicator α does not cleanly separate regimes (e.g., intermediate
+    bonding with mixed character), the interpolation may be inaccurate
+  - When new exact constraints are discovered that are incompatible with the endpoint
+    constructions, the functional must be rebuilt rather than patched
 sources:
 - id: ARXIV-1504.03028
   title: Strongly Constrained and Appropriately Normed Semilocal Density Functional
@@ -189,6 +209,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

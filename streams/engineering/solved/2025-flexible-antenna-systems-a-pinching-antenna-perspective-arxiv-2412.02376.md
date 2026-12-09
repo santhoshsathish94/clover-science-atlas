@@ -12,137 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bd7074cdf943bb4ec2260f9a59faeeb6e13bca794d7b97708ee5dde8c46d4dad
-one_sentence_insight: Pinching antennas—dielectric particles slid along a waveguide—can be repositioned
-  over large distances to create strong line-of-sight links, fundamentally mitigating large-scale path
-  loss in wireless communication.
-the_trick: By physically sliding a dielectric pinch along a waveguide, the radiating element is moved
-  close to the user, creating a short-range, low-loss line-of-sight link that bypasses the severe double-attenuation
-  bottleneck of fixed reflectarrays. Multiple pinches can share a single waveguide feed at no extra hardware
-  cost, and NOMA or MISO beamforming extends the architecture to multi-user scenarios.
-counterfactual: Without physical reconfiguration over large distances, conventional and fluid antennas
-  are restricted to movement on the scale of a few wavelengths, leaving large-scale path loss and blockage
-  probabilities largely unmitigated. RIS/IRS systems remain trapped by double path loss inherent in reflection-based
-  links.
+one_sentence_insight: Pinching antennas—dielectric particles slid along a waveguide—can
+  be repositioned over large distances to create strong line-of-sight links, fundamentally
+  mitigating large-scale path loss in wireless communication.
+the_trick: By physically sliding a dielectric pinch along a waveguide, the radiating
+  element is moved close to the user, creating a short-range, low-loss line-of-sight
+  link that bypasses the severe double-attenuation bottleneck of fixed reflectarrays.
+  Multiple pinches can share a single waveguide feed at no extra hardware cost, and
+  NOMA or MISO beamforming extends the architecture to multi-user scenarios.
+counterfactual: Without physical reconfiguration over large distances, conventional
+  and fluid antennas are restricted to movement on the scale of a few wavelengths,
+  leaving large-scale path loss and blockage probabilities largely unmitigated. RIS/IRS
+  systems remain trapped by double path loss inherent in reflection-based links.
 enabling_conditions:
 - A dielectric waveguide with low propagation loss along its length
-- Mechanical ability to slide dielectric pinches over distances much larger than a wavelength
-- Availability of NOMA superposition and SIC decoding for multi-user sharing on a single waveguide
+- Mechanical ability to slide dielectric pinches over distances much larger than a
+  wavelength
+- Availability of NOMA superposition and SIC decoding for multi-user sharing on a
+  single waveguide
 - Multiple waveguides available when MISO beamforming is needed
 problem_structure:
-  objects: Dielectric pinches (small particles) positioned along one or more dielectric waveguides; users
-    distributed over a 2D area; channel gains determined by pinch-to-user distances and waveguide signal
-    propagation.
-  unknown: Optimal pinch positions along the waveguide(s) that maximize ergodic sum rate (or individual
-    user rates) subject to shared-feed constraints.
-  constraints: All pinches on a single waveguide share the same RF feed and signal, so they cannot serve
-    independent streams without NOMA superposition. Pinch positions are continuous along the waveguide
-    axis. Phase shifts between pinches are determined by their physical positions.
-  objective: Maximize the ergodic sum rate (or per-user rate) by optimizing pinch locations to minimize
-    effective path loss and exploit constructive interference.
-  regime: Large-area coverage regime where the ratio of area size to user height D/d is large, making
-    large-scale path loss the dominant performance limiter at high SNR.
-  invariants: Total number of RF chains equals the number of waveguides (not the number of pinches). The
-    waveguide propagation characteristics are fixed. User positions are random and uniformly distributed
-    over the coverage area.
+  objects: Dielectric pinches (small particles) positioned along one or more dielectric
+    waveguides; users distributed over a 2D area; channel gains determined by pinch-to-user
+    distances and waveguide signal propagation.
+  unknown: Optimal pinch positions along the waveguide(s) that maximize ergodic sum
+    rate (or individual user rates) subject to shared-feed constraints.
+  constraints: All pinches on a single waveguide share the same RF feed and signal,
+    so they cannot serve independent streams without NOMA superposition. Pinch positions
+    are continuous along the waveguide axis. Phase shifts between pinches are determined
+    by their physical positions.
+  objective: Maximize the ergodic sum rate (or per-user rate) by optimizing pinch
+    locations to minimize effective path loss and exploit constructive interference.
+  regime: Large-area coverage regime where the ratio of area size to user height D/d
+    is large, making large-scale path loss the dominant performance limiter at high
+    SNR.
+  invariants: Total number of RF chains equals the number of waveguides (not the number
+    of pinches). The waveguide propagation characteristics are fixed. User positions
+    are random and uniformly distributed over the coverage area.
 failed_attempts:
 - approach: RIS/IRS (Reconfigurable Intelligent Surface / Intelligent Reflecting Surface)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: RIS/IRS technologies rely on reflecting elements that cannot eliminate the double path
-    loss inherent in reflection-based links, since signals must traverse both the transmitter-to-RIS and
-    RIS-to-receiver hops, compounding attenuation.
+  why_it_failed: RIS/IRS technologies rely on reflecting elements that cannot eliminate
+    the double path loss inherent in reflection-based links, since signals must traverse
+    both the transmitter-to-RIS and RIS-to-receiver hops, compounding attenuation.
   span: s:004
 - approach: Fluid and movable antennas
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Fluid and movable antennas are mechanically constrained to displacements of merely a
-    few wavelengths, which is insignificant relative to the large-scale distances over which path loss
-    varies, so they cannot meaningfully alter the large-scale path loss profile for users spread across
-    a wide area.
+  why_it_failed: Fluid and movable antennas are mechanically constrained to displacements
+    of merely a few wavelengths, which is insignificant relative to the large-scale
+    distances over which path loss varies, so they cannot meaningfully alter the large-scale
+    path loss profile for users spread across a wide area.
   span: s:004
 - approach: Conventional MIMO with multiple RF chains
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Conventional MIMO systems require multiple RF chains, which are expensive in both hardware
-    cost and power consumption, making large-scale deployment for wide-area coverage impractical.
+  why_it_failed: Conventional MIMO systems require multiple RF chains, which are expensive
+    in both hardware cost and power consumption, making large-scale deployment for
+    wide-area coverage impractical.
   span: s:036
 operator_interface:
   requires:
-  - A linear waveguide medium supporting guided-wave propagation with a localized dielectric perturbation
-    mechanism
-  - Ability to physically reposition the perturbation along the waveguide over distances much larger than
-    the operating wavelength
-  - A receiver distribution spanning an area where path loss varies significantly with distance
-  - For multi-user operation, a successive interference cancellation decoder at receivers and a power-allocation
-    scheme ordering users by channel quality
+  - A linear waveguide medium supporting guided-wave propagation with a localized
+    dielectric perturbation mechanism
+  - Ability to physically reposition the perturbation along the waveguide over distances
+    much larger than the operating wavelength
+  - A receiver distribution spanning an area where path loss varies significantly
+    with distance
+  - For multi-user operation, a successive interference cancellation decoder at receivers
+    and a power-allocation scheme ordering users by channel quality
   produces:
-  - A dynamically reconfigurable effective line-of-sight link whose path-loss exponent is minimized by
-    proximity placement
-  - Monotonically increasing ergodic rate gain as the ratio of service-area extent to reference distance
-    grows
-  - Multi-user service on a single waveguide via signal superposition without additional RF chains
+  - A dynamically reconfigurable effective line-of-sight link whose path-loss exponent
+    is minimized by proximity placement
+  - Monotonically increasing ergodic rate gain as the ratio of service-area extent
+    to reference distance grows
+  - Multi-user service on a single waveguide via signal superposition without additional
+    RF chains
   conflicts_with:
   - Scenarios requiring precise positioning feedback that is unavailable or noisy
-  - Non-line-of-sight dominant regimes where the forced-LoS advantage is negated by multipath scattering
-  - Multi-user configurations where SIC decoding order cannot be reliably determined from channel state
-    information
+  - Non-line-of-sight dominant regimes where the forced-LoS advantage is negated by
+    multipath scattering
+  - Multi-user configurations where SIC decoding order cannot be reliably determined
+    from channel state information
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A localized perturbation on a shared propagation medium is physically repositioned over
-    large scales to reduce the effective source-to-target distance, converting a distributed-distance
-    path-loss problem into a proximity-optimized single-link problem while multiplexing multiple targets
-    via signal superposition on the same medium.
+  abstract_form: 'A localized perturbation on a shared propagation medium is physically
+    repositioned over large scales to reduce the effective source-to-target distance,
+    converting a distributed-distance path-loss problem into a proximity-optimized
+    single-link problem while multiplexing multiple targets via signal superposition
+    on the same medium.
 
     '
-  before_state: 'A set of distributed receivers at varying distances from a fixed transmitter, where the
-    channel gain to each receiver is dominated by large-scale path loss proportional to a power of distance,
-    and no mechanism exists to alter the effective propagation geometry.
+  before_state: 'A set of distributed receivers at varying distances from a fixed
+    transmitter, where the channel gain to each receiver is dominated by large-scale
+    path loss proportional to a power of distance, and no mechanism exists to alter
+    the effective propagation geometry.
 
     '
-  obstacle: 'Fixed-position radiating elements cannot reduce the source-to-target distance, so path loss
-    remains severe for distant receivers; reflection-based reconfigurable surfaces suffer multiplicative
-    double attenuation (transmitter-to-surface and surface-to-receiver); and mechanically movable antennas
-    are restricted to sub-wavelength displacements that cannot meaningfully alter the large-scale path-loss
+  obstacle: 'Fixed-position radiating elements cannot reduce the source-to-target
+    distance, so path loss remains severe for distant receivers; reflection-based
+    reconfigurable surfaces suffer multiplicative double attenuation (transmitter-to-surface
+    and surface-to-receiver); and mechanically movable antennas are restricted to
+    sub-wavelength displacements that cannot meaningfully alter the large-scale path-loss
     profile.
 
     '
-  transformation: 'Place a localized dielectric perturbation on a guided-wave medium at a position that
-    minimizes the physical distance to each target receiver, thereby creating a short-range radiating
-    point. Multiple perturbations on the same medium share a single signal feed with phase offsets determined
-    by their positions, and multiple targets are served by superimposing their signals (NOMA) with SIC
-    decoding, or by deploying multiple media for MISO beamforming with constructive-interference optimization.
+  transformation: 'Place a localized dielectric perturbation on a guided-wave medium
+    at a position that minimizes the physical distance to each target receiver, thereby
+    creating a short-range radiating point. Multiple perturbations on the same medium
+    share a single signal feed with phase offsets determined by their positions, and
+    multiple targets are served by superimposing their signals (NOMA) with SIC decoding,
+    or by deploying multiple media for MISO beamforming with constructive-interference
+    optimization.
 
     '
-  invariant_exploited: 'The monotonic relationship between propagation distance and path-loss exponent
-    in free-space or LoS channels: reducing the effective radiating-point-to-receiver distance directly
-    reduces large-scale attenuation. The guided-wave medium provides a deterministic phase-position mapping,
-    so physical placement along the medium encodes the beamforming phase without additional RF hardware.
+  invariant_exploited: 'The monotonic relationship between propagation distance and
+    path-loss exponent in free-space or LoS channels: reducing the effective radiating-point-to-receiver
+    distance directly reduces large-scale attenuation. The guided-wave medium provides
+    a deterministic phase-position mapping, so physical placement along the medium
+    encodes the beamforming phase without additional RF hardware.
 
     '
-  cost_paid: 'Requires a physical waveguide medium and a mechanical or electromagnetic mechanism to reposition
-    the perturbation; NOMA operation demands SIC decoding complexity and careful power allocation; shared-feed
-    constraint means all perturbations on one medium transmit the same signal, limiting spatial multiplexing
-    order; performance assumes perfect positioning knowledge, and positioning error degrades the proximity
+  cost_paid: 'Requires a physical waveguide medium and a mechanical or electromagnetic
+    mechanism to reposition the perturbation; NOMA operation demands SIC decoding
+    complexity and careful power allocation; shared-feed constraint means all perturbations
+    on one medium transmit the same signal, limiting spatial multiplexing order; performance
+    assumes perfect positioning knowledge, and positioning error degrades the proximity
     advantage.
 
     '
   preconditions:
-  - A guided-wave medium (e.g., dielectric waveguide) exists along the region spanning the target receivers
-  - The perturbation can be repositioned over distances much larger than the operating wavelength (macro-scale,
-    not sub-wavelength)
-  - Channel state information is available to determine optimal perturbation positions and SIC decoding
-    order
-  - The dominant channel regime is line-of-sight or near-line-of-sight so that distance reduction translates
-    to gain
+  - A guided-wave medium (e.g., dielectric waveguide) exists along the region spanning
+    the target receivers
+  - The perturbation can be repositioned over distances much larger than the operating
+    wavelength (macro-scale, not sub-wavelength)
+  - Channel state information is available to determine optimal perturbation positions
+    and SIC decoding order
+  - The dominant channel regime is line-of-sight or near-line-of-sight so that distance
+    reduction translates to gain
   failure_modes:
-  - Imprecise positioning of the perturbation degrades the intended proximity gain and can worsen the
-    effective channel relative to a fixed antenna
-  - In NOMA mode, incorrect SIC decoding order or insufficient power-allocation granularity causes residual
-    interference that prevents separation of superimposed signals
-  - In non-line-of-sight dominant environments, the forced-LoS advantage diminishes because multipath
-    scattering dominates regardless of perturbation position
-  - The shared-feed constraint on a single waveguide limits the number of independently streamable users
-    to those separable by SIC, capping spatial multiplexing gain
+  - Imprecise positioning of the perturbation degrades the intended proximity gain
+    and can worsen the effective channel relative to a fixed antenna
+  - In NOMA mode, incorrect SIC decoding order or insufficient power-allocation granularity
+    causes residual interference that prevents separation of superimposed signals
+  - In non-line-of-sight dominant environments, the forced-LoS advantage diminishes
+    because multipath scattering dominates regardless of perturbation position
+  - The shared-feed constraint on a single waveguide limits the number of independently
+    streamable users to those separable by SIC, capping spatial multiplexing gain
 sources:
 - id: ARXIV-2412.02376
   title: 'Flexible-Antenna Systems: A Pinching-Antenna Perspective'
@@ -189,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

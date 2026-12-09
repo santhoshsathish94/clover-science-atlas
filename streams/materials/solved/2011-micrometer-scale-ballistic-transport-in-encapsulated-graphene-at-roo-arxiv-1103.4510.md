@@ -12,125 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a2307c7640be0e9c2115c9301e883a7ed6ae72c5377e99ba1ba04373b2fbda0d
-one_sentence_insight: Encapsulating monolayer graphene between hexagonal boron nitride crystals eliminates
-  extrinsic scattering, enabling room-temperature ballistic transport over micrometer distances.
-the_trick: Sandwiching graphene between two hBN crystals simultaneously removes substrate-induced charge
-  inhomogeneity and atmospheric contamination while allowing hBN to double as an ultrathin top-gate dielectric.
-  The atomically clean, dangling-bond-free hBN surfaces provide an interface free of surface phonons and
-  trapped adsorbates, pushing the mean free path from ~100 nm on SiO₂ to ~3 μm at low temperature.
-counterfactual: Without hBN encapsulation, graphene on SiO₂ achieves only μ ~10,000 cm²V⁻¹s⁻¹ with mean
-  free paths of ~100 nm due to substrate-induced scattering. Even suspended graphene, which can reach
-  μ >1,000,000 cm²V⁻¹s⁻¹, is extremely fragile, susceptible to ambient degradation, and incompatible with
-  standard four-probe fabrication geometries.
+one_sentence_insight: Encapsulating monolayer graphene between hexagonal boron nitride
+  crystals eliminates extrinsic scattering, enabling room-temperature ballistic transport
+  over micrometer distances.
+the_trick: Sandwiching graphene between two hBN crystals simultaneously removes substrate-induced
+  charge inhomogeneity and atmospheric contamination while allowing hBN to double
+  as an ultrathin top-gate dielectric. The atomically clean, dangling-bond-free hBN
+  surfaces provide an interface free of surface phonons and trapped adsorbates, pushing
+  the mean free path from ~100 nm on SiO₂ to ~3 μm at low temperature.
+counterfactual: Without hBN encapsulation, graphene on SiO₂ achieves only μ ~10,000
+  cm²V⁻¹s⁻¹ with mean free paths of ~100 nm due to substrate-induced scattering. Even
+  suspended graphene, which can reach μ >1,000,000 cm²V⁻¹s⁻¹, is extremely fragile,
+  susceptible to ambient degradation, and incompatible with standard four-probe fabrication
+  geometries.
 enabling_conditions:
 - Atomically clean hBN surfaces free of dangling bonds and surface phonons
 - hBN crystal thickness ~10 nm providing both encapsulation and dielectric gating
 - Alignment-based transfer fabrication preserving graphene-hBN interface integrity
 - Bubble-free graphene-hBN interface enabling device widths up to ~1 μm
 problem_structure:
-  objects: Monolayer graphene channel encapsulated between two hexagonal boron nitride crystals, forming
-    a GBN heterostructure with Hall-bar geometry, source-drain and transverse contacts, and an optional
-    top-gate barrier.
-  unknown: The charge carrier mobility μ, mean free path li, and the dominant scattering mechanism limiting
-    room-temperature electronic transport in graphene.
-  constraints: Device must operate in standard four-probe geometry at room temperature; carrier concentration
-    n is gate-tunable; mean free path li must exceed device width w for ballistic regime; charge inhomogeneity
-    from extrinsic doping must be suppressed below ~10¹⁰ cm⁻².
-  objective: Maximize room-temperature mobility and mean free path by eliminating all extrinsic scattering
-    channels, then verify ballistic transport through multiple independent signatures (negative bend resistance,
-    cyclotron-orbit field scaling, nonlinear Hall resistivity).
-  regime: Room-temperature, carrier concentrations n ~10¹¹–10¹² cm⁻², device widths w ~1 μm, mean free
-    paths li ~1–3 μm — the crossover regime between diffusive and ballistic transport in a two-dimensional
-    electron gas.
-  invariants: Graphene's intrinsic weak electron-phonon coupling sets the fundamental mobility ceiling
-    (~200,000 cm²V⁻¹s⁻¹ at room temperature); the cyclotron radius rc = h(πn)^(1/2)/eB governs the magnetic-field
-    scale at which ballistic signatures break down.
+  objects: Monolayer graphene channel encapsulated between two hexagonal boron nitride
+    crystals, forming a GBN heterostructure with Hall-bar geometry, source-drain and
+    transverse contacts, and an optional top-gate barrier.
+  unknown: The charge carrier mobility μ, mean free path li, and the dominant scattering
+    mechanism limiting room-temperature electronic transport in graphene.
+  constraints: Device must operate in standard four-probe geometry at room temperature;
+    carrier concentration n is gate-tunable; mean free path li must exceed device
+    width w for ballistic regime; charge inhomogeneity from extrinsic doping must
+    be suppressed below ~10¹⁰ cm⁻².
+  objective: Maximize room-temperature mobility and mean free path by eliminating
+    all extrinsic scattering channels, then verify ballistic transport through multiple
+    independent signatures (negative bend resistance, cyclotron-orbit field scaling,
+    nonlinear Hall resistivity).
+  regime: Room-temperature, carrier concentrations n ~10¹¹–10¹² cm⁻², device widths
+    w ~1 μm, mean free paths li ~1–3 μm — the crossover regime between diffusive and
+    ballistic transport in a two-dimensional electron gas.
+  invariants: Graphene's intrinsic weak electron-phonon coupling sets the fundamental
+    mobility ceiling (~200,000 cm²V⁻¹s⁻¹ at room temperature); the cyclotron radius
+    rc = h(πn)^(1/2)/eB governs the magnetic-field scale at which ballistic signatures
+    break down.
 failed_attempts:
 - approach: Graphene on SiO₂ (standard mechanical exfoliation on oxidized silicon)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Substrate-induced charge inhomogeneity and surface phonon scattering from the SiO₂ surface
-    capped mobility at ~10,000 cm²V⁻¹s⁻¹, yielding mean free paths of only ~100 nm — far short of the
-    micrometer-scale ballistic transport needed to observe intrinsic graphene physics.
+  why_it_failed: Substrate-induced charge inhomogeneity and surface phonon scattering
+    from the SiO₂ surface capped mobility at ~10,000 cm²V⁻¹s⁻¹, yielding mean free
+    paths of only ~100 nm — far short of the micrometer-scale ballistic transport
+    needed to observe intrinsic graphene physics.
   span: s:003
 - approach: Suspended graphene devices
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Although suspended graphene achieved ultra-high mobilities exceeding 1,000,000 cm²V⁻¹s⁻¹
-    at liquid-helium temperatures, the devices were extremely fragile, susceptible to degradation in ambient
-    atmosphere, and impossible to anneal in proper four-probe geometry, making them impractical for reproducible
-    device characterization.
+  why_it_failed: Although suspended graphene achieved ultra-high mobilities exceeding
+    1,000,000 cm²V⁻¹s⁻¹ at liquid-helium temperatures, the devices were extremely
+    fragile, susceptible to degradation in ambient atmosphere, and impossible to anneal
+    in proper four-probe geometry, making them impractical for reproducible device
+    characterization.
   span: s:003
 - approach: Prior graphene-on-hBN devices at low carrier concentration
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier attempts at graphene on hBN achieved ultra-high mobility only at low carrier
-    concentrations n ~10¹¹ cm⁻², which translated into submicron mean free paths insufficient for demonstrating
-    robust room-temperature ballistic transport over micrometer distances.
+  why_it_failed: Earlier attempts at graphene on hBN achieved ultra-high mobility
+    only at low carrier concentrations n ~10¹¹ cm⁻², which translated into submicron
+    mean free paths insufficient for demonstrating robust room-temperature ballistic
+    transport over micrometer distances.
   span: s:012
 operator_interface:
   requires:
-  - A 2D material whose intrinsic electronic quality is limited by extrinsic interface disorder rather
-    than intrinsic phonon scattering
-  - At least two layers of a structurally compatible inert crystalline insulator that can be individually
-    cleaved and aligned
-  - A fabrication process capable of sequential dry-transfer alignment without degrading the active layer
-    surface
+  - A 2D material whose intrinsic electronic quality is limited by extrinsic interface
+    disorder rather than intrinsic phonon scattering
+  - At least two layers of a structurally compatible inert crystalline insulator that
+    can be individually cleaved and aligned
+  - A fabrication process capable of sequential dry-transfer alignment without degrading
+    the active layer surface
   produces:
-  - A protected 2D channel with mean free path exceeding device dimensions, enabling ballistic transport
-    at room temperature
-  - An ultrathin dielectric co-located with the active channel, enabling top-gate control without additional
-    deposition damage
+  - A protected 2D channel with mean free path exceeding device dimensions, enabling
+    ballistic transport at room temperature
+  - An ultrathin dielectric co-located with the active channel, enabling top-gate
+    control without additional deposition damage
   conflicts_with:
-  - When interfacial bubbles or trapped adsorbates introduce local charge inhomogeneity, the mean free
-    path drops below device width and ballisticity is lost
-  - When device width is reduced below the cyclotron radius at operating field, boundary scattering dominates
-    and bulk mobility cannot be extracted
+  - When interfacial bubbles or trapped adsorbates introduce local charge inhomogeneity,
+    the mean free path drops below device width and ballisticity is lost
+  - When device width is reduced below the cyclotron radius at operating field, boundary
+    scattering dominates and bulk mobility cannot be extracted
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Encasing a high-mobility 2D layer between two inert crystalline insulator slabs eliminates
-    all extrinsic scattering channels (substrate phonons, dangling bonds, adsorbate doping) while preserving
-    the layer''s intrinsic transport, converting a disorder-limited regime into a boundary-limited ballistic
+  abstract_form: 'Encasing a high-mobility 2D layer between two inert crystalline
+    insulator slabs eliminates all extrinsic scattering channels (substrate phonons,
+    dangling bonds, adsorbate doping) while preserving the layer''s intrinsic transport,
+    converting a disorder-limited regime into a boundary-limited ballistic regime.
+
+    '
+  before_state: 'A 2D conducting layer exposed on one or both sides to disordered
+    environments (rough substrates, atmospheric adsorbates, dangling-bond surfaces),
+    yielding short mean free paths (~100 nm) and mobility capped by extrinsic scattering
+    well below the intrinsic phonon-limited ceiling.
+
+    '
+  obstacle: 'Extrinsic scattering from substrate surface roughness, trapped charge,
+    and atmospheric adsorbates limits the mean free path to sub-device-dimension values,
+    preventing observation or exploitation of the material''s intrinsic transport
     regime.
 
     '
-  before_state: 'A 2D conducting layer exposed on one or both sides to disordered environments (rough
-    substrates, atmospheric adsorbates, dangling-bond surfaces), yielding short mean free paths (~100
-    nm) and mobility capped by extrinsic scattering well below the intrinsic phonon-limited ceiling.
+  transformation: 'Sandwich the active 2D layer between two clean, inert crystalline
+    insulator slabs via sequential dry-transfer alignment, simultaneously removing
+    substrate coupling on one side and atmospheric exposure on the other, while the
+    insulator slabs double as ultrathin gate dielectrics.
 
     '
-  obstacle: 'Extrinsic scattering from substrate surface roughness, trapped charge, and atmospheric adsorbates
-    limits the mean free path to sub-device-dimension values, preventing observation or exploitation of
-    the material''s intrinsic transport regime.
+  invariant_exploited: 'The inert insulator''s atomically flat, dangling-bond-free
+    surface eliminates the dominant extrinsic scattering potential; the 2D layer''s
+    intrinsic Dirac spectrum remains intact because no covalent bonding or chemical
+    modification is required at the van der Waals interface.
 
     '
-  transformation: 'Sandwich the active 2D layer between two clean, inert crystalline insulator slabs via
-    sequential dry-transfer alignment, simultaneously removing substrate coupling on one side and atmospheric
-    exposure on the other, while the insulator slabs double as ultrathin gate dielectrics.
-
-    '
-  invariant_exploited: 'The inert insulator''s atomically flat, dangling-bond-free surface eliminates
-    the dominant extrinsic scattering potential; the 2D layer''s intrinsic Dirac spectrum remains intact
-    because no covalent bonding or chemical modification is required at the van der Waals interface.
-
-    '
-  cost_paid: 'Complex multi-step alignment fabrication; interfacial bubbles and trapped impurities impose
-    a practical ceiling on device width (~1 μm) and can locally reduce mean free path to ≤0.5 μm; the
-    insulator''s own phonon spectrum introduces a weak additional scattering channel absent in suspended
-    geometry.
+  cost_paid: 'Complex multi-step alignment fabrication; interfacial bubbles and trapped
+    impurities impose a practical ceiling on device width (~1 μm) and can locally
+    reduce mean free path to ≤0.5 μm; the insulator''s own phonon spectrum introduces
+    a weak additional scattering channel absent in suspended geometry.
 
     '
   preconditions:
-  - The active 2D material must have intrinsic mobility limited by extrinsic (not intrinsic) scattering
-  - A structurally compatible inert crystalline insulator must be available in thin-flake form
-  - Sequential dry-transfer alignment must be achievable without degrading the active layer surface chemistry
+  - The active 2D material must have intrinsic mobility limited by extrinsic (not
+    intrinsic) scattering
+  - A structurally compatible inert crystalline insulator must be available in thin-flake
+    form
+  - Sequential dry-transfer alignment must be achievable without degrading the active
+    layer surface chemistry
   failure_modes:
-  - Interfacial bubbles or trapped adsorbates create local charge puddles that reduce mean free path below
-    device width, destroying ballisticity
-  - At elevated temperatures the system crosses over toward the diffusive regime as phonon-limited mean
-    free path shrinks
-  - At very low carrier concentrations, residual charge inhomogeneity from fabrication defects dominates,
-    preventing the clean ballistic signature
+  - Interfacial bubbles or trapped adsorbates create local charge puddles that reduce
+    mean free path below device width, destroying ballisticity
+  - At elevated temperatures the system crosses over toward the diffusive regime as
+    phonon-limited mean free path shrinks
+  - At very low carrier concentrations, residual charge inhomogeneity from fabrication
+    defects dominates, preventing the clean ballistic signature
 sources:
 - id: ARXIV-1103.4510
   title: Micrometer-Scale Ballistic Transport in Encapsulated Graphene at Room Temperature
@@ -174,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

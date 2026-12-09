@@ -12,157 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9d611abfc932d1d2503c3b456160938a8e5523be47c22ccec074689b5b078704
-one_sentence_insight: A single organocascade builds a shared tetracyclic intermediate that branches into
-  six diverse alkaloids, cutting total steps from 76 to 34.
-the_trick: An imidazolidinone organocatalyst with tribromoacetic acid co-catalyst drives a one-flask Diels–Alder/β-elimination/conjugate-addition
-  cascade from a tryptamine-derived 2-vinyl indole and propynal, producing the tetracyclic spiroindoline
-  11 in 82% yield and 97% e.e. in a single operation. This common intermediate then diverges into six
-  structurally distinct alkaloid families through different downstream chemistries, eliminating the need
-  for independent synthetic routes per target.
-counterfactual: Without the shared cascade intermediate, each of the six alkaloids would require its own
-  bespoke multistep route from scratch, inflating the total step count from 34 to roughly 76 and multiplying
-  reagent, labor, and time costs proportionally. The enantioselective cascade itself would also be unavailable,
-  since prior asymmetric routes relied on stoichiometric chiral auxiliaries rather than catalytic control.
+one_sentence_insight: A single organocascade builds a shared tetracyclic intermediate
+  that branches into six diverse alkaloids, cutting total steps from 76 to 34.
+the_trick: An imidazolidinone organocatalyst with tribromoacetic acid co-catalyst
+  drives a one-flask Diels–Alder/β-elimination/conjugate-addition cascade from a tryptamine-derived
+  2-vinyl indole and propynal, producing the tetracyclic spiroindoline 11 in 82% yield
+  and 97% e.e. in a single operation. This common intermediate then diverges into
+  six structurally distinct alkaloid families through different downstream chemistries,
+  eliminating the need for independent synthetic routes per target.
+counterfactual: Without the shared cascade intermediate, each of the six alkaloids
+  would require its own bespoke multistep route from scratch, inflating the total
+  step count from 34 to roughly 76 and multiplying reagent, labor, and time costs
+  proportionally. The enantioselective cascade itself would also be unavailable, since
+  prior asymmetric routes relied on stoichiometric chiral auxiliaries rather than
+  catalytic control.
 enabling_conditions:
-- Imidazolidinone catalyst 3 with 20 mol% tribromoacetic acid co-catalyst enables the one-flask cascade
-  to proceed through both path A and path B converging on spiroindoline 11.
-- The 2-vinyl indole substrate bearing a selenomethyl leaving group allows facile β-elimination after
-  Diels–Alder cycloaddition, feeding the second cascade cycle without intermediate isolation.
-- The naphthyl group on the catalyst shields one face of the bound alkyne, enforcing endo-selectivity
-  and delivering 97% e.e. in the key cycloaddition step.
-- The PMB protecting group on the enamine nitrogen introduces allylic strain that directs regioselective
-  β-hydride elimination away from the indoline ring methine during Jeffery–Heck cyclization.
-- A tryptamine-derived commercial starting material provides a common, inexpensive precursor for the entire
-  collective sequence.
+- Imidazolidinone catalyst 3 with 20 mol% tribromoacetic acid co-catalyst enables
+  the one-flask cascade to proceed through both path A and path B converging on spiroindoline
+  11.
+- The 2-vinyl indole substrate bearing a selenomethyl leaving group allows facile
+  β-elimination after Diels–Alder cycloaddition, feeding the second cascade cycle
+  without intermediate isolation.
+- The naphthyl group on the catalyst shields one face of the bound alkyne, enforcing
+  endo-selectivity and delivering 97% e.e. in the key cycloaddition step.
+- The PMB protecting group on the enamine nitrogen introduces allylic strain that
+  directs regioselective β-hydride elimination away from the indoline ring methine
+  during Jeffery–Heck cyclization.
+- A tryptamine-derived commercial starting material provides a common, inexpensive
+  precursor for the entire collective sequence.
 problem_structure:
-  objects: Complex polycyclic alkaloid natural products (strychnine, aspidospermidine, vincadifformine,
-    akuammicine, kopsanone, kopsinine) sharing a common tetracyclic spiroindoline core, plus organocatalytic
-    intermediates (iminium ions, pyrroloindolines, Diels–Alder adducts) along synthetic pathways.
-  unknown: A unified synthetic route map that minimizes total step count across six structurally diverse
-    alkaloid targets while maintaining enantioselectivity at every stereocenter-setting step.
-  constraints: Each target must be reached as a single enantiomer. The shared intermediate must be chemically
-    robust enough to branch into different alkaloid families without decomposition. The organocascade
-    must operate in one flask without isolating intermediates between the three cascade cycles. Downstream
-    divergent steps must tolerate the functional-group density of the common intermediate.
-  objective: Minimize total synthetic steps across all six targets while maximizing enantiomeric excess
-    and overall yield, compared to the sum of previously published shortest individual routes.
-  regime: Multi-ton-scale natural product total synthesis; mid-complexity polycyclic alkaloids (12–20
-    carbons in the core scaffold) with 4–6 stereocenters; catalytic asymmetric organocascade regime operating
-    at 20 mol% catalyst loading.
-  invariants: The tetracyclic spiroindoline core and its absolute stereochemistry are preserved across
-    all six branches. The enantioselectivity established in the cascade (97% e.e.) propagates forward
-    without erosion in the shared steps. The molecular framework built in the cascade is never dismantled—only
-    functionalized differently in each branch.
+  objects: Complex polycyclic alkaloid natural products (strychnine, aspidospermidine,
+    vincadifformine, akuammicine, kopsanone, kopsinine) sharing a common tetracyclic
+    spiroindoline core, plus organocatalytic intermediates (iminium ions, pyrroloindolines,
+    Diels–Alder adducts) along synthetic pathways.
+  unknown: A unified synthetic route map that minimizes total step count across six
+    structurally diverse alkaloid targets while maintaining enantioselectivity at
+    every stereocenter-setting step.
+  constraints: Each target must be reached as a single enantiomer. The shared intermediate
+    must be chemically robust enough to branch into different alkaloid families without
+    decomposition. The organocascade must operate in one flask without isolating intermediates
+    between the three cascade cycles. Downstream divergent steps must tolerate the
+    functional-group density of the common intermediate.
+  objective: Minimize total synthetic steps across all six targets while maximizing
+    enantiomeric excess and overall yield, compared to the sum of previously published
+    shortest individual routes.
+  regime: Multi-ton-scale natural product total synthesis; mid-complexity polycyclic
+    alkaloids (12–20 carbons in the core scaffold) with 4–6 stereocenters; catalytic
+    asymmetric organocascade regime operating at 20 mol% catalyst loading.
+  invariants: The tetracyclic spiroindoline core and its absolute stereochemistry
+    are preserved across all six branches. The enantioselectivity established in the
+    cascade (97% e.e.) propagates forward without erosion in the shared steps. The
+    molecular framework built in the cascade is never dismantled—only functionalized
+    differently in each branch.
 failed_attempts:
-- approach: Single-target bespoke synthesis of strychnine via independent multistep routes
+- approach: Single-target bespoke synthesis of strychnine via independent multistep
+    routes
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Strychnine had been the focus of intense synthetic interest for over 50 years, yet no
-    route achieved both brevity and enantioselectivity simultaneously; each new target required an entirely
-    separate synthetic plan, causing step counts to accumulate linearly or worse across a collection of
-    related molecules.
+  why_it_failed: Strychnine had been the focus of intense synthetic interest for over
+    50 years, yet no route achieved both brevity and enantioselectivity simultaneously;
+    each new target required an entirely separate synthetic plan, causing step counts
+    to accumulate linearly or worse across a collection of related molecules.
   span: s:006
-- approach: Independent synthesis campaigns for aspidospermidine by separate research groups
+- approach: Independent synthesis campaigns for aspidospermidine by separate research
+    groups
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Over 30 research groups each developed independent synthetic sequences for aspidospermidine,
-    with no sharing of advanced intermediates across structurally related alkaloid families, leading to
-    redundant effort and no collective efficiency gain.
+  why_it_failed: Over 30 research groups each developed independent synthetic sequences
+    for aspidospermidine, with no sharing of advanced intermediates across structurally
+    related alkaloid families, leading to redundant effort and no collective efficiency
+    gain.
   span: s:017
-- approach: Stepwise stop-and-go synthetic protocols with intermediate isolation at each stage
+- approach: Stepwise stop-and-go synthetic protocols with intermediate isolation at
+    each stage
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Traditional protocols used stop-and-go processes punctuated by isolation and purification
-    of intermediates at each stage, which is inherently inefficient for producing diverse collections
-    of complex molecules because each isolation step adds time, material loss, and labor without advancing
-    molecular complexity.
+  why_it_failed: Traditional protocols used stop-and-go processes punctuated by isolation
+    and purification of intermediates at each stage, which is inherently inefficient
+    for producing diverse collections of complex molecules because each isolation
+    step adds time, material loss, and labor without advancing molecular complexity.
   span: s:004
 - approach: Chiral auxiliary-based asymmetric synthesis for individual alkaloid targets
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Previous shortest asymmetric catalytic syntheses required 25 steps for strychnine, 13
-    for aspidospermidine, and 19 for kopsinine using chiral auxiliary approaches, but these routes were
-    target-specific and could not be shared across different alkaloid families, preventing any collective
-    step-count reduction.
+  why_it_failed: Previous shortest asymmetric catalytic syntheses required 25 steps
+    for strychnine, 13 for aspidospermidine, and 19 for kopsinine using chiral auxiliary
+    approaches, but these routes were target-specific and could not be shared across
+    different alkaloid families, preventing any collective step-count reduction.
   span: s:027
 operator_interface:
   requires:
-  - A simple linear precursor that can enter a stereoselective multi-step cascade under a single catalytic
-    regime
-  - A common advanced intermediate whose scaffold is structurally compatible with all target families
-    in the collection
-  - A stereochemical control element (chiral catalyst or auxiliary) that sets absolute configuration at
-    the cascade's stereodetermining step
-  - Downstream branching points on the common intermediate that are chemically orthogonal to each other
+  - A simple linear precursor that can enter a stereoselective multi-step cascade
+    under a single catalytic regime
+  - A common advanced intermediate whose scaffold is structurally compatible with
+    all target families in the collection
+  - A stereochemical control element (chiral catalyst or auxiliary) that sets absolute
+    configuration at the cascade's stereodetermining step
+  - Downstream branching points on the common intermediate that are chemically orthogonal
+    to each other
   produces:
-  - A single tetracyclic stereodefined intermediate accessible in one flask from a simple precursor
-  - Multiple structurally diverse targets reachable from the shared intermediate via divergent downstream
-    chemistry
-  - A total step count for the collection that is sub-additive relative to the sum of individual bespoke
-    routes
+  - A single tetracyclic stereodefined intermediate accessible in one flask from a
+    simple precursor
+  - Multiple structurally diverse targets reachable from the shared intermediate via
+    divergent downstream chemistry
+  - A total step count for the collection that is sub-additive relative to the sum
+    of individual bespoke routes
   conflicts_with:
-  - Targets whose core scaffold is incompatible with the common intermediate's ring topology or substitution
-    pattern
-  - Cascade conditions under which competing mechanistic pathways (e.g., alternative cyclization modes)
-    erode yield or enantioselectivity
-  - Downstream transformations on the common intermediate that are mutually incompatible (e.g., shared
-    protecting groups that cannot be selectively manipulated)
+  - Targets whose core scaffold is incompatible with the common intermediate's ring
+    topology or substitution pattern
+  - Cascade conditions under which competing mechanistic pathways (e.g., alternative
+    cyclization modes) erode yield or enantioselectivity
+  - Downstream transformations on the common intermediate that are mutually incompatible
+    (e.g., shared protecting groups that cannot be selectively manipulated)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single high-complexity catalytic cascade transforms a simple linear precursor into
-    a shared advanced intermediate, which then branches via divergent downstream chemistry into multiple
-    structurally distinct targets, reducing the total step count for the collection below the sum of individual
-    bespoke routes.
+  abstract_form: 'A single high-complexity catalytic cascade transforms a simple linear
+    precursor into a shared advanced intermediate, which then branches via divergent
+    downstream chemistry into multiple structurally distinct targets, reducing the
+    total step count for the collection below the sum of individual bespoke routes.
 
     '
-  before_state: 'N independent synthesis problems, each requiring its own bespoke multistep route from
-    simple precursors to a distinct complex target, with no shared intermediates and cumulative step counts
-    that scale linearly (or worse) with N.
+  before_state: 'N independent synthesis problems, each requiring its own bespoke
+    multistep route from simple precursors to a distinct complex target, with no shared
+    intermediates and cumulative step counts that scale linearly (or worse) with N.
 
     '
-  obstacle: 'Each target demands its own full synthetic sequence from scratch; the combinatorial explosion
-    of independent routes makes the total effort superlinear in the number of targets, and no common advanced
-    intermediate exists that is structurally compatible with all targets.
+  obstacle: 'Each target demands its own full synthetic sequence from scratch; the
+    combinatorial explosion of independent routes makes the total effort superlinear
+    in the number of targets, and no common advanced intermediate exists that is structurally
+    compatible with all targets.
 
     '
-  transformation: '(1) Design a single multi-step catalytic cascade (one-flask, stereoselective) that
-    converts a simple precursor into a complex shared intermediate bearing multiple handles for divergent
-    functionalization. (2) Identify or construct divergent downstream pathways from the shared intermediate
-    to each target, exploiting orthogonal reactivity at different sites. (3) Execute the cascade once,
-    then branch.
+  transformation: '(1) Design a single multi-step catalytic cascade (one-flask, stereoselective)
+    that converts a simple precursor into a complex shared intermediate bearing multiple
+    handles for divergent functionalization. (2) Identify or construct divergent downstream
+    pathways from the shared intermediate to each target, exploiting orthogonal reactivity
+    at different sites. (3) Execute the cascade once, then branch.
 
     '
-  invariant_exploited: 'Structural subgraph isomorphism: the shared intermediate contains the core ring
-    system and stereochemical framework common to all targets, so the most complex bond-forming events
-    (stereocenter-setting cascade) are amortized across the entire collection rather than repeated per
-    target.
+  invariant_exploited: 'Structural subgraph isomorphism: the shared intermediate contains
+    the core ring system and stereochemical framework common to all targets, so the
+    most complex bond-forming events (stereocenter-setting cascade) are amortized
+    across the entire collection rather than repeated per target.
 
     '
-  cost_paid: 'The shared intermediate must be sufficiently versatile (multiple orthogonal handles) to
-    accommodate all targets, which may require additional protecting-group manipulations or lower individual
-    yields; the cascade itself must be highly selective (yield and enantioselectivity) because errors
-    propagate to every downstream target; not all targets may be equally efficiently reachable from the
-    common node.
+  cost_paid: 'The shared intermediate must be sufficiently versatile (multiple orthogonal
+    handles) to accommodate all targets, which may require additional protecting-group
+    manipulations or lower individual yields; the cascade itself must be highly selective
+    (yield and enantioselectivity) because errors propagate to every downstream target;
+    not all targets may be equally efficiently reachable from the common node.
 
     '
   preconditions:
-  - A set of targets exists whose molecular scaffolds share a common substructure (core ring system +
-    stereochemistry)
-  - A catalytic cascade exists that assembles the shared core from a simple precursor with high yield
-    and enantioselectivity in one flask
-  - The shared intermediate possesses at least two chemically orthogonal reactive handles enabling divergent
-    downstream functionalization
-  - Each downstream branch from the shared intermediate to its target is shorter than the corresponding
-    bespoke route from scratch
+  - A set of targets exists whose molecular scaffolds share a common substructure
+    (core ring system + stereochemistry)
+  - A catalytic cascade exists that assembles the shared core from a simple precursor
+    with high yield and enantioselectivity in one flask
+  - The shared intermediate possesses at least two chemically orthogonal reactive
+    handles enabling divergent downstream functionalization
+  - Each downstream branch from the shared intermediate to its target is shorter than
+    the corresponding bespoke route from scratch
   failure_modes:
-  - No common substructure exists among the targets, making a shared intermediate impossible or artificially
-    strained
-  - The cascade produces the shared intermediate with insufficient yield or selectivity, propagating errors
-    to all branches
-  - Downstream branches are not orthogonal (competing reactivity at shared functional groups), forcing
-    linear rather than divergent sequences
-  - One or more targets require a scaffold modification incompatible with the shared intermediate's topology,
-    negating the amortization benefit
+  - No common substructure exists among the targets, making a shared intermediate
+    impossible or artificially strained
+  - The cascade produces the shared intermediate with insufficient yield or selectivity,
+    propagating errors to all branches
+  - Downstream branches are not orthogonal (competing reactivity at shared functional
+    groups), forcing linear rather than divergent sequences
+  - One or more targets require a scaffold modification incompatible with the shared
+    intermediate's topology, negating the amortization benefit
 sources:
 - id: PMC-3439143
   title: Collective synthesis of natural products by means of organocascade catalysis
@@ -207,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

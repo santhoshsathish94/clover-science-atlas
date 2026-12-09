@@ -12,137 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 77faf339ddd3aa596c6bc48b47a8a0fa8ea57d67b73cf81dffc6a2b8ec4c4179
-one_sentence_insight: Over 70% of cross-country income variation is explained by geographic access to
-  markets and input suppliers, robust to institutional controls.
-the_trick: The authors derive two composite indices—market access and supplier access—from a new-trade-theory
-  general equilibrium model, then estimate a structural gravity equation for bilateral trade flows across
-  101 countries to obtain predicted values of these indices. By regressing wages on the predicted indices
-  rather than raw geography, the gravity equation absorbs multilateral resistance and reveals both observed
-  and unobserved determinants of access, sidestepping the endogeneity that plagues direct regressions
-  of income on distance or openness.
-counterfactual: Without the structural gravity-equation grounding, one might attribute income differences
-  solely to institutions or social infrastructure, and any unmodelled persistent country characteristic
-  correlated with both trade costs and wages would confound a direct regression of income on raw geography.
+one_sentence_insight: Over 70% of cross-country income variation is explained by geographic
+  access to markets and input suppliers, robust to institutional controls.
+the_trick: The authors derive two composite indices—market access and supplier access—from
+  a new-trade-theory general equilibrium model, then estimate a structural gravity
+  equation for bilateral trade flows across 101 countries to obtain predicted values
+  of these indices. By regressing wages on the predicted indices rather than raw geography,
+  the gravity equation absorbs multilateral resistance and reveals both observed and
+  unobserved determinants of access, sidestepping the endogeneity that plagues direct
+  regressions of income on distance or openness.
+counterfactual: Without the structural gravity-equation grounding, one might attribute
+  income differences solely to institutions or social infrastructure, and any unmodelled
+  persistent country characteristic correlated with both trade costs and wages would
+  confound a direct regression of income on raw geography.
 enabling_conditions:
 - Structural gravity equation estimated on COMTRADE bilateral trade data for 101 countries
-- New-trade-theory model with increasing returns, monopolistic competition, iceberg transport costs, and
-  intermediate goods
-- Instrumental variables strategy to purge endogeneity from unmodelled persistent country characteristics
-- Robustness to physical geography, social infrastructure, and institutional quality controls
+- New-trade-theory model with increasing returns, monopolistic competition, iceberg
+  transport costs, and intermediate goods
+- Instrumental variables strategy to purge endogeneity from unmodelled persistent
+  country characteristics
+- Robustness to physical geography, social infrastructure, and institutional quality
+  controls
 problem_structure:
-  objects: Bilateral trade flows between 101 countries, distance-weighted market capacities (market access)
-    and supply capacities (supplier access), iceberg transport cost matrix, CES demand elasticity, and
-    log GDP per capita.
-  unknown: The causal contribution of market access and supplier access to cross-country per capita income
-    variation, net of institutional and social-infrastructure confounders.
-  constraints: Labour is immobile across countries; unmodelled third variables persistent over time and
-    varying across countries may correlate with both wages and access; market access and supplier access
-    are highly collinear (correlation 0.88); expenditure and output levels are treated as exogenous (partial
-    equilibrium).
-  objective: Identify and quantify the share of cross-country income variation explained by geographic
-    access to markets and suppliers, validated against structural model predictions and robust to omitted-variable
-    controls.
-  regime: Cross-sectional regime across 101 countries with bilateral trade data; partial-equilibrium setting
-    where factor-market feedbacks are not solved in full general equilibrium.
-  invariants: The identity MA = T^(1−σ) · s holds as a linear transformation of market capacities through
-    the transport-cost-weighted adjacency matrix; zero-profit conditions under CES demand pin down the
-    wage-access relationship; multilateral resistance is absorbed by the gravity equation structure.
+  objects: Bilateral trade flows between 101 countries, distance-weighted market capacities
+    (market access) and supply capacities (supplier access), iceberg transport cost
+    matrix, CES demand elasticity, and log GDP per capita.
+  unknown: The causal contribution of market access and supplier access to cross-country
+    per capita income variation, net of institutional and social-infrastructure confounders.
+  constraints: Labour is immobile across countries; unmodelled third variables persistent
+    over time and varying across countries may correlate with both wages and access;
+    market access and supplier access are highly collinear (correlation 0.88); expenditure
+    and output levels are treated as exogenous (partial equilibrium).
+  objective: Identify and quantify the share of cross-country income variation explained
+    by geographic access to markets and suppliers, validated against structural model
+    predictions and robust to omitted-variable controls.
+  regime: Cross-sectional regime across 101 countries with bilateral trade data; partial-equilibrium
+    setting where factor-market feedbacks are not solved in full general equilibrium.
+  invariants: The identity MA = T^(1−σ) · s holds as a linear transformation of market
+    capacities through the transport-cost-weighted adjacency matrix; zero-profit conditions
+    under CES demand pin down the wage-access relationship; multilateral resistance
+    is absorbed by the gravity equation structure.
 failed_attempts:
 - approach: Narrow transport-cost measurement using only freight and insurance costs
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Transport costs narrowly defined as pure freight and insurance costs understate the true
-    magnitude of barriers to trade because they omit other costs of transacting at a distance, such as
-    information acquisition and monitoring costs.
+  why_it_failed: Transport costs narrowly defined as pure freight and insurance costs
+    understate the true magnitude of barriers to trade because they omit other costs
+    of transacting at a distance, such as information acquisition and monitoring costs.
   span: s:006
-- approach: Standard gravity models with country and partner dummies replaced by income and other characteristics
+- approach: Standard gravity models with country and partner dummies replaced by income
+    and other characteristics
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard gravity models did not capture multilateral resistance—the effect of all competing
-    suppliers and markets on bilateral trade costs—so they could not isolate the geographic-access channel
-    from other country characteristics.
+  why_it_failed: Standard gravity models did not capture multilateral resistance—the
+    effect of all competing suppliers and markets on bilateral trade costs—so they
+    could not isolate the geographic-access channel from other country characteristics.
   span: s:015
 - approach: Direct regression of income on raw geography without structural grounding
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Any unmodelled third variable persistent over time and varying across countries could
-    be correlated with both manufacturing wages and market or supplier access, making it impossible to
-    simply regress income on raw geography without addressing this endogeneity.
+  why_it_failed: Any unmodelled third variable persistent over time and varying across
+    countries could be correlated with both manufacturing wages and market or supplier
+    access, making it impossible to simply regress income on raw geography without
+    addressing this endogeneity.
   span: s:018
 operator_interface:
   requires:
   - A bilateral flow matrix over N units with observed pairwise friction/cost weights
-  - A structural model deriving composite indices from first principles (not ad-hoc proxies)
-  - At least one set of exogenous instruments correlated with the friction weights but uncorrelated with
-    residual unit-level heterogeneity
-  - Flow data rich enough to identify both sender and receiver fixed effects (multilateral resistance)
+  - A structural model deriving composite indices from first principles (not ad-hoc
+    proxies)
+  - At least one set of exogenous instruments correlated with the friction weights
+    but uncorrelated with residual unit-level heterogeneity
+  - Flow data rich enough to identify both sender and receiver fixed effects (multilateral
+    resistance)
   produces:
-  - Predicted composite indices capturing both observed and unobserved determinants of a latent structural
-    variable
-  - Consistent estimates of the structural parameter linking the latent variable to the outcome, purged
-    of omitted-variable bias
+  - Predicted composite indices capturing both observed and unobserved determinants
+    of a latent structural variable
+  - Consistent estimates of the structural parameter linking the latent variable to
+    the outcome, purged of omitted-variable bias
   conflicts_with:
-  - When the composite indices are highly collinear (r > 0.85), disentangling their separate effects becomes
-    unreliable
-  - When expenditure/output levels are themselves endogenous to the structural variable, partial-equilibrium
-    estimates are biased
+  - When the composite indices are highly collinear (r > 0.85), disentangling their
+    separate effects becomes unreliable
+  - When expenditure/output levels are themselves endogenous to the structural variable,
+    partial-equilibrium estimates are biased
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Estimate a structural flow equation to construct predicted composite indices that absorb
-    both observed and unobserved bilateral frictions, then use these predicted indices as instruments
-    in a second-stage regression to identify the causal effect of a latent structural variable on an outcome,
-    purging endogeneity from persistent unit-level heterogeneity.
+  abstract_form: 'Estimate a structural flow equation to construct predicted composite
+    indices that absorb both observed and unobserved bilateral frictions, then use
+    these predicted indices as instruments in a second-stage regression to identify
+    the causal effect of a latent structural variable on an outcome, purging endogeneity
+    from persistent unit-level heterogeneity.
 
     '
-  before_state: 'A panel of N units with observed bilateral flows, pairwise friction weights, and a target
-    outcome variable, but where the key explanatory variable (a composite index of weighted partner capacities)
-    is unobservable or contaminated by omitted persistent unit characteristics correlated with both the
-    index and the outcome.
+  before_state: 'A panel of N units with observed bilateral flows, pairwise friction
+    weights, and a target outcome variable, but where the key explanatory variable
+    (a composite index of weighted partner capacities) is unobservable or contaminated
+    by omitted persistent unit characteristics correlated with both the index and
+    the outcome.
 
     '
-  obstacle: 'Direct regression of the outcome on raw geographic or structural proxies is confounded by
-    unmodelled third variables persistent over time and varying across units; narrow proxies (e.g., pure
-    freight costs) understate the true barrier magnitude by omitting information-acquisition and monitoring
-    costs embedded in all bilateral frictions.
+  obstacle: 'Direct regression of the outcome on raw geographic or structural proxies
+    is confounded by unmodelled third variables persistent over time and varying across
+    units; narrow proxies (e.g., pure freight costs) understate the true barrier magnitude
+    by omitting information-acquisition and monitoring costs embedded in all bilateral
+    frictions.
 
     '
-  transformation: '(1) Estimate a structural gravity equation for bilateral flows using exporter capacity,
-    importer capacity, and bilateral friction weights as regressors, absorbing multilateral resistance
-    through the flow-equation structure. (2) From fitted values, construct predicted composite indices
-    as friction-weighted sums of partner capacities. (3) Regress the outcome on predicted indices via
-    instrumental variables, where the predicted indices serve as instruments that are correlated with
-    the true (unobserved) indices but uncorrelated with residual unit-level heterogeneity.
+  transformation: '(1) Estimate a structural gravity equation for bilateral flows
+    using exporter capacity, importer capacity, and bilateral friction weights as
+    regressors, absorbing multilateral resistance through the flow-equation structure.
+    (2) From fitted values, construct predicted composite indices as friction-weighted
+    sums of partner capacities. (3) Regress the outcome on predicted indices via instrumental
+    variables, where the predicted indices serve as instruments that are correlated
+    with the true (unobserved) indices but uncorrelated with residual unit-level heterogeneity.
 
     '
-  invariant_exploited: 'The structural gravity equation''s additive separability of exporter and importer
-    fixed effects (multilateral resistance) ensures that predicted flows encode the full set of bilateral
-    frictions—observed and unobserved—so that friction-weighted aggregates of partner capacities yield
-    indices that are functions of the estimated flow structure rather than raw noisy proxies.
+  invariant_exploited: 'The structural gravity equation''s additive separability of
+    exporter and importer fixed effects (multilateral resistance) ensures that predicted
+    flows encode the full set of bilateral frictions—observed and unobserved—so that
+    friction-weighted aggregates of partner capacities yield indices that are functions
+    of the estimated flow structure rather than raw noisy proxies.
 
     '
-  cost_paid: '(1) Requires a correctly specified structural flow model; misspecification of the gravity
-    equation propagates into the predicted indices. (2) High collinearity between the two composite indices
-    (r ≈ 0.88 in the source) inflates variance of individual coefficient estimates. (3) Partial-equilibrium
-    nature: feedback through factor-market clearing is not captured, so estimates may understate general-equilibrium
+  cost_paid: '(1) Requires a correctly specified structural flow model; misspecification
+    of the gravity equation propagates into the predicted indices. (2) High collinearity
+    between the two composite indices (r ≈ 0.88 in the source) inflates variance of
+    individual coefficient estimates. (3) Partial-equilibrium nature: feedback through
+    factor-market clearing is not captured, so estimates may understate general-equilibrium
     amplification.
 
     '
   preconditions:
-  - Bilateral flow data available for a sufficiently large cross-section of units (N ≥ ~50) to identify
-    the gravity equation
-  - Pairwise friction/cost weights observable or estimable (distance, common border, etc.)
-  - Structural model provides a closed-form mapping from bilateral flows to the composite index of interest
-  - At least one exogenous source of variation in friction weights (e.g., geographic distance) uncorrelated
-    with omitted unit-level determinants of the outcome
+  - Bilateral flow data available for a sufficiently large cross-section of units
+    (N ≥ ~50) to identify the gravity equation
+  - Pairwise friction/cost weights observable or estimable (distance, common border,
+    etc.)
+  - Structural model provides a closed-form mapping from bilateral flows to the composite
+    index of interest
+  - At least one exogenous source of variation in friction weights (e.g., geographic
+    distance) uncorrelated with omitted unit-level determinants of the outcome
   failure_modes:
-  - When unmodelled persistent unit characteristics are strongly correlated with both the composite index
-    and the outcome, the IV exclusion restriction fails and estimates remain biased
-  - When the two composite indices are near-collinear, the second-stage regression cannot reliably separate
-    their individual contributions
-  - When the structural flow model is misspecified (e.g., wrong elasticity of substitution), predicted
-    indices inherit systematic bias that IV cannot correct
-  - When expenditure or output levels are endogenous to the structural variable, the partial-equilibrium
-    approach understates or overstates the true causal effect
+  - When unmodelled persistent unit characteristics are strongly correlated with both
+    the composite index and the outcome, the IV exclusion restriction fails and estimates
+    remain biased
+  - When the two composite indices are near-collinear, the second-stage regression
+    cannot reliably separate their individual contributions
+  - When the structural flow model is misspecified (e.g., wrong elasticity of substitution),
+    predicted indices inherit systematic bias that IV cannot correct
+  - When expenditure or output levels are endogenous to the structural variable, the
+    partial-equilibrium approach understates or overstates the true causal effect
 sources:
 - id: W1547628901
   title: Economic geography and international inequality
@@ -187,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

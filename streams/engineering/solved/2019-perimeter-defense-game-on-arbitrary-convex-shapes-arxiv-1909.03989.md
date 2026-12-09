@@ -12,101 +12,118 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 318a35b2fa4f538326684f4f6c492b0163edc68e1007177c7e378b9130acd65a
-one_sentence_insight: Tangent lines from an intruder to a convex perimeter define an exact geometric barrier
-  that replaces intractable HJI PDEs with a closed-form win-or-lose rule.
-the_trick: Because defenders are constrained to the perimeter, the tangent lines drawn from the intruder's
-  position to the convex boundary partition the perimeter into an accessible arc and an inaccessible arc,
-  yielding a purely geometric barrier surface. This barrier analytically separates intruder-winning from
-  defender-winning configurations for any convex shape and any speed ratio in (0,1], bypassing the need
-  to solve Hamilton-Jacobi-Issacs PDEs numerically.
-counterfactual: Without the perimeter constraint or for concave shapes, the tangent-line geometry breaks
-  down and one must fall back on numerically solving HJI PDEs, which suffer from the curse of dimensionality
-  and cannot scale to multi-player settings.
+one_sentence_insight: Tangent lines from an intruder to a convex perimeter define
+  an exact geometric barrier that replaces intractable HJI PDEs with a closed-form
+  win-or-lose rule.
+the_trick: Because defenders are constrained to the perimeter, the tangent lines drawn
+  from the intruder's position to the convex boundary partition the perimeter into
+  an accessible arc and an inaccessible arc, yielding a purely geometric barrier surface.
+  This barrier analytically separates intruder-winning from defender-winning configurations
+  for any convex shape and any speed ratio in (0,1], bypassing the need to solve Hamilton-Jacobi-Issacs
+  PDEs numerically.
+counterfactual: Without the perimeter constraint or for concave shapes, the tangent-line
+  geometry breaks down and one must fall back on numerically solving HJI PDEs, which
+  suffer from the curse of dimensionality and cannot scale to multi-player settings.
 enabling_conditions:
 - Defender is constrained to move along the convex perimeter (not free in 2D space)
 - Target region is convex, ensuring well-defined tangent lines from any exterior point
-- Speed ratio satisfies nu in (0,1], meaning the defender is at least as fast as the intruder
+- Speed ratio satisfies nu in (0,1], meaning the defender is at least as fast as the
+  intruder
 - Capture is defined at zero distance, making the geometric barrier sharp
 problem_structure:
-  objects: A convex target region T with arc-length parameterized perimeter curve gamma, one or more intruders
-    with bounded speed nu in the plane, and one or more defenders constrained to the perimeter with signed
-    speed control.
-  unknown: The analytical barrier surface dividing the joint state space into intruder-winning and defender-winning
-    regions, together with optimal strategies in each region.
-  constraints: Defenders move only on the perimeter curve with |omega| <= 1; intruders have first-order
-    integrator dynamics with ||u|| <= nu where nu in (0,1]; capture occurs at zero distance; the target
-    must be convex.
-  objective: Determine which player wins the reach-avoid game from any initial configuration and derive
-    optimal strategies, then minimize the number Q of intruders that successfully reach the perimeter.
-  regime: Two-player and multi-player differential games in the plane with arbitrary convex targets and
-    unequal speed ratios, a regime where prior analytical results covered only circles or equal speeds.
-  invariants: The tangent-point construction from any exterior point to a convex boundary is well-defined
-    and unique (two tangent points), providing a shape-independent geometric invariant that partitions
-    the perimeter into accessible and inaccessible arcs.
+  objects: A convex target region T with arc-length parameterized perimeter curve
+    gamma, one or more intruders with bounded speed nu in the plane, and one or more
+    defenders constrained to the perimeter with signed speed control.
+  unknown: The analytical barrier surface dividing the joint state space into intruder-winning
+    and defender-winning regions, together with optimal strategies in each region.
+  constraints: Defenders move only on the perimeter curve with |omega| <= 1; intruders
+    have first-order integrator dynamics with ||u|| <= nu where nu in (0,1]; capture
+    occurs at zero distance; the target must be convex.
+  objective: Determine which player wins the reach-avoid game from any initial configuration
+    and derive optimal strategies, then minimize the number Q of intruders that successfully
+    reach the perimeter.
+  regime: Two-player and multi-player differential games in the plane with arbitrary
+    convex targets and unequal speed ratios, a regime where prior analytical results
+    covered only circles or equal speeds.
+  invariants: The tangent-point construction from any exterior point to a convex boundary
+    is well-defined and unique (two tangent points), providing a shape-independent
+    geometric invariant that partitions the perimeter into accessible and inaccessible
+    arcs.
 failed_attempts:
-- approach: Numerical solution of Hamilton-Jacobi-Issacs PDEs for the differential game
+- approach: Numerical solution of Hamilton-Jacobi-Issacs PDEs for the differential
+    game
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The HJI formulation requires computing and storing look-up tables of optimal control
-    inputs from every point in the joint state space, which becomes intractable for large state spaces
-    due to the curse of dimensionality and prevents efficient online computation.
+  why_it_failed: The HJI formulation requires computing and storing look-up tables
+    of optimal control inputs from every point in the joint state space, which becomes
+    intractable for large state spaces due to the curse of dimensionality and prevents
+    efficient online computation.
   span: s:015
-- approach: Analytical solutions restricted to circular perimeters or equal-speed assumptions
+- approach: Analytical solutions restricted to circular perimeters or equal-speed
+    assumptions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous analytical results for the perimeter-defense game were limited to circular perimeters
-    with a formulation not extensible to general shapes, or to polygonal perimeters only under the simplification
-    of equal speeds (nu = 1), leaving arbitrary convex shapes with unequal speed ratios unsolved.
+  why_it_failed: Previous analytical results for the perimeter-defense game were limited
+    to circular perimeters with a formulation not extensible to general shapes, or
+    to polygonal perimeters only under the simplification of equal speeds (nu = 1),
+    leaving arbitrary convex shapes with unequal speed ratios unsolved.
   span: s:027
 operator_interface:
   requires:
-  - Target region must be convex (tangent-line construction requires unique tangent points from any exterior
-    query point)
+  - Target region must be convex (tangent-line construction requires unique tangent
+    points from any exterior query point)
   - Defender constrained to move on the boundary (not free in the interior)
-  - Speed ratio of defender to intruder must satisfy ν ∈ (0,1] (defender at least as fast)
-  - Capture defined at zero distance (positive capture radius changes the barrier geometry)
+  - Speed ratio of defender to intruder must satisfy ν ∈ (0,1] (defender at least
+    as fast)
+  - Capture defined at zero distance (positive capture radius changes the barrier
+    geometry)
   produces:
-  - Closed-form analytical barrier surface partitioning state space into intruder-winning and defender-winning
-    regions for arbitrary convex shapes
+  - Closed-form analytical barrier surface partitioning state space into intruder-winning
+    and defender-winning regions for arbitrary convex shapes
   - Explicit optimal strategies in each region (no PDE solve or lookup table needed)
-  - Building blocks (1v1 and 2v1 solutions) composable into assignment-based multi-player defense policies
+  - Building blocks (1v1 and 2v1 solutions) composable into assignment-based multi-player
+    defense policies
   conflicts_with:
-  - Concave target regions (tangent-line construction breaks; requires convex-hull workaround)
+  - Concave target regions (tangent-line construction breaks; requires convex-hull
+    workaround)
   - Speed ratio ν > 1 (intruder always wins under zero-distance capture)
   - Non-convex or multiply-connected boundaries without convex-hull relaxation
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining one agent to a convex boundary and exploiting tangent-line geometry from the
-    free agent''s position to that boundary reduces a high-dimensional reach-avoid differential game to
-    a closed-form geometric partition of the state space, replacing PDE-based solution with an analytical
-    barrier.
+  abstract_form: 'Confining one agent to a convex boundary and exploiting tangent-line
+    geometry from the free agent''s position to that boundary reduces a high-dimensional
+    reach-avoid differential game to a closed-form geometric partition of the state
+    space, replacing PDE-based solution with an analytical barrier.
 
     '
-  before_state: 'A two-player reach-avoid game where one agent moves freely in a multi-dimensional space
-    and the other is constrained to the boundary of a target region, with the joint state space growing
-    combinatorially for multi-agent extensions.
+  before_state: 'A two-player reach-avoid game where one agent moves freely in a multi-dimensional
+    space and the other is constrained to the boundary of a target region, with the
+    joint state space growing combinatorially for multi-agent extensions.
 
     '
-  obstacle: 'The Hamilton-Jacobi-Issacs PDE formulation of the reach-avoid game suffers from the curse
-    of dimensionality, making numerical solution intractable for multi-agent or multi-dimensional settings;
-    prior analytical results were restricted to circular boundaries or equal speeds.
+  obstacle: 'The Hamilton-Jacobi-Issacs PDE formulation of the reach-avoid game suffers
+    from the curse of dimensionality, making numerical solution intractable for multi-agent
+    or multi-dimensional settings; prior analytical results were restricted to circular
+    boundaries or equal speeds.
 
     '
-  transformation: 'Constrain the defending agent to the convex boundary (reducing its degrees of freedom
-    from the full space to a 1-D curve), then construct tangent lines from the attacking agent''s position
-    to the convex boundary to define a geometric barrier that analytically separates winning configurations
-    for each player, yielding closed-form optimal strategies without solving any PDE.
+  transformation: 'Constrain the defending agent to the convex boundary (reducing
+    its degrees of freedom from the full space to a 1-D curve), then construct tangent
+    lines from the attacking agent''s position to the convex boundary to define a
+    geometric barrier that analytically separates winning configurations for each
+    player, yielding closed-form optimal strategies without solving any PDE.
 
     '
-  invariant_exploited: 'Convexity of the boundary guarantees that from any exterior point there are exactly
-    two tangent points, which uniquely partition the boundary into an accessible arc (reachable by the
-    attacker) and an inaccessible arc; this geometric invariant holds for any convex shape and any speed
-    ratio in (0,1].
+  invariant_exploited: 'Convexity of the boundary guarantees that from any exterior
+    point there are exactly two tangent points, which uniquely partition the boundary
+    into an accessible arc (reachable by the attacker) and an inaccessible arc; this
+    geometric invariant holds for any convex shape and any speed ratio in (0,1].
 
     '
-  cost_paid: 'The defender''s mobility is restricted to the boundary (a dimensional reduction from 2-D
-    to 1-D motion); for non-convex regions a convex-hull relaxation is required, which may over-approximate
-    the true accessible set; the solution is exact only for the zero-distance capture model.
+  cost_paid: 'The defender''s mobility is restricted to the boundary (a dimensional
+    reduction from 2-D to 1-D motion); for non-convex regions a convex-hull relaxation
+    is required, which may over-approximate the true accessible set; the solution
+    is exact only for the zero-distance capture model.
 
     '
   preconditions:
@@ -115,12 +132,12 @@ operator_card:
   - Defender speed is at least the intruder speed (ν ∈ (0,1])
   - Capture is defined at zero distance
   failure_modes:
-  - Concave target regions invalidate the unique-tangent-point property, causing the barrier construction
-    to break down
-  - Speed ratio ν > 1 makes the intruder invincible under zero-distance capture, collapsing the barrier
-    to the trivial intruder-winning region
-  - Multi-agent extensions beyond pairwise decomposition require assignment heuristics that are not guaranteed
-    optimal
+  - Concave target regions invalidate the unique-tangent-point property, causing the
+    barrier construction to break down
+  - Speed ratio ν > 1 makes the intruder invincible under zero-distance capture, collapsing
+    the barrier to the trivial intruder-winning region
+  - Multi-agent extensions beyond pairwise decomposition require assignment heuristics
+    that are not guaranteed optimal
 sources:
 - id: ARXIV-1909.03989
   title: Perimeter-defense Game on Arbitrary Convex Shapes
@@ -166,6 +183,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

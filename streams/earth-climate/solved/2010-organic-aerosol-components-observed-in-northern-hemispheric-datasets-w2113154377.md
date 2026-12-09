@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2113154377
 kind: solved_problem
-title: Organic aerosol components observed in Northern Hemispheric datasets from Aerosol Mass Spectrometry
+title: Organic aerosol components observed in Northern Hemispheric datasets from Aerosol
+  Mass Spectrometry
 year: 2010
 streams:
 - earth-climate
@@ -12,155 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 005943bfef99e0633baf599e907592536c4d5a77792f957c5594f8b3a6bf1b7a
-one_sentence_insight: Organic aerosol across 43 Northern Hemisphere sites universally resolves into two
-  oxygenated sub-components whose proportions trace a single photochemical aging trajectory in f44 vs.
-  f43 space.
-the_trick: Use the AMS fragment ion fraction at m/z 44 (f44, dominated by CO₂⁺ from thermal decarboxylation
-  of organic acids) as a reproducible, instrument-independent proxy for oxidation state, and plot it against
-  f43 to define a bounded triangular envelope that all ambient OOA components fall within. This creates
-  a universal coordinate system where field data from any site and laboratory chamber SOA can be directly
+one_sentence_insight: Organic aerosol across 43 Northern Hemisphere sites universally
+  resolves into two oxygenated sub-components whose proportions trace a single photochemical
+  aging trajectory in f44 vs. f43 space.
+the_trick: Use the AMS fragment ion fraction at m/z 44 (f44, dominated by CO₂⁺ from
+  thermal decarboxylation of organic acids) as a reproducible, instrument-independent
+  proxy for oxidation state, and plot it against f43 to define a bounded triangular
+  envelope that all ambient OOA components fall within. This creates a universal coordinate
+  system where field data from any site and laboratory chamber SOA can be directly
   compared on the same axes.
-counterfactual: Without the f44/f43 framework, chamber SOA could not be systematically compared to ambient
-  OOA, and the finding that laboratory SOA rarely reaches ambient LV-OOA oxidation levels—due to higher
-  organic loadings and limited oxidant exposure in chambers—would have remained invisible.
+counterfactual: Without the f44/f43 framework, chamber SOA could not be systematically
+  compared to ambient OOA, and the finding that laboratory SOA rarely reaches ambient
+  LV-OOA oxidation levels—due to higher organic loadings and limited oxidant exposure
+  in chambers—would have remained invisible.
 enabling_conditions:
-- m/z 44 (CO₂⁺) is formed reproducibly by thermal decarboxylation of oxo-, di-, and polycarboxylic acids,
-  making it a chemically grounded oxidation marker independent of instrument or site
-- 43 geographically and climatologically diverse Northern Hemisphere AMS datasets were available for cross-site
-  validation of the triangular envelope
-- The ratio identity 44/43 = f44/f43 holds exactly because the total organic signal cancels, enabling
-  a direct algebraic link between fragment fractions and bulk spectral ratios
+- m/z 44 (CO₂⁺) is formed reproducibly by thermal decarboxylation of oxo-, di-, and
+  polycarboxylic acids, making it a chemically grounded oxidation marker independent
+  of instrument or site
+- 43 geographically and climatologically diverse Northern Hemisphere AMS datasets
+  were available for cross-site validation of the triangular envelope
+- The ratio identity 44/43 = f44/f43 holds exactly because the total organic signal
+  cancels, enabling a direct algebraic link between fragment fractions and bulk spectral
+  ratios
 problem_structure:
-  objects: Bulk organic aerosol mass spectra from Aerodyne AMS instruments, each represented as a vector
-    of fragment ion intensities across m/z channels, collected at 43 diverse Northern Hemisphere sites
-    spanning urban, rural, and remote environments.
-  unknown: A small set of interpretable component factors (HOA, SV-OOA, LV-OOA) that decompose each site's
-    OA spectra, plus a universal coordinate system (f44 vs. f43) that maps all components onto a single
-    comparable plane regardless of location or precursor.
-  constraints: Each resolved component must be chemically consistent across sites; the f44–f43 triangular
-    envelope is empirically bounded (0.069 ≤ f43 ≤ 0.18, f44 ≤ 0.295); O:C ratio plateaus near 1.2 as
-    an upper physical bound on atmospheric oxidation.
-  objective: Decompose complex OA mass spectra into a consistent set of factors across all sites, then
-    identify a shared diagnostic space where ambient and laboratory SOA can be directly compared along
-    a single aging axis.
-  regime: Northern Hemisphere submicron non-refractory aerosol across diverse environments (urban, rural,
-    remote, aircraft) at ambient concentrations, with laboratory chamber SOA at artificially elevated
-    organic mass loadings.
-  invariants: The f44–f43 triangular envelope is invariant across all 43 sites regardless of geography
-    or precursor type; the O:C plateau at ~1.2 represents a maximum oxidation level for ambient OA; the
-    algebraic identity 44/43 = f44/f43 holds exactly by construction.
+  objects: Bulk organic aerosol mass spectra from Aerodyne AMS instruments, each represented
+    as a vector of fragment ion intensities across m/z channels, collected at 43 diverse
+    Northern Hemisphere sites spanning urban, rural, and remote environments.
+  unknown: A small set of interpretable component factors (HOA, SV-OOA, LV-OOA) that
+    decompose each site's OA spectra, plus a universal coordinate system (f44 vs.
+    f43) that maps all components onto a single comparable plane regardless of location
+    or precursor.
+  constraints: Each resolved component must be chemically consistent across sites;
+    the f44–f43 triangular envelope is empirically bounded (0.069 ≤ f43 ≤ 0.18, f44
+    ≤ 0.295); O:C ratio plateaus near 1.2 as an upper physical bound on atmospheric
+    oxidation.
+  objective: Decompose complex OA mass spectra into a consistent set of factors across
+    all sites, then identify a shared diagnostic space where ambient and laboratory
+    SOA can be directly compared along a single aging axis.
+  regime: Northern Hemisphere submicron non-refractory aerosol across diverse environments
+    (urban, rural, remote, aircraft) at ambient concentrations, with laboratory chamber
+    SOA at artificially elevated organic mass loadings.
+  invariants: The f44–f43 triangular envelope is invariant across all 43 sites regardless
+    of geography or precursor type; the O:C plateau at ~1.2 represents a maximum oxidation
+    level for ambient OA; the algebraic identity 44/43 = f44/f43 holds exactly by
+    construction.
 failed_attempts:
 - approach: Custom principal component analysis (CPCA) applied to AMS mass spectra
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CPCA lacked a standardized framework for comparing resolved components across different
-    sites and instruments, making it impossible to determine whether a component observed in one location
-    was chemically analogous to one observed in another.
+  why_it_failed: CPCA lacked a standardized framework for comparing resolved components
+    across different sites and instruments, making it impossible to determine whether
+    a component observed in one location was chemically analogous to one observed
+    in another.
   span: s:002
 - approach: Multiple component analysis (MCA) for spectral deconvolution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MCA produced components that could not be consistently mapped onto a common diagnostic
-    space, so there was no way to verify cross-site chemical equivalence of resolved factors.
+  why_it_failed: MCA produced components that could not be consistently mapped onto
+    a common diagnostic space, so there was no way to verify cross-site chemical equivalence
+    of resolved factors.
   span: s:002
 - approach: Hierarchical clustering of AMS mass spectra
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Hierarchical clustering grouped spectra by similarity but provided no physically grounded
-    metric tied to a specific fragmentation pathway, leaving resolved clusters without a universal coordinate
-    system for cross-site or chamber-to-ambient comparison.
+  why_it_failed: Hierarchical clustering grouped spectra by similarity but provided
+    no physically grounded metric tied to a specific fragmentation pathway, leaving
+    resolved clusters without a universal coordinate system for cross-site or chamber-to-ambient
+    comparison.
   span: s:002
 - approach: Direct comparison of laboratory chamber SOA mass spectra to ambient observations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Chamber SOA mass spectra could not be systematically mapped onto ambient observations
-    because no shared coordinate system existed linking chamber aging to atmospheric aging, making the
-    critical gap in oxidation levels between laboratory and ambient SOA invisible.
+  why_it_failed: Chamber SOA mass spectra could not be systematically mapped onto
+    ambient observations because no shared coordinate system existed linking chamber
+    aging to atmospheric aging, making the critical gap in oxidation levels between
+    laboratory and ambient SOA invisible.
   span: s:019
 operator_interface:
   requires:
-  - A high-dimensional signal decomposable into a small number of latent factors via non-negative matrix
-    factorization
-  - At least one factor-specific fragment ion whose production mechanism is chemically reproducible and
-    tied to a single functional-group class
-  - A second fragment ion providing an orthogonal compositional axis for the same factor space
-  - Empirical calibration range over which the bounded envelope is defined (domain of validity must be
-    stated)
+  - A high-dimensional signal decomposable into a small number of latent factors via
+    non-negative matrix factorization
+  - At least one factor-specific fragment ion whose production mechanism is chemically
+    reproducible and tied to a single functional-group class
+  - A second fragment ion providing an orthogonal compositional axis for the same
+    factor space
+  - Empirical calibration range over which the bounded envelope is defined (domain
+    of validity must be stated)
   produces:
-  - A bounded 2-D coordinate system (two normalized fragment fractions) in which all latent factors from
-    any site or experiment are directly comparable
-  - A monotonic proxy for a bulk compositional ratio (e.g., oxidation state) derivable from the ratio
-    of the two fragment fractions
-  - A triangular envelope whose vertices and boundary lines partition the factor space into physically
-    meaningful sub-regions
+  - A bounded 2-D coordinate system (two normalized fragment fractions) in which all
+    latent factors from any site or experiment are directly comparable
+  - A monotonic proxy for a bulk compositional ratio (e.g., oxidation state) derivable
+    from the ratio of the two fragment fractions
+  - A triangular envelope whose vertices and boundary lines partition the factor space
+    into physically meaningful sub-regions
   conflicts_with:
-  - When the fragment ion at the key m/z is contaminated by a non-target species, the oxidation proxy
-    loses its chemical grounding
-  - When unit-mass-resolution data are used, the O:C correlation derived from high-resolution data introduces
-    additional uncertainty
-  - When the system under study operates outside the empirically calibrated fragment-fraction domain,
-    extrapolation is unvalidated
+  - When the fragment ion at the key m/z is contaminated by a non-target species,
+    the oxidation proxy loses its chemical grounding
+  - When unit-mass-resolution data are used, the O:C correlation derived from high-resolution
+    data introduces additional uncertainty
+  - When the system under study operates outside the empirically calibrated fragment-fraction
+    domain, extrapolation is unvalidated
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: anchored_projection_with_invariant_ratio
-  abstract_form: 'Map a high-dimensional decomposed signal into a bounded low-dimensional diagnostic plane
-    defined by two normalized fragment ratios, exploiting a reproducible fragmentation pathway to anchor
-    one axis to a specific chemical transformation, thereby creating a universal coordinate system in
-    which factors from disparate sources become directly comparable.
+  abstract_form: 'Map a high-dimensional decomposed signal into a bounded low-dimensional
+    diagnostic plane defined by two normalized fragment ratios, exploiting a reproducible
+    fragmentation pathway to anchor one axis to a specific chemical transformation,
+    thereby creating a universal coordinate system in which factors from disparate
+    sources become directly comparable.
 
     '
-  before_state: 'A set of decomposed latent factors, each represented as a full mass spectrum (or high-dimensional
-    composition vector) from heterogeneous sources, with no shared coordinate system enabling cross-source
-    comparison.
+  before_state: 'A set of decomposed latent factors, each represented as a full mass
+    spectrum (or high-dimensional composition vector) from heterogeneous sources,
+    with no shared coordinate system enabling cross-source comparison.
 
     '
-  obstacle: 'Without a physically grounded, instrument-independent metric tied to a reproducible fragmentation
-    pathway, factors from different sources cannot be placed in a common frame, making it impossible to
-    determine whether a factor from source A is chemically analogous to one from source B, or to map laboratory-generated
+  obstacle: 'Without a physically grounded, instrument-independent metric tied to
+    a reproducible fragmentation pathway, factors from different sources cannot be
+    placed in a common frame, making it impossible to determine whether a factor from
+    source A is chemically analogous to one from source B, or to map laboratory-generated
     factors onto ambient observations.
 
     '
-  transformation: '(1) Normalize each factor''s spectrum to fragment fractions (f_i = I_i / ΣI) for two
-    specific ions whose production mechanisms are chemically distinct and reproducible. (2) Plot f_1 vs.
-    f_2 across all factors from all sources, revealing a bounded triangular envelope defined by two boundary
-    lines. (3) Use the ratio f_1/f_2 as a monotonic proxy for a bulk compositional property (e.g., oxidation
-    state), since the normalization denominator cancels. (4) Partition the envelope into sub-regions corresponding
-    to distinct physical regimes.
+  transformation: '(1) Normalize each factor''s spectrum to fragment fractions (f_i
+    = I_i / ΣI) for two specific ions whose production mechanisms are chemically distinct
+    and reproducible. (2) Plot f_1 vs. f_2 across all factors from all sources, revealing
+    a bounded triangular envelope defined by two boundary lines. (3) Use the ratio
+    f_1/f_2 as a monotonic proxy for a bulk compositional property (e.g., oxidation
+    state), since the normalization denominator cancels. (4) Partition the envelope
+    into sub-regions corresponding to distinct physical regimes.
 
     '
-  invariant_exploited: 'The algebraic identity f_1/f_2 = I_1/I_2: because both fragment fractions share
-    the same denominator (total signal), their ratio equals the raw intensity ratio, making the diagnostic
-    plane invariant to total signal magnitude. Additionally, the reproducible thermal fragmentation pathway
-    of a specific functional-group class ensures that one fragment ion is a chemically grounded, instrument-independent
+  invariant_exploited: 'The algebraic identity f_1/f_2 = I_1/I_2: because both fragment
+    fractions share the same denominator (total signal), their ratio equals the raw
+    intensity ratio, making the diagnostic plane invariant to total signal magnitude.
+    Additionally, the reproducible thermal fragmentation pathway of a specific functional-group
+    class ensures that one fragment ion is a chemically grounded, instrument-independent
     marker of a specific compositional property.
 
     '
-  cost_paid: 'The bounded envelope is empirically defined only within a specific domain (0.069 ≤ f_2 ≤
-    0.18, f_1 ≤ 0.295); extrapolation outside this domain is unvalidated. The O:C estimation for unit-mass-resolution
-    instruments relies on a correlation derived from high-resolution data, introducing additional uncertainty.
-    The framework assumes that the two chosen fragment ions are not contaminated by non-target species
+  cost_paid: 'The bounded envelope is empirically defined only within a specific domain
+    (0.069 ≤ f_2 ≤ 0.18, f_1 ≤ 0.295); extrapolation outside this domain is unvalidated.
+    The O:C estimation for unit-mass-resolution instruments relies on a correlation
+    derived from high-resolution data, introducing additional uncertainty. The framework
+    assumes that the two chosen fragment ions are not contaminated by non-target species
     in every environment studied.
 
     '
   preconditions:
-  - The high-dimensional signal must be decomposable into a small number of latent factors (via PMF or
-    equivalent) that are physically interpretable
-  - At least one fragment ion must arise from a reproducible, chemically specific fragmentation pathway
-    tied to a single functional-group class
-  - A second fragment ion must provide an orthogonal compositional axis, enabling a 2-D diagnostic plane
-  - The system must produce factors whose fragment-fraction distributions fall within a bounded region
-    (not unbounded or degenerate)
+  - The high-dimensional signal must be decomposable into a small number of latent
+    factors (via PMF or equivalent) that are physically interpretable
+  - At least one fragment ion must arise from a reproducible, chemically specific
+    fragmentation pathway tied to a single functional-group class
+  - A second fragment ion must provide an orthogonal compositional axis, enabling
+    a 2-D diagnostic plane
+  - The system must produce factors whose fragment-fraction distributions fall within
+    a bounded region (not unbounded or degenerate)
   failure_modes:
-  - If the key fragment ion is contaminated by a non-target species in a given environment, the oxidation
-    proxy loses its chemical grounding and the envelope boundaries become invalid
-  - Extrapolation beyond the empirically calibrated fragment-fraction domain produces unvalidated classifications
-  - Systems that do not decompose into a small number of interpretable factors (e.g., highly mixed or
-    continuously evolving compositions) cannot be mapped onto the bounded envelope
-  - Unit-mass-resolution instruments introduce additional uncertainty in the O:C correlation, degrading
-    the quantitative accuracy of the oxidation-state proxy
+  - If the key fragment ion is contaminated by a non-target species in a given environment,
+    the oxidation proxy loses its chemical grounding and the envelope boundaries become
+    invalid
+  - Extrapolation beyond the empirically calibrated fragment-fraction domain produces
+    unvalidated classifications
+  - Systems that do not decompose into a small number of interpretable factors (e.g.,
+    highly mixed or continuously evolving compositions) cannot be mapped onto the
+    bounded envelope
+  - Unit-mass-resolution instruments introduce additional uncertainty in the O:C correlation,
+    degrading the quantitative accuracy of the oxidation-state proxy
 sources:
 - id: W2113154377
-  title: Organic aerosol components observed in Northern Hemispheric datasets from Aerosol Mass Spectrometry
+  title: Organic aerosol components observed in Northern Hemispheric datasets from
+    Aerosol Mass Spectrometry
   url: https://doi.org/10.5194/acp-10-4625-2010
 solves:
 - P-organic-aerosol-components-observed-in-northern-hemisphe
@@ -202,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

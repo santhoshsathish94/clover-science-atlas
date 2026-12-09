@@ -12,148 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b7d0cbf20a162460a6a84d3b8104c3fa5ce9b2d5daae9270f170b7cba2afc8e5
-one_sentence_insight: Jointly optimizing UAV flight speed and turning radius on a circular orbit yields
-  strictly positive, duration-independent energy efficiency, unlike hovering or straight-line flight which
-  both drive efficiency to zero.
-the_trick: Derive a physics-grounded propulsion energy model that depends on both speed and acceleration
-  (not just speed), then show that for a circular trajectory the optimal speed decouples from the radius
-  and equals the energy-minimum speed V_em = (c2/(3c1))^(1/4). This decoupling reduces the energy-efficiency
-  maximization to a single-variable problem in z = r² whose objective vanishes at both endpoints, guaranteeing
-  a finite positive optimum always exists.
-counterfactual: Without the full velocity-and-acceleration energy model, the centrifugal drag penalty
-  c2‖a‖²/‖v‖² is invisible, making tight slow turns appear free and leading one to conclude that hovering
-  or minimum-power straight-line flight are viable energy-efficient strategies. Both strategies actually
-  yield vanishing bits-per-Joule as mission duration grows, so the optimization problem becomes unsolvable
-  without the acceleration-aware model.
+one_sentence_insight: Jointly optimizing UAV flight speed and turning radius on a
+  circular orbit yields strictly positive, duration-independent energy efficiency,
+  unlike hovering or straight-line flight which both drive efficiency to zero.
+the_trick: Derive a physics-grounded propulsion energy model that depends on both
+  speed and acceleration (not just speed), then show that for a circular trajectory
+  the optimal speed decouples from the radius and equals the energy-minimum speed
+  V_em = (c2/(3c1))^(1/4). This decoupling reduces the energy-efficiency maximization
+  to a single-variable problem in z = r² whose objective vanishes at both endpoints,
+  guaranteeing a finite positive optimum always exists.
+counterfactual: Without the full velocity-and-acceleration energy model, the centrifugal
+  drag penalty c2‖a‖²/‖v‖² is invisible, making tight slow turns appear free and leading
+  one to conclude that hovering or minimum-power straight-line flight are viable energy-efficient
+  strategies. Both strategies actually yield vanishing bits-per-Joule as mission duration
+  grows, so the optimization problem becomes unsolvable without the acceleration-aware
+  model.
 enabling_conditions:
-- Fixed-wing UAV with steady level flight so the aerodynamic propulsion model (parasitic + induced drag)
-  applies
+- Fixed-wing UAV with steady level flight so the aerodynamic propulsion model (parasitic
+  + induced drag) applies
 - Dominant line-of-sight free-space path-loss channel with constant altitude H
 - Communication-related energy negligible compared to propulsion energy
 - Constant UAV mass over the mission horizon
 - Circular trajectory geometry centered at the ground terminal
 problem_structure:
-  objects: Continuous 3D trajectory q(t) of a fixed-wing UAV at constant altitude H, parameterized by
-    velocity v(t) and acceleration a(t); ground terminal at the origin; free-space LoS channel gain dependent
-    on distance.
-  unknown: The optimal trajectory (speed profile and turning radius) that maximizes total throughput divided
-    by total propulsion energy over a finite horizon T.
-  constraints: Propulsion energy is an integral of c1‖v‖³ + c2‖a‖²/‖v‖² plus kinetic energy change; speed
-    and acceleration are bounded; boundary conditions on position and velocity may be imposed; energy
-    efficiency is a ratio of two integrals over the trajectory function (functional optimization).
-  objective: Maximize energy efficiency (bits/Joule) defined as total communication throughput divided
-    by total propulsion energy consumption over the mission duration T.
-  regime: Finite mission duration T with fixed-wing aerodynamics; energy efficiency is duration-independent
-    for circular orbits but vanishes as T→∞ for both rate-maximizing and energy-minimizing strategies.
-  invariants: Optimal speed on a circular orbit equals V_em = (c2/(3c1))^(1/4) regardless of radius; energy
-    efficiency for circular flight is independent of mission duration T; the single-variable efficiency
-    function η(z) satisfies η(0)=0 and η(∞)=0.
+  objects: Continuous 3D trajectory q(t) of a fixed-wing UAV at constant altitude
+    H, parameterized by velocity v(t) and acceleration a(t); ground terminal at the
+    origin; free-space LoS channel gain dependent on distance.
+  unknown: The optimal trajectory (speed profile and turning radius) that maximizes
+    total throughput divided by total propulsion energy over a finite horizon T.
+  constraints: Propulsion energy is an integral of c1‖v‖³ + c2‖a‖²/‖v‖² plus kinetic
+    energy change; speed and acceleration are bounded; boundary conditions on position
+    and velocity may be imposed; energy efficiency is a ratio of two integrals over
+    the trajectory function (functional optimization).
+  objective: Maximize energy efficiency (bits/Joule) defined as total communication
+    throughput divided by total propulsion energy consumption over the mission duration
+    T.
+  regime: Finite mission duration T with fixed-wing aerodynamics; energy efficiency
+    is duration-independent for circular orbits but vanishes as T→∞ for both rate-maximizing
+    and energy-minimizing strategies.
+  invariants: Optimal speed on a circular orbit equals V_em = (c2/(3c1))^(1/4) regardless
+    of radius; energy efficiency for circular flight is independent of mission duration
+    T; the single-variable efficiency function η(z) satisfies η(0)=0 and η(∞)=0.
 failed_attempts:
 - approach: Rate maximization (hover UAV at closest point to ground terminal)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Hovering requires zero velocity, which makes the induced drag term c2‖a‖²/‖v‖² diverge
-    to infinity for fixed-wing UAVs, so energy consumption becomes infinite and energy efficiency collapses
-    to zero.
+  why_it_failed: Hovering requires zero velocity, which makes the induced drag term
+    c2‖a‖²/‖v‖² diverge to infinity for fixed-wing UAVs, so energy consumption becomes
+    infinite and energy efficiency collapses to zero.
   span: s:020
 - approach: Energy minimization (fly straight at minimum-power speed V_em)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Straight-line flight at minimum power saturates throughput to a constant while energy
-    grows linearly with mission duration T, so energy efficiency vanishes as T→∞.
+  why_it_failed: Straight-line flight at minimum power saturates throughput to a constant
+    while energy grows linearly with mission duration T, so energy efficiency vanishes
+    as T→∞.
   span: s:024
-- approach: Prior UAV communication models ignoring propulsion energy or using speed-only energy models
+- approach: Prior UAV communication models ignoring propulsion energy or using speed-only
+    energy models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing models either ignored propulsion energy entirely or considered only the speed
-    parameter, missing the critical acceleration-dependent centrifugal drag penalty that makes turning
-    flight energetically costly and fundamentally changes the optimal trajectory structure.
+  why_it_failed: Existing models either ignored propulsion energy entirely or considered
+    only the speed parameter, missing the critical acceleration-dependent centrifugal
+    drag penalty that makes turning flight energetically costly and fundamentally
+    changes the optimal trajectory structure.
   span: s:007
-- approach: Trajectory optimization with constant speed and heading-only optimization or genetic algorithms
+- approach: Trajectory optimization with constant speed and heading-only optimization
+    or genetic algorithms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior trajectory studies assumed constant speed and optimized only heading direction,
-    or used heuristic search over visiting sequences, but none jointly considered the full propulsion
-    energy model with both velocity and acceleration dependencies, leaving the true energy-efficiency
-    trade-off unexplored.
+  why_it_failed: Prior trajectory studies assumed constant speed and optimized only
+    heading direction, or used heuristic search over visiting sequences, but none
+    jointly considered the full propulsion energy model with both velocity and acceleration
+    dependencies, leaving the true energy-efficiency trade-off unexplored.
   span: s:010
 operator_interface:
   requires:
-  - A convex or quasi-convex channel-gain function of distance (monotonically decreasing in distance)
-    so that throughput is a concave function of the radial variable
-  - A propulsion power model expressible as a sum of a superlinear speed term and an inverse-speed or
-    acceleration-over-speed-squared term
-  - Constant-altitude (or constant-parameter) constraint so that the energy model depends only on velocity
-    and acceleration, not absolute position
+  - A convex or quasi-convex channel-gain function of distance (monotonically decreasing
+    in distance) so that throughput is a concave function of the radial variable
+  - A propulsion power model expressible as a sum of a superlinear speed term and
+    an inverse-speed or acceleration-over-speed-squared term
+  - Constant-altitude (or constant-parameter) constraint so that the energy model
+    depends only on velocity and acceleration, not absolute position
   produces:
-  - A strictly positive, duration-independent energy-efficiency lower bound for any mission duration T
-    > 0
-  - A decoupled optimal speed independent of the geometric parameter (radius), reducing a functional optimization
-    to a single-variable problem
-  - A sequence of convex subproblems whose KKT points converge to a local optimum of the original non-convex
-    ratio functional
+  - A strictly positive, duration-independent energy-efficiency lower bound for any
+    mission duration T > 0
+  - A decoupled optimal speed independent of the geometric parameter (radius), reducing
+    a functional optimization to a single-variable problem
+  - A sequence of convex subproblems whose KKT points converge to a local optimum
+    of the original non-convex ratio functional
   conflicts_with:
-  - Trajectories requiring significant speed variation where the constant-speed energy upper bound becomes
-    loose
-  - Domains where the communication or sensing energy is comparable to propulsion energy (the ratio objective
-    no longer dominates)
-  - Rotary-wing or non-level flight regimes where the parasitic-plus-induced drag model does not hold
+  - Trajectories requiring significant speed variation where the constant-speed energy
+    upper bound becomes loose
+  - Domains where the communication or sensing energy is comparable to propulsion
+    energy (the ratio objective no longer dominates)
+  - Rotary-wing or non-level flight regimes where the parasitic-plus-induced drag
+    model does not hold
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A ratio-of-integrals functional (throughput over energy) is minimized by exploiting
-    a separability property that decouples the optimization variable into an independent inner minimization
-    (yielding a closed-form optimal parameter) and an outer single-variable maximization over a geometric
-    parameter, guaranteeing a finite positive optimum via boundary vanishing.
+  abstract_form: 'A ratio-of-integrals functional (throughput over energy) is minimized
+    by exploiting a separability property that decouples the optimization variable
+    into an independent inner minimization (yielding a closed-form optimal parameter)
+    and an outer single-variable maximization over a geometric parameter, guaranteeing
+    a finite positive optimum via boundary vanishing.
 
     '
-  before_state: 'A continuous trajectory function to be optimized over a finite horizon, with a non-convex
-    ratio objective coupling a concave throughput functional (depending on a geometric parameter) to a
-    convex energy functional (depending on speed and acceleration).
+  before_state: 'A continuous trajectory function to be optimized over a finite horizon,
+    with a non-convex ratio objective coupling a concave throughput functional (depending
+    on a geometric parameter) to a convex energy functional (depending on speed and
+    acceleration).
 
     '
-  obstacle: 'Both natural extremes—maximizing throughput (driving speed to zero) and minimizing energy
-    (driving throughput to saturation)—yield vanishing efficiency as the horizon grows, because the ratio
-    objective has no interior stationary point in the naive joint formulation.
+  obstacle: 'Both natural extremes—maximizing throughput (driving speed to zero) and
+    minimizing energy (driving throughput to saturation)—yield vanishing efficiency
+    as the horizon grows, because the ratio objective has no interior stationary point
+    in the naive joint formulation.
 
     '
-  transformation: '(1) Derive a physics-grounded energy model as a sum of a superlinear speed term and
-    an acceleration-over-speed-squared term. (2) Restrict to a symmetric trajectory family (circular orbit)
-    where the energy separates into a speed-only term and a geometry-only term, allowing the speed to
-    be optimized in closed form independent of geometry. (3) Substitute the optimal speed back, reducing
-    the ratio to a single-variable function of a squared geometric parameter that vanishes at both boundaries,
-    guaranteeing a finite positive optimum by continuity. (4) For general constrained trajectories, discretize
-    via linear state-space approximation, introduce slack variables to convexify norm constraints, and
-    apply first-order Taylor underestimators to build a sequence of convex subproblems.
+  transformation: '(1) Derive a physics-grounded energy model as a sum of a superlinear
+    speed term and an acceleration-over-speed-squared term. (2) Restrict to a symmetric
+    trajectory family (circular orbit) where the energy separates into a speed-only
+    term and a geometry-only term, allowing the speed to be optimized in closed form
+    independent of geometry. (3) Substitute the optimal speed back, reducing the ratio
+    to a single-variable function of a squared geometric parameter that vanishes at
+    both boundaries, guaranteeing a finite positive optimum by continuity. (4) For
+    general constrained trajectories, discretize via linear state-space approximation,
+    introduce slack variables to convexify norm constraints, and apply first-order
+    Taylor underestimators to build a sequence of convex subproblems.
 
     '
-  invariant_exploited: 'Separability of the energy functional into speed-dependent and geometry-dependent
-    additive terms under a symmetric trajectory constraint, combined with the boundary-vanishing property
-    of the reduced single-variable efficiency function (η(0) = 0, η(∞) = 0), which guarantees an interior
-    maximum by the extreme value theorem.
+  invariant_exploited: 'Separability of the energy functional into speed-dependent
+    and geometry-dependent additive terms under a symmetric trajectory constraint,
+    combined with the boundary-vanishing property of the reduced single-variable efficiency
+    function (η(0) = 0, η(∞) = 0), which guarantees an interior maximum by the extreme
+    value theorem.
 
     '
-  cost_paid: 'Restriction to a symmetric trajectory family (circular orbit) sacrifices global optimality
-    for the general case; the sequential convex optimization for general trajectories finds only a local
-    KKT point and depends on initialization quality; the constant-speed energy upper bound used in the
-    general formulation is tight only for constant-speed segments.
+  cost_paid: 'Restriction to a symmetric trajectory family (circular orbit) sacrifices
+    global optimality for the general case; the sequential convex optimization for
+    general trajectories finds only a local KKT point and depends on initialization
+    quality; the constant-speed energy upper bound used in the general formulation
+    is tight only for constant-speed segments.
 
     '
   preconditions:
-  - Energy model must decompose into additive speed-power and acceleration-power terms with known positive
-    coefficients
-  - Channel gain must be a monotonically decreasing function of distance so that throughput is concave
-    in the geometric parameter
-  - The trajectory must be restricted to a family where speed and geometry decouple (e.g., constant-speed
-    circular orbit) for the closed-form decoupling to hold
+  - Energy model must decompose into additive speed-power and acceleration-power terms
+    with known positive coefficients
+  - Channel gain must be a monotonically decreasing function of distance so that throughput
+    is concave in the geometric parameter
+  - The trajectory must be restricted to a family where speed and geometry decouple
+    (e.g., constant-speed circular orbit) for the closed-form decoupling to hold
   failure_modes:
-  - If the energy model does not separate (e.g., position-dependent drag or wind), the speed-radius decoupling
-    breaks and no closed-form optimal speed exists
-  - If the channel gain is non-monotonic in distance (e.g., multipath fading), the reduced single-variable
-    function may have multiple local optima or no interior maximum
-  - For trajectories with large speed variation, the constant-speed energy upper bound becomes loose,
-    degrading the quality of the sequential convex optimization solution
-  - The sequential convex optimization converges to a local optimum only; poor initialization or highly
-    non-convex constraint landscapes may yield suboptimal trajectories
+  - If the energy model does not separate (e.g., position-dependent drag or wind),
+    the speed-radius decoupling breaks and no closed-form optimal speed exists
+  - If the channel gain is non-monotonic in distance (e.g., multipath fading), the
+    reduced single-variable function may have multiple local optima or no interior
+    maximum
+  - For trajectories with large speed variation, the constant-speed energy upper bound
+    becomes loose, degrading the quality of the sequential convex optimization solution
+  - The sequential convex optimization converges to a local optimum only; poor initialization
+    or highly non-convex constraint landscapes may yield suboptimal trajectories
 sources:
 - id: ARXIV-1608.01828
   title: Energy-Efficient UAV Communication With Trajectory Optimization
@@ -199,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

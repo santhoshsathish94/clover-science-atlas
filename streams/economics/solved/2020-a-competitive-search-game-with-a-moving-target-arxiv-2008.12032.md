@@ -12,123 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 664f0715a04b62a5e0ec4060a0aa8486d340fb80e6ec374d1303121e09edba62
-one_sentence_insight: Competitive search games with a moving hidden target always admit approximate pure-strategy
-  equilibria but may lack exact ones due to payoff discontinuity.
-the_trick: Reformulate the imperfect-information search game as a perfect-information game on infinite
-  action histories S^∞, where each pure strategy profile induces a unique infinite sequence and a well-defined
-  payoff function. This topological reformulation enables compactness arguments that guarantee ε-equilibrium
-  existence for any ε > 0, bypassing the discontinuity that blocks exact equilibrium proofs.
-counterfactual: Without the perfect-information reformulation, the discontinuous payoff function in the
-  original imperfect-information model would prevent standard fixed-point theorems from applying, leaving
-  even approximate equilibria unprovable.
+one_sentence_insight: Competitive search games with a moving hidden target always
+  admit approximate pure-strategy equilibria but may lack exact ones due to payoff
+  discontinuity.
+the_trick: Reformulate the imperfect-information search game as a perfect-information
+  game on infinite action histories S^∞, where each pure strategy profile induces
+  a unique infinite sequence and a well-defined payoff function. This topological
+  reformulation enables compactness arguments that guarantee ε-equilibrium existence
+  for any ε > 0, bypassing the discontinuity that blocks exact equilibrium proofs.
+counterfactual: Without the perfect-information reformulation, the discontinuous payoff
+  function in the original imperfect-information model would prevent standard fixed-point
+  theorems from applying, leaving even approximate equilibria unprovable.
 enabling_conditions:
 - Finite state space with known time-varying Markov transition matrices
 - Common knowledge of initial distribution and transition dynamics
 - Perfect-information reformulation on infinite histories S^∞
 - Topological compactness of the history space
 problem_structure:
-  objects: Two competing searchers, a hidden object moving via a known finite Markov chain, alternating-turn
-    search actions, and belief posteriors updated from observed actions.
-  unknown: Existence of ε-optimal pure strategies (and conditions for exact 0-equilibria) in a competitive
-    search game with discontinuous payoffs.
-  constraints: Players observe only past actions, never the object's true location; payoffs are discontinuous
-    when location probability approaches zero; state space is finite; transition matrices are common knowledge.
-  objective: Prove ε-equilibrium existence for all ε > 0 via topological arguments, and characterize when
-    exact 0-equilibria exist (e.g., irreducible aperiodic time-homogeneous chains).
-  regime: Finite-state, infinite-horizon discrete-time competitive search with imperfect detection and
-    time-varying or time-homogeneous Markov dynamics.
-  invariants: Sum of winning probabilities plus probability of never finding equals one; belief posteriors
-    evolve deterministically given known transition matrices; total probability mass is conserved across
-    steps.
+  objects: Two competing searchers, a hidden object moving via a known finite Markov
+    chain, alternating-turn search actions, and belief posteriors updated from observed
+    actions.
+  unknown: Existence of ε-optimal pure strategies (and conditions for exact 0-equilibria)
+    in a competitive search game with discontinuous payoffs.
+  constraints: Players observe only past actions, never the object's true location;
+    payoffs are discontinuous when location probability approaches zero; state space
+    is finite; transition matrices are common knowledge.
+  objective: Prove ε-equilibrium existence for all ε > 0 via topological arguments,
+    and characterize when exact 0-equilibria exist (e.g., irreducible aperiodic time-homogeneous
+    chains).
+  regime: Finite-state, infinite-horizon discrete-time competitive search with imperfect
+    detection and time-varying or time-homogeneous Markov dynamics.
+  invariants: Sum of winning probabilities plus probability of never finding equals
+    one; belief posteriors evolve deterministically given known transition matrices;
+    total probability mass is conserved across steps.
 failed_attempts:
-- approach: Standard fixed-point equilibrium existence theorems applied directly to the imperfect-information
-    formulation
+- approach: Standard fixed-point equilibrium existence theorems applied directly to
+    the imperfect-information formulation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The payoff function is discontinuous at limit points where the object's location probability
-    converges to zero, which breaks the continuity or convexity assumptions required by standard equilibrium
-    existence theorems.
+  why_it_failed: The payoff function is discontinuous at limit points where the object's
+    location probability converges to zero, which breaks the continuity or convexity
+    assumptions required by standard equilibrium existence theorems.
   span: s:030
-- approach: Extending single-searcher or cooperative-team search game results to competitive multi-searcher
-    settings
+- approach: Extending single-searcher or cooperative-team search game results to competitive
+    multi-searcher settings
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work assumed perfect detection, single searchers, or cooperative teams, and did
-    not handle general finite Markov chains with imperfect detection in competitive settings.
+  why_it_failed: Prior work assumed perfect detection, single searchers, or cooperative
+    teams, and did not handle general finite Markov chains with imperfect detection
+    in competitive settings.
   span: s:017
-- approach: Direct construction of exact 0-equilibria in mixed strategies for general Markov chains
+- approach: Direct construction of exact 0-equilibria in mixed strategies for general
+    Markov chains
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Explicit counterexamples with transient states or multiple ergodic sets demonstrate that
-    no 0-equilibrium may exist even in mixed strategies, because players can indefinitely avoid low-probability
-    states.
+  why_it_failed: Explicit counterexamples with transient states or multiple ergodic
+    sets demonstrate that no 0-equilibrium may exist even in mixed strategies, because
+    players can indefinitely avoid low-probability states.
   span: s:031
 operator_interface:
   requires:
-  - Finite state space with known time-varying transition matrices and initial distribution (common knowledge)
+  - Finite state space with known time-varying transition matrices and initial distribution
+    (common knowledge)
   - Alternating-move structure with imperfect observation of target location
   - Payoff function defined on infinite action histories (not on mixed-strategy profiles)
   produces:
   - ε-optimal pure strategy existence for every ε > 0 (guaranteed, no continuity needed)
-  - Robustness guarantee that ε-optimal strategies remain 2ε-optimal on finite horizons and near-1 discounting
-  - Exact 0-equilibrium existence under irreducibility + aperiodicity of the transition chain
+  - Robustness guarantee that ε-optimal strategies remain 2ε-optimal on finite horizons
+    and near-1 discounting
+  - Exact 0-equilibrium existence under irreducibility + aperiodicity of the transition
+    chain
   conflicts_with:
   - Infinite or continuous state space (compactness of S^∞ fails)
   - Unknown or misspecified transition matrices (belief propagation breaks)
-  - Structures with transient states or multiple ergodic sets where players can indefinitely avoid low-probability
-    states (0-equilibrium may not exist)
+  - Structures with transient states or multiple ergodic sets where players can indefinitely
+    avoid low-probability states (0-equilibrium may not exist)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Reformulate a two-player competitive search game with imperfect information and discontinuous
-    payoffs as a perfect-information game on infinite action histories, then apply topological compactness
-    to prove ε-equilibrium existence for every ε > 0 without requiring payoff continuity.
+  abstract_form: 'Reformulate a two-player competitive search game with imperfect
+    information and discontinuous payoffs as a perfect-information game on infinite
+    action histories, then apply topological compactness to prove ε-equilibrium existence
+    for every ε > 0 without requiring payoff continuity.
 
     '
-  before_state: 'A two-player zero-sum game where players alternate probing a hidden target whose location
-    evolves via a known Markov chain on a finite state space; players observe only past actions, not the
-    target''s current state; the induced payoff function on mixed-strategy profiles is discontinuous at
-    limit points where location probabilities converge to zero.
+  before_state: 'A two-player zero-sum game where players alternate probing a hidden
+    target whose location evolves via a known Markov chain on a finite state space;
+    players observe only past actions, not the target''s current state; the induced
+    payoff function on mixed-strategy profiles is discontinuous at limit points where
+    location probabilities converge to zero.
 
     '
-  obstacle: 'Payoff discontinuity at boundary points of the belief simplex (where probability mass on
-    certain states vanishes) blocks standard fixed-point or variational equilibrium existence theorems;
-    explicit counterexamples show no 0-equilibrium may exist even in mixed strategies when the chain has
-    transient states or multiple ergodic classes.
+  obstacle: 'Payoff discontinuity at boundary points of the belief simplex (where
+    probability mass on certain states vanishes) blocks standard fixed-point or variational
+    equilibrium existence theorems; explicit counterexamples show no 0-equilibrium
+    may exist even in mixed strategies when the chain has transient states or multiple
+    ergodic classes.
 
     '
-  transformation: 'Lift the game from the imperfect-information mixed-strategy space to a perfect-information
-    game on the compact topological space of infinite pure-action histories S^∞, where each pure strategy
-    profile induces a unique infinite sequence and a well-defined payoff f_i : S^∞ → [0,1]; apply topological
-    compactness and continuity in this lifted space to establish ε-equilibrium existence for all ε > 0.
+  transformation: 'Lift the game from the imperfect-information mixed-strategy space
+    to a perfect-information game on the compact topological space of infinite pure-action
+    histories S^∞, where each pure strategy profile induces a unique infinite sequence
+    and a well-defined payoff f_i : S^∞ → [0,1]; apply topological compactness and
+    continuity in this lifted space to establish ε-equilibrium existence for all ε
+    > 0.
 
     '
-  invariant_exploited: 'Compactness of the product topology on S^∞ (finite action set raised to infinite
-    power) provides a fixed-point-free existence route: every sequence of ε-approximate strategy profiles
-    has a convergent subsequence whose limit is an ε-equilibrium, bypassing the need for payoff continuity
-    or convexity in the original belief space.
+  invariant_exploited: 'Compactness of the product topology on S^∞ (finite action
+    set raised to infinite power) provides a fixed-point-free existence route: every
+    sequence of ε-approximate strategy profiles has a convergent subsequence whose
+    limit is an ε-equilibrium, bypassing the need for payoff continuity or convexity
+    in the original belief space.
 
     '
-  cost_paid: 'The reformulation guarantees only ε-equilibria (not exact 0-equilibria) in general; exact
-    equilibria require additional structural conditions (irreducibility + aperiodicity). The compactness
-    argument is non-constructive, providing existence but not an explicit algorithm for computing the
-    equilibrium strategy. The result assumes common knowledge of transition matrices and initial distribution.
+  cost_paid: 'The reformulation guarantees only ε-equilibria (not exact 0-equilibria)
+    in general; exact equilibria require additional structural conditions (irreducibility
+    + aperiodicity). The compactness argument is non-constructive, providing existence
+    but not an explicit algorithm for computing the equilibrium strategy. The result
+    assumes common knowledge of transition matrices and initial distribution.
 
     '
   preconditions:
-  - Finite state space S with known transition matrices (possibly time-varying) and initial distribution,
-    common to both players
-  - Alternating-move structure with imperfect observation (players see only past actions, not target location)
-  - Payoff well-defined as a function on infinite pure-action histories (deterministic detection upon
-    correct probe)
+  - Finite state space S with known transition matrices (possibly time-varying) and
+    initial distribution, common to both players
+  - Alternating-move structure with imperfect observation (players see only past actions,
+    not target location)
+  - Payoff well-defined as a function on infinite pure-action histories (deterministic
+    detection upon correct probe)
   failure_modes:
-  - Infinite or continuous state space causes S^∞ to lose compactness, invalidating the topological existence
-    argument
-  - Unknown or misspecified transition matrices break the belief-propagation step that maps action histories
-    to location probabilities
-  - Transient states or multiple ergodic sets allow players to indefinitely avoid low-probability states,
-    creating payoff discontinuities that prevent 0-equilibrium even in the lifted space
-  - Non-alternating or simultaneous-move variants require different topological arguments not covered
-    by the history-space lifting
+  - Infinite or continuous state space causes S^∞ to lose compactness, invalidating
+    the topological existence argument
+  - Unknown or misspecified transition matrices break the belief-propagation step
+    that maps action histories to location probabilities
+  - Transient states or multiple ergodic sets allow players to indefinitely avoid
+    low-probability states, creating payoff discontinuities that prevent 0-equilibrium
+    even in the lifted space
+  - Non-alternating or simultaneous-move variants require different topological arguments
+    not covered by the history-space lifting
 sources:
 - id: ARXIV-2008.12032
   title: A competitive search game with a moving target
@@ -175,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

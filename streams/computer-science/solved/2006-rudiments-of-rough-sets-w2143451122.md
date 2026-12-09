@@ -12,127 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 94a242ea912664f62c1b3cc820a4197979a26eb8f6db6671c6025bdacd0fc11b
-one_sentence_insight: Rough set theory defines vagueness purely from data granularity—no probability,
-  no membership grades—by partitioning objects into indiscernible equivalence classes and measuring set
-  boundaries.
-the_trick: Group objects that share identical attribute values into elementary (equivalence) sets, then
-  approximate any target set X by collecting all elementary sets fully inside X (lower approximation)
-  or overlapping X (upper approximation). The gap between these two approximations—the boundary region—quantifies
-  vagueness entirely from the data's own indiscernibility structure, requiring zero external parameters.
-counterfactual: Without granularity-based approximation, handling vague concepts forces commitment to
-  probabilistic distributions, fuzzy membership grades, or basic probability assignments that may not
-  be justified by the available data. The framework becomes parametric and assumption-laden rather than
-  purely data-driven.
+one_sentence_insight: Rough set theory defines vagueness purely from data granularity—no
+  probability, no membership grades—by partitioning objects into indiscernible equivalence
+  classes and measuring set boundaries.
+the_trick: Group objects that share identical attribute values into elementary (equivalence)
+  sets, then approximate any target set X by collecting all elementary sets fully
+  inside X (lower approximation) or overlapping X (upper approximation). The gap between
+  these two approximations—the boundary region—quantifies vagueness entirely from
+  the data's own indiscernibility structure, requiring zero external parameters.
+counterfactual: Without granularity-based approximation, handling vague concepts forces
+  commitment to probabilistic distributions, fuzzy membership grades, or basic probability
+  assignments that may not be justified by the available data. The framework becomes
+  parametric and assumption-laden rather than purely data-driven.
 enabling_conditions:
-- A universe of objects with a well-defined set of attributes from which an indiscernibility relation
-  can be derived
-- Attributes must partition the universe into non-trivial equivalence classes (granularity of knowledge
-  exists)
+- A universe of objects with a well-defined set of attributes from which an indiscernibility
+  relation can be derived
+- Attributes must partition the universe into non-trivial equivalence classes (granularity
+  of knowledge exists)
 - Target concepts must be expressible as subsets of the universe
 problem_structure:
-  objects: A universe U of objects described by attribute-value pairs, a set of attributes B inducing
-    an indiscernibility relation, and a target subset X ⊆ U to be approximated.
-  unknown: The lower and upper approximations of X with respect to B, the boundary region BNB(X), and
-    the accuracy of approximation α_B(X).
-  constraints: No preliminary or additional information (probability distributions, membership grades,
-    possibility values) may be assumed; all reasoning must derive solely from the indiscernibility relation
-    induced by available attributes.
-  objective: Formally define and compute the boundary region and accuracy of approximation for any subset
-    X relative to attribute set B, classifying vagueness into four categories (crisp, roughly definable,
-    internally/externally/totally indefinable).
-  regime: Finite, discrete information systems where attribute-based partitions are computable; applies
-    to data tables of arbitrary size with categorical or discretized attributes.
-  invariants: The partition of U into elementary sets is invariant under the choice of attribute subset
-    B; the boundary region BNB(X) is empty if and only if X is a union of elementary sets (crisp with
-    respect to B); accuracy α_B(X) is monotone with respect to attribute refinement.
+  objects: A universe U of objects described by attribute-value pairs, a set of attributes
+    B inducing an indiscernibility relation, and a target subset X ⊆ U to be approximated.
+  unknown: The lower and upper approximations of X with respect to B, the boundary
+    region BNB(X), and the accuracy of approximation α_B(X).
+  constraints: No preliminary or additional information (probability distributions,
+    membership grades, possibility values) may be assumed; all reasoning must derive
+    solely from the indiscernibility relation induced by available attributes.
+  objective: Formally define and compute the boundary region and accuracy of approximation
+    for any subset X relative to attribute set B, classifying vagueness into four
+    categories (crisp, roughly definable, internally/externally/totally indefinable).
+  regime: Finite, discrete information systems where attribute-based partitions are
+    computable; applies to data tables of arbitrary size with categorical or discretized
+    attributes.
+  invariants: The partition of U into elementary sets is invariant under the choice
+    of attribute subset B; the boundary region BNB(X) is empty if and only if X is
+    a union of elementary sets (crisp with respect to B); accuracy α_B(X) is monotone
+    with respect to attribute refinement.
 failed_attempts:
 - approach: Cantor's naive set theory allowing sets of arbitrary elements
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Allowing sets of arbitrary elements leads to Russell's antinomy, where assuming a set
-    of all sets not members of themselves is its own element yields the opposite conclusion, undermining
-    logical reasoning itself.
+  why_it_failed: Allowing sets of arbitrary elements leads to Russell's antinomy,
+    where assuming a set of all sets not members of themselves is its own element
+    yields the opposite conclusion, undermining logical reasoning itself.
   span: s:003
 - approach: Frege's requirement that all concepts must have sharp boundaries
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Demanding only crisp concepts leaves no formal tool for handling vagueness encountered
-    in natural language, cognitive science, and AI, making it impossible to reason rigorously about concepts
-    lacking sharp boundaries.
+  why_it_failed: Demanding only crisp concepts leaves no formal tool for handling
+    vagueness encountered in natural language, cognitive science, and AI, making it
+    impossible to reason rigorously about concepts lacking sharp boundaries.
   span: s:004
 - approach: Fuzzy set theory using membership grades
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Fuzzy set theory requires preliminary or additional information about data in the form
-    of membership grades, which may not be available or justified by the data itself.
+  why_it_failed: Fuzzy set theory requires preliminary or additional information about
+    data in the form of membership grades, which may not be available or justified
+    by the data itself.
   span: s:005
 - approach: Dempster–Shafer theory requiring basic probability assignments
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Dempster–Shafer theory demands basic probability assignments as preliminary information
-    about data, which constitutes an external parametric assumption not derivable from the data alone.
+  why_it_failed: Dempster–Shafer theory demands basic probability assignments as preliminary
+    information about data, which constitutes an external parametric assumption not
+    derivable from the data alone.
   span: s:005
 operator_interface:
   requires:
-  - A universe of objects with an attribute-based equivalence (indiscernibility) relation partitioning
-    the universe into elementary sets
+  - A universe of objects with an attribute-based equivalence (indiscernibility) relation
+    partitioning the universe into elementary sets
   - A target subset defined over the same universe whose vagueness is to be measured
   produces:
-  - A pair of lower and upper approximations bracketing the target set, with a boundary region quantifying
-    vagueness
-  - An accuracy ratio measuring approximation quality relative to the chosen attribute subset
+  - A pair of lower and upper approximations bracketing the target set, with a boundary
+    region quantifying vagueness
+  - An accuracy ratio measuring approximation quality relative to the chosen attribute
+    subset
   conflicts_with:
-  - When the indiscernibility relation is too coarse (few attributes), all objects collapse into one equivalence
-    class and the boundary equals the universe, yielding zero information
-  - When the target set aligns exactly with elementary-set boundaries, the boundary vanishes and no vagueness
-    is detected even if the concept is genuinely vague under a finer granularity
+  - When the indiscernibility relation is too coarse (few attributes), all objects
+    collapse into one equivalence class and the boundary equals the universe, yielding
+    zero information
+  - When the target set aligns exactly with elementary-set boundaries, the boundary
+    vanishes and no vagueness is detected even if the concept is genuinely vague under
+    a finer granularity
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: granularity_based_set_approximation
-  abstract_form: 'Given a partition of a universe induced by an equivalence relation, approximate any
-    target subset by collecting all equivalence classes fully contained in it (lower bound) and all classes
-    overlapping it (upper bound), yielding a boundary region that measures vagueness without external
-    parameters.
+  abstract_form: 'Given a partition of a universe induced by an equivalence relation,
+    approximate any target subset by collecting all equivalence classes fully contained
+    in it (lower bound) and all classes overlapping it (upper bound), yielding a boundary
+    region that measures vagueness without external parameters.
 
     '
-  before_state: 'A universe U partitioned into disjoint elementary (equivalence) classes by an information-based
-    indiscernibility relation, together with a target subset X ⊆ U whose membership status for objects
-    in mixed classes is ambiguous.
+  before_state: 'A universe U partitioned into disjoint elementary (equivalence) classes
+    by an information-based indiscernibility relation, together with a target subset
+    X ⊆ U whose membership status for objects in mixed classes is ambiguous.
 
     '
-  obstacle: 'The target set X cannot be sharply delineated because the available attribute-based partition
-    does not align with X''s boundaries—some equivalence classes straddle the boundary of X, making it
-    impossible to decide membership for objects in those classes using only the given information.
+  obstacle: 'The target set X cannot be sharply delineated because the available attribute-based
+    partition does not align with X''s boundaries—some equivalence classes straddle
+    the boundary of X, making it impossible to decide membership for objects in those
+    classes using only the given information.
 
     '
-  transformation: 'Map X to two deterministic bounds: the lower approximation (union of all equivalence
-    classes entirely inside X) and the upper approximation (union of all equivalence classes having non-empty
-    intersection with X). The set difference (upper minus lower) is the boundary region; its emptiness
-    certifies crispness, its non-emptiness quantifies vagueness.
+  transformation: 'Map X to two deterministic bounds: the lower approximation (union
+    of all equivalence classes entirely inside X) and the upper approximation (union
+    of all equivalence classes having non-empty intersection with X). The set difference
+    (upper minus lower) is the boundary region; its emptiness certifies crispness,
+    its non-emptiness quantifies vagueness.
 
     '
-  invariant_exploited: 'The partition structure (reflexive, symmetric, transitive indiscernibility) guarantees
-    that lower and upper approximations are uniquely determined by the equivalence classes alone, with
-    no dependence on probability distributions, membership grades, or any external parameter.
+  invariant_exploited: 'The partition structure (reflexive, symmetric, transitive
+    indiscernibility) guarantees that lower and upper approximations are uniquely
+    determined by the equivalence classes alone, with no dependence on probability
+    distributions, membership grades, or any external parameter.
 
     '
-  cost_paid: 'Resolution is bounded by the granularity of the chosen attribute subset: coarser partitions
-    yield larger boundary regions and lower accuracy; computing reducts (minimal sufficient attribute
-    subsets) to optimize accuracy is combinatorially expensive (exponential in attributes) though heuristics
-    via discernibility matrices provide good approximations.
+  cost_paid: 'Resolution is bounded by the granularity of the chosen attribute subset:
+    coarser partitions yield larger boundary regions and lower accuracy; computing
+    reducts (minimal sufficient attribute subsets) to optimize accuracy is combinatorially
+    expensive (exponential in attributes) though heuristics via discernibility matrices
+    provide good approximations.
 
     '
   preconditions:
-  - A well-defined equivalence (indiscernibility) relation on the universe, derivable from available attribute
-    information
+  - A well-defined equivalence (indiscernibility) relation on the universe, derivable
+    from available attribute information
   - The target set must be definable as a subset of the same universe
   failure_modes:
-  - If the attribute set is too coarse, all objects become indiscernible and the boundary equals the entire
-    universe (total indefinability)
-  - If the attribute set is too fine (nearly discrete), every object becomes its own equivalence class
-    and every set is trivially crisp, defeating the purpose of vagueness measurement
-  - Results are sensitive to attribute selection; different attribute subsets can yield qualitatively
-    different boundary regions and accuracy measures
+  - If the attribute set is too coarse, all objects become indiscernible and the boundary
+    equals the entire universe (total indefinability)
+  - If the attribute set is too fine (nearly discrete), every object becomes its own
+    equivalence class and every set is trivially crisp, defeating the purpose of vagueness
+    measurement
+  - Results are sensitive to attribute selection; different attribute subsets can
+    yield qualitatively different boundary regions and accuracy measures
 sources:
 - id: W2143451122
   title: Rudiments of rough sets
@@ -178,6 +191,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

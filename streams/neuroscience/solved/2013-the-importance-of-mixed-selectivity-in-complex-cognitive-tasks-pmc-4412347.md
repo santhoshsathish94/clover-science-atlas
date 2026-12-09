@@ -12,146 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 17b8b9e314d5e71ff80b5b5f79002dd831863f0be9e4d7107f923b20de77fac3
-one_sentence_insight: Mixed selectivity in prefrontal cortex neurons is not noise but a high-dimensional
-  coding scheme that exponentially expands the set of input-output functions downstream circuits can implement.
-the_trick: The authors quantified the dimensionality of a neural population code by counting how many
-  distinct binary classifications a linear readout could separate, exploiting the identity d = log₂(Nc)
-  to sidestep the notoriously hard problem of directly estimating dimensionality under noise. They then
-  showed that this dimensionality collapses specifically on error trials while sensory decoding remains
-  intact, pinpointing non-linear mixed selectivity — not linear selectivity — as the component that carries
+one_sentence_insight: Mixed selectivity in prefrontal cortex neurons is not noise
+  but a high-dimensional coding scheme that exponentially expands the set of input-output
+  functions downstream circuits can implement.
+the_trick: The authors quantified the dimensionality of a neural population code by
+  counting how many distinct binary classifications a linear readout could separate,
+  exploiting the identity d = log₂(Nc) to sidestep the notoriously hard problem of
+  directly estimating dimensionality under noise. They then showed that this dimensionality
+  collapses specifically on error trials while sensory decoding remains intact, pinpointing
+  non-linear mixed selectivity — not linear selectivity — as the component that carries
   the computational richness.
-counterfactual: Without the dimensionality-counting trick, there is no tractable way to measure how much
-  computational repertoire a noisy neural population affords, leaving mixed selectivity as an unexplained
-  curiosity rather than a quantifiable advantage. Without the decomposition into linear and non-linear
-  components, one cannot isolate which aspect of mixed selectivity drives behaviour, and the collapse
+counterfactual: Without the dimensionality-counting trick, there is no tractable way
+  to measure how much computational repertoire a noisy neural population affords,
+  leaving mixed selectivity as an unexplained curiosity rather than a quantifiable
+  advantage. Without the decomposition into linear and non-linear components, one
+  cannot isolate which aspect of mixed selectivity drives behaviour, and the collapse
   on error trials would remain an unattributed correlation.
 enabling_conditions:
-- Two-object sequence memory task with interleaved recognition and recall blocks creating 24 distinct
-  experimental conditions defined by cue identity combinations and task type
-- Large population of simultaneously recorded lateral PFC neurons (237 cells) providing sufficient dimensionality
-  to observe high-dimensional mixed selectivity
-- Availability of cross-validated linear classifiers to estimate the number of separable binary classifications
-  Nc from population firing rates
-- Sufficient error trials per neuron (at least 4% trial-count balance) to compare dimensionality between
-  correct and error trials without confounding by sample size
+- Two-object sequence memory task with interleaved recognition and recall blocks creating
+  24 distinct experimental conditions defined by cue identity combinations and task
+  type
+- Large population of simultaneously recorded lateral PFC neurons (237 cells) providing
+  sufficient dimensionality to observe high-dimensional mixed selectivity
+- Availability of cross-validated linear classifiers to estimate the number of separable
+  binary classifications Nc from population firing rates
+- Sufficient error trials per neuron (at least 4% trial-count balance) to compare
+  dimensionality between correct and error trials without confounding by sample size
 problem_structure:
-  objects: Population firing-rate vectors across N recorded neurons for M discrete experimental conditions,
-    where each condition is a unique combination of task variables (cue identities, task rule, motor response).
-    The response matrix (neurons × conditions) and its rank encode the effective dimensionality of the
-    neural code.
-  unknown: The effective dimensionality d of the population code and whether it is high enough to support
-    flexible, arbitrary input-output mappings that downstream circuits require for complex cognitive tasks.
-  constraints: Single-neuron spike counts are noisy and finite, making direct dimensionality estimation
-    unreliable. Classical selectivity analysis averages across conditions, destroying non-linear interaction
-    information. The readout model is assumed linear (a linear classifier), which bounds the analysis
-    to linearly separable classifications.
-  objective: Demonstrate that mixed selectivity produces a high-dimensional population representation
-    whose dimensionality, measured via the number of linearly separable binary classifications, predicts
-    behavioural performance and collapses on error trials.
-  regime: Finite-population, finite-trial regime with tens to hundreds of simultaneously recorded neurons
-    and hundreds of trials per condition, where noise in spike counts is substantial but the exponential
-    relationship between dimensionality and separable classifications still provides a measurable signal.
-  invariants: Cue identity decoding accuracy remains constant between correct and error trials, confirming
-    that sensory encoding is preserved and that the dimensionality collapse is specific to the mixed-selectivity
-    component rather than a global loss of information.
+  objects: Population firing-rate vectors across N recorded neurons for M discrete
+    experimental conditions, where each condition is a unique combination of task
+    variables (cue identities, task rule, motor response). The response matrix (neurons
+    × conditions) and its rank encode the effective dimensionality of the neural code.
+  unknown: The effective dimensionality d of the population code and whether it is
+    high enough to support flexible, arbitrary input-output mappings that downstream
+    circuits require for complex cognitive tasks.
+  constraints: Single-neuron spike counts are noisy and finite, making direct dimensionality
+    estimation unreliable. Classical selectivity analysis averages across conditions,
+    destroying non-linear interaction information. The readout model is assumed linear
+    (a linear classifier), which bounds the analysis to linearly separable classifications.
+  objective: Demonstrate that mixed selectivity produces a high-dimensional population
+    representation whose dimensionality, measured via the number of linearly separable
+    binary classifications, predicts behavioural performance and collapses on error
+    trials.
+  regime: Finite-population, finite-trial regime with tens to hundreds of simultaneously
+    recorded neurons and hundreds of trials per condition, where noise in spike counts
+    is substantial but the exponential relationship between dimensionality and separable
+    classifications still provides a measurable signal.
+  invariants: Cue identity decoding accuracy remains constant between correct and
+    error trials, confirming that sensory encoding is preserved and that the dimensionality
+    collapse is specific to the mixed-selectivity component rather than a global loss
+    of information.
 failed_attempts:
-- approach: Classical selectivity analysis — averaging a neuron's firing rate across all conditions for
-    a given task aspect to identify pure or linear selectivity.
+- approach: Classical selectivity analysis — averaging a neuron's firing rate across
+    all conditions for a given task aspect to identify pure or linear selectivity.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Averaging a neuron's response across all values of a task aspect destroys information
-    encoded in non-linear interactions between aspects, making non-linear mixed selectivity invisible
-    and causing neurons with rich combinatorial coding to appear unselective or uninformative.
+  why_it_failed: Averaging a neuron's response across all values of a task aspect
+    destroys information encoded in non-linear interactions between aspects, making
+    non-linear mixed selectivity invisible and causing neurons with rich combinatorial
+    coding to appear unselective or uninformative.
   span: s:012
-- approach: Direct estimation of neural representation dimensionality from noisy spike-count data using
-    conventional variance-based or eigenvalue-based methods.
+- approach: Direct estimation of neural representation dimensionality from noisy spike-count
+    data using conventional variance-based or eigenvalue-based methods.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Estimating dimensionality from noisy single-neuron activity is notoriously ill-conditioned
-    — noise inflates or obscures the eigenvalue spectrum, making it impossible to reliably distinguish
-    true high-dimensional structure from noise-driven artifacts without an indirect proxy like the classification-counting
-    identity.
+  why_it_failed: Estimating dimensionality from noisy single-neuron activity is notoriously
+    ill-conditioned — noise inflates or obscures the eigenvalue spectrum, making it
+    impossible to reliably distinguish true high-dimensional structure from noise-driven
+    artifacts without an indirect proxy like the classification-counting identity.
   span: s:016
-- approach: Reverse-engineering specialized single-neuron components with distinct, interpretable functional
-    roles as the primary analytical framework for understanding PFC coding.
+- approach: Reverse-engineering specialized single-neuron components with distinct,
+    interpretable functional roles as the primary analytical framework for understanding
+    PFC coding.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The dominant approach sought to decompose PFC activity into specialized neurons with
-    clean, single-aspect tuning, but a large fraction of recorded neurons displayed mixed selectivity
-    that resisted this decomposition, leaving their computational role unexplained and the analytical
-    framework unable to account for the full population.
+  why_it_failed: The dominant approach sought to decompose PFC activity into specialized
+    neurons with clean, single-aspect tuning, but a large fraction of recorded neurons
+    displayed mixed selectivity that resisted this decomposition, leaving their computational
+    role unexplained and the analytical framework unable to account for the full population.
   span: s:003
 operator_interface:
   requires:
-  - A population of encoding elements whose responses are non-linearly mixed functions of multiple latent
-    task aspects
-  - A discrete set of experimental conditions with known factorial structure (aspects × levels)
-  - Sufficient trial counts per condition to estimate single-element response distributions with acceptable
-    noise
+  - A population of encoding elements whose responses are non-linearly mixed functions
+    of multiple latent task aspects
+  - A discrete set of experimental conditions with known factorial structure (aspects
+    × levels)
+  - Sufficient trial counts per condition to estimate single-element response distributions
+    with acceptable noise
   produces:
-  - A lower bound on the effective dimensionality d of the population code via d = log2(Nc)
-  - A decomposition of mixed selectivity into linear and non-linear components, each separately decodable
+  - A lower bound on the effective dimensionality d of the population code via d =
+    log2(Nc)
+  - A decomposition of mixed selectivity into linear and non-linear components, each
+    separately decodable
   - A per-trial dimensionality estimate that can be correlated with behavioural outcome
   conflicts_with:
-  - Downstream readout restricted to purely linear decision boundaries on a single aspect (dimensionality
-    advantage is invisible)
-  - Encoding elements with strong dendritic non-linearities that hide computation below the firing-rate
-    level
+  - Downstream readout restricted to purely linear decision boundaries on a single
+    aspect (dimensionality advantage is invisible)
+  - Encoding elements with strong dendritic non-linearities that hide computation
+    below the firing-rate level
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'A population of encoding elements whose individual response profiles are non-linear
-    conjunctions of multiple input aspects spans a higher-dimensional representational space than any
-    population of aspect-selective elements, exponentially increasing the number of linearly separable
-    binary classifications available to a downstream reader.
+  abstract_form: 'A population of encoding elements whose individual response profiles
+    are non-linear conjunctions of multiple input aspects spans a higher-dimensional
+    representational space than any population of aspect-selective elements, exponentially
+    increasing the number of linearly separable binary classifications available to
+    a downstream reader.
 
     '
-  before_state: 'A set of encoding elements, each responding selectively to individual input aspects in
-    isolation; the population response matrix has effective rank equal to the number of aspects, limiting
-    downstream linear readout to a small set of linearly separable classifications.
+  before_state: 'A set of encoding elements, each responding selectively to individual
+    input aspects in isolation; the population response matrix has effective rank
+    equal to the number of aspects, limiting downstream linear readout to a small
+    set of linearly separable classifications.
 
     '
-  obstacle: 'Conventional selectivity analysis averages responses across all levels of a given aspect,
-    destroying information encoded in non-linear interactions between aspects; additionally, estimating
-    the dimensionality of a noisy neural code is notoriously difficult, preventing assessment of the computational
-    advantage of higher-dimensional representations.
+  obstacle: 'Conventional selectivity analysis averages responses across all levels
+    of a given aspect, destroying information encoded in non-linear interactions between
+    aspects; additionally, estimating the dimensionality of a noisy neural code is
+    notoriously difficult, preventing assessment of the computational advantage of
+    higher-dimensional representations.
 
     '
-  transformation: '(1) Remove classical selectivity to each aspect by adding noise that equalizes average
-    responses while preserving condition-specific differences, then verify that the aspect remains decodable
-    from the population — proving information is carried by non-linear mixed selectivity. (2) Estimate
-    effective dimensionality d by counting the number of binary classifications Nc implementable by a
-    cross-validated linear classifier, using d = log2(Nc). (3) Decompose each element''s response into
-    linear and non-linear mixed-selectivity components and track their separate contributions to d on
-    correct versus error trials.
+  transformation: '(1) Remove classical selectivity to each aspect by adding noise
+    that equalizes average responses while preserving condition-specific differences,
+    then verify that the aspect remains decodable from the population — proving information
+    is carried by non-linear mixed selectivity. (2) Estimate effective dimensionality
+    d by counting the number of binary classifications Nc implementable by a cross-validated
+    linear classifier, using d = log2(Nc). (3) Decompose each element''s response
+    into linear and non-linear mixed-selectivity components and track their separate
+    contributions to d on correct versus error trials.
 
     '
-  invariant_exploited: 'The exponential relationship between representational dimensionality and the number
-    of linearly separable dichotomies: a set of points in general position in d dimensions admits Nc =
-    2^d binary classifications by a linear separator, so counting implementable dichotomies provides a
-    noise-robust lower bound on dimensionality without requiring explicit variance estimation.
+  invariant_exploited: 'The exponential relationship between representational dimensionality
+    and the number of linearly separable dichotomies: a set of points in general position
+    in d dimensions admits Nc = 2^d binary classifications by a linear separator,
+    so counting implementable dichotomies provides a noise-robust lower bound on dimensionality
+    without requiring explicit variance estimation.
 
     '
-  cost_paid: 'Requires a factorial experimental design with sufficient trials per condition to estimate
-    response distributions; the linear-classifier counting method yields a lower bound on dimensionality
-    (non-linear downstream readout could exploit more structure); computational cost scales with the number
-    of conditions and neurons; the decomposition into linear and non-linear components assumes additivity
-    of these two subspaces.
+  cost_paid: 'Requires a factorial experimental design with sufficient trials per
+    condition to estimate response distributions; the linear-classifier counting method
+    yields a lower bound on dimensionality (non-linear downstream readout could exploit
+    more structure); computational cost scales with the number of conditions and neurons;
+    the decomposition into linear and non-linear components assumes additivity of
+    these two subspaces.
 
     '
   preconditions:
-  - Encoding elements exhibit non-linear mixed selectivity (responses are not additive over aspects)
+  - Encoding elements exhibit non-linear mixed selectivity (responses are not additive
+    over aspects)
   - Experimental conditions form a known factorial grid over multiple aspects
-  - Downstream readout is assumed to be linear (or at least capable of implementing arbitrary linear separations)
-  - Sufficient trials per condition to estimate single-element response distributions above noise
+  - Downstream readout is assumed to be linear (or at least capable of implementing
+    arbitrary linear separations)
+  - Sufficient trials per condition to estimate single-element response distributions
+    above noise
   failure_modes:
-  - If all encoding elements are purely aspect-selective (no non-linear mixing), the population remains
-    low-dimensional and the operator provides no advantage
-  - If downstream computation is itself highly non-linear, the linear-classifier dimensionality bound
-    underestimates the true computational repertoire
-  - Dendritic non-linearities within individual elements could implement transformations invisible to
-    firing-rate-level analysis, making the observed dimensionality misleading
-  - With very few trials per condition, noise in response estimates inflates variance of the dimensionality
-    estimate, degrading the d = log2(Nc) bound
+  - If all encoding elements are purely aspect-selective (no non-linear mixing), the
+    population remains low-dimensional and the operator provides no advantage
+  - If downstream computation is itself highly non-linear, the linear-classifier dimensionality
+    bound underestimates the true computational repertoire
+  - Dendritic non-linearities within individual elements could implement transformations
+    invisible to firing-rate-level analysis, making the observed dimensionality misleading
+  - With very few trials per condition, noise in response estimates inflates variance
+    of the dimensionality estimate, degrading the d = log2(Nc) bound
 sources:
 - id: PMC-4412347
   title: The importance of mixed selectivity in complex cognitive tasks
@@ -197,6 +219,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,125 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bb6d1ecb2ebddf357b2d6d1e0e99ac8de04e22a17817fccaeaaad63b8165b640
-one_sentence_insight: Every individual energy eigenstate of a generic isolated quantum system already
-  encodes the thermal prediction for local observables, so time evolution merely dephases away initial-state
-  coherence hiding it.
-the_trick: Expand the initial state in the Hamiltonian eigenbasis and compute the long-time average as
-  a diagonal ensemble weighted by |C_alpha|^2; for nonintegrable systems, eigenstate expectation values
-  A_{alpha,alpha} form a smooth function of energy, so the diagonal ensemble coincides with the microcanonical
-  prediction. This reduces thermalization to a property of individual eigenstates rather than to dynamical
+one_sentence_insight: Every individual energy eigenstate of a generic isolated quantum
+  system already encodes the thermal prediction for local observables, so time evolution
+  merely dephases away initial-state coherence hiding it.
+the_trick: Expand the initial state in the Hamiltonian eigenbasis and compute the
+  long-time average as a diagonal ensemble weighted by |C_alpha|^2; for nonintegrable
+  systems, eigenstate expectation values A_{alpha,alpha} form a smooth function of
+  energy, so the diagonal ensemble coincides with the microcanonical prediction. This
+  reduces thermalization to a property of individual eigenstates rather than to dynamical
   chaos or trajectory exploration.
-counterfactual: For an integrable system, eigenstate expectation values scatter as a broad cloud versus
-  energy rather than forming a smooth curve, and correlations between |C_alpha|^2 and A_{alpha,alpha}
-  prevent unbiased sampling, so thermal predictions fail and a generalized Gibbs ensemble is needed instead.
+counterfactual: For an integrable system, eigenstate expectation values scatter as
+  a broad cloud versus energy rather than forming a smooth curve, and correlations
+  between |C_alpha|^2 and A_{alpha,alpha} prevent unbiased sampling, so thermal predictions
+  fail and a generalized Gibbs ensemble is needed instead.
 enabling_conditions:
-- The system must be nonintegrable (no extra conserved quantities beyond energy) so that eigenstate expectation
-  values form a smooth function of energy.
-- The Hamiltonian must be fully diagonalizable so that the eigenbasis expansion and diagonal ensemble
-  decomposition are exact.
-- The observable must be few-body or local so that spatial averaging does not artificially smooth eigenstate-to-eigenstate
-  fluctuations.
-- The energy width of the diagonal ensemble must scale as Delta_epsilon ~ L^{(d_sigma - d_L)/2} and vanish
-  in the thermodynamic limit, ensuring smoothness of A(E).
+- The system must be nonintegrable (no extra conserved quantities beyond energy) so
+  that eigenstate expectation values form a smooth function of energy.
+- The Hamiltonian must be fully diagonalizable so that the eigenbasis expansion and
+  diagonal ensemble decomposition are exact.
+- The observable must be few-body or local so that spatial averaging does not artificially
+  smooth eigenstate-to-eigenstate fluctuations.
+- The energy width of the diagonal ensemble must scale as Delta_epsilon ~ L^{(d_sigma
+  - d_L)/2} and vanish in the thermodynamic limit, ensuring smoothness of A(E).
 problem_structure:
-  objects: Isolated many-body quantum system described by a Hamiltonian H with discrete spectrum, a few-body
-    observable A-hat, and an initial pure state |psi(0)> expanded in the energy eigenbasis {|Psi_alpha>}.
-  unknown: Whether and how local observables relax to thermal (microcanonical) expectation values under
-    unitary time evolution, and what structural property of eigenstates guarantees this.
-  constraints: Time evolution is strictly linear and unitary (no classical chaos); the spectrum is discrete;
-    energy is the only generically independent conserved quantity for nondegenerate H; the Hilbert-space
-    dimension is finite but large.
-  objective: Prove or verify that the long-time average of <A-hat(t)> equals the microcanonical prediction
-    at the mean energy, i.e., that the diagonal ensemble coincides with the thermal ensemble for generic
-    (nonintegrable) systems.
-  regime: Finite but large many-body quantum systems (tens of particles in a lattice); the thermodynamic
-    limit where energy-shell width vanishes relative to total energy.
-  invariants: Total energy (expectation value conserved under unitary evolution); the set of eigenstate
-    expectation values A_{alpha,alpha} (fixed by the Hamiltonian and observable, independent of initial
-    state); the overlap weights |C_alpha|^2 (determined by initial state projection onto eigenbasis).
+  objects: Isolated many-body quantum system described by a Hamiltonian H with discrete
+    spectrum, a few-body observable A-hat, and an initial pure state |psi(0)> expanded
+    in the energy eigenbasis {|Psi_alpha>}.
+  unknown: Whether and how local observables relax to thermal (microcanonical) expectation
+    values under unitary time evolution, and what structural property of eigenstates
+    guarantees this.
+  constraints: Time evolution is strictly linear and unitary (no classical chaos);
+    the spectrum is discrete; energy is the only generically independent conserved
+    quantity for nondegenerate H; the Hilbert-space dimension is finite but large.
+  objective: Prove or verify that the long-time average of <A-hat(t)> equals the microcanonical
+    prediction at the mean energy, i.e., that the diagonal ensemble coincides with
+    the thermal ensemble for generic (nonintegrable) systems.
+  regime: Finite but large many-body quantum systems (tens of particles in a lattice);
+    the thermodynamic limit where energy-shell width vanishes relative to total energy.
+  invariants: Total energy (expectation value conserved under unitary evolution);
+    the set of eigenstate expectation values A_{alpha,alpha} (fixed by the Hamiltonian
+    and observable, independent of initial state); the overlap weights |C_alpha|^2
+    (determined by initial state projection onto eigenbasis).
 failed_attempts:
 - approach: Classical dynamical chaos / ergodicity argument
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The classical explanation via nonlinear equations driving trajectories to explore the
-    constant-energy manifold cannot transfer to quantum mechanics because time evolution is linear and
-    the spectrum is discrete, so trajectories never diverge exponentially.
+  why_it_failed: The classical explanation via nonlinear equations driving trajectories
+    to explore the constant-energy manifold cannot transfer to quantum mechanics because
+    time evolution is linear and the spectrum is discrete, so trajectories never diverge
+    exponentially.
   span: s:002
 - approach: Identifying the complete set of conserved quantities constraining relaxation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For nondegenerate Hamiltonians, any operator commuting with H is functionally dependent
-    on it, yet functionally dependent operators can have functionally independent expectation values,
-    making the set of relevant conserved quantities ambiguous and preventing a clean classification of
-    which constraints govern relaxation.
+  why_it_failed: For nondegenerate Hamiltonians, any operator commuting with H is
+    functionally dependent on it, yet functionally dependent operators can have functionally
+    independent expectation values, making the set of relevant conserved quantities
+    ambiguous and preventing a clean classification of which constraints govern relaxation.
   span: s:004
 - approach: Generalized Gibbs ensemble for integrable systems applied universally
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Integrable systems relax to a generalized Gibbs ensemble with many conserved quantities,
-    but it was unclear which sets of conserved quantities constrain relaxation and which do not, and some
-    numerical results even suggested thermalization might not occur at all for nonintegrable systems.
+  why_it_failed: Integrable systems relax to a generalized Gibbs ensemble with many
+    conserved quantities, but it was unclear which sets of conserved quantities constrain
+    relaxation and which do not, and some numerical results even suggested thermalization
+    might not occur at all for nonintegrable systems.
   span: s:006
 operator_interface:
   requires:
   - A discrete, non-degenerate spectrum with a complete eigenbasis
-  - An initial state expressible as a superposition over eigenstates with known overlap weights
+  - An initial state expressible as a superposition over eigenstates with known overlap
+    weights
   - An observable whose eigenstate-resolved expectation values are computable or estimable
   produces:
-  - A smooth function mapping eigenstate energy to observable expectation value (ETH curve)
-  - A diagonal-ensemble prediction indistinguishable from the microcanonical prediction in the thermodynamic
-    limit
-  - A criterion distinguishing thermalizing from non-thermalizing dynamics via smoothness of the ETH curve
+  - A smooth function mapping eigenstate energy to observable expectation value (ETH
+    curve)
+  - A diagonal-ensemble prediction indistinguishable from the microcanonical prediction
+    in the thermodynamic limit
+  - A criterion distinguishing thermalizing from non-thermalizing dynamics via smoothness
+    of the ETH curve
   conflicts_with:
-  - Systems with an extensive set of local conserved quantities (integrability) that prevent eigenstate
-    expectation values from forming a smooth function of energy
+  - Systems with an extensive set of local conserved quantities (integrability) that
+    prevent eigenstate expectation values from forming a smooth function of energy
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Expand a time-evolving state in the Hamiltonian eigenbasis; dephasing of off-diagonal
-    coherences causes long-time averages of local observables to converge to a diagonal-ensemble weighted
-    by squared overlaps, which coincides with a smooth energy-resolved eigenvalue function in non-integrable
-    systems.
+  abstract_form: 'Expand a time-evolving state in the Hamiltonian eigenbasis; dephasing
+    of off-diagonal coherences causes long-time averages of local observables to converge
+    to a diagonal-ensemble weighted by squared overlaps, which coincides with a smooth
+    energy-resolved eigenvalue function in non-integrable systems.
 
     '
-  before_state: 'A pure state in a many-body Hilbert space with discrete spectrum, prepared in a coherent
-    superposition of energy eigenstates, evolving unitarily under a linear (non-ergodic-classical) Hamiltonian
-    flow.
+  before_state: 'A pure state in a many-body Hilbert space with discrete spectrum,
+    prepared in a coherent superposition of energy eigenstates, evolving unitarily
+    under a linear (non-ergodic-classical) Hamiltonian flow.
 
     '
-  obstacle: 'Linear unitary evolution on a discrete spectrum cannot produce classical chaotic trajectory
-    divergence, so there is no a priori mechanism guaranteeing that local observables relax to thermal
-    values; conserved quantities beyond energy may constrain the long-time state to a non-thermal ensemble.
+  obstacle: 'Linear unitary evolution on a discrete spectrum cannot produce classical
+    chaotic trajectory divergence, so there is no a priori mechanism guaranteeing
+    that local observables relax to thermal values; conserved quantities beyond energy
+    may constrain the long-time state to a non-thermal ensemble.
 
     '
-  transformation: 'Decompose the initial state into eigenstates, evolve each component with its own phase,
-    and compute the long-time average of any observable as a weighted sum of its diagonal matrix elements
-    in the eigenbasis (the diagonal ensemble). Show that for non-integrable systems the diagonal matrix
-    elements form a smooth function of energy, making the diagonal ensemble coincide with the microcanonical
+  transformation: 'Decompose the initial state into eigenstates, evolve each component
+    with its own phase, and compute the long-time average of any observable as a weighted
+    sum of its diagonal matrix elements in the eigenbasis (the diagonal ensemble).
+    Show that for non-integrable systems the diagonal matrix elements form a smooth
+    function of energy, making the diagonal ensemble coincide with the microcanonical
     prediction.
 
     '
-  invariant_exploited: 'Orthonormality of the eigenbasis causes all off-diagonal coherence terms to dephase
-    upon time averaging, leaving only diagonal matrix elements; the smoothness of these diagonal elements
-    as a function of energy (ETH) is the key regularity that replaces classical ergodicity.
+  invariant_exploited: 'Orthonormality of the eigenbasis causes all off-diagonal coherence
+    terms to dephase upon time averaging, leaving only diagonal matrix elements; the
+    smoothness of these diagonal elements as a function of energy (ETH) is the key
+    regularity that replaces classical ergodicity.
 
     '
-  cost_paid: 'Full diagonalization of the Hamiltonian (exponential in system size for generic many-body
-    systems); finite-size energy width of the diagonal ensemble scales as a power of system size and vanishes
-    only in the thermodynamic limit, so finite systems show residual deviations from exact thermal predictions.
+  cost_paid: 'Full diagonalization of the Hamiltonian (exponential in system size
+    for generic many-body systems); finite-size energy width of the diagonal ensemble
+    scales as a power of system size and vanishes only in the thermodynamic limit,
+    so finite systems show residual deviations from exact thermal predictions.
 
     '
   preconditions:
-  - The Hamiltonian must have a discrete, non-degenerate spectrum with a complete eigenbasis
-  - The system must be non-integrable (no extensive set of additional local conserved quantities)
-  - The observable of interest must be few-body or local enough that its eigenstate expectation values
-    vary smoothly with energy
+  - The Hamiltonian must have a discrete, non-degenerate spectrum with a complete
+    eigenbasis
+  - The system must be non-integrable (no extensive set of additional local conserved
+    quantities)
+  - The observable of interest must be few-body or local enough that its eigenstate
+    expectation values vary smoothly with energy
   failure_modes:
-  - Integrable systems possess additional conserved quantities that cause eigenstate expectation values
-    to scatter as a broad cloud versus energy, breaking the smoothness condition and preventing thermalization
-  - Many-body localization (strong disorder) can prevent eigenstate expectation values from approaching
-    thermal values even without integrability
-  - Finite system size introduces energy-width corrections that make diagonal-ensemble predictions measurably
-    differ from microcanonical ones
+  - Integrable systems possess additional conserved quantities that cause eigenstate
+    expectation values to scatter as a broad cloud versus energy, breaking the smoothness
+    condition and preventing thermalization
+  - Many-body localization (strong disorder) can prevent eigenstate expectation values
+    from approaching thermal values even without integrability
+  - Finite system size introduces energy-width corrections that make diagonal-ensemble
+    predictions measurably differ from microcanonical ones
 sources:
 - id: ARXIV-0708.1324
   title: Thermalization and its mechanism for generic isolated quantum systems
@@ -174,6 +191,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

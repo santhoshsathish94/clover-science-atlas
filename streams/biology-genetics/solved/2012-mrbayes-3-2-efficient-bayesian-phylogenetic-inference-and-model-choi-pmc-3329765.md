@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3329765
 kind: solved_problem
-title: 'MrBayes 3.2: Efficient Bayesian Phylogenetic Inference and Model Choice Across a Large Model Space'
+title: 'MrBayes 3.2: Efficient Bayesian Phylogenetic Inference and Model Choice Across
+  a Large Model Space'
 year: 2012
 streams:
 - biology-genetics
@@ -12,150 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 5f1dc242def8992ebb1c27108ef0184c77bd2c6f4924a0e05e5610522dc806ce
-one_sentence_insight: MrBayes 3.2 unified convergence diagnostics, GPU-accelerated likelihood, model-jumping,
-  stepping-stone marginal likelihood, relaxed clocks, and species-tree coalescent into a single coherent
-  MCMC pipeline.
-the_trick: 'Rather than solving each sub-problem—convergence, speed, model selection, dating—with separate
-  tools, MrBayes 3.2 wove them all into the same MCMC machinery: stepping-stone marginal likelihood estimation
-  reuses the full MCMC engine including Metropolis coupling and convergence diagnostics, and model-jumping
-  samples across all 203 time-reversible rate matrices during the same run. This means every new capability
-  inherits the existing convergence checks and parallelism rather than requiring independent validation.'
-counterfactual: Without these integrations, users would still need to select a substitution model a priori,
-  run separate software for species trees, and rely on the noisy harmonic-mean estimator for Bayes factors,
-  leaving convergence unmonitored and likelihood calculations bottlenecked on a single CPU core.
+one_sentence_insight: MrBayes 3.2 unified convergence diagnostics, GPU-accelerated
+  likelihood, model-jumping, stepping-stone marginal likelihood, relaxed clocks, and
+  species-tree coalescent into a single coherent MCMC pipeline.
+the_trick: 'Rather than solving each sub-problem—convergence, speed, model selection,
+  dating—with separate tools, MrBayes 3.2 wove them all into the same MCMC machinery:
+  stepping-stone marginal likelihood estimation reuses the full MCMC engine including
+  Metropolis coupling and convergence diagnostics, and model-jumping samples across
+  all 203 time-reversible rate matrices during the same run. This means every new
+  capability inherits the existing convergence checks and parallelism rather than
+  requiring independent validation.'
+counterfactual: Without these integrations, users would still need to select a substitution
+  model a priori, run separate software for species trees, and rely on the noisy harmonic-mean
+  estimator for Bayes factors, leaving convergence unmonitored and likelihood calculations
+  bottlenecked on a single CPU core.
 enabling_conditions:
 - Streaming SSE instructions available on modern x86 CPUs for low-level parallelization
 - BEAGLE library providing GPU-accelerated likelihood computation
 - MPI support for distributing independent chains across processors
-- MCMC framework flexible enough to host model-jumping and stepping-stone as additional proposal layers
+- MCMC framework flexible enough to host model-jumping and stepping-stone as additional
+  proposal layers
 - Multispecies coalescent algorithms rewritten for speed and native integration
 problem_structure:
-  objects: Phylogenetic tree topologies (bipartitions/splits), substitution-model rate matrices (203 time-reversible
-    nucleotide matrices), branch lengths, node ages, relaxed-clock rate multipliers, species-tree coalescent
-    parameters, and marginal likelihood integrals over power posteriors.
-  unknown: The joint posterior distribution over tree topologies, branch lengths, substitution models,
-    divergence times, and species-tree parameters given sequence data, plus the marginal likelihood for
-    model comparison.
-  constraints: MCMC chains must converge to the same posterior (monitored via ASDSF, PSRF, ESS); likelihood
-    calculations are dominated by scalar arithmetic over large alignment matrices; model space is discrete
-    (203 rate matrices) and must be explored stochastically; relaxed clocks require node calibrations
-    and birth-death priors; species-tree inference requires integrating over gene-tree uncertainty under
-    the coalescent.
-  objective: Efficiently sample from the joint posterior over trees, models, and times; quantify convergence
-    quantitatively; estimate marginal likelihoods accurately for Bayesian model choice; and accelerate
-    likelihood computation to make large analyses tractable.
-  regime: Large nucleotide or codon alignments (hundreds to thousands of taxa) under realistic multi-model,
-    multi-locus, relaxed-clock scenarios where single-chain scalar CPU computation is prohibitively slow.
-  invariants: Split frequencies across independent runs should agree at convergence (ASDSF → 0); PSRF
-    should approach 1.0; effective sample size should exceed thresholds; the posterior distribution over
-    substitution models is the target of model-jumping proposals; power posteriors bridge continuously
-    from posterior to prior in stepping-stone estimation.
+  objects: Phylogenetic tree topologies (bipartitions/splits), substitution-model
+    rate matrices (203 time-reversible nucleotide matrices), branch lengths, node
+    ages, relaxed-clock rate multipliers, species-tree coalescent parameters, and
+    marginal likelihood integrals over power posteriors.
+  unknown: The joint posterior distribution over tree topologies, branch lengths,
+    substitution models, divergence times, and species-tree parameters given sequence
+    data, plus the marginal likelihood for model comparison.
+  constraints: MCMC chains must converge to the same posterior (monitored via ASDSF,
+    PSRF, ESS); likelihood calculations are dominated by scalar arithmetic over large
+    alignment matrices; model space is discrete (203 rate matrices) and must be explored
+    stochastically; relaxed clocks require node calibrations and birth-death priors;
+    species-tree inference requires integrating over gene-tree uncertainty under the
+    coalescent.
+  objective: Efficiently sample from the joint posterior over trees, models, and times;
+    quantify convergence quantitatively; estimate marginal likelihoods accurately
+    for Bayesian model choice; and accelerate likelihood computation to make large
+    analyses tractable.
+  regime: Large nucleotide or codon alignments (hundreds to thousands of taxa) under
+    realistic multi-model, multi-locus, relaxed-clock scenarios where single-chain
+    scalar CPU computation is prohibitively slow.
+  invariants: Split frequencies across independent runs should agree at convergence
+    (ASDSF → 0); PSRF should approach 1.0; effective sample size should exceed thresholds;
+    the posterior distribution over substitution models is the target of model-jumping
+    proposals; power posteriors bridge continuously from posterior to prior in stepping-stone
+    estimation.
 failed_attempts:
-- approach: Convergence assessment by visual inspection or absence of quantitative diagnostics in MrBayes
-    3.0
+- approach: Convergence assessment by visual inspection or absence of quantitative
+    diagnostics in MrBayes 3.0
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a quantitative metric like ASDSF, users could not reliably determine whether
-    independent MCMC runs had reached the same posterior distribution, making results suspect and convergence
-    claims unverifiable.
+  why_it_failed: Without a quantitative metric like ASDSF, users could not reliably
+    determine whether independent MCMC runs had reached the same posterior distribution,
+    making results suspect and convergence claims unverifiable.
   span: s:005
 - approach: Single-threaded scalar CPU likelihood computation in MrBayes 3.0
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Likelihood computation—the dominant cost in phylogenetic MCMC—was confined to scalar
-    CPU arithmetic with no parallelism, so codon and amino-acid models in particular crawled, making large
-    analyses painfully slow.
+  why_it_failed: Likelihood computation—the dominant cost in phylogenetic MCMC—was
+    confined to scalar CPU arithmetic with no parallelism, so codon and amino-acid
+    models in particular crawled, making large analyses painfully slow.
   span: s:009
-- approach: Fixed a priori substitution model selection with no integration over model uncertainty
+- approach: Fixed a priori substitution model selection with no integration over model
+    uncertainty
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Users had to pick a substitution model before the analysis began, with no way to integrate
-    over model uncertainty during the MCMC run itself, forcing commitment to a single model regardless
-    of data support.
+  why_it_failed: Users had to pick a substitution model before the analysis began,
+    with no way to integrate over model uncertainty during the MCMC run itself, forcing
+    commitment to a single model regardless of data support.
   span: s:019
 - approach: Harmonic-mean estimator for Bayes factors
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The harmonic mean of likelihoods was known to be a poor and noisy estimator of marginal
-    likelihood, yet no more accurate alternative was available inside the software, leaving Bayesian model
-    choice unreliable.
+  why_it_failed: The harmonic mean of likelihoods was known to be a poor and noisy
+    estimator of marginal likelihood, yet no more accurate alternative was available
+    inside the software, leaving Bayesian model choice unreliable.
   span: s:020
 - approach: External software (BEST) for species-tree coalescent inference
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Relaxed clock models and species-tree coalescent were either missing or required external
-    software (BEST) that remained slow and computationally demanding, fragmenting the analysis pipeline.
+  why_it_failed: Relaxed clock models and species-tree coalescent were either missing
+    or required external software (BEST) that remained slow and computationally demanding,
+    fragmenting the analysis pipeline.
   span: s:018
 operator_interface:
   requires:
-  - A parametric probabilistic model with a computable likelihood function over discrete and continuous
-    parameters
-  - Multiple independent sampler chains (or a single chain with Metropolis-coupled heated runs)
-  - A discrete model space (finite set of candidate sub-models) for model-jumping or stepping-stone comparison
+  - A parametric probabilistic model with a computable likelihood function over discrete
+    and continuous parameters
+  - Multiple independent sampler chains (or a single chain with Metropolis-coupled
+    heated runs)
+  - A discrete model space (finite set of candidate sub-models) for model-jumping
+    or stepping-stone comparison
   produces:
-  - Posterior distribution samples over tree topologies, continuous parameters, and discrete model indices
-    simultaneously
-  - Quantitative convergence diagnostics (ASDSF, PSRF, ESS) certifying inter-chain agreement
-  - Marginal likelihood estimates via power-posterior stepping-stone for Bayesian model comparison
+  - Posterior distribution samples over tree topologies, continuous parameters, and
+    discrete model indices simultaneously
+  - Quantitative convergence diagnostics (ASDSF, PSRF, ESS) certifying inter-chain
+    agreement
+  - Marginal likelihood estimates via power-posterior stepping-stone for Bayesian
+    model comparison
   conflicts_with:
-  - Analyses requiring within-chain multithreading (MPI parallelism is chain-level only)
+  - Analyses requiring within-chain multithreading (MPI parallelism is chain-level
+    only)
   - Soft or probabilistic topological constraints (constraint system is binary on/off)
-  - Very large datasets where stepping-stone power-posterior sampling becomes computationally prohibitive
+  - Very large datasets where stepping-stone power-posterior sampling becomes computationally
+    prohibitive
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A suite of previously separate inference sub-problems (convergence assessment, likelihood
-    acceleration, model averaging, marginal likelihood estimation, and heterogeneous model integration)
-    is unified into a single Markov-chain Monte Carlo pipeline by reusing the same sampler engine, parallelization
-    infrastructure, and diagnostic machinery for each sub-problem.
+  abstract_form: 'A suite of previously separate inference sub-problems (convergence
+    assessment, likelihood acceleration, model averaging, marginal likelihood estimation,
+    and heterogeneous model integration) is unified into a single Markov-chain Monte
+    Carlo pipeline by reusing the same sampler engine, parallelization infrastructure,
+    and diagnostic machinery for each sub-problem.
 
     '
-  before_state: 'Multiple independent computational sub-problems—convergence monitoring, likelihood evaluation,
-    model selection, model averaging, and specialized model classes (relaxed clocks, coalescent species
-    trees)—each require separate software, separate parameter tuning, and separate convergence criteria,
-    with no shared infrastructure or diagnostics.
+  before_state: 'Multiple independent computational sub-problems—convergence monitoring,
+    likelihood evaluation, model selection, model averaging, and specialized model
+    classes (relaxed clocks, coalescent species trees)—each require separate software,
+    separate parameter tuning, and separate convergence criteria, with no shared infrastructure
+    or diagnostics.
 
     '
-  obstacle: 'Each sub-problem was addressed by a distinct tool with its own input format, convergence
-    criterion, and computational bottleneck, forcing users to run and reconcile multiple pipelines and
-    leaving key gaps (no quantitative convergence metric, no GPU acceleration, noisy marginal-likelihood
-    estimator, rigid a-priori model choice) unresolved in any single tool.
+  obstacle: 'Each sub-problem was addressed by a distinct tool with its own input
+    format, convergence criterion, and computational bottleneck, forcing users to
+    run and reconcile multiple pipelines and leaving key gaps (no quantitative convergence
+    metric, no GPU acceleration, noisy marginal-likelihood estimator, rigid a-priori
+    model choice) unresolved in any single tool.
 
     '
-  transformation: 'Redesign the core MCMC engine so that (1) convergence diagnostics are computed on-the-fly
-    across parallel chains, (2) likelihood evaluation is delegated to hardware accelerators (SIMD, GPU)
-    behind a uniform interface, (3) discrete model indices become additional MCMC dimensions sampled by
-    reversible-jump proposals, (4) marginal likelihood is estimated by reusing the same power-posterior
-    MCMC machinery (stepping-stone), and (5) heterogeneous model classes (relaxed clocks, coalescent)
-    are expressed as additional parameters within the same state vector.
+  transformation: 'Redesign the core MCMC engine so that (1) convergence diagnostics
+    are computed on-the-fly across parallel chains, (2) likelihood evaluation is delegated
+    to hardware accelerators (SIMD, GPU) behind a uniform interface, (3) discrete
+    model indices become additional MCMC dimensions sampled by reversible-jump proposals,
+    (4) marginal likelihood is estimated by reusing the same power-posterior MCMC
+    machinery (stepping-stone), and (5) heterogeneous model classes (relaxed clocks,
+    coalescent) are expressed as additional parameters within the same state vector.
 
     '
-  invariant_exploited: 'The MCMC stationary distribution is invariant to the dimensionality of the parameter
-    space; adding discrete model indices, power-posterior temperature ladders, or clock/coalescent parameters
-    does not break the Markov chain''s ability to converge to the correct posterior, so all sub-problems
-    can share one sampler.
+  invariant_exploited: 'The MCMC stationary distribution is invariant to the dimensionality
+    of the parameter space; adding discrete model indices, power-posterior temperature
+    ladders, or clock/coalescent parameters does not break the Markov chain''s ability
+    to converge to the correct posterior, so all sub-problems can share one sampler.
 
     '
-  cost_paid: 'Stepping-stone marginal likelihood requires running MCMC at multiple intermediate power-posterior
-    temperatures, multiplying wall-clock cost; GPU acceleration requires compatible hardware; model-jumping
-    increases per-step computation; MPI parallelism is limited to chain count with no within-chain threading.
+  cost_paid: 'Stepping-stone marginal likelihood requires running MCMC at multiple
+    intermediate power-posterior temperatures, multiplying wall-clock cost; GPU acceleration
+    requires compatible hardware; model-jumping increases per-step computation; MPI
+    parallelism is limited to chain count with no within-chain threading.
 
     '
   preconditions:
   - A computable likelihood function for each candidate sub-model
-  - A finite, enumerable set of discrete sub-models for model-jumping or stepping-stone comparison
-  - Access to parallel hardware (multiple cores or GPUs) to benefit from the unified parallelization
+  - A finite, enumerable set of discrete sub-models for model-jumping or stepping-stone
+    comparison
+  - Access to parallel hardware (multiple cores or GPUs) to benefit from the unified
+    parallelization
   failure_modes:
-  - Convergence diagnostics (ASDSF, PSRF) confirm inter-chain agreement but cannot certify discovery of
-    the global posterior mode
-  - Stepping-stone becomes computationally prohibitive for very large datasets or very large power-posterior
-    ladders
-  - Parsimony-biased tree proposals have only tentative empirical validation, so their convergence benefit
-    is not guaranteed
-  - Binary (on/off) topological constraints cannot express soft probabilistic priors on tree structure
+  - Convergence diagnostics (ASDSF, PSRF) confirm inter-chain agreement but cannot
+    certify discovery of the global posterior mode
+  - Stepping-stone becomes computationally prohibitive for very large datasets or
+    very large power-posterior ladders
+  - Parsimony-biased tree proposals have only tentative empirical validation, so their
+    convergence benefit is not guaranteed
+  - Binary (on/off) topological constraints cannot express soft probabilistic priors
+    on tree structure
 sources:
 - id: PMC-3329765
-  title: 'MrBayes 3.2: Efficient Bayesian Phylogenetic Inference and Model Choice Across a Large Model
-    Space'
+  title: 'MrBayes 3.2: Efficient Bayesian Phylogenetic Inference and Model Choice
+    Across a Large Model Space'
   url: https://doi.org/10.1093/sysbio/sys029
 solves:
 - P-mrbayes-3-2-efficient-bayesian-phylogenetic-inference-an
@@ -202,6 +228,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

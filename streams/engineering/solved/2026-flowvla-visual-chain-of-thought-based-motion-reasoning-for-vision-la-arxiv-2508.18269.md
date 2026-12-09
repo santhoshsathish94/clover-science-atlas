@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2508.18269
 kind: solved_problem
-title: 'FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action Models'
+title: 'FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action
+  Models'
 year: 2026
 streams:
 - engineering
@@ -12,135 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6cc15cd0d791d89965932987a1d54ee94382ac3354f2b17179b7f28033094c90
-one_sentence_insight: Forcing a VLA world model to predict optical flow before the next frame creates
-  a visual chain of thought that bridges passive dynamics pre-training and active action generation.
-the_trick: 'Optical flow fields are encoded into 3-channel RGB images via polar-coordinate color mapping
-  (Hue for direction, Saturation/Value for speed), then discretized by the same pretrained VQ-GAN tokenizer
-  used for camera frames. This lets a single autoregressive Transformer learn interleaved appearance-and-motion
-  tokens with zero extra architectural components, decomposing next-frame prediction into a two-step causal
-  chain: predict flow, then predict the future frame conditioned on that flow.'
-counterfactual: Without the intermediate flow step, direct frame-to-frame prediction falls into a pixel-copying
-  trap where the model replicates static backgrounds instead of learning genuine motion dynamics, producing
-  blurry and physically implausible forecasts. The domain gap between passive pre-training and active
-  policy learning also forces the model to learn dynamics and control simultaneously during fine-tuning,
+one_sentence_insight: Forcing a VLA world model to predict optical flow before the
+  next frame creates a visual chain of thought that bridges passive dynamics pre-training
+  and active action generation.
+the_trick: 'Optical flow fields are encoded into 3-channel RGB images via polar-coordinate
+  color mapping (Hue for direction, Saturation/Value for speed), then discretized
+  by the same pretrained VQ-GAN tokenizer used for camera frames. This lets a single
+  autoregressive Transformer learn interleaved appearance-and-motion tokens with zero
+  extra architectural components, decomposing next-frame prediction into a two-step
+  causal chain: predict flow, then predict the future frame conditioned on that flow.'
+counterfactual: Without the intermediate flow step, direct frame-to-frame prediction
+  falls into a pixel-copying trap where the model replicates static backgrounds instead
+  of learning genuine motion dynamics, producing blurry and physically implausible
+  forecasts. The domain gap between passive pre-training and active policy learning
+  also forces the model to learn dynamics and control simultaneously during fine-tuning,
   requiring far more data to converge.
 enabling_conditions:
-- Robust off-the-shelf optical flow estimators (RAFT) available for pre-computing dense flow fields from
-  video
-- A pretrained VQ-GAN tokenizer that can be reused without modification for both RGB frames and flow-to-RGB
-  images
-- Large-scale video pre-training data sufficient to learn meaningful flow prediction before downstream
-  fine-tuning
-- Two-stage training pipeline (world-model pre-training then policy fine-tuning) that cleanly separates
-  dynamics learning from action learning
+- Robust off-the-shelf optical flow estimators (RAFT) available for pre-computing
+  dense flow fields from video
+- A pretrained VQ-GAN tokenizer that can be reused without modification for both RGB
+  frames and flow-to-RGB images
+- Large-scale video pre-training data sufficient to learn meaningful flow prediction
+  before downstream fine-tuning
+- Two-stage training pipeline (world-model pre-training then policy fine-tuning) that
+  cleanly separates dynamics learning from action learning
 problem_structure:
-  objects: Discrete token sequences representing RGB camera frames and optical flow fields, both mapped
-    into a shared vocabulary via a VQ-GAN tokenizer; optical flow fields are 2-channel displacement maps
-    (u, v) converted to 3-channel RGB via polar-coordinate color encoding.
-  unknown: The conditional distribution P(v_{t+1}, f_t | v_t, L) — the next visual frame and its corresponding
-    optical flow given the current frame and language instruction — and ultimately the action token sequence
-    given the visual history and instruction.
-  constraints: The joint prediction must factorize causally as P(f_t | v_t, L) · P(v_{t+1} | f_t, v_t,
-    L); flow and frame tokens share a single discrete vocabulary; the decoder-only Transformer architecture
-    is fixed with no motion-specific modules added.
-  objective: Minimize cross-entropy loss over both flow tokens and next-frame tokens during world-model
-    pre-training (L_WM), then minimize cross-entropy over action tokens during policy fine-tuning (L_policy),
-    maximizing downstream manipulation success rate.
-  regime: Large-scale video pre-training regime with subsequent fine-tuning on robotics manipulation benchmarks
-    (LIBERO, SimplerEnv, real dual-arm platform); the method targets sample-efficiency gains in the fine-tuning
-    regime where pre-trained dynamics knowledge must transfer to action prediction.
-  invariants: The VQ-GAN tokenizer vocabulary and architecture remain frozen across both modalities (RGB
-    and flow-to-RGB); the autoregressive decoder-only Transformer structure is unchanged; optical flow
-    captures fine-grained interaction dynamics (sliding, pushing, rotating) that are invariant to appearance
-    changes.
+  objects: Discrete token sequences representing RGB camera frames and optical flow
+    fields, both mapped into a shared vocabulary via a VQ-GAN tokenizer; optical flow
+    fields are 2-channel displacement maps (u, v) converted to 3-channel RGB via polar-coordinate
+    color encoding.
+  unknown: The conditional distribution P(v_{t+1}, f_t | v_t, L) — the next visual
+    frame and its corresponding optical flow given the current frame and language
+    instruction — and ultimately the action token sequence given the visual history
+    and instruction.
+  constraints: The joint prediction must factorize causally as P(f_t | v_t, L) · P(v_{t+1}
+    | f_t, v_t, L); flow and frame tokens share a single discrete vocabulary; the
+    decoder-only Transformer architecture is fixed with no motion-specific modules
+    added.
+  objective: Minimize cross-entropy loss over both flow tokens and next-frame tokens
+    during world-model pre-training (L_WM), then minimize cross-entropy over action
+    tokens during policy fine-tuning (L_policy), maximizing downstream manipulation
+    success rate.
+  regime: Large-scale video pre-training regime with subsequent fine-tuning on robotics
+    manipulation benchmarks (LIBERO, SimplerEnv, real dual-arm platform); the method
+    targets sample-efficiency gains in the fine-tuning regime where pre-trained dynamics
+    knowledge must transfer to action prediction.
+  invariants: The VQ-GAN tokenizer vocabulary and architecture remain frozen across
+    both modalities (RGB and flow-to-RGB); the autoregressive decoder-only Transformer
+    structure is unchanged; optical flow captures fine-grained interaction dynamics
+    (sliding, pushing, rotating) that are invariant to appearance changes.
 failed_attempts:
-- approach: Direct next-frame prediction (v_t → v_{t+1}) without intermediate motion representation
+- approach: Direct next-frame prediction (v_t → v_{t+1}) without intermediate motion
+    representation
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Direct frame-to-frame prediction frames world modeling as a high-dimensional regression
-    problem in pixel space, creating an optimization landscape fraught with trivial local minima where
-    the model discovers that replicating static background pixels is the easiest way to minimize reconstruction
-    error, bypassing any genuine understanding of spatiotemporal dynamics.
+  why_it_failed: Direct frame-to-frame prediction frames world modeling as a high-dimensional
+    regression problem in pixel space, creating an optimization landscape fraught
+    with trivial local minima where the model discovers that replicating static background
+    pixels is the easiest way to minimize reconstruction error, bypassing any genuine
+    understanding of spatiotemporal dynamics.
   span: s:016
-- approach: Passive observational pre-training without explicit causal motion structure for downstream
-    policy learning
+- approach: Passive observational pre-training without explicit causal motion structure
+    for downstream policy learning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The direct mapping lacks explicit causal structure — the model learns correlations between
-    pixel configurations over time that may not correspond to true physical causal relationships — and
-    the disconnect between observational pre-training and action-oriented fine-tuning means the model
-    must learn dynamics and control simultaneously, which is sample-inefficient and leads to slow convergence.
+  why_it_failed: The direct mapping lacks explicit causal structure — the model learns
+    correlations between pixel configurations over time that may not correspond to
+    true physical causal relationships — and the disconnect between observational
+    pre-training and action-oriented fine-tuning means the model must learn dynamics
+    and control simultaneously, which is sample-inefficient and leads to slow convergence.
   span: s:006
 operator_interface:
   requires:
   - A sequential autoregressive model operating on discrete token grids
-  - A secondary signal channel (motion, derivative, or intermediate) extractable from consecutive observations
-    via an off-the-shelf estimator
-  - A shared tokenizer capable of encoding both primary and secondary signal types into a common discrete
-    vocabulary
+  - A secondary signal channel (motion, derivative, or intermediate) extractable from
+    consecutive observations via an off-the-shelf estimator
+  - A shared tokenizer capable of encoding both primary and secondary signal types
+    into a common discrete vocabulary
   produces:
-  - A decomposed two-step predictive chain where the intermediate signal acts as an explicit causal bottleneck,
-    improving long-horizon prediction fidelity and downstream policy sample-efficiency
-  - Pre-trained dynamics knowledge that transfers to action/control tasks with reduced fine-tuning steps
+  - A decomposed two-step predictive chain where the intermediate signal acts as an
+    explicit causal bottleneck, improving long-horizon prediction fidelity and downstream
+    policy sample-efficiency
+  - Pre-trained dynamics knowledge that transfers to action/control tasks with reduced
+    fine-tuning steps
   conflicts_with:
-  - When the secondary signal estimator is unreliable or biased, errors propagate through the chain and
-    degrade both intermediate and final predictions
-  - When the intermediate signal carries negligible information about the target (e.g., near-static scenes),
-    the decomposition adds latency without improving prediction quality
+  - When the secondary signal estimator is unreliable or biased, errors propagate
+    through the chain and degrade both intermediate and final predictions
+  - When the intermediate signal carries negligible information about the target (e.g.,
+    near-static scenes), the decomposition adds latency without improving prediction
+    quality
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single high-dimensional prediction step into a two-stage causal chain by
-    inserting an intermediate low-dimensional signal as an explicit bottleneck, factorizing the joint
-    conditional via the chain rule so that each stage operates in a lower-complexity subspace.
+  abstract_form: 'Decompose a single high-dimensional prediction step into a two-stage
+    causal chain by inserting an intermediate low-dimensional signal as an explicit
+    bottleneck, factorizing the joint conditional via the chain rule so that each
+    stage operates in a lower-complexity subspace.
 
     '
-  before_state: 'A model must predict a high-dimensional target state directly from a single input state
-    in one autoregressive step, with no explicit intermediate representation of the transformation between
-    them.
+  before_state: 'A model must predict a high-dimensional target state directly from
+    a single input state in one autoregressive step, with no explicit intermediate
+    representation of the transformation between them.
 
     '
-  obstacle: 'The direct high-dimensional mapping creates an optimization landscape dominated by trivial
-    local minima (e.g., copying static components of the input), because the model can reduce reconstruction
-    loss without learning the underlying causal dynamics — a degenerate shortcut that bypasses genuine
-    structure discovery.
+  obstacle: 'The direct high-dimensional mapping creates an optimization landscape
+    dominated by trivial local minima (e.g., copying static components of the input),
+    because the model can reduce reconstruction loss without learning the underlying
+    causal dynamics — a degenerate shortcut that bypasses genuine structure discovery.
 
     '
-  transformation: 'Factorize the joint conditional P(target, intermediate | input) into P(intermediate
-    | input) · P(target | intermediate, input) via the chain rule, where the intermediate signal is a
-    lower-dimensional, information-dense summary of the transformation (e.g., a motion field). Both the
-    intermediate and target are discretized into tokens by a shared tokenizer and processed by a single
-    autoregressive model, so the decomposition adds no new architectural components.
+  transformation: 'Factorize the joint conditional P(target, intermediate | input)
+    into P(intermediate | input) · P(target | intermediate, input) via the chain rule,
+    where the intermediate signal is a lower-dimensional, information-dense summary
+    of the transformation (e.g., a motion field). Both the intermediate and target
+    are discretized into tokens by a shared tokenizer and processed by a single autoregressive
+    model, so the decomposition adds no new architectural components.
 
     '
-  invariant_exploited: 'The chain rule of probability is exact — the factorization introduces no approximation
-    error in the joint distribution. The intermediate signal is chosen to capture the causal structure
-    of the transformation (e.g., per-element displacement), making it a sufficient statistic that disentangles
+  invariant_exploited: 'The chain rule of probability is exact — the factorization
+    introduces no approximation error in the joint distribution. The intermediate
+    signal is chosen to capture the causal structure of the transformation (e.g.,
+    per-element displacement), making it a sufficient statistic that disentangles
     "what changes" from "what the result looks like."
 
     '
-  cost_paid: 'Requires an off-the-shelf estimator to extract the intermediate signal from consecutive
-    observations, introducing a dependency on that estimator''s accuracy. Adds one extra autoregressive
-    generation step per prediction (latency cost). The intermediate signal''s encoding scheme (e.g., polar-coordinate
-    color mapping with a fixed scaling coefficient) may require tuning for regimes outside the training
+  cost_paid: 'Requires an off-the-shelf estimator to extract the intermediate signal
+    from consecutive observations, introducing a dependency on that estimator''s accuracy.
+    Adds one extra autoregressive generation step per prediction (latency cost). The
+    intermediate signal''s encoding scheme (e.g., polar-coordinate color mapping with
+    a fixed scaling coefficient) may require tuning for regimes outside the training
     distribution.
 
     '
   preconditions:
-  - A meaningful intermediate signal exists that captures the causal transformation between consecutive
-    states and is extractable by a robust estimator
-  - A shared discrete tokenizer can encode both the primary observations and the intermediate signal into
-    a common vocabulary without modality-specific architecture
-  - The autoregressive model has sufficient capacity to learn the interleaved token sequence
+  - A meaningful intermediate signal exists that captures the causal transformation
+    between consecutive states and is extractable by a robust estimator
+  - A shared discrete tokenizer can encode both the primary observations and the intermediate
+    signal into a common vocabulary without modality-specific architecture
+  - The autoregressive model has sufficient capacity to learn the interleaved token
+    sequence
   failure_modes:
-  - If the intermediate signal estimator is noisy or biased, errors compound through the two-stage chain,
-    degrading both intermediate and final predictions worse than a direct predictor
-  - If the intermediate signal carries negligible information (near-static regime), the decomposition
-    adds computational overhead without improving prediction quality
-  - If the intermediate signal's encoding hyperparameters (e.g., normalization scaling) are poorly calibrated
-    for the deployment regime, fine-grained signal distinctions are lost or saturated
+  - If the intermediate signal estimator is noisy or biased, errors compound through
+    the two-stage chain, degrading both intermediate and final predictions worse than
+    a direct predictor
+  - If the intermediate signal carries negligible information (near-static regime),
+    the decomposition adds computational overhead without improving prediction quality
+  - If the intermediate signal's encoding hyperparameters (e.g., normalization scaling)
+    are poorly calibrated for the deployment regime, fine-grained signal distinctions
+    are lost or saturated
 sources:
 - id: ARXIV-2508.18269
-  title: 'FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action Models'
+  title: 'FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action
+    Models'
   url: https://doi.org/10.1109/tro.2026.3732824
 solves:
 - P-flowvla-visual-chain-of-thought-based-motion-reasoning-f
@@ -183,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

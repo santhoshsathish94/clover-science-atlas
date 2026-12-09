@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4741409
 kind: solved_problem
-title: Introduction to the Analysis of Survival Data in the Presence of Competing Risks
+title: Introduction to the Analysis of Survival Data in the Presence of Competing
+  Risks
 year: 2016
 streams:
 - mathematics
@@ -12,102 +13,120 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 674d7262089ee4bae4a6f88ad1bcc06d5ba1d5bc4d03a6b65ad4a053f4d1b76b
-one_sentence_insight: The Kaplan-Meier complement overestimates cause-specific incidence under competing
-  risks, while the cumulative incidence function correctly accounts for mutually exclusive events.
-the_trick: Define the cumulative incidence function for cause k as CIF_k(t) = Pr(T ≤ t, D = k), which
-  directly measures the probability of failing from cause k by time t while accounting for the fact that
-  competing events permanently remove subjects from the risk set. This guarantees the additive identity
-  that cause-specific CIFs sum exactly to the composite CIF, a property the Kaplan-Meier complement violates.
-counterfactual: Without the CIF, analysts using the Kaplan-Meier complement would systematically overestimate
-  every cause-specific incidence, and the sum of individual estimates would exceed the true composite
-  incidence, leading to clinically misleading risk assessments.
+one_sentence_insight: The Kaplan-Meier complement overestimates cause-specific incidence
+  under competing risks, while the cumulative incidence function correctly accounts
+  for mutually exclusive events.
+the_trick: Define the cumulative incidence function for cause k as CIF_k(t) = Pr(T
+  ≤ t, D = k), which directly measures the probability of failing from cause k by
+  time t while accounting for the fact that competing events permanently remove subjects
+  from the risk set. This guarantees the additive identity that cause-specific CIFs
+  sum exactly to the composite CIF, a property the Kaplan-Meier complement violates.
+counterfactual: Without the CIF, analysts using the Kaplan-Meier complement would
+  systematically overestimate every cause-specific incidence, and the sum of individual
+  estimates would exceed the true composite incidence, leading to clinically misleading
+  risk assessments.
 enabling_conditions:
-- Competing events are mutually exclusive so that occurrence of one precludes the others
-- Cause-specific hazards are estimable from observed data treating competing events as censoring for etiological
-  questions
-- The subdistribution hazard (Fine-Gray) model provides a direct regression link to the CIF for prediction
+- Competing events are mutually exclusive so that occurrence of one precludes the
+  others
+- Cause-specific hazards are estimable from observed data treating competing events
+  as censoring for etiological questions
+- The subdistribution hazard (Fine-Gray) model provides a direct regression link to
+  the CIF for prediction
 problem_structure:
-  objects: Time-to-event outcomes with multiple mutually exclusive event types (competing risks), covariate
-    vectors, cause-specific hazard functions, and the cumulative incidence function mapping time to probability
-    of cause-specific failure.
-  unknown: The true cause-specific incidence probabilities (CIF) and the covariate effects on either the
-    cause-specific hazard or the subdistribution hazard.
-  constraints: Only one event type can occur per subject; subjects who experience a competing event are
-    permanently removed from the risk set for the primary event; the noninformative censoring assumption
-    is violated when competing events are naively treated as censoring.
-  objective: Produce unbiased estimates of cause-specific incidence that satisfy the additive identity
-    (sum of cause-specific CIFs equals composite CIF) and correctly attribute covariate effects for both
-    etiological and predictive questions.
-  regime: Finite-sample survival analysis with high competing-event prevalence (e.g., 63% mortality in
-    the EFFECT-HF study over 5 years), where competing risks constitute a substantial fraction of outcomes.
-  invariants: The additive identity CIF_1(t) + CIF_2(t) = 1 - S(t) holds at every time point t, where
-    S(t) is the overall survival function; this identity is preserved by the CIF but violated by the Kaplan-Meier
-    complement.
+  objects: Time-to-event outcomes with multiple mutually exclusive event types (competing
+    risks), covariate vectors, cause-specific hazard functions, and the cumulative
+    incidence function mapping time to probability of cause-specific failure.
+  unknown: The true cause-specific incidence probabilities (CIF) and the covariate
+    effects on either the cause-specific hazard or the subdistribution hazard.
+  constraints: Only one event type can occur per subject; subjects who experience
+    a competing event are permanently removed from the risk set for the primary event;
+    the noninformative censoring assumption is violated when competing events are
+    naively treated as censoring.
+  objective: Produce unbiased estimates of cause-specific incidence that satisfy the
+    additive identity (sum of cause-specific CIFs equals composite CIF) and correctly
+    attribute covariate effects for both etiological and predictive questions.
+  regime: Finite-sample survival analysis with high competing-event prevalence (e.g.,
+    63% mortality in the EFFECT-HF study over 5 years), where competing risks constitute
+    a substantial fraction of outcomes.
+  invariants: The additive identity CIF_1(t) + CIF_2(t) = 1 - S(t) holds at every
+    time point t, where S(t) is the overall survival function; this identity is preserved
+    by the CIF but violated by the Kaplan-Meier complement.
 failed_attempts:
 - approach: Kaplan-Meier estimator treating competing events as censoring
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Censoring subjects at competing events violates the noninformative censoring assumption
-    because censored subjects are fundamentally different from those still at risk, and the resulting
-    Kaplan-Meier complement overestimates each cause-specific incidence such that the sum of individual
-    overestimates exceeds the true composite incidence.
+  why_it_failed: Censoring subjects at competing events violates the noninformative
+    censoring assumption because censored subjects are fundamentally different from
+    those still at risk, and the resulting Kaplan-Meier complement overestimates each
+    cause-specific incidence such that the sum of individual overestimates exceeds
+    the true composite incidence.
   span: s:007
 - approach: Cox proportional hazards model applied naively under competing risks
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard Cox model assumes that with sufficient follow-up the event of interest would
-    eventually be observed for all subjects, which breaks down when a competing event permanently precludes
-    the primary event; this led to grossly inflated risk classifications, as shown by Wolbers et al. where
-    18% were classified high-risk versus 8% under the Fine-Gray model.
+  why_it_failed: The standard Cox model assumes that with sufficient follow-up the
+    event of interest would eventually be observed for all subjects, which breaks
+    down when a competing event permanently precludes the primary event; this led
+    to grossly inflated risk classifications, as shown by Wolbers et al. where 18%
+    were classified high-risk versus 8% under the Fine-Gray model.
   span: s:004
 operator_interface:
   requires:
-  - A set of mutually exclusive event types where occurrence of one precludes all others
-  - A well-defined composite event whose incidence equals the sum of cause-specific incidences
+  - A set of mutually exclusive event types where occurrence of one precludes all
+    others
+  - A well-defined composite event whose incidence equals the sum of cause-specific
+    incidences
   - Right-censored time-to-event data with identified event-type labels
   produces:
-  - A cause-specific cumulative incidence function satisfying the additive identity sum_k CIF_k(t) = 1
-    - S(t)
-  - Unbiased absolute-risk estimates that account for the preclusion structure of competing events
-  - A subdistribution hazard regression whose covariate effects map directly to the CIF scale
+  - A cause-specific cumulative incidence function satisfying the additive identity
+    sum_k CIF_k(t) = 1 - S(t)
+  - Unbiased absolute-risk estimates that account for the preclusion structure of
+    competing events
+  - A subdistribution hazard regression whose covariate effects map directly to the
+    CIF scale
   conflicts_with:
-  - When competing events are negligible (<10% of outcomes) the added complexity yields negligible correction
-    and may obscure simpler KM estimates
-  - When event types are not truly mutually exclusive (co-occurrence possible) the CIF additive identity
-    is violated by construction
+  - When competing events are negligible (<10% of outcomes) the added complexity yields
+    negligible correction and may obscure simpler KM estimates
+  - When event types are not truly mutually exclusive (co-occurrence possible) the
+    CIF additive identity is violated by construction
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a biased complement-of-product-limit estimator (which treats mutually exclusive
-    outcomes as independent censoring events) with a cumulative-incidence decomposition that respects
-    the preclusion structure, guaranteeing additivity of cause-specific quantities to the composite.
+  abstract_form: 'Replace a biased complement-of-product-limit estimator (which treats
+    mutually exclusive outcomes as independent censoring events) with a cumulative-incidence
+    decomposition that respects the preclusion structure, guaranteeing additivity
+    of cause-specific quantities to the composite.
 
     '
-  before_state: 'A survival analysis where multiple mutually exclusive event types exist but are analyzed
-    by treating non-target events as censoring, yielding an estimator whose complement overestimates each
-    cause-specific incidence and whose sum of individual complements exceeds the true composite incidence.
+  before_state: 'A survival analysis where multiple mutually exclusive event types
+    exist but are analyzed by treating non-target events as censoring, yielding an
+    estimator whose complement overestimates each cause-specific incidence and whose
+    sum of individual complements exceeds the true composite incidence.
 
     '
-  obstacle: 'The noninformative-censoring assumption is violated when a competing event permanently removes
-    a subject from the risk set for the target event; naive censoring at competing-event times produces
-    upwardly biased incidence estimates and a nonadditive decomposition (sum of individual estimates >
-    composite).
+  obstacle: 'The noninformative-censoring assumption is violated when a competing
+    event permanently removes a subject from the risk set for the target event; naive
+    censoring at competing-event times produces upwardly biased incidence estimates
+    and a nonadditive decomposition (sum of individual estimates > composite).
 
     '
-  transformation: 'Redefine the target quantity from 1 - S_KM(t) (which implicitly assumes the competing
-    risk is removed) to CIF_k(t) = Pr(T <= t, D = k), which integrates the cause-specific hazard weighted
-    by the all-cause survival function, thereby conditioning on the actual risk set that accounts for
-    preclusion. Provide two complementary regression interfaces: cause-specific hazard (etiological) and
-    subdistribution hazard (predictive), each answering a distinct question about the same data.
+  transformation: 'Redefine the target quantity from 1 - S_KM(t) (which implicitly
+    assumes the competing risk is removed) to CIF_k(t) = Pr(T <= t, D = k), which
+    integrates the cause-specific hazard weighted by the all-cause survival function,
+    thereby conditioning on the actual risk set that accounts for preclusion. Provide
+    two complementary regression interfaces: cause-specific hazard (etiological) and
+    subdistribution hazard (predictive), each answering a distinct question about
+    the same data.
 
     '
-  invariant_exploited: 'The additive identity sum_k CIF_k(t) = 1 - S(t) for all t, which holds because
-    the events {T <= t, D = k} are mutually exclusive and exhaustive over k, making their probabilities
-    sum to Pr(T <= t).
+  invariant_exploited: 'The additive identity sum_k CIF_k(t) = 1 - S(t) for all t,
+    which holds because the events {T <= t, D = k} are mutually exclusive and exhaustive
+    over k, making their probabilities sum to Pr(T <= t).
 
     '
-  cost_paid: 'Requires estimation of cause-specific hazards for all competing events (not just the target),
-    doubling or multiplying the modeling effort; subdistribution hazard models sacrifice a direct multiplicative-hazard
-    interpretation in favor of CIF-scale linearity; interpretation of covariate effects differs qualitatively
+  cost_paid: 'Requires estimation of cause-specific hazards for all competing events
+    (not just the target), doubling or multiplying the modeling effort; subdistribution
+    hazard models sacrifice a direct multiplicative-hazard interpretation in favor
+    of CIF-scale linearity; interpretation of covariate effects differs qualitatively
     between the two model families, requiring careful reporting.
 
     '
@@ -116,15 +135,17 @@ operator_card:
   - The composite event space must be fully enumerated (all competing causes identified)
   - Censoring must be noninformative conditional on event type and time
   failure_modes:
-  - If competing events are not truly mutually exclusive (e.g., comorbid conditions that co-occur), the
-    additive identity is violated and CIF estimates are invalid
-  - If the proportion of competing events is very small, the bias correction is negligible and the added
-    model complexity may introduce estimation variance without meaningful improvement
-  - Conflating cause-specific hazard ratios with subdistribution hazard ratios leads to qualitatively
-    incorrect conclusions about covariate effects on absolute risk
+  - If competing events are not truly mutually exclusive (e.g., comorbid conditions
+    that co-occur), the additive identity is violated and CIF estimates are invalid
+  - If the proportion of competing events is very small, the bias correction is negligible
+    and the added model complexity may introduce estimation variance without meaningful
+    improvement
+  - Conflating cause-specific hazard ratios with subdistribution hazard ratios leads
+    to qualitatively incorrect conclusions about covariate effects on absolute risk
 sources:
 - id: PMC-4741409
-  title: Introduction to the Analysis of Survival Data in the Presence of Competing Risks
+  title: Introduction to the Analysis of Survival Data in the Presence of Competing
+    Risks
   url: https://doi.org/10.1161/circulationaha.115.017719
 solves:
 - P-introduction-to-the-analysis-of-survival-data-in-the-pre
@@ -166,6 +187,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

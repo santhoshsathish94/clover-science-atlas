@@ -12,148 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 19cbce0866004a02496ae2adbaa3fd9d8e943160075acb02fe7bcab4bed22e16
-one_sentence_insight: Knowledge as a production input has increasing marginal productivity, so a competitive-equilibrium
-  model with externalities can generate sustained, even accelerating, long-run growth without exogenous
-  technological change.
-the_trick: Separate the firm's private knowledge k from the aggregate knowledge K in the production function
-  f(k, K); each firm takes K as given and faces constant returns privately, but the aggregate f(k, Sk)
-  is globally convex, producing increasing returns at the economy level. Diminishing returns are imposed
-  only on the research technology g(I/k), which is bounded above by a constant α, preventing explosive
+one_sentence_insight: Knowledge as a production input has increasing marginal productivity,
+  so a competitive-equilibrium model with externalities can generate sustained, even
+  accelerating, long-run growth without exogenous technological change.
+the_trick: Separate the firm's private knowledge k from the aggregate knowledge K
+  in the production function f(k, K); each firm takes K as given and faces constant
+  returns privately, but the aggregate f(k, Sk) is globally convex, producing increasing
+  returns at the economy level. Diminishing returns are imposed only on the research
+  technology g(I/k), which is bounded above by a constant α, preventing explosive
   growth of knowledge while allowing sustained output growth.
-counterfactual: Without this separation—i.e., if knowledge had diminishing marginal returns—per capita
-  output would converge to a steady state with zero long-run growth, exactly as in the Ramsey-Cass-Koopmans
-  framework. The social planner's objective function would also diverge if the research bound α were too
-  large relative to the discount rate δ, making no finite optimum exist.
+counterfactual: Without this separation—i.e., if knowledge had diminishing marginal
+  returns—per capita output would converge to a steady state with zero long-run growth,
+  exactly as in the Ramsey-Cass-Koopmans framework. The social planner's objective
+  function would also diverge if the research bound α were too large relative to the
+  discount rate δ, making no finite optimum exist.
 enabling_conditions:
-- Knowledge enters the production function with increasing marginal productivity while diminishing returns
-  are imposed only on the research technology
-- The research bound α and the convexity exponent φ satisfy αφ < δ, guaranteeing a finite social optimum
-- Aggregate knowledge K is treated as a nonrival externality that each firm takes as given, enabling a
-  fixed-point characterization of competitive equilibrium
-- The production function f(k, K) is globally convex in k when evaluated at K = Sk, yielding increasing
-  returns at the economy level
+- Knowledge enters the production function with increasing marginal productivity while
+  diminishing returns are imposed only on the research technology
+- The research bound α and the convexity exponent φ satisfy αφ < δ, guaranteeing a
+  finite social optimum
+- Aggregate knowledge K is treated as a nonrival externality that each firm takes
+  as given, enabling a fixed-point characterization of competitive equilibrium
+- The production function f(k, K) is globally convex in k when evaluated at K = Sk,
+  yielding increasing returns at the economy level
 problem_structure:
-  objects: A production function f(k, K, x) with private knowledge k, aggregate knowledge K = Sk, and
-    fixed inputs x; a research technology g(I/k) mapping investment to knowledge accumulation; a consumer
-    with discounted utility over consumption streams; and a social planner or competitive-equilibrium
-    mapping r(K) = S·k*(K).
-  unknown: The equilibrium path of aggregate knowledge K(t) and per-firm knowledge k(t), the existence
-    of a fixed point K* of the mapping r, and the welfare gap between competitive equilibrium and social
-    optimum.
-  constraints: The research technology g is concave, homogeneous of degree one, and bounded above by α;
-    the aggregate production function satisfies f̃(k) ≤ μ + k^φ with φ > 1; the existence condition αφ
-    < δ must hold; knowledge is nonrival but only partially excludable.
-  objective: Prove existence of a competitive equilibrium and a social optimum under increasing returns,
-    characterize the equilibrium growth path, and identify the welfare loss from firms ignoring the knowledge
-    externality.
-  regime: Continuous-time infinite-horizon dynamic optimization with globally convex aggregate production;
-    the model operates in a regime where knowledge-driven increasing returns dominate, applicable to long-run
-    secular growth rather than short-run fluctuations.
-  invariants: The fixed-point condition K*/S = k* must hold in equilibrium; the research bound α caps
-    the growth rate of knowledge; the discount rate δ ensures the objective function remains finite; the
-    externality term SD₂f(k, Sk) is the sole source of the wedge between private and social returns.
+  objects: A production function f(k, K, x) with private knowledge k, aggregate knowledge
+    K = Sk, and fixed inputs x; a research technology g(I/k) mapping investment to
+    knowledge accumulation; a consumer with discounted utility over consumption streams;
+    and a social planner or competitive-equilibrium mapping r(K) = S·k*(K).
+  unknown: The equilibrium path of aggregate knowledge K(t) and per-firm knowledge
+    k(t), the existence of a fixed point K* of the mapping r, and the welfare gap
+    between competitive equilibrium and social optimum.
+  constraints: The research technology g is concave, homogeneous of degree one, and
+    bounded above by α; the aggregate production function satisfies f̃(k) ≤ μ + k^φ
+    with φ > 1; the existence condition αφ < δ must hold; knowledge is nonrival but
+    only partially excludable.
+  objective: Prove existence of a competitive equilibrium and a social optimum under
+    increasing returns, characterize the equilibrium growth path, and identify the
+    welfare loss from firms ignoring the knowledge externality.
+  regime: Continuous-time infinite-horizon dynamic optimization with globally convex
+    aggregate production; the model operates in a regime where knowledge-driven increasing
+    returns dominate, applicable to long-run secular growth rather than short-run
+    fluctuations.
+  invariants: The fixed-point condition K*/S = k* must hold in equilibrium; the research
+    bound α caps the growth rate of knowledge; the discount rate δ ensures the objective
+    function remains finite; the externality term SD₂f(k, Sk) is the sole source of
+    the wedge between private and social returns.
 failed_attempts:
 - approach: Verbal increasing-returns argument (Smith's pin factory, Young 1928)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The idea of increasing returns as the engine of growth was articulated verbally but never
-    formalized into a dynamic model because of technical difficulties in proving existence of a competitive
-    equilibrium under increasing returns.
+  why_it_failed: The idea of increasing returns as the engine of growth was articulated
+    verbally but never formalized into a dynamic model because of technical difficulties
+    in proving existence of a competitive equilibrium under increasing returns.
   span: s:008
-- approach: Knight's critique of external increasing returns as an "empty economic box"
+- approach: Knight's critique of external increasing returns as an "empty economic
+    box"
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Frank Knight objected that increasing returns external to the firm were vacuous without
-    a concrete mechanism specifying how they arise and how they feed into a well-defined equilibrium,
-    leaving no operational model to test or build upon.
+  why_it_failed: Frank Knight objected that increasing returns external to the firm
+    were vacuous without a concrete mechanism specifying how they arise and how they
+    feed into a well-defined equilibrium, leaving no operational model to test or
+    build upon.
   span: s:009
-- approach: Arrow-Levhari-Sheshinski models with increasing returns to scale but diminishing marginal
-    product of capital
+- approach: Arrow-Levhari-Sheshinski models with increasing returns to scale but diminishing
+    marginal product of capital
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These models sidestepped the divergence problem by assuming increasing returns to scale
-    but diminishing marginal product of capital given fixed labor, which artificially capped the growth
-    rate and could not generate sustained accelerating growth.
+  why_it_failed: These models sidestepped the divergence problem by assuming increasing
+    returns to scale but diminishing marginal product of capital given fixed labor,
+    which artificially capped the growth rate and could not generate sustained accelerating
+    growth.
   span: s:010
 - approach: Descriptive 1960s growth models without explicit objective functions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models avoided existence questions by skipping explicit objective functions entirely,
-    which meant they could not perform welfare analysis or characterize optimal policy, rendering them
-    unable to evaluate whether equilibrium outcomes were efficient.
+  why_it_failed: These models avoided existence questions by skipping explicit objective
+    functions entirely, which meant they could not perform welfare analysis or characterize
+    optimal policy, rendering them unable to evaluate whether equilibrium outcomes
+    were efficient.
   span: s:011
 operator_interface:
   requires:
-  - A production or output function with at least two separable inputs—one privately controlled and one
-    aggregate—that can be held fixed by individual agents while varying jointly at the system level
-  - A boundedness constraint on the accumulation technology for the aggregate input, with an explicit
-    upper bound parameter
-  - A discount or decay rate strictly exceeding the product of the accumulation bound and the convexity
-    exponent of the aggregate production function
+  - A production or output function with at least two separable inputs—one privately
+    controlled and one aggregate—that can be held fixed by individual agents while
+    varying jointly at the system level
+  - A boundedness constraint on the accumulation technology for the aggregate input,
+    with an explicit upper bound parameter
+  - A discount or decay rate strictly exceeding the product of the accumulation bound
+    and the convexity exponent of the aggregate production function
   produces:
-  - A well-defined competitive equilibrium characterized as a fixed point of a mapping from aggregate
-    state to symmetric individual optimum
-  - A sustained endogenous growth path (non-convergent per-capita trajectory) without exogenous drivers
-  - A quantifiable welfare gap equal to the neglected aggregate marginal contribution at the private optimum
+  - A well-defined competitive equilibrium characterized as a fixed point of a mapping
+    from aggregate state to symmetric individual optimum
+  - A sustained endogenous growth path (non-convergent per-capita trajectory) without
+    exogenous drivers
+  - A quantifiable welfare gap equal to the neglected aggregate marginal contribution
+    at the private optimum
   conflicts_with:
-  - When the accumulation bound times the convexity exponent equals or exceeds the discount rate, the
-    objective diverges and no finite optimum exists
-  - When the aggregate input is fully excludable (perfectly appropriable), the externality vanishes and
-    the fixed-point equilibrium collapses to the socially optimal allocation, eliminating the growth externality
-    mechanism
+  - When the accumulation bound times the convexity exponent equals or exceeds the
+    discount rate, the objective diverges and no finite optimum exists
+  - When the aggregate input is fully excludable (perfectly appropriable), the externality
+    vanishes and the fixed-point equilibrium collapses to the socially optimal allocation,
+    eliminating the growth externality mechanism
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Separate a system variable into a privately chosen component and an aggregate component;
-    impose convexity on the aggregate production function while bounding the accumulation technology,
-    then characterize equilibrium as a fixed point of the mapping from aggregate state to symmetric individual
-    optimum.
+  abstract_form: 'Separate a system variable into a privately chosen component and
+    an aggregate component; impose convexity on the aggregate production function
+    while bounding the accumulation technology, then characterize equilibrium as a
+    fixed point of the mapping from aggregate state to symmetric individual optimum.
 
     '
-  before_state: 'A dynamic system with a single aggregate state variable whose production technology exhibits
-    diminishing returns, yielding a unique steady state with zero long-run growth and convergence of all
-    trajectories to that state.
+  before_state: 'A dynamic system with a single aggregate state variable whose production
+    technology exhibits diminishing returns, yielding a unique steady state with zero
+    long-run growth and convergence of all trajectories to that state.
 
     '
-  obstacle: 'Introducing increasing returns at the aggregate level destroys the concavity needed for a
-    well-defined optimum: either the objective function diverges (no finite solution exists) or the equilibrium
-    concept is vacuous because no concrete mechanism generates the external returns.
+  obstacle: 'Introducing increasing returns at the aggregate level destroys the concavity
+    needed for a well-defined optimum: either the objective function diverges (no
+    finite solution exists) or the equilibrium concept is vacuous because no concrete
+    mechanism generates the external returns.
 
     '
-  transformation: '(1) Split the critical input into a private component k and an aggregate component
-    K = S·k, so each agent faces constant returns privately while the aggregate function f̃(k) = f(k,
-    Sk) is globally convex. (2) Impose a boundedness constraint α on the accumulation technology g(I/k)
-    ≤ α, ensuring the growth rate of K cannot explode. (3) Define the equilibrium map r(K) = S·k*(K) where
-    k*(K) solves an artificial planning problem parameterized by K, and prove existence of a fixed point
-    K* = r(K*). (4) Analyze the resulting dynamical system via phase-plane methods in the (k, λ) state-costate
-    space.
+  transformation: '(1) Split the critical input into a private component k and an
+    aggregate component K = S·k, so each agent faces constant returns privately while
+    the aggregate function f̃(k) = f(k, Sk) is globally convex. (2) Impose a boundedness
+    constraint α on the accumulation technology g(I/k) ≤ α, ensuring the growth rate
+    of K cannot explode. (3) Define the equilibrium map r(K) = S·k*(K) where k*(K)
+    solves an artificial planning problem parameterized by K, and prove existence
+    of a fixed point K* = r(K*). (4) Analyze the resulting dynamical system via phase-plane
+    methods in the (k, λ) state-costate space.
 
     '
-  invariant_exploited: 'The fixed-point identity K* = S·k*(K*)—the aggregate state equals the symmetric
-    replication of the individual optimum—closes the model endogenously without requiring an exogenous
-    growth driver, while the boundedness condition αφ < δ ensures the discounted objective remains finite
-    despite global convexity.
+  invariant_exploited: 'The fixed-point identity K* = S·k*(K*)—the aggregate state
+    equals the symmetric replication of the individual optimum—closes the model endogenously
+    without requiring an exogenous growth driver, while the boundedness condition
+    αφ < δ ensures the discounted objective remains finite despite global convexity.
 
     '
-  cost_paid: 'The competitive equilibrium is Pareto-suboptimal: agents ignore the positive aggregate marginal
-    contribution S·∂₂f(k, Sk), leading to systematic underinvestment in the accumulation activity relative
-    to the social optimum; a corrective subsidy equal to the externality is required to restore efficiency.
+  cost_paid: 'The competitive equilibrium is Pareto-suboptimal: agents ignore the
+    positive aggregate marginal contribution S·∂₂f(k, Sk), leading to systematic underinvestment
+    in the accumulation activity relative to the social optimum; a corrective subsidy
+    equal to the externality is required to restore efficiency.
 
     '
   preconditions:
-  - The production function must be separable into a privately controlled input and an aggregate input
-    that individual agents take as given (perfect competition in the aggregate dimension)
+  - The production function must be separable into a privately controlled input and
+    an aggregate input that individual agents take as given (perfect competition in
+    the aggregate dimension)
   - The accumulation technology must be concave and bounded above by a constant α
-  - The product of the accumulation bound α and the convexity exponent φ of the aggregate production function
-    must be strictly less than the discount rate δ
-  - The aggregate input must be only partially excludable so that a genuine externality persists in equilibrium
+  - The product of the accumulation bound α and the convexity exponent φ of the aggregate
+    production function must be strictly less than the discount rate δ
+  - The aggregate input must be only partially excludable so that a genuine externality
+    persists in equilibrium
   failure_modes:
-  - If αφ ≥ δ the planner's objective diverges and no finite optimum exists, collapsing the entire equilibrium
-    construction
-  - If the aggregate input becomes fully excludable the externality vanishes, the fixed-point equilibrium
-    coincides with the social optimum, and the mechanism loses its positive-theory content
-  - The phase-plane analysis requires convexity of f(k, Sk) in k, restricting the class of admissible
-    production functions and excluding cases where the aggregate function is non-convex or has multiple
-    fixed points
+  - If αφ ≥ δ the planner's objective diverges and no finite optimum exists, collapsing
+    the entire equilibrium construction
+  - If the aggregate input becomes fully excludable the externality vanishes, the
+    fixed-point equilibrium coincides with the social optimum, and the mechanism loses
+    its positive-theory content
+  - The phase-plane analysis requires convexity of f(k, Sk) in k, restricting the
+    class of admissible production functions and excluding cases where the aggregate
+    function is non-convex or has multiple fixed points
 sources:
 - id: W2168605160
   title: Increasing Returns and Long-Run Growth
@@ -201,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

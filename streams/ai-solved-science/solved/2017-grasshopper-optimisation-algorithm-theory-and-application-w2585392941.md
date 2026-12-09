@@ -12,55 +12,62 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 1234826e99e00f3baa465d574272a2a8d840efa1093da9f06a177d670d9553c8
-one_sentence_insight: A grasshopper swarm optimiser models social repulsion, attraction, and a shrinking
-  comfort zone to balance global exploration with local exploitation without gradients.
-the_trick: The algorithm replaces the natural gravity component with a directed vector toward the current
-  best solution and introduces a decreasing coefficient c that linearly shrinks from 1 to near zero over
-  iterations. This coefficient scales down the interaction zones and repulsion forces, forcing the swarm
-  to transition from broad exploration to focused convergence on the target.
-counterfactual: Without the adaptive coefficient c, grasshoppers would converge to a static comfort zone
-  and stop moving entirely, failing to reach a specific global optimum. The swarm would stall at a biologically
-  realistic but optimisation-useless equilibrium.
+one_sentence_insight: A grasshopper swarm optimiser models social repulsion, attraction,
+  and a shrinking comfort zone to balance global exploration with local exploitation
+  without gradients.
+the_trick: The algorithm replaces the natural gravity component with a directed vector
+  toward the current best solution and introduces a decreasing coefficient c that
+  linearly shrinks from 1 to near zero over iterations. This coefficient scales down
+  the interaction zones and repulsion forces, forcing the swarm to transition from
+  broad exploration to focused convergence on the target.
+counterfactual: Without the adaptive coefficient c, grasshoppers would converge to
+  a static comfort zone and stop moving entirely, failing to reach a specific global
+  optimum. The swarm would stall at a biologically realistic but optimisation-useless
+  equilibrium.
 enabling_conditions:
-- Social force function s(r) with tunable parameters f and l creating distinct repulsion and attraction
-  zones
-- Linear decrease of coefficient c from c_max to c_min over iterations to shrink search space
+- Social force function s(r) with tunable parameters f and l creating distinct repulsion
+  and attraction zones
+- Linear decrease of coefficient c from c_max to c_min over iterations to shrink search
+  space
 - Target vector replacing gravity to direct swarm toward current best solution
-- Distance-based interaction model where force depends on pairwise separation between agents
+- Distance-based interaction model where force depends on pairwise separation between
+  agents
 problem_structure:
-  objects: Population of N agents (grasshoppers) in a D-dimensional continuous search space bounded by
-    upper and lower limits, each with a position vector updated by social interaction forces and a target
-    directive.
-  unknown: The optimal position vector in D-dimensional space that minimises or maximises a black-box
-    objective function.
-  constraints: Positions bounded by upper and lower limits; social forces computed pairwise; no gradient
-    information available; function treated as black box.
-  objective: Minimise or maximise a continuous objective function by finding the global optimum position.
-  regime: Continuous multi-dimensional optimisation with potentially multimodal landscapes, finite population,
-    and finite iteration budget.
-  invariants: The best solution found so far is tracked and never lost; the coefficient c monotonically
-    decreases; population size remains constant throughout iterations.
+  objects: Population of N agents (grasshoppers) in a D-dimensional continuous search
+    space bounded by upper and lower limits, each with a position vector updated by
+    social interaction forces and a target directive.
+  unknown: The optimal position vector in D-dimensional space that minimises or maximises
+    a black-box objective function.
+  constraints: Positions bounded by upper and lower limits; social forces computed
+    pairwise; no gradient information available; function treated as black box.
+  objective: Minimise or maximise a continuous objective function by finding the global
+    optimum position.
+  regime: Continuous multi-dimensional optimisation with potentially multimodal landscapes,
+    finite population, and finite iteration budget.
+  invariants: The best solution found so far is tracked and never lost; the coefficient
+    c monotonically decreases; population size remains constant throughout iterations.
 failed_attempts:
 - approach: Gradient-based mathematical optimisation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Gradient-based methods fail when the search space is unknown, the function derivation
-    is computationally prohibitive, or the landscape contains local optima that trap the algorithm into
-    falsely assuming a local solution is global.
+  why_it_failed: Gradient-based methods fail when the search space is unknown, the
+    function derivation is computationally prohibitive, or the landscape contains
+    local optima that trap the algorithm into falsely assuming a local solution is
+    global.
   span: s:006
 - approach: Natural grasshopper swarming model without convergence modification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The direct biological model of grasshopper swarming causes agents to converge to a comfort
-    zone where they stop moving entirely rather than converging to a single optimal point, making it insufficient
-    for optimisation without modification.
+  why_it_failed: The direct biological model of grasshopper swarming causes agents
+    to converge to a comfort zone where they stop moving entirely rather than converging
+    to a single optimal point, making it insufficient for optimisation without modification.
   span: s:021
 - approach: Existing stochastic swarm intelligence techniques
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Existing swarm intelligence techniques struggle to balance the exploration phase (randomised
-    global search) and the exploitation phase (local search) effectively, leading to premature convergence
-    or insufficient refinement.
+  why_it_failed: Existing swarm intelligence techniques struggle to balance the exploration
+    phase (randomised global search) and the exploitation phase (local search) effectively,
+    leading to premature convergence or insufficient refinement.
   span: s:008
 operator_interface:
   requires:
@@ -70,48 +77,58 @@ operator_interface:
   - A current-best (target) solution trackable across iterations
   produces:
   - A converged population concentrated near the global optimum of the objective function
-  - Exploration-to-exploitation transition governed by a monotonically decreasing coefficient
+  - Exploration-to-exploitation transition governed by a monotonically decreasing
+    coefficient
   conflicts_with:
-  - Unbounded or infinite search spaces where the shrinking coefficient cannot guarantee convergence
-  - Discrete or combinatorial search spaces where continuous distance-based social forces are undefined
-  - Objective functions with no well-defined global optimum (e.g., non-stationary or adversarial landscapes)
+  - Unbounded or infinite search spaces where the shrinking coefficient cannot guarantee
+    convergence
+  - Discrete or combinatorial search spaces where continuous distance-based social
+    forces are undefined
+  - Objective functions with no well-defined global optimum (e.g., non-stationary
+    or adversarial landscapes)
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population-based stochastic search where agents interact via a signed distance-dependent
-    force kernel (repulsion at short range, attraction at medium range) and are simultaneously drawn toward
-    a tracked best solution, with a monotonically decreasing coefficient that linearly anneals the interaction
-    zone from broad exploration to focused exploitation.
+  abstract_form: 'A population-based stochastic search where agents interact via a
+    signed distance-dependent force kernel (repulsion at short range, attraction at
+    medium range) and are simultaneously drawn toward a tracked best solution, with
+    a monotonically decreasing coefficient that linearly anneals the interaction zone
+    from broad exploration to focused exploitation.
 
     '
-  before_state: 'A population of N agents randomly distributed in a bounded continuous search space, with
-    no knowledge of the global optimum and a black-box scalar objective function that may contain multiple
-    local optima.
+  before_state: 'A population of N agents randomly distributed in a bounded continuous
+    search space, with no knowledge of the global optimum and a black-box scalar objective
+    function that may contain multiple local optima.
 
     '
-  obstacle: 'Gradient-based methods fail when the objective function is non-differentiable or its derivatives
-    are computationally prohibitive; naive swarm models converge to a static equilibrium (comfort zone)
-    rather than a single optimal point, failing to achieve convergence toward a specific target.
+  obstacle: 'Gradient-based methods fail when the objective function is non-differentiable
+    or its derivatives are computationally prohibitive; naive swarm models converge
+    to a static equilibrium (comfort zone) rather than a single optimal point, failing
+    to achieve convergence toward a specific target.
 
     '
-  transformation: 'Each agent''s position is updated as the sum of (1) a scaled social interaction term—computed
-    pairwise via a signed exponential force kernel s(r) = f·exp(-r/l) - exp(-r) that repels at short distances
-    and attracts at medium distances—and (2) a unit vector directed toward the current best solution.
-    A decreasing coefficient c (linearly annealed from c_max to c_min) multiplies the social interaction
-    term, shrinking the comfort zone, repulsion zone, and attraction zone over iterations, thereby forcing
-    the swarm from dispersed exploration to concentrated exploitation around the target.
+  transformation: 'Each agent''s position is updated as the sum of (1) a scaled social
+    interaction term—computed pairwise via a signed exponential force kernel s(r)
+    = f·exp(-r/l) - exp(-r) that repels at short distances and attracts at medium
+    distances—and (2) a unit vector directed toward the current best solution. A decreasing
+    coefficient c (linearly annealed from c_max to c_min) multiplies the social interaction
+    term, shrinking the comfort zone, repulsion zone, and attraction zone over iterations,
+    thereby forcing the swarm from dispersed exploration to concentrated exploitation
+    around the target.
 
     '
-  invariant_exploited: 'The social force kernel s(r) has a unique zero-crossing at r = ln(f·l) (the comfort
-    zone), creating a natural equilibrium distance that separates repulsion from attraction regimes. The
-    monotonic decrease of c guarantees that the interaction range contracts to zero, ensuring the swarm
-    collapses onto the target—a contraction-like property enforced by the annealing schedule rather than
+  invariant_exploited: 'The social force kernel s(r) has a unique zero-crossing at
+    r = ln(f·l) (the comfort zone), creating a natural equilibrium distance that separates
+    repulsion from attraction regimes. The monotonic decrease of c guarantees that
+    the interaction range contracts to zero, ensuring the swarm collapses onto the
+    target—a contraction-like property enforced by the annealing schedule rather than
     by a mathematical contraction mapping.
 
     '
-  cost_paid: 'O(N²) pairwise distance computations per iteration (one per agent pair); O(T) iterations
-    with a fixed linear annealing schedule; sensitivity to kernel parameters f and l (if mis-tuned, the
-    repulsion or attraction zones become negligibly small, degrading search diversity); no formal convergence
-    guarantee to the global optimum.
+  cost_paid: 'O(N²) pairwise distance computations per iteration (one per agent pair);
+    O(T) iterations with a fixed linear annealing schedule; sensitivity to kernel
+    parameters f and l (if mis-tuned, the repulsion or attraction zones become negligibly
+    small, degrading search diversity); no formal convergence guarantee to the global
+    optimum.
 
     '
   preconditions:
@@ -120,14 +137,14 @@ operator_card:
   - A current-best solution can be identified and tracked across iterations
   - The annealing schedule (c_max to c_min over T iterations) is specified a priori
   failure_modes:
-  - If the annealing coefficient c decreases too rapidly, the swarm collapses prematurely into a local
-    optimum before sufficient exploration
-  - If kernel parameters f and l are poorly chosen, the comfort zone shifts such that agents neither repel
-    nor attract effectively, causing stagnation
-  - In very high-dimensional spaces, the O(N²) pairwise computation becomes prohibitive and the distance-based
-    force kernel loses discriminative power (curse of dimensionality)
-  - For non-stationary or adversarial objective landscapes, the fixed target vector may track a moving
-    optimum poorly, leading to oscillation or divergence
+  - If the annealing coefficient c decreases too rapidly, the swarm collapses prematurely
+    into a local optimum before sufficient exploration
+  - If kernel parameters f and l are poorly chosen, the comfort zone shifts such that
+    agents neither repel nor attract effectively, causing stagnation
+  - In very high-dimensional spaces, the O(N²) pairwise computation becomes prohibitive
+    and the distance-based force kernel loses discriminative power (curse of dimensionality)
+  - For non-stationary or adversarial objective landscapes, the fixed target vector
+    may track a moving optimum poorly, leading to oscillation or divergence
 sources:
 - id: W2585392941
   title: 'Grasshopper Optimisation Algorithm: Theory and application'
@@ -173,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

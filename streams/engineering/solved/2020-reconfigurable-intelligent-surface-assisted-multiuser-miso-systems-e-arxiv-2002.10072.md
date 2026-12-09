@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2002.10072
 kind: solved_problem
-title: Reconfigurable Intelligent Surface Assisted Multiuser MISO Systems Exploiting Deep Reinforcement
-  Learning
+title: Reconfigurable Intelligent Surface Assisted Multiuser MISO Systems Exploiting
+  Deep Reinforcement Learning
 year: 2020
 streams:
 - engineering
@@ -13,150 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: eea3768cd367f3187a10e3eec8a61fa03d81dae60dc1c94ef94f202db2f2b72f
-one_sentence_insight: A DDPG agent jointly optimizes base-station beamforming and RIS phase shifts in
-  continuous space without explicit channel models, achieving near-optimal multiuser sum rate through
-  model-free trial-and-error learning.
-the_trick: Instead of alternating between beamforming and phase-shift subproblems, the DDPG actor-critic
-  network outputs both the transmit beamforming matrix and the RIS phase-shift vector simultaneously as
-  a single continuous action. The critic evaluates the state-action value using the ergodic sum rate as
-  reward, and the actor updates its policy via the deterministic policy gradient, allowing both variable
-  sets to co-adapt without iterative decomposition or full instantaneous CSI at every step.
-counterfactual: Without DRL, exhaustive search over the continuous joint beamforming-and-phase-shift space
-  is computationally infeasible for large antenna and element counts, and alternating optimization converges
-  slowly to suboptimal solutions while demanding full instantaneous CSI at every iteration.
+one_sentence_insight: A DDPG agent jointly optimizes base-station beamforming and
+  RIS phase shifts in continuous space without explicit channel models, achieving
+  near-optimal multiuser sum rate through model-free trial-and-error learning.
+the_trick: Instead of alternating between beamforming and phase-shift subproblems,
+  the DDPG actor-critic network outputs both the transmit beamforming matrix and the
+  RIS phase-shift vector simultaneously as a single continuous action. The critic
+  evaluates the state-action value using the ergodic sum rate as reward, and the actor
+  updates its policy via the deterministic policy gradient, allowing both variable
+  sets to co-adapt without iterative decomposition or full instantaneous CSI at every
+  step.
+counterfactual: Without DRL, exhaustive search over the continuous joint beamforming-and-phase-shift
+  space is computationally infeasible for large antenna and element counts, and alternating
+  optimization converges slowly to suboptimal solutions while demanding full instantaneous
+  CSI at every iteration.
 enabling_conditions:
 - Perfect channel state information available at both the base station and the RIS
 - Frequency-flat fading with lossless reflection (unit-modulus phase shifts)
 - Continuous action space compatible with DDPG actor-critic architecture
-- Experience replay buffer and batch normalization to stabilize training against temporal correlations
+- Experience replay buffer and batch normalization to stabilize training against temporal
+  correlations
 problem_structure:
-  objects: A complex-valued transmit beamforming matrix G (M antennas × K users), a diagonal unit-modulus
-    phase-shift matrix Φ (N RIS elements), cascaded channel matrices H₁ (BS-to-RIS) and h_{k,2} (RIS-to-user),
-    and the composite effective channel h_eff = h_{k,2}^T Φ H₁.
-  unknown: The joint optimal beamforming matrix G and RIS phase-shift matrix Φ that maximize the multiuser
-    ergodic sum rate.
-  constraints: Total transmit power constraint ‖G‖_F² ≤ P_t; each RIS element satisfies unit-modulus |φ_n|
-    = 1 with continuous phase φ_n ∈ [0, 2π); multiuser interference couples the beamforming and phase-shift
-    variables into a non-convex landscape.
-  objective: Maximize the ergodic sum rate C = Σ_k log₂(1 + ρ_k) where ρ_k is the SINR of user k, subject
-    to the transmit power budget.
-  regime: Finite-dimensional multiuser MISO downlink with blocked direct links, operating under frequency-flat
-    fading and perfect CSI at transmitter and RIS.
-  invariants: The unit-modulus constraint on each RIS element is preserved throughout; the total transmit
-    power never exceeds P_t; the composite channel structure h_eff = h_{k,2}^T Φ H₁ remains bilinear in
-    the optimization variables.
+  objects: A complex-valued transmit beamforming matrix G (M antennas × K users),
+    a diagonal unit-modulus phase-shift matrix Φ (N RIS elements), cascaded channel
+    matrices H₁ (BS-to-RIS) and h_{k,2} (RIS-to-user), and the composite effective
+    channel h_eff = h_{k,2}^T Φ H₁.
+  unknown: The joint optimal beamforming matrix G and RIS phase-shift matrix Φ that
+    maximize the multiuser ergodic sum rate.
+  constraints: Total transmit power constraint ‖G‖_F² ≤ P_t; each RIS element satisfies
+    unit-modulus |φ_n| = 1 with continuous phase φ_n ∈ [0, 2π); multiuser interference
+    couples the beamforming and phase-shift variables into a non-convex landscape.
+  objective: Maximize the ergodic sum rate C = Σ_k log₂(1 + ρ_k) where ρ_k is the
+    SINR of user k, subject to the transmit power budget.
+  regime: Finite-dimensional multiuser MISO downlink with blocked direct links, operating
+    under frequency-flat fading and perfect CSI at transmitter and RIS.
+  invariants: The unit-modulus constraint on each RIS element is preserved throughout;
+    the total transmit power never exceeds P_t; the composite channel structure h_eff
+    = h_{k,2}^T Φ H₁ remains bilinear in the optimization variables.
 failed_attempts:
 - approach: Alternating optimization for single-user RIS-MISO systems
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Alternating optimization iteratively fixes one variable block and optimizes the other,
-    which converges slowly to suboptimal solutions because the joint optimization over beamforming and
-    phase shifts is inherently non-convex and the two subproblems are tightly coupled through multiuser
-    interference.
+  why_it_failed: Alternating optimization iteratively fixes one variable block and
+    optimizes the other, which converges slowly to suboptimal solutions because the
+    joint optimization over beamforming and phase shifts is inherently non-convex
+    and the two subproblems are tightly coupled through multiuser interference.
   span: s:008
-- approach: Zero-forcing beamforming combined with stochastic gradient descent or sequential fractional
-    programming for phase-shift design
+- approach: Zero-forcing beamforming combined with stochastic gradient descent or
+    sequential fractional programming for phase-shift design
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These methods require full up-to-date channel state information and sophisticated mathematical
-    formulations at every iteration, and they produce only suboptimal solutions because the joint continuous
-    optimization landscape is non-convex with many local optima.
+  why_it_failed: These methods require full up-to-date channel state information and
+    sophisticated mathematical formulations at every iteration, and they produce only
+    suboptimal solutions because the joint continuous optimization landscape is non-convex
+    with many local optima.
   span: s:009
-- approach: Semi-definite relaxation with alternating optimization to minimize transmit power under SINR
-    constraints
+- approach: Semi-definite relaxation with alternating optimization to minimize transmit
+    power under SINR constraints
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Semi-definite relaxation introduces computational overhead that scales poorly with problem
-    size, and the alternating optimization loop still requires full instantaneous CSI at each iteration
-    while yielding suboptimal solutions due to the relaxation gap.
+  why_it_failed: Semi-definite relaxation introduces computational overhead that scales
+    poorly with problem size, and the alternating optimization loop still requires
+    full instantaneous CSI at each iteration while yielding suboptimal solutions due
+    to the relaxation gap.
   span: s:009
-- approach: Deep learning alternatives using offline prediction from labeled sample libraries
+- approach: Deep learning alternatives using offline prediction from labeled sample
+    libraries
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pure supervised deep learning approaches demand exhaustive labeled sample libraries generated
-    by classical algorithms and cannot adapt when the wireless environment changes, making them brittle
-    in dynamic deployment scenarios.
+  why_it_failed: Pure supervised deep learning approaches demand exhaustive labeled
+    sample libraries generated by classical algorithms and cannot adapt when the wireless
+    environment changes, making them brittle in dynamic deployment scenarios.
   span: s:010
 operator_interface:
   requires:
-  - A composite decision variable formed by cascading a controllable linear map with a constrained diagonal
-    unit-modulus map, yielding a non-convex joint optimization landscape
-  - A scalar or vector reward signal computable from the environment state without requiring a differentiable
-    analytical model of the objective
-  - Continuous action space of dimensionality proportional to the total number of decision variables (beamforming
-    entries plus phase-shift angles)
-  - Sufficient episode length and transition diversity for experience replay to decorrelate temporally
-    adjacent samples
+  - A composite decision variable formed by cascading a controllable linear map with
+    a constrained diagonal unit-modulus map, yielding a non-convex joint optimization
+    landscape
+  - A scalar or vector reward signal computable from the environment state without
+    requiring a differentiable analytical model of the objective
+  - Continuous action space of dimensionality proportional to the total number of
+    decision variables (beamforming entries plus phase-shift angles)
+  - Sufficient episode length and transition diversity for experience replay to decorrelate
+    temporally adjacent samples
   produces:
-  - A near-optimal joint policy mapping observed state to continuous action (beamforming matrix and phase-shift
-    vector) that maximizes cumulative discounted reward without explicit channel modeling
-  - '{''Model-free adaptability'': ''the learned policy can track slow environmental drift without re-deriving
-    analytical solutions''}'
+  - A near-optimal joint policy mapping observed state to continuous action (beamforming
+    matrix and phase-shift vector) that maximizes cumulative discounted reward without
+    explicit channel modeling
+  - '{''Model-free adaptability'': ''the learned policy can track slow environmental
+    drift without re-deriving analytical solutions''}'
   conflicts_with:
-  - Systems requiring certified global optimality (DDPG converges to local optima with no global guarantee)
-  - Regimes where the reward signal is sparse or delayed beyond the experience replay buffer horizon
-  - Settings where the passive element count N is so large that the continuous action dimension exceeds
-    practical neural network capacity
+  - Systems requiring certified global optimality (DDPG converges to local optima
+    with no global guarantee)
+  - Regimes where the reward signal is sparse or delayed beyond the experience replay
+    buffer horizon
+  - Settings where the passive element count N is so large that the continuous action
+    dimension exceeds practical neural network capacity
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A model-free actor-critic reinforcement learning agent amortizes the solution of a non-convex
-    joint continuous optimization problem—where the decision variable is a concatenation of an unconstrained
-    linear map and a diagonal unit-modulus map—into a single neural network policy trained by trial-and-error
-    interaction with a scalar-reward environment.
+  abstract_form: 'A model-free actor-critic reinforcement learning agent amortizes
+    the solution of a non-convex joint continuous optimization problem—where the decision
+    variable is a concatenation of an unconstrained linear map and a diagonal unit-modulus
+    map—into a single neural network policy trained by trial-and-error interaction
+    with a scalar-reward environment.
 
     '
-  before_state: 'A joint optimization problem over two coupled variable blocks (one unconstrained, one
-    constrained to unit modulus) whose objective is a non-convex function of their product, with no tractable
-    closed-form solution and no efficient alternating scheme that guarantees near-optimality in a model-free
-    setting.
+  before_state: 'A joint optimization problem over two coupled variable blocks (one
+    unconstrained, one constrained to unit modulus) whose objective is a non-convex
+    function of their product, with no tractable closed-form solution and no efficient
+    alternating scheme that guarantees near-optimality in a model-free setting.
 
     '
-  obstacle: 'The multiplicative coupling between the two variable blocks creates a non-convex landscape
-    riddled with local optima; classical alternating optimization requires full instantaneous state information
-    at every iteration and still yields suboptimal solutions, while exhaustive search over the continuous
-    joint space is computationally intractable at scale.
+  obstacle: 'The multiplicative coupling between the two variable blocks creates a
+    non-convex landscape riddled with local optima; classical alternating optimization
+    requires full instantaneous state information at every iteration and still yields
+    suboptimal solutions, while exhaustive search over the continuous joint space
+    is computationally intractable at scale.
 
     '
-  transformation: 'Reformulate the joint optimization as a deterministic sequential decision problem:
-    an actor network maps the observed state to a continuous action encoding both variable blocks simultaneously,
-    a critic network approximates the state-action value function via temporal-difference learning with
-    experience replay and soft target synchronization, and the actor is updated via the deterministic
+  transformation: 'Reformulate the joint optimization as a deterministic sequential
+    decision problem: an actor network maps the observed state to a continuous action
+    encoding both variable blocks simultaneously, a critic network approximates the
+    state-action value function via temporal-difference learning with experience replay
+    and soft target synchronization, and the actor is updated via the deterministic
     policy gradient to maximize cumulative discounted reward.
 
     '
-  invariant_exploited: 'The Bellman optimality principle permits decomposing the long-horizon joint optimization
-    into a sequence of one-step temporal-difference targets, allowing stochastic gradient updates on the
-    actor and critic without requiring the objective to be convex or differentiable in closed form.
+  invariant_exploited: 'The Bellman optimality principle permits decomposing the long-horizon
+    joint optimization into a sequence of one-step temporal-difference targets, allowing
+    stochastic gradient updates on the actor and critic without requiring the objective
+    to be convex or differentiable in closed form.
 
     '
-  cost_paid: '(1) No global optimality guarantee—convergence to local optima is possible; (2) substantial
-    offline training compute (neural network forward/backward passes over many episodes); (3) requires
-    perfect state observation at inference time; (4) neural network approximation error introduces suboptimality
-    relative to the true optimum; (5) hyperparameter sensitivity (learning rates, target synchronization
+  cost_paid: '(1) No global optimality guarantee—convergence to local optima is possible;
+    (2) substantial offline training compute (neural network forward/backward passes
+    over many episodes); (3) requires perfect state observation at inference time;
+    (4) neural network approximation error introduces suboptimality relative to the
+    true optimum; (5) hyperparameter sensitivity (learning rates, target synchronization
     rates, network width) demands careful tuning.
 
     '
   preconditions:
-  - The decision variable decomposes into a product of a freely optimizable block and a constrained block
-    (e.g., unit-modulus diagonal), creating multiplicative non-convexity
-  - A scalar reward reflecting system performance is computable online from the environment at each time
-    step
-  - The state (channel or environment observation) is available to the agent at inference time with sufficient
-    fidelity
-  - The action space is continuous and of manageable dimensionality for neural network approximation
+  - The decision variable decomposes into a product of a freely optimizable block
+    and a constrained block (e.g., unit-modulus diagonal), creating multiplicative
+    non-convexity
+  - A scalar reward reflecting system performance is computable online from the environment
+    at each time step
+  - The state (channel or environment observation) is available to the agent at inference
+    time with sufficient fidelity
+  - The action space is continuous and of manageable dimensionality for neural network
+    approximation
   failure_modes:
-  - If the environment is highly non-stationary on a timescale faster than the agent's adaptation rate,
-    the learned policy becomes stale and performance degrades
-  - If the reward signal is sparse or dominated by noise, temporal-difference learning fails to propagate
-    useful gradients to the actor
-  - If the number of constrained elements grows very large, the continuous action dimension exceeds the
-    representational capacity of the actor network, causing approximation collapse
-  - If perfect state information is unavailable (e.g., estimation error in the constrained block's channel),
-    the policy operates on corrupted inputs and the achieved performance falls below the model-based optimum
+  - If the environment is highly non-stationary on a timescale faster than the agent's
+    adaptation rate, the learned policy becomes stale and performance degrades
+  - If the reward signal is sparse or dominated by noise, temporal-difference learning
+    fails to propagate useful gradients to the actor
+  - If the number of constrained elements grows very large, the continuous action
+    dimension exceeds the representational capacity of the actor network, causing
+    approximation collapse
+  - If perfect state information is unavailable (e.g., estimation error in the constrained
+    block's channel), the policy operates on corrupted inputs and the achieved performance
+    falls below the model-based optimum
 sources:
 - id: ARXIV-2002.10072
-  title: Reconfigurable Intelligent Surface Assisted Multiuser MISO Systems Exploiting Deep Reinforcement
-    Learning
+  title: Reconfigurable Intelligent Surface Assisted Multiuser MISO Systems Exploiting
+    Deep Reinforcement Learning
   url: https://doi.org/10.1109/jsac.2020.3000835
 solves:
 - P-reconfigurable-intelligent-surface-assisted-multiuser-mi
@@ -197,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

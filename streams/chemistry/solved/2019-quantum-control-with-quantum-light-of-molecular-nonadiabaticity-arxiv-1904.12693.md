@@ -12,146 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5760f5752e8723938d26f2b0d04e59ded415f31792d735d2aba18daeda9bca06
-one_sentence_insight: Replacing a classical laser with a quantized photon mode in a cavity lets you steer
-  nonadiabatic molecular dynamics by engineering the quantum state of light rather than shaping a classical
-  waveform.
-the_trick: Treat the single photon mode as an extra vibrational degree of freedom with its own wave function
-  in a displacement coordinate x, so the light-matter coupling operator acts on a photonic wave packet
-  whose phase-space shape becomes the control knob. By initializing the photon in coherent, squeezed-vacuum,
-  or squeezed-coherent states and propagating the coupled nuclear-photon wave packet with MCTDH, the squeezing
-  parameters and coherent phase together provide a richer, genuinely quantum control surface over the
-  final dissociation outcome.
-counterfactual: Without quantizing the light field, you are limited to amplitude, phase, and polarization
-  of a classical waveform — only three knobs per frequency mode — and cannot access back-action of the
-  molecule on the field or the phase-space control offered by non-classical states like squeezed vacuum.
-  The modulation depth of squeezed-state control has no classical analogue and grows monotonically with
+one_sentence_insight: Replacing a classical laser with a quantized photon mode in
+  a cavity lets you steer nonadiabatic molecular dynamics by engineering the quantum
+  state of light rather than shaping a classical waveform.
+the_trick: Treat the single photon mode as an extra vibrational degree of freedom
+  with its own wave function in a displacement coordinate x, so the light-matter coupling
+  operator acts on a photonic wave packet whose phase-space shape becomes the control
+  knob. By initializing the photon in coherent, squeezed-vacuum, or squeezed-coherent
+  states and propagating the coupled nuclear-photon wave packet with MCTDH, the squeezing
+  parameters and coherent phase together provide a richer, genuinely quantum control
+  surface over the final dissociation outcome.
+counterfactual: Without quantizing the light field, you are limited to amplitude,
+  phase, and polarization of a classical waveform — only three knobs per frequency
+  mode — and cannot access back-action of the molecule on the field or the phase-space
+  control offered by non-classical states like squeezed vacuum. The modulation depth
+  of squeezed-state control has no classical analogue and grows monotonically with
   squeezing strength, something a classical field simply cannot reproduce.
 enabling_conditions:
-- A full Rabi Hamiltonian coupling a two-level molecular system to a single quantized photon mode, expressed
-  in displacement coordinates so the photon mode evolves on equal footing with nuclear degrees of freedom.
-- High-level ab initio potential energy curves, transition dipole moments, and nonadiabatic couplings
-  for the molecular system (LiF) computed at MRCI/CAS level.
-- MCTDH propagation on a multi-dimensional grid (sin-DVR for R, Hermite polynomials for x) capable of
-  handling the coupled nuclear-photon wave packet.
-- Cavity frequency tuned to resonance at the avoided crossing with coupling strength set to a physically
-  meaningful value.
+- A full Rabi Hamiltonian coupling a two-level molecular system to a single quantized
+  photon mode, expressed in displacement coordinates so the photon mode evolves on
+  equal footing with nuclear degrees of freedom.
+- High-level ab initio potential energy curves, transition dipole moments, and nonadiabatic
+  couplings for the molecular system (LiF) computed at MRCI/CAS level.
+- MCTDH propagation on a multi-dimensional grid (sin-DVR for R, Hermite polynomials
+  for x) capable of handling the coupled nuclear-photon wave packet.
+- Cavity frequency tuned to resonance at the avoided crossing with coupling strength
+  set to a physically meaningful value.
 problem_structure:
-  objects: A two-level molecular electronic system (Σ₁ and Σ₂ states of LiF) coupled to a single quantized
-    photon mode, with nuclear coordinate R and photonic displacement coordinate x forming a two-degree-of-freedom
-    Hilbert space.
-  unknown: The final Σ₁ population at a fixed time as a function of photonic quantum-state parameters
-    (coherent phase φ, squeezing parameter r, squeezing phase θ), i.e., the control map from quantum state
-    of light to dissociation outcome.
-  constraints: The photon mode must be treated quantum mechanically (not as a classical field), the cavity
-    frequency must be resonant with the avoided-crossing gap, and the coupling strength is fixed by the
-    light-matter interaction matrix element. Permanent dipole contributions are neglected.
-  objective: Maximize and shape the modulation depth of the final Σ₁ population by varying quantum-state
-    parameters of the photon mode, achieving control surfaces that exceed or differ qualitatively from
-    the classical-field limit.
-  regime: Single-molecule, single-photon-mode regime at a molecular avoided crossing (LiF near R ≈ 8.1
-    Å), with cavity frequency 0.037 eV resonant to the nonadiabatic gap and coupling χ = 0.01.
-  invariants: Total probability is conserved under unitary propagation; the average photon number ⟨n⟩
-    = sinh²r for squeezed vacuum and ⟨n⟩ = |α|² + sinh²r for squeezed-coherent states sets the quantum
-    resource budget; in the large-photon-number limit the quantum result converges to the classical-field
-    prediction.
+  objects: A two-level molecular electronic system (Σ₁ and Σ₂ states of LiF) coupled
+    to a single quantized photon mode, with nuclear coordinate R and photonic displacement
+    coordinate x forming a two-degree-of-freedom Hilbert space.
+  unknown: The final Σ₁ population at a fixed time as a function of photonic quantum-state
+    parameters (coherent phase φ, squeezing parameter r, squeezing phase θ), i.e.,
+    the control map from quantum state of light to dissociation outcome.
+  constraints: The photon mode must be treated quantum mechanically (not as a classical
+    field), the cavity frequency must be resonant with the avoided-crossing gap, and
+    the coupling strength is fixed by the light-matter interaction matrix element.
+    Permanent dipole contributions are neglected.
+  objective: Maximize and shape the modulation depth of the final Σ₁ population by
+    varying quantum-state parameters of the photon mode, achieving control surfaces
+    that exceed or differ qualitatively from the classical-field limit.
+  regime: Single-molecule, single-photon-mode regime at a molecular avoided crossing
+    (LiF near R ≈ 8.1 Å), with cavity frequency 0.037 eV resonant to the nonadiabatic
+    gap and coupling χ = 0.01.
+  invariants: Total probability is conserved under unitary propagation; the average
+    photon number ⟨n⟩ = sinh²r for squeezed vacuum and ⟨n⟩ = |α|² + sinh²r for squeezed-coherent
+    states sets the quantum resource budget; in the large-photon-number limit the
+    quantum result converges to the classical-field prediction.
 failed_attempts:
-- approach: Classical coherent control via shaped laser fields (amplitude, phase, polarization shaping)
+- approach: Classical coherent control via shaped laser fields (amplitude, phase,
+    polarization shaping)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical field shaping provides only three control variables per frequency mode (amplitude,
-    phase, polarization), which is insufficient to access the richer phase-space control available from
-    non-classical photonic states and cannot reproduce molecular back-action on the field.
+  why_it_failed: Classical field shaping provides only three control variables per
+    frequency mode (amplitude, phase, polarization), which is insufficient to access
+    the richer phase-space control available from non-classical photonic states and
+    cannot reproduce molecular back-action on the field.
   span: s:003
-- approach: Prior theoretical or formal discussions of quantum-light control (generalized optimal control
-    theory, qubit control in ion chains, two-photon atomic transitions)
+- approach: Prior theoretical or formal discussions of quantum-light control (generalized
+    optimal control theory, qubit control in ion chains, two-photon atomic transitions)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous work addressed quantum-light control only from a fundamental or formal standpoint
-    — for example generalized optimal control theory or applications to atomic and ionic systems — but
-    no one had demonstrated how a quantized single photon mode could practically control nonadiabatic
-    branching at a molecular avoided crossing.
+  why_it_failed: Previous work addressed quantum-light control only from a fundamental
+    or formal standpoint — for example generalized optimal control theory or applications
+    to atomic and ionic systems — but no one had demonstrated how a quantized single
+    photon mode could practically control nonadiabatic branching at a molecular avoided
+    crossing.
   span: s:006
 - approach: Lack of computational machinery for coupled nuclear-photon dynamics
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Coupling a quantized photon mode to molecular nonadiabatic dynamics on equal footing
-    creates a multi-dimensional time-dependent Schrödinger equation that existing methods could not solve,
-    requiring the development of MCTDH propagation on a coupled (R, x) grid with sufficient basis functions
-    for both degrees of freedom.
+  why_it_failed: Coupling a quantized photon mode to molecular nonadiabatic dynamics
+    on equal footing creates a multi-dimensional time-dependent Schrödinger equation
+    that existing methods could not solve, requiring the development of MCTDH propagation
+    on a coupled (R, x) grid with sufficient basis functions for both degrees of freedom.
   span: s:009
 operator_interface:
   requires:
-  - A discrete-state subsystem coupled to a single bosonic mode via a linear interaction term
-  - The bosonic mode expressible as a harmonic oscillator in a conjugate coordinate-momentum pair
-  - A tunable coupling strength and resonance condition between the bosonic frequency and the subsystem
-    energy gap
-  - A propagation method capable of handling multi-dimensional time-dependent wave packets
+  - A discrete-state subsystem coupled to a single bosonic mode via a linear interaction
+    term
+  - The bosonic mode expressible as a harmonic oscillator in a conjugate coordinate-momentum
+    pair
+  - A tunable coupling strength and resonance condition between the bosonic frequency
+    and the subsystem energy gap
+  - A propagation method capable of handling multi-dimensional time-dependent wave
+    packets
   produces:
-  - Phase-space-shaped control over subsystem population transfer via quantum-state parameters (displacement,
-    squeezing magnitude, squeezing phase)
-  - Modulation depths exceeding the classical-field limit for non-classical photonic states
-  - A two-dimensional control surface when combining displacement and squeezing degrees of freedom
+  - Phase-space-shaped control over subsystem population transfer via quantum-state
+    parameters (displacement, squeezing magnitude, squeezing phase)
+  - Modulation depths exceeding the classical-field limit for non-classical photonic
+    states
+  - A two-dimensional control surface when combining displacement and squeezing degrees
+    of freedom
   conflicts_with:
-  - Multi-mode photonic fields requiring bandwidth-matched control (single-mode truncation insufficient)
-  - Systems where permanent dipole or higher multipole couplings to the cavity mode are significant
-  - Regimes requiring collective coupling across many subsystems (single-particle approximation breaks)
+  - Multi-mode photonic fields requiring bandwidth-matched control (single-mode truncation
+    insufficient)
+  - Systems where permanent dipole or higher multipole couplings to the cavity mode
+    are significant
+  - Regimes requiring collective coupling across many subsystems (single-particle
+    approximation breaks)
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a discrete-state subsystem coupled to a single bosonic mode into an extended Hilbert
-    space by mapping the bosonic mode onto a continuous conjugate coordinate, turning the bosonic quantum
-    state into a wave-packet degree of freedom that evolves alongside the subsystem''s own coordinates.
+  abstract_form: 'Lift a discrete-state subsystem coupled to a single bosonic mode
+    into an extended Hilbert space by mapping the bosonic mode onto a continuous conjugate
+    coordinate, turning the bosonic quantum state into a wave-packet degree of freedom
+    that evolves alongside the subsystem''s own coordinates.
 
     '
-  before_state: 'A discrete two-level subsystem interacting with a bosonic mode described in ladder-operator
-    (Fock) representation, where the mode''s Hilbert space is infinite-dimensional but disconnected from
-    the subsystem''s continuous coordinates; control is limited to classical field parameters (amplitude,
-    phase, polarization).
+  before_state: 'A discrete two-level subsystem interacting with a bosonic mode described
+    in ladder-operator (Fock) representation, where the mode''s Hilbert space is infinite-dimensional
+    but disconnected from the subsystem''s continuous coordinates; control is limited
+    to classical field parameters (amplitude, phase, polarization).
 
     '
-  obstacle: 'The bosonic mode''s Fock-space representation is structurally disjoint from the subsystem''s
-    continuous coordinate representation, preventing unified time propagation; classical field descriptions
-    offer only a fixed, low-dimensional control manifold (amplitude and phase per frequency) and cannot
-    capture back-action or non-classical phase-space structure.
+  obstacle: 'The bosonic mode''s Fock-space representation is structurally disjoint
+    from the subsystem''s continuous coordinate representation, preventing unified
+    time propagation; classical field descriptions offer only a fixed, low-dimensional
+    control manifold (amplitude and phase per frequency) and cannot capture back-action
+    or non-classical phase-space structure.
 
     '
-  transformation: 'Apply the canonical linear map from ladder operators to conjugate position and momentum
-    of a harmonic oscillator, embedding the bosonic mode as an additional continuous degree of freedom
-    in the total Hamiltonian; initialize this new degree of freedom in a chosen phase-space state (coherent,
-    squeezed, or squeezed-coherent) so that its wave-packet shape becomes a tunable control parameter
-    alongside the subsystem''s own initial state.
+  transformation: 'Apply the canonical linear map from ladder operators to conjugate
+    position and momentum of a harmonic oscillator, embedding the bosonic mode as
+    an additional continuous degree of freedom in the total Hamiltonian; initialize
+    this new degree of freedom in a chosen phase-space state (coherent, squeezed,
+    or squeezed-coherent) so that its wave-packet shape becomes a tunable control
+    parameter alongside the subsystem''s own initial state.
 
     '
-  invariant_exploited: 'The canonical commutation relation [x, p] = iℏ is preserved under the ladder-to-quadrature
-    mapping, ensuring the bosonic mode''s algebraic structure (energy spectrum, coupling matrix elements)
-    is exactly retained in the new continuous representation; the harmonic-oscillator symmetry of the
-    free photon mode guarantees that Gaussian and squeezed-Gaussian wave packets remain closed under free
-    evolution.
+  invariant_exploited: 'The canonical commutation relation [x, p] = iℏ is preserved
+    under the ladder-to-quadrature mapping, ensuring the bosonic mode''s algebraic
+    structure (energy spectrum, coupling matrix elements) is exactly retained in the
+    new continuous representation; the harmonic-oscillator symmetry of the free photon
+    mode guarantees that Gaussian and squeezed-Gaussian wave packets remain closed
+    under free evolution.
 
     '
-  cost_paid: 'The continuous coordinate representation of the bosonic mode requires discretization on
-    a finite grid (Hermite polynomial basis or DVR), introducing a truncation cost that scales with the
-    squeezing magnitude (higher squeezing demands more basis functions to resolve the narrowed wave packet);
-    additionally, the multi-dimensional time-dependent propagation scales with the product of grid points
-    for both the subsystem coordinate and the lifted bosonic coordinate.
+  cost_paid: 'The continuous coordinate representation of the bosonic mode requires
+    discretization on a finite grid (Hermite polynomial basis or DVR), introducing
+    a truncation cost that scales with the squeezing magnitude (higher squeezing demands
+    more basis functions to resolve the narrowed wave packet); additionally, the multi-dimensional
+    time-dependent propagation scales with the product of grid points for both the
+    subsystem coordinate and the lifted bosonic coordinate.
 
     '
   preconditions:
-  - The subsystem-boson interaction must be linear in the ladder (or equivalently quadrature) operators
-  - The bosonic mode must be free (or nearly free) so that its unperturbed Hamiltonian is harmonic in
-    the conjugate coordinate
-  - The subsystem must possess a discrete pair of states whose energy gap is tunable to resonance with
-    the bosonic frequency
-  - The coupling strength must be weak enough that the rotating-wave or single-excitation approximation
-    remains valid, or the full Rabi Hamiltonian must be tractable
+  - The subsystem-boson interaction must be linear in the ladder (or equivalently
+    quadrature) operators
+  - The bosonic mode must be free (or nearly free) so that its unperturbed Hamiltonian
+    is harmonic in the conjugate coordinate
+  - The subsystem must possess a discrete pair of states whose energy gap is tunable
+    to resonance with the bosonic frequency
+  - The coupling strength must be weak enough that the rotating-wave or single-excitation
+    approximation remains valid, or the full Rabi Hamiltonian must be tractable
   failure_modes:
-  - When multiple bosonic modes are required to span the control bandwidth, the single-mode lift is insufficient
-    and the dimensional cost multiplies
-  - When the subsystem has permanent multipole moments coupling to the bosonic mode beyond the linear
-    term, the harmonic-oscillator mapping no longer captures the full interaction
-  - At very large squeezing parameters the Hermite/DVR grid for the bosonic coordinate becomes under-resolved,
-    causing spurious population transfer
-  - In the large-photon-number (classical) limit the quantum back-action vanishes and the control advantage
-    over classical field shaping disappears
+  - When multiple bosonic modes are required to span the control bandwidth, the single-mode
+    lift is insufficient and the dimensional cost multiplies
+  - When the subsystem has permanent multipole moments coupling to the bosonic mode
+    beyond the linear term, the harmonic-oscillator mapping no longer captures the
+    full interaction
+  - At very large squeezing parameters the Hermite/DVR grid for the bosonic coordinate
+    becomes under-resolved, causing spurious population transfer
+  - In the large-photon-number (classical) limit the quantum back-action vanishes
+    and the control advantage over classical field shaping disappears
 sources:
 - id: ARXIV-1904.12693
   title: Quantum Control with Quantum Light of Molecular Nonadiabaticity
@@ -196,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

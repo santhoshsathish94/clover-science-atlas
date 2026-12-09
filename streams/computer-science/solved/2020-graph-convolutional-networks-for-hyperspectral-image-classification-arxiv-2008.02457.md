@@ -12,67 +12,73 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 747700faee8150507f24a79377dc77092e9e6c1800ca0979b4f3a9403e8a405b
-one_sentence_insight: Mini-batch training is theoretically valid for graph convolutional networks by proving
-  an unbiased subgraph aggregation estimator, reducing per-layer complexity from quadratic to linear in
-  the number of samples.
-the_trick: Random node sampling without replacement partitions the full graph into subgraphs of size M
-  ≪ N, and each mini-batch reassembles its own local adjacency matrix from the parent graph's connectivity.
-  A key proposition proves that aggregating features only within a sampled subgraph yields an unbiased
-  estimator of the full-batch GCN layer output, making the renormalized propagation rule applicable batch-by-batch
+one_sentence_insight: Mini-batch training is theoretically valid for graph convolutional
+  networks by proving an unbiased subgraph aggregation estimator, reducing per-layer
+  complexity from quadratic to linear in the number of samples.
+the_trick: Random node sampling without replacement partitions the full graph into
+  subgraphs of size M ≪ N, and each mini-batch reassembles its own local adjacency
+  matrix from the parent graph's connectivity. A key proposition proves that aggregating
+  features only within a sampled subgraph yields an unbiased estimator of the full-batch
+  GCN layer output, making the renormalized propagation rule applicable batch-by-batch
   just like a CNN convolution.
-counterfactual: Without mini-batch sampling, a GCN must compute and store the full N × N adjacency matrix
-  and perform a single dense matrix multiplication per layer, making training memory-prohibitive and gradient
-  descent slow. The trained model also cannot predict on new out-of-sample pixels without re-training
-  the entire network.
+counterfactual: Without mini-batch sampling, a GCN must compute and store the full
+  N × N adjacency matrix and perform a single dense matrix multiplication per layer,
+  making training memory-prohibitive and gradient descent slow. The trained model
+  also cannot predict on new out-of-sample pixels without re-training the entire network.
 enabling_conditions:
-- The adjacency matrix is constructed from spectral similarity (RBF kernel) rather than learned end-to-end,
-  so subgraph adjacency can be reassembled from the parent graph without re-computing edge weights.
-- The Chebyshev spectral convolution is truncated to first order (K=1), collapsing the propagation rule
-  into a single symmetric-normalized matrix multiplication that decomposes cleanly over subgraphs.
-- Random node sampling without replacement guarantees every node is visited exactly once across all mini-batches,
-  preserving coverage of the full graph.
+- The adjacency matrix is constructed from spectral similarity (RBF kernel) rather
+  than learned end-to-end, so subgraph adjacency can be reassembled from the parent
+  graph without re-computing edge weights.
+- The Chebyshev spectral convolution is truncated to first order (K=1), collapsing
+  the propagation rule into a single symmetric-normalized matrix multiplication that
+  decomposes cleanly over subgraphs.
+- Random node sampling without replacement guarantees every node is visited exactly
+  once across all mini-batches, preserving coverage of the full graph.
 problem_structure:
-  objects: A weighted undirected graph G = (V, E) where each vertex is a hyperspectral pixel, edge weights
-    encode spectral similarity via an RBF kernel, and each vertex carries a D-dimensional spectral feature
-    vector. A symmetric normalized Laplacian and its first-order Chebyshev approximation define the graph
-    convolution operator.
-  unknown: A land-cover class label for each pixel, learned through a graph convolutional network whose
-    propagation rule must be applied efficiently at scale.
-  constraints: The adjacency matrix must be constructed over all N samples simultaneously in standard
-    GCNs, forcing full-batch training with O(N²D) complexity per layer. The graph is static per scene.
-    Spectral mixing and spectral variability limit discriminative feature extraction.
-  objective: Minimize classification error (maximize overall accuracy, average accuracy, and Kappa) while
-    reducing per-layer computational complexity from O(N²D) to O(NDP + NMD) with M ≪ N, and enabling out-of-sample
-    inference without re-training.
-  regime: Large-N regime where N (number of pixels) reaches tens of thousands to millions, making full-batch
-    O(N²) adjacency operations memory-prohibitive. The method targets the practical scale of real hyperspectral
-    remote sensing scenes (e.g., 145×145 to 349×1905 pixels).
-  invariants: The unbiased estimator property (Proposition 1) guarantees that subgraph aggregation matches
-    the full-batch GCN output in expectation when e_uv = C_uv / C_v. The symmetric normalization D̃^{-1/2}ÃD̃^{-1/2}
-    preserves the spectral properties of the graph filter regardless of batch partitioning.
+  objects: A weighted undirected graph G = (V, E) where each vertex is a hyperspectral
+    pixel, edge weights encode spectral similarity via an RBF kernel, and each vertex
+    carries a D-dimensional spectral feature vector. A symmetric normalized Laplacian
+    and its first-order Chebyshev approximation define the graph convolution operator.
+  unknown: A land-cover class label for each pixel, learned through a graph convolutional
+    network whose propagation rule must be applied efficiently at scale.
+  constraints: The adjacency matrix must be constructed over all N samples simultaneously
+    in standard GCNs, forcing full-batch training with O(N²D) complexity per layer.
+    The graph is static per scene. Spectral mixing and spectral variability limit
+    discriminative feature extraction.
+  objective: Minimize classification error (maximize overall accuracy, average accuracy,
+    and Kappa) while reducing per-layer computational complexity from O(N²D) to O(NDP
+    + NMD) with M ≪ N, and enabling out-of-sample inference without re-training.
+  regime: Large-N regime where N (number of pixels) reaches tens of thousands to millions,
+    making full-batch O(N²) adjacency operations memory-prohibitive. The method targets
+    the practical scale of real hyperspectral remote sensing scenes (e.g., 145×145
+    to 349×1905 pixels).
+  invariants: The unbiased estimator property (Proposition 1) guarantees that subgraph
+    aggregation matches the full-batch GCN output in expectation when e_uv = C_uv
+    / C_v. The symmetric normalization D̃^{-1/2}ÃD̃^{-1/2} preserves the spectral
+    properties of the graph filter regardless of batch partitioning.
 failed_attempts:
 - approach: Standard full-batch GCN with dense N×N adjacency matrix
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Constructing the full adjacency matrix for all N pixels requires O(N²) storage and the
-    spectral graph convolution involves a dense N×N matrix multiplication per layer, yielding overall
-    complexity O(NDP + N²D), which makes training memory-prohibitive and gradient descent slow for large-scale
-    scenes.
+  why_it_failed: Constructing the full adjacency matrix for all N pixels requires
+    O(N²) storage and the spectral graph convolution involves a dense N×N matrix multiplication
+    per layer, yielding overall complexity O(NDP + N²D), which makes training memory-prohibitive
+    and gradient descent slow for large-scale scenes.
   span: s:008
 - approach: CNN-only spatial-spectral feature extraction on local patches
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CNNs extract spatial-spectral features only within a short-range local patch, so their
-    receptive fields are inherently local and grid-bound, limiting their ability to model middle-range
-    or long-range spatial relations between spectrally similar or dissimilar pixels scattered across the
-    scene.
+  why_it_failed: CNNs extract spatial-spectral features only within a short-range
+    local patch, so their receptive fields are inherently local and grid-bound, limiting
+    their ability to model middle-range or long-range spatial relations between spectrally
+    similar or dissimilar pixels scattered across the scene.
   span: s:022
 - approach: Superpixel segmentation before feeding into GCNs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior attempts to reduce computational cost by segmenting the scene into superpixels
-    before GCN processing sacrificed spatial detail, losing fine-grained pixel-level discriminative information
-    needed for accurate classification.
+  why_it_failed: Prior attempts to reduce computational cost by segmenting the scene
+    into superpixels before GCN processing sacrificed spatial detail, losing fine-grained
+    pixel-level discriminative information needed for accurate classification.
   span: s:007
 operator_interface:
   requires:
@@ -81,62 +87,73 @@ operator_interface:
   - A node-sampling budget M satisfying M ≪ N for subgraph partitioning
   - A renormalization constant e_uv = C_uv / C_v to guarantee unbiased subgraph aggregation
   produces:
-  - Per-node hidden representations H^(ℓ+1) of dimension M × D computed in O(MD) per layer per mini-batch
+  - Per-node hidden representations H^(ℓ+1) of dimension M × D computed in O(MD) per
+    layer per mini-batch
   - An unbiased estimator of the full-batch GCN layer output for each sampled subgraph
   - A trained model capable of direct inference on out-of-sample nodes without re-training
   conflicts_with:
-  - Scenes requiring dynamic or multi-temporal graph structures (single static graph assumed)
-  - Tasks where rare-class nodes are systematically underrepresented in small random subgraphs
+  - Scenes requiring dynamic or multi-temporal graph structures (single static graph
+    assumed)
+  - Tasks where rare-class nodes are systematically underrepresented in small random
+    subgraphs
   - Applications requiring higher-order graph filters beyond K=1 Chebyshev truncation
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a dense all-pairs operator acting on N nodes into M-sized subgraph operators
-    via random node sampling, proving that renormalized local aggregation yields an unbiased estimator
-    of the full-batch output, thereby reducing per-layer complexity from O(N²D) to O(NDP + NMD) with M
-    ≪ N.
+  abstract_form: 'Partition a dense all-pairs operator acting on N nodes into M-sized
+    subgraph operators via random node sampling, proving that renormalized local aggregation
+    yields an unbiased estimator of the full-batch output, thereby reducing per-layer
+    complexity from O(N²D) to O(NDP + NMD) with M ≪ N.
 
     '
-  before_state: 'A symmetric N × N adjacency matrix and N × D feature matrix requiring a single dense
-    N × N matrix multiplication per layer, forcing full-batch training with O(N²D) complexity and precluding
-    inference on unseen nodes.
+  before_state: 'A symmetric N × N adjacency matrix and N × D feature matrix requiring
+    a single dense N × N matrix multiplication per layer, forcing full-batch training
+    with O(N²D) complexity and precluding inference on unseen nodes.
 
     '
-  obstacle: 'The graph propagation operator is defined globally over all N nodes simultaneously; no principled
-    way exists to decompose the dense N × N renormalized adjacency into independent sub-batches while
-    preserving an unbiased gradient estimator, making large-scale training computationally infeasible.
+  obstacle: 'The graph propagation operator is defined globally over all N nodes simultaneously;
+    no principled way exists to decompose the dense N × N renormalized adjacency into
+    independent sub-batches while preserving an unbiased gradient estimator, making
+    large-scale training computationally infeasible.
 
     '
-  transformation: 'Random node sampling without replacement partitions N vertices into ⌈N/M⌉ subgraphs
-    of budget M; each subgraph reassembles its local adjacency from the parent graph''s connectivity and
-    applies the renormalized propagation rule H^(ℓ+1) = h(D̃^{-1/2}ÃD̃^{-1/2} H^(ℓ) W^(ℓ) + b^(ℓ)) with
-    normalization constant e_uv = C_uv/C_v, yielding an unbiased estimator of the full-batch layer output
+  transformation: 'Random node sampling without replacement partitions N vertices
+    into ⌈N/M⌉ subgraphs of budget M; each subgraph reassembles its local adjacency
+    from the parent graph''s connectivity and applies the renormalized propagation
+    rule H^(ℓ+1) = h(D̃^{-1/2}ÃD̃^{-1/2} H^(ℓ) W^(ℓ) + b^(ℓ)) with normalization constant
+    e_uv = C_uv/C_v, yielding an unbiased estimator of the full-batch layer output
     (Proposition 1).
 
     '
-  invariant_exploited: 'The symmetric normalized Laplacian propagation operator D̃^{-1/2}ÃD̃^{-1/2} is
-    a linear operator whose row-stochastic renormalization preserves the expectation under uniform random
-    node sampling without replacement, so that subgraph aggregation with the correct normalization constant
-    e_uv = C_uv/C_v is an unbiased estimator of the full-graph aggregation.
+  invariant_exploited: 'The symmetric normalized Laplacian propagation operator D̃^{-1/2}ÃD̃^{-1/2}
+    is a linear operator whose row-stochastic renormalization preserves the expectation
+    under uniform random node sampling without replacement, so that subgraph aggregation
+    with the correct normalization constant e_uv = C_uv/C_v is an unbiased estimator
+    of the full-graph aggregation.
 
     '
-  cost_paid: '(1) Chebyshev expansion truncated at K=1, limiting graph filter expressiveness to first-order
-    neighborhood propagation; (2) random subgraph sampling may underrepresent rare-class nodes in small
-    batches; (3) adjacency matrix construction still requires O(N²) spectral-similarity computation upfront;
-    (4) RBF kernel width σ must be manually tuned.
+  cost_paid: '(1) Chebyshev expansion truncated at K=1, limiting graph filter expressiveness
+    to first-order neighborhood propagation; (2) random subgraph sampling may underrepresent
+    rare-class nodes in small batches; (3) adjacency matrix construction still requires
+    O(N²) spectral-similarity computation upfront; (4) RBF kernel width σ must be
+    manually tuned.
 
     '
   preconditions:
-  - A symmetric, non-negative weighted adjacency matrix constructible from pairwise node similarity (e.g.,
-    RBF kernel on feature vectors)
+  - A symmetric, non-negative weighted adjacency matrix constructible from pairwise
+    node similarity (e.g., RBF kernel on feature vectors)
   - Node sampling budget M must satisfy M ≪ N for computational savings to materialize
-  - The renormalization constant e_uv must be set to C_uv / C_v to guarantee unbiasedness of subgraph
-    aggregation
+  - The renormalization constant e_uv must be set to C_uv / C_v to guarantee unbiasedness
+    of subgraph aggregation
   - A single static graph topology per scene (no dynamic or multi-temporal edge evolution)
   failure_modes:
-  - Rare-class nodes systematically underrepresented in small random subgraphs, degrading per-class accuracy
-  - Higher-order graph spectral filters (K > 1) not captured due to first-order Chebyshev truncation
-  - Dynamic or time-varying graph structures invalidate the static parent-graph sampling assumption
-  - Manual tuning of RBF kernel width σ remains necessary and sensitive to spectral distribution
+  - Rare-class nodes systematically underrepresented in small random subgraphs, degrading
+    per-class accuracy
+  - Higher-order graph spectral filters (K > 1) not captured due to first-order Chebyshev
+    truncation
+  - Dynamic or time-varying graph structures invalidate the static parent-graph sampling
+    assumption
+  - Manual tuning of RBF kernel width σ remains necessary and sensitive to spectral
+    distribution
 sources:
 - id: ARXIV-2008.02457
   title: Graph Convolutional Networks for Hyperspectral Image Classification
@@ -182,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

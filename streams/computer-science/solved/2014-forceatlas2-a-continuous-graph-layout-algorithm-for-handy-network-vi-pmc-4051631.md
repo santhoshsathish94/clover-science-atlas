@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4051631
 kind: solved_problem
-title: ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization Designed for the
-  Gephi Software
+title: ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization
+  Designed for the Gephi Software
 year: 2014
 streams:
 - computer-science
@@ -13,168 +13,191 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4c13a8c334ac2850cbc5885daa6436133edb89d6a261004dce4c6b2ec7a637ad
-one_sentence_insight: ForceAtlas2 achieves continuous, interactive force-directed graph layout for scale-free
-  networks by scaling repulsion with node degrees and adaptively regulating per-node speed via measured
-  swinging.
-the_trick: The repulsion force between any two nodes is multiplied by the product of their degrees plus
-  one, (d_i+1)(d_j+1), which makes highly connected hub nodes push harder and pulls poorly connected leaf
-  nodes into tight clusters around those hubs. A two-level adaptive speed system then measures each node's
-  "swinging" (force divergence between consecutive steps) to slow oscillating nodes while letting stable
-  ones move fast, and a global speed controller caps overall motion by the ratio of global swinging to
-  global effective traction.
-counterfactual: Without degree-dependent repulsion, standard Fruchterman-Reingold layouts scatter leaf
-  nodes far from their hubs in scale-free networks, producing severe visual cluttering that obscures community
-  structure. Without adaptive swinging-based speed control, a uniform speed either oscillates hub nodes
-  endlessly or crawls for stable leaf nodes, making real-time interactive convergence impossible.
+one_sentence_insight: ForceAtlas2 achieves continuous, interactive force-directed
+  graph layout for scale-free networks by scaling repulsion with node degrees and
+  adaptively regulating per-node speed via measured swinging.
+the_trick: The repulsion force between any two nodes is multiplied by the product
+  of their degrees plus one, (d_i+1)(d_j+1), which makes highly connected hub nodes
+  push harder and pulls poorly connected leaf nodes into tight clusters around those
+  hubs. A two-level adaptive speed system then measures each node's "swinging" (force
+  divergence between consecutive steps) to slow oscillating nodes while letting stable
+  ones move fast, and a global speed controller caps overall motion by the ratio of
+  global swinging to global effective traction.
+counterfactual: Without degree-dependent repulsion, standard Fruchterman-Reingold
+  layouts scatter leaf nodes far from their hubs in scale-free networks, producing
+  severe visual cluttering that obscures community structure. Without adaptive swinging-based
+  speed control, a uniform speed either oscillates hub nodes endlessly or crawls for
+  stable leaf nodes, making real-time interactive convergence impossible.
 enabling_conditions:
 - Networks exhibit power-law (scale-free) degree distributions with hubs and leaves
 - Continuous (no auto-stop, no cooling schedule) operation is required for interactivity
-- Barnes-Hut spatial approximation is available to reduce repulsion from O(n²) to ~O(n log n)
+- Barnes-Hut spatial approximation is available to reduce repulsion from O(n²) to
+  ~O(n log n)
 - Per-node degree information is accessible at each simulation step
 - A user-set Tolerance parameter bounds the global speed to prevent runaway oscillation
 problem_structure:
-  objects: An undirected graph G = (V, E) with node degrees d_i, edge weights, and a power-law degree
-    distribution; each node carries a 2D or 3D position vector updated at every simulation step.
-  unknown: A mapping from each node to a spatial coordinate (x, y) or (x, y, z) such that connected nodes
-    are close together, disconnected clusters are separated, and hub-and-leaf structure is visually legible.
-  constraints: The layout must run continuously with no cooling schedule or auto-stop; forces are applied
-    at every step; repulsion must scale with node degrees; computation must remain tractable for 10–10,000
-    nodes; the algorithm must be simple enough for non-specialist social scientists to configure.
-  objective: Minimize visual cluttering (measured by Noack's average edge length quality metric) while
-    maintaining real-time interactivity, producing clusters aligned with community structure (Newman's
-    modularity in LinLog mode).
-  regime: Medium-scale networks (10–10,000 nodes) with power-law degree distributions; continuous interactive
-    regime where the simulation runs indefinitely until user intervention rather than converging to a
-    fixed point.
-  invariants: Node degrees are fixed throughout the simulation; edge set is fixed; total number of nodes
-    is constant; the simulation never halts automatically—convergence is approximated by diminishing swinging,
-    not by a stopping criterion.
+  objects: An undirected graph G = (V, E) with node degrees d_i, edge weights, and
+    a power-law degree distribution; each node carries a 2D or 3D position vector
+    updated at every simulation step.
+  unknown: A mapping from each node to a spatial coordinate (x, y) or (x, y, z) such
+    that connected nodes are close together, disconnected clusters are separated,
+    and hub-and-leaf structure is visually legible.
+  constraints: The layout must run continuously with no cooling schedule or auto-stop;
+    forces are applied at every step; repulsion must scale with node degrees; computation
+    must remain tractable for 10–10,000 nodes; the algorithm must be simple enough
+    for non-specialist social scientists to configure.
+  objective: Minimize visual cluttering (measured by Noack's average edge length quality
+    metric) while maintaining real-time interactivity, producing clusters aligned
+    with community structure (Newman's modularity in LinLog mode).
+  regime: Medium-scale networks (10–10,000 nodes) with power-law degree distributions;
+    continuous interactive regime where the simulation runs indefinitely until user
+    intervention rather than converging to a fixed point.
+  invariants: Node degrees are fixed throughout the simulation; edge set is fixed;
+    total number of nodes is constant; the simulation never halts automatically—convergence
+    is approximated by diminishing swinging, not by a stopping criterion.
 failed_attempts:
 - approach: TouchGraph (prior interactive force-directed tool)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: TouchGraph suffered serious performance issues and poor layout quality on scale-free
-    networks of a hundred nodes or more, making it unusable for the medium-scale interactive visualization
-    that Gephi required.
+  why_it_failed: TouchGraph suffered serious performance issues and poor layout quality
+    on scale-free networks of a hundred nodes or more, making it unusable for the
+    medium-scale interactive visualization that Gephi required.
   span: s:006
 - approach: Pajek (computation-first network software)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pajek was designed as a computation software where visualization was a bonus feature,
-    not adapted to dynamic continuous exploration, so it could not support the real-time interactive layout
-    workflow needed for Gephi.
+  why_it_failed: Pajek was designed as a computation software where visualization
+    was a bonus feature, not adapted to dynamic continuous exploration, so it could
+    not support the real-time interactive layout workflow needed for Gephi.
   span: s:006
 - approach: Simulated annealing (e.g., Kamada-Kawai cooling schedules)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Simulated annealing requires a cooling schedule that gradually freezes the system, which
-    is fundamentally incompatible with continuous operation where forces must keep applying as long as
-    the layout is running.
+  why_it_failed: Simulated annealing requires a cooling schedule that gradually freezes
+    the system, which is fundamentally incompatible with continuous operation where
+    forces must keep applying as long as the layout is running.
   span: s:010
 - approach: Auto-stop features (e.g., Yifan Hu's convergence-based stopping)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Auto-stop mechanisms terminate the simulation once a quality threshold is met, which
-    contradicts the requirement for a continuously running layout that users can observe and adjust in
-    real time.
+  why_it_failed: Auto-stop mechanisms terminate the simulation once a quality threshold
+    is met, which contradicts the requirement for a continuously running layout that
+    users can observe and adjust in real time.
   span: s:010
 - approach: Phased strategies (e.g., OpenOrd multi-phase layout)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Phased strategies divide the layout into distinct stages with different parameters, creating
-    discontinuities in the force application that are incompatible with a single continuous simulation
-    loop.
+  why_it_failed: Phased strategies divide the layout into distinct stages with different
+    parameters, creating discontinuities in the force application that are incompatible
+    with a single continuous simulation loop.
   span: s:010
 - approach: Graph coarsening (multiscale reduction before layout)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Graph coarsening merges nodes into supernodes before layout, which is a discrete structural
-    transformation incompatible with the continuous, node-level force computation that ForceAtlas2 requires.
+  why_it_failed: Graph coarsening merges nodes into supernodes before layout, which
+    is a discrete structural transformation incompatible with the continuous, node-level
+    force computation that ForceAtlas2 requires.
   span: s:010
 - approach: Raw pairwise repulsion without approximation (standard O(n²) force-directed)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Without Barnes-Hut approximation, computing repulsion between all node pairs costs O(n²)
-    per step, which becomes prohibitive for networks of thousands of nodes in a continuous interactive
-    setting.
+  why_it_failed: Without Barnes-Hut approximation, computing repulsion between all
+    node pairs costs O(n²) per step, which becomes prohibitive for networks of thousands
+    of nodes in a continuous interactive setting.
   span: s:030
 - approach: Uniform speed setting for all nodes
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: 'A single global speed cannot accommodate the heterogeneous dynamics of scale-free networks:
-    highly connected hub nodes oscillate quickly and need low speed, while poorly connected leaf nodes
-    are stable and can operate at high speed, so a uniform setting wastes computation and degrades convergence.'
+  why_it_failed: 'A single global speed cannot accommodate the heterogeneous dynamics
+    of scale-free networks: highly connected hub nodes oscillate quickly and need
+    low speed, while poorly connected leaf nodes are stable and can operate at high
+    speed, so a uniform setting wastes computation and degrades convergence.'
   span: s:034
 operator_interface:
   requires:
   - A graph with per-node degree information (degree >= 0 for all nodes)
   - A continuous simulation loop (no precomputed cooling schedule or auto-stop criterion)
-  - Node positions initialized in a bounded region (for gravity to anchor disconnected components)
+  - Node positions initialized in a bounded region (for gravity to anchor disconnected
+    components)
   produces:
-  - A continuous 2-D embedding where repulsion is degree-weighted and attraction is edge-weighted
+  - A continuous 2-D embedding where repulsion is degree-weighted and attraction is
+    edge-weighted
   - Per-node adaptive speed that slows oscillating nodes and accelerates stable ones
   - An approximately O(n log n) repulsion computation via spatial subdivision (optional)
   conflicts_with:
-  - Algorithms requiring guaranteed convergence to a fixed point (ForceAtlas2 never auto-stops)
-  - Overlapping-prevention mode applied before spatial convergence (adds excessive friction)
-  - Networks with extreme degree heterogeneity where Strong Gravity overpowers degree-scaled repulsion
+  - Algorithms requiring guaranteed convergence to a fixed point (ForceAtlas2 never
+    auto-stops)
+  - Overlapping-prevention mode applied before spatial convergence (adds excessive
+    friction)
+  - Networks with extreme degree heterogeneity where Strong Gravity overpowers degree-scaled
+    repulsion
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A continuous iterative layout operator that maintains a dynamic equilibrium between
-    pairwise repulsive and attractive forces by adapting per-element step sizes through a measured oscillation
-    feedback signal, with force magnitudes scaled by a structural property (degree) of each element.
+  abstract_form: 'A continuous iterative layout operator that maintains a dynamic
+    equilibrium between pairwise repulsive and attractive forces by adapting per-element
+    step sizes through a measured oscillation feedback signal, with force magnitudes
+    scaled by a structural property (degree) of each element.
 
     '
-  before_state: 'A set of elements with pairwise interaction forces (repulsive and attractive) and a uniform
-    or fixed step size for position updates, where high-degree elements oscillate rapidly and low-degree
-    elements are stable, causing either wasted computation or persistent oscillation.
+  before_state: 'A set of elements with pairwise interaction forces (repulsive and
+    attractive) and a uniform or fixed step size for position updates, where high-degree
+    elements oscillate rapidly and low-degree elements are stable, causing either
+    wasted computation or persistent oscillation.
 
     '
-  obstacle: 'A uniform step size cannot simultaneously satisfy the precision requirement of fast-oscillating
-    elements and the speed requirement of stable elements; additionally, uniform repulsion scatters low-degree
-    leaf elements far from high-degree hub elements in power-law-distributed graphs, and raw pairwise
-    repulsion costs O(n^2).
+  obstacle: 'A uniform step size cannot simultaneously satisfy the precision requirement
+    of fast-oscillating elements and the speed requirement of stable elements; additionally,
+    uniform repulsion scatters low-degree leaf elements far from high-degree hub elements
+    in power-law-distributed graphs, and raw pairwise repulsion costs O(n^2).
 
     '
-  transformation: '(1) Scale repulsive force between elements i and j by (d_i+1)(d_j+1), where d is degree,
-    pulling leaf elements toward hubs. (2) Compute per-element "swinging" as the divergence of net force
-    between consecutive steps; set local speed s_local = s_global / (1 + alpha * swinging) to damp oscillating
-    elements. (3) Regulate global speed by the ratio of global swinging to global effective traction,
-    capped by a user tolerance. (4) Optionally apply spatial subdivision (Barnes-Hut) to reduce repulsion
-    to O(n log n).
+  transformation: '(1) Scale repulsive force between elements i and j by (d_i+1)(d_j+1),
+    where d is degree, pulling leaf elements toward hubs. (2) Compute per-element
+    "swinging" as the divergence of net force between consecutive steps; set local
+    speed s_local = s_global / (1 + alpha * swinging) to damp oscillating elements.
+    (3) Regulate global speed by the ratio of global swinging to global effective
+    traction, capped by a user tolerance. (4) Optionally apply spatial subdivision
+    (Barnes-Hut) to reduce repulsion to O(n log n).
 
     '
-  invariant_exploited: 'The structural degree of each element is a stable graph invariant that correlates
-    with its equilibrium position sensitivity: high-degree elements need smaller steps (they oscillate),
-    low-degree elements need larger steps (they are stable). The swinging signal (force divergence) serves
-    as a real-time proxy for proximity to local equilibrium, enabling a homeostatic speed controller without
+  invariant_exploited: 'The structural degree of each element is a stable graph invariant
+    that correlates with its equilibrium position sensitivity: high-degree elements
+    need smaller steps (they oscillate), low-degree elements need larger steps (they
+    are stable). The swinging signal (force divergence) serves as a real-time proxy
+    for proximity to local equilibrium, enabling a homeostatic speed controller without
     a cooling schedule.
 
     '
-  cost_paid: 'No guaranteed convergence to a fixed point (the simulation runs indefinitely by design).
-    Barnes-Hut approximation introduces a spatial accuracy trade-off controlled by an opening-angle threshold.
-    The swinging-based speed control assumes oscillation implies non-convergence, which is violated when
-    force perturbations propagate through neighbors. LinLog mode requires readjustment of the scaling
-    parameter and converges more slowly.
+  cost_paid: 'No guaranteed convergence to a fixed point (the simulation runs indefinitely
+    by design). Barnes-Hut approximation introduces a spatial accuracy trade-off controlled
+    by an opening-angle threshold. The swinging-based speed control assumes oscillation
+    implies non-convergence, which is violated when force perturbations propagate
+    through neighbors. LinLog mode requires readjustment of the scaling parameter
+    and converges more slowly.
 
     '
   preconditions:
-  - Each element has a well-defined non-negative degree (or structural weight) used to scale repulsion
-  - The simulation loop is continuous (no cooling schedule, no auto-stop, no phased strategy)
-  - A user-settable tolerance parameter bounds the global speed to prevent runaway oscillation
-  - Gravity (or equivalent centering force) is available to prevent disconnected components from drifting
-    to infinity
+  - Each element has a well-defined non-negative degree (or structural weight) used
+    to scale repulsion
+  - The simulation loop is continuous (no cooling schedule, no auto-stop, no phased
+    strategy)
+  - A user-settable tolerance parameter bounds the global speed to prevent runaway
+    oscillation
+  - Gravity (or equivalent centering force) is available to prevent disconnected components
+    from drifting to infinity
   failure_modes:
-  - Swinging of one element propagates to neighbors, causing the adaptive speed controller to incorrectly
-    slow already-converged neighbors (false oscillation detection)
-  - Strong gravity overpowers degree-scaled repulsion and produces biased placements concentrated at the
-    center
-  - Overlapping-prevention mode applied before convergence adds excessive friction and stalls the layout
-  - The algorithm never truly converges to a fixed point; users must judge when to stop, introducing subjectivity
+  - Swinging of one element propagates to neighbors, causing the adaptive speed controller
+    to incorrectly slow already-converged neighbors (false oscillation detection)
+  - Strong gravity overpowers degree-scaled repulsion and produces biased placements
+    concentrated at the center
+  - Overlapping-prevention mode applied before convergence adds excessive friction
+    and stalls the layout
+  - The algorithm never truly converges to a fixed point; users must judge when to
+    stop, introducing subjectivity
 sources:
 - id: PMC-4051631
-  title: ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization Designed for
-    the Gephi Software
+  title: ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization
+    Designed for the Gephi Software
   url: https://doi.org/10.1371/journal.pone.0098679
 solves:
 - P-forceatlas2-a-continuous-graph-layout-algorithm-for-hand
@@ -220,6 +243,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

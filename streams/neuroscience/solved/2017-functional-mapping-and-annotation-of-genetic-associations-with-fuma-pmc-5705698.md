@@ -12,149 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b495bea49de3936f4b3f689897a1c215cbcb694ab319bb7726d31c344550f682
-one_sentence_insight: FUMA automates post-GWAS causal-variant identification by triangulating positional,
-  eQTL, and chromatin-interaction mapping across 18 biological databases into a single prioritization
-  pipeline.
-the_trick: Instead of relying on any single mapping strategy, FUMA runs three independent gene-mapping
-  methods—physical proximity, expression quantitative trait loci, and 3D chromatin contacts—against the
-  same set of annotated SNPs, then ranks genes by how many independent lines of evidence converge on them.
-  Genes hit by multiple strategies rise to the top, filtering out noise that any single method would produce.
-counterfactual: Without triangulation, researchers must manually query disparate resources in an ad-hoc
-  fashion, a process that is time-consuming, error-prone, and inconsistent across studies, making cross-study
-  comparison of post-GWAS interpretations incomplete and difficult.
+one_sentence_insight: FUMA automates post-GWAS causal-variant identification by triangulating
+  positional, eQTL, and chromatin-interaction mapping across 18 biological databases
+  into a single prioritization pipeline.
+the_trick: Instead of relying on any single mapping strategy, FUMA runs three independent
+  gene-mapping methods—physical proximity, expression quantitative trait loci, and
+  3D chromatin contacts—against the same set of annotated SNPs, then ranks genes by
+  how many independent lines of evidence converge on them. Genes hit by multiple strategies
+  rise to the top, filtering out noise that any single method would produce.
+counterfactual: Without triangulation, researchers must manually query disparate resources
+  in an ad-hoc fashion, a process that is time-consuming, error-prone, and inconsistent
+  across studies, making cross-study comparison of post-GWAS interpretations incomplete
+  and difficult.
 enabling_conditions:
-- Pre-computed pairwise LD (r²) from the 1000 Genomes Project phase 3 reference panel enabling automated
-  clumping without user-supplied LD matrices
-- Availability of at least two of three mapping data types (positional windows, eQTL catalogs from GTEx/Blood
-  eQTL/BIOS QTL/BRAINEAC, Hi-C chromatin interaction data for 14 tissues and 7 cell lines)
-- Standardized variant annotation backends (ANNOVAR, CADD, RegulomeDB, ChromHMM 15-core model) integrated
-  into a single pipeline with uniform hg19 coordinate space
-- Sufficient GWAS sample sizes to produce genome-wide significant loci with enough LD proxies for multi-strategy
-  mapping to converge
+- Pre-computed pairwise LD (r²) from the 1000 Genomes Project phase 3 reference panel
+  enabling automated clumping without user-supplied LD matrices
+- Availability of at least two of three mapping data types (positional windows, eQTL
+  catalogs from GTEx/Blood eQTL/BIOS QTL/BRAINEAC, Hi-C chromatin interaction data
+  for 14 tissues and 7 cell lines)
+- Standardized variant annotation backends (ANNOVAR, CADD, RegulomeDB, ChromHMM 15-core
+  model) integrated into a single pipeline with uniform hg19 coordinate space
+- Sufficient GWAS sample sizes to produce genome-wide significant loci with enough
+  LD proxies for multi-strategy mapping to converge
 problem_structure:
-  objects: GWAS summary statistics (SNP-level P-values and effect sizes), reference LD matrices, variant
-    functional annotations (coding consequence, CADD scores, regulatory scores, chromatin states), eQTL
-    association tables, and Hi-C chromatin contact maps.
-  unknown: The set of likely causal variants and their target genes within each genomic risk locus, plus
-    the biological pathways and tissue contexts those genes implicate.
-  constraints: Linkage disequilibrium causes statistical signals to spread across correlated SNPs spanning
-    multiple genes, so the causal variant is non-identifiable from association statistics alone; only
-    converging independent evidence from distinct biological modalities can disambiguate.
-  objective: Prioritize genes per risk locus by convergence score across mapping strategies, then annotate
-    prioritized genes with pathway enrichment and tissue-specific expression to generate testable biological
-    hypotheses.
-  regime: Large-sample GWAS regime (tens to hundreds of thousands of individuals) where thousands of loci
-    are detected but most hits fall in non-coding regions, requiring post-hoc functional interpretation
-    rather than direct causal inference.
-  invariants: LD structure within a locus is fixed by the reference panel; each mapping strategy operates
-    on the same set of independent significant SNPs and their LD proxies; convergence scores are additive
-    across strategies and independent per locus.
+  objects: GWAS summary statistics (SNP-level P-values and effect sizes), reference
+    LD matrices, variant functional annotations (coding consequence, CADD scores,
+    regulatory scores, chromatin states), eQTL association tables, and Hi-C chromatin
+    contact maps.
+  unknown: The set of likely causal variants and their target genes within each genomic
+    risk locus, plus the biological pathways and tissue contexts those genes implicate.
+  constraints: Linkage disequilibrium causes statistical signals to spread across
+    correlated SNPs spanning multiple genes, so the causal variant is non-identifiable
+    from association statistics alone; only converging independent evidence from distinct
+    biological modalities can disambiguate.
+  objective: Prioritize genes per risk locus by convergence score across mapping strategies,
+    then annotate prioritized genes with pathway enrichment and tissue-specific expression
+    to generate testable biological hypotheses.
+  regime: Large-sample GWAS regime (tens to hundreds of thousands of individuals)
+    where thousands of loci are detected but most hits fall in non-coding regions,
+    requiring post-hoc functional interpretation rather than direct causal inference.
+  invariants: LD structure within a locus is fixed by the reference panel; each mapping
+    strategy operates on the same set of independent significant SNPs and their LD
+    proxies; convergence scores are additive across strategies and independent per
+    locus.
 failed_attempts:
 - approach: PLINK for LD clumping alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: PLINK identifies independent significant SNPs but provides no functional annotation or
-    gene mapping, leaving the causal variant and target gene unidentified within each risk locus.
+  why_it_failed: PLINK identifies independent significant SNPs but provides no functional
+    annotation or gene mapping, leaving the causal variant and target gene unidentified
+    within each risk locus.
   span: s:014
 - approach: ANNOVAR and VEP for variant annotation alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These tools annotate variant consequences (coding, regulatory) but do not integrate with
-    GWAS summary statistics or map variants to genes through multiple independent evidence types, requiring
-    manual pre-processing before annotation could begin.
+  why_it_failed: These tools annotate variant consequences (coding, regulatory) but
+    do not integrate with GWAS summary statistics or map variants to genes through
+    multiple independent evidence types, requiring manual pre-processing before annotation
+    could begin.
   span: s:016
 - approach: RegulomeDB and HaploReg for regulatory information alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These resources provide regulatory potential scores for individual variants but cannot
-    connect variants to target genes across tissue types or integrate with chromatin interaction data,
-    limiting the biological context of prioritization.
+  why_it_failed: These resources provide regulatory potential scores for individual
+    variants but cannot connect variants to target genes across tissue types or integrate
+    with chromatin interaction data, limiting the biological context of prioritization.
   span: s:015
 - approach: MAGMA and MAGENTA for gene-based tests alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These tools perform gene-level association tests but do not perform functional annotation
-    of variants or multi-strategy gene mapping, so they cannot distinguish which genes within a locus
-    are causally relevant versus merely co-located.
+  why_it_failed: These tools perform gene-level association tests but do not perform
+    functional annotation of variants or multi-strategy gene mapping, so they cannot
+    distinguish which genes within a locus are causally relevant versus merely co-located.
   span: s:017
 - approach: LocusZoom and LocusTrack for visualization alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Visualization tools focused on subsets of data sources and could not integrate all available
-    biological resources into a unified prioritization, leaving researchers to manually cross-reference
-    multiple tools.
+  why_it_failed: Visualization tools focused on subsets of data sources and could
+    not integrate all available biological resources into a unified prioritization,
+    leaving researchers to manually cross-reference multiple tools.
   span: s:018
 - approach: 3D Genome Browser for chromatin interaction data alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The 3D Genome Browser contained chromatin interaction datasets but did not integrate
-    with GWAS summary statistics, so chromatin contacts could not be systematically linked to associated
-    variants for gene prioritization.
+  why_it_failed: The 3D Genome Browser contained chromatin interaction datasets but
+    did not integrate with GWAS summary statistics, so chromatin contacts could not
+    be systematically linked to associated variants for gene prioritization.
   span: s:018
 operator_interface:
   requires:
-  - A set of statistically significant associations each tagged with a locus identifier and a scalar significance
-    score
-  - A precomputed pairwise-correlation reference panel over the same locus identifiers to define independent
-    clusters
-  - At least two independent mapping resources linking locus identifiers to target identifiers via distinct
-    evidence types
+  - A set of statistically significant associations each tagged with a locus identifier
+    and a scalar significance score
+  - A precomputed pairwise-correlation reference panel over the same locus identifiers
+    to define independent clusters
+  - At least two independent mapping resources linking locus identifiers to target
+    identifiers via distinct evidence types
   produces:
-  - A ranked list of target identifiers scored by convergence across independent mapping strategies
-  - Functional annotations for each target identifier aggregated from heterogeneous biological databases
-    into a unified table
+  - A ranked list of target identifiers scored by convergence across independent mapping
+    strategies
+  - Functional annotations for each target identifier aggregated from heterogeneous
+    biological databases into a unified table
   conflicts_with:
-  - When only a single mapping resource is available, convergence scoring degenerates to single-evidence
-    ranking and loses its disambiguating power
-  - When the reference correlation panel does not match the population structure of the input association
-    data, cluster boundaries are misestimated
+  - When only a single mapping resource is available, convergence scoring degenerates
+    to single-evidence ranking and loses its disambiguating power
+  - When the reference correlation panel does not match the population structure of
+    the input association data, cluster boundaries are misestimated
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a fragmented multi-source annotation problem into a single automated pipeline
-    that maps input elements to candidate targets via multiple independent evidence channels, then ranks
-    targets by cross-channel convergence score.
+  abstract_form: 'Reduce a fragmented multi-source annotation problem into a single
+    automated pipeline that maps input elements to candidate targets via multiple
+    independent evidence channels, then ranks targets by cross-channel convergence
+    score.
 
     '
-  before_state: 'A set of statistically significant input elements, each associated with a scalar score,
-    and a heterogeneous landscape of N independent annotation resources that must each be queried separately
-    with incompatible formats, versioning, and pre-processing requirements.
+  before_state: 'A set of statistically significant input elements, each associated
+    with a scalar score, and a heterogeneous landscape of N independent annotation
+    resources that must each be queried separately with incompatible formats, versioning,
+    and pre-processing requirements.
 
     '
-  obstacle: 'No single resource provides complete coverage; manual cross-referencing across disparate
-    sources is error-prone, non-reproducible, and prevents systematic comparison across independent input
-    datasets.
+  obstacle: 'No single resource provides complete coverage; manual cross-referencing
+    across disparate sources is error-prone, non-reproducible, and prevents systematic
+    comparison across independent input datasets.
 
     '
-  transformation: '(1) Cluster input elements by precomputed pairwise correlation to identify independent
-    loci. (2) Map each locus to candidate targets through K independent mapping strategies (positional
-    proximity, regulatory association, spatial interaction). (3) Score each target by the number of distinct
-    strategies that support it. (4) Rank targets by convergence score and annotate via unified enrichment
-    testing.
+  transformation: '(1) Cluster input elements by precomputed pairwise correlation
+    to identify independent loci. (2) Map each locus to candidate targets through
+    K independent mapping strategies (positional proximity, regulatory association,
+    spatial interaction). (3) Score each target by the number of distinct strategies
+    that support it. (4) Rank targets by convergence score and annotate via unified
+    enrichment testing.
 
     '
-  invariant_exploited: 'Independent evidence channels have approximately uncorrelated false-positive profiles,
-    so the probability that a non-causal target is supported by multiple channels simultaneously is the
-    product of individual false-positive rates, yielding exponential suppression of spurious candidates
-    with each added channel.
+  invariant_exploited: 'Independent evidence channels have approximately uncorrelated
+    false-positive profiles, so the probability that a non-causal target is supported
+    by multiple channels simultaneously is the product of individual false-positive
+    rates, yielding exponential suppression of spurious candidates with each added
+    channel.
 
     '
-  cost_paid: 'Requires pre-computation and storage of pairwise-correlation matrices and multi-resource
-    mapping tables; annotation completeness is bounded by the intersection of available resource coverage;
-    results are tied to specific database versions and reference assemblies.
+  cost_paid: 'Requires pre-computation and storage of pairwise-correlation matrices
+    and multi-resource mapping tables; annotation completeness is bounded by the intersection
+    of available resource coverage; results are tied to specific database versions
+    and reference assemblies.
 
     '
   preconditions:
-  - Input elements must be assignable to discrete loci via a correlation-based clustering threshold
-  - At least two mapping resources must cover the locus space with non-redundant evidence types
-  - Each mapping resource must provide a deterministic target-identifier mapping (no manual curation required
-    at query time)
+  - Input elements must be assignable to discrete loci via a correlation-based clustering
+    threshold
+  - At least two mapping resources must cover the locus space with non-redundant evidence
+    types
+  - Each mapping resource must provide a deterministic target-identifier mapping (no
+    manual curation required at query time)
   failure_modes:
-  - If all mapping strategies are correlated (e.g., all derived from the same underlying data), convergence
-    scoring provides no additional discrimination over single-strategy ranking
-  - If the correlation reference panel has different population structure than the input data, locus boundaries
-    are misestimated and downstream mapping is contaminated
-  - If a critical mapping resource is missing or outdated for a subset of loci, convergence scores are
-    systematically depressed for targets in those loci, creating false-negative bias
+  - If all mapping strategies are correlated (e.g., all derived from the same underlying
+    data), convergence scoring provides no additional discrimination over single-strategy
+    ranking
+  - If the correlation reference panel has different population structure than the
+    input data, locus boundaries are misestimated and downstream mapping is contaminated
+  - If a critical mapping resource is missing or outdated for a subset of loci, convergence
+    scores are systematically depressed for targets in those loci, creating false-negative
+    bias
 sources:
 - id: PMC-5705698
   title: Functional mapping and annotation of genetic associations with FUMA
@@ -199,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,128 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0b7d9f22b422604b7d3d615197d22a016302be2b212d7ffa2214fc370da65731
-one_sentence_insight: Contact-network heterogeneity, especially the presence or absence of superspreaders,
-  determines whether an outbreak ignites into a full epidemic even at the same R₀.
-the_trick: The authors replace the fully-mixed assumption with an explicit contact network and apply percolation
-  theory via probability generating functions (pgf) G₀(x) and G₁(x), which encode the degree and excess-degree
-  distributions analytically. This yields closed-form expressions for the epidemic threshold T_c, the
-  probability of a large outbreak S, and the average outbreak size ⟨s⟩ directly from network moments ⟨k⟩
-  and ⟨k²⟩, bypassing expensive simulations.
-counterfactual: Without network structure, a fully-mixed (Poisson) model predicts that any outbreak with
-  R₀ > 1 almost surely becomes an epidemic, failing to explain why SARS outbreaks in Vancouver stayed
-  small while Toronto ones exploded. Removing the pgf machinery would leave only brute-force simulation,
-  losing the analytical link between degree-distribution shape and outbreak fate.
+one_sentence_insight: Contact-network heterogeneity, especially the presence or absence
+  of superspreaders, determines whether an outbreak ignites into a full epidemic even
+  at the same R₀.
+the_trick: The authors replace the fully-mixed assumption with an explicit contact
+  network and apply percolation theory via probability generating functions (pgf)
+  G₀(x) and G₁(x), which encode the degree and excess-degree distributions analytically.
+  This yields closed-form expressions for the epidemic threshold T_c, the probability
+  of a large outbreak S, and the average outbreak size ⟨s⟩ directly from network moments
+  ⟨k⟩ and ⟨k²⟩, bypassing expensive simulations.
+counterfactual: Without network structure, a fully-mixed (Poisson) model predicts
+  that any outbreak with R₀ > 1 almost surely becomes an epidemic, failing to explain
+  why SARS outbreaks in Vancouver stayed small while Toronto ones exploded. Removing
+  the pgf machinery would leave only brute-force simulation, losing the analytical
+  link between degree-distribution shape and outbreak fate.
 enabling_conditions:
-- Contact patterns are representable as a graph with a well-defined degree distribution (vertices = individuals,
-  edges = contacts).
-- The configuration model (uncorrelated network) applies, so degree distribution alone determines percolation
-  properties.
-- Probability generating functions G₀(x) and G₁(x) can be written in closed form for the chosen degree
-  distributions (Poisson, power-law, urban).
-- The epidemic threshold T_c depends only on network moments ⟨k⟩ and ⟨k²⟩, making heterogeneity analytically
-  tractable.
+- Contact patterns are representable as a graph with a well-defined degree distribution
+  (vertices = individuals, edges = contacts).
+- The configuration model (uncorrelated network) applies, so degree distribution alone
+  determines percolation properties.
+- Probability generating functions G₀(x) and G₁(x) can be written in closed form for
+  the chosen degree distributions (Poisson, power-law, urban).
+- The epidemic threshold T_c depends only on network moments ⟨k⟩ and ⟨k²⟩, making
+  heterogeneity analytically tractable.
 problem_structure:
-  objects: Contact networks modeled as undirected graphs with vertices (individuals) and edges (transmission
-    contacts), characterized by degree distributions (Poisson, power-law, empirical urban). Percolation
-    clusters on these graphs represent outbreak spread.
-  unknown: The probability S that a seeded outbreak becomes a full-scale epidemic, the average outbreak
-    size ⟨s⟩, and the epidemic threshold T_c, all as functions of the network degree distribution and
-    transmissibility T.
-  constraints: Network topology is static (no dynamic rewiring during outbreak). Transmission is Markovian
-    along edges. Degree distribution is the sole structural descriptor (configuration model, no degree
-    correlations). R₀ is fixed per network type.
-  objective: Derive analytical expressions for S and ⟨s⟩ from the degree distribution via generating functions,
-    and show that outbreak diversity (large vs. small) is explained by network heterogeneity rather than
-    R₀ alone.
-  regime: Large-N (thermodynamic) limit of sparse random networks where percolation theory applies and
-    finite-size effects are negligible. Degree distributions range from homogeneous (Poisson) to heavy-tailed
-    (power-law).
-  invariants: The degree distribution P(k) is conserved across network realizations. The excess-degree
-    distribution and its generating function G₁(x) are determined by P(k). The epidemic threshold T_c
-    = ⟨k⟩ / ⟨k² − ⟨k⟩⟩ is an invariant of the configuration model for a given degree sequence.
+  objects: Contact networks modeled as undirected graphs with vertices (individuals)
+    and edges (transmission contacts), characterized by degree distributions (Poisson,
+    power-law, empirical urban). Percolation clusters on these graphs represent outbreak
+    spread.
+  unknown: The probability S that a seeded outbreak becomes a full-scale epidemic,
+    the average outbreak size ⟨s⟩, and the epidemic threshold T_c, all as functions
+    of the network degree distribution and transmissibility T.
+  constraints: Network topology is static (no dynamic rewiring during outbreak). Transmission
+    is Markovian along edges. Degree distribution is the sole structural descriptor
+    (configuration model, no degree correlations). R₀ is fixed per network type.
+  objective: Derive analytical expressions for S and ⟨s⟩ from the degree distribution
+    via generating functions, and show that outbreak diversity (large vs. small) is
+    explained by network heterogeneity rather than R₀ alone.
+  regime: Large-N (thermodynamic) limit of sparse random networks where percolation
+    theory applies and finite-size effects are negligible. Degree distributions range
+    from homogeneous (Poisson) to heavy-tailed (power-law).
+  invariants: The degree distribution P(k) is conserved across network realizations.
+    The excess-degree distribution and its generating function G₁(x) are determined
+    by P(k). The epidemic threshold T_c = ⟨k⟩ / ⟨k² − ⟨k⟩⟩ is an invariant of the
+    configuration model for a given degree sequence.
 failed_attempts:
 - approach: Standard compartmental (SIR/SEIR) models assuming fully mixed populations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The fully-mixed assumption implies every individual has an equal chance of spreading
-    disease, which cannot capture the highly heterogeneous contact patterns observed in real communities
-    where superspreaders exist. This led to R₀ estimates of 2.2–3.6 that predicted near-certain epidemics,
-    contradicting the observed circumscribed SARS activity in cities like Vancouver.
+  why_it_failed: The fully-mixed assumption implies every individual has an equal
+    chance of spreading disease, which cannot capture the highly heterogeneous contact
+    patterns observed in real communities where superspreaders exist. This led to
+    R₀ estimates of 2.2–3.6 that predicted near-certain epidemics, contradicting the
+    observed circumscribed SARS activity in cities like Vancouver.
   span: s:002
 - approach: Compartmental epidemic-probability formula (1 − 1/R₀) applied universally
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The formula that a population with R₀ > 1 experiences an epidemic with probability 1
-    − 1/R₀ holds only for specific degree distributions like Poisson and cannot be generalized to arbitrary
-    networks, making it useless for heterogeneous contact structures.
+  why_it_failed: The formula that a population with R₀ > 1 experiences an epidemic
+    with probability 1 − 1/R₀ holds only for specific degree distributions like Poisson
+    and cannot be generalized to arbitrary networks, making it useless for heterogeneous
+    contact structures.
   span: s:028
 - approach: Individual-based modeling on simple lattices or requiring extensive simulation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing individual-based approaches assumed pre-defined simple patterns like lattices
-    or required computationally expensive simulations, lacking the analytical power to predict outbreak
-    outcomes from network topology alone.
+  why_it_failed: Existing individual-based approaches assumed pre-defined simple patterns
+    like lattices or required computationally expensive simulations, lacking the analytical
+    power to predict outbreak outcomes from network topology alone.
   span: s:008
 operator_interface:
   requires:
-  - A static configuration-model network with a known or estimable degree distribution P(k)
+  - A static configuration-model network with a known or estimable degree distribution
+    P(k)
   - Finite second moment <k^2> (or explicit truncation/cutoff on the degree distribution)
   - A scalar per-contact transmissibility T that is constant across edges
   produces:
   - Analytic epidemic threshold T_c as a ratio of degree-distribution moments
-  - Closed-form epidemic probability S and mean subcritical outbreak size <s> via pgf fixed-point iteration
-  - Degree-conditioned outbreak probability epsilon_k for any specified seed-node degree
+  - Closed-form epidemic probability S and mean subcritical outbreak size <s> via
+    pgf fixed-point iteration
+  - Degree-conditioned outbreak probability epsilon_k for any specified seed-node
+    degree
   conflicts_with:
-  - Networks with divergent second moment <k^2> (infinite variance) where T_c degenerates to zero
+  - Networks with divergent second moment <k^2> (infinite variance) where T_c degenerates
+    to zero
   - Dynamically rewiring networks where edge set changes on the timescale of transmission
   - Systems where per-edge transmissibility is heterogeneous or correlated with degree
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'A branching-process fixed-point equation on a probability generating function, parameterized
-    by the moments of a degree distribution, yields an exact phase-transition threshold and closed-form
-    survival probabilities for a spreading process on a configuration-model network.
+  abstract_form: 'A branching-process fixed-point equation on a probability generating
+    function, parameterized by the moments of a degree distribution, yields an exact
+    phase-transition threshold and closed-form survival probabilities for a spreading
+    process on a configuration-model network.
 
     '
-  before_state: 'A spreading process on a network whose degree distribution is arbitrary (possibly heavy-tailed),
-    with no analytical handle on whether a seed perturbation will die out or percolate to macroscopic
-    scale; only stochastic simulation is available.
+  before_state: 'A spreading process on a network whose degree distribution is arbitrary
+    (possibly heavy-tailed), with no analytical handle on whether a seed perturbation
+    will die out or percolate to macroscopic scale; only stochastic simulation is
+    available.
 
     '
-  obstacle: 'The second moment <k^2> of the degree distribution enters the threshold condition, making
-    the outcome extremely sensitive to distributional tails; direct simulation is expensive and provides
-    no structural insight into which network features control the phase boundary.
+  obstacle: 'The second moment <k^2> of the degree distribution enters the threshold
+    condition, making the outcome extremely sensitive to distributional tails; direct
+    simulation is expensive and provides no structural insight into which network
+    features control the phase boundary.
 
     '
-  transformation: 'Map the network topology onto two probability generating functions G_0(x) (degree distribution)
-    and G_1(x) (excess-degree distribution). Define u as the probability that a forward branch of infection
-    does not reach further. Solve the self-consistency (fixed-point) equation u = G_1(u) to obtain the
-    survival probability S = 1 - u, and derive the critical transmissibility T_c from the condition that
-    the fixed point u = 1 ceases to be stable, i.e., T_c = <k> / (<k(k-1)>).
+  transformation: 'Map the network topology onto two probability generating functions
+    G_0(x) (degree distribution) and G_1(x) (excess-degree distribution). Define u
+    as the probability that a forward branch of infection does not reach further.
+    Solve the self-consistency (fixed-point) equation u = G_1(u) to obtain the survival
+    probability S = 1 - u, and derive the critical transmissibility T_c from the condition
+    that the fixed point u = 1 ceases to be stable, i.e., T_c = <k> / (<k(k-1)>).
 
     '
-  invariant_exploited: 'The configuration-model tree-like local structure (no short loops in the large-N
-    limit) makes the branching-process approximation exact, so the fixed-point equation on the pgf captures
-    the full percolation transition without correction terms.
+  invariant_exploited: 'The configuration-model tree-like local structure (no short
+    loops in the large-N limit) makes the branching-process approximation exact, so
+    the fixed-point equation on the pgf captures the full percolation transition without
+    correction terms.
 
     '
-  cost_paid: 'The configuration-model assumption discards all degree-degree correlations, clustering,
-    and community structure; the fixed-point solution is exact only in the infinite-N, locally tree-like
-    limit, introducing O(1/N) corrections for finite networks with strong structural correlations.
+  cost_paid: 'The configuration-model assumption discards all degree-degree correlations,
+    clustering, and community structure; the fixed-point solution is exact only in
+    the infinite-N, locally tree-like limit, introducing O(1/N) corrections for finite
+    networks with strong structural correlations.
 
     '
   preconditions:
-  - Network is well-approximated by a configuration model (locally tree-like, no strong degree assortativity
-    or clustering)
+  - Network is well-approximated by a configuration model (locally tree-like, no strong
+    degree assortativity or clustering)
   - Degree distribution P(k) is known or reliably estimable
   - Second moment <k^2> is finite (or a cutoff is imposed)
   - Per-contact transmission probability T is homogeneous across edges
   failure_modes:
-  - If <k^2> diverges (e.g., untruncated power-law with exponent <= 3), T_c vanishes and the fixed-point
-    framework loses discriminating power
-  - If the network has strong clustering or community structure, the tree-like branching assumption breaks
-    and the fixed-point equation underestimates containment
-  - If the seed node is chosen adaptively (e.g., targeted immunization), the degree-conditioned probability
-    epsilon_k must be re-derived and the simple fixed-point no longer applies
+  - If <k^2> diverges (e.g., untruncated power-law with exponent <= 3), T_c vanishes
+    and the fixed-point framework loses discriminating power
+  - If the network has strong clustering or community structure, the tree-like branching
+    assumption breaks and the fixed-point equation underestimates containment
+  - If the seed node is chosen adaptively (e.g., targeted immunization), the degree-conditioned
+    probability epsilon_k must be re-derived and the simple fixed-point no longer
+    applies
 sources:
 - id: PMC-7094100
   title: 'Network theory and SARS: predicting outbreak diversity'
@@ -179,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

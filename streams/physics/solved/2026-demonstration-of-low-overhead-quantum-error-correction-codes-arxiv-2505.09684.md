@@ -12,134 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e6afea0e084d474c19498278f9e6e8c902d528c901afb68c5f61b758f8de3cbf
-one_sentence_insight: Bivariate bicycle codes pack four distance-4 logical qubits into just 18 physical
-  qubits on a custom 32-qubit processor, slashing the overhead that has made surface-code fault tolerance
-  impractical.
-the_trick: A flip-chip superconducting processor called Kunlun integrates 84 tunable couplers spanning
-  1–6.5 mm, enabling the nonlocal, degree-6 Tanner graph connectivity that bivariate bicycle codes require
-  on a planar chip. A single syndrome extraction circuit with seven layers of non-overlapping CZ gates
-  measures all weight-6 stabilizers in parallel, keeping circuit depth low and error accumulation manageable.
-counterfactual: Without the long-range coupler architecture, the degree-6 Tanner graph of the BB code
-  cannot be embedded on a planar superconducting processor, and encoding four logical qubits would demand
-  roughly 124 physical qubits using four separate distance-4 surface codes—nearly four times the qubit
-  count.
+one_sentence_insight: Bivariate bicycle codes pack four distance-4 logical qubits
+  into just 18 physical qubits on a custom 32-qubit processor, slashing the overhead
+  that has made surface-code fault tolerance impractical.
+the_trick: A flip-chip superconducting processor called Kunlun integrates 84 tunable
+  couplers spanning 1–6.5 mm, enabling the nonlocal, degree-6 Tanner graph connectivity
+  that bivariate bicycle codes require on a planar chip. A single syndrome extraction
+  circuit with seven layers of non-overlapping CZ gates measures all weight-6 stabilizers
+  in parallel, keeping circuit depth low and error accumulation manageable.
+counterfactual: Without the long-range coupler architecture, the degree-6 Tanner graph
+  of the BB code cannot be embedded on a planar superconducting processor, and encoding
+  four logical qubits would demand roughly 124 physical qubits using four separate
+  distance-4 surface codes—nearly four times the qubit count.
 enabling_conditions:
-- Flip-chip superconducting processor with 84 tunable couplers of variable length (1–6.5 mm) realizing
-  torus connectivity on a planar chip
-- Air-bridges (up to 15) integrated into the chip to route long-range coupler signals without crosstalk
-- High-fidelity gates (99.95% single-qubit, 99.22% two-qubit) sufficient to keep weight-6 stabilizer measurement
-  error near 8%
-- BP-OSD decoder extended to handle circuit-based depolarizing noise model for syndrome decoding
+- Flip-chip superconducting processor with 84 tunable couplers of variable length
+  (1–6.5 mm) realizing torus connectivity on a planar chip
+- Air-bridges (up to 15) integrated into the chip to route long-range coupler signals
+  without crosstalk
+- High-fidelity gates (99.95% single-qubit, 99.22% two-qubit) sufficient to keep weight-6
+  stabilizer measurement error near 8%
+- BP-OSD decoder extended to handle circuit-based depolarizing noise model for syndrome
+  decoding
 problem_structure:
-  objects: Quantum error-correcting codes defined by CSS parity-check matrices over binary polynomial
-    rings; physical qubits (transmons), check qubits, and logical qubits encoded via bivariate bicycle
-    code constructions with cyclic-shift matrix structure.
-  unknown: The logical error rate per logical qubit per cycle as a function of code distance and physical
-    error rate, and whether increasing distance suppresses logical errors (i.e., whether the code operates
-    below threshold).
-  constraints: The CSS commutation condition H_X H_Z^T = 0 mod 2 must hold; each stabilizer must have
-    weight ≤ 6; the hardware must embed a degree-6 Tanner graph on a planar chip with nearest-neighbor
-    fabrication constraints; physical gate fidelities are bounded by current superconducting processor
-    capabilities.
-  objective: Minimize the physical qubit overhead per logical qubit while achieving a logical error rate
-    low enough that increasing code distance further reduces errors (threshold behavior).
-  regime: Near-term noisy intermediate-scale quantum (NISQ) regime with physical error rates around 1%;
-    the threshold for logical error suppression sits at approximately s ≈ 0.5, requiring roughly a factor-of-two
-    reduction in physical error rates.
-  invariants: The stabilizer group must remain Abelian (commutation condition); the code parameters [[n,
-    k, d]] fix the number of encoded logical qubits k and minimum distance d; syndrome extraction preserves
-    the logical subspace by construction of the CSS structure.
+  objects: Quantum error-correcting codes defined by CSS parity-check matrices over
+    binary polynomial rings; physical qubits (transmons), check qubits, and logical
+    qubits encoded via bivariate bicycle code constructions with cyclic-shift matrix
+    structure.
+  unknown: The logical error rate per logical qubit per cycle as a function of code
+    distance and physical error rate, and whether increasing distance suppresses logical
+    errors (i.e., whether the code operates below threshold).
+  constraints: The CSS commutation condition H_X H_Z^T = 0 mod 2 must hold; each stabilizer
+    must have weight ≤ 6; the hardware must embed a degree-6 Tanner graph on a planar
+    chip with nearest-neighbor fabrication constraints; physical gate fidelities are
+    bounded by current superconducting processor capabilities.
+  objective: Minimize the physical qubit overhead per logical qubit while achieving
+    a logical error rate low enough that increasing code distance further reduces
+    errors (threshold behavior).
+  regime: Near-term noisy intermediate-scale quantum (NISQ) regime with physical error
+    rates around 1%; the threshold for logical error suppression sits at approximately
+    s ≈ 0.5, requiring roughly a factor-of-two reduction in physical error rates.
+  invariants: The stabilizer group must remain Abelian (commutation condition); the
+    code parameters [[n, k, d]] fix the number of encoded logical qubits k and minimum
+    distance d; syndrome extraction preserves the logical subspace by construction
+    of the CSS structure.
 failed_attempts:
-- approach: Surface code with distance-d square lattice encoding one logical qubit per code patch
+- approach: Surface code with distance-d square lattice encoding one logical qubit
+    per code patch
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The surface code's encoding rate scales as 1/d², meaning each additional logical qubit
-    requires quadratically more physical qubits, making large-scale fault-tolerant architectures prohibitively
-    expensive in qubit count.
+  why_it_failed: The surface code's encoding rate scales as 1/d², meaning each additional
+    logical qubit requires quadratically more physical qubits, making large-scale
+    fault-tolerant architectures prohibitively expensive in qubit count.
   span: s:005
-- approach: Standard nearest-neighbor planar superconducting processors attempting to run qLDPC syndrome
-    extraction circuits
+- approach: Standard nearest-neighbor planar superconducting processors attempting
+    to run qLDPC syndrome extraction circuits
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No existing superconducting processor had programmable long-range interconnects needed
-    to realize the degree-6 Tanner graph of bivariate bicycle codes, so the nonlocal weight-6 stabilizer
-    measurements could not be executed on planar hardware.
+  why_it_failed: No existing superconducting processor had programmable long-range
+    interconnects needed to realize the degree-6 Tanner graph of bivariate bicycle
+    codes, so the nonlocal weight-6 stabilizer measurements could not be executed
+    on planar hardware.
   span: s:006
 operator_interface:
   requires:
-  - A physical substrate supporting programmable nonlocal (long-range) couplings between qubits at arbitrary
-    lattice distances, enabling embedding of a degree-d Tanner graph on a planar chip
-  - Physical gate error rates low enough that the code's logical error rate is below the physical error
-    rate (i.e., below the code's pseudo-threshold)
-  - A CSS-compatible algebraic code construction whose parity-check matrices satisfy the commutation condition
-    H_X H_Z^T = 0 (mod 2)
+  - A physical substrate supporting programmable nonlocal (long-range) couplings between
+    qubits at arbitrary lattice distances, enabling embedding of a degree-d Tanner
+    graph on a planar chip
+  - Physical gate error rates low enough that the code's logical error rate is below
+    the physical error rate (i.e., below the code's pseudo-threshold)
+  - A CSS-compatible algebraic code construction whose parity-check matrices satisfy
+    the commutation condition H_X H_Z^T = 0 (mod 2)
   produces:
-  - A logical encoding with k logical qubits packed into n physical data qubits where k/n is constant
-    (not vanishing with distance), enabling sublinear resource scaling
-  - Measured error syndromes from weight-w stabilizer measurements, decodable by belief-propagation with
-    ordered-statistics post-processing
+  - A logical encoding with k logical qubits packed into n physical data qubits where
+    k/n is constant (not vanishing with distance), enabling sublinear resource scaling
+  - Measured error syndromes from weight-w stabilizer measurements, decodable by belief-propagation
+    with ordered-statistics post-processing
   conflicts_with:
-  - Hardware restricted to nearest-neighbor-only connectivity on a planar lattice, which cannot embed
-    the nonlocal check operators of high-degree qLDPC codes
-  - Physical error rates above the code's pseudo-threshold, where increasing code distance amplifies rather
-    than suppresses logical error
+  - Hardware restricted to nearest-neighbor-only connectivity on a planar lattice,
+    which cannot embed the nonlocal check operators of high-degree qLDPC codes
+  - Physical error rates above the code's pseudo-threshold, where increasing code
+    distance amplifies rather than suppresses logical error
 operator_card:
   operator_class: error_correction_or_channel_polarization
-  abstract_form: 'Encode k logical information carriers into n physical carriers via an algebraically
-    constructed CSS code whose parity-check matrices are derived from bivariate polynomial commutation
-    identities, then repeatedly measure weight-w stabilizers via entangling gate layers and decode syndromes
-    to suppress logical error below physical error.
+  abstract_form: 'Encode k logical information carriers into n physical carriers via
+    an algebraically constructed CSS code whose parity-check matrices are derived
+    from bivariate polynomial commutation identities, then repeatedly measure weight-w
+    stabilizers via entangling gate layers and decode syndromes to suppress logical
+    error below physical error.
 
     '
-  before_state: 'A set of n noisy physical carriers, each subject to local stochastic noise at rate p,
-    with no redundancy or correlation protecting the encoded information.
+  before_state: 'A set of n noisy physical carriers, each subject to local stochastic
+    noise at rate p, with no redundancy or correlation protecting the encoded information.
 
     '
-  obstacle: 'The Tanner graph of a high-rate qLDPC code has degree w > 4, requiring nonlocal connectivity
-    that cannot be embedded on a planar nearest-neighbor architecture; additionally, geometric-local codes
-    (e.g., surface codes) achieve only O(1/d^2) encoding rate, making large-scale logical encoding prohibitively
-    expensive in physical qubit count.
+  obstacle: 'The Tanner graph of a high-rate qLDPC code has degree w > 4, requiring
+    nonlocal connectivity that cannot be embedded on a planar nearest-neighbor architecture;
+    additionally, geometric-local codes (e.g., surface codes) achieve only O(1/d^2)
+    encoding rate, making large-scale logical encoding prohibitively expensive in
+    physical qubit count.
 
     '
-  transformation: '(1) Construct CSS parity-check matrices H_X = [A|B], H_Z = [B^T|A^T] from bivariate
-    polynomials over cyclic-shift matrices, guaranteeing H_X H_Z^T = 0 (mod 2) by algebraic identity.
-    (2) Embed the resulting degree-w Tanner graph onto a planar chip using multi-length-range couplers
-    that realize torus connectivity. (3) Measure each weight-w stabilizer by sequentially applying w entangling
-    gates between one ancilla and w data qubits across multiple non-overlapping gate layers. (4) Decode
-    temporal syndrome differences with belief-propagation plus ordered-statistics to infer the most likely
-    error chain and correct logical errors.
+  transformation: '(1) Construct CSS parity-check matrices H_X = [A|B], H_Z = [B^T|A^T]
+    from bivariate polynomials over cyclic-shift matrices, guaranteeing H_X H_Z^T
+    = 0 (mod 2) by algebraic identity. (2) Embed the resulting degree-w Tanner graph
+    onto a planar chip using multi-length-range couplers that realize torus connectivity.
+    (3) Measure each weight-w stabilizer by sequentially applying w entangling gates
+    between one ancilla and w data qubits across multiple non-overlapping gate layers.
+    (4) Decode temporal syndrome differences with belief-propagation plus ordered-statistics
+    to infer the most likely error chain and correct logical errors.
 
     '
-  invariant_exploited: 'The commutativity of the stabilizer group (H_X H_Z^T = 0 mod 2) is guaranteed
-    by the algebraic structure of bivariate polynomials evaluated at commuting cyclic-shift operators,
-    ensuring a valid Abelian subgroup of the Pauli group without case-by-case verification.
+  invariant_exploited: 'The commutativity of the stabilizer group (H_X H_Z^T = 0 mod
+    2) is guaranteed by the algebraic structure of bivariate polynomials evaluated
+    at commuting cyclic-shift operators, ensuring a valid Abelian subgroup of the
+    Pauli group without case-by-case verification.
 
     '
-  cost_paid: 'Hardware cost: custom multi-length couplers (up to 6.5 mm) and air-bridges on a planar chip,
-    adding fabrication complexity. Circuit depth cost: each weight-6 stabilizer measurement requires 7
-    layers of non-overlapping CZ gates plus 8 layers of single-qubit gates, increasing circuit duration
-    and exposure to decoherence. Decoding cost: BP-OSD with up to 10,000 iterations and OSD-CS search
-    depth 7. Current physical error rates remain above the pseudo-threshold (s ≈ 0.5 needed), so increasing
-    code distance does not yet suppress logical error.
+  cost_paid: 'Hardware cost: custom multi-length couplers (up to 6.5 mm) and air-bridges
+    on a planar chip, adding fabrication complexity. Circuit depth cost: each weight-6
+    stabilizer measurement requires 7 layers of non-overlapping CZ gates plus 8 layers
+    of single-qubit gates, increasing circuit duration and exposure to decoherence.
+    Decoding cost: BP-OSD with up to 10,000 iterations and OSD-CS search depth 7.
+    Current physical error rates remain above the pseudo-threshold (s ≈ 0.5 needed),
+    so increasing code distance does not yet suppress logical error.
 
     '
   preconditions:
-  - Physical substrate must support programmable long-range couplings enabling planar embedding of a degree-w
-    Tanner graph
-  - Code construction must satisfy the CSS commutation condition H_X H_Z^T = 0 (mod 2)
-  - Physical gate fidelities must be sufficiently high that syndrome extraction does not dominate the
-    logical error budget
-  - A decoder (e.g., BP-OSD) must be available that operates on the circuit-level noise model of the specific
-    stabilizer measurement circuit
+  - Physical substrate must support programmable long-range couplings enabling planar
+    embedding of a degree-w Tanner graph
+  - Code construction must satisfy the CSS commutation condition H_X H_Z^T = 0 (mod
+    2)
+  - Physical gate fidelities must be sufficiently high that syndrome extraction does
+    not dominate the logical error budget
+  - A decoder (e.g., BP-OSD) must be available that operates on the circuit-level
+    noise model of the specific stabilizer measurement circuit
   failure_modes:
-  - If physical error rates exceed the pseudo-threshold, logical error rate increases with code distance
-    rather than decreasing, negating the encoding advantage
-  - Crosstalk and unmodeled hardware imperfections create a gap between simulated and experimental logical
-    error rates
-  - Universal fault-tolerant logical gate sets remain undemonstrated, limiting the codes to passive memory
-    without active computation
-  - If hardware connectivity is restricted to nearest-neighbor only, the high-degree Tanner graph cannot
-    be embedded without SWAP overhead that destroys the encoding-rate advantage
+  - If physical error rates exceed the pseudo-threshold, logical error rate increases
+    with code distance rather than decreasing, negating the encoding advantage
+  - Crosstalk and unmodeled hardware imperfections create a gap between simulated
+    and experimental logical error rates
+  - Universal fault-tolerant logical gate sets remain undemonstrated, limiting the
+    codes to passive memory without active computation
+  - If hardware connectivity is restricted to nearest-neighbor only, the high-degree
+    Tanner graph cannot be embedded without SWAP overhead that destroys the encoding-rate
+    advantage
 sources:
 - id: ARXIV-2505.09684
   title: Demonstration of low-overhead quantum error correction codes
@@ -186,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

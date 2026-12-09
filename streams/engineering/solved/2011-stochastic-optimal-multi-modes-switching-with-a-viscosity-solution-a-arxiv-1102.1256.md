@@ -12,125 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d67b81e09c3c9e0c554ab67a055b82e9a0e8701191e9d90f03d0af8a60f4efaf
-one_sentence_insight: The value functions for optimal multi-mode switching form the unique viscosity solution
-  to a coupled system of variational PDE inequalities with inter-connected obstacles.
-the_trick: The proof couples a probabilistic Verification Theorem—expressed via Snell envelopes of backward
-  stochastic differential equations—with a PDE viscosity solution framework, bridging the two worlds through
-  the Markovian structure of the underlying state process. This allows each mode's obstacle to depend
-  on other modes' value functions while still establishing uniqueness via dynamic programming and polynomial-growth
+one_sentence_insight: The value functions for optimal multi-mode switching form the
+  unique viscosity solution to a coupled system of variational PDE inequalities with
+  inter-connected obstacles.
+the_trick: The proof couples a probabilistic Verification Theorem—expressed via Snell
+  envelopes of backward stochastic differential equations—with a PDE viscosity solution
+  framework, bridging the two worlds through the Markovian structure of the underlying
+  state process. This allows each mode's obstacle to depend on other modes' value
+  functions while still establishing uniqueness via dynamic programming and polynomial-growth
   estimates.
-counterfactual: Without the viscosity solution approach, the inter-connected obstacle system cannot be
-  handled by classical PDE comparison principles, and uniqueness of the value function vector would remain
-  unproven. The fixed-point coupling between modes prevents direct application of standard viscosity comparison
-  theorems.
+counterfactual: Without the viscosity solution approach, the inter-connected obstacle
+  system cannot be handled by classical PDE comparison principles, and uniqueness
+  of the value function vector would remain unproven. The fixed-point coupling between
+  modes prevents direct application of standard viscosity comparison theorems.
 enabling_conditions:
-- Switching costs are non-negative (g_ij >= 0) rather than strictly positive, with round-trip cost condition
-  g_ij + g_ji > alpha > 0 to prevent infinite oscillation.
-- The state process X_t is a Markov diffusion with Lipschitz coefficients, enabling the probabilistic-to-PDE
-  bridge.
-- Running profits and switching costs satisfy a polynomial growth condition |v_i(t,x)| <= C(1 + |x|^gamma).
+- Switching costs are non-negative (g_ij >= 0) rather than strictly positive, with
+  round-trip cost condition g_ij + g_ji > alpha > 0 to prevent infinite oscillation.
+- The state process X_t is a Markov diffusion with Lipschitz coefficients, enabling
+  the probabilistic-to-PDE bridge.
+- Running profits and switching costs satisfy a polynomial growth condition |v_i(t,x)|
+  <= C(1 + |x|^gamma).
 problem_structure:
-  objects: A finite-horizon stochastic control problem with m discrete modes, a Markov diffusion state
-    process X_t, mode-dependent running profit functions psi_i(t,x), and pairwise switching cost functions
-    g_ij(t,x) >= 0.
-  unknown: The vector of value functions (v^1, ..., v^m), each giving the maximal expected profit starting
-    in mode i at state (t,x), and the optimal switching strategy (stopping times and mode choices).
-  constraints: Switching costs are non-negative but may be zero; round-trip costs must satisfy g_ij +
-    g_ji > alpha > 0; value functions must be continuous with polynomial growth; the active mode is piecewise
-    constant on [0,T].
-  objective: Maximize total expected profit over [0,T] by choosing optimal switching times and target
-    modes, and prove the value function is the unique viscosity solution to the coupled PDE system.
-  regime: Finite horizon [0,T], finite number of modes m, general Markov diffusion state with possibly
-    degenerate diffusion coefficient, switching costs possibly zero (relaxed regime).
-  invariants: The Snell envelope recursion for each mode's value process Y^i_t is preserved; the inter-connected
-    obstacle structure v_i = max_{j != i}(-g_ij + v_j) is maintained; the terminal condition v_i(T,x)
-    = 0 holds.
+  objects: A finite-horizon stochastic control problem with m discrete modes, a Markov
+    diffusion state process X_t, mode-dependent running profit functions psi_i(t,x),
+    and pairwise switching cost functions g_ij(t,x) >= 0.
+  unknown: The vector of value functions (v^1, ..., v^m), each giving the maximal
+    expected profit starting in mode i at state (t,x), and the optimal switching strategy
+    (stopping times and mode choices).
+  constraints: Switching costs are non-negative but may be zero; round-trip costs
+    must satisfy g_ij + g_ji > alpha > 0; value functions must be continuous with
+    polynomial growth; the active mode is piecewise constant on [0,T].
+  objective: Maximize total expected profit over [0,T] by choosing optimal switching
+    times and target modes, and prove the value function is the unique viscosity solution
+    to the coupled PDE system.
+  regime: Finite horizon [0,T], finite number of modes m, general Markov diffusion
+    state with possibly degenerate diffusion coefficient, switching costs possibly
+    zero (relaxed regime).
+  invariants: The Snell envelope recursion for each mode's value process Y^i_t is
+    preserved; the inter-connected obstacle structure v_i = max_{j != i}(-g_ij + v_j)
+    is maintained; the terminal condition v_i(T,x) = 0 holds.
 failed_attempts:
-- approach: Djehiche et al. probabilistic solution requiring strictly positive switching costs
+- approach: Djehiche et al. probabilistic solution requiring strictly positive switching
+    costs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The approach required switching costs to be strictly positive (g_ij > alpha > 0), which
-    rules out realistic scenarios where switching between certain modes is nearly free, and does not extend
-    to the relaxed non-negative cost regime.
+  why_it_failed: The approach required switching costs to be strictly positive (g_ij
+    > alpha > 0), which rules out realistic scenarios where switching between certain
+    modes is nearly free, and does not extend to the relaxed non-negative cost regime.
   span: s:008
 - approach: El Asri and Hamadène PDE approach under strict positivity constraint
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The PDE approach operated under the same strict positivity constraint on switching costs,
-    preventing it from handling the case where g_ij can be zero and the inter-connected obstacle system
-    becomes a fixed-point coupling that blocks standard viscosity comparison theorems.
+  why_it_failed: The PDE approach operated under the same strict positivity constraint
+    on switching costs, preventing it from handling the case where g_ij can be zero
+    and the inter-connected obstacle system becomes a fixed-point coupling that blocks
+    standard viscosity comparison theorems.
   span: s:008
 - approach: Hamadène and Zhang backward SDEs with oblique reflections
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While this approach relaxed the condition to g_ij >= 0, in the general case the optimal
-    strategy may not exist, meaning the problem is ill-posed without additional structure such as the
-    round-trip cost condition or viscosity uniqueness framework.
+  why_it_failed: While this approach relaxed the condition to g_ij >= 0, in the general
+    case the optimal strategy may not exist, meaning the problem is ill-posed without
+    additional structure such as the round-trip cost condition or viscosity uniqueness
+    framework.
   span: s:009
 operator_interface:
   requires:
-  - A finite set of m modes with pairwise switching costs g_ij >= 0 satisfying round-trip positivity g_ij
-    + g_ji > alpha > 0
+  - A finite set of m modes with pairwise switching costs g_ij >= 0 satisfying round-trip
+    positivity g_ij + g_ji > alpha > 0
   - Underlying state process X_t is a Markov diffusion with Lipschitz coefficients
   - Running profit psi_i and switching costs g_ij satisfy polynomial growth condition
   produces:
-  - A unique continuous viscosity solution (v^1,...,v^m) to a system of m variational PDE inequalities
-    with interconnected obstacles
-  - An optimal admissible switching strategy (tau*, xi*) achieving the supremum of expected profit with
-    finitely many switches
+  - A unique continuous viscosity solution (v^1,...,v^m) to a system of m variational
+    PDE inequalities with interconnected obstacles
+  - An optimal admissible switching strategy (tau*, xi*) achieving the supremum of
+    expected profit with finitely many switches
   conflicts_with:
-  - Round-trip switching cost condition g_ij + g_ji > alpha violated (allows infinite oscillation at zero
-    net cost)
+  - Round-trip switching cost condition g_ij + g_ji > alpha violated (allows infinite
+    oscillation at zero net cost)
   - Coefficients of the diffusion fail Lipschitz continuity
   - Running profit or switching costs grow faster than polynomially
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'A system of m mutually coupled obstacle problems is shown to admit a unique viscosity
-    solution by proving that the vector of value functions is the fixed point of a coupled Snell-envelope
-    operator, then transferring uniqueness from the probabilistic dynamic programming principle to the
-    PDE viscosity framework.
+  abstract_form: 'A system of m mutually coupled obstacle problems is shown to admit
+    a unique viscosity solution by proving that the vector of value functions is the
+    fixed point of a coupled Snell-envelope operator, then transferring uniqueness
+    from the probabilistic dynamic programming principle to the PDE viscosity framework.
 
     '
-  before_state: 'm interdependent decision problems, each with its own value function, coupled through
-    obstacle conditions where each obstacle depends on all other modes'' value functions; switching costs
-    may be zero, permitting infinitely many transitions in finite time.
+  before_state: 'm interdependent decision problems, each with its own value function,
+    coupled through obstacle conditions where each obstacle depends on all other modes''
+    value functions; switching costs may be zero, permitting infinitely many transitions
+    in finite time.
 
     '
-  obstacle: 'The inter-connected obstacle structure (each mode''s obstacle is a function of all other
-    modes'' values) prevents direct application of standard PDE comparison principles, and without strict
-    cost separation the optimal strategy may not exist or may require infinitely many switches.
+  obstacle: 'The inter-connected obstacle structure (each mode''s obstacle is a function
+    of all other modes'' values) prevents direct application of standard PDE comparison
+    principles, and without strict cost separation the optimal strategy may not exist
+    or may require infinitely many switches.
 
     '
-  transformation: '(1) Characterize each mode''s value function via a Snell envelope recursion (probabilistic
-    fixed point over stopping times). (2) Bridge to PDE via the Markov property, yielding a system of
-    m variational inequalities with interconnected obstacles. (3) Prove uniqueness of the viscosity solution
-    in the class of continuous polynomial-growth functions using the dynamic programming principle, establishing
+  transformation: '(1) Characterize each mode''s value function via a Snell envelope
+    recursion (probabilistic fixed point over stopping times). (2) Bridge to PDE via
+    the Markov property, yielding a system of m variational inequalities with interconnected
+    obstacles. (3) Prove uniqueness of the viscosity solution in the class of continuous
+    polynomial-growth functions using the dynamic programming principle, establishing
     the coupled system as a well-posed fixed point.
 
     '
-  invariant_exploited: 'The Markov structure of the underlying state process provides the algebraic bridge
-    between the probabilistic Snell-envelope fixed point and the PDE viscosity solution, allowing the
-    dynamic programming principle to enforce uniqueness where classical comparison theorems fail due to
-    inter-mode coupling.
+  invariant_exploited: 'The Markov structure of the underlying state process provides
+    the algebraic bridge between the probabilistic Snell-envelope fixed point and
+    the PDE viscosity solution, allowing the dynamic programming principle to enforce
+    uniqueness where classical comparison theorems fail due to inter-mode coupling.
 
     '
-  cost_paid: 'Requires polynomial growth bounds on all profit and cost functions, Lipschitz continuity
-    of diffusion coefficients, and the round-trip cost condition g_ij + g_ji > alpha > 0 to prevent degenerate
-    infinite oscillation; uniqueness is established only in the restricted class of continuous functions
-    with polynomial growth.
+  cost_paid: 'Requires polynomial growth bounds on all profit and cost functions,
+    Lipschitz continuity of diffusion coefficients, and the round-trip cost condition
+    g_ij + g_ji > alpha > 0 to prevent degenerate infinite oscillation; uniqueness
+    is established only in the restricted class of continuous functions with polynomial
+    growth.
 
     '
   preconditions:
-  - Finite number of modes m with pairwise switching costs satisfying g_ij >= 0 and round-trip positivity
-    g_ij + g_ji > alpha > 0
-  - Underlying state process is a Markov diffusion with Lipschitz drift and diffusion coefficients
+  - Finite number of modes m with pairwise switching costs satisfying g_ij >= 0 and
+    round-trip positivity g_ij + g_ji > alpha > 0
+  - Underlying state process is a Markov diffusion with Lipschitz drift and diffusion
+    coefficients
   - Running profit and switching costs satisfy polynomial growth conditions
   failure_modes:
-  - Round-trip cost condition violated, allowing zero-cost oscillation between two modes and rendering
-    the optimal strategy ill-posed (infinitely many switches in finite time)
-  - Diffusion coefficients not Lipschitz, breaking the Markov-to-PDE bridge and viscosity uniqueness argument
-  - Super-polynomial growth of profit or cost functions, placing the value function outside the uniqueness
-    class
+  - Round-trip cost condition violated, allowing zero-cost oscillation between two
+    modes and rendering the optimal strategy ill-posed (infinitely many switches in
+    finite time)
+  - Diffusion coefficients not Lipschitz, breaking the Markov-to-PDE bridge and viscosity
+    uniqueness argument
+  - Super-polynomial growth of profit or cost functions, placing the value function
+    outside the uniqueness class
 sources:
 - id: ARXIV-1102.1256
   title: Stochastic Optimal Multi-Modes Switching with a Viscosity Solution Approach
@@ -177,6 +193,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

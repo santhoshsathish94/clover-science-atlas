@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2606.13556
 kind: solved_problem
-title: Is It You or Your Environment? A Bayesian Inference Framework for Genomically-Anchored Personalized
-  Physiological Interpretation
+title: Is It You or Your Environment? A Bayesian Inference Framework for Genomically-Anchored
+  Personalized Physiological Interpretation
 year: 2026
 streams:
 - biology-genetics
@@ -13,152 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4cc250f86fd7e9652f189d4bb053e416adc4790951c9fdefc1b7b681ece453ba
-one_sentence_insight: A person's fixed germline genotype provides a day-zero Bayesian prior for their
-  physiological set point, eliminating the cold-start problem before any behavioral data exist.
-the_trick: Decompose every observed physiological reading into a genetic expectation and a residual, so
-  the residual is by construction non-constitutional and therefore candidate-causal—immune to reverse
-  causation because genotype cannot be altered by downstream physiology. As longitudinal data accrue,
-  a prior-decay architecture smoothly transitions from genome-dominated to empirical-baseline-dominated
-  inference, with the genetic anchor retaining a non-zero interpretive floor.
-counterfactual: 'Without the genetic anchor, two people showing identical HRV of 55 ms—one constitutionally
-  high (set point 80 ms) and one constitutionally low (set point 30 ms)—are indistinguishable under population
-  norms, yet they require opposite causal interpretations: suppression versus environmental support. No
-  amount of additional data collection fixes the fact that population norms are the wrong reference for
+one_sentence_insight: A person's fixed germline genotype provides a day-zero Bayesian
+  prior for their physiological set point, eliminating the cold-start problem before
+  any behavioral data exist.
+the_trick: Decompose every observed physiological reading into a genetic expectation
+  and a residual, so the residual is by construction non-constitutional and therefore
+  candidate-causal—immune to reverse causation because genotype cannot be altered
+  by downstream physiology. As longitudinal data accrue, a prior-decay architecture
+  smoothly transitions from genome-dominated to empirical-baseline-dominated inference,
+  with the genetic anchor retaining a non-zero interpretive floor.
+counterfactual: 'Without the genetic anchor, two people showing identical HRV of 55
+  ms—one constitutionally high (set point 80 ms) and one constitutionally low (set
+  point 30 ms)—are indistinguishable under population norms, yet they require opposite
+  causal interpretations: suppression versus environmental support. No amount of additional
+  data collection fixes the fact that population norms are the wrong reference for
   any given individual.'
 enabling_conditions:
-- Genotype is fixed at conception and exogenous to downstream physiology, licensing it as a causal anchor
-  immune to reverse causation.
-- Published GWAS effect sizes exist for the physiological trait of interest, enabling polygenic score
-  estimation of a constitutional set point.
-- Evidence grading can propagate directly into uncertainty (sigma_G^2), allowing strong-evidence domains
-  to anchor tightly and weak-evidence domains to widen honestly.
-- A prior-decay schedule w(t) with a non-zero floor w_min can be defined to transition from genome-dominated
-  to empirical-baseline-dominated inference over time.
+- Genotype is fixed at conception and exogenous to downstream physiology, licensing
+  it as a causal anchor immune to reverse causation.
+- Published GWAS effect sizes exist for the physiological trait of interest, enabling
+  polygenic score estimation of a constitutional set point.
+- Evidence grading can propagate directly into uncertainty (sigma_G^2), allowing strong-evidence
+  domains to anchor tightly and weak-evidence domains to widen honestly.
+- A prior-decay schedule w(t) with a non-zero floor w_min can be defined to transition
+  from genome-dominated to empirical-baseline-dominated inference over time.
 problem_structure:
-  objects: Individual germline genotype G (fixed risk-allele counts g_i ∈ {0,1,2} across loci), GWAS effect
-    sizes β_i, continuous physiological measurements P (e.g., HRV in ms), population mean μ, and a time-varying
-    empirical baseline P̄_t.
-  unknown: The individual's constitutional physiological set point Ĝ at day zero, and the time-evolving
-    set-point estimate Ĝ_t that transitions from genomic to empirical dominance as longitudinal data accumulate.
-  constraints: Genotype is exogenous (no incoming causal edges from downstream physiology). SNP heritability
-    is substantially lower than twin heritability (e.g., 14% vs 40–50% for chronotype), reflecting missing
-    heritability from rare variants, structural variation, dominance, and gene–environment interaction.
-    Ancestry mismatch between GWAS discovery and target population inflates uncertainty.
-  objective: Produce a personalized reference point (day-zero anchor) that is informative enough to flag
-    meaningful deviations from constitutional baseline, while honestly reflecting the weak and uncertain
-    nature of polygenic predictions through calibrated uncertainty propagation.
-  regime: Cold-start regime (t ≈ 0) where no longitudinal behavioral data exist, transitioning to a long-baseline
-    regime (t → ∞) where empirical data dominate but the genetic anchor retains a non-zero interpretive
-    floor.
-  invariants: Genotype G is invariant over a person's lifetime—no downstream behavior, environment, or
-    physiological state can alter germline sequence. The deviation δ = P − Ĝ is by construction non-constitutional
-    and therefore candidate-causal. The prior-decay weight w(t) is monotonically decreasing from 1 toward
-    w_min > 0.
+  objects: Individual germline genotype G (fixed risk-allele counts g_i ∈ {0,1,2}
+    across loci), GWAS effect sizes β_i, continuous physiological measurements P (e.g.,
+    HRV in ms), population mean μ, and a time-varying empirical baseline P̄_t.
+  unknown: The individual's constitutional physiological set point Ĝ at day zero,
+    and the time-evolving set-point estimate Ĝ_t that transitions from genomic to
+    empirical dominance as longitudinal data accumulate.
+  constraints: Genotype is exogenous (no incoming causal edges from downstream physiology).
+    SNP heritability is substantially lower than twin heritability (e.g., 14% vs 40–50%
+    for chronotype), reflecting missing heritability from rare variants, structural
+    variation, dominance, and gene–environment interaction. Ancestry mismatch between
+    GWAS discovery and target population inflates uncertainty.
+  objective: Produce a personalized reference point (day-zero anchor) that is informative
+    enough to flag meaningful deviations from constitutional baseline, while honestly
+    reflecting the weak and uncertain nature of polygenic predictions through calibrated
+    uncertainty propagation.
+  regime: Cold-start regime (t ≈ 0) where no longitudinal behavioral data exist, transitioning
+    to a long-baseline regime (t → ∞) where empirical data dominate but the genetic
+    anchor retains a non-zero interpretive floor.
+  invariants: Genotype G is invariant over a person's lifetime—no downstream behavior,
+    environment, or physiological state can alter germline sequence. The deviation
+    δ = P − Ĝ is by construction non-constitutional and therefore candidate-causal.
+    The prior-decay weight w(t) is monotonically decreasing from 1 toward w_min >
+    0.
 failed_attempts:
 - approach: Population norms as reference for individual physiological interpretation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Population norms answer whether a reading is typical at the group level but cannot determine
-    whether it is typical for a specific individual; a person whose constitutional autonomic tone sits
-    near the 90th percentile will look normal on every population table even when their signal has been
-    severely suppressed, making the clinically important signal invisible.
+  why_it_failed: Population norms answer whether a reading is typical at the group
+    level but cannot determine whether it is typical for a specific individual; a
+    person whose constitutional autonomic tone sits near the 90th percentile will
+    look normal on every population table even when their signal has been severely
+    suppressed, making the clinically important signal invisible.
   span: s:004
 - approach: Longitudinal personal baseline as sole reference
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: A personal behavioral baseline does not exist at first contact, requiring approximately
-    7–30 days of consistent data per signal before it stabilizes; during that cold-start window every
-    false attribution can seed incorrect causal hypotheses that persist long after the baseline has stabilized.
+  why_it_failed: A personal behavioral baseline does not exist at first contact, requiring
+    approximately 7–30 days of consistent data per signal before it stabilizes; during
+    that cold-start window every false attribution can seed incorrect causal hypotheses
+    that persist long after the baseline has stabilized.
   span: s:005
 - approach: Candidate-gene determinism (COMT, SLC6A4, DRD2 named-gene hypotheses)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Decades of behavioral genomics sought to explain individual differences through named
-    candidate genes selected for mechanistic plausibility, but a landmark pre-registered analysis of 18
-    historically prominent candidate-gene hypotheses found no support across multiple large samples, rendering
-    naive candidate-gene determinism unusable as a genomic anchor.
+  why_it_failed: Decades of behavioral genomics sought to explain individual differences
+    through named candidate genes selected for mechanistic plausibility, but a landmark
+    pre-registered analysis of 18 historically prominent candidate-gene hypotheses
+    found no support across multiple large samples, rendering naive candidate-gene
+    determinism unusable as a genomic anchor.
   span: s:016
 operator_interface:
   requires:
-  - A fixed, immutable anchor variable that is causally upstream of all downstream observables (no incoming
-    edges in the causal DAG)
-  - Published effect-size estimates (β_i) for the anchor variable's loci, with known uncertainty σ_G²
-    per locus
-  - A continuous downstream observable P whose constitutional baseline is unknown at first contact
-  - A prior-decay schedule w(t) with a non-zero floor w_min governing the transition from anchor-dominated
-    to empirical-baseline-dominated inference
+  - A fixed, immutable anchor variable that is causally upstream of all downstream
+    observables (no incoming edges in the causal DAG)
+  - Published effect-size estimates (β_i) for the anchor variable's loci, with known
+    uncertainty σ_G² per locus
+  - A continuous downstream observable P whose constitutional baseline is unknown
+    at first contact
+  - A prior-decay schedule w(t) with a non-zero floor w_min governing the transition
+    from anchor-dominated to empirical-baseline-dominated inference
   produces:
-  - A signed deviation δ = P − Ĝ that is by construction non-constitutional and therefore candidate-causal
-    (immune to reverse causation)
-  - A time-evolving set-point estimate Ĝ_t that transitions from anchor-dominated to empirical-baseline-dominated
-    as longitudinal data accrue
-  - Evidence-graded uncertainty bands σ_G² that widen or narrow per domain based on effect-size reliability
+  - A signed deviation δ = P − Ĝ that is by construction non-constitutional and therefore
+    candidate-causal (immune to reverse causation)
+  - A time-evolving set-point estimate Ĝ_t that transitions from anchor-dominated
+    to empirical-baseline-dominated as longitudinal data accrue
+  - Evidence-graded uncertainty bands σ_G² that widen or narrow per domain based on
+    effect-size reliability
   conflicts_with:
-  - When the anchor variable's effect sizes are too small relative to measurement noise (β_i ≈ 0), the
-    anchor collapses to the population mean and provides no individualizing signal
-  - When the anchor variable is not truly exogenous (e.g., somatic mutation, epigenetic drift), the reverse-causation
-    immunity is violated
-  - When the downstream observable's constitutional component is dominated by non-additive genetic architecture
-    (epistasis, structural variants) not captured by the additive anchor model
+  - When the anchor variable's effect sizes are too small relative to measurement
+    noise (β_i ≈ 0), the anchor collapses to the population mean and provides no individualizing
+    signal
+  - When the anchor variable is not truly exogenous (e.g., somatic mutation, epigenetic
+    drift), the reverse-causation immunity is violated
+  - When the downstream observable's constitutional component is dominated by non-additive
+    genetic architecture (epistasis, structural variants) not captured by the additive
+    anchor model
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Decompose an observable into a fixed exogenous anchor plus a residual, so the residual
-    is immune to reverse causation by construction and serves as a candidate-causal signal from the first
-    observation.
+  abstract_form: 'Decompose an observable into a fixed exogenous anchor plus a residual,
+    so the residual is immune to reverse causation by construction and serves as a
+    candidate-causal signal from the first observation.
 
     '
-  before_state: 'A stream of downstream observables P_t with no individualized reference; population norms
-    are available but are the wrong reference for any given individual; no longitudinal personal baseline
-    exists at first contact (cold-start).
+  before_state: 'A stream of downstream observables P_t with no individualized reference;
+    population norms are available but are the wrong reference for any given individual;
+    no longitudinal personal baseline exists at first contact (cold-start).
 
     '
-  obstacle: 'The constitutional (trait-like) component of each observation is confounded with the state-like
-    (environment-driven) component, and no amount of additional data collection fixes the fact that population
-    norms are the wrong reference for a specific individual—creating a cold-start problem where early
-    false attributions persist.
+  obstacle: 'The constitutional (trait-like) component of each observation is confounded
+    with the state-like (environment-driven) component, and no amount of additional
+    data collection fixes the fact that population norms are the wrong reference for
+    a specific individual—creating a cold-start problem where early false attributions
+    persist.
 
     '
-  transformation: 'Compute an exogenous anchor Ĝ = μ + Σ_i β_i g_i from immutable upstream variables;
-    represent it as uncertain Ĝ ~ N(μ_G, σ_G²); define the residual δ = P − Ĝ ~ N(P − μ_G, σ_G² + σ_ε²);
-    apply a prior-decay blend Ĝ_t = w(t)·Ĝ_genomic + [1 − w(t)]·P̄_t with w(t) → w_min > 0 as t → ∞, so
-    the anchor retains a non-zero interpretive role even after empirical baseline stabilizes.
+  transformation: 'Compute an exogenous anchor Ĝ = μ + Σ_i β_i g_i from immutable
+    upstream variables; represent it as uncertain Ĝ ~ N(μ_G, σ_G²); define the residual
+    δ = P − Ĝ ~ N(P − μ_G, σ_G² + σ_ε²); apply a prior-decay blend Ĝ_t = w(t)·Ĝ_genomic
+    + [1 − w(t)]·P̄_t with w(t) → w_min > 0 as t → ∞, so the anchor retains a non-zero
+    interpretive role even after empirical baseline stabilizes.
 
     '
-  invariant_exploited: 'The anchor variable sits at the root of the causal DAG with zero incoming edges—no
-    downstream process can alter it—making the residual δ = P − Ĝ immune to reverse causation by structural
-    fiat (the same exogeneity property that licenses instrumental-variable identification).
+  invariant_exploited: 'The anchor variable sits at the root of the causal DAG with
+    zero incoming edges—no downstream process can alter it—making the residual δ =
+    P − Ĝ immune to reverse causation by structural fiat (the same exogeneity property
+    that licenses instrumental-variable identification).
 
     '
-  cost_paid: 'The additive anchor captures only a fraction of total constitutional variance (SNP heritability
-    is typically ~half twin heritability); uncertainty σ_G² is inflated by sampling error in β_i, unobserved
-    heritability, and cross-population transfer; the prior-decay schedule w(t) and floor w_min are implementation
-    choices without a universally optimal form; weak-evidence domains contribute negligible individualizing
-    signal beyond the population mean.
+  cost_paid: 'The additive anchor captures only a fraction of total constitutional
+    variance (SNP heritability is typically ~half twin heritability); uncertainty
+    σ_G² is inflated by sampling error in β_i, unobserved heritability, and cross-population
+    transfer; the prior-decay schedule w(t) and floor w_min are implementation choices
+    without a universally optimal form; weak-evidence domains contribute negligible
+    individualizing signal beyond the population mean.
 
     '
   preconditions:
-  - The anchor variable must be fixed at or before birth and causally upstream of all downstream observables
-    (zero incoming causal edges)
-  - Published additive effect sizes β_i with quantified uncertainty must exist for the anchor variable's
-    contributing loci
-  - The downstream observable must have a measurable constitutional (trait-like) component that the anchor
-    can partially capture
-  - The prior-decay schedule w(t) must be specified with a non-zero floor w_min to prevent complete abandonment
-    of the anchor
+  - The anchor variable must be fixed at or before birth and causally upstream of
+    all downstream observables (zero incoming causal edges)
+  - Published additive effect sizes β_i with quantified uncertainty must exist for
+    the anchor variable's contributing loci
+  - The downstream observable must have a measurable constitutional (trait-like) component
+    that the anchor can partially capture
+  - The prior-decay schedule w(t) must be specified with a non-zero floor w_min to
+    prevent complete abandonment of the anchor
   failure_modes:
-  - When all β_i ≈ 0 (weak-evidence domain), the anchor collapses to the population mean and the residual
-    reduces to the original population-norm deviation—no individualization gain
-  - When the anchor variable is not truly immutable (e.g., somatic mutation, epigenetic modification),
-    the exogeneity invariant is violated and the residual inherits reverse-causation confounding
-  - When constitutional variance is dominated by non-additive genetic architecture (epistasis, structural
-    variants, rare variants), the additive anchor systematically underestimates σ_G² and over-attributes
-    deviation to environmental causes
-  - When the anchor variable's effect sizes are estimated in a population genetically distant from the
-    target individual, σ_G² inflates and the anchor becomes uninformative (ancestry-mismatch degradation)
+  - When all β_i ≈ 0 (weak-evidence domain), the anchor collapses to the population
+    mean and the residual reduces to the original population-norm deviation—no individualization
+    gain
+  - When the anchor variable is not truly immutable (e.g., somatic mutation, epigenetic
+    modification), the exogeneity invariant is violated and the residual inherits
+    reverse-causation confounding
+  - When constitutional variance is dominated by non-additive genetic architecture
+    (epistasis, structural variants, rare variants), the additive anchor systematically
+    underestimates σ_G² and over-attributes deviation to environmental causes
+  - When the anchor variable's effect sizes are estimated in a population genetically
+    distant from the target individual, σ_G² inflates and the anchor becomes uninformative
+    (ancestry-mismatch degradation)
 sources:
 - id: ARXIV-2606.13556
-  title: Is It You or Your Environment? A Bayesian Inference Framework for Genomically-Anchored Personalized
-    Physiological Interpretation
+  title: Is It You or Your Environment? A Bayesian Inference Framework for Genomically-Anchored
+    Personalized Physiological Interpretation
   url: https://arxiv.org/abs/2606.13556
 solves:
 - P-is-it-you-or-your-environment-a-bayesian-inference-frame
@@ -201,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,145 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 67bf8c4df2efa007b68aa5f9f15525f73d01ba54b714aefe3b09c99f1b5e4fda
-one_sentence_insight: PHENIX unifies fragmented macromolecular crystallography into a single Python-scripted
-  system that automates the entire structure-solution pipeline end-to-end.
-the_trick: A Python scripting layer is made the architectural heart of the system rather than an afterthought,
-  so every major function—data triage, phasing, model building, refinement, validation—is exposed as a
-  Python module accessible through a uniform scripting interface. Numerically heavy kernels are delegated
-  to compiled C++ modules, giving rapid algorithm iteration at the scripting level without sacrificing
-  runtime performance. A shared configuration system (libtbx.phil) and wizard-based chaining let all components
-  exchange data natively, eliminating manual file-format conversions and log-file parsing between steps.
-counterfactual: Without the unified scripting backbone, users remain forced into time-consuming manual
-  file-format conversions between incompatible packages and subjective interpretation of complex numerical
-  data across many separate tools, which is exactly the fragmentation bottleneck PHENIX was built to eliminate.
-  Automation of traditionally manual procedures such as twinning analysis, rotamer correction, and OMIT
-  map generation becomes impossible or extremely laborious.
+one_sentence_insight: PHENIX unifies fragmented macromolecular crystallography into
+  a single Python-scripted system that automates the entire structure-solution pipeline
+  end-to-end.
+the_trick: A Python scripting layer is made the architectural heart of the system
+  rather than an afterthought, so every major function—data triage, phasing, model
+  building, refinement, validation—is exposed as a Python module accessible through
+  a uniform scripting interface. Numerically heavy kernels are delegated to compiled
+  C++ modules, giving rapid algorithm iteration at the scripting level without sacrificing
+  runtime performance. A shared configuration system (libtbx.phil) and wizard-based
+  chaining let all components exchange data natively, eliminating manual file-format
+  conversions and log-file parsing between steps.
+counterfactual: Without the unified scripting backbone, users remain forced into time-consuming
+  manual file-format conversions between incompatible packages and subjective interpretation
+  of complex numerical data across many separate tools, which is exactly the fragmentation
+  bottleneck PHENIX was built to eliminate. Automation of traditionally manual procedures
+  such as twinning analysis, rotamer correction, and OMIT map generation becomes impossible
+  or extremely laborious.
 enabling_conditions:
-- Python interpreted layer providing rapid, uniform access to all crystallographic algorithms
+- Python interpreted layer providing rapid, uniform access to all crystallographic
+  algorithms
 - Compiled C++ modules handling numerically intensive calculations for runtime performance
-- Shared configuration system (libtbx.phil) enabling consistent parameter handling across all components
-- Wizard-based chaining that links individual automated steps into one-step end-to-end pipelines
-- Native data exchange between components without log-file parsing or manual format conversion
+- Shared configuration system (libtbx.phil) enabling consistent parameter handling
+  across all components
+- Wizard-based chaining that links individual automated steps into one-step end-to-end
+  pipelines
+- Native data exchange between components without log-file parsing or manual format
+  conversion
 problem_structure:
-  objects: Macromolecular X-ray diffraction data (reflection amplitudes and phases), atomic coordinate
-    models, electron-density maps, ligand geometries, and noncrystallographic symmetry operators.
-  unknown: The three-dimensional atomic structure of a macromolecule, including phases, model coordinates,
-    ligand placements, and refined positional parameters.
-  constraints: Crystallographic space-group symmetry, noncrystallographic symmetry restraints, data incompleteness
-    (especially systematic), resolution limits, and the phase problem inherent to diffraction experiments.
-  objective: Maximize agreement between the atomic model and observed diffraction data while maintaining
-    physically valid geometry, validated by MolProbity clashscore, Ramachandran statistics, and model-vs-data
-    likelihood metrics.
-  regime: Macromolecular X-ray crystallography at resolutions typically from sub-angstrom to ~3 Å, with
-    varying degrees of data completeness, possible twinning, and optional anomalous signal.
-  invariants: Crystallographic space-group symmetry operations, Friedel pairs (in non-anomalous cases),
-    total electron count per atom, and covalent geometry of standard amino-acid residues.
+  objects: Macromolecular X-ray diffraction data (reflection amplitudes and phases),
+    atomic coordinate models, electron-density maps, ligand geometries, and noncrystallographic
+    symmetry operators.
+  unknown: The three-dimensional atomic structure of a macromolecule, including phases,
+    model coordinates, ligand placements, and refined positional parameters.
+  constraints: Crystallographic space-group symmetry, noncrystallographic symmetry
+    restraints, data incompleteness (especially systematic), resolution limits, and
+    the phase problem inherent to diffraction experiments.
+  objective: Maximize agreement between the atomic model and observed diffraction
+    data while maintaining physically valid geometry, validated by MolProbity clashscore,
+    Ramachandran statistics, and model-vs-data likelihood metrics.
+  regime: Macromolecular X-ray crystallography at resolutions typically from sub-angstrom
+    to ~3 Å, with varying degrees of data completeness, possible twinning, and optional
+    anomalous signal.
+  invariants: Crystallographic space-group symmetry operations, Friedel pairs (in
+    non-anomalous cases), total electron count per atom, and covalent geometry of
+    standard amino-acid residues.
 failed_attempts:
-- approach: Ad hoc scripting added as an afterthought to compiled crystallographic packages
+- approach: Ad hoc scripting added as an afterthought to compiled crystallographic
+    packages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Scripting was bolted on using tools that predate the object-oriented programming era,
-    making the system a severe maintenance burden as it grew and preventing tight integration between
-    components.
+  why_it_failed: Scripting was bolted on using tools that predate the object-oriented
+    programming era, making the system a severe maintenance burden as it grew and
+    preventing tight integration between components.
   span: s:003
-- approach: Manual file-format conversion between separate incompatible crystallographic packages
+- approach: Manual file-format conversion between separate incompatible crystallographic
+    packages
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Users were forced into many time-consuming routine tasks such as manually converting
-    file formats between packages, because no unified data-exchange layer existed between the separate
-    tools.
+  why_it_failed: Users were forced into many time-consuming routine tasks such as
+    manually converting file formats between packages, because no unified data-exchange
+    layer existed between the separate tools.
   span: s:003
-- approach: Isolated interactive 3D graphics sessions for model interpretation and building
+- approach: Isolated interactive 3D graphics sessions for model interpretation and
+    building
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Complex data including models, reflections, and other viewable data could not be exchanged
-    between components without resorting to parsing log files, making automation of traditionally manual
-    procedures either impossible or extremely laborious.
+  why_it_failed: Complex data including models, reflections, and other viewable data
+    could not be exchanged between components without resorting to parsing log files,
+    making automation of traditionally manual procedures either impossible or extremely
+    laborious.
   span: s:005
-- approach: Subjective human interpretation of complex numerical data across many separate software packages
+- approach: Subjective human interpretation of complex numerical data across many
+    separate software packages
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Structure solution demanded manual interpretation of complex numerical data spread across
-    many software packages, combined with repeated use of interactive three-dimensional graphics, introducing
-    subjective human input at every junction and slowing throughput.
+  why_it_failed: Structure solution demanded manual interpretation of complex numerical
+    data spread across many software packages, combined with repeated use of interactive
+    three-dimensional graphics, introducing subjective human input at every junction
+    and slowing throughput.
   span: s:002
 operator_interface:
   requires:
-  - A fragmented multi-stage pipeline whose stages are individually solvable but lack a unified scripting
-    or configuration layer
-  - Each stage must expose a programmatic interface (not only interactive GUI) so it can be chained
-  - Numerically intensive kernels must be separable from orchestration logic to allow interpreted rapid
-    iteration
+  - A fragmented multi-stage pipeline whose stages are individually solvable but lack
+    a unified scripting or configuration layer
+  - Each stage must expose a programmatic interface (not only interactive GUI) so
+    it can be chained
+  - Numerically intensive kernels must be separable from orchestration logic to allow
+    interpreted rapid iteration
   produces:
-  - A single end-to-end automated pipeline from raw input to validated output with no manual file-format
-    conversion between stages
-  - A shared configuration namespace enabling all stages to read/write a common parameter tree
-  - Automated decision points (e.g., early termination on repeated solutions, automatic outlier correction)
-    that replace subjective human judgment at stage junctions
+  - A single end-to-end automated pipeline from raw input to validated output with
+    no manual file-format conversion between stages
+  - A shared configuration namespace enabling all stages to read/write a common parameter
+    tree
+  - Automated decision points (e.g., early termination on repeated solutions, automatic
+    outlier correction) that replace subjective human judgment at stage junctions
   conflicts_with:
-  - Stages requiring fundamentally incompatible data representations that cannot be mapped into the shared
-    configuration namespace
-  - Domains where the overhead of a unified framework exceeds the cost of manual stage-by-stage orchestration
-    (e.g., single-stage problems)
+  - Stages requiring fundamentally incompatible data representations that cannot be
+    mapped into the shared configuration namespace
+  - Domains where the overhead of a unified framework exceeds the cost of manual stage-by-stage
+    orchestration (e.g., single-stage problems)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a fragmented multi-stage pipeline of isolated interactive tools with a single
-    unified scripting layer that chains all stages, automates inter-stage data exchange, and delegates
-    numerically intensive kernels to compiled sub-modules, thereby reducing the composite problem to sequential
-    application of individually automated sub-procedures under a shared configuration namespace.
+  abstract_form: 'Replace a fragmented multi-stage pipeline of isolated interactive
+    tools with a single unified scripting layer that chains all stages, automates
+    inter-stage data exchange, and delegates numerically intensive kernels to compiled
+    sub-modules, thereby reducing the composite problem to sequential application
+    of individually automated sub-procedures under a shared configuration namespace.
 
     '
-  before_state: 'A multi-stage solution pipeline where each stage lives in a separate tool with its own
-    file format, its own interactive session, and no programmatic interface for chaining; data must be
-    manually converted between stages and subjective human interpretation is required at every junction.
+  before_state: 'A multi-stage solution pipeline where each stage lives in a separate
+    tool with its own file format, its own interactive session, and no programmatic
+    interface for chaining; data must be manually converted between stages and subjective
+    human interpretation is required at every junction.
 
     '
-  obstacle: 'Fragmentation of the pipeline into isolated tools with incompatible data representations
-    and ad-hoc scripting layers that predate object-oriented design, making automated end-to-end execution
-    impossible and manual orchestration a severe maintenance and throughput bottleneck.
+  obstacle: 'Fragmentation of the pipeline into isolated tools with incompatible data
+    representations and ad-hoc scripting layers that predate object-oriented design,
+    making automated end-to-end execution impossible and manual orchestration a severe
+    maintenance and throughput bottleneck.
 
     '
-  transformation: 'Introduce a unified interpreted scripting layer (with a shared configuration system)
-    as the sole orchestration interface for all pipeline stages; implement each stage as a module accessible
-    exclusively through this scripting layer; delegate numerically intensive computations to compiled
-    sub-modules invoked transparently by the scripting layer; chain stages via automated wizards that
-    pass data through the shared namespace without manual file-format conversion; embed automated decision
-    logic (early termination, outlier correction, statistical triage) at stage junctions to replace subjective
-    human interpretation.
+  transformation: 'Introduce a unified interpreted scripting layer (with a shared
+    configuration system) as the sole orchestration interface for all pipeline stages;
+    implement each stage as a module accessible exclusively through this scripting
+    layer; delegate numerically intensive computations to compiled sub-modules invoked
+    transparently by the scripting layer; chain stages via automated wizards that
+    pass data through the shared namespace without manual file-format conversion;
+    embed automated decision logic (early termination, outlier correction, statistical
+    triage) at stage junctions to replace subjective human interpretation.
 
     '
-  invariant_exploited: 'The composite pipeline problem decomposes into a sequence of individually well-defined
-    sub-problems whose inputs and outputs can be expressed in a common data representation; the scripting
-    layer exploits this compositional structure by enforcing a single configuration namespace and programmatic
-    interface contract across all stages, turning an NP-hard orchestration problem (manual coordination
+  invariant_exploited: 'The composite pipeline problem decomposes into a sequence
+    of individually well-defined sub-problems whose inputs and outputs can be expressed
+    in a common data representation; the scripting layer exploits this compositional
+    structure by enforcing a single configuration namespace and programmatic interface
+    contract across all stages, turning an NP-hard orchestration problem (manual coordination
     of N tools) into a linear pipeline with automated junction decisions.
 
     '
-  cost_paid: 'Initial engineering cost of building and maintaining a unified framework with a shared configuration
-    system and compiled sub-module interfaces; runtime overhead of the interpreted orchestration layer
-    (mitigated by delegating hot paths to compiled code); loss of flexibility for users who need to bypass
-    the automated pipeline and interact with individual stages in isolation.
+  cost_paid: 'Initial engineering cost of building and maintaining a unified framework
+    with a shared configuration system and compiled sub-module interfaces; runtime
+    overhead of the interpreted orchestration layer (mitigated by delegating hot paths
+    to compiled code); loss of flexibility for users who need to bypass the automated
+    pipeline and interact with individual stages in isolation.
 
     '
   preconditions:
-  - Each pipeline stage must be individually well-defined with clear input/output contracts expressible
-    in a common data model
-  - At least two stages must exist whose manual orchestration constitutes a significant bottleneck (single-stage
-    problems gain no benefit)
-  - A compiled-language interface boundary must be feasible for numerically intensive kernels to avoid
-    pure-interpreter performance collapse
+  - Each pipeline stage must be individually well-defined with clear input/output
+    contracts expressible in a common data model
+  - At least two stages must exist whose manual orchestration constitutes a significant
+    bottleneck (single-stage problems gain no benefit)
+  - A compiled-language interface boundary must be feasible for numerically intensive
+    kernels to avoid pure-interpreter performance collapse
   failure_modes:
-  - When a stage requires a data representation fundamentally incompatible with the shared namespace,
-    the unified interface breaks and manual conversion is reintroduced at that junction
-  - When automated junction decisions (e.g., early termination, outlier correction) are wrong, the lack
-    of human-in-the-loop at that point propagates errors silently through downstream stages
-  - When the framework grows to cover too many edge cases, the shared configuration system becomes bloated
-    and the overhead of the unified layer exceeds the cost of lightweight stage-specific tools
-  - When input data quality is so poor (e.g., extreme incompleteness) that upstream automated triage mischaracterizes
-    it, all downstream automation operates on corrupted assumptions without flagging the root cause
+  - When a stage requires a data representation fundamentally incompatible with the
+    shared namespace, the unified interface breaks and manual conversion is reintroduced
+    at that junction
+  - When automated junction decisions (e.g., early termination, outlier correction)
+    are wrong, the lack of human-in-the-loop at that point propagates errors silently
+    through downstream stages
+  - When the framework grows to cover too many edge cases, the shared configuration
+    system becomes bloated and the overhead of the unified layer exceeds the cost
+    of lightweight stage-specific tools
+  - When input data quality is so poor (e.g., extreme incompleteness) that upstream
+    automated triage mischaracterizes it, all downstream automation operates on corrupted
+    assumptions without flagging the root cause
 sources:
 - id: PMC-2815670
-  title: 'PHENIX: a comprehensive Python-based system for macromolecular structure solution'
+  title: 'PHENIX: a comprehensive Python-based system for macromolecular structure
+    solution'
   url: https://doi.org/10.1107/s0907444909052925
 solves:
 - P-phenix-a-comprehensive-python-based-system-for-macromole
@@ -195,6 +226,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

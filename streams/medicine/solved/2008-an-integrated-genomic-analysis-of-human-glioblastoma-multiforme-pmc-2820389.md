@@ -12,159 +12,180 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3c34d4faad410721014c87f5a99126ba52dfc83c0f5d5175ddc02c332d3b2ac4
-one_sentence_insight: Unbiased whole-exome sequencing of 20,661 genes in glioblastoma uncovered recurrent
-  IDH1 R132 mutations in 12% of patients, marking a distinct subtype with dramatically better survival.
-the_trick: The authors replaced hypothesis-driven candidate-gene screening with a three-layer integrated
-  genomic strategy—PCR-based sequencing of all 20,661 protein-coding genes, high-density copy-number arrays,
-  and transcriptome profiling—applied to 22 GBM tumors simultaneously. By computing passenger-mutation
-  probabilities from mutation type, frequency, copy-number state, and expression level, they could statistically
-  separate driver mutations from random passenger noise, which surfaced IDH1 as a previously unknown recurrently
-  mutated gene whose mutations clustered at a single residue (R132) in the enzyme's active site.
-counterfactual: Without the unbiased genome-wide screen, IDH1 mutations—which lie entirely outside the
-  canonical TP53/EGFR/PTEN pathway already known—would likely have remained undiscovered, leaving clinicians
-  unable to distinguish a biologically distinct, better-prognosis subgroup of GBM patients from the heterogeneous
-  population defined by prior markers.
+one_sentence_insight: Unbiased whole-exome sequencing of 20,661 genes in glioblastoma
+  uncovered recurrent IDH1 R132 mutations in 12% of patients, marking a distinct subtype
+  with dramatically better survival.
+the_trick: The authors replaced hypothesis-driven candidate-gene screening with a
+  three-layer integrated genomic strategy—PCR-based sequencing of all 20,661 protein-coding
+  genes, high-density copy-number arrays, and transcriptome profiling—applied to 22
+  GBM tumors simultaneously. By computing passenger-mutation probabilities from mutation
+  type, frequency, copy-number state, and expression level, they could statistically
+  separate driver mutations from random passenger noise, which surfaced IDH1 as a
+  previously unknown recurrently mutated gene whose mutations clustered at a single
+  residue (R132) in the enzyme's active site.
+counterfactual: Without the unbiased genome-wide screen, IDH1 mutations—which lie
+  entirely outside the canonical TP53/EGFR/PTEN pathway already known—would likely
+  have remained undiscovered, leaving clinicians unable to distinguish a biologically
+  distinct, better-prognosis subgroup of GBM patients from the heterogeneous population
+  defined by prior markers.
 enabling_conditions:
-- Complete PCR-based coverage of 20,661 protein-coding genes (23,219 transcripts, 175,471 coding exons)
-  with 95% amplicon success rate
-- Integrated analysis pipeline combining somatic mutation calls, focal copy-number alterations, and gene
-  expression profiles to compute driver-vs-passenger probabilities
+- Complete PCR-based coverage of 20,661 protein-coding genes (23,219 transcripts,
+  175,471 coding exons) with 95% amplicon success rate
+- Integrated analysis pipeline combining somatic mutation calls, focal copy-number
+  alterations, and gene expression profiles to compute driver-vs-passenger probabilities
 - Matched normal tissue sample to subtract germline variants and isolate somatic mutations
-- Two-stage screening design (Discovery Screen of 22 tumors followed by Prevalence Screen of 83 tumors)
-  enabling statistical validation of candidate genes
-- Illumina SNP arrays with ~1 million probes providing high-resolution copy-number data for amplification
-  and homozygous deletion detection
+- Two-stage screening design (Discovery Screen of 22 tumors followed by Prevalence
+  Screen of 83 tumors) enabling statistical validation of candidate genes
+- Illumina SNP arrays with ~1 million probes providing high-resolution copy-number
+  data for amplification and homozygous deletion detection
 problem_structure:
-  objects: '22 primary glioblastoma tumor samples and matched normal tissue, each characterized by three
-    data layers: somatic point mutations across 20,661 coding genes, focal copy-number alterations (amplifications
-    and homozygous deletions), and gene expression levels measured by SAGE and sequencing-by-synthesis.'
-  unknown: The set of candidate cancer genes (CAN-genes) driving GBM tumorigenesis, specifically those
-    somatic mutations that are functionally causal (drivers) rather than incidental (passengers), and
-    any previously uncharacterized genes whose mutation status correlates with clinically meaningful subgroups.
-  constraints: Tumor samples contain contaminating normal tissue that limits detection of homozygous deletions
-    and somatic mutations; each tumor carries a mean of 47 somatic mutations, most of which are passengers;
-    pathway-level alterations tend toward mutual exclusivity (each tumor typically has one altered gene
-    per pathway); the study does not assess translocations or epigenetic changes.
-  objective: Identify a minimal set of CAN-genes with passenger probabilities below 0.10 whose mutation,
-    amplification, or deletion status explains the majority of GBM cases, and determine whether any of
-    these genes define clinically actionable subgroups with distinct prognoses or therapeutic targets.
-  regime: Small-sample discovery regime (n=22 for discovery, n=83 for validation) operating at whole-exome
-    scale (~20,000 genes, ~175,000 exons), where the expected number of passenger mutations per tumor
-    (~47) vastly exceeds the number of true driver mutations, requiring statistical discrimination at
-    the individual-gene level.
-  invariants: 'Pathway membership is conserved: TP53 pathway (TP53, MDM2, MDM4), RB1 pathway (RB1, CDK4,
-    CDKN2A), and PI3K/PTEN pathway (PTEN, PIK3CA, PIK3R1, NF1) each show near-mutual exclusivity across
-    tumors; IDH1 mutations are always heterozygous, always at residue R132, and never co-occur with loss
-    of the second allele.'
+  objects: '22 primary glioblastoma tumor samples and matched normal tissue, each
+    characterized by three data layers: somatic point mutations across 20,661 coding
+    genes, focal copy-number alterations (amplifications and homozygous deletions),
+    and gene expression levels measured by SAGE and sequencing-by-synthesis.'
+  unknown: The set of candidate cancer genes (CAN-genes) driving GBM tumorigenesis,
+    specifically those somatic mutations that are functionally causal (drivers) rather
+    than incidental (passengers), and any previously uncharacterized genes whose mutation
+    status correlates with clinically meaningful subgroups.
+  constraints: Tumor samples contain contaminating normal tissue that limits detection
+    of homozygous deletions and somatic mutations; each tumor carries a mean of 47
+    somatic mutations, most of which are passengers; pathway-level alterations tend
+    toward mutual exclusivity (each tumor typically has one altered gene per pathway);
+    the study does not assess translocations or epigenetic changes.
+  objective: Identify a minimal set of CAN-genes with passenger probabilities below
+    0.10 whose mutation, amplification, or deletion status explains the majority of
+    GBM cases, and determine whether any of these genes define clinically actionable
+    subgroups with distinct prognoses or therapeutic targets.
+  regime: Small-sample discovery regime (n=22 for discovery, n=83 for validation)
+    operating at whole-exome scale (~20,000 genes, ~175,000 exons), where the expected
+    number of passenger mutations per tumor (~47) vastly exceeds the number of true
+    driver mutations, requiring statistical discrimination at the individual-gene
+    level.
+  invariants: 'Pathway membership is conserved: TP53 pathway (TP53, MDM2, MDM4), RB1
+    pathway (RB1, CDK4, CDKN2A), and PI3K/PTEN pathway (PTEN, PIK3CA, PIK3R1, NF1)
+    each show near-mutual exclusivity across tumors; IDH1 mutations are always heterozygous,
+    always at residue R132, and never co-occur with loss of the second allele.'
 failed_attempts:
-- approach: Hypothesis-driven candidate gene screening focused on known GBM-associated genes (TP53, PTEN,
-    EGFR, CDKN2A, RB1, NF1, PIK3CA, PIK3R1)
+- approach: Hypothesis-driven candidate gene screening focused on known GBM-associated
+    genes (TP53, PTEN, EGFR, CDKN2A, RB1, NF1, PIK3CA, PIK3R1)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: None of the known alterations was sufficiently specific to distinguish primary from secondary
-    GBMs or to identify biologically meaningful subgroups with different prognoses, and some primary GBMs
-    may follow a molecular sequence similar to secondary lesions without presenting clinically until malignant
-    progression, confounding the clinical classification.
+  why_it_failed: None of the known alterations was sufficiently specific to distinguish
+    primary from secondary GBMs or to identify biologically meaningful subgroups with
+    different prognoses, and some primary GBMs may follow a molecular sequence similar
+    to secondary lesions without presenting clinically until malignant progression,
+    confounding the clinical classification.
   span: s:004
-- approach: Prior genome-wide sequencing studies limited to ~18,000 CCDS and RefSeq genes (as in earlier
-    breast and colorectal cancer analyses by the same group)
+- approach: Prior genome-wide sequencing studies limited to ~18,000 CCDS and RefSeq
+    genes (as in earlier breast and colorectal cancer analyses by the same group)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Thousands of additional protein-coding genes present in Ensembl databases were not covered
-    by the CCDS or RefSeq gene sets, meaning any cancer-associated gene outside those curated databases
-    would be invisible to the screen, as demonstrated by the subsequent discovery of IDH1 among 2,783
-    additional genes.
+  why_it_failed: Thousands of additional protein-coding genes present in Ensembl databases
+    were not covered by the CCDS or RefSeq gene sets, meaning any cancer-associated
+    gene outside those curated databases would be invisible to the screen, as demonstrated
+    by the subsequent discovery of IDH1 among 2,783 additional genes.
   span: s:005
-- approach: Direct extraction of genomic DNA from patient tumor samples without enrichment or matched-normal
-    subtraction at sufficient depth
+- approach: Direct extraction of genomic DNA from patient tumor samples without enrichment
+    or matched-normal subtraction at sufficient depth
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Samples directly extracted from patient tumors contained contaminating normal tissue,
-    which limited the ability to detect homozygous deletions and, to a lesser extent, somatic mutations,
-    making it harder to identify candidate cancer genes from tumor samples alone.
+  why_it_failed: Samples directly extracted from patient tumors contained contaminating
+    normal tissue, which limited the ability to detect homozygous deletions and, to
+    a lesser extent, somatic mutations, making it harder to identify candidate cancer
+    genes from tumor samples alone.
   span: s:012
 operator_interface:
   requires:
-  - A finite, enumerable parameter space of candidate loci (genes, parameters, or features) that can be
-    exhaustively swept without prior ranking
-  - At least two independent evidence modalities (e.g., mutation frequency, copy-number, expression) measurable
-    on the same sample set to enable cross-modal corroboration
-  - A matched control or baseline distribution to distinguish signal from background noise (germline vs.
-    somatic, tumor vs. normal)
-  - Sufficient sample size in a validation cohort to compute recurrence-based enrichment statistics separating
-    drivers from passengers
+  - A finite, enumerable parameter space of candidate loci (genes, parameters, or
+    features) that can be exhaustively swept without prior ranking
+  - At least two independent evidence modalities (e.g., mutation frequency, copy-number,
+    expression) measurable on the same sample set to enable cross-modal corroboration
+  - A matched control or baseline distribution to distinguish signal from background
+    noise (germline vs. somatic, tumor vs. normal)
+  - Sufficient sample size in a validation cohort to compute recurrence-based enrichment
+    statistics separating drivers from passengers
   produces:
-  - A ranked set of candidate loci with quantified posterior probability of being a causal driver versus
-    a stochastic passenger
-  - A partition of the sample population into subgroups defined by mutation status at the identified locus,
-    with statistically distinct outcome distributions
-  - A mutually-exclusive pathway-level annotation showing which single member of each functional group
-    is altered per sample
+  - A ranked set of candidate loci with quantified posterior probability of being
+    a causal driver versus a stochastic passenger
+  - A partition of the sample population into subgroups defined by mutation status
+    at the identified locus, with statistically distinct outcome distributions
+  - A mutually-exclusive pathway-level annotation showing which single member of each
+    functional group is altered per sample
   conflicts_with:
-  - When the causal locus lies outside the enumerable parameter space (e.g., structural variants, epigenetic
-    marks, non-coding regulatory elements not included in the sweep)
-  - When the driver mutation frequency is so low that it falls below the detection threshold of the validation
-    cohort size
-  - When confounding normal-tissue contamination in samples obscures homozygous or low-frequency somatic
-    events
+  - When the causal locus lies outside the enumerable parameter space (e.g., structural
+    variants, epigenetic marks, non-coding regulatory elements not included in the
+    sweep)
+  - When the driver mutation frequency is so low that it falls below the detection
+    threshold of the validation cohort size
+  - When confounding normal-tissue contamination in samples obscures homozygous or
+    low-frequency somatic events
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a hypothesis-driven search over a small candidate set with an exhaustive sweep
-    of a large enumerable parameter space, then apply multi-modal evidence integration and recurrence-based
-    statistical filtering to separate causal drivers from stochastic passengers, reducing the discovery
-    problem to a ranked candidate list with quantified confidence.
+  abstract_form: 'Replace a hypothesis-driven search over a small candidate set with
+    an exhaustive sweep of a large enumerable parameter space, then apply multi-modal
+    evidence integration and recurrence-based statistical filtering to separate causal
+    drivers from stochastic passengers, reducing the discovery problem to a ranked
+    candidate list with quantified confidence.
 
     '
-  before_state: 'A high-dimensional search space of candidate loci with no reliable prior ranking; known
-    markers exist but are insufficiently specific to partition the sample population into biologically
-    or prognostically distinct subgroups; the true causal locus may lie entirely outside the currently
-    examined candidate set.
+  before_state: 'A high-dimensional search space of candidate loci with no reliable
+    prior ranking; known markers exist but are insufficiently specific to partition
+    the sample population into biologically or prognostically distinct subgroups;
+    the true causal locus may lie entirely outside the currently examined candidate
+    set.
 
     '
-  obstacle: 'Hypothesis-driven screening restricts attention to a small, pre-selected candidate set, systematically
-    missing causal loci that fall outside it; known markers lack the specificity to resolve subgroups,
-    leaving the population heterogeneous and outcome distributions overlapping.
+  obstacle: 'Hypothesis-driven screening restricts attention to a small, pre-selected
+    candidate set, systematically missing causal loci that fall outside it; known
+    markers lack the specificity to resolve subgroups, leaving the population heterogeneous
+    and outcome distributions overlapping.
 
     '
-  transformation: '(1) Exhaustively sweep a maximally large enumerable parameter space (all protein-coding
-    loci) rather than a curated candidate list. (2) Measure multiple independent evidence modalities (mutation
-    frequency, copy-number alteration, expression level) on the same samples. (3) Integrate modalities
-    to compute a posterior probability that each locus is a causal driver versus a passenger, using recurrence
-    frequency, mutation type ratios, and cross-modal concordance. (4) Validate top candidates in an independent
-    cohort to confirm enrichment. (5) Partition the sample population by mutation status at validated
-    loci to reveal subgroups with distinct outcome distributions.
+  transformation: '(1) Exhaustively sweep a maximally large enumerable parameter space
+    (all protein-coding loci) rather than a curated candidate list. (2) Measure multiple
+    independent evidence modalities (mutation frequency, copy-number alteration, expression
+    level) on the same samples. (3) Integrate modalities to compute a posterior probability
+    that each locus is a causal driver versus a passenger, using recurrence frequency,
+    mutation type ratios, and cross-modal concordance. (4) Validate top candidates
+    in an independent cohort to confirm enrichment. (5) Partition the sample population
+    by mutation status at validated loci to reveal subgroups with distinct outcome
+    distributions.
 
     '
-  invariant_exploited: 'Driver loci recur across independent samples at non-random frequencies and exhibit
-    non-silent-to-silent mutation ratios far exceeding the neutral expectation, while passenger loci accumulate
-    stochastically at rates proportional to background mutation rate; this statistical asymmetry is invariant
-    to the specific locus identity and enables discrimination without prior biological knowledge.
+  invariant_exploited: 'Driver loci recur across independent samples at non-random
+    frequencies and exhibit non-silent-to-silent mutation ratios far exceeding the
+    neutral expectation, while passenger loci accumulate stochastically at rates proportional
+    to background mutation rate; this statistical asymmetry is invariant to the specific
+    locus identity and enables discrimination without prior biological knowledge.
 
     '
-  cost_paid: 'Large-scale exhaustive sequencing of the entire enumerable parameter space (orders of magnitude
-    more data than targeted screening); requirement for matched normal controls to subtract germline variants;
-    computational cost of integrating multiple data modalities; validation cohort must be large enough
-    to achieve statistical power for low-frequency loci; residual confounding from sample contamination
-    or incomplete parameter-space coverage.
+  cost_paid: 'Large-scale exhaustive sequencing of the entire enumerable parameter
+    space (orders of magnitude more data than targeted screening); requirement for
+    matched normal controls to subtract germline variants; computational cost of integrating
+    multiple data modalities; validation cohort must be large enough to achieve statistical
+    power for low-frequency loci; residual confounding from sample contamination or
+    incomplete parameter-space coverage.
 
     '
   preconditions:
-  - The causal locus must lie within the enumerable parameter space that is exhaustively swept (coverage
-    completeness)
-  - Multiple independent evidence modalities must be simultaneously measurable on the same samples to
-    enable cross-modal filtering
-  - A matched baseline or control distribution must be available to distinguish signal from background
-  - The validation cohort must be sufficiently large to detect loci at the expected recurrence frequency
-    with adequate statistical power
+  - The causal locus must lie within the enumerable parameter space that is exhaustively
+    swept (coverage completeness)
+  - Multiple independent evidence modalities must be simultaneously measurable on
+    the same samples to enable cross-modal filtering
+  - A matched baseline or control distribution must be available to distinguish signal
+    from background
+  - The validation cohort must be sufficiently large to detect loci at the expected
+    recurrence frequency with adequate statistical power
   failure_modes:
-  - The causal locus lies outside the swept parameter space (e.g., non-coding regulatory element, structural
-    variant, epigenetic mark) and is therefore never examined
-  - The causal locus is mutated at such low frequency that it is indistinguishable from passengers even
-    after validation-cohort enrichment testing
-  - Sample contamination or quality degradation obscures low-frequency or homozygous events, reducing
-    effective sensitivity
-  - The driver-passenger separation statistic (recurrence, mutation-type ratio) is confounded by a hypermutator
-    phenotype in a subset of samples, inflating passenger counts and masking true drivers
+  - The causal locus lies outside the swept parameter space (e.g., non-coding regulatory
+    element, structural variant, epigenetic mark) and is therefore never examined
+  - The causal locus is mutated at such low frequency that it is indistinguishable
+    from passengers even after validation-cohort enrichment testing
+  - Sample contamination or quality degradation obscures low-frequency or homozygous
+    events, reducing effective sensitivity
+  - The driver-passenger separation statistic (recurrence, mutation-type ratio) is
+    confounded by a hypermutator phenotype in a subset of samples, inflating passenger
+    counts and masking true drivers
 sources:
 - id: PMC-2820389
   title: An Integrated Genomic Analysis of Human Glioblastoma Multiforme
@@ -210,6 +231,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

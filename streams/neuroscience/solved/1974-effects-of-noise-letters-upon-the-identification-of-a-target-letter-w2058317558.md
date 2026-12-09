@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2058317558
 kind: solved_problem
-title: Effects of noise letters upon the identification of a target letter in a nonsearch task
+title: Effects of noise letters upon the identification of a target letter in a nonsearch
+  task
 year: 1974
 streams:
 - neuroscience
@@ -12,105 +13,125 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3a4eb814eb97059b7bc264939f66c33a2d51de821cbc0c3d6c41fc14849e85d6
-one_sentence_insight: Noise letters near a target are automatically processed to the response level, and
-  response competition—not perceptual crowding—slows identification, proving attention has finite spatial
-  channel capacity.
-the_trick: Eriksen and Eriksen fixed the target at a known retinal location (directly above fixation)
-  so that no visual search was ever required, then systematically varied the response compatibility of
-  flanking noise letters across five conditions. This design cleanly isolated response-level interference
-  from search-level difficulty, because any RT increase could only reflect processing of the noise, not
-  the cost of finding the target.
-counterfactual: Without fixing target location, any RT increase could reflect either the cost of searching
-  for the target or the cost of processing noise, making the two effects inseparable. Without varying
-  response compatibility, one could not distinguish a low-level perceptual crowding explanation from a
-  response-selection bottleneck.
+one_sentence_insight: Noise letters near a target are automatically processed to the
+  response level, and response competition—not perceptual crowding—slows identification,
+  proving attention has finite spatial channel capacity.
+the_trick: Eriksen and Eriksen fixed the target at a known retinal location (directly
+  above fixation) so that no visual search was ever required, then systematically
+  varied the response compatibility of flanking noise letters across five conditions.
+  This design cleanly isolated response-level interference from search-level difficulty,
+  because any RT increase could only reflect processing of the noise, not the cost
+  of finding the target.
+counterfactual: Without fixing target location, any RT increase could reflect either
+  the cost of searching for the target or the cost of processing noise, making the
+  two effects inseparable. Without varying response compatibility, one could not distinguish
+  a low-level perceptual crowding explanation from a response-selection bottleneck.
 enabling_conditions:
-- Target letter always presented at a fixed, known retinal position (directly above fixation) to eliminate
-  search
-- Systematic variation of noise-letter response compatibility across five discrete conditions
-- Controlled spatial spacing of noise letters at three angular separations (0.06°, 0.25°, 1°)
-- Dual control conditions (blocked vs. intermixed target-alone trials) to detect preparatory inhibitory
-  set
-- Tachistoscopic exposure with error trials discarded and rerun to ensure clean RT measurement
+- Target letter always presented at a fixed, known retinal position (directly above
+  fixation) to eliminate search
+- Systematic variation of noise-letter response compatibility across five discrete
+  conditions
+- Controlled spatial spacing of noise letters at three angular separations (0.06°,
+  0.25°, 1°)
+- Dual control conditions (blocked vs. intermixed target-alone trials) to detect preparatory
+  inhibitory set
+- Tachistoscopic exposure with error trials discarded and rerun to ensure clean RT
+  measurement
 problem_structure:
-  objects: A single target letter (H, K, S, or C) presented at a fixed retinal location, flanked by noise
-    letters at controlled angular separations, with each noise letter assigned to a response-compatible
-    or response-incompatible category relative to the target.
-  unknown: The locus (perceptual vs. response-selection) and magnitude of interference caused by noise
-    letters on target identification reaction time, as a function of spatial proximity and response compatibility.
-  constraints: Target location is always known (no search). Noise letters appear only at fixed angular
-    separations from the target. Response compatibility is the only manipulated variable for noise. Exposure
-    duration is fixed at 1 second. Error trials are excluded.
-  objective: Determine whether noise interference arises at early perceptual processing or at response
-    selection, and quantify how interference scales with spatial proximity and response compatibility.
-  regime: Single-target, single-noise-flank configurations within approximately 1 degree of visual angle,
-    using simple letter stimuli and a two-choice (left/right) response paradigm.
-  invariants: Target identity set (H, K, S, C) and response mapping remain constant across trials. Target
-    retinal position is invariant. The two-alternative forced-choice response structure is fixed.
+  objects: A single target letter (H, K, S, or C) presented at a fixed retinal location,
+    flanked by noise letters at controlled angular separations, with each noise letter
+    assigned to a response-compatible or response-incompatible category relative to
+    the target.
+  unknown: The locus (perceptual vs. response-selection) and magnitude of interference
+    caused by noise letters on target identification reaction time, as a function
+    of spatial proximity and response compatibility.
+  constraints: Target location is always known (no search). Noise letters appear only
+    at fixed angular separations from the target. Response compatibility is the only
+    manipulated variable for noise. Exposure duration is fixed at 1 second. Error
+    trials are excluded.
+  objective: Determine whether noise interference arises at early perceptual processing
+    or at response selection, and quantify how interference scales with spatial proximity
+    and response compatibility.
+  regime: Single-target, single-noise-flank configurations within approximately 1
+    degree of visual angle, using simple letter stimuli and a two-choice (left/right)
+    response paradigm.
+  invariants: Target identity set (H, K, S, C) and response mapping remain constant
+    across trials. Target retinal position is invariant. The two-alternative forced-choice
+    response structure is fixed.
 failed_attempts:
-- approach: Embedding target letters among distractor arrays requiring active visual search, then measuring
-    RT increases as a function of set size or noise density.
+- approach: Embedding target letters among distractor arrays requiring active visual
+    search, then measuring RT increases as a function of set size or noise density.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Any RT increase in a search task could reflect either the cost of locating the target
-    among distractors or the cost of processing those distractors—or both in an inseparable blend—making
-    it impossible to isolate the pure effect of noise on identification.
+  why_it_failed: Any RT increase in a search task could reflect either the cost of
+    locating the target among distractors or the cost of processing those distractors—or
+    both in an inseparable blend—making it impossible to isolate the pure effect of
+    noise on identification.
   span: s:003
-- approach: Circular-display studies with leading indicators that controlled spatial attention but still
-    involved a search-like verification step.
+- approach: Circular-display studies with leading indicators that controlled spatial
+    attention but still involved a search-like verification step.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These designs controlled spatial attention but retained a search-like verification component,
-    so they could not cleanly distinguish whether noise interference operated at the input/perceptual
-    stage or at the response-selection stage.
+  why_it_failed: These designs controlled spatial attention but retained a search-like
+    verification component, so they could not cleanly distinguish whether noise interference
+    operated at the input/perceptual stage or at the response-selection stage.
   span: s:006
-- approach: Studies lacking appropriate control conditions to detect preparatory inhibitory set on target-alone
-    trials.
+- approach: Studies lacking appropriate control conditions to detect preparatory inhibitory
+    set on target-alone trials.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without blocked-versus-intermixed control conditions, researchers could not observe the
-    ~30 msec inhibitory-set cost, leaving unmeasured a key mechanism by which subjects prepare for noise
-    even on clean trials.
+  why_it_failed: Without blocked-versus-intermixed control conditions, researchers
+    could not observe the ~30 msec inhibitory-set cost, leaving unmeasured a key mechanism
+    by which subjects prepare for noise even on clean trials.
   span: s:008
 operator_interface:
   requires:
-  - A target element at a fixed, known position so that no search or localization is needed
-  - A set of competing elements whose response-mapping relationship to the target can be systematically
-    varied (identical, same-mapping, opposite-mapping, neutral)
-  - A continuous or graded spatial parameter (e.g., angular separation) along which interference can be
-    measured as a function of distance
-  - A control condition where competing elements are absent or predictable, enabling detection of preparatory
-    inhibitory set
+  - A target element at a fixed, known position so that no search or localization
+    is needed
+  - A set of competing elements whose response-mapping relationship to the target
+    can be systematically varied (identical, same-mapping, opposite-mapping, neutral)
+  - A continuous or graded spatial parameter (e.g., angular separation) along which
+    interference can be measured as a function of distance
+  - A control condition where competing elements are absent or predictable, enabling
+    detection of preparatory inhibitory set
   produces:
-  - A decomposed interference profile separating response-level competition from perceptual-level crowding
-  - A spatial channel-capacity estimate (the angular range within which interference is significant)
-  - Evidence of a preparatory inhibitory mechanism via the intermixed-vs-blocked control contrast
+  - A decomposed interference profile separating response-level competition from perceptual-level
+    crowding
+  - A spatial channel-capacity estimate (the angular range within which interference
+    is significant)
+  - Evidence of a preparatory inhibitory mechanism via the intermixed-vs-blocked control
+    contrast
   conflicts_with:
-  - Tasks requiring genuine serial or parallel search across unknown target locations (the fixed-location
-    precondition is violated)
-  - Multi-element arrays where pairwise interference between competing elements is not additive or where
-    element-element interactions confound element-target interference
-  - Situations where the response mapping is ambiguous or dynamically reassigned trial-to-trial (the compatibility
-    factor becomes undefined)
+  - Tasks requiring genuine serial or parallel search across unknown target locations
+    (the fixed-location precondition is violated)
+  - Multi-element arrays where pairwise interference between competing elements is
+    not additive or where element-element interactions confound element-target interference
+  - Situations where the response mapping is ambiguous or dynamically reassigned trial-to-trial
+    (the compatibility factor becomes undefined)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Isolate the causal contribution of a specific processing stage by fixing all other
+  abstract_form: 'Isolate the causal contribution of a specific processing stage by
+    fixing all other
 
     input parameters at a known location and systematically varying only the response-
 
-    compatibility relationship of competing elements, thereby using compatibility as an
+    compatibility relationship of competing elements, thereby using compatibility
+    as an
 
     instrumental variable to distinguish response-level from perceptual-level interference.
 
     '
-  before_state: 'A system where a target signal at a known location is surrounded by competing signals,
+  before_state: 'A system where a target signal at a known location is surrounded
+    by competing signals,
 
-    and any observed performance cost could reflect either early perceptual processing of
+    and any observed performance cost could reflect either early perceptual processing
+    of
 
     competitors or late response-selection conflict—or both in an inseparable blend.
 
     '
-  obstacle: 'The confound between search/localization cost and interference cost: when target
+  obstacle: 'The confound between search/localization cost and interference cost:
+    when target
 
     location is unknown, any performance degradation is entangled with the cost of
 
@@ -119,13 +140,17 @@ operator_card:
     processing stage.
 
     '
-  transformation: 'Fix the target at a deterministic location (eliminating search), then orthogonally
+  transformation: 'Fix the target at a deterministic location (eliminating search),
+    then orthogonally
 
-    vary the response-mapping relationship of competing elements across a graded set of
+    vary the response-mapping relationship of competing elements across a graded set
+    of
 
-    conditions (identical → same-mapping → neutral → opposite-mapping) while also varying
+    conditions (identical → same-mapping → neutral → opposite-mapping) while also
+    varying
 
-    spatial separation. The interaction pattern between compatibility condition and spatial
+    spatial separation. The interaction pattern between compatibility condition and
+    spatial
 
     separation identifies the locus of interference: if physically equivalent competitors
 
@@ -134,19 +159,22 @@ operator_card:
     response selection, not early perception.
 
     '
-  invariant_exploited: 'The response-mapping relationship is a property of the task rules, not of the
-    physical
+  invariant_exploited: 'The response-mapping relationship is a property of the task
+    rules, not of the physical
 
     stimulus; therefore, two competitors with identical physical complexity but different
 
-    response mappings must produce equal perceptual processing cost. Any difference in
+    response mappings must produce equal perceptual processing cost. Any difference
+    in
 
     performance cost is causally attributable to the response-selection stage.
 
     '
-  cost_paid: 'External validity is reduced: the paradigm constrains the target to a single fixed
+  cost_paid: 'External validity is reduced: the paradigm constrains the target to
+    a single fixed
 
-    location and a limited set of competing-element configurations, so conclusions about
+    location and a limited set of competing-element configurations, so conclusions
+    about
 
     interference in naturalistic multi-element or dynamic displays require additional
 
@@ -155,21 +183,25 @@ operator_card:
     '
   preconditions:
   - Target element position is fixed and known a priori (no search required)
-  - Competing elements' response mappings can be independently assigned relative to the target
+  - Competing elements' response mappings can be independently assigned relative to
+    the target
   - Spatial separation between target and competitors is continuously or finely gradable
-  - A baseline condition (target alone) exists in both unpredictable and predictable contexts
+  - A baseline condition (target alone) exists in both unpredictable and predictable
+    contexts
   failure_modes:
-  - If competing elements interact with each other (not just with the target), the additive interference
-    model breaks down
-  - If the spatial range tested is too narrow, the transition from interference to no-interference cannot
-    be resolved, leaving channel capacity unmeasured
-  - If response mappings are ambiguous or shift within a trial, the compatibility factor loses its meaning
-    as an instrumental variable
-  - If early perceptual processing is itself modulated by response compatibility (e.g., via top-down attention),
-    the clean separation between perceptual and response stages is violated
+  - If competing elements interact with each other (not just with the target), the
+    additive interference model breaks down
+  - If the spatial range tested is too narrow, the transition from interference to
+    no-interference cannot be resolved, leaving channel capacity unmeasured
+  - If response mappings are ambiguous or shift within a trial, the compatibility
+    factor loses its meaning as an instrumental variable
+  - If early perceptual processing is itself modulated by response compatibility (e.g.,
+    via top-down attention), the clean separation between perceptual and response
+    stages is violated
 sources:
 - id: W2058317558
-  title: Effects of noise letters upon the identification of a target letter in a nonsearch task
+  title: Effects of noise letters upon the identification of a target letter in a
+    nonsearch task
   url: https://doi.org/10.3758/bf03203267
 solves:
 - P-effects-of-noise-letters-upon-the-identification-of-a-ta
@@ -212,6 +244,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

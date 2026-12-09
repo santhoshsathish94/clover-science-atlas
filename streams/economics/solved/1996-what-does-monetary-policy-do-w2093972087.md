@@ -12,141 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 26223d742c2e2aad0be5997546485d149fd8dc60c869b299628b94828020d7f5
-one_sentence_insight: Monetary policy must be modeled as a stochastic behavioral reaction function estimated
-  jointly with the economy, not as an exogenous or predetermined variable.
-the_trick: Identified VARs decompose the variation in a vector of time series into mutually independent
-  structural shocks by imposing exact linear restrictions and probabilistic assertions on the contemporaneous
-  coefficient matrix A₀, which pins down the Choleski factorization of the covariance matrix Ω. By writing
-  the monetary policy reaction function as one or more equations inside the system, specific elements
-  of the disturbance vector ε are identified as monetary policy shocks, separating them from all other
-  sources of variation.
-counterfactual: Without modeling the stochastic structure of policy, one cannot distinguish the regular
-  response of policy to economic conditions from genuine policy disturbances, making it impossible to
-  trace causal effects of monetary policy on output and prices. Timing patterns alone—such as rising interest
-  rates preceding recessions—do not establish causation or predetermination.
+one_sentence_insight: Monetary policy must be modeled as a stochastic behavioral reaction
+  function estimated jointly with the economy, not as an exogenous or predetermined
+  variable.
+the_trick: Identified VARs decompose the variation in a vector of time series into
+  mutually independent structural shocks by imposing exact linear restrictions and
+  probabilistic assertions on the contemporaneous coefficient matrix A₀, which pins
+  down the Choleski factorization of the covariance matrix Ω. By writing the monetary
+  policy reaction function as one or more equations inside the system, specific elements
+  of the disturbance vector ε are identified as monetary policy shocks, separating
+  them from all other sources of variation.
+counterfactual: Without modeling the stochastic structure of policy, one cannot distinguish
+  the regular response of policy to economic conditions from genuine policy disturbances,
+  making it impossible to trace causal effects of monetary policy on output and prices.
+  Timing patterns alone—such as rising interest rates preceding recessions—do not
+  establish causation or predetermination.
 enabling_conditions:
-- The contemporaneous coefficient matrix A₀ must be identified through exact linear restrictions, probabilistic
-  assertions, or economic reasoning, requiring at least k(k−1)/2 restrictions for a k×k system.
-- The monetary policy reaction function must be explicitly written as one or more equations within the
-  VAR system so that specific elements of ε correspond to policy disturbances.
-- The covariance matrix Ω must admit a unique Choleski decomposition consistent with the imposed zero
-  restrictions on A₀.
-- Likelihood-based model comparison must downweight models with large coefficients on distant lags or
-  explosive dynamics to avoid ill-behaved estimates in large systems.
+- The contemporaneous coefficient matrix A₀ must be identified through exact linear
+  restrictions, probabilistic assertions, or economic reasoning, requiring at least
+  k(k−1)/2 restrictions for a k×k system.
+- The monetary policy reaction function must be explicitly written as one or more
+  equations within the VAR system so that specific elements of ε correspond to policy
+  disturbances.
+- The covariance matrix Ω must admit a unique Choleski decomposition consistent with
+  the imposed zero restrictions on A₀.
+- Likelihood-based model comparison must downweight models with large coefficients
+  on distant lags or explosive dynamics to avoid ill-behaved estimates in large systems.
 problem_structure:
-  objects: A vector of k macroeconomic time series y(t) (e.g., interest rates, output, prices), a contemporaneous
-    coefficient matrix A₀, a lag polynomial matrix A(L), a disturbance vector ε(t) with identity covariance,
-    and the covariance matrix Ω = (A₀ᵀA₀)⁻¹ of the reduced-form residuals.
-  unknown: The structural impulse response functions C(s) that trace the dynamic effects of each identified
-    disturbance—including the monetary policy shock—on all variables in the system, and the mapping from
-    A₀ to the stochastic properties of y.
-  constraints: ε(t) must be uncorrelated with y(s) for all s < t; A₀ must satisfy exact linear restrictions
-    (typically zero entries) reflecting the assumed causal ordering or contemporaneous exclusion restrictions;
-    the number of restrictions must be at least k(k−1)/2 to identify a k×k orthonormal matrix.
-  objective: Identify and estimate the causal effects of monetary policy disturbances on output, prices,
-    and other macroeconomic variables by isolating the policy-relevant element(s) of ε from all other
-    structural shocks.
-  regime: Finite-sample linear VAR regime fit to historical macroeconomic data within a single policy
-    regime; extrapolation to hyperinflation or radically different fiscal environments is explicitly excluded.
-  invariants: The identity Ω = (A₀ᵀA₀)⁻¹ and its unique Choleski factorization are invariant to the choice
-    of lag length; the structural interpretation of ε depends only on the imposed restrictions on A₀,
-    not on the specific VAR lag order.
+  objects: A vector of k macroeconomic time series y(t) (e.g., interest rates, output,
+    prices), a contemporaneous coefficient matrix A₀, a lag polynomial matrix A(L),
+    a disturbance vector ε(t) with identity covariance, and the covariance matrix
+    Ω = (A₀ᵀA₀)⁻¹ of the reduced-form residuals.
+  unknown: The structural impulse response functions C(s) that trace the dynamic effects
+    of each identified disturbance—including the monetary policy shock—on all variables
+    in the system, and the mapping from A₀ to the stochastic properties of y.
+  constraints: ε(t) must be uncorrelated with y(s) for all s < t; A₀ must satisfy
+    exact linear restrictions (typically zero entries) reflecting the assumed causal
+    ordering or contemporaneous exclusion restrictions; the number of restrictions
+    must be at least k(k−1)/2 to identify a k×k orthonormal matrix.
+  objective: Identify and estimate the causal effects of monetary policy disturbances
+    on output, prices, and other macroeconomic variables by isolating the policy-relevant
+    element(s) of ε from all other structural shocks.
+  regime: Finite-sample linear VAR regime fit to historical macroeconomic data within
+    a single policy regime; extrapolation to hyperinflation or radically different
+    fiscal environments is explicitly excluded.
+  invariants: The identity Ω = (A₀ᵀA₀)⁻¹ and its unique Choleski factorization are
+    invariant to the choice of lag length; the structural interpretation of ε depends
+    only on the imposed restrictions on A₀, not on the specific VAR lag order.
 failed_attempts:
-- approach: Traditional simultaneous equations (SE) modeling with unrestricted covariance matrix Ω
+- approach: Traditional simultaneous equations (SE) modeling with unrestricted covariance
+    matrix Ω
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without restrictions on the contemporaneous matrix A₀, arbitrary linear combinations
-    of equations satisfy all restrictions, leaving the system unidentified and making it impossible to
-    isolate which disturbances correspond to monetary policy.
+  why_it_failed: Without restrictions on the contemporaneous matrix A₀, arbitrary
+    linear combinations of equations satisfy all restrictions, leaving the system
+    unidentified and making it impossible to isolate which disturbances correspond
+    to monetary policy.
   span: s:006
-- approach: Searching for a single predetermined policy variable stably related to economic activity
+- approach: Searching for a single predetermined policy variable stably related to
+    economic activity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The conditions for such a variable to exist are stringent—policy choices must evolve
-    autonomously, independent of economic conditions—and even the harshest critics of monetary authorities
-    would not maintain that policy decisions are unrelated to the economy.
+  why_it_failed: The conditions for such a variable to exist are stringent—policy
+    choices must evolve autonomously, independent of economic conditions—and even
+    the harshest critics of monetary authorities would not maintain that policy decisions
+    are unrelated to the economy.
   span: s:001
-- approach: Dynamic stochastic general equilibrium (DSGE) models as a response to the rational expectations
-    critique
+- approach: Dynamic stochastic general equilibrium (DSGE) models as a response to
+    the rational expectations critique
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DSGE approaches impose much stronger restrictions than identified VAR models, leaving
-    many fewer free parameters to estimate, and like SE models they are uncomfortable about treating policy
-    as genuinely random despite historical evidence that policy pursues multiple objectives in an uncertain
-    environment.
+  why_it_failed: DSGE approaches impose much stronger restrictions than identified
+    VAR models, leaving many fewer free parameters to estimate, and like SE models
+    they are uncomfortable about treating policy as genuinely random despite historical
+    evidence that policy pursues multiple objectives in an uncertain environment.
   span: s:014
 operator_interface:
   requires:
-  - A multivariate time series y(t) expressible as a linear simultaneous-equation system A₀y(t) = A(L)y(t)
-    = ε(t) with ε having identity covariance
-  - At least k(k−1)/2 exact linear restrictions on the contemporaneous matrix A₀ (or equivalent probabilistic/economic
-    restrictions) to achieve identification
-  - Stationarity (or cointegration-adjusted) dynamics so that lag-polynomial A(L) is invertible within
-    the sample
+  - A multivariate time series y(t) expressible as a linear simultaneous-equation
+    system A₀y(t) = A(L)y(t) = ε(t) with ε having identity covariance
+  - At least k(k−1)/2 exact linear restrictions on the contemporaneous matrix A₀ (or
+    equivalent probabilistic/economic restrictions) to achieve identification
+  - Stationarity (or cointegration-adjusted) dynamics so that lag-polynomial A(L)
+    is invertible within the sample
   produces:
-  - A uniquely identified structural impulse response matrix C(s) tracing each orthogonalized disturbance
-    εⱼ through all variables over horizon s
+  - A uniquely identified structural impulse response matrix C(s) tracing each orthogonalized
+    disturbance εⱼ through all variables over horizon s
   - Error bands around impulse responses quantifying estimation uncertainty
-  - A decomposition of forecast-error variance into contributions from each identified structural shock
+  - A decomposition of forecast-error variance into contributions from each identified
+    structural shock
   conflicts_with:
-  - Regimes outside the estimation sample (e.g., structural breaks, hyperinflation, radically different
-    policy regimes) where linear time-invariant dynamics fail
-  - Systems where the number of free parameters in A₀ exceeds available restrictions, leaving the system
-    unidentified
-  - Models where degrees of freedom are so low relative to dimensionality that the likelihood function
-    becomes ill-behaved
+  - Regimes outside the estimation sample (e.g., structural breaks, hyperinflation,
+    radically different policy regimes) where linear time-invariant dynamics fail
+  - Systems where the number of free parameters in A₀ exceeds available restrictions,
+    leaving the system unidentified
+  - Models where degrees of freedom are so low relative to dimensionality that the
+    likelihood function becomes ill-behaved
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Impose exact linear restrictions on the contemporaneous coefficient matrix of a simultaneous-equation
-    system to decompose correlated disturbances into mutually independent structural shocks, enabling
-    causal tracing of each shock through the system.
+  abstract_form: 'Impose exact linear restrictions on the contemporaneous coefficient
+    matrix of a simultaneous-equation system to decompose correlated disturbances
+    into mutually independent structural shocks, enabling causal tracing of each shock
+    through the system.
 
     '
-  before_state: 'A k-dimensional vector time series y(t) governed by a linear system with an unrestricted
-    contemporaneous matrix A₀, so that the covariance structure of reduced-form residuals mixes all structural
-    disturbances into correlated composites; no single disturbance can be attributed to a specific source.
+  before_state: 'A k-dimensional vector time series y(t) governed by a linear system
+    with an unrestricted contemporaneous matrix A₀, so that the covariance structure
+    of reduced-form residuals mixes all structural disturbances into correlated composites;
+    no single disturbance can be attributed to a specific source.
 
     '
-  obstacle: 'The contemporaneous matrix A₀ has k(k+1)/2 free parameters but the reduced-form covariance
-    matrix Ω provides only k(k+1)/2 equations; without additional restrictions, any orthogonal rotation
-    of A₀ yields an observationally equivalent system, leaving the mapping from reduced-form residuals
-    to structural shocks completely unidentified.
+  obstacle: 'The contemporaneous matrix A₀ has k(k+1)/2 free parameters but the reduced-form
+    covariance matrix Ω provides only k(k+1)/2 equations; without additional restrictions,
+    any orthogonal rotation of A₀ yields an observationally equivalent system, leaving
+    the mapping from reduced-form residuals to structural shocks completely unidentified.
 
     '
-  transformation: 'Impose k(k−1)/2 exact linear restrictions (zero constraints) on A₀—typically a triangular
-    or near-triangular pattern encoding which variables respond contemporaneously to which shocks—then
-    recover A₀ uniquely from Ω via its Cholesky-type factorization, yielding a one-to-one map from each
-    structural disturbance εⱼ to a column of the impulse response matrix C(s) = A₀⁻¹ Σ_{l≥0} Aₗ^s eⱼ.
+  transformation: 'Impose k(k−1)/2 exact linear restrictions (zero constraints) on
+    A₀—typically a triangular or near-triangular pattern encoding which variables
+    respond contemporaneously to which shocks—then recover A₀ uniquely from Ω via
+    its Cholesky-type factorization, yielding a one-to-one map from each structural
+    disturbance εⱼ to a column of the impulse response matrix C(s) = A₀⁻¹ Σ_{l≥0}
+    Aₗ^s eⱼ.
 
     '
-  invariant_exploited: 'The unique Cholesky factorization identity: for any invertible lower-triangular
-    A₀, the covariance Ω = (A₀ᵀA₀)⁻¹ admits a unique triangular square root, so the restriction pattern
-    on A₀ is equivalent to a restriction pattern on the factorization of Ω, pinning down A₀ without loss
-    of generality.
+  invariant_exploited: 'The unique Cholesky factorization identity: for any invertible
+    lower-triangular A₀, the covariance Ω = (A₀ᵀA₀)⁻¹ admits a unique triangular square
+    root, so the restriction pattern on A₀ is equivalent to a restriction pattern
+    on the factorization of Ω, pinning down A₀ without loss of generality.
 
     '
-  cost_paid: 'The identifying restrictions are imposed a priori (ordering or economic reasoning), so causal
-    claims are conditional on their correctness; misspecification of the restriction pattern biases all
-    impulse responses. Additionally, large systems require many lags, inflating parameter count and degrading
-    likelihood behavior, mitigated by Minnesota-style priors that shrink distant-lag coefficients toward
+  cost_paid: 'The identifying restrictions are imposed a priori (ordering or economic
+    reasoning), so causal claims are conditional on their correctness; misspecification
+    of the restriction pattern biases all impulse responses. Additionally, large systems
+    require many lags, inflating parameter count and degrading likelihood behavior,
+    mitigated by Minnesota-style priors that shrink distant-lag coefficients toward
     zero at the cost of introducing bias.
 
     '
   preconditions:
-  - The system must be linear (or linearizable) in the variables of interest with a finite lag structure
-  - The contemporaneous restriction pattern must encode a substantively justified causal ordering or exclusion
-    assumption
-  - The number of free parameters in A₀ must not exceed the number of available restrictions (k(k−1)/2
-    ≥ free parameters)
+  - The system must be linear (or linearizable) in the variables of interest with
+    a finite lag structure
+  - The contemporaneous restriction pattern must encode a substantively justified
+    causal ordering or exclusion assumption
+  - The number of free parameters in A₀ must not exceed the number of available restrictions
+    (k(k−1)/2 ≥ free parameters)
   - The reduced-form residuals must be serially uncorrelated (adequate lag order chosen)
   failure_modes:
-  - Incorrect contemporaneous ordering or exclusion restrictions produce structurally biased impulse responses
-    that are nonetheless internally consistent
-  - Extrapolation beyond the estimation sample (regime change) invalidates the linear time-invariant assumption
-  - In high-dimensional systems with low degrees of freedom, the likelihood surface becomes flat or multimodal,
-    and unrestricted estimates become unreasonable
-  - Purely statistical restrictions (e.g., Cholesky ordering) lack economic content and cannot distinguish
-    genuine causal direction from arbitrary variable ordering
+  - Incorrect contemporaneous ordering or exclusion restrictions produce structurally
+    biased impulse responses that are nonetheless internally consistent
+  - Extrapolation beyond the estimation sample (regime change) invalidates the linear
+    time-invariant assumption
+  - In high-dimensional systems with low degrees of freedom, the likelihood surface
+    becomes flat or multimodal, and unrestricted estimates become unreasonable
+  - Purely statistical restrictions (e.g., Cholesky ordering) lack economic content
+    and cannot distinguish genuine causal direction from arbitrary variable ordering
 sources:
 - id: W2093972087
   title: What Does Monetary Policy Do?
@@ -190,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

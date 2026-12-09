@@ -12,116 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 619d195eb27452354ebd928168c40e69e4d75164ba73c3a06d7cfd23ec990cb6
-one_sentence_insight: Replacing one-dimensional Selberg sieve weights with a flexible k-dimensional weight
-  function supported on a simplex proves bounded gaps between primes for every fixed gap size.
-the_trick: 'The key mechanism is defining generalized sieve weights λ_{d₁,…,dₖ} through a smooth function
-  F of k variables supported on the simplex Rₖ = {x ∈ [0,1]ᵏ : Σxᵢ ≤ 1}, rather than a function of a single
-  variable. This k-dimensional flexibility lets the sieve detect multiple primes in the tuple n + hᵢ simultaneously,
-  gaining an arbitrarily large factor over standard Selberg weights when k is chosen sufficiently large
-  relative to the target gap m.'
-counterfactual: Without the k-dimensional weight construction, the method remains stuck at the θ = 1/2
-  barrier of the Bombieri-Vinogradov theorem and cannot prove bounded gaps unconditionally. Even assuming
-  the Elliott-Halberstam conjecture, standard one-dimensional weights F(x) = x^{k+l} still fail to detect
-  bounded gaps between primes.
+one_sentence_insight: Replacing one-dimensional Selberg sieve weights with a flexible
+  k-dimensional weight function supported on a simplex proves bounded gaps between
+  primes for every fixed gap size.
+the_trick: 'The key mechanism is defining generalized sieve weights λ_{d₁,…,dₖ} through
+  a smooth function F of k variables supported on the simplex Rₖ = {x ∈ [0,1]ᵏ : Σxᵢ
+  ≤ 1}, rather than a function of a single variable. This k-dimensional flexibility
+  lets the sieve detect multiple primes in the tuple n + hᵢ simultaneously, gaining
+  an arbitrarily large factor over standard Selberg weights when k is chosen sufficiently
+  large relative to the target gap m.'
+counterfactual: Without the k-dimensional weight construction, the method remains
+  stuck at the θ = 1/2 barrier of the Bombieri-Vinogradov theorem and cannot prove
+  bounded gaps unconditionally. Even assuming the Elliott-Halberstam conjecture, standard
+  one-dimensional weights F(x) = x^{k+l} still fail to detect bounded gaps between
+  primes.
 enabling_conditions:
-- Bombieri-Vinogradov theorem providing primes level of distribution θ < 1/2 in arithmetic progressions
-- Ability to choose k sufficiently large relative to m (specifically k ≥ Cm²e^{4m}) to gain the necessary
-  factor over standard weights
-- Existence of a smooth function F on the simplex Rₖ for which the variational ratio Jₖ^{(m)}(F)/Iₖ(F)
-  exceeds the critical detection threshold
+- Bombieri-Vinogradov theorem providing primes level of distribution θ < 1/2 in arithmetic
+  progressions
+- Ability to choose k sufficiently large relative to m (specifically k ≥ Cm²e^{4m})
+  to gain the necessary factor over standard weights
+- Existence of a smooth function F on the simplex Rₖ for which the variational ratio
+  Jₖ^{(m)}(F)/Iₖ(F) exceeds the critical detection threshold
 problem_structure:
-  objects: Admissible k-tuples H = {h₁,…,hₖ} of integers, prime gaps p_{n+m} − pₙ, generalized sieve weights
-    λ_{d₁,…,dₖ} defined via smooth functions F on the simplex Rₖ, and arithmetic progressions with moduli
-    bounded by level of distribution θ.
-  unknown: The liminf of consecutive prime gaps p_{n+m} − pₙ, specifically whether it is finite for every
-    fixed m, and the explicit numerical bound achievable.
-  constraints: Primes in arithmetic progressions have level of distribution θ < 1/2 (Bombieri-Vinogradov),
-    the weight function F must be supported on the simplex Σxᵢ ≤ 1 with xᵢ ≥ 0, and the tuple size k must
-    satisfy k ≥ Cm²e^{4m} for the asymptotic analysis to work.
-  objective: Prove that liminfₙ(p_{n+m} − pₙ) < ∞ for every fixed integer m, establishing that a positive
-    proportion of admissible k-tuples contain at least m+1 primes simultaneously for infinitely many n.
-  regime: Asymptotic regime where k → ∞ relative to m; the method requires k sufficiently large (k ≥ Cm²e^{4m})
-    and operates under the Bombieri-Vinogradov level of distribution θ < 1/2 unconditionally, or θ → 1
-    under the Elliott-Halberstam conjecture.
-  invariants: The admissibility of the k-tuple H (no prime divides all residues), the coprimality structure
-    of moduli handled via the Chinese Remainder Theorem, and the simplex support constraint Σxᵢ ≤ 1 on
-    the weight function F.
+  objects: Admissible k-tuples H = {h₁,…,hₖ} of integers, prime gaps p_{n+m} − pₙ,
+    generalized sieve weights λ_{d₁,…,dₖ} defined via smooth functions F on the simplex
+    Rₖ, and arithmetic progressions with moduli bounded by level of distribution θ.
+  unknown: The liminf of consecutive prime gaps p_{n+m} − pₙ, specifically whether
+    it is finite for every fixed m, and the explicit numerical bound achievable.
+  constraints: Primes in arithmetic progressions have level of distribution θ < 1/2
+    (Bombieri-Vinogradov), the weight function F must be supported on the simplex
+    Σxᵢ ≤ 1 with xᵢ ≥ 0, and the tuple size k must satisfy k ≥ Cm²e^{4m} for the asymptotic
+    analysis to work.
+  objective: Prove that liminfₙ(p_{n+m} − pₙ) < ∞ for every fixed integer m, establishing
+    that a positive proportion of admissible k-tuples contain at least m+1 primes
+    simultaneously for infinitely many n.
+  regime: Asymptotic regime where k → ∞ relative to m; the method requires k sufficiently
+    large (k ≥ Cm²e^{4m}) and operates under the Bombieri-Vinogradov level of distribution
+    θ < 1/2 unconditionally, or θ → 1 under the Elliott-Halberstam conjecture.
+  invariants: The admissibility of the k-tuple H (no prime divides all residues),
+    the coprimality structure of moduli handled via the Chinese Remainder Theorem,
+    and the simplex support constraint Σxᵢ ≤ 1 on the weight function F.
 failed_attempts:
-- approach: Standard one-dimensional Selberg sieve weights (Goldston-Pintz-Yıldırım method with F(x) =
-    x^{k+l})
+- approach: Standard one-dimensional Selberg sieve weights (Goldston-Pintz-Yıldırım
+    method with F(x) = x^{k+l})
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard Selberg sieve weights depend on a single variable and lack the k-dimensional
-    flexibility needed to detect multiple primes in a tuple simultaneously; even assuming the Elliott-Halberstam
-    conjecture, these weights fail to prove the existence of bounded gaps between primes.
+  why_it_failed: Standard Selberg sieve weights depend on a single variable and lack
+    the k-dimensional flexibility needed to detect multiple primes in a tuple simultaneously;
+    even assuming the Elliott-Halberstam conjecture, these weights fail to prove the
+    existence of bounded gaps between primes.
   span: s:014
-- approach: GPY sieve method relying solely on Bombieri-Vinogradov theorem at θ = 1/2
+- approach: GPY sieve method relying solely on Bombieri-Vinogradov theorem at θ =
+    1/2
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The original GPY method hits a wall at θ = 1/2 when trying to prove bounded gaps unconditionally
-    using standard weights, because the level of distribution provided by Bombieri-Vinogradov is insufficient
-    to overcome the error terms with one-dimensional weight functions.
+  why_it_failed: The original GPY method hits a wall at θ = 1/2 when trying to prove
+    bounded gaps unconditionally using standard weights, because the level of distribution
+    provided by Bombieri-Vinogradov is insufficient to overcome the error terms with
+    one-dimensional weight functions.
   span: s:008
 operator_interface:
   requires:
   - A tuple of k admissible offsets {h_1, ..., h_k} for the target structure
-  - A known level of distribution theta > 0 for the underlying sequence in arithmetic progressions
-  - k sufficiently large relative to the target multiplicity m (specifically k >= C * m^2 * e^{4m})
+  - A known level of distribution theta > 0 for the underlying sequence in arithmetic
+    progressions
+  - k sufficiently large relative to the target multiplicity m (specifically k >=
+    C * m^2 * e^{4m})
   produces:
-  - A positive proportion of admissible tuples containing at least m+1 primes (or target structures) simultaneously
+  - A positive proportion of admissible tuples containing at least m+1 primes (or
+    target structures) simultaneously
   - A finite upper bound on the liminf of gaps between consecutive target structures
   conflicts_with:
   - Level of distribution theta strictly less than 1/2 (error terms dominate)
-  - Tuple size k too small relative to target multiplicity m (variational problem has no solution)
+  - Tuple size k too small relative to target multiplicity m (variational problem
+    has no solution)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace a one-dimensional sieve weight function with a flexible k-dimensional smooth
-    weight function supported on a simplex, then optimize over this function space to detect multiple
-    simultaneous structures in a tuple, converting a combinatorial detection problem into a variational
-    problem whose solution quality scales with dimension k.
+  abstract_form: 'Replace a one-dimensional sieve weight function with a flexible
+    k-dimensional smooth weight function supported on a simplex, then optimize over
+    this function space to detect multiple simultaneous structures in a tuple, converting
+    a combinatorial detection problem into a variational problem whose solution quality
+    scales with dimension k.
 
     '
-  before_state: 'A sieve method with one-dimensional weight functions applied to a k-tuple of candidate
-    positions, where the weight depends on a single variable and cannot independently exploit the structure
-    of each tuple element.
+  before_state: 'A sieve method with one-dimensional weight functions applied to a
+    k-tuple of candidate positions, where the weight depends on a single variable
+    and cannot independently exploit the structure of each tuple element.
 
     '
-  obstacle: 'The one-dimensional weight function is constrained by a fixed level of distribution theta
-    < 1/2, creating a hard barrier: the ratio of the main term to the error term cannot exceed the threshold
-    needed to detect multiple structures, regardless of how large k is.
+  obstacle: 'The one-dimensional weight function is constrained by a fixed level of
+    distribution theta < 1/2, creating a hard barrier: the ratio of the main term
+    to the error term cannot exceed the threshold needed to detect multiple structures,
+    regardless of how large k is.
 
     '
-  transformation: 'Generalize the sieve weight from a function of one variable to a smooth function F(x_1,
-    ..., x_k) supported on the simplex R_k = {x in [0,1]^k : sum(x_i) <= 1}, where each variable x_i is
-    associated with one element of the tuple. This expands the admissible weight space from a one-parameter
-    family to an infinite-dimensional function space, allowing the variational problem to achieve an arbitrarily
-    large gain factor as k increases.
+  transformation: 'Generalize the sieve weight from a function of one variable to
+    a smooth function F(x_1, ..., x_k) supported on the simplex R_k = {x in [0,1]^k
+    : sum(x_i) <= 1}, where each variable x_i is associated with one element of the
+    tuple. This expands the admissible weight space from a one-parameter family to
+    an infinite-dimensional function space, allowing the variational problem to achieve
+    an arbitrarily large gain factor as k increases.
 
     '
-  invariant_exploited: 'The simplex constraint sum(x_i) <= 1 encodes the coprimality and divisibility
-    structure of the multi-dimensional sieve moduli, ensuring that the change of variables decouples the
-    cross-terms in the sieve sums via the Chinese Remainder Theorem, so that the main terms factorize
-    into a product of one-dimensional integrals controlled by the level of distribution.
+  invariant_exploited: 'The simplex constraint sum(x_i) <= 1 encodes the coprimality
+    and divisibility structure of the multi-dimensional sieve moduli, ensuring that
+    the change of variables decouples the cross-terms in the sieve sums via the Chinese
+    Remainder Theorem, so that the main terms factorize into a product of one-dimensional
+    integrals controlled by the level of distribution.
 
     '
-  cost_paid: 'The tuple size k must grow as k >= C * m^2 * e^{4m} to achieve detection of m+1 simultaneous
-    structures, making the method ineffective for small tuples; additionally, the variational optimization
-    over F on the simplex requires solving a non-trivial functional analysis problem whose solution quality
-    depends on the geometry of R_k.
+  cost_paid: 'The tuple size k must grow as k >= C * m^2 * e^{4m} to achieve detection
+    of m+1 simultaneous structures, making the method ineffective for small tuples;
+    additionally, the variational optimization over F on the simplex requires solving
+    a non-trivial functional analysis problem whose solution quality depends on the
+    geometry of R_k.
 
     '
   preconditions:
-  - The underlying sequence has a known level of distribution theta > 0 in arithmetic progressions (via
-    Bombieri-Vinogradov or stronger)
+  - The underlying sequence has a known level of distribution theta > 0 in arithmetic
+    progressions (via Bombieri-Vinogradov or stronger)
   - The tuple of offsets is admissible (no local obstruction modulo any prime)
   - The weight function F is smooth and compactly supported on the simplex R_k
   failure_modes:
-  - If the level of distribution theta is too small, the error terms in the sieve estimation dominate
-    and the main term cannot be isolated
-  - If k is insufficiently large relative to m, the variational problem over F has no solution achieving
-    the required detection threshold
-  - The method cannot prove the full prime k-tuples conjecture (all k-tuples), only a positive proportion
-    of them
+  - If the level of distribution theta is too small, the error terms in the sieve
+    estimation dominate and the main term cannot be isolated
+  - If k is insufficiently large relative to m, the variational problem over F has
+    no solution achieving the required detection threshold
+  - The method cannot prove the full prime k-tuples conjecture (all k-tuples), only
+    a positive proportion of them
 sources:
 - id: ARXIV-1311.4600
   title: Small gaps between primes
@@ -164,6 +182,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

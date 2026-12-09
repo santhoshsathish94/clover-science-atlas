@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5609774
 kind: solved_problem
-title: Projecting social contact matrices in 152 countries using contact surveys and demographic data
+title: Projecting social contact matrices in 152 countries using contact surveys and
+  demographic data
 year: 2017
 streams:
 - mathematics
@@ -12,135 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6182002a38d30ced27a60fc2628897d7c9cad1d80786bc6c43128e4d3575a393
-one_sentence_insight: Age-specific social contact matrices for 152 countries can be projected from eight
-  European surveys by decomposing contacts into location-specific channels, each driven by a different
-  demographic variable.
-the_trick: 'Split the contact matrix into four location-specific channels—home, work, school, and other—and
-  assign each channel its own demographic driver: household age composition for home contacts, labor-force
-  participation rates for work contacts, and population age structure for school and other contacts. This
-  lets each channel scale independently according to the real-world mechanism that governs it, rather
+one_sentence_insight: Age-specific social contact matrices for 152 countries can be
+  projected from eight European surveys by decomposing contacts into location-specific
+  channels, each driven by a different demographic variable.
+the_trick: 'Split the contact matrix into four location-specific channels—home, work,
+  school, and other—and assign each channel its own demographic driver: household
+  age composition for home contacts, labor-force participation rates for work contacts,
+  and population age structure for school and other contacts. This lets each channel
+  scale independently according to the real-world mechanism that governs it, rather
   than forcing a single blanket rescaling across all contact types.'
-counterfactual: Without channel decomposition, one would naively rescale POLYMOD contacts by population
-  age-profile alone, which ignores that household composition, workforce participation, and school enrollment
-  vary independently with a country's development stage and demographic transition. The resulting matrices
-  would systematically misrepresent contact structure in countries whose social organization differs from
-  the European baseline.
+counterfactual: Without channel decomposition, one would naively rescale POLYMOD contacts
+  by population age-profile alone, which ignores that household composition, workforce
+  participation, and school enrollment vary independently with a country's development
+  stage and demographic transition. The resulting matrices would systematically misrepresent
+  contact structure in countries whose social organization differs from the European
+  baseline.
 enabling_conditions:
-- POLYMOD diary-based contact surveys providing location-specific contact rates across eight EU countries
-  with a validated hierarchical Bayesian model
-- Widely available demographic and socioeconomic indicators (fertility, mortality, labor-force participation,
-  household structure from DHS) spanning 152 countries
-- Ability to identify demographically similar countries via weighted distance on development indicators,
-  enabling household-structure transfer
-- Leave-one-out and external validation datasets (POLYMOD/DHS internal, five low- and middle-income country
-  surveys external) to verify projection fidelity
+- POLYMOD diary-based contact surveys providing location-specific contact rates across
+  eight EU countries with a validated hierarchical Bayesian model
+- Widely available demographic and socioeconomic indicators (fertility, mortality,
+  labor-force participation, household structure from DHS) spanning 152 countries
+- Ability to identify demographically similar countries via weighted distance on development
+  indicators, enabling household-structure transfer
+- Leave-one-out and external validation datasets (POLYMOD/DHS internal, five low-
+  and middle-income country surveys external) to verify projection fidelity
 problem_structure:
-  objects: Age-and-location-specific social contact rate matrices (λ^L_{a,α}) indexed by age group pairs
-    and contact location (home, work, school, other), household age-structure matrices (h_{c,a,α}), population
-    age pyramids (P_{c,a}), labor-force participation rates (w_{c,a}), and a set of demographic/development
-    indicators per country.
-  unknown: The projected contact matrix m^L_{c,a,α} for each country c, age group a, and contact partner
-    age group α, decomposed into four location-specific channels.
-  constraints: Each channel must use a different demographic driver; household projections require mapping
-    from population age pyramids through a similarity-weighted nearest-country transfer; contact matrices
-    must remain symmetric; the projection must reduce to empirical POLYMOD values for the eight source
-    countries.
-  objective: Produce validated approximations of age-and-location-specific contact rates for countries
-    with zero empirical contact data, maximizing coverage (95.9% of world population) while maintaining
-    fidelity to known contact patterns.
-  regime: Finite-country regime with sparse empirical contact data (8 of 152 countries measured); demographic
-    indicators are complete but contact data is maximally missing; validation relies on leave-one-out
-    reconstruction and external spot-checks in five additional countries.
-  invariants: The POLYMOD baseline contact rates λ^L_{a,α} are held fixed as the source template; the
-    decomposition into four location channels is preserved; symmetry of contact matrices is maintained;
-    the projection formula for each channel is multiplicative (baseline rate times demographic scaling
-    factor).
+  objects: Age-and-location-specific social contact rate matrices (λ^L_{a,α}) indexed
+    by age group pairs and contact location (home, work, school, other), household
+    age-structure matrices (h_{c,a,α}), population age pyramids (P_{c,a}), labor-force
+    participation rates (w_{c,a}), and a set of demographic/development indicators
+    per country.
+  unknown: The projected contact matrix m^L_{c,a,α} for each country c, age group
+    a, and contact partner age group α, decomposed into four location-specific channels.
+  constraints: Each channel must use a different demographic driver; household projections
+    require mapping from population age pyramids through a similarity-weighted nearest-country
+    transfer; contact matrices must remain symmetric; the projection must reduce to
+    empirical POLYMOD values for the eight source countries.
+  objective: Produce validated approximations of age-and-location-specific contact
+    rates for countries with zero empirical contact data, maximizing coverage (95.9%
+    of world population) while maintaining fidelity to known contact patterns.
+  regime: Finite-country regime with sparse empirical contact data (8 of 152 countries
+    measured); demographic indicators are complete but contact data is maximally missing;
+    validation relies on leave-one-out reconstruction and external spot-checks in
+    five additional countries.
+  invariants: The POLYMOD baseline contact rates λ^L_{a,α} are held fixed as the source
+    template; the decomposition into four location channels is preserved; symmetry
+    of contact matrices is maintained; the projection formula for each channel is
+    multiplicative (baseline rate times demographic scaling factor).
 failed_attempts:
-- approach: Naive rescaling of POLYMOD contact matrices by population age-profile differences alone
+- approach: Naive rescaling of POLYMOD contact matrices by population age-profile
+    differences alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single blanket rescaling by age-profile treats all contacts as one undifferentiated
-    pool, but contact patterns differ dramatically by location—home contacts are driven by household composition,
-    work contacts by labor-force participation, and school contacts by enrollment patterns—so a uniform
-    age-profile adjustment cannot capture the structural heterogeneity that varies independently across
-    countries at different stages of development.
+  why_it_failed: A single blanket rescaling by age-profile treats all contacts as
+    one undifferentiated pool, but contact patterns differ dramatically by location—home
+    contacts are driven by household composition, work contacts by labor-force participation,
+    and school contacts by enrollment patterns—so a uniform age-profile adjustment
+    cannot capture the structural heterogeneity that varies independently across countries
+    at different stages of development.
   span: s:003
-- approach: Direct application of POLYMOD contact matrices to non-European countries without adjustment
+- approach: Direct application of POLYMOD contact matrices to non-European countries
+    without adjustment
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Empirical contact data existed for only eight EU countries, leaving contact patterns
-    unmeasured for the vast majority of the world's population, and the logistical challenges of conducting
-    diary-based surveys—especially in low-income countries bearing most of the infectious disease burden—meant
-    no new population-based contact matrices had been published a decade after POLYMOD.
+  why_it_failed: Empirical contact data existed for only eight EU countries, leaving
+    contact patterns unmeasured for the vast majority of the world's population, and
+    the logistical challenges of conducting diary-based surveys—especially in low-income
+    countries bearing most of the infectious disease burden—meant no new population-based
+    contact matrices had been published a decade after POLYMOD.
   span: s:002
 operator_interface:
   requires:
   - A baseline rate matrix estimated from a source domain with known structure
-  - A decomposition of the target quantity into location-specific or channel-specific sub-problems
-  - For each channel, a distinct demographic or structural driver variable available for the target domain
-  - A similarity metric over a multi-dimensional indicator space to identify analog source domains
+  - A decomposition of the target quantity into location-specific or channel-specific
+    sub-problems
+  - For each channel, a distinct demographic or structural driver variable available
+    for the target domain
+  - A similarity metric over a multi-dimensional indicator space to identify analog
+    source domains
   produces:
-  - A projected rate matrix for each channel in the target domain, preserving channel-specific structure
+  - A projected rate matrix for each channel in the target domain, preserving channel-specific
+    structure
   - Validated approximations covering a vastly larger domain than the empirical baseline
   conflicts_with:
-  - Target domain has structural features (e.g., multi-generational household topologies) absent from
-    any source domain
-  - No reliable similarity metric exists over the indicator space (e.g., missing or non-comparable demographic
-    data)
-  - Channel decomposition is not identifiable from available data (e.g., location labels missing or ambiguous)
+  - Target domain has structural features (e.g., multi-generational household topologies)
+    absent from any source domain
+  - No reliable similarity metric exists over the indicator space (e.g., missing or
+    non-comparable demographic data)
+  - Channel decomposition is not identifiable from available data (e.g., location
+    labels missing or ambiguous)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single aggregate rate matrix into channel-specific sub-matrices, each scaled
-    by a distinct structural driver variable, then recombine to produce a projected matrix for an unmeasured
-    target domain.
+  abstract_form: 'Decompose a single aggregate rate matrix into channel-specific sub-matrices,
+    each scaled by a distinct structural driver variable, then recombine to produce
+    a projected matrix for an unmeasured target domain.
 
     '
-  before_state: 'A single empirical rate matrix from a small source domain and a large target domain with
-    zero empirical measurements but available aggregate demographic indicators.
+  before_state: 'A single empirical rate matrix from a small source domain and a large
+    target domain with zero empirical measurements but available aggregate demographic
+    indicators.
 
     '
-  obstacle: 'A naive single-factor rescaling (e.g., by population age profile alone) conflates heterogeneous
-    sub-processes whose structural drivers vary independently across domains, producing systematically
-    biased projections.
+  obstacle: 'A naive single-factor rescaling (e.g., by population age profile alone)
+    conflates heterogeneous sub-processes whose structural drivers vary independently
+    across domains, producing systematically biased projections.
 
     '
-  transformation: '(1) Partition the aggregate rate matrix into K channel-specific sub-matrices indexed
-    by location or context. (2) For each channel k, identify the dominant structural driver variable d_k
-    (e.g., household composition, participation rate, population age structure). (3) For channels requiring
-    a structural analog, compute a weighted distance over a multi-dimensional indicator space and select
-    the most similar source-domain analog. (4) Scale each sub-matrix element-wise by the target domain''s
-    driver variable: m^k_{c,a,α} = λ^k_{a,α} · d^k_{c,a,α}. (5) Recombine sub-matrices into the full projected
-    matrix.
+  transformation: '(1) Partition the aggregate rate matrix into K channel-specific
+    sub-matrices indexed by location or context. (2) For each channel k, identify
+    the dominant structural driver variable d_k (e.g., household composition, participation
+    rate, population age structure). (3) For channels requiring a structural analog,
+    compute a weighted distance over a multi-dimensional indicator space and select
+    the most similar source-domain analog. (4) Scale each sub-matrix element-wise
+    by the target domain''s driver variable: m^k_{c,a,α} = λ^k_{a,α} · d^k_{c,a,α}.
+    (5) Recombine sub-matrices into the full projected matrix.
 
     '
-  invariant_exploited: 'Channel-wise separability: the total contact rate between two age groups decomposes
-    additively over location-specific sub-processes, each governed by a structurally independent driver,
-    so that scaling one channel does not contaminate another.
+  invariant_exploited: 'Channel-wise separability: the total contact rate between
+    two age groups decomposes additively over location-specific sub-processes, each
+    governed by a structurally independent driver, so that scaling one channel does
+    not contaminate another.
 
     '
-  cost_paid: 'Requires a curated multi-dimensional indicator space for analog matching (arbitrary selection
-    of indicators); assumes channel decomposition is exhaustive and mutually exclusive; inherits all bias
-    from the source-domain baseline; excludes domains with missing indicator data.
+  cost_paid: 'Requires a curated multi-dimensional indicator space for analog matching
+    (arbitrary selection of indicators); assumes channel decomposition is exhaustive
+    and mutually exclusive; inherits all bias from the source-domain baseline; excludes
+    domains with missing indicator data.
 
     '
   preconditions:
   - A reliable baseline rate matrix from at least one well-measured source domain
   - Channel decomposition of the rate matrix into identifiable, non-overlapping sub-processes
   - At least one structural driver variable per channel available for the target domain
-  - A multi-dimensional indicator space with sufficient coverage to compute meaningful pairwise distances
-    between source and target domains
+  - A multi-dimensional indicator space with sufficient coverage to compute meaningful
+    pairwise distances between source and target domains
   failure_modes:
-  - Target domain possesses structural features (e.g., multi-generational co-residence topologies) entirely
-    absent from all source domains, causing analog matching to select a poor proxy
-  - The chosen indicator set for similarity matching is incomplete or arbitrarily weighted, leading to
-    misidentification of the nearest analog
-  - Channel decomposition is non-exhaustive (missing a relevant location or context), causing systematic
-    underestimation of total contact rates
-  - Source-domain baseline itself is biased or non-representative, propagating error into all projected
-    domains
+  - Target domain possesses structural features (e.g., multi-generational co-residence
+    topologies) entirely absent from all source domains, causing analog matching to
+    select a poor proxy
+  - The chosen indicator set for similarity matching is incomplete or arbitrarily
+    weighted, leading to misidentification of the nearest analog
+  - Channel decomposition is non-exhaustive (missing a relevant location or context),
+    causing systematic underestimation of total contact rates
+  - Source-domain baseline itself is biased or non-representative, propagating error
+    into all projected domains
 sources:
 - id: PMC-5609774
-  title: Projecting social contact matrices in 152 countries using contact surveys and demographic data
+  title: Projecting social contact matrices in 152 countries using contact surveys
+    and demographic data
   url: https://doi.org/10.1371/journal.pcbi.1005697
 solves:
 - P-projecting-social-contact-matrices-in-152-countries-usin
@@ -183,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

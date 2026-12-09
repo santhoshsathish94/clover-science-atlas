@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2908773481
 kind: solved_problem
-title: 'The ECMWF operational ensemble reanalysis–analysis system for ocean and sea ice: a description
-  of the system and assessment'
+title: 'The ECMWF operational ensemble reanalysis–analysis system for ocean and sea
+  ice: a description of the system and assessment'
 year: 2019
 streams:
 - earth-climate
@@ -13,143 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b5f05b01f9224da5734390308980ce2f5bd7cf6fa83a766b6d015ab55db1742e
-one_sentence_insight: Coupling a five-member ensemble with a salinity-bias capping mechanism that checks
-  buoyancy frequency stability prevents spurious convection and yields a globally consistent ocean reanalysis.
-the_trick: 'The system decouples sea-ice concentration minimization from ocean state variable minimization
-  inside the 3D-Var FGAT cost function, eliminating unphysical covariance assumptions at the ice-ocean
-  interface. Simultaneously, it enforces a hard stability gate: whenever the squared buoyancy frequency
-  N² drops below 10⁻¹⁰ after bias correction, the salinity bias is zeroed out, preventing the water column
+one_sentence_insight: Coupling a five-member ensemble with a salinity-bias capping
+  mechanism that checks buoyancy frequency stability prevents spurious convection
+  and yields a globally consistent ocean reanalysis.
+the_trick: 'The system decouples sea-ice concentration minimization from ocean state
+  variable minimization inside the 3D-Var FGAT cost function, eliminating unphysical
+  covariance assumptions at the ice-ocean interface. Simultaneously, it enforces a
+  hard stability gate: whenever the squared buoyancy frequency N² drops below 10⁻¹⁰
+  after bias correction, the salinity bias is zeroed out, preventing the water column
   from becoming statically unstable and triggering artificial vertical convection.'
-counterfactual: Without the N² capping mechanism, salinity bias corrections could push the water column
-  below the stability threshold, inducing spurious vertical convection that corrupts temperature and salinity
-  fields—especially in sensitive regions like the Mediterranean outflow and North Atlantic. Without decoupled
-  sea-ice minimization, erroneous SIC-ocean covariances would degrade the ice-ocean boundary analysis.
+counterfactual: Without the N² capping mechanism, salinity bias corrections could
+  push the water column below the stability threshold, inducing spurious vertical
+  convection that corrupts temperature and salinity fields—especially in sensitive
+  regions like the Mediterranean outflow and North Atlantic. Without decoupled sea-ice
+  minimization, erroneous SIC-ocean covariances would degrade the ice-ocean boundary
+  analysis.
 enabling_conditions:
-- NEMO 3.4 ocean model and LIM2 sea-ice model provide the dynamical core for forward integration and bias
-  estimation.
-- Five-member ensemble generation with perturbations to initial conditions, forcing fields (ERA-Interim/ERA-40),
-  and observations (spatial/vertical thinning) captures flow-dependent uncertainty.
-- 3D-Var FGAT assimilation framework supports separate minimization for SIC and ocean variables within
-  a 5-day window.
-- Incremental Analysis Updates (IAU) ensure smooth, physically consistent transitions between assimilation
-  cycles.
-- Spin-up from 1958–1978 using ORAP5-1990 configuration establishes a balanced initial state before the
-  1979 reanalysis start.
+- NEMO 3.4 ocean model and LIM2 sea-ice model provide the dynamical core for forward
+  integration and bias estimation.
+- Five-member ensemble generation with perturbations to initial conditions, forcing
+  fields (ERA-Interim/ERA-40), and observations (spatial/vertical thinning) captures
+  flow-dependent uncertainty.
+- 3D-Var FGAT assimilation framework supports separate minimization for SIC and ocean
+  variables within a 5-day window.
+- Incremental Analysis Updates (IAU) ensure smooth, physically consistent transitions
+  between assimilation cycles.
+- Spin-up from 1958–1978 using ORAP5-1990 configuration establishes a balanced initial
+  state before the 1979 reanalysis start.
 problem_structure:
-  objects: A global three-dimensional ocean state vector (temperature, salinity, velocity) coupled to
-    a sea-ice concentration field, discretized on a regular lat-long grid, with adaptive bias correction
-    terms and ensemble perturbation members.
-  unknown: The time-evolving analysis state of ocean temperature, salinity, and sea-ice concentration
-    at each grid cell, plus the bias correction fields that adaptively compensate for model systematic
-    errors.
-  constraints: The water column must remain statically stable (N² > 10⁻¹⁰) at every grid cell; salinity
-    observations are rejected when the corresponding temperature observation is missing; SIC minimization
-    is fully decoupled from ocean variable minimization with zero assumed covariance.
-  objective: Minimize the 3D-Var FGAT cost function—balancing fit to observations (SST, SIC, in situ T/S)
-    against background error—while maintaining vertical stability and producing ensemble spread consistent
-    with diagnosed errors.
-  regime: Global ocean at eddy-permitting resolution over a multi-decadal reanalysis period (1979–present),
-    with a 5-day assimilation window and five ensemble members.
-  invariants: Vertical static stability (N² > threshold) is enforced as a hard invariant; the total water
-    column density profile must not become gravitationally unstable after any bias correction step.
+  objects: A global three-dimensional ocean state vector (temperature, salinity, velocity)
+    coupled to a sea-ice concentration field, discretized on a regular lat-long grid,
+    with adaptive bias correction terms and ensemble perturbation members.
+  unknown: The time-evolving analysis state of ocean temperature, salinity, and sea-ice
+    concentration at each grid cell, plus the bias correction fields that adaptively
+    compensate for model systematic errors.
+  constraints: The water column must remain statically stable (N² > 10⁻¹⁰) at every
+    grid cell; salinity observations are rejected when the corresponding temperature
+    observation is missing; SIC minimization is fully decoupled from ocean variable
+    minimization with zero assumed covariance.
+  objective: Minimize the 3D-Var FGAT cost function—balancing fit to observations
+    (SST, SIC, in situ T/S) against background error—while maintaining vertical stability
+    and producing ensemble spread consistent with diagnosed errors.
+  regime: Global ocean at eddy-permitting resolution over a multi-decadal reanalysis
+    period (1979–present), with a 5-day assimilation window and five ensemble members.
+  invariants: Vertical static stability (N² > threshold) is enforced as a hard invariant;
+    the total water column density profile must not become gravitationally unstable
+    after any bias correction step.
 failed_attempts:
 - approach: Single-member ensemble with recursive spin-up (ORAP5 predecessor)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single ensemble member cannot estimate flow-dependent background errors or initial
-    condition uncertainty, leaving the system unable to represent the true uncertainty in the ocean state
-    and producing overconfident analyses.
+  why_it_failed: A single ensemble member cannot estimate flow-dependent background
+    errors or initial condition uncertainty, leaving the system unable to represent
+    the true uncertainty in the ocean state and producing overconfident analyses.
   span: s:003
 - approach: Standard adaptive bias correction without stability capping
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Correcting salinity biases without checking the buoyancy frequency N² could push the
-    water column below the static stability threshold, triggering spurious vertical convection that corrupted
-    reanalysis fields in sensitive regions like the North Atlantic and Mediterranean outflow.
+  why_it_failed: Correcting salinity biases without checking the buoyancy frequency
+    N² could push the water column below the static stability threshold, triggering
+    spurious vertical convection that corrupted reanalysis fields in sensitive regions
+    like the North Atlantic and Mediterranean outflow.
   span: s:012
 - approach: Coupled SIC-ocean minimization with assumed covariances
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Assuming covariances between sea-ice concentration and ocean state variables that do
-    not physically exist introduced analysis errors at the ice-ocean interface, degrading both the sea-ice
-    and ocean analyses.
+  why_it_failed: Assuming covariances between sea-ice concentration and ocean state
+    variables that do not physically exist introduced analysis errors at the ice-ocean
+    interface, degrading both the sea-ice and ocean analyses.
   span: s:004
 operator_interface:
   requires:
-  - A forward model producing a background state with computable squared buoyancy frequency (or analogous
-    stability metric) at every grid cell
-  - An adaptive bias-correction term that can be evaluated and selectively zeroed per grid cell
-  - A multi-member ensemble generation strategy with independent perturbation streams (initial conditions,
-    forcing, observations)
-  - A sequential variational (3D-Var FGAT) cost-function framework with a finite assimilation window
+  - A forward model producing a background state with computable squared buoyancy
+    frequency (or analogous stability metric) at every grid cell
+  - An adaptive bias-correction term that can be evaluated and selectively zeroed
+    per grid cell
+  - A multi-member ensemble generation strategy with independent perturbation streams
+    (initial conditions, forcing, observations)
+  - A sequential variational (3D-Var FGAT) cost-function framework with a finite assimilation
+    window
   produces:
-  - A vertically stable analysis state guaranteed to satisfy N^2 > N^2_min at every grid cell
-  - A multi-member ensemble capturing uncertainty from initial conditions, forcing, and observation perturbations
-  - Decoupled subsystem analyses (e.g., sea-ice vs. ocean) free from spurious cross-subsystem covariance
-    errors
+  - A vertically stable analysis state guaranteed to satisfy N^2 > N^2_min at every
+    grid cell
+  - A multi-member ensemble capturing uncertainty from initial conditions, forcing,
+    and observation perturbations
+  - Decoupled subsystem analyses (e.g., sea-ice vs. ocean) free from spurious cross-subsystem
+    covariance errors
   conflicts_with:
-  - Systems requiring full covariance coupling between subsystems (e.g., coupled atmosphere-ocean 4D-Var
-    with cross-variable background-error covariances)
-  - Regions with extremely sparse observations where the stability capping threshold is never triggered
-    but bias remains large, leading to undetected slow drift
+  - Systems requiring full covariance coupling between subsystems (e.g., coupled atmosphere-ocean
+    4D-Var with cross-variable background-error covariances)
+  - Regions with extremely sparse observations where the stability capping threshold
+    is never triggered but bias remains large, leading to undetected slow drift
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A sequential variational minimization with a hard physical-stability constraint applied
-    as a projection: the cost function is minimized over a coupled state vector, but a scalar stability
-    metric is checked post-correction at each grid cell, and if the correction would drive the metric
-    below a threshold, the correction is selectively zeroed to restore feasibility.
+  abstract_form: 'A sequential variational minimization with a hard physical-stability
+    constraint applied as a projection: the cost function is minimized over a coupled
+    state vector, but a scalar stability metric is checked post-correction at each
+    grid cell, and if the correction would drive the metric below a threshold, the
+    correction is selectively zeroed to restore feasibility.
 
     '
-  before_state: 'A background state from a forward model integration, together with an adaptively estimated
-    bias-correction field that reduces systematic model-data mismatch but may violate a local physical
-    stability constraint (e.g., squared buoyancy frequency dropping below a critical threshold).
+  before_state: 'A background state from a forward model integration, together with
+    an adaptively estimated bias-correction field that reduces systematic model-data
+    mismatch but may violate a local physical stability constraint (e.g., squared
+    buoyancy frequency dropping below a critical threshold).
 
     '
-  obstacle: 'The bias-correction term, while reducing observation misfit, can push the state into a physically
-    inadmissible regime (static instability) where the correction itself triggers spurious dynamics (e.g.,
-    artificial convection), corrupting the solution. Additionally, naive joint minimization across coupled
-    subsystems introduces spurious cross-subsystem covariances that propagate errors.
+  obstacle: 'The bias-correction term, while reducing observation misfit, can push
+    the state into a physically inadmissible regime (static instability) where the
+    correction itself triggers spurious dynamics (e.g., artificial convection), corrupting
+    the solution. Additionally, naive joint minimization across coupled subsystems
+    introduces spurious cross-subsystem covariances that propagate errors.
 
     '
-  transformation: '(1) Decompose the full cost function into decoupled sub-problems for each subsystem,
-    eliminating inter-subsystem covariance terms. (2) Within each sub-problem, apply the adaptive bias
-    correction but enforce a hard projection: compute the stability metric (N^2) after correction; if
-    it falls below the threshold, revert the correction to zero at that grid cell, ensuring the corrected
-    state remains in the feasible (stable) set. (3) Apply the resulting increments via a smooth temporal
-    filter (IAU) to maintain dynamical consistency.
+  transformation: '(1) Decompose the full cost function into decoupled sub-problems
+    for each subsystem, eliminating inter-subsystem covariance terms. (2) Within each
+    sub-problem, apply the adaptive bias correction but enforce a hard projection:
+    compute the stability metric (N^2) after correction; if it falls below the threshold,
+    revert the correction to zero at that grid cell, ensuring the corrected state
+    remains in the feasible (stable) set. (3) Apply the resulting increments via a
+    smooth temporal filter (IAU) to maintain dynamical consistency.
 
     '
-  invariant_exploited: 'The physical stability condition N^2 > 0 (positive squared buoyancy frequency)
-    is a necessary and sufficient condition for the absence of spontaneous vertical convection in a stably
-    stratified column. The operator exploits this as a hard feasibility constraint: any correction violating
-    it is projected back to the boundary.
+  invariant_exploited: 'The physical stability condition N^2 > 0 (positive squared
+    buoyancy frequency) is a necessary and sufficient condition for the absence of
+    spontaneous vertical convection in a stably stratified column. The operator exploits
+    this as a hard feasibility constraint: any correction violating it is projected
+    back to the boundary.
 
     '
-  cost_paid: '(1) Selective zeroing of bias corrections in near-unstable cells means residual bias persists
-    in those regions (accuracy loss at stability boundary). (2) Decoupling subsystems sacrifices potentially
-    useful cross-subsystem information (e.g., ocean state informing ice analysis). (3) Five-member ensemble
-    generation multiplies computational cost by ~5× relative to a single-member system.
+  cost_paid: '(1) Selective zeroing of bias corrections in near-unstable cells means
+    residual bias persists in those regions (accuracy loss at stability boundary).
+    (2) Decoupling subsystems sacrifices potentially useful cross-subsystem information
+    (e.g., ocean state informing ice analysis). (3) Five-member ensemble generation
+    multiplies computational cost by ~5× relative to a single-member system.
 
     '
   preconditions:
-  - A well-defined scalar stability metric computable at every grid cell from the current state
-  - A bias-correction field that can be independently evaluated and selectively zeroed per grid cell
-  - A variational assimilation framework (3D-Var or equivalent) with a finite window over which increments
-    are computed
+  - A well-defined scalar stability metric computable at every grid cell from the
+    current state
+  - A bias-correction field that can be independently evaluated and selectively zeroed
+    per grid cell
+  - A variational assimilation framework (3D-Var or equivalent) with a finite window
+    over which increments are computed
   - Ability to run multiple ensemble members with independent perturbation streams
   failure_modes:
-  - In regions where observations are too sparse to trigger the stability check meaningfully, large uncorrected
-    biases accumulate undetected (slow drift)
-  - The hard threshold N^2_min is a fixed scalar; if the true stability boundary varies spatially or temporally,
-    a single threshold may be too permissive in some regions and too restrictive in others
-  - Decoupling of subsystems prevents the analysis from capturing genuine physical cross-subsystem couplings
-    (e.g., ice-ocean momentum/heat exchange feedbacks), introducing systematic errors at interfaces
-  - Ensemble spread underestimation in the upper ocean (factor ~2) means the system may be overconfident
-    in its uncertainty estimates for near-surface variables
+  - In regions where observations are too sparse to trigger the stability check meaningfully,
+    large uncorrected biases accumulate undetected (slow drift)
+  - The hard threshold N^2_min is a fixed scalar; if the true stability boundary varies
+    spatially or temporally, a single threshold may be too permissive in some regions
+    and too restrictive in others
+  - Decoupling of subsystems prevents the analysis from capturing genuine physical
+    cross-subsystem couplings (e.g., ice-ocean momentum/heat exchange feedbacks),
+    introducing systematic errors at interfaces
+  - Ensemble spread underestimation in the upper ocean (factor ~2) means the system
+    may be overconfident in its uncertainty estimates for near-surface variables
 sources:
 - id: W2908773481
-  title: 'The ECMWF operational ensemble reanalysis–analysis system for ocean and sea ice: a description
-    of the system and assessment'
+  title: 'The ECMWF operational ensemble reanalysis–analysis system for ocean and
+    sea ice: a description of the system and assessment'
   url: https://doi.org/10.5194/os-15-779-2019
 solves:
 - P-the-ecmwf-operational-ensemble-reanalysis-analysis-syste
@@ -193,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

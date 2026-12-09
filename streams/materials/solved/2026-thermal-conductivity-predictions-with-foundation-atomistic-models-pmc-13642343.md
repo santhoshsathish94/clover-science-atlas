@@ -12,143 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 523eda5fd5bcc8014621572821b26f5fb5dbb3c55fea9de500e908a847c1a91f
-one_sentence_insight: Foundation atomistic models can predict thermal conductivity and expansion at near-DFT
-  accuracy when evaluated through mode-resolved transport metrics that expose hidden error cancellation.
-the_trick: Decompose macroscopic thermal conductivity into particle-like and wave-like contributions via
-  the Wigner Transport Equation, then define per-phonon-mode Symmetric Relative Mean Error (SRME) alongside
-  macroscopic Symmetric Relative Error (SRE) so that fortuitous cancellation of microscopic errors is
-  immediately visible as a large SRME paired with a small SRE.
-counterfactual: Without the SRME decomposition, a model like MACE-MP-0 could appear accurate on macroscopic
-  κ for materials such as BeTe where large microscopic errors cancel, masking poor physics awareness and
-  yielding unreliable predictions on new compositions.
+one_sentence_insight: Foundation atomistic models can predict thermal conductivity
+  and expansion at near-DFT accuracy when evaluated through mode-resolved transport
+  metrics that expose hidden error cancellation.
+the_trick: Decompose macroscopic thermal conductivity into particle-like and wave-like
+  contributions via the Wigner Transport Equation, then define per-phonon-mode Symmetric
+  Relative Mean Error (SRME) alongside macroscopic Symmetric Relative Error (SRE)
+  so that fortuitous cancellation of microscopic errors is immediately visible as
+  a large SRME paired with a small SRE.
+counterfactual: Without the SRME decomposition, a model like MACE-MP-0 could appear
+  accurate on macroscopic κ for materials such as BeTe where large microscopic errors
+  cancel, masking poor physics awareness and yielding unreliable predictions on new
+  compositions.
 enabling_conditions:
-- Availability of foundation MLPs (e.g., MACE-MP-0) trained on broad DFT datasets (MPtrj) covering diverse
-  chemistries zero-shot.
-- Access to third-order interatomic force constants from fMLP PES derivatives to compute anharmonic linewidths
-  and mode Grüneisen parameters.
-- Reference DFT-PBE phonon data (phononDB-PBE) for 103 binary compounds to benchmark macroscopic and mode-resolved
-  observables.
-- A fine-tuning protocol requiring only a handful of DFT supercell frames with rattling and volume perturbations
-  to close the gap to within 2%.
+- Availability of foundation MLPs (e.g., MACE-MP-0) trained on broad DFT datasets
+  (MPtrj) covering diverse chemistries zero-shot.
+- Access to third-order interatomic force constants from fMLP PES derivatives to compute
+  anharmonic linewidths and mode Grüneisen parameters.
+- Reference DFT-PBE phonon data (phononDB-PBE) for 103 binary compounds to benchmark
+  macroscopic and mode-resolved observables.
+- A fine-tuning protocol requiring only a handful of DFT supercell frames with rattling
+  and volume perturbations to close the gap to within 2%.
 problem_structure:
-  objects: Second-order (harmonic) and third-order (anharmonic) derivatives of the potential energy surface,
-    phonon frequencies, group velocities, isotopic and anharmonic linewidths, mode Grüneisen parameters,
-    and macroscopic thermal conductivity and thermal expansion tensors.
-  unknown: The mapping from fMLP-predicted interatomic force constants to experimentally observable thermal
-    conductivity κ(T) and thermal expansion γ(T), and whether agreement with DFT is genuine or artifactual.
-  constraints: Macroscopic κ depends inversely on the square of third-order PES derivatives while γ depends
-    linearly on them, so errors in different derivative orders can cancel at the macroscopic level. Materials
-    with imaginary phonon frequencies (structural instabilities) yield κ = 0 and γ = 0, producing degenerate
-    metric values. Radial cutoffs in fMLPs miss long-range non-analytical corrections for polar dielectrics.
-  objective: Quantify fMLP accuracy for thermomechanical observables via macroscopic SRE and mode-resolved
-    SRME metrics, distinguishing genuine physical accuracy from fortuitous error compensation, and identify
-    fine-tuning protocols that achieve first-principles accuracy.
-  regime: Crystalline binary compounds (rocksalt, zincblende, wurtzite) at finite temperature, spanning
-    34 chemical species and 103 compositions; about 20% require full Wigner Transport Equation treatment
-    because particle-like and wave-like contributions are comparable.
-  invariants: For non-negative single-phonon conductivity contributions, SRE ≤ SRME always holds, providing
-    a lower bound on macroscopic error. The sum rule κ = Σ κᵢ over all phonon modes is exact. Mode Grüneisen
-    parameters depend linearly on third-order force constants, providing complementary sensitivity to
-    κ.
+  objects: Second-order (harmonic) and third-order (anharmonic) derivatives of the
+    potential energy surface, phonon frequencies, group velocities, isotopic and anharmonic
+    linewidths, mode Grüneisen parameters, and macroscopic thermal conductivity and
+    thermal expansion tensors.
+  unknown: The mapping from fMLP-predicted interatomic force constants to experimentally
+    observable thermal conductivity κ(T) and thermal expansion γ(T), and whether agreement
+    with DFT is genuine or artifactual.
+  constraints: Macroscopic κ depends inversely on the square of third-order PES derivatives
+    while γ depends linearly on them, so errors in different derivative orders can
+    cancel at the macroscopic level. Materials with imaginary phonon frequencies (structural
+    instabilities) yield κ = 0 and γ = 0, producing degenerate metric values. Radial
+    cutoffs in fMLPs miss long-range non-analytical corrections for polar dielectrics.
+  objective: Quantify fMLP accuracy for thermomechanical observables via macroscopic
+    SRE and mode-resolved SRME metrics, distinguishing genuine physical accuracy from
+    fortuitous error compensation, and identify fine-tuning protocols that achieve
+    first-principles accuracy.
+  regime: Crystalline binary compounds (rocksalt, zincblende, wurtzite) at finite
+    temperature, spanning 34 chemical species and 103 compositions; about 20% require
+    full Wigner Transport Equation treatment because particle-like and wave-like contributions
+    are comparable.
+  invariants: For non-negative single-phonon conductivity contributions, SRE ≤ SRME
+    always holds, providing a lower bound on macroscopic error. The sum rule κ = Σ
+    κᵢ over all phonon modes is exact. Mode Grüneisen parameters depend linearly on
+    third-order force constants, providing complementary sensitivity to κ.
 failed_attempts:
-- approach: Energy-based formation-energy metrics (e.g., Matbench F1 scores) used to assess fMLP accuracy
+- approach: Energy-based formation-energy metrics (e.g., Matbench F1 scores) used
+    to assess fMLP accuracy
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Energy-based metrics measure thermodynamic stability but fail to expose subtle discontinuities
-    in the potential energy surface that matter for phonon dynamics and anharmonic transport, leaving
-    thermal conductivity accuracy unassessed.
+  why_it_failed: Energy-based metrics measure thermodynamic stability but fail to
+    expose subtle discontinuities in the potential energy surface that matter for
+    phonon dynamics and anharmonic transport, leaving thermal conductivity accuracy
+    unassessed.
   span: s:033
 - approach: Macroscopic thermal conductivity comparison without mode-resolved decomposition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Macroscopic κ aggregates second-order and third-order PES derivative errors that can
-    cancel, creating a false impression of accuracy; without microscopic decomposition one cannot distinguish
-    genuine physical accuracy from fortuitous error compensation, as demonstrated by BeTe.
+  why_it_failed: Macroscopic κ aggregates second-order and third-order PES derivative
+    errors that can cancel, creating a false impression of accuracy; without microscopic
+    decomposition one cannot distinguish genuine physical accuracy from fortuitous
+    error compensation, as demonstrated by BeTe.
   span: s:020
-- approach: Conventional machine-learning potentials trained on material-specific DFT databases
+- approach: Conventional machine-learning potentials trained on material-specific
+    DFT databases
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Conventional MLPs require significant work to generate first-principles training databases
-    and their applicability is limited to specific materials' compositions or structural phases, preventing
-    broad chemical coverage.
+  why_it_failed: Conventional MLPs require significant work to generate first-principles
+    training databases and their applicability is limited to specific materials' compositions
+    or structural phases, preventing broad chemical coverage.
   span: s:004
 - approach: Harmonic (idealized) atomic vibration descriptors for fMLP evaluation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Accuracy of fMLPs had been assessed almost entirely through descriptors based on formation
-    energies or idealized harmonic atomic vibrations, leaving a critical gap in quantifying their ability
-    to describe realistic anharmonic atomic dynamics and technologically relevant observables.
+  why_it_failed: Accuracy of fMLPs had been assessed almost entirely through descriptors
+    based on formation energies or idealized harmonic atomic vibrations, leaving a
+    critical gap in quantifying their ability to describe realistic anharmonic atomic
+    dynamics and technologically relevant observables.
   span: s:002
 operator_interface:
   requires:
-  - A learned or ab-initio potential energy surface whose second- and third-order force constants are
-    computable (analytically or via finite differences)
-  - A harmonic phonon solver capable of producing mode-resolved frequencies, group velocities, and linewidths
-    on a q-point mesh
-  - A decomposition of the macroscopic observable into non-negative per-mode additive contributions (so
-    that SRME is well-defined and SRE ≤ SRME holds)
+  - A learned or ab-initio potential energy surface whose second- and third-order
+    force constants are computable (analytically or via finite differences)
+  - A harmonic phonon solver capable of producing mode-resolved frequencies, group
+    velocities, and linewidths on a q-point mesh
+  - A decomposition of the macroscopic observable into non-negative per-mode additive
+    contributions (so that SRME is well-defined and SRE ≤ SRME holds)
   produces:
-  - Per-mode symmetric relative mean error (SRME) exposing whether macroscopic agreement is genuine or
-    due to error cancellation
+  - Per-mode symmetric relative mean error (SRME) exposing whether macroscopic agreement
+    is genuine or due to error cancellation
   - Macroscopic symmetric relative error (SRE) on the integrated observable
-  - '{''A fine-tuning signal'': ''SRME-guided selection of minimal DFT frames for targeted model correction''}'
+  - '{''A fine-tuning signal'': ''SRME-guided selection of minimal DFT frames for
+    targeted model correction''}'
   conflicts_with:
-  - Materials with imaginary phonon frequencies (structural instabilities) where per-mode contributions
-    are undefined and SRME saturates to its maximum
-  - Systems where long-range non-analytical corrections (e.g., LO-TO splitting in polar dielectrics) are
-    not captured by the finite-cutoff interatomic potential
+  - Materials with imaginary phonon frequencies (structural instabilities) where per-mode
+    contributions are undefined and SRME saturates to its maximum
+  - Systems where long-range non-analytical corrections (e.g., LO-TO splitting in
+    polar dielectrics) are not captured by the finite-cutoff interatomic potential
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a macroscopic observable into per-component additive contributions, evaluate
-    agreement at both the aggregate and component levels, and use the discrepancy between aggregate and
-    component-level errors as a diagnostic for whether apparent accuracy reflects genuine correctness
-    or fortuitous cancellation.
+  abstract_form: 'Decompose a macroscopic observable into per-component additive contributions,
+    evaluate agreement at both the aggregate and component levels, and use the discrepancy
+    between aggregate and component-level errors as a diagnostic for whether apparent
+    accuracy reflects genuine correctness or fortuitous cancellation.
 
     '
-  before_state: 'A learned model produces a single macroscopic prediction whose agreement with a reference
-    appears acceptable, but the internal per-component errors are unknown and may be large and mutually
-    cancelling.
+  before_state: 'A learned model produces a single macroscopic prediction whose agreement
+    with a reference appears acceptable, but the internal per-component errors are
+    unknown and may be large and mutually cancelling.
 
     '
-  obstacle: 'Macroscopic aggregation of signed or non-negative per-component errors can produce fortuitous
-    cancellation, creating a false impression of accuracy; without component-level decomposition, one
-    cannot distinguish genuine physical fidelity from error compensation, and the model''s reliability
-    on unseen inputs remains unverifiable.
+  obstacle: 'Macroscopic aggregation of signed or non-negative per-component errors
+    can produce fortuitous cancellation, creating a false impression of accuracy;
+    without component-level decomposition, one cannot distinguish genuine physical
+    fidelity from error compensation, and the model''s reliability on unseen inputs
+    remains unverifiable.
 
     '
-  transformation: '(1) Decompose the macroscopic observable into per-component contributions via a transport
-    or response formalism. (2) Compute a macroscopic symmetric relative error (SRE) on the aggregate and
-    a symmetric relative mean error (SRME) on individual components. (3) Compare SRE and SRME: large SRME
-    with small SRE flags cancellation; correlated low values confirm genuine accuracy. (4) Use SRME as
-    a fine-tuning target—select minimal reference-data frames that minimize per-component disagreement,
+  transformation: '(1) Decompose the macroscopic observable into per-component contributions
+    via a transport or response formalism. (2) Compute a macroscopic symmetric relative
+    error (SRE) on the aggregate and a symmetric relative mean error (SRME) on individual
+    components. (3) Compare SRE and SRME: large SRME with small SRE flags cancellation;
+    correlated low values confirm genuine accuracy. (4) Use SRME as a fine-tuning
+    target—select minimal reference-data frames that minimize per-component disagreement,
     achieving aggregate accuracy without exhaustive retraining.
 
     '
-  invariant_exploited: 'For non-negative additive contributions, SRE ≤ SRME holds by the triangle inequality
-    on symmetric relative deviations; this algebraic identity provides a rigorous lower bound on component-level
-    error from aggregate error alone, making SRME a strictly finer diagnostic than SRE.
+  invariant_exploited: 'For non-negative additive contributions, SRE ≤ SRME holds
+    by the triangle inequality on symmetric relative deviations; this algebraic identity
+    provides a rigorous lower bound on component-level error from aggregate error
+    alone, making SRME a strictly finer diagnostic than SRE.
 
     '
-  cost_paid: 'Computing per-mode contributions requires solving the full phonon dispersion and third-order
-    interatomic force constants on a dense q-point mesh, which is orders of magnitude more expensive than
-    evaluating the macroscopic observable alone; the fine-tuning protocol additionally requires a small
-    number of reference-quality (e.g., DFT) frames with atomic perturbations.
+  cost_paid: 'Computing per-mode contributions requires solving the full phonon dispersion
+    and third-order interatomic force constants on a dense q-point mesh, which is
+    orders of magnitude more expensive than evaluating the macroscopic observable
+    alone; the fine-tuning protocol additionally requires a small number of reference-quality
+    (e.g., DFT) frames with atomic perturbations.
 
     '
   preconditions:
-  - The macroscopic observable must decompose into a sum (or integral) of non-negative per-component contributions
-  - A reference method (e.g., first-principles) must be available on at least a few configurations to
-    enable SRME computation and fine-tuning
-  - The learned model must produce a differentiable potential energy surface so that second- and third-order
-    force constants can be computed
+  - The macroscopic observable must decompose into a sum (or integral) of non-negative
+    per-component contributions
+  - A reference method (e.g., first-principles) must be available on at least a few
+    configurations to enable SRME computation and fine-tuning
+  - The learned model must produce a differentiable potential energy surface so that
+    second- and third-order force constants can be computed
   failure_modes:
-  - Components with imaginary or vanishing frequencies (structural instabilities) render per-mode contributions
-    undefined, causing SRME to saturate at its maximum and losing diagnostic power
-  - If the model's interatomic cutoff is shorter than the physically relevant interaction range, systematic
-    errors in long-range contributions are invisible to the SRME decomposition because both reference
-    and model miss the same physics
-  - When training-data noise (e.g., heterogeneous convergence thresholds) dominates model error, SRME
-    improvements from fine-tuning plateau at the noise floor rather than approaching zero
+  - Components with imaginary or vanishing frequencies (structural instabilities)
+    render per-mode contributions undefined, causing SRME to saturate at its maximum
+    and losing diagnostic power
+  - If the model's interatomic cutoff is shorter than the physically relevant interaction
+    range, systematic errors in long-range contributions are invisible to the SRME
+    decomposition because both reference and model miss the same physics
+  - When training-data noise (e.g., heterogeneous convergence thresholds) dominates
+    model error, SRME improvements from fine-tuning plateau at the noise floor rather
+    than approaching zero
 sources:
 - id: PMC-13642343
   title: Thermal conductivity predictions with foundation atomistic models
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

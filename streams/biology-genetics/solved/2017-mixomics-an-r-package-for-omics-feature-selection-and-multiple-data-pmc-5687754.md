@@ -12,149 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e7215104bd699a8bfb19119e1ff9c2fd8d1bceda0e633dcfafa07f66fa1c1c09
-one_sentence_insight: mixOmics replaces univariate feature-by-feature testing with multivariate projection-based
-  sparse PLS-DA methods that simultaneously select features and integrate multiple omics data types.
-the_trick: The package extends sparse Partial Least Squares Discriminant Analysis into two integrative
-  frameworks—DIABLO for integrating the same samples measured across different omics platforms (N-integration)
-  and MINT for integrating the same predictors measured across independent studies (P-integration)—all
-  coded as wrappers of a single hidden generic function based on an extension of the sGCCA algorithm.
-  Feature selection is made accessible by replacing the ℓ1 penalty parameter with a direct count of features
-  to retain (keepX) via soft-thresholding.
-counterfactual: Without this unified multivariate framework, N-integration would default to simply concatenating
-  all omics data sets, which ignores heterogeneity between platforms and mainly highlights one single
-  type of omics. Univariate methods would continue to test each feature in isolation, missing the joint
-  action of biological features that modulate systems and signalling pathways together.
+one_sentence_insight: mixOmics replaces univariate feature-by-feature testing with
+  multivariate projection-based sparse PLS-DA methods that simultaneously select features
+  and integrate multiple omics data types.
+the_trick: The package extends sparse Partial Least Squares Discriminant Analysis
+  into two integrative frameworks—DIABLO for integrating the same samples measured
+  across different omics platforms (N-integration) and MINT for integrating the same
+  predictors measured across independent studies (P-integration)—all coded as wrappers
+  of a single hidden generic function based on an extension of the sGCCA algorithm.
+  Feature selection is made accessible by replacing the ℓ1 penalty parameter with
+  a direct count of features to retain (keepX) via soft-thresholding.
+counterfactual: Without this unified multivariate framework, N-integration would default
+  to simply concatenating all omics data sets, which ignores heterogeneity between
+  platforms and mainly highlights one single type of omics. Univariate methods would
+  continue to test each feature in isolation, missing the joint action of biological
+  features that modulate systems and signalling pathways together.
 enabling_conditions:
-- Data matrices must be normalised per platform type and pre-filtered to fewer than approximately 10,000
-  predictors per data set to keep computational time tractable during parameter tuning.
-- The categorical outcome must be codeable as a dummy indicator matrix Y (N × K) so that PLS regression
-  extends naturally to classification via prediction distances.
-- For P-integration (MINT), studies must be independent and share the same predictor space so that Leave-One-Group-Out
-  Cross Validation can exploit independence for computational speedup.
+- Data matrices must be normalised per platform type and pre-filtered to fewer than
+  approximately 10,000 predictors per data set to keep computational time tractable
+  during parameter tuning.
+- The categorical outcome must be codeable as a dummy indicator matrix Y (N × K) so
+  that PLS regression extends naturally to classification via prediction distances.
+- For P-integration (MINT), studies must be independent and share the same predictor
+  space so that Leave-One-Group-Out Cross Validation can exploit independence for
+  computational speedup.
 problem_structure:
-  objects: Data matrices X of dimension N (observations/samples) × P (predictors/features), where P typically
-    far exceeds N (high-dimensional, low-sample-size regime). Multiple such matrices may exist, one per
-    omics platform or per independent study. A categorical outcome vector y with K classes, encoded as
-    a dummy indicator matrix Y of dimension N × K.
-  unknown: A sparse loading vector a_h for each of H latent components (H ≪ P) that identifies the subset
-    of predictors constituting a molecular signature, and a projection mapping that assigns each sample
-    to one of K classes.
-  constraints: The number of predictors P far exceeds the number of samples N, requiring built-in feature
-    selection. Features act jointly in biological systems, so univariate independence assumptions are
-    invalid. Heterogeneity between omics platforms must be respected rather than naively concatenated.
-  objective: Minimise classification error (overall misclassification rate and Balanced Error Rate) while
-    maximising feature stability and molecular signature reproducibility across cross-validation runs,
-    with simultaneous feature selection and multi-omics integration.
-  regime: High-dimensional low-sample-size regime (P ≫ N) typical of omics data, where thousands of molecular
-    features are measured on tens to hundreds of samples, and computational cost scales with the number
-    of feature subsets explored during tuning.
-  invariants: Each latent component t_h = X · a_h is a linear combination of the original predictors,
-    preserving the linear projection structure. The number of retained components H remains much smaller
-    than P. The dummy-coded outcome matrix Y maintains class membership structure across all projection
-    steps.
+  objects: Data matrices X of dimension N (observations/samples) × P (predictors/features),
+    where P typically far exceeds N (high-dimensional, low-sample-size regime). Multiple
+    such matrices may exist, one per omics platform or per independent study. A categorical
+    outcome vector y with K classes, encoded as a dummy indicator matrix Y of dimension
+    N × K.
+  unknown: A sparse loading vector a_h for each of H latent components (H ≪ P) that
+    identifies the subset of predictors constituting a molecular signature, and a
+    projection mapping that assigns each sample to one of K classes.
+  constraints: The number of predictors P far exceeds the number of samples N, requiring
+    built-in feature selection. Features act jointly in biological systems, so univariate
+    independence assumptions are invalid. Heterogeneity between omics platforms must
+    be respected rather than naively concatenated.
+  objective: Minimise classification error (overall misclassification rate and Balanced
+    Error Rate) while maximising feature stability and molecular signature reproducibility
+    across cross-validation runs, with simultaneous feature selection and multi-omics
+    integration.
+  regime: High-dimensional low-sample-size regime (P ≫ N) typical of omics data, where
+    thousands of molecular features are measured on tens to hundreds of samples, and
+    computational cost scales with the number of feature subsets explored during tuning.
+  invariants: Each latent component t_h = X · a_h is a linear combination of the original
+    predictors, preserving the linear projection structure. The number of retained
+    components H remains much smaller than P. The dummy-coded outcome matrix Y maintains
+    class membership structure across all projection steps.
 failed_attempts:
-- approach: Univariate feature-by-feature statistical testing (ANOVA, t-tests, linear models)
+- approach: Univariate feature-by-feature statistical testing (ANOVA, t-tests, linear
+    models)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Univariate methods treat each biological feature independently, fundamentally ignoring
-    the fact that features act in concert to modulate biological systems and signalling pathways, potentially
-    missing crucial joint biological information.
+  why_it_failed: Univariate methods treat each biological feature independently, fundamentally
+    ignoring the fact that features act in concert to modulate biological systems
+    and signalling pathways, potentially missing crucial joint biological information.
   span: s:004
 - approach: Naive concatenation of all omics data sets for N-integration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simply concatenating different omics data sets ignores the heterogeneity between omics
-    platforms and mainly highlights one single type of omics, failing to provide a holistic multi-omics
-    view.
+  why_it_failed: Simply concatenating different omics data sets ignores the heterogeneity
+    between omics platforms and mainly highlights one single type of omics, failing
+    to provide a holistic multi-omics view.
   span: s:005
 - approach: Existing multivariate methods limited to single omics types
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing multivariate approaches that model features as a set were limited to analyzing
-    a single type of omics data, with no existing statistical method able to perform both N-integration
-    and P-integration in a supervised context.
+  why_it_failed: Existing multivariate approaches that model features as a set were
+    limited to analyzing a single type of omics data, with no existing statistical
+    method able to perform both N-integration and P-integration in a supervised context.
   span: s:005
 operator_interface:
   requires:
   - A data matrix X (N × P) where P ≫ N (high-dimensional, low-sample-size regime)
-  - A categorical outcome vector y (N × K) for supervised mode, encodable as a dummy indicator matrix
+  - A categorical outcome vector y (N × K) for supervised mode, encodable as a dummy
+    indicator matrix
   - Per-platform normalisation and pre-filtering to ≤ ~10K predictors per data block
-  - '{''For N-integration'': ''multiple data blocks measured on the same N samples but different feature
-    spaces''}'
-  - '{''For P-integration'': ''multiple independent studies sharing the same predictor set but different
-    sample cohorts''}'
+  - '{''For N-integration'': ''multiple data blocks measured on the same N samples
+    but different feature spaces''}'
+  - '{''For P-integration'': ''multiple independent studies sharing the same predictor
+    set but different sample cohorts''}'
   produces:
-  - A sparse loading vector per latent component identifying a small subset of key predictors (molecular
-    signature)
-  - H ≪ P latent components (scores) summarising samples in a low-dimensional discriminative space
+  - A sparse loading vector per latent component identifying a small subset of key
+    predictors (molecular signature)
+  - H ≪ P latent components (scores) summarising samples in a low-dimensional discriminative
+    space
   - Per-component classification via prediction distances (max, Mahalanobis, or centroid)
   - Cross-block consensus predictions (majority or weighted vote) for N-integration
   - Feature stability estimates across repeated cross-validation folds
   conflicts_with:
-  - When P is not pre-filtered below ~10K predictors, N-integration tuning over all variable-subset combinations
-    becomes computationally intractable
-  - When the prediction strategy relies on distances rather than a continuous probability cut-off, ROC/AUC
-    metrics may misrepresent true classification performance
-  - When keepX tuning grids are poorly chosen, resolution vs. computational cost trade-off degrades, especially
-    for N-integration with per-block grids
+  - When P is not pre-filtered below ~10K predictors, N-integration tuning over all
+    variable-subset combinations becomes computationally intractable
+  - When the prediction strategy relies on distances rather than a continuous probability
+    cut-off, ROC/AUC metrics may misrepresent true classification performance
+  - When keepX tuning grids are poorly chosen, resolution vs. computational cost trade-off
+    degrades, especially for N-integration with per-block grids
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A high-dimensional predictor matrix is projected onto a small set of latent components
-    via linear combinations, with ℓ1 soft-thresholding applied to retain only the top-keepX predictors
-    per component, and multiple such sparse projections are unified under a single generic algorithm to
-    support both same-sample multi-block integration and cross-study integration.
+  abstract_form: 'A high-dimensional predictor matrix is projected onto a small set
+    of latent components via linear combinations, with ℓ1 soft-thresholding applied
+    to retain only the top-keepX predictors per component, and multiple such sparse
+    projections are unified under a single generic algorithm to support both same-sample
+    multi-block integration and cross-study integration.
 
     '
-  before_state: 'A data matrix X (N × P) with P ≫ N, where each of P features is treated independently
-    by univariate tests (t-tests, ANOVA, linear models), ignoring inter-feature correlations and joint
-    structure; or multiple heterogeneous data blocks measured on the same samples or across independent
-    studies with no principled integration method.
+  before_state: 'A data matrix X (N × P) with P ≫ N, where each of P features is treated
+    independently by univariate tests (t-tests, ANOVA, linear models), ignoring inter-feature
+    correlations and joint structure; or multiple heterogeneous data blocks measured
+    on the same samples or across independent studies with no principled integration
+    method.
 
     '
-  obstacle: 'Univariate feature-by-feature testing ignores that features act jointly in correlated systems,
-    and naive concatenation of heterogeneous blocks ignores inter-block heterogeneity, causing one dominant
-    block to overshadow others; the high-dimensional low-sample regime (P ≫ N) makes direct multivariate
-    estimation unstable without regularisation.
+  obstacle: 'Univariate feature-by-feature testing ignores that features act jointly
+    in correlated systems, and naive concatenation of heterogeneous blocks ignores
+    inter-block heterogeneity, causing one dominant block to overshadow others; the
+    high-dimensional low-sample regime (P ≫ N) makes direct multivariate estimation
+    unstable without regularisation.
 
     '
-  transformation: '(1) Project X onto H latent components t_h = X · a_h (H ≪ P) via a sparse extension
-    of Generalized Canonical Correlation Analysis (sGCCA). (2) Apply ℓ1 soft-thresholding to each loading
-    vector a_h, retaining only the top keepX predictors per component, replacing a continuous penalty
-    parameter with a discrete feature-count parameter for usability. (3) For N-block integration (DIABLO),
-    run sGCCA on each block independently, then combine per-block latent-component predictions by majority
-    or weighted vote (weights = correlation between block components and outcome). (4) For P-study integration
-    (MINT), exploit study independence via Leave-One-Group-Out cross-validation to reduce computational
-    cost.
+  transformation: '(1) Project X onto H latent components t_h = X · a_h (H ≪ P) via
+    a sparse extension of Generalized Canonical Correlation Analysis (sGCCA). (2)
+    Apply ℓ1 soft-thresholding to each loading vector a_h, retaining only the top
+    keepX predictors per component, replacing a continuous penalty parameter with
+    a discrete feature-count parameter for usability. (3) For N-block integration
+    (DIABLO), run sGCCA on each block independently, then combine per-block latent-component
+    predictions by majority or weighted vote (weights = correlation between block
+    components and outcome). (4) For P-study integration (MINT), exploit study independence
+    via Leave-One-Group-Out cross-validation to reduce computational cost.
 
     '
-  invariant_exploited: 'The linear-algebraic identity that a sample''s projection onto a latent component
-    is a weighted linear combination of its original features (t = X · a), which permits simultaneous
-    dimensionality reduction and feature selection by sparsifying a; the block-diagonal structure of multi-study
-    data permits decomposing a joint optimisation into independent per-study sub-problems (Leave-One-Group-Out).
+  invariant_exploited: 'The linear-algebraic identity that a sample''s projection
+    onto a latent component is a weighted linear combination of its original features
+    (t = X · a), which permits simultaneous dimensionality reduction and feature selection
+    by sparsifying a; the block-diagonal structure of multi-study data permits decomposing
+    a joint optimisation into independent per-study sub-problems (Leave-One-Group-Out).
 
     '
-  cost_paid: 'Computational cost of repeated stratified cross-validation over a grid of (H, keepX) combinations,
-    which scales combinatorially for N-integration (all subsets of blocks × per-block keepX grids); pre-filtering
-    to ≤ ~10K predictors per block is required to keep tuning tractable; the discrete keepX parameter
-    trades continuous penalty tuning for a coarser but more interpretable search space; distance-based
-    prediction precludes a natural continuous probability threshold, limiting ROC/AUC interpretability.
+  cost_paid: 'Computational cost of repeated stratified cross-validation over a grid
+    of (H, keepX) combinations, which scales combinatorially for N-integration (all
+    subsets of blocks × per-block keepX grids); pre-filtering to ≤ ~10K predictors
+    per block is required to keep tuning tractable; the discrete keepX parameter trades
+    continuous penalty tuning for a coarser but more interpretable search space; distance-based
+    prediction precludes a natural continuous probability threshold, limiting ROC/AUC
+    interpretability.
 
     '
   preconditions:
-  - P ≫ N (high-dimensional low-sample-size regime) so that dimensionality reduction is necessary
-  - Each data block must be normalised and pre-filtered to a manageable predictor count (≤ ~10K)
+  - P ≫ N (high-dimensional low-sample-size regime) so that dimensionality reduction
+    is necessary
+  - Each data block must be normalised and pre-filtered to a manageable predictor
+    count (≤ ~10K)
   - A categorical outcome with K ≥ 2 classes must be available for supervised mode
   - For N-integration, all blocks must share the same sample index set
   - For P-integration, all studies must share the same predictor definitions
   failure_modes:
-  - When blocks are not pre-filtered, combinatorial explosion in N-integration tuning makes computation
-    intractable
-  - When the keepX grid is too coarse, relevant but weakly-ranked features are missed; when too fine,
-    computational cost explodes
-  - Distance-based classification does not yield calibrated probabilities, so ROC/AUC curves may misrepresent
-    true performance
-  - When one data block is much larger or noisier than others, weighted-vote integration may still be
-    dominated by that block despite per-block normalisation
+  - When blocks are not pre-filtered, combinatorial explosion in N-integration tuning
+    makes computation intractable
+  - When the keepX grid is too coarse, relevant but weakly-ranked features are missed;
+    when too fine, computational cost explodes
+  - Distance-based classification does not yield calibrated probabilities, so ROC/AUC
+    curves may misrepresent true performance
+  - When one data block is much larger or noisier than others, weighted-vote integration
+    may still be dominated by that block despite per-block normalisation
 sources:
 - id: PMC-5687754
   title: 'mixOmics: An R package for ‘omics feature selection and multiple data integration'
@@ -199,6 +219,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

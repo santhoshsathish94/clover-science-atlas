@@ -12,125 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d1fb59f11b422b54186cd9904901aecb172266d6c6ddd515f3145d4418a44155
-one_sentence_insight: Training a deep CNN to predict only the noise residual and subtracting it from the
-  noisy input is far easier than predicting the clean image directly.
-the_trick: 'DnCNN reframes denoising as residual learning: the network learns R(y) ≈ v (the noise) rather
-  than F(y) ≈ x (the clean image), because the noisy input is already close to the clean signal, making
-  the mapping much simpler. Batch normalization is inserted between convolution and ReLU in all hidden
-  layers, and the two techniques reinforce each other—residual learning makes hidden activations Gaussian-like
-  and content-independent (reducing internal covariate shift for BN), while BN stabilizes and accelerates
-  the residual learning optimization.'
-counterfactual: Without residual learning, batch normalization alone can actually hurt convergence (shown
-  by the blue line in Fig. 2). Residual learning without batch normalization underperforms state-of-the-art
-  methods like TNRD at 28.92 dB, so neither technique suffices alone.
+one_sentence_insight: Training a deep CNN to predict only the noise residual and subtracting
+  it from the noisy input is far easier than predicting the clean image directly.
+the_trick: 'DnCNN reframes denoising as residual learning: the network learns R(y)
+  ≈ v (the noise) rather than F(y) ≈ x (the clean image), because the noisy input
+  is already close to the clean signal, making the mapping much simpler. Batch normalization
+  is inserted between convolution and ReLU in all hidden layers, and the two techniques
+  reinforce each other—residual learning makes hidden activations Gaussian-like and
+  content-independent (reducing internal covariate shift for BN), while BN stabilizes
+  and accelerates the residual learning optimization.'
+counterfactual: Without residual learning, batch normalization alone can actually
+  hurt convergence (shown by the blue line in Fig. 2). Residual learning without batch
+  normalization underperforms state-of-the-art methods like TNRD at 28.92 dB, so neither
+  technique suffices alone.
 enabling_conditions:
 - Additive degradation model y = x + v holds (AWGN or reformulated as additive error)
 - Noisy input is already close to clean signal so residual is small and easy to learn
 - Batch normalization stabilizes hidden-layer distributions for deeper networks
 - Zero padding preserves spatial dimensions and avoids boundary artifacts
-- Network depth chosen to match effective receptive field of leading prior methods (e.g., 17 layers for
-  35×35 field)
+- Network depth chosen to match effective receptive field of leading prior methods
+  (e.g., 17 layers for 35×35 field)
 problem_structure:
-  objects: Noisy image y, clean image x, additive noise v, deep feed-forward CNN R(·) with convolutional
-    layers, batch normalization layers, and ReLU activations.
-  unknown: The residual mapping R(y) ≈ v, from which the clean image is recovered as x̂ = y − R(y).
-  constraints: Degradation follows additive model y = x + v with AWGN of known or unknown standard deviation
-    σ; network depth and receptive field are fixed at design time; zero padding maintains spatial size.
-  objective: Minimize MSE between predicted residual R(y) and true noise v, equivalently maximize PSNR
-    of recovered image x̂ = y − R(y).
-  regime: Single-image blind or blind-spot denoising at pixel level; noise levels σ ∈ [0, 55] for blind
-    mode; fixed-depth CNN (17–20 layers) with 3×3 kernels.
-  invariants: The algebraic identity x = y − v is exact; the degradation model y = x + v is preserved;
-    spatial dimensions are invariant under zero-padded convolution.
+  objects: Noisy image y, clean image x, additive noise v, deep feed-forward CNN R(·)
+    with convolutional layers, batch normalization layers, and ReLU activations.
+  unknown: The residual mapping R(y) ≈ v, from which the clean image is recovered
+    as x̂ = y − R(y).
+  constraints: Degradation follows additive model y = x + v with AWGN of known or
+    unknown standard deviation σ; network depth and receptive field are fixed at design
+    time; zero padding maintains spatial size.
+  objective: Minimize MSE between predicted residual R(y) and true noise v, equivalently
+    maximize PSNR of recovered image x̂ = y − R(y).
+  regime: Single-image blind or blind-spot denoising at pixel level; noise levels
+    σ ∈ [0, 55] for blind mode; fixed-depth CNN (17–20 layers) with 3×3 kernels.
+  invariants: The algebraic identity x = y − v is exact; the degradation model y =
+    x + v is preserved; spatial dimensions are invariant under zero-padded convolution.
 failed_attempts:
 - approach: Prior-based iterative optimization methods (BM3D, WNNM, EPLL, NCSR)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods rely on complex iterative optimization at test time, making denoising computationally
-    expensive and hard to parallelize on GPUs, and their models are non-convex with several manually chosen
-    parameters.
+  why_it_failed: These methods rely on complex iterative optimization at test time,
+    making denoising computationally expensive and hard to parallelize on GPUs, and
+    their models are non-convex with several manually chosen parameters.
   span: s:004
-- approach: Discriminative learning methods with analysis-model priors (MLP, TNRD, CSF)
+- approach: Discriminative learning methods with analysis-model priors (MLP, TNRD,
+    CSF)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their performance was inherently restricted to the specific forms of analysis-model priors
-    they adopted, which could not capture complex image structures as effectively as deeper architectures,
-    and each model had to be trained for a specific noise level.
+  why_it_failed: Their performance was inherently restricted to the specific forms
+    of analysis-model priors they adopted, which could not capture complex image structures
+    as effectively as deeper architectures, and each model had to be trained for a
+    specific noise level.
   span: s:005
-- approach: Naive deep CNN stacking many convolutional layers to directly predict the clean image
+- approach: Naive deep CNN stacking many convolutional layers to directly predict
+    the clean image
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Naively stacking many convolutional layers ran into the performance degradation problem
-    where training accuracy degrades with increasing depth, and suffered from internal covariate shift
-    where the distribution of layer inputs changes during training, slowing convergence.
+  why_it_failed: Naively stacking many convolutional layers ran into the performance
+    degradation problem where training accuracy degrades with increasing depth, and
+    suffered from internal covariate shift where the distribution of layer inputs
+    changes during training, slowing convergence.
   span: s:015
 operator_interface:
   requires:
-  - Additive degradation model y = x + v where the clean signal x is close to the observation y (small
-    residual magnitude)
-  - Feed-forward CNN architecture with sufficient depth to cover the effective receptive field of the
-    target task
-  - Batch normalization layers inserted between convolution and nonlinearity in all hidden layers
+  - Additive degradation model y = x + v where the clean signal x is close to the
+    observation y (small residual magnitude)
+  - Feed-forward CNN architecture with sufficient depth to cover the effective receptive
+    field of the target task
+  - Batch normalization layers inserted between convolution and nonlinearity in all
+    hidden layers
   produces:
-  - Clean signal estimate x_hat = y - R(y) via residual subtraction from the noisy observation
-  - A single model capable of handling a continuous range of degradation intensities without retraining
-    (blind mode)
+  - Clean signal estimate x_hat = y - R(y) via residual subtraction from the noisy
+    observation
+  - A single model capable of handling a continuous range of degradation intensities
+    without retraining (blind mode)
   - Feed-forward inference at test time with no iterative optimization
   conflicts_with:
-  - Degradation models that are non-additive or multiplicative (e.g., blur-then-decimate pipelines where
-    y != x + v)
-  - Tasks requiring receptive fields substantially larger than the fixed network depth provides
-  - Regimes where the clean signal is far from the observation, making the residual as complex as the
-    original mapping
+  - Degradation models that are non-additive or multiplicative (e.g., blur-then-decimate
+    pipelines where y != x + v)
+  - Tasks requiring receptive fields substantially larger than the fixed network depth
+    provides
+  - Regimes where the clean signal is far from the observation, making the residual
+    as complex as the original mapping
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Reparameterize a target mapping f(y) ≈ x as the identity minus a learned residual, i.e.,
-    train R(y) ≈ y − x so that x̂ = y − R(y), exploiting the proximity of y to x to reduce the effective
-    complexity of the learning target.
+  abstract_form: 'Reparameterize a target mapping f(y) ≈ x as the identity minus a
+    learned residual, i.e., train R(y) ≈ y − x so that x̂ = y − R(y), exploiting the
+    proximity of y to x to reduce the effective complexity of the learning target.
 
     '
-  before_state: 'A noisy observation y = x + v in a high-dimensional space, where a direct mapping F(y)
-    → x must be learned but the optimization landscape is difficult due to depth-related degradation and
-    shifting input distributions across layers.
+  before_state: 'A noisy observation y = x + v in a high-dimensional space, where
+    a direct mapping F(y) → x must be learned but the optimization landscape is difficult
+    due to depth-related degradation and shifting input distributions across layers.
 
     '
-  obstacle: 'Directly learning F(y) ≈ x requires the network to reproduce the full signal structure from
-    scratch, but increasing depth causes training accuracy to degrade (performance degradation problem)
-    and internal covariate shift slows convergence, making deeper networks harder to optimize than shallower
-    ones.
+  obstacle: 'Directly learning F(y) ≈ x requires the network to reproduce the full
+    signal structure from scratch, but increasing depth causes training accuracy to
+    degrade (performance degradation problem) and internal covariate shift slows convergence,
+    making deeper networks harder to optimize than shallower ones.
 
     '
-  transformation: 'Replace the direct mapping target F(y) ≈ x with a residual target R(y) ≈ v = y − x,
-    then recover x̂ = y − R(y) by subtracting the learned residual from the input. Insert batch normalization
-    between convolution and nonlinearity in all hidden layers so that the residual formulation and BN
-    reinforce each other: residual learning makes hidden activations Gaussian-like (reducing covariate
-    shift for BN), while BN stabilizes the residual optimization.
+  transformation: 'Replace the direct mapping target F(y) ≈ x with a residual target
+    R(y) ≈ v = y − x, then recover x̂ = y − R(y) by subtracting the learned residual
+    from the input. Insert batch normalization between convolution and nonlinearity
+    in all hidden layers so that the residual formulation and BN reinforce each other:
+    residual learning makes hidden activations Gaussian-like (reducing covariate shift
+    for BN), while BN stabilizes the residual optimization.
 
     '
-  invariant_exploited: 'The algebraic identity x = y − v is exact; the key insight is that y is much closer
-    to x than v is to zero, so the residual mapping R(y) ≈ v is a strictly easier optimization target
-    than F(y) ≈ x. This exploits the locality of the degradation: the perturbation v occupies a small
-    neighborhood around the origin relative to the signal manifold.
+  invariant_exploited: 'The algebraic identity x = y − v is exact; the key insight
+    is that y is much closer to x than v is to zero, so the residual mapping R(y)
+    ≈ v is a strictly easier optimization target than F(y) ≈ x. This exploits the
+    locality of the degradation: the perturbation v occupies a small neighborhood
+    around the origin relative to the signal manifold.
 
     '
-  cost_paid: 'Requires a single residual unit (not a deep stack of identity shortcuts), so the network
-    must be sufficiently deep via other means (e.g., 17–20 layers) to achieve an adequate receptive field.
-    Batch normalization adds per-layer parameters (scale and shift) and introduces batch-level statistics
-    that differ between training and inference. The additive degradation assumption restricts applicability
-    to tasks where y = x + v holds.
+  cost_paid: 'Requires a single residual unit (not a deep stack of identity shortcuts),
+    so the network must be sufficiently deep via other means (e.g., 17–20 layers)
+    to achieve an adequate receptive field. Batch normalization adds per-layer parameters
+    (scale and shift) and introduces batch-level statistics that differ between training
+    and inference. The additive degradation assumption restricts applicability to
+    tasks where y = x + v holds.
 
     '
   preconditions:
   - The degradation is additive, i.e., y = x + v for some perturbation v
-  - The clean signal x is reasonably close to the observation y (the residual v is small relative to x)
-  - A feed-forward CNN with batch normalization in hidden layers is available as the function approximator
+  - The clean signal x is reasonably close to the observation y (the residual v is
+    small relative to x)
+  - A feed-forward CNN with batch normalization in hidden layers is available as the
+    function approximator
   failure_modes:
-  - Non-additive or multiplicative degradation models where y ≠ x + v (e.g., combined blur-and-decimate
-    pipelines)
-  - Tasks where the residual v is as complex as the signal x, eliminating the optimization advantage of
-    residual learning
-  - Fixed network depth may be insufficient for tasks requiring much larger receptive fields than the
-    designed architecture provides
+  - Non-additive or multiplicative degradation models where y ≠ x + v (e.g., combined
+    blur-and-decimate pipelines)
+  - Tasks where the residual v is as complex as the signal x, eliminating the optimization
+    advantage of residual learning
+  - Fixed network depth may be insufficient for tasks requiring much larger receptive
+    fields than the designed architecture provides
 sources:
 - id: ARXIV-1608.03981
   title: 'Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising'
@@ -176,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

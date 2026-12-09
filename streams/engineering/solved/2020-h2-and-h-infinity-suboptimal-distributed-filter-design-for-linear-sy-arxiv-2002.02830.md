@@ -12,67 +12,74 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f5b60cdc53136cae6638f42284d7c18196b5cc0d3bda9b820fb3b9718a5774ca
-one_sentence_insight: A network of local filters exchanging estimates over a strongly connected graph
-  can collectively reconstruct the full state with guaranteed suboptimal disturbance attenuation found
-  via LMIs.
-the_trick: The authors relax the non-convex optimal distributed filtering problem into a suboptimality
-  version—find gains keeping the H2 or H-infinity norm below a pre-specified tolerance—making the problem
-  tractable through convex LMI solvability conditions. For the H2 case, all LMIs except one are always
-  solvable, giving a particularly constructive design procedure. The method exploits the detectability
-  decomposition of the system pair and the spectral properties of the communication graph's Laplacian
+one_sentence_insight: A network of local filters exchanging estimates over a strongly
+  connected graph can collectively reconstruct the full state with guaranteed suboptimal
+  disturbance attenuation found via LMIs.
+the_trick: The authors relax the non-convex optimal distributed filtering problem
+  into a suboptimality version—find gains keeping the H2 or H-infinity norm below
+  a pre-specified tolerance—making the problem tractable through convex LMI solvability
+  conditions. For the H2 case, all LMIs except one are always solvable, giving a particularly
+  constructive design procedure. The method exploits the detectability decomposition
+  of the system pair and the spectral properties of the communication graph's Laplacian
   to structure the gains.
-counterfactual: Without the suboptimality relaxation, the original optimal distributed filtering problem
-  remains non-convex and intractable in general, leaving no systematic LMI-based design procedure for
-  distributed filter gains with guaranteed disturbance attenuation bounds.
+counterfactual: Without the suboptimality relaxation, the original optimal distributed
+  filtering problem remains non-convex and intractable in general, leaving no systematic
+  LMI-based design procedure for distributed filter gains with guaranteed disturbance
+  attenuation bounds.
 enabling_conditions:
-- The communication graph must be strongly connected so the Laplacian has exactly one zero eigenvalue
-  and all others in the open right half-plane, ensuring information propagates across the entire network.
-- The system pair (C, A) must be detectable, meaning the undetectable subspace is trivial so no state
-  components are fundamentally unobservable.
+- The communication graph must be strongly connected so the Laplacian has exactly
+  one zero eigenvalue and all others in the open right half-plane, ensuring information
+  propagates across the entire network.
+- The system pair (C, A) must be detectable, meaning the undetectable subspace is
+  trivial so no state components are fundamentally unobservable.
 problem_structure:
-  objects: A large-scale linear time-invariant system with N local filters, each receiving a portion of
-    the measured output. Filters communicate over a fixed, strongly connected, weighted directed graph
-    with Laplacian L. The system is described by matrices (A, C, E) for dynamics, output, and disturbance
-    input respectively.
-  unknown: Filter gain matrices for each local filter such that every filter's state estimate asymptotically
-    tracks the true system state while keeping the H2 or H-infinity norm from disturbance to estimation
-    error below a given upper bound.
-  constraints: Each filter sees only a partial output due to physical sensor constraints. The communication
-    graph must be strongly connected. The system pair (C, A) must be detectable. The system is linear
-    and time-invariant in continuous time.
-  objective: Suboptimal H2 or H-infinity disturbance attenuation—find gains ensuring the norm from disturbance
-    input to output estimation error stays below a pre-specified tolerance bound, while achieving asymptotic
-    state reconstruction at every local filter.
-  regime: Finite-dimensional linear time-invariant continuous-time systems with a fixed number of distributed
-    filters connected over a static strongly connected directed graph.
-  invariants: The Laplacian of a strongly connected graph always has exactly one zero eigenvalue with
-    eigenvector proportional to the all-ones vector, and all other eigenvalues lie in the open right half-plane.
-    The detectability decomposition of (C, A) partitions the state into detectable and undetectable subspaces,
-    with the undetectable subspace being trivial under the detectability assumption.
+  objects: A large-scale linear time-invariant system with N local filters, each receiving
+    a portion of the measured output. Filters communicate over a fixed, strongly connected,
+    weighted directed graph with Laplacian L. The system is described by matrices
+    (A, C, E) for dynamics, output, and disturbance input respectively.
+  unknown: Filter gain matrices for each local filter such that every filter's state
+    estimate asymptotically tracks the true system state while keeping the H2 or H-infinity
+    norm from disturbance to estimation error below a given upper bound.
+  constraints: Each filter sees only a partial output due to physical sensor constraints.
+    The communication graph must be strongly connected. The system pair (C, A) must
+    be detectable. The system is linear and time-invariant in continuous time.
+  objective: Suboptimal H2 or H-infinity disturbance attenuation—find gains ensuring
+    the norm from disturbance input to output estimation error stays below a pre-specified
+    tolerance bound, while achieving asymptotic state reconstruction at every local
+    filter.
+  regime: Finite-dimensional linear time-invariant continuous-time systems with a
+    fixed number of distributed filters connected over a static strongly connected
+    directed graph.
+  invariants: The Laplacian of a strongly connected graph always has exactly one zero
+    eigenvalue with eigenvector proportional to the all-ones vector, and all other
+    eigenvalues lie in the open right half-plane. The detectability decomposition
+    of (C, A) partitions the state into detectable and undetectable subspaces, with
+    the undetectable subspace being trivial under the detectability assumption.
 failed_attempts:
-- approach: Distributed observer design via augmented-state observers, decentralized control, observability
-    decompositions, or hybrid observers for time-varying graphs
+- approach: Distributed observer design via augmented-state observers, decentralized
+    control, observability decompositions, or hybrid observers for time-varying graphs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches focused on convergence of state estimates without quantifying disturbance
-    attenuation, leaving no guaranteed H2 or H-infinity performance bounds for the distributed filtering
-    error.
+  why_it_failed: These approaches focused on convergence of state estimates without
+    quantifying disturbance attenuation, leaving no guaranteed H2 or H-infinity performance
+    bounds for the distributed filtering error.
   span: s:010
-- approach: Distributed Kalman filtering using two-step Kalman state updates plus consensus-based data
-    fusion, or dissipativity-based robust filtering
+- approach: Distributed Kalman filtering using two-step Kalman state updates plus
+    consensus-based data fusion, or dissipativity-based robust filtering
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods were formulated in stochastic or robust settings rather than providing
-    deterministic H2/H-infinity performance guarantees, so they could not certify a specific disturbance
-    attenuation bound for the estimation error.
+  why_it_failed: These methods were formulated in stochastic or robust settings rather
+    than providing deterministic H2/H-infinity performance guarantees, so they could
+    not certify a specific disturbance attenuation bound for the estimation error.
   span: s:013
-- approach: Direct solution of the optimal distributed filtering problem (minimizing H2 or H-infinity
-    norm over all admissible distributed filter gains)
+- approach: Direct solution of the optimal distributed filtering problem (minimizing
+    H2 or H-infinity norm over all admissible distributed filter gains)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The true optimal distributed filtering problem is non-convex, making it difficult to
-    solve in general and leaving no systematic LMI-based design procedure for deterministic suboptimal
-    distributed filters with guaranteed disturbance attenuation bounds.
+  why_it_failed: The true optimal distributed filtering problem is non-convex, making
+    it difficult to solve in general and leaving no systematic LMI-based design procedure
+    for deterministic suboptimal distributed filters with guaranteed disturbance attenuation
+    bounds.
   span: s:019
 operator_interface:
   requires:
@@ -80,50 +87,57 @@ operator_interface:
   - A strongly connected weighted directed communication graph among local estimators
   - A pre-specified suboptimality tolerance bound on the H2 or H-infinity norm
   produces:
-  - Distributed filter gain matrices guaranteeing asymptotic state reconstruction by every local filter
+  - Distributed filter gain matrices guaranteeing asymptotic state reconstruction
+    by every local filter
   - A certified upper bound on the disturbance-to-estimation-error norm (H2 or H-infinity)
   conflicts_with:
-  - Communication graph that is not strongly connected (isolated nodes cannot reconstruct full state)
+  - Communication graph that is not strongly connected (isolated nodes cannot reconstruct
+    full state)
   - System pair (C, A) with non-trivial undetectable subspace
   - Time-varying or nonlinear system dynamics (method is LTI continuous-time only)
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A network of local estimators, each observing only a partial projection of a linear
-    system''s state, collectively reconstruct the full state with guaranteed disturbance attenuation by
-    reformulating a non-convex optimal design problem into a suboptimality feasibility problem solvable
-    via convex LMI conditions, exploiting the spectral structure of the communication graph''s Laplacian
-    and the detectability decomposition of the observation pair.
+  abstract_form: 'A network of local estimators, each observing only a partial projection
+    of a linear system''s state, collectively reconstruct the full state with guaranteed
+    disturbance attenuation by reformulating a non-convex optimal design problem into
+    a suboptimality feasibility problem solvable via convex LMI conditions, exploiting
+    the spectral structure of the communication graph''s Laplacian and the detectability
+    decomposition of the observation pair.
 
     '
-  before_state: 'A linear system observed by N local filters, each receiving only a partial output projection;
-    no single filter can estimate the full state; the optimal distributed filter gain design problem is
-    non-convex and intractable.
+  before_state: 'A linear system observed by N local filters, each receiving only
+    a partial output projection; no single filter can estimate the full state; the
+    optimal distributed filter gain design problem is non-convex and intractable.
 
     '
-  obstacle: 'The non-convexity of the optimal distributed filtering problem—minimizing the H2 or H-infinity
-    norm over all admissible distributed filter gains—prevents direct solution via convex optimization,
-    and prior methods either lacked disturbance-attenuation guarantees or were restricted to stochastic/robust
-    formulations without deterministic performance bounds.
+  obstacle: 'The non-convexity of the optimal distributed filtering problem—minimizing
+    the H2 or H-infinity norm over all admissible distributed filter gains—prevents
+    direct solution via convex optimization, and prior methods either lacked disturbance-attenuation
+    guarantees or were restricted to stochastic/robust formulations without deterministic
+    performance bounds.
 
     '
-  transformation: 'Relax the optimal problem to a suboptimality feasibility problem (find gains keeping
-    the norm below a given tolerance), then express solvability as a set of LMIs by (1) decomposing the
-    observation pair into detectable and undetectable subspaces via an orthogonal transform, and (2) exploiting
-    the Laplacian spectral properties of the strongly connected graph (one zero eigenvalue, all others
-    in the open right half-plane) to structure the gain conditions.
+  transformation: 'Relax the optimal problem to a suboptimality feasibility problem
+    (find gains keeping the norm below a given tolerance), then express solvability
+    as a set of LMIs by (1) decomposing the observation pair into detectable and undetectable
+    subspaces via an orthogonal transform, and (2) exploiting the Laplacian spectral
+    properties of the strongly connected graph (one zero eigenvalue, all others in
+    the open right half-plane) to structure the gain conditions.
 
     '
-  invariant_exploited: 'The Laplacian of a strongly connected directed graph has exactly one zero eigenvalue
-    with eigenvector proportional to the all-ones vector, and all other eigenvalues have strictly positive
-    real parts—ensuring information propagates across the entire network. Combined with the detectability
-    decomposition, this guarantees that the LMI conditions encode both asymptotic consensus and disturbance
+  invariant_exploited: 'The Laplacian of a strongly connected directed graph has exactly
+    one zero eigenvalue with eigenvector proportional to the all-ones vector, and
+    all other eigenvalues have strictly positive real parts—ensuring information propagates
+    across the entire network. Combined with the detectability decomposition, this
+    guarantees that the LMI conditions encode both asymptotic consensus and disturbance
     attenuation in a jointly convex feasible set.
 
     '
-  cost_paid: 'Suboptimality tolerance must be specified a priori (the true optimum is not found); the
-    method requires solving a centralized LMI feasibility problem whose dimension scales with the system
-    state dimension; the H-infinity case may face additional solvability constraints beyond the H2 case
-    where all LMIs except one are always solvable.
+  cost_paid: 'Suboptimality tolerance must be specified a priori (the true optimum
+    is not found); the method requires solving a centralized LMI feasibility problem
+    whose dimension scales with the system state dimension; the H-infinity case may
+    face additional solvability constraints beyond the H2 case where all LMIs except
+    one are always solvable.
 
     '
   preconditions:
@@ -131,13 +145,13 @@ operator_card:
   - The communication graph among local filters must be strongly connected
   - The system must be linear time-invariant in continuous time
   failure_modes:
-  - If the communication graph is not strongly connected, some filters become isolated and cannot reconstruct
-    the full state regardless of gain design
-  - If undetectable modes exist in (C, A), no filter can estimate those state components regardless of
-    gain design
+  - If the communication graph is not strongly connected, some filters become isolated
+    and cannot reconstruct the full state regardless of gain design
+  - If undetectable modes exist in (C, A), no filter can estimate those state components
+    regardless of gain design
   - The method does not extend to time-varying or nonlinear system dynamics
-  - The H-infinity LMI conditions may be infeasible for tight tolerance bounds, unlike the H2 case where
-    most LMIs are always solvable
+  - The H-infinity LMI conditions may be infeasible for tight tolerance bounds, unlike
+    the H2 case where most LMIs are always solvable
 sources:
 - id: ARXIV-2002.02830
   title: H2 and H-infinity Suboptimal Distributed Filter Design for Linear Systems
@@ -184,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

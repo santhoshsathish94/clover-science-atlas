@@ -12,136 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 7ef0b3dea9a56b9a75b46c266cccd0c34daecffe90afa5c561adca748435e806
-one_sentence_insight: Confident Learning estimates the joint distribution between noisy observed labels
-  and unknown true labels by combining pruning, counting, and ranking with adaptive per-class thresholds.
-the_trick: Instead of using argmax predictions or global thresholds, CL computes a per-class threshold
-  equal to the average predicted probability for each class, making the confident joint robust to over-confidence
-  and class-imbalance. This threshold-based counting relies only on relative ranking of predicted probabilities,
-  not their exact calibrated values, so the noise transition matrix can be estimated even when the model
-  is poorly calibrated.
-counterfactual: Without class-specific thresholds, argmax-based methods like INCV collapse under high
-  sparsity noise, dropping to 25.3% accuracy at 40% noise with sparsity 0.2, while CL maintains 41.7%
-  under identical conditions. The confident joint structure becomes fragile to distributional shift and
-  class-imbalance, making it impossible to detect errors concentrated in over-represented classes.
+one_sentence_insight: Confident Learning estimates the joint distribution between
+  noisy observed labels and unknown true labels by combining pruning, counting, and
+  ranking with adaptive per-class thresholds.
+the_trick: Instead of using argmax predictions or global thresholds, CL computes a
+  per-class threshold equal to the average predicted probability for each class, making
+  the confident joint robust to over-confidence and class-imbalance. This threshold-based
+  counting relies only on relative ranking of predicted probabilities, not their exact
+  calibrated values, so the noise transition matrix can be estimated even when the
+  model is poorly calibrated.
+counterfactual: Without class-specific thresholds, argmax-based methods like INCV
+  collapse under high sparsity noise, dropping to 25.3% accuracy at 40% noise with
+  sparsity 0.2, while CL maintains 41.7% under identical conditions. The confident
+  joint structure becomes fragile to distributional shift and class-imbalance, making
+  it impossible to detect errors concentrated in over-represented classes.
 enabling_conditions:
-- Out-of-sample predicted probabilities obtained via cross-validation or held-out model predictions
+- Out-of-sample predicted probabilities obtained via cross-validation or held-out
+  model predictions
 - Class-conditional noise structure where mislabeling probabilities differ per class
-- Predicted probabilities whose relative ranking within each class is informative even if absolute calibration
-  is imperfect
+- Predicted probabilities whose relative ranking within each class is informative
+  even if absolute calibration is imperfect
 - Sufficient sample size per class to compute stable average-probability thresholds
 problem_structure:
-  objects: A dataset of n examples with observed noisy labels, a model producing predicted probability
-    vectors over m classes for each example, and a latent true label for each example.
-  unknown: The joint distribution between observed noisy labels and unknown true labels, encoded as a
-    noise transition matrix Q, and the identity of individual mislabeled examples.
-  constraints: True labels are never observed; only noisy labels and model-predicted probabilities are
-    available. Noise is class-conditional (not uniform), and the model may be over-confident or poorly
-    calibrated on certain classes.
-  objective: Estimate the noise transition matrix and identify label errors by constructing a confident
-    joint count matrix that partitions examples using class-specific thresholds, then prune or retrain
-    on cleaned data.
-  regime: Finite-sample regime with moderate to high label noise (up to 40% noise rate), multi-class classification
-    with potentially imbalanced classes, and cross-validated probability estimates.
-  invariants: The confident joint structure is invariant to linear shifts in predicted probabilities because
-    thresholds shift identically with the probabilities, preserving the relative partition of examples
-    into confident and uncertain regions.
+  objects: A dataset of n examples with observed noisy labels, a model producing predicted
+    probability vectors over m classes for each example, and a latent true label for
+    each example.
+  unknown: The joint distribution between observed noisy labels and unknown true labels,
+    encoded as a noise transition matrix Q, and the identity of individual mislabeled
+    examples.
+  constraints: True labels are never observed; only noisy labels and model-predicted
+    probabilities are available. Noise is class-conditional (not uniform), and the
+    model may be over-confident or poorly calibrated on certain classes.
+  objective: Estimate the noise transition matrix and identify label errors by constructing
+    a confident joint count matrix that partitions examples using class-specific thresholds,
+    then prune or retrain on cleaned data.
+  regime: Finite-sample regime with moderate to high label noise (up to 40% noise
+    rate), multi-class classification with potentially imbalanced classes, and cross-validated
+    probability estimates.
+  invariants: The confident joint structure is invariant to linear shifts in predicted
+    probabilities because thresholds shift identically with the probabilities, preserving
+    the relative partition of examples into confident and uncertain regions.
 failed_attempts:
 - approach: INCV (Iterative Neighborhood Cleaning) using argmax-based relabeling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: INCV assumes the true label equals the argmax of predicted probabilities, which fails
-    catastrophically when models are over-confident about certain classes or when classes are imbalanced—if
-    examples labeled class i tend to have higher probabilities, argmax guesses class i for everything,
-    making it impossible to detect errors in that class.
+  why_it_failed: INCV assumes the true label equals the argmax of predicted probabilities,
+    which fails catastrophically when models are over-confident about certain classes
+    or when classes are imbalanced—if examples labeled class i tend to have higher
+    probabilities, argmax guesses class i for everything, making it impossible to
+    detect errors in that class.
   span: s:007
-- approach: Direct averaging of error-prone predicted probabilities to compute noise transition matrices
+- approach: Direct averaging of error-prone predicted probabilities to compute noise
+    transition matrices
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Approaches that directly average error-prone predicted probabilities inherit all the
-    calibration errors of the underlying model, making the estimated transition matrix unreliable when
-    the model is poorly calibrated on any class.
+  why_it_failed: Approaches that directly average error-prone predicted probabilities
+    inherit all the calibration errors of the underlying model, making the estimated
+    transition matrix unreliable when the model is poorly calibrated on any class.
   span: s:008
 - approach: Iterative relabeling methods with convergence-dependent procedures
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Methods relying on iterative relabeling face convergence pitfalls, where the iterative
-    procedure may not stabilize or may converge to incorrect label assignments under high noise or sparse
-    noise conditions.
+  why_it_failed: Methods relying on iterative relabeling face convergence pitfalls,
+    where the iterative procedure may not stabilize or may converge to incorrect label
+    assignments under high noise or sparse noise conditions.
   span: s:002
 operator_interface:
   requires:
-  - Out-of-sample predicted probability matrix P of shape (n_examples × n_classes) from cross-validation
-    or held-out model
+  - Out-of-sample predicted probability matrix P of shape (n_examples × n_classes)
+    from cross-validation or held-out model
   - Observed (noisy) categorical labels for each example
-  - Per-class average predicted probability computable (i.e., each class has enough examples to form a
-    stable mean)
-  - Predicted probabilities must be at least rank-preserving within each class (exact calibration not
-    required, but monotone ordering must be informative)
+  - Per-class average predicted probability computable (i.e., each class has enough
+    examples to form a stable mean)
+  - Predicted probabilities must be at least rank-preserving within each class (exact
+    calibration not required, but monotone ordering must be informative)
   produces:
-  - Confident joint count matrix C_hat of shape (n_classes × n_classes) estimating the joint distribution
-    of observed vs. true labels
+  - Confident joint count matrix C_hat of shape (n_classes × n_classes) estimating
+    the joint distribution of observed vs. true labels
   - Estimated noise transition matrix Q_hat of shape (n_classes × n_classes)
-  - Per-example confidence ranking enabling soft or hard pruning of suspected label errors
+  - Per-example confidence ranking enabling soft or hard pruning of suspected label
+    errors
   - Cleaned training subset with estimated reduced noise rate
   conflicts_with:
-  - When predicted probabilities are severely miscalibrated (not merely biased but non-monotone), threshold-based
-    partitioning loses its rank-preservation guarantee
-  - When a class has extremely few examples, the per-class threshold t_i becomes a high-variance estimate
-    and the confident joint entries for that class are unreliable
-  - When noise is adversarial or non-class-conditional (e.g., uniformly random relabeling), the off-diagonal
-    structure of C_hat becomes uninformative and pruning removes random examples
+  - When predicted probabilities are severely miscalibrated (not merely biased but
+    non-monotone), threshold-based partitioning loses its rank-preservation guarantee
+  - When a class has extremely few examples, the per-class threshold t_i becomes a
+    high-variance estimate and the confident joint entries for that class are unreliable
+  - When noise is adversarial or non-class-conditional (e.g., uniformly random relabeling),
+    the off-diagonal structure of C_hat becomes uninformative and pruning removes
+    random examples
 operator_card:
   operator_class: error_correction_or_channel_polarization
-  abstract_form: 'Estimate the joint distribution between observed noisy labels and unknown true labels
-    by partitioning examples via class-adaptive probability thresholds, then use the resulting confident
-    joint counts to identify and prune likely label errors, effectively denoising a categorical channel
-    without knowing the channel matrix a priori.
+  abstract_form: 'Estimate the joint distribution between observed noisy labels and
+    unknown true labels by partitioning examples via class-adaptive probability thresholds,
+    then use the resulting confident joint counts to identify and prune likely label
+    errors, effectively denoising a categorical channel without knowing the channel
+    matrix a priori.
 
     '
-  before_state: 'A set of n examples each carrying an observed categorical label drawn from an unknown
-    noisy channel Q applied to unknown true labels, plus a model producing a predicted probability matrix
-    P over classes for each example.
+  before_state: 'A set of n examples each carrying an observed categorical label drawn
+    from an unknown noisy channel Q applied to unknown true labels, plus a model producing
+    a predicted probability matrix P over classes for each example.
 
     '
-  obstacle: 'Direct estimation of Q or identification of mislabeled examples via argmax of predicted probabilities
-    fails catastrophically under class imbalance or systematic over-confidence, because the argmax collapses
-    to the majority or over-represented class, making off-diagonal noise undetectable.
+  obstacle: 'Direct estimation of Q or identification of mislabeled examples via argmax
+    of predicted probabilities fails catastrophically under class imbalance or systematic
+    over-confidence, because the argmax collapses to the majority or over-represented
+    class, making off-diagonal noise undetectable.
 
     '
-  transformation: '(1) Compute per-class adaptive thresholds t_i as the mean predicted probability for
-    class i across all examples labeled i. (2) Construct a confident joint count matrix C_hat by counting,
-    for each class pair (i,j), examples whose predicted probability for class j exceeds t_j. (3) Normalize
-    C_hat to estimate the noise transition matrix Q_hat. (4) Rank examples by self-confidence or normalized
+  transformation: '(1) Compute per-class adaptive thresholds t_i as the mean predicted
+    probability for class i across all examples labeled i. (2) Construct a confident
+    joint count matrix C_hat by counting, for each class pair (i,j), examples whose
+    predicted probability for class j exceeds t_j. (3) Normalize C_hat to estimate
+    the noise transition matrix Q_hat. (4) Rank examples by self-confidence or normalized
     margin and prune the bottom n·(1 − Q_hat[i,i]) examples per class.
 
     '
-  invariant_exploited: 'Translation-equivariance of the threshold-counting procedure: adding a constant
-    shift δ to all predicted probabilities for class i shifts t_i by exactly δ, preserving the relative
-    partition of examples above/below threshold. This makes the confident joint robust to uniform calibration
-    drift, relying only on within-class rank ordering rather than absolute probability values.
+  invariant_exploited: 'Translation-equivariance of the threshold-counting procedure:
+    adding a constant shift δ to all predicted probabilities for class i shifts t_i
+    by exactly δ, preserving the relative partition of examples above/below threshold.
+    This makes the confident joint robust to uniform calibration drift, relying only
+    on within-class rank ordering rather than absolute probability values.
 
     '
-  cost_paid: 'Requires one full pass of out-of-sample cross-validated predictions (k-fold overhead, e.g.,
-    4× training cost for probability estimation). The per-class threshold is a sample mean and thus has
-    variance O(1/|class_i|), degrading for rare classes. Pruning discards data proportional to estimated
-    noise rate, reducing effective training set size.
+  cost_paid: 'Requires one full pass of out-of-sample cross-validated predictions
+    (k-fold overhead, e.g., 4× training cost for probability estimation). The per-class
+    threshold is a sample mean and thus has variance O(1/|class_i|), degrading for
+    rare classes. Pruning discards data proportional to estimated noise rate, reducing
+    effective training set size.
 
     '
   preconditions:
-  - A model capable of producing predicted probability vectors over all classes for each example
-  - Out-of-sample (cross-validated or held-out) probability estimates to avoid self-confirming bias
-  - Each class must contain enough examples for the per-class mean threshold to be a stable statistic
-  - Noise must be at least partially class-conditional (non-uniform off-diagonal structure in Q) for the
-    confident joint to carry signal
+  - A model capable of producing predicted probability vectors over all classes for
+    each example
+  - Out-of-sample (cross-validated or held-out) probability estimates to avoid self-confirming
+    bias
+  - Each class must contain enough examples for the per-class mean threshold to be
+    a stable statistic
+  - Noise must be at least partially class-conditional (non-uniform off-diagonal structure
+    in Q) for the confident joint to carry signal
   failure_modes:
-  - Severely miscalibrated probabilities where rank ordering is non-monotone with respect to true class
-    membership cause threshold partitioning to produce a near-uniform confident joint, erasing noise signal
-  - Extremely imbalanced classes (e.g., <10 examples) yield high-variance thresholds, making confident
-    joint entries for that class essentially random
-  - Adversarial or uniformly random noise produces a near-uniform Q_hat, causing pruning to remove examples
-    at random rather than preferentially removing mislabeled ones
-  - When the base model is too weak (near-random predictions), all thresholds are near 1/m and the confident
-    joint degenerates to a uniform matrix, providing no discriminative power
+  - Severely miscalibrated probabilities where rank ordering is non-monotone with
+    respect to true class membership cause threshold partitioning to produce a near-uniform
+    confident joint, erasing noise signal
+  - Extremely imbalanced classes (e.g., <10 examples) yield high-variance thresholds,
+    making confident joint entries for that class essentially random
+  - Adversarial or uniformly random noise produces a near-uniform Q_hat, causing pruning
+    to remove examples at random rather than preferentially removing mislabeled ones
+  - When the base model is too weak (near-random predictions), all thresholds are
+    near 1/m and the confident joint degenerates to a uniform matrix, providing no
+    discriminative power
 sources:
 - id: W2988175183
   title: 'Confident Learning: Estimating Uncertainty in Dataset Labels'
@@ -189,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

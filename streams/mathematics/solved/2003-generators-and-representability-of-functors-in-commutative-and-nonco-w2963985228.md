@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2963985228
 kind: solved_problem
-title: Generators and Representability of Functors in Commutative and Noncommutative Geometry
+title: Generators and Representability of Functors in Commutative and Noncommutative
+  Geometry
 year: 2003
 streams:
 - mathematics
@@ -12,110 +13,126 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 21eaedfec483ecea56d515012fed74bf6b500e456fc78e9f33345d2c9aa74916
-one_sentence_insight: A triangulated category with a strong generator and finite Ext-spaces is saturated,
-  guaranteeing every finite-type cohomological functor is representable.
-the_trick: Replace the classical generator's infinite union of generation steps with a strong generator
-  that reaches the entire category in a single finite number of cones, bounding the resolution length.
-  This finite depth lets one construct a terminating resolution for any cohomological functor, which Brown
-  representability then converts into a representing object.
-counterfactual: Without a strong generator, as in the derived category of a smooth compact analytic surface
-  with no curves, the number of cones needed to reach each object grows without bound, so no finite resolution
-  exists and representability of finite-type functors fails.
+one_sentence_insight: A triangulated category with a strong generator and finite Ext-spaces
+  is saturated, guaranteeing every finite-type cohomological functor is representable.
+the_trick: Replace the classical generator's infinite union of generation steps with
+  a strong generator that reaches the entire category in a single finite number of
+  cones, bounding the resolution length. This finite depth lets one construct a terminating
+  resolution for any cohomological functor, which Brown representability then converts
+  into a representing object.
+counterfactual: Without a strong generator, as in the derived category of a smooth
+  compact analytic surface with no curves, the number of cones needed to reach each
+  object grows without bound, so no finite resolution exists and representability
+  of finite-type functors fails.
 enabling_conditions:
 - The triangulated category is Ext-finite (all Hom-spaces between objects are finite-dimensional).
 - The category is Karoubian (every idempotent projector splits into a direct summand).
-- A strong generator exists, meaning the category is reached in finitely many cone steps from a single
-  object.
+- A strong generator exists, meaning the category is reached in finitely many cone
+  steps from a single object.
 problem_structure:
-  objects: Triangulated categories arising as bounded derived categories of coherent sheaves on smooth
-    proper varieties (commutative or noncommutative), together with contravariant cohomological functors
-    of finite type valued in vector spaces.
-  unknown: A triangulated category D with a classical generator E defined by an infinite union ⋃_n ⟨E⟩_n
-    = D, where no uniform bound on generation depth exists, and cohomological functors of finite type
-    may fail to be representable.
-  constraints: Ext-finiteness of Hom-spaces, Karoubian completeness (idempotent splitting), and the triangle
-    axioms governing cones and exact triangles in the triangulated structure.
-  objective: An intrinsic criterion (existence of a strong generator) that certifies saturation, equivalently
-    the representability of all finite-type cohomological functors.
-  regime: Smooth proper algebraic or noncommutative varieties where global dimension and generation time
-    are finite; the analytic non-proper regime is the boundary case where the criterion breaks.
-  invariants: The generation number n (the finite depth at which the strong generator reaches the full
-    category) and the Ext-finiteness of all Hom-spaces are the key invariants preserved throughout the
-    resolution construction.
+  objects: Triangulated categories arising as bounded derived categories of coherent
+    sheaves on smooth proper varieties (commutative or noncommutative), together with
+    contravariant cohomological functors of finite type valued in vector spaces.
+  unknown: A triangulated category D with a classical generator E defined by an infinite
+    union ⋃_n ⟨E⟩_n = D, where no uniform bound on generation depth exists, and cohomological
+    functors of finite type may fail to be representable.
+  constraints: Ext-finiteness of Hom-spaces, Karoubian completeness (idempotent splitting),
+    and the triangle axioms governing cones and exact triangles in the triangulated
+    structure.
+  objective: An intrinsic criterion (existence of a strong generator) that certifies
+    saturation, equivalently the representability of all finite-type cohomological
+    functors.
+  regime: Smooth proper algebraic or noncommutative varieties where global dimension
+    and generation time are finite; the analytic non-proper regime is the boundary
+    case where the criterion breaks.
+  invariants: The generation number n (the finite depth at which the strong generator
+    reaches the full category) and the Ext-finiteness of all Hom-spaces are the key
+    invariants preserved throughout the resolution construction.
 failed_attempts:
 - approach: Classical generator via infinite union of generation steps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The classical generator is defined by an infinite union over all generation depths, which
-    provides no uniform finite bound, making it impossible to control the length of resolutions needed
-    for representability of cohomological functors.
+  why_it_failed: The classical generator is defined by an infinite union over all
+    generation depths, which provides no uniform finite bound, making it impossible
+    to control the length of resolutions needed for representability of cohomological
+    functors.
   span: s:002
 - approach: Brown representability without finite generation depth
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without the strong generation property enforcing finite depth, the resolutions constructed
-    via Brown representability do not converge or remain within the category's finite-type constraints,
-    so the representability argument cannot be completed.
+  why_it_failed: Without the strong generation property enforcing finite depth, the
+    resolutions constructed via Brown representability do not converge or remain within
+    the category's finite-type constraints, so the representability argument cannot
+    be completed.
   span: s:007
 operator_interface:
   requires:
-  - A triangulated category D with a known strong generator E of finite generation depth n
+  - A triangulated category D with a known strong generator E of finite generation
+    depth n
   - Ext-finiteness of D (all Hom-spaces finite-dimensional)
   - Karoubian completeness (every idempotent projector splits)
   produces:
-  - Saturation of D, guaranteeing representability of all contravariant cohomological functors of finite
-    type
-  - A finite-step resolution bound n for constructing representatives of arbitrary functors
+  - Saturation of D, guaranteeing representability of all contravariant cohomological
+    functors of finite type
+  - A finite-step resolution bound n for constructing representatives of arbitrary
+    functors
   conflicts_with:
-  - Categories where no finite n exists such that <E>_n = D (e.g., analytic surfaces with no curves)
-  - Categories with infinite-dimensional Ext-spaces where resolution construction diverges
+  - Categories where no finite n exists such that <E>_n = D (e.g., analytic surfaces
+    with no curves)
+  - Categories with infinite-dimensional Ext-spaces where resolution construction
+    diverges
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: finite_depth_generator_saturation
-  abstract_form: 'A triangulated category possessing a strong generator of finite depth n is saturated,
-    meaning every cohomological functor of finite type is representable via a resolution of length bounded
-    by n.
+  abstract_form: 'A triangulated category possessing a strong generator of finite
+    depth n is saturated, meaning every cohomological functor of finite type is representable
+    via a resolution of length bounded by n.
 
     '
-  before_state: 'A triangulated category D with a classical generator E defined by an infinite union ⋃_n
-    ⟨E⟩_n = D, where no uniform bound on generation depth exists, and cohomological functors of finite
-    type may fail to be representable.
+  before_state: 'A triangulated category D with a classical generator E defined by
+    an infinite union ⋃_n ⟨E⟩_n = D, where no uniform bound on generation depth exists,
+    and cohomological functors of finite type may fail to be representable.
 
     '
-  obstacle: 'The classical generator condition provides no finite bound on the number of cones needed
-    to reach arbitrary objects, so resolutions of cohomological functors may not terminate within finite-type
-    constraints, blocking representability.
+  obstacle: 'The classical generator condition provides no finite bound on the number
+    of cones needed to reach arbitrary objects, so resolutions of cohomological functors
+    may not terminate within finite-type constraints, blocking representability.
 
     '
-  transformation: 'Replace the classical generator condition with a strong generator condition: require
-    existence of a single integer n such that ⟨E⟩_n = D (at most n−1 cones suffice). Construct a finite
-    resolution of any cohomological functor H using E, with resolution length bounded by n, then apply
-    Brown representability under Ext-finiteness to obtain a representing object.
+  transformation: 'Replace the classical generator condition with a strong generator
+    condition: require existence of a single integer n such that ⟨E⟩_n = D (at most
+    n−1 cones suffice). Construct a finite resolution of any cohomological functor
+    H using E, with resolution length bounded by n, then apply Brown representability
+    under Ext-finiteness to obtain a representing object.
 
     '
-  invariant_exploited: 'The associativity of the diamond operation (A ◇ B = smd(A ⋆ B)) on subcategories
-    ensures that the generation filtration ⟨E⟩_k is well-defined and terminates at a finite step, enabling
-    a finite-length resolution.
+  invariant_exploited: 'The associativity of the diamond operation (A ◇ B = smd(A
+    ⋆ B)) on subcategories ensures that the generation filtration ⟨E⟩_k is well-defined
+    and terminates at a finite step, enabling a finite-length resolution.
 
     '
-  cost_paid: 'The requirement that a strong generator with known finite depth n exists; in categories
-    where generation depth grows without bound (e.g., D^b(k[[x]]) where reaching R/x^nR requires n cones),
-    no such n exists and the operator cannot be applied.
+  cost_paid: 'The requirement that a strong generator with known finite depth n exists;
+    in categories where generation depth grows without bound (e.g., D^b(k[[x]]) where
+    reaching R/x^nR requires n cones), no such n exists and the operator cannot be
+    applied.
 
     '
   preconditions:
-  - D is a triangulated category with a strong generator E of finite generation depth n
+  - D is a triangulated category with a strong generator E of finite generation depth
+    n
   - D is Ext-finite (all Hom-spaces are finite-dimensional)
   - D is Karoubian (every idempotent splits into a direct summand)
   failure_modes:
-  - No strong generator exists (generation depth is unbounded), as in derived categories of analytic surfaces
-    with no curves
-  - Ext-spaces are infinite-dimensional, causing the resolution construction to fail at the finite-type
-    boundary
-  - Category is not Karoubian, so idempotent splittings required by the resolution do not exist
+  - No strong generator exists (generation depth is unbounded), as in derived categories
+    of analytic surfaces with no curves
+  - Ext-spaces are infinite-dimensional, causing the resolution construction to fail
+    at the finite-type boundary
+  - Category is not Karoubian, so idempotent splittings required by the resolution
+    do not exist
 sources:
 - id: W2963985228
-  title: Generators and Representability of Functors in Commutative and Noncommutative Geometry
+  title: Generators and Representability of Functors in Commutative and Noncommutative
+    Geometry
   url: https://doi.org/10.17323/1609-4514-2003-3-1-1-36
 solves:
 - P-generators-and-representability-of-functors-in-commutati
@@ -155,6 +172,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2168143240
 kind: solved_problem
-title: Interpretation of organic components from Positive Matrix Factorization of aerosol mass spectrometric
-  data
+title: Interpretation of organic components from Positive Matrix Factorization of
+  aerosol mass spectrometric data
 year: 2009
 streams:
 - earth-climate
@@ -13,87 +13,103 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 618b1a76f694f332e42bef5c8a962627ff256e5b7e41f25c9a4c93af7be1a757
-one_sentence_insight: PMF applied to Q-AMS organic aerosol mass spectra can deconvolve mixed ambient OA
-  into physically interpretable source components without requiring any a priori knowledge of source profiles.
-the_trick: The key advance is a rigorous multi-criteria evaluation framework—combining synthetic test
-  datasets with known inputs, residual analysis across m/z channels, FPEAK rotational sweeps, uncentered
-  correlation comparisons to reference mass spectra, and bootstrap uncertainty quantification—that determines
-  both the correct number of factors and their physical identity. Without this protocol, a researcher
-  cannot distinguish real sources from mathematical artifacts of over-fitting or rotational ambiguity.
-counterfactual: Without the evaluation framework, a researcher could easily over-interpret a 4-factor
-  solution by assigning a spurious "split" component a physical source name, when in fact it was an artificial
-  mathematical artifact of requesting too many factors. Rotational ambiguity would remain unquantified
-  and factor identities unverifiable.
+one_sentence_insight: PMF applied to Q-AMS organic aerosol mass spectra can deconvolve
+  mixed ambient OA into physically interpretable source components without requiring
+  any a priori knowledge of source profiles.
+the_trick: The key advance is a rigorous multi-criteria evaluation framework—combining
+  synthetic test datasets with known inputs, residual analysis across m/z channels,
+  FPEAK rotational sweeps, uncentered correlation comparisons to reference mass spectra,
+  and bootstrap uncertainty quantification—that determines both the correct number
+  of factors and their physical identity. Without this protocol, a researcher cannot
+  distinguish real sources from mathematical artifacts of over-fitting or rotational
+  ambiguity.
+counterfactual: Without the evaluation framework, a researcher could easily over-interpret
+  a 4-factor solution by assigning a spurious "split" component a physical source
+  name, when in fact it was an artificial mathematical artifact of requesting too
+  many factors. Rotational ambiguity would remain unquantified and factor identities
+  unverifiable.
 enabling_conditions:
-- High-time-resolution real-time mass spectrometric data from Aerodyne Q-AMS (5-minute resolution, m/z
-  1–300)
-- Availability of a curated AMS spectral database of known source-type reference mass spectra for uncentered
-  correlation comparison
-- Bilinear model structure with non-negativity constraints on both factor profiles and factor contributions
-- Synthetic datasets with known ground-truth factor inputs to validate PMF recovery performance
+- High-time-resolution real-time mass spectrometric data from Aerodyne Q-AMS (5-minute
+  resolution, m/z 1–300)
+- Availability of a curated AMS spectral database of known source-type reference mass
+  spectra for uncentered correlation comparison
+- Bilinear model structure with non-negativity constraints on both factor profiles
+  and factor contributions
+- Synthetic datasets with known ground-truth factor inputs to validate PMF recovery
+  performance
 problem_structure:
-  objects: A data matrix X of dimensions (m/z channels × time samples) where each entry x_ij is the mass
-    fraction at m/z channel i and time sample j, representing a mixture of contributions from multiple
-    unknown organic aerosol sources.
-  unknown: The number of distinct source components K, their mass spectral fingerprints (factor profiles
-    F), and their time-varying concentrations (factor contributions G), such that X ≈ G × F.
-  constraints: All factor profiles and factor contributions must be non-negative (positivity constraint).
-    The model is bilinear and underdetermined—the number of true sources K is unknown a priori. Rotational
-    ambiguity means multiple (G, F) pairs can reproduce X with similar fit quality.
-  objective: Minimize the objective function Q (sum of squared scaled residuals) subject to non-negativity,
-    while identifying the correct number of factors K and validating each factor's physical interpretability
-    through residual analysis, rotational sweeps, and spectral correlation.
-  regime: Ambient atmospheric conditions with mixed primary and secondary organic aerosol sources, measured
-    at 5-minute time resolution over multi-week field campaigns, with 268 m/z channels per spectrum.
-  invariants: Total mass is conserved across the factorization (column sums of X equal the product of
-    profile row-sums and contribution column-sums). The non-negativity constraint is preserved throughout.
-    Q/Qexp ≈ 1 indicates the model explains essentially all variance at the correct factor number.
+  objects: A data matrix X of dimensions (m/z channels × time samples) where each
+    entry x_ij is the mass fraction at m/z channel i and time sample j, representing
+    a mixture of contributions from multiple unknown organic aerosol sources.
+  unknown: The number of distinct source components K, their mass spectral fingerprints
+    (factor profiles F), and their time-varying concentrations (factor contributions
+    G), such that X ≈ G × F.
+  constraints: All factor profiles and factor contributions must be non-negative (positivity
+    constraint). The model is bilinear and underdetermined—the number of true sources
+    K is unknown a priori. Rotational ambiguity means multiple (G, F) pairs can reproduce
+    X with similar fit quality.
+  objective: Minimize the objective function Q (sum of squared scaled residuals) subject
+    to non-negativity, while identifying the correct number of factors K and validating
+    each factor's physical interpretability through residual analysis, rotational
+    sweeps, and spectral correlation.
+  regime: Ambient atmospheric conditions with mixed primary and secondary organic
+    aerosol sources, measured at 5-minute time resolution over multi-week field campaigns,
+    with 268 m/z channels per spectrum.
+  invariants: Total mass is conserved across the factorization (column sums of X equal
+    the product of profile row-sums and contribution column-sums). The non-negativity
+    constraint is preserved throughout. Q/Qexp ≈ 1 indicates the model explains essentially
+    all variance at the correct factor number.
 failed_attempts:
 - approach: EC/OC ratio method (Turpin and Huntzicker, 1991)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The EC/OC ratio method could only provide a bulk primary-to-secondary OA split with no
-    spectral detail, making it impossible to identify specific source types or their mass spectral fingerprints.
+  why_it_failed: The EC/OC ratio method could only provide a bulk primary-to-secondary
+    OA split with no spectral detail, making it impossible to identify specific source
+    types or their mass spectral fingerprints.
   span: s:002
 - approach: Chemical mass balance (CMB) using molecular markers from GCMS analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CMB required source profiles to be known beforehand, could not separate sources lacking
-    unique molecular markers, and identified only primary OA—missing secondary organic aerosol (SOA) entirely.
+  why_it_failed: CMB required source profiles to be known beforehand, could not separate
+    sources lacking unique molecular markers, and identified only primary OA—missing
+    secondary organic aerosol (SOA) entirely.
   span: s:002
 - approach: Radiocarbon-based methods (Szidat et al., 2006)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Radiocarbon methods could separate anthropogenic from biogenic OA but had very low time
-    resolution (many hours to several days) and could identify only a few broad categories, lacking the
-    spectral detail needed for source-specific apportionment.
+  why_it_failed: Radiocarbon methods could separate anthropogenic from biogenic OA
+    but had very low time resolution (many hours to several days) and could identify
+    only a few broad categories, lacking the spectral detail needed for source-specific
+    apportionment.
   span: s:002
 operator_interface:
   requires:
-  - A data matrix whose entries are non-negative and represent mixed-signal observations (e.g., mass fractions,
-    concentrations, intensities)
-  - The number of latent source components is unknown a priori and must be selected from data
-  - Each observed signal is a linear superposition of non-negative source profiles weighted by time-varying
-    contributions
-  - Sufficient temporal or sample diversity exists to distinguish components by their varying relative
-    contributions
+  - A data matrix whose entries are non-negative and represent mixed-signal observations
+    (e.g., mass fractions, concentrations, intensities)
+  - The number of latent source components is unknown a priori and must be selected
+    from data
+  - Each observed signal is a linear superposition of non-negative source profiles
+    weighted by time-varying contributions
+  - Sufficient temporal or sample diversity exists to distinguish components by their
+    varying relative contributions
   produces:
-  - A set of non-negative factor profiles (spectral fingerprints) and non-negative factor contributions
-    (time series) whose product reconstructs the input matrix
-  - A validated factor count determined by residual convergence, synthetic ground-truth tests, and rotational
-    stability analysis
+  - A set of non-negative factor profiles (spectral fingerprints) and non-negative
+    factor contributions (time series) whose product reconstructs the input matrix
+  - A validated factor count determined by residual convergence, synthetic ground-truth
+    tests, and rotational stability analysis
   - Per-factor uncertainty estimates via bootstrap resampling
   conflicts_with:
-  - When the true number of components is very large relative to the number of observations, factor splitting
-    produces spurious components
-  - When two true components have nearly identical profiles, rotational ambiguity prevents their separation
-    regardless of factor count
-  - When signal-to-noise is low for a minor component (< ~5% of total mass), its profile is poorly retrieved
-    and may alias onto other factors
+  - When the true number of components is very large relative to the number of observations,
+    factor splitting produces spurious components
+  - When two true components have nearly identical profiles, rotational ambiguity
+    prevents their separation regardless of factor count
+  - When signal-to-noise is low for a minor component (< ~5% of total mass), its profile
+    is poorly retrieved and may alias onto other factors
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: constrained_bilinear_unmixing_with_model_selection
-  abstract_form: 'A non-negative bilinear factorization X ≈ G·F decomposes a mixed-signal matrix into
+  abstract_form: 'A non-negative bilinear factorization X ≈ G·F decomposes a mixed-signal
+    matrix into
 
     latent profile and contribution matrices, with a multi-criteria evaluation protocol
 
@@ -104,20 +120,24 @@ operator_card:
     physical identity against known reference profiles.
 
     '
-  before_state: 'A matrix of mixed observations where each column is an unknown non-negative linear
+  before_state: 'A matrix of mixed observations where each column is an unknown non-negative
+    linear
 
     superposition of latent source signals, with the number of sources unknown a priori.
 
     No decomposition into interpretable components exists; the system is underdetermined
 
-    because the number of unknowns (profiles + contributions) exceeds the number of equations.
+    because the number of unknowns (profiles + contributions) exceeds the number of
+    equations.
 
     '
-  obstacle: 'The bilinear unmixing problem is underdetermined: any number of factor solutions can
+  obstacle: 'The bilinear unmixing problem is underdetermined: any number of factor
+    solutions can
 
     reproduce the observed matrix, and rotational ambiguity means infinitely many
 
-    (G, F) pairs yield equivalent fits. Without external validation, selecting the wrong
+    (G, F) pairs yield equivalent fits. Without external validation, selecting the
+    wrong
 
     factor count produces either missed components (under-fitting) or spurious split
 
@@ -126,22 +146,26 @@ operator_card:
     physically meaningless mixtures.
 
     '
-  transformation: '(1) Solve the constrained bilinear model X = G·F with non-negativity enforced on both
+  transformation: '(1) Solve the constrained bilinear model X = G·F with non-negativity
+    enforced on both
 
     G and F via robust-mode iterative optimization. (2) Sweep factor count k and monitor
 
-    goodness-of-fit (Q/Qexp) against synthetic datasets with known ground truth to identify
+    goodness-of-fit (Q/Qexp) against synthetic datasets with known ground truth to
+    identify
 
     the true k. (3) Sweep a rotational parameter (FPEAK) to map the rotational ambiguity
 
-    surface and select the solution at the physically consistent rotation point. (4) Match
+    surface and select the solution at the physically consistent rotation point. (4)
+    Match
 
     each extracted profile to a curated reference library via uncentered correlation.
 
     (5) Quantify uncertainty via bootstrap resampling of the input matrix.
 
     '
-  invariant_exploited: 'Non-negativity of both factor profiles and contributions acts as a strong structural
+  invariant_exploited: 'Non-negativity of both factor profiles and contributions acts
+    as a strong structural
 
     constraint that dramatically reduces the solution space compared to unconstrained
 
@@ -152,9 +176,11 @@ operator_card:
     contribution column sums, providing an algebraic consistency check.
 
     '
-  cost_paid: 'Rotational ambiguity is never fully resolved—only mapped and a physically motivated
+  cost_paid: 'Rotational ambiguity is never fully resolved—only mapped and a physically
+    motivated
 
-    rotation selected, leaving residual non-uniqueness. Minor components (< ~5% of total
+    rotation selected, leaving residual non-uniqueness. Minor components (< ~5% of
+    total
 
     signal) are poorly recovered with potentially aliased profiles. The multi-criteria
 
@@ -170,26 +196,29 @@ operator_card:
   preconditions:
   - All entries in the data matrix must be non-negative (or shifted to non-negative)
   - The true underlying signals must be linearly superposable (additive mixing model)
-  - Sufficient temporal or sample diversity must exist so that different components dominate at different
-    observations, breaking degeneracy
-  - A reference spectral or profile library must exist for external validation of factor identity
-  - The number of observations (time samples) must substantially exceed the number of m/z channels times
-    the expected factor count for stable estimation
+  - Sufficient temporal or sample diversity must exist so that different components
+    dominate at different observations, breaking degeneracy
+  - A reference spectral or profile library must exist for external validation of
+    factor identity
+  - The number of observations (time samples) must substantially exceed the number
+    of m/z channels times the expected factor count for stable estimation
   failure_modes:
-  - Requesting more factors than the true count causes component splitting, where a single true factor
-    is artificially divided into sub-factors with similar profiles, creating spurious components
-  - Two true components with highly correlated profiles cannot be separated; they merge into a single
-    factor regardless of factor count
-  - Minor components contributing < ~5% of total signal are poorly retrieved; their profiles may resemble
-    other factors more than their true input
-  - Rotational ambiguity allows factor profiles and contributions to rotate substantially while maintaining
-    equivalent fit quality, meaning the solution is not unique without external constraints
-  - The max(RotMat) criterion shows no clear trend for factor selection and cannot be recommended as a
-    standalone selection metric
+  - Requesting more factors than the true count causes component splitting, where
+    a single true factor is artificially divided into sub-factors with similar profiles,
+    creating spurious components
+  - Two true components with highly correlated profiles cannot be separated; they
+    merge into a single factor regardless of factor count
+  - Minor components contributing < ~5% of total signal are poorly retrieved; their
+    profiles may resemble other factors more than their true input
+  - Rotational ambiguity allows factor profiles and contributions to rotate substantially
+    while maintaining equivalent fit quality, meaning the solution is not unique without
+    external constraints
+  - The max(RotMat) criterion shows no clear trend for factor selection and cannot
+    be recommended as a standalone selection metric
 sources:
 - id: W2168143240
-  title: Interpretation of organic components from Positive Matrix Factorization of aerosol mass spectrometric
-    data
+  title: Interpretation of organic components from Positive Matrix Factorization of
+    aerosol mass spectrometric data
   url: https://doi.org/10.5194/acp-9-2891-2009
 solves:
 - P-interpretation-of-organic-components-from-positive-matri
@@ -237,6 +266,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

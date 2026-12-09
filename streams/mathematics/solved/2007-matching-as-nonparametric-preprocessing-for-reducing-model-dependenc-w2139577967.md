@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2139577967
 kind: solved_problem
-title: Matching as Nonparametric Preprocessing for Reducing Model Dependence in Parametric Causal Inference
+title: Matching as Nonparametric Preprocessing for Reducing Model Dependence in Parametric
+  Causal Inference
 year: 2007
 streams:
 - mathematics
@@ -12,136 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: da6b99f46dfbb0801006ade6f0d100223b2cbda8578d8dcdc36715fba8c742f6
-one_sentence_insight: Preprocessing observational data with matching before any parametric analysis breaks
-  the treatment-covariate link, making causal estimates far less dependent on modeling choices.
-the_trick: Select, duplicate, or drop observations using a rule that depends only on treatment assignment
-  and covariates—never on the outcome—so the matched sample achieves balance between treated and control
-  groups on all observed covariates. This mimics the key property of random assignment, after which any
-  parametric model the researcher already knows and trusts produces considerably less model-dependent
+one_sentence_insight: Preprocessing observational data with matching before any parametric
+  analysis breaks the treatment-covariate link, making causal estimates far less dependent
+  on modeling choices.
+the_trick: Select, duplicate, or drop observations using a rule that depends only
+  on treatment assignment and covariates—never on the outcome—so the matched sample
+  achieves balance between treated and control groups on all observed covariates.
+  This mimics the key property of random assignment, after which any parametric model
+  the researcher already knows and trusts produces considerably less model-dependent
   estimates.
-counterfactual: Without matching preprocessing, the analyst must model a high-dimensional functional form
-  linking treatment to covariates, and estimates become exquisitely sensitive to minor specification changes—sometimes
-  even switching the sign of the causal effect. Control units far outside the range of treated units force
-  extrapolation that amplifies model dependence.
+counterfactual: Without matching preprocessing, the analyst must model a high-dimensional
+  functional form linking treatment to covariates, and estimates become exquisitely
+  sensitive to minor specification changes—sometimes even switching the sign of the
+  causal effect. Control units far outside the range of treated units force extrapolation
+  that amplifies model dependence.
 enabling_conditions:
-- All confounding variables are measured and available as pretreatment covariates (not consequences of
-  treatment)
+- All confounding variables are measured and available as pretreatment covariates
+  (not consequences of treatment)
 - Observations are independent (no spatial or time-series autocorrelation)
 - Treatment definition is consistent across observations
-- The pool of potential control units is sufficiently larger than the pool of treated units to allow matching
-  without severe sample reduction
+- The pool of potential control units is sufficiently larger than the pool of treated
+  units to allow matching without severe sample reduction
 problem_structure:
-  objects: Observational dataset of N units, each with a binary treatment indicator T_i, a vector of pretreatment
-    covariates X_i, and an observed outcome Y_i under the potential-outcomes framework Y_i(1), Y_i(0).
-  unknown: The average treatment effect on the treated (ATT) or average treatment effect (ATE), defined
-    as the population mean of Y_i(1) − Y_i(0) over the relevant subpopulation.
-  constraints: Treatment and covariates are linked (non-random assignment), so p(X|T=1) ≠ p(X|T=0); the
-    fundamental rule against selecting on the dependent variable forbids using Y_i in any selection rule;
-    only observed covariates can be controlled for.
-  objective: Produce a matched sample where balance p̃(X|T=1) = p̃(X|T=0) holds, so that subsequent parametric
-    causal estimates are accurate and minimally model-dependent.
-  regime: Finite-sample observational regime with multidimensional covariate space where the curse of
-    dimensionality makes direct parametric modeling of the treatment-covariate relationship unreliable.
-  invariants: The matching rule is invariant to outcomes (depends only on T_i and X_i); balance achieved
-    in the matched sample is invariant to the choice of downstream parametric model; common support ensures
-    no extrapolation is required.
+  objects: Observational dataset of N units, each with a binary treatment indicator
+    T_i, a vector of pretreatment covariates X_i, and an observed outcome Y_i under
+    the potential-outcomes framework Y_i(1), Y_i(0).
+  unknown: The average treatment effect on the treated (ATT) or average treatment
+    effect (ATE), defined as the population mean of Y_i(1) − Y_i(0) over the relevant
+    subpopulation.
+  constraints: Treatment and covariates are linked (non-random assignment), so p(X|T=1)
+    ≠ p(X|T=0); the fundamental rule against selecting on the dependent variable forbids
+    using Y_i in any selection rule; only observed covariates can be controlled for.
+  objective: Produce a matched sample where balance p̃(X|T=1) = p̃(X|T=0) holds, so
+    that subsequent parametric causal estimates are accurate and minimally model-dependent.
+  regime: Finite-sample observational regime with multidimensional covariate space
+    where the curse of dimensionality makes direct parametric modeling of the treatment-covariate
+    relationship unreliable.
+  invariants: The matching rule is invariant to outcomes (depends only on T_i and
+    X_i); balance achieved in the matched sample is invariant to the choice of downstream
+    parametric model; common support ensures no extrapolation is required.
 failed_attempts:
-- approach: Direct parametric modeling of the full functional form g(·) linking treatment to high-dimensional
-    covariates in observational data
+- approach: Direct parametric modeling of the full functional form g(·) linking treatment
+    to high-dimensional covariates in observational data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In observational data, random assignment does not hold so T_i and X_i are linked, forcing
-    the analyst to model a high-dimensional functional relationship; estimates become exquisitely sensitive
-    to specification choices, with one illustration showing a linear model yielding 0.05 and a quadratic
-    model yielding −0.04, switching the sign of the causal effect.
+  why_it_failed: In observational data, random assignment does not hold so T_i and
+    X_i are linked, forcing the analyst to model a high-dimensional functional relationship;
+    estimates become exquisitely sensitive to specification choices, with one illustration
+    showing a linear model yielding 0.05 and a quadratic model yielding −0.04, switching
+    the sign of the causal effect.
   span: s:011
-- approach: Relying on control units far outside the range of treated units to inform the parametric fit
+- approach: Relying on control units far outside the range of treated units to inform
+    the parametric fit
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Control units outside the convex hull of treated units force extrapolation, making parametric
-    estimates exquisitely sensitive to model specification and a key source of model dependence.
+  why_it_failed: Control units outside the convex hull of treated units force extrapolation,
+    making parametric estimates exquisitely sensitive to model specification and a
+    key source of model dependence.
   span: s:013
-- approach: Attempting to control for unmeasured confounders through any available procedure
+- approach: Attempting to control for unmeasured confounders through any available
+    procedure
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No method can control for variables that are not measured; the procedures contain no
-    magic, and unmeasured confounders remain a fundamental limitation regardless of matching quality.
+  why_it_failed: No method can control for variables that are not measured; the procedures
+    contain no magic, and unmeasured confounders remain a fundamental limitation regardless
+    of matching quality.
   span: s:009
 operator_interface:
   requires:
-  - A binary or multi-valued treatment variable T and a set of pretreatment covariates X observed for
-    all units
-  - A sufficiently large pool of potential control units relative to treated units to allow subset selection
-    without severe sample-size collapse
+  - A binary or multi-valued treatment variable T and a set of pretreatment covariates
+    X observed for all units
+  - A sufficiently large pool of potential control units relative to treated units
+    to allow subset selection without severe sample-size collapse
   - Covariates X must be truly pretreatment (not post-treatment consequences of T)
   - Units must be independent (no spatial or temporal autocorrelation)
   produces:
-  - A matched subsample in which the conditional distribution of X given T=1 equals that given T=0, breaking
-    the T–X link
-  - Reduced sensitivity of downstream parametric estimates to functional-form specification choices
-  - Common support enforced by pruning units outside the convex hull of the treatment group
+  - A matched subsample in which the conditional distribution of X given T=1 equals
+    that given T=0, breaking the T–X link
+  - Reduced sensitivity of downstream parametric estimates to functional-form specification
+    choices
+  - Common support enforced by pruning units outside the convex hull of the treatment
+    group
   conflicts_with:
-  - When the pool of potential control units is not much larger than treated units, forcing inclusion
-    of all covariates triggers a severe bias-variance trade-off
-  - When unmeasured confounders exist, matching cannot control for them and balance on observed X does
-    not imply ignorability
-  - When exact matching yields too few observations, approximate matching reintroduces residual imbalance
-    that downstream models may exploit
+  - When the pool of potential control units is not much larger than treated units,
+    forcing inclusion of all covariates triggers a severe bias-variance trade-off
+  - When unmeasured confounders exist, matching cannot control for them and balance
+    on observed X does not imply ignorability
+  - When exact matching yields too few observations, approximate matching reintroduces
+    residual imbalance that downstream models may exploit
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Preprocess a dataset by selecting, duplicating, or dropping observations using a rule
-    that depends only on treatment assignment and covariates (never on the outcome), thereby reducing
-    a model-dependent parametric estimation problem to a standard estimation problem on a balanced subsample
-    where the treatment-covariate link is broken.
+  abstract_form: 'Preprocess a dataset by selecting, duplicating, or dropping observations
+    using a rule that depends only on treatment assignment and covariates (never on
+    the outcome), thereby reducing a model-dependent parametric estimation problem
+    to a standard estimation problem on a balanced subsample where the treatment-covariate
+    link is broken.
 
     '
-  before_state: 'A dataset with a treatment variable T and covariates X whose distributions differ across
-    treatment groups (p(X|T=1) ≠ p(X|T=0)), so that any parametric model of the outcome must simultaneously
-    capture the T–X dependence and the outcome surface, making estimates sensitive to functional-form
-    choices.
+  before_state: 'A dataset with a treatment variable T and covariates X whose distributions
+    differ across treatment groups (p(X|T=1) ≠ p(X|T=0)), so that any parametric model
+    of the outcome must simultaneously capture the T–X dependence and the outcome
+    surface, making estimates sensitive to functional-form choices.
 
     '
-  obstacle: 'The curse of dimensionality: in observational data the analyst must model a high-dimensional
-    functional form g(X, T) whose specification choices can dramatically alter (even reverse) the estimated
-    treatment effect, because control units far outside the treated region force extrapolation.
+  obstacle: 'The curse of dimensionality: in observational data the analyst must model
+    a high-dimensional functional form g(X, T) whose specification choices can dramatically
+    alter (even reverse) the estimated treatment effect, because control units far
+    outside the treated region force extrapolation.
 
     '
-  transformation: 'Apply a matching rule f(T_i, X_i) — a function of treatment and covariates only, never
-    consulting the outcome — to select, duplicate, or drop observations so that the matched sample satisfies
-    p̃(X|T=1) = p̃(X|T=0). This breaks the T–X dependence, reducing the downstream parametric problem
-    to one where the functional form need only model the outcome surface, not the treatment-covariate
+  transformation: 'Apply a matching rule f(T_i, X_i) — a function of treatment and
+    covariates only, never consulting the outcome — to select, duplicate, or drop
+    observations so that the matched sample satisfies p̃(X|T=1) = p̃(X|T=0). This
+    breaks the T–X dependence, reducing the downstream parametric problem to one where
+    the functional form need only model the outcome surface, not the treatment-covariate
     link.
 
     '
-  invariant_exploited: 'The fundamental rule against selecting on the dependent variable: selection on
-    explanatory variables (T, X) does not introduce outcome-dependent selection bias, so a carefully chosen
-    subsample can mimic the key property of random assignment (independence of T and X) without requiring
-    it in the original data.
+  invariant_exploited: 'The fundamental rule against selecting on the dependent variable:
+    selection on explanatory variables (T, X) does not introduce outcome-dependent
+    selection bias, so a carefully chosen subsample can mimic the key property of
+    random assignment (independence of T and X) without requiring it in the original
+    data.
 
     '
-  cost_paid: 'Reduction in effective sample size n (variance inflation from dropped or duplicated units);
-    bias from approximate matching when exact matches are unavailable; computational cost of finding good
-    matches in high-dimensional covariate space; no ability to control for unmeasured confounders.
+  cost_paid: 'Reduction in effective sample size n (variance inflation from dropped
+    or duplicated units); bias from approximate matching when exact matches are unavailable;
+    computational cost of finding good matches in high-dimensional covariate space;
+    no ability to control for unmeasured confounders.
 
     '
   preconditions:
-  - Covariates X must be measured before treatment (not post-treatment consequences of T)
+  - Covariates X must be measured before treatment (not post-treatment consequences
+    of T)
   - Units must be mutually independent (no spatial, social, or temporal autocorrelation)
   - Treatment definition must be consistent across observations
-  - Pool of potential control units must be sufficiently large relative to treated units to permit subset
-    selection without severe sample collapse
+  - Pool of potential control units must be sufficiently large relative to treated
+    units to permit subset selection without severe sample collapse
   failure_modes:
-  - When the control pool is small relative to treated units, forcing inclusion of all covariates triggers
-    a severe bias-variance trade-off and matching degrades
-  - When unmeasured confounders exist, balance on observed covariates does not imply ignorability and
-    matching provides no protection
-  - When exact matching yields too few observations, approximate matching reintroduces residual imbalance
-    that downstream parametric models may exploit, partially restoring model dependence
-  - When used as an estimator itself (simple difference in means on inexact matches), it implicitly assumes
-    remaining imbalance is unrelated to treatment, which is typically false
+  - When the control pool is small relative to treated units, forcing inclusion of
+    all covariates triggers a severe bias-variance trade-off and matching degrades
+  - When unmeasured confounders exist, balance on observed covariates does not imply
+    ignorability and matching provides no protection
+  - When exact matching yields too few observations, approximate matching reintroduces
+    residual imbalance that downstream parametric models may exploit, partially restoring
+    model dependence
+  - When used as an estimator itself (simple difference in means on inexact matches),
+    it implicitly assumes remaining imbalance is unrelated to treatment, which is
+    typically false
 sources:
 - id: W2139577967
-  title: Matching as Nonparametric Preprocessing for Reducing Model Dependence in Parametric Causal Inference
+  title: Matching as Nonparametric Preprocessing for Reducing Model Dependence in
+    Parametric Causal Inference
   url: https://doi.org/10.1093/pan/mpl013
 solves:
 - P-matching-as-nonparametric-preprocessing-for-reducing-mod
@@ -183,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,132 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: a890327340f15f0696799344dffe0f73681dcd58faeb36d578077076f1801791
-one_sentence_insight: A deep convolutional neural network trained on raw three-channel seismograms detects
-  earthquakes buried in noise and assigns them to geographic clusters, outperforming template matching
-  in recall and speed.
-the_trick: 'Replace the quadratic-cost waveform-similarity search with a learned compact representation:
-  eight strided convolutional layers (stride 2, kernel size 3, 32 channels each) progressively downsample
-  and extract nonlinear local filters from raw waveforms. This bypasses the need to store and correlate
-  against a growing library of template waveforms, reducing parameter count by four orders of magnitude
-  versus full connectivity while enabling detection of nonrepeating events dissimilar to any stored template.'
-counterfactual: Without learned filters, detection reverts to autocorrelation or template matching, which
-  scale quadratically with the number of windows, require ever-larger template databases, and cannot detect
-  nonrepeating events whose waveforms are dissimilar to any stored template.
+one_sentence_insight: A deep convolutional neural network trained on raw three-channel
+  seismograms detects earthquakes buried in noise and assigns them to geographic clusters,
+  outperforming template matching in recall and speed.
+the_trick: 'Replace the quadratic-cost waveform-similarity search with a learned compact
+  representation: eight strided convolutional layers (stride 2, kernel size 3, 32
+  channels each) progressively downsample and extract nonlinear local filters from
+  raw waveforms. This bypasses the need to store and correlate against a growing library
+  of template waveforms, reducing parameter count by four orders of magnitude versus
+  full connectivity while enabling detection of nonrepeating events dissimilar to
+  any stored template.'
+counterfactual: Without learned filters, detection reverts to autocorrelation or template
+  matching, which scale quadratically with the number of windows, require ever-larger
+  template databases, and cannot detect nonrepeating events whose waveforms are dissimilar
+  to any stored template.
 enabling_conditions:
-- High-seismicity region with sufficient labeled training events (e.g., Oklahoma with induced seismicity
-  from wastewater injection)
-- Dense seismic station coverage providing continuous three-channel waveform data at adequate sampling
-  rate
-- Availability of a reference catalog to partition earthquakes into geographic clusters via K-means for
-  supervised training
-- GPU hardware enabling fast training and inference on large volumes of continuous waveform windows
+- High-seismicity region with sufficient labeled training events (e.g., Oklahoma with
+  induced seismicity from wastewater injection)
+- Dense seismic station coverage providing continuous three-channel waveform data
+  at adequate sampling rate
+- Availability of a reference catalog to partition earthquakes into geographic clusters
+  via K-means for supervised training
+- GPU hardware enabling fast training and inference on large volumes of continuous
+  waveform windows
 problem_structure:
-  objects: Continuous three-channel seismic waveform recordings (100 Hz sampling), partitioned into fixed-length
-    10-second windows of 1000 samples × 3 channels, each labeled as noise or belonging to one of several
-    geographic earthquake clusters.
-  unknown: A classification map from each waveform window to either "noise" or one of K geographic clusters,
-    simultaneously performing detection and epicentral location assignment.
-  constraints: Seismic noise masks low-magnitude events; training data is heavily imbalanced (2709 event
-    windows vs. 700,039 noise windows); location accuracy degrades sharply when cluster count increases
-    beyond available training samples per class; waveform features span multiple frequency bands (P-waves,
-    S-waves, coda).
-  objective: Maximize recall and precision of earthquake detection while maintaining location accuracy
-    across geographic clusters, subject to constant memory usage and sub-linear runtime scaling with data
-    volume.
-  regime: High-seismicity, well-instrumented regions with thousands of cataloged events and months to
-    years of continuous recording; sample regime where labeled event windows number in the thousands and
-    noise windows in the hundreds of thousands.
-  invariants: The convolutional architecture maintains translation-equivariant feature extraction through
-    weight sharing; the strided downsampling preserves a hierarchical receptive field structure where
-    deeper layers capture progressively lower-frequency features; parameter count remains constant regardless
-    of input data volume.
+  objects: Continuous three-channel seismic waveform recordings (100 Hz sampling),
+    partitioned into fixed-length 10-second windows of 1000 samples × 3 channels,
+    each labeled as noise or belonging to one of several geographic earthquake clusters.
+  unknown: A classification map from each waveform window to either "noise" or one
+    of K geographic clusters, simultaneously performing detection and epicentral location
+    assignment.
+  constraints: Seismic noise masks low-magnitude events; training data is heavily
+    imbalanced (2709 event windows vs. 700,039 noise windows); location accuracy degrades
+    sharply when cluster count increases beyond available training samples per class;
+    waveform features span multiple frequency bands (P-waves, S-waves, coda).
+  objective: Maximize recall and precision of earthquake detection while maintaining
+    location accuracy across geographic clusters, subject to constant memory usage
+    and sub-linear runtime scaling with data volume.
+  regime: High-seismicity, well-instrumented regions with thousands of cataloged events
+    and months to years of continuous recording; sample regime where labeled event
+    windows number in the thousands and noise windows in the hundreds of thousands.
+  invariants: The convolutional architecture maintains translation-equivariant feature
+    extraction through weight sharing; the strided downsampling preserves a hierarchical
+    receptive field structure where deeper layers capture progressively lower-frequency
+    features; parameter count remains constant regardless of input data volume.
 failed_attempts:
 - approach: Autocorrelation (cross-correlation of seismograms against themselves)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Autocorrelation scales quadratically with the number of windows, requiring 9 days and
-    13 hours to analyze just 1 week of data, making it computationally infeasible for long continuous
-    time series.
+  why_it_failed: Autocorrelation scales quadratically with the number of windows,
+    requiring 9 days and 13 hours to analyze just 1 week of data, making it computationally
+    infeasible for long continuous time series.
   span: s:004
-- approach: Template matching (correlating curated representative templates against continuous data)
+- approach: Template matching (correlating curated representative templates against
+    continuous data)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Detection capability depends directly on the number of stored templates, located events
-    are restricted to template locations, and nonrepeating events whose waveforms are dissimilar to any
-    stored template are completely missed.
+  why_it_failed: Detection capability depends directly on the number of stored templates,
+    located events are restricted to template locations, and nonrepeating events whose
+    waveforms are dissimilar to any stored template are completely missed.
   span: s:004
 - approach: FAST (fingerprint-based growing template database method)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: FAST generates a growing template database during detection—approximately 1 GB after
-    just 2 days of continuous recording—causing memory and performance to degrade with data volume, and
-    it still cannot detect nonrepeating events dissimilar to any stored template.
+  why_it_failed: FAST generates a growing template database during detection—approximately
+    1 GB after just 2 days of continuous recording—causing memory and performance
+    to degrade with data volume, and it still cannot detect nonrepeating events dissimilar
+    to any stored template.
   span: s:030
 operator_interface:
   requires:
-  - Fixed-length input windows of multi-channel sequential data with consistent sampling rate
-  - Labeled training set with sufficient examples per class (≥ ~100 per geographic cluster for reliable
-    location accuracy)
-  - Normalized input channels (zero-mean, peak-amplitude-scaled) to stabilize gradient descent
+  - Fixed-length input windows of multi-channel sequential data with consistent sampling
+    rate
+  - Labeled training set with sufficient examples per class (≥ ~100 per geographic
+    cluster for reliable location accuracy)
+  - Normalized input channels (zero-mean, peak-amplitude-scaled) to stabilize gradient
+    descent
   produces:
-  - Constant-size learned filter bank (independent of input volume or number of target classes)
-  - Per-window posterior probability distribution over K classes (noise + K−1 signal clusters)
-  - O(N) inference cost for N input windows, with memory footprint independent of N
+  - Constant-size learned filter bank (independent of input volume or number of target
+    classes)
+  - Per-window posterior probability distribution over K classes (noise + K−1 signal
+    clusters)
+  - O(N) inference cost for N input windows, with memory footprint independent of
+    N
   conflicts_with:
-  - Regions with very low event density where labeled training examples per class fall below ~50, causing
-    location accuracy to collapse
-  - Tasks requiring exact waveform reconstruction or sub-sample timing precision beyond the network's
-    temporal resolution
+  - Regions with very low event density where labeled training examples per class
+    fall below ~50, causing location accuracy to collapse
+  - Tasks requiring exact waveform reconstruction or sub-sample timing precision beyond
+    the network's temporal resolution
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A deep stack of strided convolutional layers learns a compact, constant-size nonlinear
-    filter bank from labeled examples, replacing a quadratic-cost template-similarity search with a single
-    amortized forward pass whose parameter count is independent of the volume of input data or the number
-    of target instances.
+  abstract_form: 'A deep stack of strided convolutional layers learns a compact, constant-size
+    nonlinear filter bank from labeled examples, replacing a quadratic-cost template-similarity
+    search with a single amortized forward pass whose parameter count is independent
+    of the volume of input data or the number of target instances.
 
     '
-  before_state: 'A growing library of stored reference templates (or pairwise similarity matrix) must
-    be correlated against each new input window; detection cost scales as O(N × T) where N is the number
-    of templates and T is the number of input windows, and the template library grows without bound as
-    new instances are discovered.
+  before_state: 'A growing library of stored reference templates (or pairwise similarity
+    matrix) must be correlated against each new input window; detection cost scales
+    as O(N × T) where N is the number of templates and T is the number of input windows,
+    and the template library grows without bound as new instances are discovered.
 
     '
-  obstacle: 'Similarity-based detection scales quadratically with the number of candidate templates and
-    input windows, and is fundamentally blind to instances whose signatures are dissimilar to any stored
-    template, making both computational cost and recall grow unfavorably with data volume.
+  obstacle: 'Similarity-based detection scales quadratically with the number of candidate
+    templates and input windows, and is fundamentally blind to instances whose signatures
+    are dissimilar to any stored template, making both computational cost and recall
+    grow unfavorably with data volume.
 
     '
-  transformation: 'Train a multi-layer strided convolutional network (stride > 1, shared weights across
-    spatial positions) end-to-end on labeled input windows to learn a hierarchy of nonlinear local filters
-    that progressively downsample the input into a fixed-dimensional latent representation, then classify
-    via a softmax head; at inference time, a single forward pass through the learned filter bank replaces
-    all template correlation.
+  transformation: 'Train a multi-layer strided convolutional network (stride > 1,
+    shared weights across spatial positions) end-to-end on labeled input windows to
+    learn a hierarchy of nonlinear local filters that progressively downsample the
+    input into a fixed-dimensional latent representation, then classify via a softmax
+    head; at inference time, a single forward pass through the learned filter bank
+    replaces all template correlation.
 
     '
-  invariant_exploited: 'Translation-equivariant weight sharing: the same local filter is applied at every
-    spatial position, reducing the parameter count from O(T_in × C_in × T_out × C_out) for a fully connected
-    layer to O(K × C_in × C_out) for a kernel of size K, a reduction of several orders of magnitude that
-    prevents overfitting on scarce labeled data.
+  invariant_exploited: 'Translation-equivariant weight sharing: the same local filter
+    is applied at every spatial position, reducing the parameter count from O(T_in
+    × C_in × T_out × C_out) for a fully connected layer to O(K × C_in × C_out) for
+    a kernel of size K, a reduction of several orders of magnitude that prevents overfitting
+    on scarce labeled data.
 
     '
-  cost_paid: 'Requires a labeled training set with sufficient examples per class; location (cluster assignment)
-    accuracy degrades sharply when the number of classes increases relative to available training samples
-    (e.g., drops to ~22% at 50 clusters with ~40 samples per class). The learned filters are task-specific
-    and do not transfer without retraining on a new domain.
+  cost_paid: 'Requires a labeled training set with sufficient examples per class;
+    location (cluster assignment) accuracy degrades sharply when the number of classes
+    increases relative to available training samples (e.g., drops to ~22% at 50 clusters
+    with ~40 samples per class). The learned filters are task-specific and do not
+    transfer without retraining on a new domain.
 
     '
   preconditions:
-  - Input data must be segmentable into fixed-length multi-channel windows with consistent sampling
-  - A labeled training set must exist with enough examples per class to learn discriminative filters (practically
-    ≥ ~100 per class)
+  - Input data must be segmentable into fixed-length multi-channel windows with consistent
+    sampling
+  - A labeled training set must exist with enough examples per class to learn discriminative
+    filters (practically ≥ ~100 per class)
   - Input channels must be normalizable to comparable amplitude scales
   failure_modes:
-  - In low-event-density regimes with very few labeled examples per class, the learned representation
-    collapses and cluster-assignment accuracy approaches chance level
-  - The method cannot detect event types entirely absent from the training distribution (no zero-shot
-    generalization to unseen waveform morphologies)
-  - Temporal resolution is bounded by the stride and kernel size of the deepest layers; sub-window event
-    timing requires post-processing outside the classifier
+  - In low-event-density regimes with very few labeled examples per class, the learned
+    representation collapses and cluster-assignment accuracy approaches chance level
+  - The method cannot detect event types entirely absent from the training distribution
+    (no zero-shot generalization to unseen waveform morphologies)
+  - Temporal resolution is bounded by the stride and kernel size of the deepest layers;
+    sub-window event timing requires post-processing outside the classifier
 sources:
 - id: PMC-5817932
   title: Convolutional neural network for earthquake detection and location
@@ -181,6 +198,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2038702827
 kind: solved_problem
-title: Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator
-  models
+title: Asymptotic and resampling strategies for assessing and comparing indirect effects
+  in multiple mediator models
 year: 2008
 streams:
 - mathematics
@@ -13,137 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cfd648575c03a3e3fb8e95f60ced73fe8368971a5017e47139a2ddfe2f35d760
-one_sentence_insight: In multiple-mediator models, indirect effects are products of path coefficients
-  whose sampling distributions are skewed, so valid confidence intervals require bootstrapping rather
-  than normal-theory formulas.
-the_trick: Resample the data with replacement many times, recompute every product a_j·b_j in each resample,
-  and read confidence limits directly off the sorted empirical distribution of those products—no closed-form
-  standard error for a product is ever needed. Pairwise contrasts between specific indirect effects are
-  bootstrapped the same way by recomputing the difference in each resample.
-counterfactual: Without bootstrapping, the researcher must derive a multivariate delta-method standard
-  error for each product, which assumes normality of the sampling distribution and yields misleading confidence
-  intervals in small or moderate samples. Constraining mediator residual covariances to zero to simplify
-  the variance formula can introduce substantial bias in those standard errors.
+one_sentence_insight: In multiple-mediator models, indirect effects are products of
+  path coefficients whose sampling distributions are skewed, so valid confidence intervals
+  require bootstrapping rather than normal-theory formulas.
+the_trick: Resample the data with replacement many times, recompute every product
+  a_j·b_j in each resample, and read confidence limits directly off the sorted empirical
+  distribution of those products—no closed-form standard error for a product is ever
+  needed. Pairwise contrasts between specific indirect effects are bootstrapped the
+  same way by recomputing the difference in each resample.
+counterfactual: Without bootstrapping, the researcher must derive a multivariate delta-method
+  standard error for each product, which assumes normality of the sampling distribution
+  and yields misleading confidence intervals in small or moderate samples. Constraining
+  mediator residual covariances to zero to simplify the variance formula can introduce
+  substantial bias in those standard errors.
 enabling_conditions:
-- Linear regression or SEM framework where path coefficients a_j and b_j are estimated simultaneously
+- Linear regression or SEM framework where path coefficients a_j and b_j are estimated
+  simultaneously
 - Continuous mediator and outcome variables so the identity c = c' + Σa_j·b_j holds
-- Sufficient sample size to draw meaningful resamples with replacement (e.g., k ≥ 5000 bootstrap draws)
+- Sufficient sample size to draw meaningful resamples with replacement (e.g., k ≥
+  5000 bootstrap draws)
 - Ability to re-estimate the full mediation model in each bootstrap resample computationally
 problem_structure:
-  objects: A predictor X, multiple mediators M_1 through M_J, and an outcome Y, connected by path coefficients
-    a_j (X→M_j) and b_j (M_j→Y controlling for X and other mediators). Specific indirect effects are the
-    products a_j·b_j; the total indirect effect is their sum.
-  unknown: Confidence intervals for each specific indirect effect a_j·b_j, the total indirect effect Σa_j·b_j,
-    and pairwise contrasts a_j·b_j − a_k·b_k between specific indirect effects.
-  constraints: Mediators may be correlated with one another; residual covariances among mediators may
-    or may not be zero; the sampling distribution of a product of two estimated coefficients is generally
-    non-normal and skewed in finite samples.
-  objective: Determine whether each specific indirect effect is significantly different from zero, whether
-    the total indirect effect is nonzero, and whether any two specific indirect effects differ significantly
-    from each other.
-  regime: Finite-sample regime typical of behavioral science studies where sample sizes are moderate and
-    the normal approximation for products of coefficients is unreliable; the method is designed for practical
-    use with observed data rather than asymptotic theory.
-  invariants: The point estimates of path coefficients a_j and b_j are invariant to whether mediator residual
-    covariances are freed or constrained to zero; the bootstrap CI is likewise invariant to this choice,
-    unlike normal-theory SEs.
+  objects: A predictor X, multiple mediators M_1 through M_J, and an outcome Y, connected
+    by path coefficients a_j (X→M_j) and b_j (M_j→Y controlling for X and other mediators).
+    Specific indirect effects are the products a_j·b_j; the total indirect effect
+    is their sum.
+  unknown: Confidence intervals for each specific indirect effect a_j·b_j, the total
+    indirect effect Σa_j·b_j, and pairwise contrasts a_j·b_j − a_k·b_k between specific
+    indirect effects.
+  constraints: Mediators may be correlated with one another; residual covariances
+    among mediators may or may not be zero; the sampling distribution of a product
+    of two estimated coefficients is generally non-normal and skewed in finite samples.
+  objective: Determine whether each specific indirect effect is significantly different
+    from zero, whether the total indirect effect is nonzero, and whether any two specific
+    indirect effects differ significantly from each other.
+  regime: Finite-sample regime typical of behavioral science studies where sample
+    sizes are moderate and the normal approximation for products of coefficients is
+    unreliable; the method is designed for practical use with observed data rather
+    than asymptotic theory.
+  invariants: The point estimates of path coefficients a_j and b_j are invariant to
+    whether mediator residual covariances are freed or constrained to zero; the bootstrap
+    CI is likewise invariant to this choice, unlike normal-theory SEs.
 failed_attempts:
 - approach: Causal steps strategy (Baron & Kenny, 1986)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The causal steps strategy requires estimating paths via OLS or SEM and assessing significance
-    through a sequence of significance tests, which is not well suited to multiple mediator models because
-    it cannot cleanly isolate which specific mediator carries a unique indirect effect when several mediators
+  why_it_failed: The causal steps strategy requires estimating paths via OLS or SEM
+    and assessing significance through a sequence of significance tests, which is
+    not well suited to multiple mediator models because it cannot cleanly isolate
+    which specific mediator carries a unique indirect effect when several mediators
     are present simultaneously.
   span: s:006
-- approach: Product-of-coefficients with normal-theory Z-test (ab/SE referenced to standard normal)
+- approach: Product-of-coefficients with normal-theory Z-test (ab/SE referenced to
+    standard normal)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The sampling distribution of the product ab is normal only in large samples; in finite
-    samples the distribution is skewed, so referencing ab/SE to a standard normal distribution produces
-    misleading p-values and confidence intervals.
+  why_it_failed: The sampling distribution of the product ab is normal only in large
+    samples; in finite samples the distribution is skewed, so referencing ab/SE to
+    a standard normal distribution produces misleading p-values and confidence intervals.
   span: s:007
-- approach: Distribution-of-the-product approach (exact distribution of product of two normals)
+- approach: Distribution-of-the-product approach (exact distribution of product of
+    two normals)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: While this approach acknowledges the skew of the product distribution, it requires a
-    complex mathematical derivation of the distribution of the product of two normal variables, which
-    becomes intractable when extended to multiple mediators and their covariances.
+  why_it_failed: While this approach acknowledges the skew of the product distribution,
+    it requires a complex mathematical derivation of the distribution of the product
+    of two normal variables, which becomes intractable when extended to multiple mediators
+    and their covariances.
   span: s:007
-- approach: Multivariate delta-method SE with mediator residual covariances constrained to zero
+- approach: Multivariate delta-method SE with mediator residual covariances constrained
+    to zero
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Constraining mediator residual covariances to zero simplifies the delta-method variance
-    formula but can introduce substantial bias in the standard errors of the b paths and therefore in
-    tests of indirect effects, because the constraint is often wrong in practice.
+  why_it_failed: Constraining mediator residual covariances to zero simplifies the
+    delta-method variance formula but can introduce substantial bias in the standard
+    errors of the b paths and therefore in tests of indirect effects, because the
+    constraint is often wrong in practice.
   span: s:014
 operator_interface:
   requires:
-  - A linear or SEM path model where the total effect decomposes additively into direct and indirect products
-    (c = c' + Σ a_j b_j)
-  - Continuous mediator and outcome variables (or a link function that preserves the additive decomposition)
-  - Sufficient sample size to permit resampling with replacement (n ≥ ~20 for stable bootstrap CIs)
+  - A linear or SEM path model where the total effect decomposes additively into direct
+    and indirect products (c = c' + Σ a_j b_j)
+  - Continuous mediator and outcome variables (or a link function that preserves the
+    additive decomposition)
+  - Sufficient sample size to permit resampling with replacement (n ≥ ~20 for stable
+    bootstrap CIs)
   produces:
-  - Point estimates of specific indirect effects (a_j b_j) and total indirect effect (Σ a_j b_j)
-  - Bootstrap percentile or bias-corrected confidence intervals for each indirect effect and for pairwise
-    contrasts
-  - A significance verdict (CI excludes zero) for each specific and total indirect effect
+  - Point estimates of specific indirect effects (a_j b_j) and total indirect effect
+    (Σ a_j b_j)
+  - Bootstrap percentile or bias-corrected confidence intervals for each indirect
+    effect and for pairwise contrasts
+  - A significance verdict (CI excludes zero) for each specific and total indirect
+    effect
   conflicts_with:
-  - Binary or categorical dependent variables where the additive decomposition c = c' + Σ a_j b_j fails
+  - Binary or categorical dependent variables where the additive decomposition c =
+    c' + Σ a_j b_j fails
   - Models with very few observations where resampling with replacement is unstable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a multi-path inference problem—where the target quantity is a sum of products
-    of estimated coefficients—into a unified resampling pipeline that bypasses analytical variance derivation
-    by empirically reconstructing the sampling distribution of each product and its contrasts.
+  abstract_form: 'Reduce a multi-path inference problem—where the target quantity
+    is a sum of products of estimated coefficients—into a unified resampling pipeline
+    that bypasses analytical variance derivation by empirically reconstructing the
+    sampling distribution of each product and its contrasts.
 
     '
-  before_state: 'A path model with one predictor, multiple mediators, and one outcome, where the researcher
-    must assess whether each mediator carries a unique indirect effect and whether any two such effects
-    differ, but the sampling distribution of each product a_j b_j is unknown and skewed in finite samples.
+  before_state: 'A path model with one predictor, multiple mediators, and one outcome,
+    where the researcher must assess whether each mediator carries a unique indirect
+    effect and whether any two such effects differ, but the sampling distribution
+    of each product a_j b_j is unknown and skewed in finite samples.
 
     '
-  obstacle: 'The sampling distribution of a product of two estimated coefficients is non-normal (skewed)
-    in finite samples, so normal-theory confidence intervals are misleading; deriving the exact distribution
-    requires complex multivariate delta-method formulas with covariance terms, and constraining mediator
-    residual covariances to simplify the formula introduces bias when the constraint is wrong.
+  obstacle: 'The sampling distribution of a product of two estimated coefficients
+    is non-normal (skewed) in finite samples, so normal-theory confidence intervals
+    are misleading; deriving the exact distribution requires complex multivariate
+    delta-method formulas with covariance terms, and constraining mediator residual
+    covariances to simplify the formula introduces bias when the constraint is wrong.
 
     '
-  transformation: '(1) Estimate all path coefficients in a single simultaneous model to avoid omitted-variable
-    bias. (2) Form each specific indirect effect as a product a_j b_j and the total as their sum. (3)
-    Draw k bootstrap resamples with replacement, recompute every product in each resample, sort the empirical
-    distribution, and read percentile (or bias-corrected) confidence limits directly. (4) Form pairwise
+  transformation: '(1) Estimate all path coefficients in a single simultaneous model
+    to avoid omitted-variable bias. (2) Form each specific indirect effect as a product
+    a_j b_j and the total as their sum. (3) Draw k bootstrap resamples with replacement,
+    recompute every product in each resample, sort the empirical distribution, and
+    read percentile (or bias-corrected) confidence limits directly. (4) Form pairwise
     contrasts as differences of products and bootstrap or delta-test them.
 
     '
-  invariant_exploited: 'The additive decomposition of total effect into direct and indirect paths (c =
-    c'' + Σ a_j b_j) in linear models, which allows each indirect effect to be isolated as a product of
-    two estimable coefficients; the bootstrap exploits the fact that the empirical distribution of a statistic
-    converges to its true sampling distribution without requiring a parametric form.
+  invariant_exploited: 'The additive decomposition of total effect into direct and
+    indirect paths (c = c'' + Σ a_j b_j) in linear models, which allows each indirect
+    effect to be isolated as a product of two estimable coefficients; the bootstrap
+    exploits the fact that the empirical distribution of a statistic converges to
+    its true sampling distribution without requiring a parametric form.
 
     '
-  cost_paid: 'Computational cost of k resamples (typically k = 5,000–10,000), each requiring a full re-estimation
-    of the path model; no analytical formula for the standard error of a product is needed, but the bootstrap
-    CI is approximate and depends on the resample count.
+  cost_paid: 'Computational cost of k resamples (typically k = 5,000–10,000), each
+    requiring a full re-estimation of the path model; no analytical formula for the
+    standard error of a product is needed, but the bootstrap CI is approximate and
+    depends on the resample count.
 
     '
   preconditions:
-  - The path model must be linear (or generalized-linear with an additive decomposition) so that indirect
-    effects are products of path coefficients.
-  - Mediators and outcome must be continuous (or the additive identity must hold under the chosen link
-    function).
-  - Sample size must be large enough for resampling with replacement to yield a stable empirical distribution.
+  - The path model must be linear (or generalized-linear with an additive decomposition)
+    so that indirect effects are products of path coefficients.
+  - Mediators and outcome must be continuous (or the additive identity must hold under
+    the chosen link function).
+  - Sample size must be large enough for resampling with replacement to yield a stable
+    empirical distribution.
   failure_modes:
-  - When the dependent variable is binary, the additive decomposition c = c' + Σ a_j b_j fails, invalidating
-    the product-of-coefficients interpretation.
-  - When mediators are highly correlated, a pairwise contrast of specific indirect effects does not cleanly
-    compare the mediators' overall mediating roles.
-  - In very small samples, the bootstrap distribution of a product may still be poorly estimated, yielding
-    unreliable CIs.
+  - When the dependent variable is binary, the additive decomposition c = c' + Σ a_j
+    b_j fails, invalidating the product-of-coefficients interpretation.
+  - When mediators are highly correlated, a pairwise contrast of specific indirect
+    effects does not cleanly compare the mediators' overall mediating roles.
+  - In very small samples, the bootstrap distribution of a product may still be poorly
+    estimated, yielding unreliable CIs.
 sources:
 - id: W2038702827
-  title: Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple
-    mediator models
+  title: Asymptotic and resampling strategies for assessing and comparing indirect
+    effects in multiple mediator models
   url: https://doi.org/10.3758/brm.40.3.879
 solves:
 - P-asymptotic-and-resampling-strategies-for-assessing-and-c
@@ -188,6 +213,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

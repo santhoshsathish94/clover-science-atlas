@@ -12,138 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8c1c44251c7cd7ab8d61cf76087eda01ab76cbda93b166bc0f18607763a8bc0a
-one_sentence_insight: Alzheimer's paired helical and straight filaments share an identical C-shaped protofilament
-  core built from Tau residues 306–378, differing only in lateral packing geometry.
-the_trick: The team purified sarkosyl-insoluble Tau filaments directly from patient brain, applied helical
-  cryo-EM reconstruction in RELION with elevated regularization parameters (T=8 for 2D, T=20 for 3D) to
-  force resolution of individual β-strands separated by only 4.7 Å, and built atomic models by fitting
-  a known β-helix fold from the fungal prion HET-s into the density tip, then tracing the main chain outward
+one_sentence_insight: Alzheimer's paired helical and straight filaments share an identical
+  C-shaped protofilament core built from Tau residues 306–378, differing only in lateral
+  packing geometry.
+the_trick: The team purified sarkosyl-insoluble Tau filaments directly from patient
+  brain, applied helical cryo-EM reconstruction in RELION with elevated regularization
+  parameters (T=8 for 2D, T=20 for 3D) to force resolution of individual β-strands
+  separated by only 4.7 Å, and built atomic models by fitting a known β-helix fold
+  from the fungal prion HET-s into the density tip, then tracing the main chain outward
   using side-chain densities as landmarks.
-counterfactual: Without patient-derived material, in vitro assembled recombinant Tau filaments may not
-  faithfully reproduce the brain structure, and even seeding in vitro growth with brain extracts can fail
-  to amplify structures according to their relative abundance in the brain.
+counterfactual: Without patient-derived material, in vitro assembled recombinant Tau
+  filaments may not faithfully reproduce the brain structure, and even seeding in
+  vitro growth with brain extracts can fail to amplify structures according to their
+  relative abundance in the brain.
 enabling_conditions:
-- Sarkosyl-insoluble fraction purification from AD patient cerebral cortex preserving native filament
-  integrity
-- Pronase treatment to strip the disordered fuzzy coat and expose the ordered protease-resistant core
-- Elevated regularization parameters in RELION to overcome the scarcity of layer lines in amyloid power
-  spectra
-- Availability of a known β-helix template (HET-s prion domain, PDB 2RNM) for initial model fitting
-- Titan Krios at 300 kV with Gatan K2-Summit detector enabling near-atomic resolution data collection
+- Sarkosyl-insoluble fraction purification from AD patient cerebral cortex preserving
+  native filament integrity
+- Pronase treatment to strip the disordered fuzzy coat and expose the ordered protease-resistant
+  core
+- Elevated regularization parameters in RELION to overcome the scarcity of layer lines
+  in amyloid power spectra
+- Availability of a known β-helix template (HET-s prion domain, PDB 2RNM) for initial
+  model fitting
+- Titan Krios at 300 kV with Gatan K2-Summit detector enabling near-atomic resolution
+  data collection
 problem_structure:
-  objects: Helical protein filaments (PHFs and SFs) composed of hyperphosphorylated Tau protein extracted
-    from human brain tissue, represented as helical assemblies of β-sheet protofilaments with screw symmetry.
-  unknown: The atomic-resolution 3D structure of the ordered core of Tau filaments, including residue-level
-    backbone trace, β-strand register, and inter-protofilament packing geometry.
-  constraints: Filaments are conformationally heterogeneous with a disordered fuzzy coat obscuring the
-    core; amyloid power spectra have very few layer lines between ~50 Å and 4.7 Å β-strand spacing; only
-    one of four repeat sequences (R3 vs R4) is compatible with observed density; PHFs and SFs must be
-    processed as distinct datasets.
-  objective: Resolve a cryo-EM density map to near-atomic resolution, build an accurate atomic model of
-    the protofilament core, and identify the residue range, fold architecture, and inter-protofilament
-    packing that distinguishes PHFs from SFs.
-  regime: Near-atomic resolution cryo-EM single-particle and helical reconstruction regime on heterogeneous,
-    conformationally polymorphic amyloid filaments at ~3.4–3.5 Å resolution.
-  invariants: The helical rise of 4.7 Å per β-strand rung is conserved across both PHFs and SFs; the C-shaped
-    protofilament core spans residues V306–F378 in both morphologies; the cross-β architecture with eight
-    β-sheets is shared; only lateral packing differs between PHFs and SFs.
+  objects: Helical protein filaments (PHFs and SFs) composed of hyperphosphorylated
+    Tau protein extracted from human brain tissue, represented as helical assemblies
+    of β-sheet protofilaments with screw symmetry.
+  unknown: The atomic-resolution 3D structure of the ordered core of Tau filaments,
+    including residue-level backbone trace, β-strand register, and inter-protofilament
+    packing geometry.
+  constraints: Filaments are conformationally heterogeneous with a disordered fuzzy
+    coat obscuring the core; amyloid power spectra have very few layer lines between
+    ~50 Å and 4.7 Å β-strand spacing; only one of four repeat sequences (R3 vs R4)
+    is compatible with observed density; PHFs and SFs must be processed as distinct
+    datasets.
+  objective: Resolve a cryo-EM density map to near-atomic resolution, build an accurate
+    atomic model of the protofilament core, and identify the residue range, fold architecture,
+    and inter-protofilament packing that distinguishes PHFs from SFs.
+  regime: Near-atomic resolution cryo-EM single-particle and helical reconstruction
+    regime on heterogeneous, conformationally polymorphic amyloid filaments at ~3.4–3.5
+    Å resolution.
+  invariants: The helical rise of 4.7 Å per β-strand rung is conserved across both
+    PHFs and SFs; the C-shaped protofilament core spans residues V306–F378 in both
+    morphologies; the cross-β architecture with eight β-sheets is shared; only lateral
+    packing differs between PHFs and SFs.
 failed_attempts:
-- approach: In vitro assembly of recombinant Tau filaments as a proxy for brain-derived structures
+- approach: In vitro assembly of recombinant Tau filaments as a proxy for brain-derived
+    structures
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Filaments assembled in vitro may differ structurally from those found in the brain, and
-    even seeding in vitro growth with brain extracts can fail to amplify structures according to their
-    relative abundance in the brain, making in vitro results unreliable proxies for the native disease
-    state.
+  why_it_failed: Filaments assembled in vitro may differ structurally from those found
+    in the brain, and even seeding in vitro growth with brain extracts can fail to
+    amplify structures according to their relative abundance in the brain, making
+    in vitro results unreliable proxies for the native disease state.
   span: s:007
-- approach: Standard helical reconstruction in RELION without elevated regularization parameters
+- approach: Standard helical reconstruction in RELION without elevated regularization
+    parameters
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Amyloid filaments have power spectra with very few layer lines between low resolutions
-    (~50 Å) and the β-strand spacing of 4.7 Å, making helical reconstruction extremely challenging; standard
-    regularization failed to resolve individual β-strands, requiring elevated T values (T=8 for 2D, T=20
-    for 3D) to force the algorithm to use higher spatial frequencies.
+  why_it_failed: Amyloid filaments have power spectra with very few layer lines between
+    low resolutions (~50 Å) and the β-strand spacing of 4.7 Å, making helical reconstruction
+    extremely challenging; standard regularization failed to resolve individual β-strands,
+    requiring elevated T values (T=8 for 2D, T=20 for 3D) to force the algorithm to
+    use higher spatial frequencies.
   span: s:036
 - approach: Cryo-EM reconstruction of full-length Tau filaments without protease stripping
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The disordered amino- and carboxy-terminal fuzzy coat of full-length Tau is highly dynamic
-    and does not contribute to the ordered helical structure, obscuring the ordered core and complicating
-    image classification and reconstruction; without pronase treatment to strip this coat, map quality
-    for model building was insufficient.
+  why_it_failed: The disordered amino- and carboxy-terminal fuzzy coat of full-length
+    Tau is highly dynamic and does not contribute to the ordered helical structure,
+    obscuring the ordered core and complicating image classification and reconstruction;
+    without pronase treatment to strip this coat, map quality for model building was
+    insufficient.
   span: s:010
 operator_interface:
   requires:
-  - A helical polymer whose ordered core is shielded by a disordered outer layer that can be selectively
-    removed or computationally suppressed
-  - A known structural template sharing a sub-fold motif with the target, available in a repository
-  - A power spectrum with sufficient signal at the target resolution to support iterative refinement (even
-    if layer lines are sparse)
+  - A helical polymer whose ordered core is shielded by a disordered outer layer that
+    can be selectively removed or computationally suppressed
+  - A known structural template sharing a sub-fold motif with the target, available
+    in a repository
+  - A power spectrum with sufficient signal at the target resolution to support iterative
+    refinement (even if layer lines are sparse)
   produces:
   - An atomic-resolution density map of the ordered core with side-chain-level traceability
-  - A validated residue-range assignment of the structured core, confirmed by orthogonal protease and
-    antibody assays
-  - A classification of distinct polymorphs by their inter-chain packing geometry alone
+  - A validated residue-range assignment of the structured core, confirmed by orthogonal
+    protease and antibody assays
+  - A classification of distinct polymorphs by their inter-chain packing geometry
+    alone
   conflicts_with:
-  - When no structural template with a shared sub-fold exists, template-guided tracing cannot be initiated
-  - When the disordered layer cannot be selectively removed or suppressed, regularization alone may not
-    recover the ordered core
-  - When the polymer is polymorphic at sub-single-filament resolution, manual separation of polymorphs
-    may be infeasible
+  - When no structural template with a shared sub-fold exists, template-guided tracing
+    cannot be initiated
+  - When the disordered layer cannot be selectively removed or suppressed, regularization
+    alone may not recover the ordered core
+  - When the polymer is polymorphic at sub-single-filament resolution, manual separation
+    of polymorphs may be infeasible
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous hierarchical assembly into a tractable ordered sub-problem
-    by selectively removing or suppressing the disordered component, then solve the ordered sub-problem
-    at high resolution using a known sub-structural template as an anchor for iterative model extension,
-    and finally reclassify distinct macroscopic polymorphs by their inter-unit packing geometry alone.
+  abstract_form: 'Decompose a heterogeneous hierarchical assembly into a tractable
+    ordered sub-problem by selectively removing or suppressing the disordered component,
+    then solve the ordered sub-problem at high resolution using a known sub-structural
+    template as an anchor for iterative model extension, and finally reclassify distinct
+    macroscopic polymorphs by their inter-unit packing geometry alone.
 
     '
-  before_state: 'A heterogeneous helical assembly in which a well-ordered structural core is obscured
-    by a dynamically disordered outer layer, and where the assembly exists as multiple polymorphs that
-    differ only in lateral packing of identical protofilament cores.
+  before_state: 'A heterogeneous helical assembly in which a well-ordered structural
+    core is obscured by a dynamically disordered outer layer, and where the assembly
+    exists as multiple polymorphs that differ only in lateral packing of identical
+    protofilament cores.
 
     '
-  obstacle: 'The disordered outer layer dominates the signal and prevents high-resolution reconstruction
-    of the ordered core; simultaneously, the power spectrum of the ordered core has too few informative
-    layer lines between low resolution and the target resolution for standard reconstruction pipelines
-    to resolve fine structural detail.
+  obstacle: 'The disordered outer layer dominates the signal and prevents high-resolution
+    reconstruction of the ordered core; simultaneously, the power spectrum of the
+    ordered core has too few informative layer lines between low resolution and the
+    target resolution for standard reconstruction pipelines to resolve fine structural
+    detail.
 
     '
-  transformation: '(1) Selectively strip or suppress the disordered outer layer via targeted proteolytic
-    or computational means, isolating the ordered core. (2) Apply elevated regularization during iterative
-    reconstruction to force the algorithm to exploit higher spatial frequencies despite sparse layer lines.
-    (3) Fit a known structural template sharing a sub-fold motif into the highest-confidence density region,
-    then trace the model outward guided by side-chain-level density landmarks. (4) Classify distinct polymorphs
-    by their inter-unit packing geometry, which is the sole structural variable between them.
+  transformation: '(1) Selectively strip or suppress the disordered outer layer via
+    targeted proteolytic or computational means, isolating the ordered core. (2) Apply
+    elevated regularization during iterative reconstruction to force the algorithm
+    to exploit higher spatial frequencies despite sparse layer lines. (3) Fit a known
+    structural template sharing a sub-fold motif into the highest-confidence density
+    region, then trace the model outward guided by side-chain-level density landmarks.
+    (4) Classify distinct polymorphs by their inter-unit packing geometry, which is
+    the sole structural variable between them.
 
     '
-  invariant_exploited: 'The helical rise and twist of the ordered core are invariant across polymorphs;
-    polymorphism is encoded entirely in the lateral packing symmetry between protofilaments, reducing
-    the polymorph classification problem to a single geometric degree of freedom.
+  invariant_exploited: 'The helical rise and twist of the ordered core are invariant
+    across polymorphs; polymorphism is encoded entirely in the lateral packing symmetry
+    between protofilaments, reducing the polymorph classification problem to a single
+    geometric degree of freedom.
 
     '
-  cost_paid: 'The disordered outer layer is permanently lost and cannot be modeled; elevated regularization
-    introduces a bias toward higher spatial frequencies that may overfit noise if the signal-to-noise
-    ratio is insufficient; the method requires a pre-existing structural template with a shared sub-fold,
-    which may not exist for all targets.
+  cost_paid: 'The disordered outer layer is permanently lost and cannot be modeled;
+    elevated regularization introduces a bias toward higher spatial frequencies that
+    may overfit noise if the signal-to-noise ratio is insufficient; the method requires
+    a pre-existing structural template with a shared sub-fold, which may not exist
+    for all targets.
 
     '
   preconditions:
-  - The assembly must contain a structurally ordered core that is physically or computationally separable
-    from a disordered outer layer
-  - A structural template sharing at least one sub-fold motif with the target core must be available
+  - The assembly must contain a structurally ordered core that is physically or computationally
+    separable from a disordered outer layer
+  - A structural template sharing at least one sub-fold motif with the target core
+    must be available
   - The ordered core must possess helical symmetry amenable to helical reconstruction
-  - The power spectrum must retain detectable signal at or near the target resolution, even if layer lines
-    are sparse
+  - The power spectrum must retain detectable signal at or near the target resolution,
+    even if layer lines are sparse
   failure_modes:
-  - If no structural template with a shared sub-fold exists, the model-building anchor step cannot be
-    initiated and de novo tracing from low-resolution density is error-prone
-  - If the disordered layer cannot be selectively removed or suppressed, elevated regularization alone
-    may amplify noise rather than resolve the ordered core
-  - If polymorphs differ in their protofilament core fold (not just lateral packing), the assumption that
-    packing geometry is the sole polymorphic variable breaks down
-  - If the ordered core is too short or too flexible, helical reconstruction cannot achieve sufficient
-    resolution regardless of regularization tuning
+  - If no structural template with a shared sub-fold exists, the model-building anchor
+    step cannot be initiated and de novo tracing from low-resolution density is error-prone
+  - If the disordered layer cannot be selectively removed or suppressed, elevated
+    regularization alone may amplify noise rather than resolve the ordered core
+  - If polymorphs differ in their protofilament core fold (not just lateral packing),
+    the assumption that packing geometry is the sole polymorphic variable breaks down
+  - If the ordered core is too short or too flexible, helical reconstruction cannot
+    achieve sufficient resolution regardless of regularization tuning
 sources:
 - id: PMC-5552202
   title: Cryo-EM structures of tau filaments from Alzheimer’s disease
@@ -189,6 +215,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

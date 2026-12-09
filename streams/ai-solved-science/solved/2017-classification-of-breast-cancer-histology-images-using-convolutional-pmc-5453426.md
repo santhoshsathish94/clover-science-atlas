@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5453426
 kind: solved_problem
-title: Classification of breast cancer histology images using Convolutional Neural Networks
+title: Classification of breast cancer histology images using Convolutional Neural
+  Networks
 year: 2017
 streams:
 - ai-solved-science
@@ -12,147 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9ec9a0c6cb772890a99eb4052d2fe05e6c2af448e7eeabbf36da26f7b0c5e3af
-one_sentence_insight: A multi-scale CNN on large 512×512 pixel patches classifies breast cancer histology
-  into four clinically relevant classes by learning features from individual nuclei to tissue architecture.
-the_trick: Each full histology image is divided into twelve contiguous non-overlapping 512×512 patches,
-  augmented via rotation and mirroring to produce roughly 70,000 training samples from only 250 images,
-  then patch-level predictions are fused via majority voting with a malignancy-priority tiebreaker. The
-  large patch size is essential because it covers enough tissue context—spanning scales from ~1.3 μm (single
-  nuclei) to ~94 μm (tissue organization)—for the network to learn both nuclear morphology and architectural
-  distortion that separates in situ from invasive carcinoma.
-counterfactual: Without the large 512×512 patch size, the network cannot observe multi-nuclei structural
-  context needed to distinguish in situ from invasive carcinoma, since smaller patches (32×32 or 64×64)
-  only cover sub-cellular or single-cell scales. Without aggressive augmentation, the 249-image training
-  set is too small for a deep CNN and the model overfits catastrophically.
+one_sentence_insight: A multi-scale CNN on large 512×512 pixel patches classifies
+  breast cancer histology into four clinically relevant classes by learning features
+  from individual nuclei to tissue architecture.
+the_trick: Each full histology image is divided into twelve contiguous non-overlapping
+  512×512 patches, augmented via rotation and mirroring to produce roughly 70,000
+  training samples from only 250 images, then patch-level predictions are fused via
+  majority voting with a malignancy-priority tiebreaker. The large patch size is essential
+  because it covers enough tissue context—spanning scales from ~1.3 μm (single nuclei)
+  to ~94 μm (tissue organization)—for the network to learn both nuclear morphology
+  and architectural distortion that separates in situ from invasive carcinoma.
+counterfactual: Without the large 512×512 patch size, the network cannot observe multi-nuclei
+  structural context needed to distinguish in situ from invasive carcinoma, since
+  smaller patches (32×32 or 64×64) only cover sub-cellular or single-cell scales.
+  Without aggressive augmentation, the 249-image training set is too small for a deep
+  CNN and the model overfits catastrophically.
 enabling_conditions:
-- Large 512×512 pixel patches that span the full biological scale range from nuclei (~1.3 μm) to tissue
-  architecture (~94 μm)
-- Aggressive data augmentation (rotation, mirroring, overlapping patch extraction) to expand 250 images
-  into ~70,000 training patches
-- Color normalization via optical density conversion and SVD-based staining separation to reduce stain-variation
-  confounds
-- Malignancy-priority tiebreaking in majority voting to bias uncertain predictions toward clinically safer
-  (more malignant) labels
+- Large 512×512 pixel patches that span the full biological scale range from nuclei
+  (~1.3 μm) to tissue architecture (~94 μm)
+- Aggressive data augmentation (rotation, mirroring, overlapping patch extraction)
+  to expand 250 images into ~70,000 training patches
+- Color normalization via optical density conversion and SVD-based staining separation
+  to reduce stain-variation confounds
+- Malignancy-priority tiebreaking in majority voting to bias uncertain predictions
+  toward clinically safer (more malignant) labels
 problem_structure:
-  objects: H&E-stained breast cancer histology images (2040×1536 pixels, three color channels), divided
-    into 512×512 pixel patches; each patch is a multi-scale tensor encoding nuclear morphology, nuclear
-    organization, and tissue architecture.
-  unknown: 'A mapping from each image (or patch) to one of four discrete diagnostic classes: normal tissue,
-    benign lesion, in situ carcinoma, or invasive carcinoma.'
-  constraints: Only 249 training images and 20 test images are available (plus 16 extended ambiguous test
-    images). Image-level labels mean individual patches inherit noisy labels—patches from normal-tissue
-    regions within a carcinoma image are mislabeled. Stain variation across slides introduces color-domain
-    shift.
-  objective: Maximize image-wise four-class classification accuracy while maintaining high sensitivity
-    for carcinoma detection (minimizing false negatives for malignant cases).
-  regime: Low-sample regime (249 training images) with multi-scale feature requirements spanning 1.3 μm
-    to 94 μm; the problem sits at the intersection of few-shot learning and deep representation learning.
-  invariants: 'Biological scale hierarchy is invariant: nuclei have radius 3–11 pixels (1.26–4.62 μm),
-    nuclei organization spans tens of micrometers, and tissue architecture spans ~94 μm. The malignancy
-    ordering (invasive > in situ > benign > normal) is a clinically invariant priority.'
+  objects: H&E-stained breast cancer histology images (2040×1536 pixels, three color
+    channels), divided into 512×512 pixel patches; each patch is a multi-scale tensor
+    encoding nuclear morphology, nuclear organization, and tissue architecture.
+  unknown: 'A mapping from each image (or patch) to one of four discrete diagnostic
+    classes: normal tissue, benign lesion, in situ carcinoma, or invasive carcinoma.'
+  constraints: Only 249 training images and 20 test images are available (plus 16
+    extended ambiguous test images). Image-level labels mean individual patches inherit
+    noisy labels—patches from normal-tissue regions within a carcinoma image are mislabeled.
+    Stain variation across slides introduces color-domain shift.
+  objective: Maximize image-wise four-class classification accuracy while maintaining
+    high sensitivity for carcinoma detection (minimizing false negatives for malignant
+    cases).
+  regime: Low-sample regime (249 training images) with multi-scale feature requirements
+    spanning 1.3 μm to 94 μm; the problem sits at the intersection of few-shot learning
+    and deep representation learning.
+  invariants: 'Biological scale hierarchy is invariant: nuclei have radius 3–11 pixels
+    (1.26–4.62 μm), nuclei organization spans tens of micrometers, and tissue architecture
+    spans ~94 μm. The malignancy ordering (invasive > in situ > benign > normal) is
+    a clinically invariant priority.'
 failed_attempts:
 - approach: Spanhol et al. — CNN with small 32×32 and 64×64 pixel patches
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The small patch size cannot cover enough tissue context to capture multi-nuclei structural
-    features needed for four-class discrimination; accuracy decreased at higher magnifications, indicating
-    the architecture cannot extract relevant features at larger spatial scales.
+  why_it_failed: The small patch size cannot cover enough tissue context to capture
+    multi-nuclei structural features needed for four-class discrimination; accuracy
+    decreased at higher magnifications, indicating the architecture cannot extract
+    relevant features at larger spatial scales.
   span: s:013
 - approach: Ciresan et al. — CNN with 101×101 patches for mitosis detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Limited to a binary detection task (mitosis detection) rather than four-class classification,
-    and the patch size still cannot capture the tissue-architecture distortion that distinguishes in situ
-    from invasive carcinoma.
+  why_it_failed: Limited to a binary detection task (mitosis detection) rather than
+    four-class classification, and the patch size still cannot capture the tissue-architecture
+    distortion that distinguishes in situ from invasive carcinoma.
   span: s:014
 - approach: Cruz-Roa et al. — CNN with 100×100 patches for invasive carcinoma detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Restricted to binary invasive-carcinoma detection rather than the full four-class problem,
-    and the small patch size misses the multi-scale tissue organization features required to separate
-    in situ from invasive carcinoma.
+  why_it_failed: Restricted to binary invasive-carcinoma detection rather than the
+    full four-class problem, and the small patch size misses the multi-scale tissue
+    organization features required to separate in situ from invasive carcinoma.
   span: s:014
 - approach: Conventional hand-crafted feature extraction methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-crafted features are designed for specific problems based on domain knowledge and
-    cannot automatically learn the multi-scale feature hierarchy (nuclei morphology, nuclei organization,
-    tissue architecture) needed for robust four-class histology classification.
+  why_it_failed: Hand-crafted features are designed for specific problems based on
+    domain knowledge and cannot automatically learn the multi-scale feature hierarchy
+    (nuclei morphology, nuclei organization, tissue architecture) needed for robust
+    four-class histology classification.
   span: s:003
 operator_interface:
   requires:
-  - Input decomposable into fixed-size spatial patches at a scale that encompasses all relevant structural
-    features
-  - A finite discrete label set with an ordinal severity or priority ordering for tiebreak resolution
-  - Sufficient data augmentation budget to expand a small labeled set to a size compatible with deep network
-    capacity
+  - Input decomposable into fixed-size spatial patches at a scale that encompasses
+    all relevant structural features
+  - A finite discrete label set with an ordinal severity or priority ordering for
+    tiebreak resolution
+  - Sufficient data augmentation budget to expand a small labeled set to a size compatible
+    with deep network capacity
   produces:
   - Image-level multi-class label via majority-vote aggregation of patch-level predictions
   - Hierarchical feature representations spanning sub-element to whole-structure scales
   conflicts_with:
-  - When patch-level ground truth is unavailable and image-level labels must be inherited, patch-wise
-    accuracy degrades due to label noise from irrelevant sub-regions
-  - When the number of patches is too small for majority voting to be statistically meaningful (e.g.,
-    fewer than 3 patches per image)
+  - When patch-level ground truth is unavailable and image-level labels must be inherited,
+    patch-wise accuracy degrades due to label noise from irrelevant sub-regions
+  - When the number of patches is too small for majority voting to be statistically
+    meaningful (e.g., fewer than 3 patches per image)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a large structured input into fixed-size overlapping or non-overlapping patches,
-    classify each patch independently with a deep hierarchical feature extractor, then aggregate patch-level
-    predictions via majority vote with ordinal-priority tiebreaking to produce a single global label.
+  abstract_form: 'Decompose a large structured input into fixed-size overlapping or
+    non-overlapping patches, classify each patch independently with a deep hierarchical
+    feature extractor, then aggregate patch-level predictions via majority vote with
+    ordinal-priority tiebreaking to produce a single global label.
 
     '
-  before_state: 'A large structured input (image, signal, or spatial map) whose discriminative features
-    span multiple scales from fine-grained local patterns to coarse global organization, with only a small
-    labeled training set available at the global level.
+  before_state: 'A large structured input (image, signal, or spatial map) whose discriminative
+    features span multiple scales from fine-grained local patterns to coarse global
+    organization, with only a small labeled training set available at the global level.
 
     '
-  obstacle: 'A single-scale receptive field (either too small to capture global structure or too large
-    to resolve fine detail) cannot discriminate classes whose distinguishing features are distributed
-    across multiple scales; additionally, the small labeled dataset is insufficient to train a deep network
-    end-to-end without augmentation.
+  obstacle: 'A single-scale receptive field (either too small to capture global structure
+    or too large to resolve fine detail) cannot discriminate classes whose distinguishing
+    features are distributed across multiple scales; additionally, the small labeled
+    dataset is insufficient to train a deep network end-to-end without augmentation.
 
     '
-  transformation: '(1) Partition the input into fixed-size patches at a scale chosen to encompass all
-    relevant structural features. (2) Augment patches via geometric transformations (rotation, reflection)
-    to expand the training set. (3) Train a deep hierarchical network on augmented patches with multi-scale
-    feature extraction (early layers → fine detail, deep layers → global structure). (4) At inference,
-    classify all non-overlapping patches and fuse via majority vote with malignancy-priority tiebreaking.
+  transformation: '(1) Partition the input into fixed-size patches at a scale chosen
+    to encompass all relevant structural features. (2) Augment patches via geometric
+    transformations (rotation, reflection) to expand the training set. (3) Train a
+    deep hierarchical network on augmented patches with multi-scale feature extraction
+    (early layers → fine detail, deep layers → global structure). (4) At inference,
+    classify all non-overlapping patches and fuse via majority vote with malignancy-priority
+    tiebreaking.
 
     '
-  invariant_exploited: 'The assumption that the global class label is invariant under geometric transformations
-    (rotation, reflection) of local patches, and that the majority-vote aggregation is a consistent estimator
-    when patches are approximately i.i.d. samples from the image-level distribution.
+  invariant_exploited: 'The assumption that the global class label is invariant under
+    geometric transformations (rotation, reflection) of local patches, and that the
+    majority-vote aggregation is a consistent estimator when patches are approximately
+    i.i.d. samples from the image-level distribution.
 
     '
-  cost_paid: 'Patch-level labels inherit image-level ground truth without spatial localization, introducing
-    label noise from irrelevant sub-regions (patch-wise accuracy 66.7% vs image-wise 77.8%). The fixed
-    patch size is a hyperparameter that must be tuned to the scale of relevant features; patches too small
-    lose global context, patches too large lose fine detail. Majority voting discards spatial arrangement
-    information and confidence calibration.
+  cost_paid: 'Patch-level labels inherit image-level ground truth without spatial
+    localization, introducing label noise from irrelevant sub-regions (patch-wise
+    accuracy 66.7% vs image-wise 77.8%). The fixed patch size is a hyperparameter
+    that must be tuned to the scale of relevant features; patches too small lose global
+    context, patches too large lose fine detail. Majority voting discards spatial
+    arrangement information and confidence calibration.
 
     '
   preconditions:
-  - Input must be decomposable into spatial patches at a scale that contains all discriminative structural
-    features
-  - A finite discrete label set with a known ordinal severity or priority ordering for tiebreak resolution
-  - Sufficient augmentation budget (geometric transforms) to expand a small labeled set to a size compatible
-    with deep network capacity
-  - Patches must be approximately exchangeable with respect to the global label (no strong spatial ordering
-    assumption violated)
+  - Input must be decomposable into spatial patches at a scale that contains all discriminative
+    structural features
+  - A finite discrete label set with a known ordinal severity or priority ordering
+    for tiebreak resolution
+  - Sufficient augmentation budget (geometric transforms) to expand a small labeled
+    set to a size compatible with deep network capacity
+  - Patches must be approximately exchangeable with respect to the global label (no
+    strong spatial ordering assumption violated)
   failure_modes:
-  - When discriminative features require context larger than the chosen patch size, the network cannot
-    learn them regardless of depth
-  - When the number of patches per image is too small, majority voting becomes unstable and tie frequency
-    increases
-  - When image-level labels are inherited by patches without spatial localization, label noise from irrelevant
-    sub-regions degrades patch-wise accuracy
-  - When classes differ only in fine-grained features below the resolution captured by the patch scale,
-    the multi-scale hierarchy cannot resolve them
-  - Maximum-probability fusion (as opposed to majority vote) can perform worse when patch-level confidence
-    is poorly calibrated
+  - When discriminative features require context larger than the chosen patch size,
+    the network cannot learn them regardless of depth
+  - When the number of patches per image is too small, majority voting becomes unstable
+    and tie frequency increases
+  - When image-level labels are inherited by patches without spatial localization,
+    label noise from irrelevant sub-regions degrades patch-wise accuracy
+  - When classes differ only in fine-grained features below the resolution captured
+    by the patch scale, the multi-scale hierarchy cannot resolve them
+  - Maximum-probability fusion (as opposed to majority vote) can perform worse when
+    patch-level confidence is poorly calibrated
 sources:
 - id: PMC-5453426
-  title: Classification of breast cancer histology images using Convolutional Neural Networks
+  title: Classification of breast cancer histology images using Convolutional Neural
+    Networks
   url: https://doi.org/10.1371/journal.pone.0177544
 solves:
 - P-classification-of-breast-cancer-histology-images-using-c
@@ -197,6 +214,7 @@ provenance:
     exec_on: eng-10
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

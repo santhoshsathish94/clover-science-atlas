@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2310.00450
 kind: solved_problem
-title: Optimal design for wavelength conversion with a configuration of walk-off compensation in free
-  space in the nanosecond pulsed regime
+title: Optimal design for wavelength conversion with a configuration of walk-off compensation
+  in free space in the nanosecond pulsed regime
 year: 2023
 streams:
 - physics
@@ -13,134 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ff02fe95523fea9bb6a0a87888fb379383e0bd0a9d4ac5bfec588969ec28c063
-one_sentence_insight: Flipping successive nonlinear crystal axes and tuning air gaps for constructive
-  harmonic addition achieves 82% conversion while preserving single-mode beam quality.
-the_trick: Each crystal's optical axis is inverted relative to its neighbor so that walk-off displacement
-  accumulated in one segment is undone in the next, preventing cumulative transverse beam distortion.
-  The air gap between crystals is precisely tuned so the phase difference Δφ equals an integer multiple
-  of 2π, ensuring second-harmonic waves from all segments interfere constructively rather than destructively.
-counterfactual: Without walk-off compensation, a single long crystal at the same peak intensity would
-  spatially separate the fundamental and second-harmonic beams, destroying the single-mode Gaussian profile
-  essential for high-resolution spectroscopy. Simply shortening the crystal to reduce walk-off reduces
-  conversion efficiency because insufficient nonlinear interaction length remains.
+one_sentence_insight: Flipping successive nonlinear crystal axes and tuning air gaps
+  for constructive harmonic addition achieves 82% conversion while preserving single-mode
+  beam quality.
+the_trick: Each crystal's optical axis is inverted relative to its neighbor so that
+  walk-off displacement accumulated in one segment is undone in the next, preventing
+  cumulative transverse beam distortion. The air gap between crystals is precisely
+  tuned so the phase difference Δφ equals an integer multiple of 2π, ensuring second-harmonic
+  waves from all segments interfere constructively rather than destructively.
+counterfactual: Without walk-off compensation, a single long crystal at the same peak
+  intensity would spatially separate the fundamental and second-harmonic beams, destroying
+  the single-mode Gaussian profile essential for high-resolution spectroscopy. Simply
+  shortening the crystal to reduce walk-off reduces conversion efficiency because
+  insufficient nonlinear interaction length remains.
 enabling_conditions:
-- Each crystal segment length must keep walk-off displacement below 1/10 of the beam diameter at 1/e²
-- Air gap spacing must be controlled to sub-0.1 mm precision for constructive harmonic addition
-- Beam diameter must be minimized (without causing crystal damage) to reduce required number of segments
-- Total crystal stack length must remain within the Rayleigh length to maintain beam collimation
+- Each crystal segment length must keep walk-off displacement below 1/10 of the beam
+  diameter at 1/e²
+- Air gap spacing must be controlled to sub-0.1 mm precision for constructive harmonic
+  addition
+- Beam diameter must be minimized (without causing crystal damage) to reduce required
+  number of segments
+- Total crystal stack length must remain within the Rayleigh length to maintain beam
+  collimation
 - AR-coating phase contribution must be accounted for in the gap-spacing calculation
 problem_structure:
-  objects: A series of nonlinear (LBO) crystals with inverted optical axes, separated by free-space air
-    gaps, traversed by a pulsed fundamental laser beam undergoing second-harmonic generation.
-  unknown: Optimal number of crystal segments, individual segment lengths, and inter-crystal air-gap spacings
-    that maximize conversion efficiency while preserving single-mode beam quality.
-  constraints: Walk-off displacement per segment must stay below 1/10 of beam diameter; total stack must
-    fit within Rayleigh length; peak intensity must not damage crystal coatings; phase difference Δφ must
-    equal 2πm for constructive addition.
-  objective: Maximize second-harmonic conversion efficiency while maintaining M² ≈ 1.1 single-mode Gaussian
-    beam profile and preserving temporal pulse shape.
-  regime: Nanosecond pulsed regime with MW-level peak intensities (175 MW/cm²), transform-limited linewidth
-    (tens of MHz), type-I angular phase matching in LBO at 750 nm → 375 nm.
-  invariants: Total fundamental pulse energy, temporal pulse width (14.8 ns FWHM), transverse Gaussian
-    mode structure (M² ≈ 1.1), and beam diameter at 1/e² are preserved through all crystal segments.
+  objects: A series of nonlinear (LBO) crystals with inverted optical axes, separated
+    by free-space air gaps, traversed by a pulsed fundamental laser beam undergoing
+    second-harmonic generation.
+  unknown: Optimal number of crystal segments, individual segment lengths, and inter-crystal
+    air-gap spacings that maximize conversion efficiency while preserving single-mode
+    beam quality.
+  constraints: Walk-off displacement per segment must stay below 1/10 of beam diameter;
+    total stack must fit within Rayleigh length; peak intensity must not damage crystal
+    coatings; phase difference Δφ must equal 2πm for constructive addition.
+  objective: Maximize second-harmonic conversion efficiency while maintaining M² ≈
+    1.1 single-mode Gaussian beam profile and preserving temporal pulse shape.
+  regime: Nanosecond pulsed regime with MW-level peak intensities (175 MW/cm²), transform-limited
+    linewidth (tens of MHz), type-I angular phase matching in LBO at 750 nm → 375
+    nm.
+  invariants: Total fundamental pulse energy, temporal pulse width (14.8 ns FWHM),
+    transverse Gaussian mode structure (M² ≈ 1.1), and beam diameter at 1/e² are preserved
+    through all crystal segments.
 failed_attempts:
 - approach: Single long nonlinear crystal with angular phase matching
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Walk-off displacement scales linearly with crystal length while the required length for
-    near-full conversion scales with the square of beam diameter, creating a fundamental tension where
-    longer crystals give more conversion but worse beam quality.
+  why_it_failed: Walk-off displacement scales linearly with crystal length while the
+    required length for near-full conversion scales with the square of beam diameter,
+    creating a fundamental tension where longer crystals give more conversion but
+    worse beam quality.
   span: s:010
 - approach: Simply shortening the crystal to reduce walk-off
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Reducing crystal length to keep walk-off below acceptable limits leaves insufficient
-    nonlinear interaction length, capping conversion efficiency well below the target and failing to produce
-    useful harmonic output power.
+  why_it_failed: Reducing crystal length to keep walk-off below acceptable limits
+    leaves insufficient nonlinear interaction length, capping conversion efficiency
+    well below the target and failing to produce useful harmonic output power.
   span: s:009
 - approach: Prior walk-off-compensate pair concept without systematic optimization
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Prior work recognized the walk-off-compensate pair concept but did not systematically
-    optimize the number of crystal segments, spacing precision, or beam-diameter scaling to achieve both
-    high efficiency and single-mode output simultaneously in the nanosecond regime.
+  why_it_failed: Prior work recognized the walk-off-compensate pair concept but did
+    not systematically optimize the number of crystal segments, spacing precision,
+    or beam-diameter scaling to achieve both high efficiency and single-mode output
+    simultaneously in the nanosecond regime.
   span: s:009
 operator_interface:
   requires:
-  - A signal or wave that accumulates a systematic transverse or phase distortion proportional to domain
-    length
-  - Ability to partition the domain into discrete segments with individually invertible or compensable
-    orientation
-  - A constructive-interference condition (integer-multiple phase coherence) enforceable by tunable inter-segment
-    spacing
-  - A damage or saturation threshold bounding the minimum segment cross-section (beam diameter)
+  - A signal or wave that accumulates a systematic transverse or phase distortion
+    proportional to domain length
+  - Ability to partition the domain into discrete segments with individually invertible
+    or compensable orientation
+  - A constructive-interference condition (integer-multiple phase coherence) enforceable
+    by tunable inter-segment spacing
+  - A damage or saturation threshold bounding the minimum segment cross-section (beam
+    diameter)
   produces:
-  - High-efficiency coherent output with preserved transverse mode quality (single-mode fidelity)
-  - Conversion or processing efficiency approaching the single-segment maximum despite multi-segment decomposition
+  - High-efficiency coherent output with preserved transverse mode quality (single-mode
+    fidelity)
+  - Conversion or processing efficiency approaching the single-segment maximum despite
+    multi-segment decomposition
   conflicts_with:
-  - When inter-segment spacing cannot be controlled to sub-fraction-of-wavelength precision, destructive
-    interference caps efficiency
-  - When the total stack length exceeds the coherence or collimation length (e.g., Rayleigh range), diffraction
-    degrades the invariant
-  - When the minimum segment cross-section is bounded below by a damage threshold rather than the walk-off
-    criterion, the scaling law changes and fewer segments suffice, potentially leaving residual distortion
+  - When inter-segment spacing cannot be controlled to sub-fraction-of-wavelength
+    precision, destructive interference caps efficiency
+  - When the total stack length exceeds the coherence or collimation length (e.g.,
+    Rayleigh range), diffraction degrades the invariant
+  - When the minimum segment cross-section is bounded below by a damage threshold
+    rather than the walk-off criterion, the scaling law changes and fewer segments
+    suffice, potentially leaving residual distortion
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a continuous domain into discrete segments whose internal orientations are
-    alternately inverted so that a systematic distortion accumulated in one segment is cancelled in the
-    next, while inter-segment gaps are tuned to an integer-multiple phase condition ensuring coherent
-    superposition of segment outputs.
+  abstract_form: 'Partition a continuous domain into discrete segments whose internal
+    orientations are alternately inverted so that a systematic distortion accumulated
+    in one segment is cancelled in the next, while inter-segment gaps are tuned to
+    an integer-multiple phase condition ensuring coherent superposition of segment
+    outputs.
 
     '
-  before_state: 'A single continuous domain (length L_total) through which a signal accumulates a transverse
-    or phase distortion proportional to L_total, making direct single-domain processing degrade output
-    fidelity below an acceptable threshold.
+  before_state: 'A single continuous domain (length L_total) through which a signal
+    accumulates a transverse or phase distortion proportional to L_total, making direct
+    single-domain processing degrade output fidelity below an acceptable threshold.
 
     '
-  obstacle: 'The distortion scales linearly with domain length while the useful interaction (conversion,
-    processing) scales superlinearly with length, creating a fundamental tension: longer domains give
-    more processing but worse fidelity, shorter domains give better fidelity but insufficient processing.
+  obstacle: 'The distortion scales linearly with domain length while the useful interaction
+    (conversion, processing) scales superlinearly with length, creating a fundamental
+    tension: longer domains give more processing but worse fidelity, shorter domains
+    give better fidelity but insufficient processing.
 
     '
-  transformation: '(1) Partition the domain into N segments, each capped at the maximum length where accumulated
-    distortion stays below a fidelity criterion (e.g., displacement < 1/10 of beam width). (2) Invert
-    the orientation parameter (optical axis, polarization axis, etc.) of each successive segment so distortion
-    cancels pairwise. (3) Set inter-segment gaps so the phase slip between outputs equals 2πm, ensuring
-    constructive interference. (4) Minimize the transverse cross-section (beam diameter) to reduce required
-    segment length via the superlinear scaling law, minimizing N.
+  transformation: '(1) Partition the domain into N segments, each capped at the maximum
+    length where accumulated distortion stays below a fidelity criterion (e.g., displacement
+    < 1/10 of beam width). (2) Invert the orientation parameter (optical axis, polarization
+    axis, etc.) of each successive segment so distortion cancels pairwise. (3) Set
+    inter-segment gaps so the phase slip between outputs equals 2πm, ensuring constructive
+    interference. (4) Minimize the transverse cross-section (beam diameter) to reduce
+    required segment length via the superlinear scaling law, minimizing N.
 
     '
-  invariant_exploited: 'Pairwise cancellation of a signed distortion quantity (walk-off displacement)
-    under orientation inversion, combined with the additive property of phase over free-space propagation,
-    allows coherent recombination of segment outputs despite each segment individually distorting the
-    signal.
+  invariant_exploited: 'Pairwise cancellation of a signed distortion quantity (walk-off
+    displacement) under orientation inversion, combined with the additive property
+    of phase over free-space propagation, allows coherent recombination of segment
+    outputs despite each segment individually distorting the signal.
 
     '
-  cost_paid: 'N-1 precision-tuned air gaps (sub-wavelength positioning accuracy required); total stack
-    length must remain within the coherence/collimation envelope; each interface introduces reflection
-    and coating-phase contributions that must be accounted for in the phase condition.
+  cost_paid: 'N-1 precision-tuned air gaps (sub-wavelength positioning accuracy required);
+    total stack length must remain within the coherence/collimation envelope; each
+    interface introduces reflection and coating-phase contributions that must be accounted
+    for in the phase condition.
 
     '
   preconditions:
-  - The distortion mechanism is reversible under orientation inversion (antisymmetric in the orientation
-    parameter)
-  - The useful interaction length scales superlinearly with transverse cross-section, so narrowing the
-    beam reduces required segment length
-  - A damage or fabrication threshold bounds the minimum transverse cross-section from below
-  - The total stack length remains within the coherence or collimation length of the signal
+  - The distortion mechanism is reversible under orientation inversion (antisymmetric
+    in the orientation parameter)
+  - The useful interaction length scales superlinearly with transverse cross-section,
+    so narrowing the beam reduces required segment length
+  - A damage or fabrication threshold bounds the minimum transverse cross-section
+    from below
+  - The total stack length remains within the coherence or collimation length of the
+    signal
   failure_modes:
-  - Inter-segment spacing deviates from the 2πm condition by more than a fraction of the coherence length,
-    causing destructive interference and efficiency collapse
-  - Total stack length exceeds the Rayleigh or coherence range, allowing diffraction to degrade intensity
-    and break the scaling law
-  - The damage threshold forces a beam diameter so large that each segment must be long enough to violate
-    the walk-off fidelity criterion, negating the segmentation benefit
-  - Number of segments N grows too large, accumulating interface losses (reflections, absorption) that
-    dominate the useful conversion
+  - Inter-segment spacing deviates from the 2πm condition by more than a fraction
+    of the coherence length, causing destructive interference and efficiency collapse
+  - Total stack length exceeds the Rayleigh or coherence range, allowing diffraction
+    to degrade intensity and break the scaling law
+  - The damage threshold forces a beam diameter so large that each segment must be
+    long enough to violate the walk-off fidelity criterion, negating the segmentation
+    benefit
+  - Number of segments N grows too large, accumulating interface losses (reflections,
+    absorption) that dominate the useful conversion
 sources:
 - id: ARXIV-2310.00450
-  title: Optimal design for wavelength conversion with a configuration of walk-off compensation in free
-    space in the nanosecond pulsed regime
+  title: Optimal design for wavelength conversion with a configuration of walk-off
+    compensation in free space in the nanosecond pulsed regime
   url: https://arxiv.org/abs/2310.00450
 solves:
 - P-optimal-design-for-wavelength-conversion-with-a-configur
@@ -183,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

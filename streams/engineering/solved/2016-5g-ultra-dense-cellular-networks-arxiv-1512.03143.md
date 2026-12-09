@@ -12,153 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c018e4be1bf50e0b1ce95510652615b28be8168e64e907c529a0a0ddbddac899
-one_sentence_insight: Ultra-dense small cell networks hit a hard density threshold beyond which backhaul
-  capacity and energy efficiency decline, making them density-limited rather than noise-limited.
-the_trick: The authors strip the macrocell BS of user data duties and reassign all data transmission to
-  small cells, then relay backhaul traffic through multi-hop millimeter wave links to a gateway using
-  a greedy nearest-to-gateway routing rule under an interference protection distance. This yields a closed-form
-  capacity relationship C = Y(n)·W / k(n) that cleanly separates the density-driven growth in simultaneous
-  transmissions from the density-driven growth in hop count, revealing the turning point where added density
-  stops helping.
-counterfactual: Without the distributed multi-hop architecture and the capacity decomposition, planners
-  would assume that adding more small cells monotonically improves performance, leading to over-deployment
-  that degrades backhaul throughput and wastes energy past the turning point. Prior work treated ultra-dense
-  networks as complements to centralized macrocells, never as full replacements, so the density-limited
-  regime was invisible.
+one_sentence_insight: Ultra-dense small cell networks hit a hard density threshold
+  beyond which backhaul capacity and energy efficiency decline, making them density-limited
+  rather than noise-limited.
+the_trick: The authors strip the macrocell BS of user data duties and reassign all
+  data transmission to small cells, then relay backhaul traffic through multi-hop
+  millimeter wave links to a gateway using a greedy nearest-to-gateway routing rule
+  under an interference protection distance. This yields a closed-form capacity relationship
+  C = Y(n)·W / k(n) that cleanly separates the density-driven growth in simultaneous
+  transmissions from the density-driven growth in hop count, revealing the turning
+  point where added density stops helping.
+counterfactual: Without the distributed multi-hop architecture and the capacity decomposition,
+  planners would assume that adding more small cells monotonically improves performance,
+  leading to over-deployment that degrades backhaul throughput and wastes energy past
+  the turning point. Prior work treated ultra-dense networks as complements to centralized
+  macrocells, never as full replacements, so the density-limited regime was invisible.
 enabling_conditions:
-- Millimeter wave communication enabling small cell BSs with restricted transmission range, forcing multi-hop
-  relay topology
-- Massive MIMO antennas making dense small cell deployment spectrally and spatially feasible
-- Hexagonal macrocell geometry with Poisson point process small cell distribution enabling Monte-Carlo
-  statistical analysis
-- Interference protection distance of (1+Δ)r separating simultaneous transmitters, making simultaneous
-  transmission count Y(n) tractable
-- Linear operating power model P_OP = a·P_TX + b with empirically fitted coefficients, enabling closed-form
-  energy efficiency calculation
+- Millimeter wave communication enabling small cell BSs with restricted transmission
+  range, forcing multi-hop relay topology
+- Massive MIMO antennas making dense small cell deployment spectrally and spatially
+  feasible
+- Hexagonal macrocell geometry with Poisson point process small cell distribution
+  enabling Monte-Carlo statistical analysis
+- Interference protection distance of (1+Δ)r separating simultaneous transmitters,
+  making simultaneous transmission count Y(n) tractable
+- Linear operating power model P_OP = a·P_TX + b with empirically fitted coefficients,
+  enabling closed-form energy efficiency calculation
 problem_structure:
-  objects: A hexagonal macrocell of radius 1 km containing n small cell BSs scattered by a Poisson point
-    process, each with radius r, connected via multi-hop millimeter wave relay links to one or more gateways
-    placed at macrocell vertices.
-  unknown: The critical small cell density n* at which backhaul network capacity and backhaul energy efficiency
-    peak before declining, as a function of small cell radius r, transmission rate W, and interference
-    protection distance Δ.
-  constraints: Each small cell BS must select a next-hop within distance r that is strictly closer to
-    the gateway; simultaneous transmitters must be separated by at least (1+Δ)r; backhaul traffic must
-    reach the gateway through multi-hop relay; macrocell BS handles only management and handover, not
-    user data.
-  objective: Identify the density threshold n* that maximizes backhaul network capacity C = Y(n)·W / k(n)
-    and backhaul energy efficiency, proving that both are non-monotonic in density.
-  regime: Finite-density regime within a single macrocell (n ranging from a few to hundreds of small cells),
-    with millimeter wave links at 1 Gbps normalized rate, operating under Poisson-distributed spatial
-    randomness and deterministic hexagonal geometry.
-  invariants: Total macrocell area is fixed; each small cell BS has identical radius r and identical transmission
-    rate W; the routing rule is greedy (always closest-to-gateway qualifying hop); embodied energy is
-    fixed at 20% of total backhaul energy; the linear power model coefficients a and b are constant across
-    densities.
+  objects: A hexagonal macrocell of radius 1 km containing n small cell BSs scattered
+    by a Poisson point process, each with radius r, connected via multi-hop millimeter
+    wave relay links to one or more gateways placed at macrocell vertices.
+  unknown: The critical small cell density n* at which backhaul network capacity and
+    backhaul energy efficiency peak before declining, as a function of small cell
+    radius r, transmission rate W, and interference protection distance Δ.
+  constraints: Each small cell BS must select a next-hop within distance r that is
+    strictly closer to the gateway; simultaneous transmitters must be separated by
+    at least (1+Δ)r; backhaul traffic must reach the gateway through multi-hop relay;
+    macrocell BS handles only management and handover, not user data.
+  objective: Identify the density threshold n* that maximizes backhaul network capacity
+    C = Y(n)·W / k(n) and backhaul energy efficiency, proving that both are non-monotonic
+    in density.
+  regime: Finite-density regime within a single macrocell (n ranging from a few to
+    hundreds of small cells), with millimeter wave links at 1 Gbps normalized rate,
+    operating under Poisson-distributed spatial randomness and deterministic hexagonal
+    geometry.
+  invariants: Total macrocell area is fixed; each small cell BS has identical radius
+    r and identical transmission rate W; the routing rule is greedy (always closest-to-gateway
+    qualifying hop); embodied energy is fixed at 20% of total backhaul energy; the
+    linear power model coefficients a and b are constant across densities.
 failed_attempts:
-- approach: Indoor-only ultra-dense deployment treating small cells as complements to centralized macrocell
-    architecture
+- approach: Indoor-only ultra-dense deployment treating small cells as complements
+    to centralized macrocell architecture
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior studies only considered simple indoor scenarios and treated ultra-dense networks
-    as complements rather than full replacements for macrocells, so they never explored the full-coverage
-    regime where density thresholds actually emerge [s:005][s:006].
+  why_it_failed: Prior studies only considered simple indoor scenarios and treated
+    ultra-dense networks as complements rather than full replacements for macrocells,
+    so they never explored the full-coverage regime where density thresholds actually
+    emerge [s:005][s:006].
   span: s:005
-- approach: LTE-A interference coordination algorithms adapted for time-domain and frequency-domain small
-    cell coordination
+- approach: LTE-A interference coordination algorithms adapted for time-domain and
+    frequency-domain small cell coordination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing interference coordination algorithms from LTE-A studies were designed for 4G
-    networks and did not account for millimeter wave backhaul constraints, making them unable to model
-    the multi-hop relay bottleneck that governs ultra-dense 5G performance [s:005].
+  why_it_failed: Existing interference coordination algorithms from LTE-A studies
+    were designed for 4G networks and did not account for millimeter wave backhaul
+    constraints, making them unable to model the multi-hop relay bottleneck that governs
+    ultra-dense 5G performance [s:005].
   span: s:005
-- approach: Direct single-hop backhaul from small cells to a central gateway without multi-hop relay
+- approach: Direct single-hop backhaul from small cells to a central gateway without
+    multi-hop relay
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Small cell BSs using millimeter wave technology have restricted wireless transmission
-    distances and cannot directly reach a gateway at ultra-dense deployments, making single-hop backhaul
-    physically infeasible and leaving the multi-hop capacity-energy tradeoff entirely unobserved [s:011].
+  why_it_failed: Small cell BSs using millimeter wave technology have restricted wireless
+    transmission distances and cannot directly reach a gateway at ultra-dense deployments,
+    making single-hop backhaul physically infeasible and leaving the multi-hop capacity-energy
+    tradeoff entirely unobserved [s:011].
   span: s:011
 operator_interface:
   requires:
   - A spatially distributed set of nodes whose density is the control parameter
-  - A per-node transmission rate and a finite relay range defining a connectivity radius
-  - A routing rule that assigns each node a next-hop toward a fixed gateway under distance and interference
-    constraints
-  - A stochastic or deterministic node-deployment model (e.g., Poisson point process) to compute expected
-    simultaneous transmissions and average hop count as functions of density
+  - A per-node transmission rate and a finite relay range defining a connectivity
+    radius
+  - A routing rule that assigns each node a next-hop toward a fixed gateway under
+    distance and interference constraints
+  - A stochastic or deterministic node-deployment model (e.g., Poisson point process)
+    to compute expected simultaneous transmissions and average hop count as functions
+    of density
   produces:
-  - A closed-form capacity expression C(n) = Y(n) * W / k(n) mapping density to aggregate throughput
-  - A non-monotonic density-vs-performance curve with a provable turning point (threshold) beyond which
-    densification degrades capacity and energy efficiency
-  - A decomposed energy model separating embodied and operational costs as a function of density
+  - A closed-form capacity expression C(n) = Y(n) * W / k(n) mapping density to aggregate
+    throughput
+  - A non-monotonic density-vs-performance curve with a provable turning point (threshold)
+    beyond which densification degrades capacity and energy efficiency
+  - A decomposed energy model separating embodied and operational costs as a function
+    of density
   conflicts_with:
-  - Non-uniform or clustered node deployments that violate the Poisson deployment assumption
-  - Highly directional or blockage-prone propagation that invalidates the isotropic interference-protection
-    distance
-  - Irregular geometries where hexagonal-cell symmetry and symmetric gateway placement no longer hold
-  - Regimes where per-node power is dominated by non-linear or state-dependent terms, breaking the linear
-    power model
+  - Non-uniform or clustered node deployments that violate the Poisson deployment
+    assumption
+  - Highly directional or blockage-prone propagation that invalidates the isotropic
+    interference-protection distance
+  - Irregular geometries where hexagonal-cell symmetry and symmetric gateway placement
+    no longer hold
+  - Regimes where per-node power is dominated by non-linear or state-dependent terms,
+    breaking the linear power model
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Incrementally add identical relay nodes into a fixed spatial domain under a stochastic
-    deployment model, then derive the joint scaling of aggregate throughput and energy cost as functions
-    of node density, revealing a critical density threshold beyond which the marginal contribution of
-    each additional node becomes negative.
+  abstract_form: 'Incrementally add identical relay nodes into a fixed spatial domain
+    under a stochastic deployment model, then derive the joint scaling of aggregate
+    throughput and energy cost as functions of node density, revealing a critical
+    density threshold beyond which the marginal contribution of each additional node
+    becomes negative.
 
     '
-  before_state: 'A sparse spatial network with a small number of relay nodes, where aggregate throughput
-    increases monotonically with node count and each node contributes positively to capacity.
+  before_state: 'A sparse spatial network with a small number of relay nodes, where
+    aggregate throughput increases monotonically with node count and each node contributes
+    positively to capacity.
 
     '
-  obstacle: 'As node density increases, the average hop count grows while the number of simultaneously
-    feasible transmissions is capped by interference-protection constraints, creating a structural bottleneck:
-    the product of increasing hop count and bounded simultaneous transmissions causes throughput to saturate
-    and eventually decline, while per-node energy overhead accumulates linearly.
+  obstacle: 'As node density increases, the average hop count grows while the number
+    of simultaneously feasible transmissions is capped by interference-protection
+    constraints, creating a structural bottleneck: the product of increasing hop count
+    and bounded simultaneous transmissions causes throughput to saturate and eventually
+    decline, while per-node energy overhead accumulates linearly.
 
     '
-  transformation: 'Model the network as a stochastic spatial point process with a greedy nearest-to-gateway
-    relay routing rule under a minimum interference-protection distance. Derive the capacity as C(n) =
-    Y(n) · W / k(n), where Y(n) is the expected number of simultaneous transmissions (growing sub-linearly
-    due to interference exclusion zones) and k(n) is the expected average hop count (growing with density).
-    The ratio captures the competition between parallelism gain and path-length penalty, yielding a non-monotonic
-    curve with a single peak.
+  transformation: 'Model the network as a stochastic spatial point process with a
+    greedy nearest-to-gateway relay routing rule under a minimum interference-protection
+    distance. Derive the capacity as C(n) = Y(n) · W / k(n), where Y(n) is the expected
+    number of simultaneous transmissions (growing sub-linearly due to interference
+    exclusion zones) and k(n) is the expected average hop count (growing with density).
+    The ratio captures the competition between parallelism gain and path-length penalty,
+    yielding a non-monotonic curve with a single peak.
 
     '
-  invariant_exploited: 'The interference-protection distance enforces a hard spatial exclusion zone that
-    bounds the maximum number of simultaneous transmissions per unit area, while the greedy routing rule
-    ensures monotone progress toward the gateway. The interplay of these two geometric constraints produces
-    a predictable scaling law for Y(n) and k(n) as functions of density alone, independent of specific
+  invariant_exploited: 'The interference-protection distance enforces a hard spatial
+    exclusion zone that bounds the maximum number of simultaneous transmissions per
+    unit area, while the greedy routing rule ensures monotone progress toward the
+    gateway. The interplay of these two geometric constraints produces a predictable
+    scaling law for Y(n) and k(n) as functions of density alone, independent of specific
     node identities.
 
     '
-  cost_paid: '(1) The analysis assumes uniform Poisson deployment and hexagonal-cell symmetry; irregular
-    or clustered deployments break the closed-form scaling laws. (2) The linear power model P_OP = a·P_TX
-    + b is a first-order approximation that ignores non-linear amplifier behavior and state-dependent
-    power savings. (3) The greedy nearest-to-gateway routing is suboptimal relative to full multi-path
-    routing, so the derived capacity is a lower bound. (4) The threshold is derived via Monte-Carlo simulation
-    rather than closed-form proof, so its location depends on simulation parameters (cell radius, interference
-    margin, gateway placement).
+  cost_paid: '(1) The analysis assumes uniform Poisson deployment and hexagonal-cell
+    symmetry; irregular or clustered deployments break the closed-form scaling laws.
+    (2) The linear power model P_OP = a·P_TX + b is a first-order approximation that
+    ignores non-linear amplifier behavior and state-dependent power savings. (3) The
+    greedy nearest-to-gateway routing is suboptimal relative to full multi-path routing,
+    so the derived capacity is a lower bound. (4) The threshold is derived via Monte-Carlo
+    simulation rather than closed-form proof, so its location depends on simulation
+    parameters (cell radius, interference margin, gateway placement).
 
     '
   preconditions:
-  - Nodes are deployed according to a spatially homogeneous stochastic process (e.g., Poisson point process)
-    over a bounded domain
-  - Each node has a finite isotropic transmission range r defining a connectivity neighborhood
-  - A fixed set of gateways exists and every node can reach at least one gateway via multi-hop relaying
-  - Simultaneous transmissions must respect a minimum interference-protection distance of (1+Δ)r
-  - Per-node power consumption is well-approximated by a linear function of transmission power
+  - Nodes are deployed according to a spatially homogeneous stochastic process (e.g.,
+    Poisson point process) over a bounded domain
+  - Each node has a finite isotropic transmission range r defining a connectivity
+    neighborhood
+  - A fixed set of gateways exists and every node can reach at least one gateway via
+    multi-hop relaying
+  - Simultaneous transmissions must respect a minimum interference-protection distance
+    of (1+Δ)r
+  - Per-node power consumption is well-approximated by a linear function of transmission
+    power
   failure_modes:
-  - Non-uniform or clustered node deployments invalidate the Poisson-based scaling of Y(n) and k(n), shifting
-    or eliminating the density threshold
-  - Highly directional or blockage-prone propagation channels break the isotropic interference model,
-    causing the protection distance to be misestimated
-  - If the greedy routing rule produces disconnected subgraphs (no qualifying next-hop exists), capacity
-    drops to zero for isolated nodes regardless of density
-  - When node count is very low (below the threshold), the capacity formula is dominated by the single-hop
-    regime and the multi-hop scaling law does not yet apply
-  - Non-linear or temperature-dependent power models cause the energy-efficiency curve to peak at a different
-    density than the capacity curve, decoupling the two thresholds
+  - Non-uniform or clustered node deployments invalidate the Poisson-based scaling
+    of Y(n) and k(n), shifting or eliminating the density threshold
+  - Highly directional or blockage-prone propagation channels break the isotropic
+    interference model, causing the protection distance to be misestimated
+  - If the greedy routing rule produces disconnected subgraphs (no qualifying next-hop
+    exists), capacity drops to zero for isolated nodes regardless of density
+  - When node count is very low (below the threshold), the capacity formula is dominated
+    by the single-hop regime and the multi-hop scaling law does not yet apply
+  - Non-linear or temperature-dependent power models cause the energy-efficiency curve
+    to peak at a different density than the capacity curve, decoupling the two thresholds
 sources:
 - id: ARXIV-1512.03143
   title: 5G Ultra-Dense Cellular Networks
@@ -204,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

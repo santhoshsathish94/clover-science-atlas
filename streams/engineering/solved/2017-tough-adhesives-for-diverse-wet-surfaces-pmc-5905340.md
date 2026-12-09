@@ -12,142 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 21dabcbdc890c0d71cb1d3684a852fd6ae42207bf57497998679cfa386afade1
-one_sentence_insight: A two-layer adhesive combining a positively charged bridging polymer for covalent
-  interfacial bonding with a dissipative double-network hydrogel matrix achieves adhesion energies exceeding
-  1000 J/m² on wet surfaces.
-the_trick: A bridging polymer (polyallylamine or chitosan) with primary amine groups penetrates into both
-  the hydrogel matrix and the target tissue, forming physical entanglements while its amines react with
-  carboxylic acid groups on both sides of the interface via EDC/sulfo-NHS coupling to form covalent bonds.
-  Simultaneously, the alginate-polyacrylamide double-network hydrogel dissipates enormous energy through
-  hysteresis as ionic bonds between alginate chains and calcium ions break in a crack-tip process zone.
-  The synergy of strong interfacial bonding and bulk energy dissipation is what unlocks superlative adhesion.
-counterfactual: Without the dual mechanism—using only a single-network hydrogel without interfacial bridging—the
-  adhesion energy drops dramatically because the material either lacks strong interfacial bonds or lacks
-  effective energy dissipation, leading to brittle cohesive failure. Removing either the bridging polymer
-  or the double-network matrix eliminates one of the two additive contributions to adhesion energy.
+one_sentence_insight: A two-layer adhesive combining a positively charged bridging
+  polymer for covalent interfacial bonding with a dissipative double-network hydrogel
+  matrix achieves adhesion energies exceeding 1000 J/m² on wet surfaces.
+the_trick: A bridging polymer (polyallylamine or chitosan) with primary amine groups
+  penetrates into both the hydrogel matrix and the target tissue, forming physical
+  entanglements while its amines react with carboxylic acid groups on both sides of
+  the interface via EDC/sulfo-NHS coupling to form covalent bonds. Simultaneously,
+  the alginate-polyacrylamide double-network hydrogel dissipates enormous energy through
+  hysteresis as ionic bonds between alginate chains and calcium ions break in a crack-tip
+  process zone. The synergy of strong interfacial bonding and bulk energy dissipation
+  is what unlocks superlative adhesion.
+counterfactual: Without the dual mechanism—using only a single-network hydrogel without
+  interfacial bridging—the adhesion energy drops dramatically because the material
+  either lacks strong interfacial bonds or lacks effective energy dissipation, leading
+  to brittle cohesive failure. Removing either the bridging polymer or the double-network
+  matrix eliminates one of the two additive contributions to adhesion energy.
 enabling_conditions:
-- Bridging polymer must carry high density of primary amine groups (polyallylamine or chitosan) to enable
-  both electrostatic attraction and covalent coupling with tissue carboxylic acids.
-- Coupling reagents EDC and sulfo-NHS must be present to catalyze covalent amide bond formation between
-  amines and carboxylic acids at the wet interface.
-- The hydrogel matrix must be a double-network (alginate + polyacrylamide) to provide sacrificial ionic
-  bond breaking for hysteresis-based energy dissipation.
-- Target surfaces must be permeable enough to allow bridging polymer penetration for physical entanglement
-  anchoring.
+- Bridging polymer must carry high density of primary amine groups (polyallylamine
+  or chitosan) to enable both electrostatic attraction and covalent coupling with
+  tissue carboxylic acids.
+- Coupling reagents EDC and sulfo-NHS must be present to catalyze covalent amide bond
+  formation between amines and carboxylic acids at the wet interface.
+- The hydrogel matrix must be a double-network (alginate + polyacrylamide) to provide
+  sacrificial ionic bond breaking for hysteresis-based energy dissipation.
+- Target surfaces must be permeable enough to allow bridging polymer penetration for
+  physical entanglement anchoring.
 problem_structure:
-  objects: 'Two-layer composite adhesive system: a bridging polymer surface layer (polyallylamine or chitosan)
-    and a bulk double-network hydrogel matrix (alginate-polyacrylamide), applied against a wet biological
-    tissue substrate with carboxylic acid-functionalized surfaces.'
-  unknown: The maximum achievable adhesion energy (in J/m²) between the adhesive and a wet, dynamic, blood-exposed
-    tissue surface, and the conditions under which interfacial bonding and bulk dissipation are simultaneously
-    maximized.
-  constraints: The adhesive must function on wet surfaces covered by water, blood, or mucus; must accommodate
-    dynamic tissue deformation (beating heart, stretching skin); must remain biocompatible in vivo; and
-    must form bonds through a water-laden interface where direct contact is blocked by hydration layers.
-  objective: Maximize adhesion energy by simultaneously optimizing interfacial bond strength (covalent
-    + electrostatic + physical entanglement) and bulk energy dissipation (hysteresis from sacrificial
-    bond breaking), rather than optimizing either mechanism in isolation.
-  regime: Wet, dynamic biological interfaces at physiological temperatures with blood exposure and cyclic
-    mechanical loading (tens of thousands of inflation-deflation cycles, strains up to 100%).
-  invariants: The additive decomposition of adhesion energy into interfacial bonding contribution and
-    bulk dissipation contribution; the requirement that primary amine groups on the bridging polymer react
-    with carboxylic acid groups on both sides of the interface; the necessity of sacrificial ionic bonds
-    in the hydrogel for hysteresis.
+  objects: 'Two-layer composite adhesive system: a bridging polymer surface layer
+    (polyallylamine or chitosan) and a bulk double-network hydrogel matrix (alginate-polyacrylamide),
+    applied against a wet biological tissue substrate with carboxylic acid-functionalized
+    surfaces.'
+  unknown: The maximum achievable adhesion energy (in J/m²) between the adhesive and
+    a wet, dynamic, blood-exposed tissue surface, and the conditions under which interfacial
+    bonding and bulk dissipation are simultaneously maximized.
+  constraints: The adhesive must function on wet surfaces covered by water, blood,
+    or mucus; must accommodate dynamic tissue deformation (beating heart, stretching
+    skin); must remain biocompatible in vivo; and must form bonds through a water-laden
+    interface where direct contact is blocked by hydration layers.
+  objective: Maximize adhesion energy by simultaneously optimizing interfacial bond
+    strength (covalent + electrostatic + physical entanglement) and bulk energy dissipation
+    (hysteresis from sacrificial bond breaking), rather than optimizing either mechanism
+    in isolation.
+  regime: Wet, dynamic biological interfaces at physiological temperatures with blood
+    exposure and cyclic mechanical loading (tens of thousands of inflation-deflation
+    cycles, strains up to 100%).
+  invariants: The additive decomposition of adhesion energy into interfacial bonding
+    contribution and bulk dissipation contribution; the requirement that primary amine
+    groups on the bridging polymer react with carboxylic acid groups on both sides
+    of the interface; the necessity of sacrificial ionic bonds in the hydrogel for
+    hysteresis.
 failed_attempts:
 - approach: Cyanoacrylate (Superglue) tissue adhesive
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Cyanoacrylate solidifies immediately upon water exposure and forms a rigid plastic matrix
-    incompatible with dynamic tissue movements, creating a brittle adhesive that cannot dissipate energy
-    under deformation.
+  why_it_failed: Cyanoacrylate solidifies immediately upon water exposure and forms
+    a rigid plastic matrix incompatible with dynamic tissue movements, creating a
+    brittle adhesive that cannot dissipate energy under deformation.
   span: s:003
 - approach: Commercial covalent adhesives (fibrin glue TISSEEL, PEG-based COSEAL)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These adhesives form covalent bonds with tissues but their matrix toughness remains on
-    the order of 10 J/m², insufficient to prevent cohesive failure under dynamic loading or on wet surfaces.
+  why_it_failed: These adhesives form covalent bonds with tissues but their matrix
+    toughness remains on the order of 10 J/m², insufficient to prevent cohesive failure
+    under dynamic loading or on wet surfaces.
   span: s:003
 - approach: Mussel-inspired and nanoparticle adhesives
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These adhesives rely solely on weak physical interactions such as van der Waals forces
-    and hydrogen bonding, capping adhesion energy at 1–10 J/m² and lacking any mechanism for strong covalent
-    interfacial bonding or bulk energy dissipation.
+  why_it_failed: These adhesives rely solely on weak physical interactions such as
+    van der Waals forces and hydrogen bonding, capping adhesion energy at 1–10 J/m²
+    and lacking any mechanism for strong covalent interfacial bonding or bulk energy
+    dissipation.
   span: s:003
 - approach: Single-network hydrogel adhesives (alginate alone or polyacrylamide alone)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Single-network hydrogels lack the dual sacrificial bond mechanism needed for effective
-    energy dissipation through hysteresis, resulting in weaker adhesion compared to the double-network
-    design.
+  why_it_failed: Single-network hydrogels lack the dual sacrificial bond mechanism
+    needed for effective energy dissipation through hysteresis, resulting in weaker
+    adhesion compared to the double-network design.
   span: s:007
 operator_interface:
   requires:
-  - A target surface bearing complementary reactive functional groups (or at minimum a permeable matrix
-    enabling physical interpenetration)
-  - A dissipative bulk matrix capable of sacrificial bond rupture under crack-tip stress
-  - A bridging agent with at least two distinct interaction modes (e.g., electrostatic + covalent, or
-    covalent + entanglement)
+  - A target surface bearing complementary reactive functional groups (or at minimum
+    a permeable matrix enabling physical interpenetration)
+  - A dissipative bulk matrix capable of sacrificial bond rupture under crack-tip
+    stress
+  - A bridging agent with at least two distinct interaction modes (e.g., electrostatic
+    + covalent, or covalent + entanglement)
   produces:
-  - Adhesion energy exceeding 100 J/m² on wet or dynamically deforming surfaces (orders of magnitude above
-    single-mechanism adhesives)
-  - Cohesive failure mode indicating interfacial bond strength exceeds bulk matrix strength
+  - Adhesion energy exceeding 100 J/m² on wet or dynamically deforming surfaces (orders
+    of magnitude above single-mechanism adhesives)
+  - Cohesive failure mode indicating interfacial bond strength exceeds bulk matrix
+    strength
   - Robustness to surface contaminants (blood, fluid films) that block direct contact
   conflicts_with:
-  - Surfaces lacking both reactive functional groups and permeability for physical interpenetration (e.g.,
-    dense inert oxide layers)
-  - Loading regimes where bulk matrix fracture toughness, not interfacial bonding, is the limiting factor
+  - Surfaces lacking both reactive functional groups and permeability for physical
+    interpenetration (e.g., dense inert oxide layers)
+  - Loading regimes where bulk matrix fracture toughness, not interfacial bonding,
+    is the limiting factor
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_mechanism_interface_bulk_synergy
-  abstract_form: 'Combine a surface-penetrating bridging agent that forms covalent and physical bonds
-    on both sides of an interface with a bulk matrix engineered for high hysteresis, so that interfacial
-    bond strength and bulk energy dissipation act synergistically rather than trade off against each other.
+  abstract_form: 'Combine a surface-penetrating bridging agent that forms covalent
+    and physical bonds on both sides of an interface with a bulk matrix engineered
+    for high hysteresis, so that interfacial bond strength and bulk energy dissipation
+    act synergistically rather than trade off against each other.
 
     '
-  before_state: 'Two surfaces (one rigid or semi-rigid, one compliant) separated by a fluid film or contaminated
-    layer; any adhesive applied to one side either bonds strongly but fractures brittlely (no energy dissipation)
-    or dissipates energy but bonds weakly (low interfacial adhesion).
+  before_state: 'Two surfaces (one rigid or semi-rigid, one compliant) separated by
+    a fluid film or contaminated layer; any adhesive applied to one side either bonds
+    strongly but fractures brittlely (no energy dissipation) or dissipates energy
+    but bonds weakly (low interfacial adhesion).
 
     '
-  obstacle: 'The interfacial bonding mechanism and the bulk energy-dissipation mechanism are structurally
-    incompatible when applied alone: strong covalent coupling produces a brittle matrix that cannot arrest
-    crack propagation, while a tough dissipative matrix lacks sufficient chemical affinity for the wet
-    interface, capping adhesion energy at ~10 J/m².
+  obstacle: 'The interfacial bonding mechanism and the bulk energy-dissipation mechanism
+    are structurally incompatible when applied alone: strong covalent coupling produces
+    a brittle matrix that cannot arrest crack propagation, while a tough dissipative
+    matrix lacks sufficient chemical affinity for the wet interface, capping adhesion
+    energy at ~10 J/m².
 
     '
-  transformation: 'Introduce a bridging polymer layer rich in complementary reactive groups that (a) penetrates
-    into both the bulk matrix and the target surface forming physical entanglements and (b) forms covalent
-    cross-links with carboxylic-acid-bearing groups on both sides of the interface via coupling chemistry,
-    thereby decoupling interfacial bond strength from bulk matrix toughness and allowing both to be independently
+  transformation: 'Introduce a bridging polymer layer rich in complementary reactive
+    groups that (a) penetrates into both the bulk matrix and the target surface forming
+    physical entanglements and (b) forms covalent cross-links with carboxylic-acid-bearing
+    groups on both sides of the interface via coupling chemistry, thereby decoupling
+    interfacial bond strength from bulk matrix toughness and allowing both to be independently
     maximized.
 
     '
-  invariant_exploited: 'Additive decomposition of total adhesion energy into interfacial bonding contribution
-    and bulk hysteresis contribution (E_total = E_bond + E_hyst); the two contributions are governed by
-    independent material design variables and do not saturate each other when the bridging layer is thin
-    relative to the bulk matrix.
+  invariant_exploited: 'Additive decomposition of total adhesion energy into interfacial
+    bonding contribution and bulk hysteresis contribution (E_total = E_bond + E_hyst);
+    the two contributions are governed by independent material design variables and
+    do not saturate each other when the bridging layer is thin relative to the bulk
+    matrix.
 
     '
-  cost_paid: 'Requires a two-step fabrication (bridging polymer deposition followed by bulk matrix casting),
-    additional coupling reagents (EDC/sulfo-NHS), and the bridging polymer must penetrate to sufficient
-    depth—penetration is limited by substrate permeability, reducing efficacy on dense impermeable surfaces.
+  cost_paid: 'Requires a two-step fabrication (bridging polymer deposition followed
+    by bulk matrix casting), additional coupling reagents (EDC/sulfo-NHS), and the
+    bridging polymer must penetrate to sufficient depth—penetration is limited by
+    substrate permeability, reducing efficacy on dense impermeable surfaces.
 
     '
   preconditions:
-  - Target surface must be permeable enough for bridging-polymer penetration or bear reactive functional
-    groups (amine, carboxyl) for covalent coupling
-  - Bulk matrix must contain a sacrificial bond population (e.g., ionic cross-links) that ruptures under
-    strain to dissipate energy
-  - Bridging polymer must carry at least two distinct interaction modes (e.g., electrostatic attraction
-    + covalent reactivity) to engage both sides of the interface
+  - Target surface must be permeable enough for bridging-polymer penetration or bear
+    reactive functional groups (amine, carboxyl) for covalent coupling
+  - Bulk matrix must contain a sacrificial bond population (e.g., ionic cross-links)
+    that ruptures under strain to dissipate energy
+  - Bridging polymer must carry at least two distinct interaction modes (e.g., electrostatic
+    attraction + covalent reactivity) to engage both sides of the interface
   failure_modes:
-  - On dense, impermeable, chemically inert surfaces lacking both reactive groups and permeability, the
-    bridging polymer cannot anchor, reverting to weak physical adsorption
-  - Under extreme loading where bulk matrix fracture toughness is the bottleneck, cohesive failure of
-    the matrix limits adhesion regardless of interfacial bond strength
-  - Bridging-polymer penetration depth is substrate-dependent; shallow penetration on low-permeability
-    tissues reduces entanglement contribution and adhesion energy
+  - On dense, impermeable, chemically inert surfaces lacking both reactive groups
+    and permeability, the bridging polymer cannot anchor, reverting to weak physical
+    adsorption
+  - Under extreme loading where bulk matrix fracture toughness is the bottleneck,
+    cohesive failure of the matrix limits adhesion regardless of interfacial bond
+    strength
+  - Bridging-polymer penetration depth is substrate-dependent; shallow penetration
+    on low-permeability tissues reduces entanglement contribution and adhesion energy
 sources:
 - id: PMC-5905340
   title: Tough adhesives for diverse wet surfaces
@@ -193,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

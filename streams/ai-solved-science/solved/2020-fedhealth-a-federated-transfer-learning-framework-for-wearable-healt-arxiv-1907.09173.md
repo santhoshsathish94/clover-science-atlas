@@ -12,148 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e8df10acc6b9ee2b63e4586be716c85b073f91b4e684a13f7d69b78b8fae94c9
-one_sentence_insight: FedHealth combines federated learning with encrypted parameter aggregation and transfer
-  learning via correlation alignment to build personalized wearable-healthcare models without ever sharing
-  raw user data.
-the_trick: Freeze the low-level convolutional and pooling layers of a shared cloud CNN—these capture domain-general
-  features like edge and motion detectors—and update only the higher fully-connected layers using a correlation
-  alignment loss that matches second-order statistics (covariance matrices) between source and target
-  domains. This lets each user personalize the model without accessing any other user's raw data, while
-  additively homomorphic encryption ensures the server aggregates model parameters without decrypting
-  individual contributions.
-counterfactual: Without the transfer learning stage, the common cloud model learns only coarse averaged
-  features and fails on fine-grained personalization for individual users. Without federated learning,
-  privacy regulations (GDPR, HIPAA) trap data in isolated islands, making collaborative model training
-  impossible in the first place.
+one_sentence_insight: FedHealth combines federated learning with encrypted parameter
+  aggregation and transfer learning via correlation alignment to build personalized
+  wearable-healthcare models without ever sharing raw user data.
+the_trick: Freeze the low-level convolutional and pooling layers of a shared cloud
+  CNN—these capture domain-general features like edge and motion detectors—and update
+  only the higher fully-connected layers using a correlation alignment loss that matches
+  second-order statistics (covariance matrices) between source and target domains.
+  This lets each user personalize the model without accessing any other user's raw
+  data, while additively homomorphic encryption ensures the server aggregates model
+  parameters without decrypting individual contributions.
+counterfactual: Without the transfer learning stage, the common cloud model learns
+  only coarse averaged features and fails on fine-grained personalization for individual
+  users. Without federated learning, privacy regulations (GDPR, HIPAA) trap data in
+  isolated islands, making collaborative model training impossible in the first place.
 enabling_conditions:
-- CNN architecture with clear low-level (convolutional/pooling) and high-level (fully-connected) layer
-  separation enabling selective freezing
-- Additively homomorphic encryption scheme allowing server-side aggregation of encrypted model parameters
-  without decryption
-- Availability of a server-side dataset to bootstrap the initial cloud model before federated distribution
-- Users have sufficient local data to fine-tune fully-connected layers after receiving the cloud model
+- CNN architecture with clear low-level (convolutional/pooling) and high-level (fully-connected)
+  layer separation enabling selective freezing
+- Additively homomorphic encryption scheme allowing server-side aggregation of encrypted
+  model parameters without decryption
+- Availability of a server-side dataset to bootstrap the initial cloud model before
+  federated distribution
+- Users have sufficient local data to fine-tune fully-connected layers after receiving
+  the cloud model
 problem_structure:
-  objects: A set of N organization-owned private datasets, each containing user-labeled sensor time-series
-    from wearable devices; a shared CNN with parameters Θ (convolutional weights, pooling, fully-connected
-    weights, biases); covariance matrices C_S and C_T representing second-order feature statistics of
-    source and target domains.
-  unknown: A personalized model parameterization Θ_u for each user that maximizes classification accuracy
-    within tolerance Δ of a centralized model trained on all data pooled together, without any organization
-    exposing raw data to others.
-  constraints: Raw user data must never leave its originating organization (GDPR/HIPAA compliance). The
-    server can only observe encrypted model parameters, not plaintext gradients. The cloud model must
-    generalize across heterogeneous users with different physical characteristics and activity patterns.
-  objective: Minimize per-user classification error (maximize accuracy, precision, recall, macro F1) on
-    activity recognition tasks while maintaining privacy guarantees through encrypted aggregation and
-    domain adaptation through correlation alignment.
-  regime: Finite-sample regime with 30 subjects (25 for cloud training, 5 isolated test users) on the
-    UCI Smartphone dataset; each user has a small number of labeled sensor samples, far too few to train
-    a deep model from scratch.
-  invariants: The additively homomorphic encryption property ⟨a⟩ + ⟨b⟩ = ⟨a+b⟩ is preserved across all
-    parameter aggregations. The low-level feature extractors (convolutional and pooling layers) remain
-    frozen and identical across all personalized models, ensuring a shared representational backbone.
+  objects: A set of N organization-owned private datasets, each containing user-labeled
+    sensor time-series from wearable devices; a shared CNN with parameters Θ (convolutional
+    weights, pooling, fully-connected weights, biases); covariance matrices C_S and
+    C_T representing second-order feature statistics of source and target domains.
+  unknown: A personalized model parameterization Θ_u for each user that maximizes
+    classification accuracy within tolerance Δ of a centralized model trained on all
+    data pooled together, without any organization exposing raw data to others.
+  constraints: Raw user data must never leave its originating organization (GDPR/HIPAA
+    compliance). The server can only observe encrypted model parameters, not plaintext
+    gradients. The cloud model must generalize across heterogeneous users with different
+    physical characteristics and activity patterns.
+  objective: Minimize per-user classification error (maximize accuracy, precision,
+    recall, macro F1) on activity recognition tasks while maintaining privacy guarantees
+    through encrypted aggregation and domain adaptation through correlation alignment.
+  regime: Finite-sample regime with 30 subjects (25 for cloud training, 5 isolated
+    test users) on the UCI Smartphone dataset; each user has a small number of labeled
+    sensor samples, far too few to train a deep model from scratch.
+  invariants: The additively homomorphic encryption property ⟨a⟩ + ⟨b⟩ = ⟨a+b⟩ is
+    preserved across all parameter aggregations. The low-level feature extractors
+    (convolutional and pooling layers) remain frozen and identical across all personalized
+    models, ensuring a shared representational backbone.
 failed_attempts:
-- approach: Traditional healthcare ML (SVMs, decision trees, HMMs) requiring centralized data aggregation
+- approach: Traditional healthcare ML (SVMs, decision trees, HMMs) requiring centralized
+    data aggregation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods require all user data to be pooled in one place, which is impossible when
-    data is siloed across organizations due to privacy regulations like GDPR and HIPAA, making the training
-    data fundamentally unobservable to any single entity.
+  why_it_failed: These methods require all user data to be pooled in one place, which
+    is impossible when data is siloed across organizations due to privacy regulations
+    like GDPR and HIPAA, making the training data fundamentally unobservable to any
+    single entity.
   span: s:004
-- approach: Standard federated learning (Google's approach) producing a single common server model
+- approach: Standard federated learning (Google's approach) producing a single common
+    server model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard federated learning solves data islanding but distributes a single common model
-    to all users that only learns coarse, averaged features, lacking the capacity to capture individual
-    user differences in physical characteristics and activity patterns needed for personalization.
+  why_it_failed: Standard federated learning solves data islanding but distributes
+    a single common model to all users that only learns coarse, averaged features,
+    lacking the capacity to capture individual user differences in physical characteristics
+    and activity patterns needed for personalization.
   span: s:012
-- approach: Deep transfer learning methods assuming access to both source and target raw training data
+- approach: Deep transfer learning methods assuming access to both source and target
+    raw training data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods require direct access to both source and target raw training data for domain
-    adaptation, which is not realistic in the federated setting where raw user data cannot be shared across
-    organizations due to privacy constraints.
+  why_it_failed: These methods require direct access to both source and target raw
+    training data for domain adaptation, which is not realistic in the federated setting
+    where raw user data cannot be shared across organizations due to privacy constraints.
   span: s:015
 operator_interface:
   requires:
-  - A deep network with a clear architectural split between low-level transferable feature extractors
-    and high-level task-specific heads
-  - Multiple data-holding parties whose raw data cannot be centrally pooled due to privacy or regulatory
-    constraints
-  - A shared source domain (cloud model) whose feature distribution differs from each target (user) domain
-  - A loss function compatible with second-order statistic alignment (covariance matrices must be computable
-    on both source and target feature spaces)
+  - A deep network with a clear architectural split between low-level transferable
+    feature extractors and high-level task-specific heads
+  - Multiple data-holding parties whose raw data cannot be centrally pooled due to
+    privacy or regulatory constraints
+  - A shared source domain (cloud model) whose feature distribution differs from each
+    target (user) domain
+  - A loss function compatible with second-order statistic alignment (covariance matrices
+    must be computable on both source and target feature spaces)
   produces:
-  - A personalized model per target party achieving accuracy within tolerance Δ of a centralized oracle,
-    without exposing any party's raw data
-  - An improved global cloud model aggregated from encrypted local updates, monotonically improving with
-    more participating parties
+  - A personalized model per target party achieving accuracy within tolerance Δ of
+    a centralized oracle, without exposing any party's raw data
+  - An improved global cloud model aggregated from encrypted local updates, monotonically
+    improving with more participating parties
   conflicts_with:
-  - Architectures lacking a clean low-level/high-level layer separation (e.g., shallow models, tree ensembles)
-    where the freeze-and-transfer split is undefined
-  - Target domains so distributionally distant from the source that second-order (covariance) alignment
-    is insufficient and higher-order moment matching is required
-  - Parties whose local data is too small or too non-IID for meaningful local SGD updates, causing encrypted
-    aggregation to degrade the cloud model
+  - Architectures lacking a clean low-level/high-level layer separation (e.g., shallow
+    models, tree ensembles) where the freeze-and-transfer split is undefined
+  - Target domains so distributionally distant from the source that second-order (covariance)
+    alignment is insufficient and higher-order moment matching is required
+  - Parties whose local data is too small or too non-IID for meaningful local SGD
+    updates, causing encrypted aggregation to degrade the cloud model
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a distributed learning problem into (1) a privacy-preserving aggregation stage
-    that combines encrypted parameter updates from N isolated parties into a shared source model, and
-    (2) a per-party personalization stage that freezes the shared low-level feature extractor and aligns
-    second-order statistics (covariance) of source and target feature distributions via a domain-transfer
-    loss, thereby reducing two independent obstacles—data islanding and personalization failure—into a
-    single two-phase pipeline.
+  abstract_form: 'Decompose a distributed learning problem into (1) a privacy-preserving
+    aggregation stage that combines encrypted parameter updates from N isolated parties
+    into a shared source model, and (2) a per-party personalization stage that freezes
+    the shared low-level feature extractor and aligns second-order statistics (covariance)
+    of source and target feature distributions via a domain-transfer loss, thereby
+    reducing two independent obstacles—data islanding and personalization failure—into
+    a single two-phase pipeline.
 
     '
-  before_state: 'N isolated data-holding parties, each with private local data D_i, and a shared server
-    with partial data D_S. No party can share raw data with any other. A single cloud model trained on
-    D_S serves all parties identically, ignoring per-party distributional shifts.
+  before_state: 'N isolated data-holding parties, each with private local data D_i,
+    and a shared server with partial data D_S. No party can share raw data with any
+    other. A single cloud model trained on D_S serves all parties identically, ignoring
+    per-party distributional shifts.
 
     '
-  obstacle: 'Two coupled obstructions: (a) privacy regulations prevent pooling raw data, so no centralized
-    training is possible; (b) even with a shared model, a single common model learns only coarse averaged
-    features and fails to capture per-party distributional idiosyncrasies, making personalization impossible
-    without access to other parties'' data.
+  obstacle: 'Two coupled obstructions: (a) privacy regulations prevent pooling raw
+    data, so no centralized training is possible; (b) even with a shared model, a
+    single common model learns only coarse averaged features and fails to capture
+    per-party distributional idiosyncrasies, making personalization impossible without
+    access to other parties'' data.
 
     '
-  transformation: 'Phase 1 (aggregation): Each party trains a local model on private data via SGD; encrypted
-    parameter vectors are uploaded and aggregated additively at the server using homomorphic encryption
-    (⟨a⟩+⟨b⟩=⟨a+b⟩), producing an improved shared source model without decrypting individual contributions.
-    Phase 2 (personalization): For each party, freeze the low-level feature extractor layers of the shared
-    model; update only the high-level layers with a correlation alignment loss η·‖C_S − C_T‖²_F that matches
-    second-order statistics between source and target feature distributions, enabling domain transfer
-    without raw source data access.
+  transformation: 'Phase 1 (aggregation): Each party trains a local model on private
+    data via SGD; encrypted parameter vectors are uploaded and aggregated additively
+    at the server using homomorphic encryption (⟨a⟩+⟨b⟩=⟨a+b⟩), producing an improved
+    shared source model without decrypting individual contributions. Phase 2 (personalization):
+    For each party, freeze the low-level feature extractor layers of the shared model;
+    update only the high-level layers with a correlation alignment loss η·‖C_S − C_T‖²_F
+    that matches second-order statistics between source and target feature distributions,
+    enabling domain transfer without raw source data access.
 
     '
-  invariant_exploited: 'Additive homomorphism of the encryption scheme (⟨a⟩+⟨b⟩=⟨a+b⟩) allows exact parameter
-    aggregation without decryption. The architectural invariant that low-level convolutional features
-    capture domain-general patterns (transferable across parties) while high-level fully-connected features
-    capture domain-specific patterns (requiring personalization) enables a clean freeze-and-adapt split.
+  invariant_exploited: 'Additive homomorphism of the encryption scheme (⟨a⟩+⟨b⟩=⟨a+b⟩)
+    allows exact parameter aggregation without decryption. The architectural invariant
+    that low-level convolutional features capture domain-general patterns (transferable
+    across parties) while high-level fully-connected features capture domain-specific
+    patterns (requiring personalization) enables a clean freeze-and-adapt split.
 
     '
-  cost_paid: 'Homomorphic encryption adds computational overhead to parameter aggregation (encryption/decryption
-    per parameter vector). Freezing low-level layers means the shared feature extractor cannot adapt to
-    target-specific low-level shifts. Correlation alignment matches only second-order statistics; higher-order
-    distributional mismatches remain uncorrected. The framework assumes a CNN-like architecture with clear
-    layer hierarchy, limiting applicability to architectures without such separation.
+  cost_paid: 'Homomorphic encryption adds computational overhead to parameter aggregation
+    (encryption/decryption per parameter vector). Freezing low-level layers means
+    the shared feature extractor cannot adapt to target-specific low-level shifts.
+    Correlation alignment matches only second-order statistics; higher-order distributional
+    mismatches remain uncorrected. The framework assumes a CNN-like architecture with
+    clear layer hierarchy, limiting applicability to architectures without such separation.
 
     '
   preconditions:
   - At least one server-side data source exists to bootstrap the initial cloud model
   - Each participating party has sufficient local data for meaningful local SGD training
-  - The model architecture admits a clean split between low-level (transferable) and high-level (task-specific)
-    layers
-  - Source and target feature distributions share enough structure that second-order (covariance) alignment
-    is informative
+  - The model architecture admits a clean split between low-level (transferable) and
+    high-level (task-specific) layers
+  - Source and target feature distributions share enough structure that second-order
+    (covariance) alignment is informative
   failure_modes:
-  - If all parties' data distributions are identical to the source, the personalization stage adds no
-    value and only incurs overhead
-  - If a party's local data is extremely small or highly non-IID, local SGD updates are noisy and encrypted
-    aggregation may degrade the cloud model
-  - If the architecture lacks a clear low-level/high-level boundary (e.g., attention-only or tree-based
-    models), the freeze-and-transfer strategy is undefined
-  - If domain shift is so large that covariance alignment cannot bridge it (e.g., different feature dimensionalities
-    or modalities), the correlation alignment loss fails to converge to a useful target
+  - If all parties' data distributions are identical to the source, the personalization
+    stage adds no value and only incurs overhead
+  - If a party's local data is extremely small or highly non-IID, local SGD updates
+    are noisy and encrypted aggregation may degrade the cloud model
+  - If the architecture lacks a clear low-level/high-level boundary (e.g., attention-only
+    or tree-based models), the freeze-and-transfer strategy is undefined
+  - If domain shift is so large that covariance alignment cannot bridge it (e.g.,
+    different feature dimensionalities or modalities), the correlation alignment loss
+    fails to converge to a useful target
 sources:
 - id: ARXIV-1907.09173
   title: 'FedHealth: A Federated Transfer Learning Framework for Wearable Healthcare'
@@ -198,6 +216,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

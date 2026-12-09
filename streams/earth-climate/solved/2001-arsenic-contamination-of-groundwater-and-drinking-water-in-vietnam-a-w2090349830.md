@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2090349830
 kind: solved_problem
-title: 'Arsenic Contamination of Groundwater and Drinking Water in Vietnam: A Human Health Threat'
+title: 'Arsenic Contamination of Groundwater and Drinking Water in Vietnam: A Human
+  Health Threat'
 year: 2001
 streams:
 - earth-climate
@@ -12,88 +13,105 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 32a5ab82c70dd6e16f9e1d1ff476af2d41701bd5615d0c8a525836d316e019e6
-one_sentence_insight: Arsenic in Hanoi groundwater is released when organic-rich peat creates anoxic conditions
-  that dissolve arsenic-bearing iron oxyhydroxides, a mechanism confirmed by a strong sediment arsenic-iron
-  correlation.
-the_trick: 'The researchers drilled sediment bore cores and found that extracted arsenic and extracted
-  iron concentrations correlated strongly (r² = 0.700, n = 64), identifying arsenic as bound to iron oxyhydroxide
-  phases. They then linked this to the hydrogeological setting: thick peat layers rich in natural organic
-  matter maintain anoxic conditions that drive reductive dissolution of those iron phases, releasing arsenic
-  into groundwater. Tritium dating of groundwater ages across districts explained the spatial pattern
-  of contamination by distinguishing modern Red River recharge from ancient stagnant water.'
-counterfactual: Without the iron-arsenic correlation and the anoxic reductive-dissolution mechanism, the
-  contamination source would have remained unexplained and only aeration/sand filtration—still leaving
-  50% of treated water above the 50 µg/L Vietnamese standard—would have been available as mitigation.
-  The spatial and seasonal variation in arsenic levels would have lacked any predictive framework.
+one_sentence_insight: Arsenic in Hanoi groundwater is released when organic-rich peat
+  creates anoxic conditions that dissolve arsenic-bearing iron oxyhydroxides, a mechanism
+  confirmed by a strong sediment arsenic-iron correlation.
+the_trick: 'The researchers drilled sediment bore cores and found that extracted arsenic
+  and extracted iron concentrations correlated strongly (r² = 0.700, n = 64), identifying
+  arsenic as bound to iron oxyhydroxide phases. They then linked this to the hydrogeological
+  setting: thick peat layers rich in natural organic matter maintain anoxic conditions
+  that drive reductive dissolution of those iron phases, releasing arsenic into groundwater.
+  Tritium dating of groundwater ages across districts explained the spatial pattern
+  of contamination by distinguishing modern Red River recharge from ancient stagnant
+  water.'
+counterfactual: Without the iron-arsenic correlation and the anoxic reductive-dissolution
+  mechanism, the contamination source would have remained unexplained and only aeration/sand
+  filtration—still leaving 50% of treated water above the 50 µg/L Vietnamese standard—would
+  have been available as mitigation. The spatial and seasonal variation in arsenic
+  levels would have lacked any predictive framework.
 enabling_conditions:
-- Comprehensive spatial sampling of 68 tubewells across 700 km² at ~10 km² density with three seasonal
-  campaigns
-- Sediment bore cores drilled to 12–40 m depth enabling paired arsenic-iron extraction analysis
+- Comprehensive spatial sampling of 68 tubewells across 700 km² at ~10 km² density
+  with three seasonal campaigns
+- Sediment bore cores drilled to 12–40 m depth enabling paired arsenic-iron extraction
+  analysis
 - Tritium dating to distinguish modern from ancient groundwater recharge ages
-- Identification of thick peat layers (up to 15% total organic carbon) maintaining anoxic conditions
-- Independent laboratory verification in Switzerland with 92–109% certified recovery rates
+- Identification of thick peat layers (up to 15% total organic carbon) maintaining
+  anoxic conditions
+- Independent laboratory verification in Switzerland with 92–109% certified recovery
+  rates
 problem_structure:
-  objects: Groundwater arsenic concentrations (µg/L), sediment-bound arsenic and iron concentrations (mg/kg),
-    iron oxyhydroxide phases in Quaternary sediments, peat-layer organic matter, tritium-dated groundwater
-    ages, and seasonal redox fluctuations across a 700 km² alluvial delta aquifer system.
-  unknown: The source mechanism and spatial distribution pattern of arsenic release into groundwater,
-    and whether standard treatment can reduce concentrations below regulatory thresholds.
-  constraints: Anoxic conditions maintained by natural organic matter in peat layers prevent oxidative
-    treatment; sediment arsenic content does not directly predict dissolved groundwater arsenic; geological
-    lithology varies considerably over short distances; seasonal water level swings of ~10 m drive redox
-    fluctuations.
-  objective: Identify the geochemical mechanism releasing arsenic into groundwater, map its spatial and
-    seasonal variation, and determine whether existing treatment methods can meet the 50 µg/L Vietnamese
-    standard or the 10 µg/L WHO guideline.
-  regime: Shallow alluvial aquifer (50–90 m Quaternary deposits) in a tropical monsoon climate with seasonal
-    redox cycling; sample regime of n = 64 sediment pairs and 68 tubewells across three campaigns spanning
-    September 1999 to May 2000.
-  invariants: Arsenic is associated with iron oxyhydroxide phases in sediments (r² = 0.700); anoxic conditions
-    are maintained by organic matter in peat; groundwater flow direction follows Red River gradient; peak
-    arsenic occurs at rainy-to-dry season transition.
+  objects: Groundwater arsenic concentrations (µg/L), sediment-bound arsenic and iron
+    concentrations (mg/kg), iron oxyhydroxide phases in Quaternary sediments, peat-layer
+    organic matter, tritium-dated groundwater ages, and seasonal redox fluctuations
+    across a 700 km² alluvial delta aquifer system.
+  unknown: The source mechanism and spatial distribution pattern of arsenic release
+    into groundwater, and whether standard treatment can reduce concentrations below
+    regulatory thresholds.
+  constraints: Anoxic conditions maintained by natural organic matter in peat layers
+    prevent oxidative treatment; sediment arsenic content does not directly predict
+    dissolved groundwater arsenic; geological lithology varies considerably over short
+    distances; seasonal water level swings of ~10 m drive redox fluctuations.
+  objective: Identify the geochemical mechanism releasing arsenic into groundwater,
+    map its spatial and seasonal variation, and determine whether existing treatment
+    methods can meet the 50 µg/L Vietnamese standard or the 10 µg/L WHO guideline.
+  regime: Shallow alluvial aquifer (50–90 m Quaternary deposits) in a tropical monsoon
+    climate with seasonal redox cycling; sample regime of n = 64 sediment pairs and
+    68 tubewells across three campaigns spanning September 1999 to May 2000.
+  invariants: Arsenic is associated with iron oxyhydroxide phases in sediments (r²
+    = 0.700); anoxic conditions are maintained by organic matter in peat; groundwater
+    flow direction follows Red River gradient; peak arsenic occurs at rainy-to-dry
+    season transition.
 failed_attempts:
-- approach: Standard aeration and sand filtration for iron removal in Hanoi water treatment plants
+- approach: Standard aeration and sand filtration for iron removal in Hanoi water
+    treatment plants
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Aeration and sand filtration reduced arsenic from raw groundwater levels of 15–430 µg/L
-    to treated water averages of 25–91 µg/L, but 50% of treated samples still exceeded the Vietnamese
-    Standard of 50 µg/L, meaning the treatment regime breaks down at the required concentration threshold.
+  why_it_failed: Aeration and sand filtration reduced arsenic from raw groundwater
+    levels of 15–430 µg/L to treated water averages of 25–91 µg/L, but 50% of treated
+    samples still exceeded the Vietnamese Standard of 50 µg/L, meaning the treatment
+    regime breaks down at the required concentration threshold.
   span: s:002
-- approach: Using sediment arsenic content as a direct predictor of groundwater arsenic contamination
+- approach: Using sediment arsenic content as a direct predictor of groundwater arsenic
+    contamination
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No correlation was observed between sediment-bound arsenic and dissolved arsenic in groundwater
-    from corresponding depths, indicating that sediment arsenic content alone cannot identify or predict
-    the contamination level in groundwater.
+  why_it_failed: No correlation was observed between sediment-bound arsenic and dissolved
+    arsenic in groundwater from corresponding depths, indicating that sediment arsenic
+    content alone cannot identify or predict the contamination level in groundwater.
   span: s:019
 - approach: Applying oxidative treatment to remove arsenic under anoxic aquifer conditions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Naturally anoxic conditions maintained by natural organic matter in peat layers up to
-    15% total organic carbon and often over 10 m thick prevented oxidative treatment from being effective,
-    as the observable redox state of the system was locked in a reduced regime.
+  why_it_failed: Naturally anoxic conditions maintained by natural organic matter
+    in peat layers up to 15% total organic carbon and often over 10 m thick prevented
+    oxidative treatment from being effective, as the observable redox state of the
+    system was locked in a reduced regime.
   span: s:021
 operator_interface:
   requires:
-  - Spatially distributed sampling grid with sufficient density to resolve heterogeneity (≥1 sample per
-    ~10 km² in this case)
-  - Paired measurements of at least two phases (solid sediment and dissolved aqueous) at corresponding
-    locations and depths
-  - Presence of a redox-active mineral phase whose dissolution state can shift with environmental conditions
+  - Spatially distributed sampling grid with sufficient density to resolve heterogeneity
+    (≥1 sample per ~10 km² in this case)
+  - Paired measurements of at least two phases (solid sediment and dissolved aqueous)
+    at corresponding locations and depths
+  - Presence of a redox-active mineral phase whose dissolution state can shift with
+    environmental conditions
   - Independent tracer or dating method to distinguish modern vs. ancient fluid parcels
   produces:
-  - A mechanistic attribution linking dissolved contaminant concentration to a specific mineral-phase
-    dissolution pathway
-  - Spatial and temporal maps of contamination risk conditioned on hydrogeological sub-regimes
+  - A mechanistic attribution linking dissolved contaminant concentration to a specific
+    mineral-phase dissolution pathway
+  - Spatial and temporal maps of contamination risk conditioned on hydrogeological
+    sub-regimes
   - Quantified treatment inadequacy under the identified mechanism
   conflicts_with:
-  - Systems where the contaminant has no strong correlation with any single redox-active mineral phase
+  - Systems where the contaminant has no strong correlation with any single redox-active
+    mineral phase
   - Aquifers with negligible organic matter content (no reductive driver)
   - Extremely short sampling windows that cannot resolve seasonal redox cycling
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: multiphase_correlative_diagnosis
-  abstract_form: 'Identify a hidden contaminant-release mechanism by establishing a strong
+  abstract_form: 'Identify a hidden contaminant-release mechanism by establishing
+    a strong
 
     statistical correlation between a dissolved-phase analyte and a solid-phase
 
@@ -104,7 +122,8 @@ operator_card:
     seasonal cycling) modulate the release rate from the host phase.
 
     '
-  before_state: 'A dissolved contaminant exceeds safety thresholds in a fluid system with
+  before_state: 'A dissolved contaminant exceeds safety thresholds in a fluid system
+    with
 
     complex, heterogeneous lithology. The contaminant''s source phase and release
 
@@ -126,7 +145,8 @@ operator_card:
     fluid age, organic content, and mineralogy further obscures the mechanism.
 
     '
-  transformation: '(1) Establish a cross-phase correlation (extracted solid-phase analyte vs.
+  transformation: '(1) Establish a cross-phase correlation (extracted solid-phase
+    analyte vs.
 
     extracted co-occurring host mineral, r² = 0.700, n = 64) to identify the
 
@@ -141,7 +161,8 @@ operator_card:
     regulatory thresholds across multiple facilities and seasons.
 
     '
-  invariant_exploited: 'The strong statistical association between two elements (analyte and host
+  invariant_exploited: 'The strong statistical association between two elements (analyte
+    and host
 
     mineral) across a large sample set acts as a fingerprint invariant: despite
 
@@ -172,24 +193,28 @@ operator_card:
 
     '
   preconditions:
-  - At least two phases (solid and dissolved) must be samplable at corresponding locations and depths
-  - A candidate host mineral phase must exist whose dissolution or precipitation is sensitive to environmental
-    redox or pH conditions
+  - At least two phases (solid and dissolved) must be samplable at corresponding locations
+    and depths
+  - A candidate host mineral phase must exist whose dissolution or precipitation is
+    sensitive to environmental redox or pH conditions
   - Spatial sampling density must be sufficient to resolve sub-basin heterogeneity
-  - An independent tracer or dating method must be available to distinguish fluid parcels of different
-    ages
+  - An independent tracer or dating method must be available to distinguish fluid
+    parcels of different ages
   failure_modes:
-  - If the contaminant is not strongly associated with any single redox-active mineral phase, the cross-phase
-    correlation will be weak and the mechanism will remain unidentified
-  - If organic matter content is negligible, reductive dissolution is not the dominant release pathway
-    and the identified mechanism will not apply
-  - If sampling is too sparse or too short in duration, seasonal redox cycling and spatial heterogeneity
-    will be aliased, producing spurious correlations
-  - If multiple independent release mechanisms operate simultaneously (e.g., reductive dissolution AND
-    sulfide oxidation), the single-correlation approach will conflate them and yield an incomplete diagnosis
+  - If the contaminant is not strongly associated with any single redox-active mineral
+    phase, the cross-phase correlation will be weak and the mechanism will remain
+    unidentified
+  - If organic matter content is negligible, reductive dissolution is not the dominant
+    release pathway and the identified mechanism will not apply
+  - If sampling is too sparse or too short in duration, seasonal redox cycling and
+    spatial heterogeneity will be aliased, producing spurious correlations
+  - If multiple independent release mechanisms operate simultaneously (e.g., reductive
+    dissolution AND sulfide oxidation), the single-correlation approach will conflate
+    them and yield an incomplete diagnosis
 sources:
 - id: W2090349830
-  title: 'Arsenic Contamination of Groundwater and Drinking Water in Vietnam: A Human Health Threat'
+  title: 'Arsenic Contamination of Groundwater and Drinking Water in Vietnam: A Human
+    Health Threat'
   url: https://doi.org/10.1021/es010027y
 solves:
 - P-arsenic-contamination-of-groundwater-and-drinking-water-
@@ -235,6 +260,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

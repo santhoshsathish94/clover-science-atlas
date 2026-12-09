@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4059935
 kind: solved_problem
-title: Printing three-dimensional tissue analogues with decellularized extracellular matrix bioink
+title: Printing three-dimensional tissue analogues with decellularized extracellular
+  matrix bioink
 year: 2014
 streams:
 - engineering
@@ -12,154 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 19083867a9cfaa9619844d2a66fbcfdb15b3cd1150ab1b08b9a6d858d48a1942
-one_sentence_insight: Pepsin-solubilized dECM becomes a thermally reversible shear-thinning pre-gel that
-  prints living cells at low temperature and gelates at body temperature without toxic cross-linkers.
-the_trick: Pepsin cleaves collagen telopeptide regions, allowing dECM to dissolve in dilute acetic acid
-  at 3% concentration; adjusting pH to physiological range while keeping temperature below 10 °C converts
-  the acidic sol into a pre-gel that stays liquid below 15 °C and self-cross-links within 30 min at 37
-  °C. This thermal gelation window eliminates any need for photo-crosslinkers or chemical agents that
-  would kill encapsulated cells during printing.
-counterfactual: Without the thermal gelation window, cells would need to survive chemical cross-linking
-  or UV exposure during printing, or the bioink would need to be pre-gelled—both destroying cell viability
-  or preventing layer-by-layer deposition of living constructs.
+one_sentence_insight: Pepsin-solubilized dECM becomes a thermally reversible shear-thinning
+  pre-gel that prints living cells at low temperature and gelates at body temperature
+  without toxic cross-linkers.
+the_trick: Pepsin cleaves collagen telopeptide regions, allowing dECM to dissolve
+  in dilute acetic acid at 3% concentration; adjusting pH to physiological range while
+  keeping temperature below 10 °C converts the acidic sol into a pre-gel that stays
+  liquid below 15 °C and self-cross-links within 30 min at 37 °C. This thermal gelation
+  window eliminates any need for photo-crosslinkers or chemical agents that would
+  kill encapsulated cells during printing.
+counterfactual: Without the thermal gelation window, cells would need to survive chemical
+  cross-linking or UV exposure during printing, or the bioink would need to be pre-gelled—both
+  destroying cell viability or preventing layer-by-layer deposition of living constructs.
 enabling_conditions:
-- dECM must retain sufficient intact collagen triple-helix regions (telopeptides removed but helical domains
-  preserved) so that thermal gelation can reform fibrils at 37 °C.
-- Temperature must be held below 10 °C during pH neutralization and below 15 °C during printing to prevent
-  premature gelation.
-- Shear-thinning rheology must be maintained so viscosity drops under nozzle shear (0.64–2.048 s⁻¹) yet
-  recovers post-deposition to hold printed geometry.
-- Decellularization must achieve ~98% DNA removal to avoid immune response while preserving ECM protein
-  architecture.
-- Osmotic balance must be maintained by adding 10× concentrated culture media at 1/10th volume when encapsulating
-  cells.
+- dECM must retain sufficient intact collagen triple-helix regions (telopeptides removed
+  but helical domains preserved) so that thermal gelation can reform fibrils at 37
+  °C.
+- Temperature must be held below 10 °C during pH neutralization and below 15 °C during
+  printing to prevent premature gelation.
+- Shear-thinning rheology must be maintained so viscosity drops under nozzle shear
+  (0.64–2.048 s⁻¹) yet recovers post-deposition to hold printed geometry.
+- Decellularization must achieve ~98% DNA removal to avoid immune response while preserving
+  ECM protein architecture.
+- Osmotic balance must be maintained by adding 10× concentrated culture media at 1/10th
+  volume when encapsulating cells.
 problem_structure:
-  objects: Tissue-specific decellularized extracellular matrix (dECM) derived from adipose, cartilage,
-    or heart tissue; living cells (hASCs, hTMSCs, myoblasts) at 1–5 × 10⁶ cells/mL; acetic acid solvent
-    system; pepsin enzyme; NaOH for pH adjustment.
-  unknown: A printable bioink formulation and printing protocol that simultaneously achieves high cell
-    viability (>95%), shape fidelity (no separation for 14 days), and tissue-specific gene expression
-    without chemical cross-linking.
-  constraints: Cells must survive shear stress during extrusion (shear rate <2.048 s⁻¹ through 250 μm
-    nozzle); bioink must remain liquid below 15 °C but gel within 30 min at 37 °C; pH must reach physiological
-    range without triggering premature gelation; residual DNA must be minimized to avoid immunogenicity.
-  objective: Maximize cell viability post-printing while achieving tissue-specific lineage-appropriate
-    gene expression (adipogenic, chondrogenic, or myogenic markers) in a 3D printed construct with structural
-    stability.
-  regime: Physiological temperature range (37 °C), near-physiological pH (7.2–7.4), low-shear laminar
-    extrusion regime, millimeter-scale 3D constructs with cellular-scale resolution.
-  invariants: ECM protein composition and topology are preserved through decellularization and solubilization;
-    collagen triple-helix domains remain intact after telopeptide cleavage; thermal gelation is reversible
-    and reproducible across tissue types; cell viability remains above 95% with no detectable apoptosis
-    increase relative to unprinted controls.
+  objects: Tissue-specific decellularized extracellular matrix (dECM) derived from
+    adipose, cartilage, or heart tissue; living cells (hASCs, hTMSCs, myoblasts) at
+    1–5 × 10⁶ cells/mL; acetic acid solvent system; pepsin enzyme; NaOH for pH adjustment.
+  unknown: A printable bioink formulation and printing protocol that simultaneously
+    achieves high cell viability (>95%), shape fidelity (no separation for 14 days),
+    and tissue-specific gene expression without chemical cross-linking.
+  constraints: Cells must survive shear stress during extrusion (shear rate <2.048
+    s⁻¹ through 250 μm nozzle); bioink must remain liquid below 15 °C but gel within
+    30 min at 37 °C; pH must reach physiological range without triggering premature
+    gelation; residual DNA must be minimized to avoid immunogenicity.
+  objective: Maximize cell viability post-printing while achieving tissue-specific
+    lineage-appropriate gene expression (adipogenic, chondrogenic, or myogenic markers)
+    in a 3D printed construct with structural stability.
+  regime: Physiological temperature range (37 °C), near-physiological pH (7.2–7.4),
+    low-shear laminar extrusion regime, millimeter-scale 3D constructs with cellular-scale
+    resolution.
+  invariants: ECM protein composition and topology are preserved through decellularization
+    and solubilization; collagen triple-helix domains remain intact after telopeptide
+    cleavage; thermal gelation is reversible and reproducible across tissue types;
+    cell viability remains above 95% with no detectable apoptosis increase relative
+    to unprinted controls.
 failed_attempts:
-- approach: Single-component hydrogels (collagen alone or alginate) used as bioink materials
+- approach: Single-component hydrogels (collagen alone or alginate) used as bioink
+    materials
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simplified single-component hydrogels cannot represent the compositional and topological
-    complexity of natural ECM, so encapsulated cells fail to exhibit tissue-specific behaviors seen in
-    vivo because they lack the unique molecular cues and receptor-ligand interactions of their parent
-    tissue.
+  why_it_failed: Simplified single-component hydrogels cannot represent the compositional
+    and topological complexity of natural ECM, so encapsulated cells fail to exhibit
+    tissue-specific behaviors seen in vivo because they lack the unique molecular
+    cues and receptor-ligand interactions of their parent tissue.
   span: s:002
 - approach: Synthetic or single-component ECM materials for extrusion-based bioprinting
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Synthetic or single-component materials fail to provide the tissue-specific signals conveyed
-    through receptor-ligand interactions and mechanical signaling events that direct stem cell differentiation,
-    making them unable to recreate the microenvironment with cell-cell connections and three-dimensional
-    organization typical of living tissues.
+  why_it_failed: Synthetic or single-component materials fail to provide the tissue-specific
+    signals conveyed through receptor-ligand interactions and mechanical signaling
+    events that direct stem cell differentiation, making them unable to recreate the
+    microenvironment with cell-cell connections and three-dimensional organization
+    typical of living tissues.
   span: s:005
-- approach: Raw dECM solutions used directly as bioink without solubilization and pH control
+- approach: Raw dECM solutions used directly as bioink without solubilization and
+    pH control
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Raw dECM solutions are highly acidic (pH 2.8–3) and would kill cells if used directly,
-    yet neutralizing the pH causes premature gelation, creating a discontinuous processing window where
-    no stable, cell-compatible liquid state exists between the acidic sol and the gelated solid.
+  why_it_failed: Raw dECM solutions are highly acidic (pH 2.8–3) and would kill cells
+    if used directly, yet neutralizing the pH causes premature gelation, creating
+    a discontinuous processing window where no stable, cell-compatible liquid state
+    exists between the acidic sol and the gelated solid.
   span: s:030
-- approach: Post-print chemical or photo-crosslinking of hydrogel bioinks containing cells
+- approach: Post-print chemical or photo-crosslinking of hydrogel bioinks containing
+    cells
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Chemical cross-linkers and UV exposure required to solidify printed constructs damage
-    or kill encapsulated cells, destroying viability and preventing the creation of living tissue constructs
-    with functional cells.
+  why_it_failed: Chemical cross-linkers and UV exposure required to solidify printed
+    constructs damage or kill encapsulated cells, destroying viability and preventing
+    the creation of living tissue constructs with functional cells.
   span: s:014
 operator_interface:
   requires:
-  - A source material whose molecular architecture can be enzymatically disassembled into a soluble precursor
-    while preserving functional signaling motifs
-  - A temperature-dependent phase-transition window (sol below threshold, gel above) in the processed
-    precursor
-  - A deposition process generating shear rates low enough to preserve encapsulated functional units
+  - A source material whose molecular architecture can be enzymatically disassembled
+    into a soluble precursor while preserving functional signaling motifs
+  - A temperature-dependent phase-transition window (sol below threshold, gel above)
+    in the processed precursor
+  - A deposition process generating shear rates low enough to preserve encapsulated
+    functional units
   produces:
-  - A spatially patterned 3D construct whose material matrix encodes source-specific functional cues that
-    drive context-appropriate emergent behavior in encapsulated units
-  - A construct stable post-deposition without external mechanical support after a fixed thermal settling
-    period
+  - A spatially patterned 3D construct whose material matrix encodes source-specific
+    functional cues that drive context-appropriate emergent behavior in encapsulated
+    units
+  - A construct stable post-deposition without external mechanical support after a
+    fixed thermal settling period
   conflicts_with:
-  - Source materials lacking a thermally reversible sol-gel transition in a biocompatible temperature
-    range
-  - Deposition processes requiring shear rates above the bioink's shear-thinning recovery threshold
-  - Applications requiring immediate structural rigidity before the thermal gelation settling period completes
+  - Source materials lacking a thermally reversible sol-gel transition in a biocompatible
+    temperature range
+  - Deposition processes requiring shear rates above the bioink's shear-thinning recovery
+    threshold
+  - Applications requiring immediate structural rigidity before the thermal gelation
+    settling period completes
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: phase_transition_gated_material_state
-  abstract_form: 'A material is enzymatically reduced to a soluble precursor whose phase state is gated
-    by temperature—liquid below a critical threshold, self-supporting solid above it—enabling low-stress
-    spatial deposition of functional units followed by autonomous structural consolidation without chemical
-    cross-linking.
+  abstract_form: 'A material is enzymatically reduced to a soluble precursor whose
+    phase state is gated by temperature—liquid below a critical threshold, self-supporting
+    solid above it—enabling low-stress spatial deposition of functional units followed
+    by autonomous structural consolidation without chemical cross-linking.
 
     '
-  before_state: 'A complex structured material containing both a functional scaffold and embedded cellular/functional
-    units, where the scaffold cannot be directly processed without destroying the units, and simplified
-    substitutes lack the scaffold''s capacity to drive context-appropriate emergent behavior.
+  before_state: 'A complex structured material containing both a functional scaffold
+    and embedded cellular/functional units, where the scaffold cannot be directly
+    processed without destroying the units, and simplified substitutes lack the scaffold''s
+    capacity to drive context-appropriate emergent behavior.
 
     '
-  obstacle: 'The material''s native processing conditions (extreme pH, harsh chemistry, or high mechanical
-    stress) are incompatible with the survival of the functional units it must deliver, and simplified
-    replacement materials cannot reproduce the scaffold''s capacity to direct tissue-specific or context-specific
-    functional outcomes.
+  obstacle: 'The material''s native processing conditions (extreme pH, harsh chemistry,
+    or high mechanical stress) are incompatible with the survival of the functional
+    units it must deliver, and simplified replacement materials cannot reproduce the
+    scaffold''s capacity to direct tissue-specific or context-specific functional
+    outcomes.
 
     '
-  transformation: 'Selective enzymatic cleavage of structural cross-links (telopeptide regions) dissolves
-    the scaffold into a soluble precursor; pH adjustment to a biocompatible range while maintaining sub-threshold
-    temperature yields a shear-thinning sol that flows under low-stress deposition and undergoes spontaneous
-    physical re-cross-linking (gelation) upon warming above the phase-transition threshold, recovering
-    the scaffold''s functional signaling motifs in a spatially patterned 3D architecture.
+  transformation: 'Selective enzymatic cleavage of structural cross-links (telopeptide
+    regions) dissolves the scaffold into a soluble precursor; pH adjustment to a biocompatible
+    range while maintaining sub-threshold temperature yields a shear-thinning sol
+    that flows under low-stress deposition and undergoes spontaneous physical re-cross-linking
+    (gelation) upon warming above the phase-transition threshold, recovering the scaffold''s
+    functional signaling motifs in a spatially patterned 3D architecture.
 
     '
-  invariant_exploited: 'The self-assembly thermodynamics of the cleaved structural motifs are preserved
-    through enzymatic processing: the hydrogen-bonding and hydrophobic interactions that drive spontaneous
-    fibril re-formation at physiological temperature are an intrinsic property of the molecular architecture
-    and survive decellularization and solubilization, enabling a reversible sol-gel phase transition gated
-    solely by temperature.
+  invariant_exploited: 'The self-assembly thermodynamics of the cleaved structural
+    motifs are preserved through enzymatic processing: the hydrogen-bonding and hydrophobic
+    interactions that drive spontaneous fibril re-formation at physiological temperature
+    are an intrinsic property of the molecular architecture and survive decellularization
+    and solubilization, enabling a reversible sol-gel phase transition gated solely
+    by temperature.
 
     '
-  cost_paid: 'Strict temperature control (<10 °C during pH adjustment, <15 °C during deposition) to prevent
-    premature phase transition; a 30-minute undisturbed settling period at physiological temperature for
-    gelation; variable viscosity across source materials (spanning ~8× range) requiring material-specific
-    deposition parameter tuning; enzymatic processing time (~48 h for complete solubilization).
+  cost_paid: 'Strict temperature control (<10 °C during pH adjustment, <15 °C during
+    deposition) to prevent premature phase transition; a 30-minute undisturbed settling
+    period at physiological temperature for gelation; variable viscosity across source
+    materials (spanning ~8× range) requiring material-specific deposition parameter
+    tuning; enzymatic processing time (~48 h for complete solubilization).
 
     '
   preconditions:
-  - Source material's structural motifs must undergo a thermally reversible sol-gel transition within
-    a biocompatible temperature range after enzymatic disassembly
-  - Encapsulated functional units must tolerate the sub-threshold processing temperature and low-shear
-    deposition conditions
-  - Source material must be available in sufficient quantity and homogeneity to yield consistent precursor
-    rheology
+  - Source material's structural motifs must undergo a thermally reversible sol-gel
+    transition within a biocompatible temperature range after enzymatic disassembly
+  - Encapsulated functional units must tolerate the sub-threshold processing temperature
+    and low-shear deposition conditions
+  - Source material must be available in sufficient quantity and homogeneity to yield
+    consistent precursor rheology
   failure_modes:
-  - Source materials whose ECM composition lacks sufficient thermally responsive structural motifs (e.g.,
-    low collagen content or high non-thermal cross-linking density) fail to form a stable gel at physiological
-    temperature
-  - Temperature excursions above the sol-gel threshold during preparation or deposition cause premature
-    gelation, clogging deposition nozzles and destroying spatial patterning
-  - Shear rates exceeding the bioink's shear-thinning recovery threshold cause irreversible structural
-    breakdown or functional unit damage
-  - pH adjustment outside the sub-threshold temperature window triggers uncontrolled gelation during precursor
-    preparation
+  - Source materials whose ECM composition lacks sufficient thermally responsive structural
+    motifs (e.g., low collagen content or high non-thermal cross-linking density)
+    fail to form a stable gel at physiological temperature
+  - Temperature excursions above the sol-gel threshold during preparation or deposition
+    cause premature gelation, clogging deposition nozzles and destroying spatial patterning
+  - Shear rates exceeding the bioink's shear-thinning recovery threshold cause irreversible
+    structural breakdown or functional unit damage
+  - pH adjustment outside the sub-threshold temperature window triggers uncontrolled
+    gelation during precursor preparation
 sources:
 - id: PMC-4059935
-  title: Printing three-dimensional tissue analogues with decellularized extracellular matrix bioink
+  title: Printing three-dimensional tissue analogues with decellularized extracellular
+    matrix bioink
   url: https://doi.org/10.1038/ncomms4935
 solves:
 - P-printing-three-dimensional-tissue-analogues-with-decellu
@@ -202,6 +224,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,152 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b76ab95b9f18692a5ba446d59431ed8b38490ac275238c82cfe9d12c292b1692
-one_sentence_insight: Membrane curvature shifts local pH at amphiphilic vesicle surfaces because surface
-  charge-regulation equilibria couple self-consistently to the electrostatic potential, and this coupling
-  depends on vesicle radius, salt concentration, and adsorption parameters.
+one_sentence_insight: Membrane curvature shifts local pH at amphiphilic vesicle surfaces
+  because surface charge-regulation equilibria couple self-consistently to the electrostatic
+  potential, and this coupling depends on vesicle radius, salt concentration, and
+  adsorption parameters.
 the_trick: Couple a Frumkin-Fowler-Guggenheim adsorption isotherm for surface protonation/deprotonation
-  to the Poisson-Boltzmann (or linearized Debye-Hückel) electrostatic free energy, then minimize the total
-  free energy to obtain self-consistent boundary conditions that determine both the surface charge density
-  and the local electrostatic potential simultaneously. This keeps the charge-regulation response fully
-  non-linear while solving the electrostatic problem for a curved, finite-thickness vesicle with permeable,
+  to the Poisson-Boltzmann (or linearized Debye-Hückel) electrostatic free energy,
+  then minimize the total free energy to obtain self-consistent boundary conditions
+  that determine both the surface charge density and the local electrostatic potential
+  simultaneously. This keeps the charge-regulation response fully non-linear while
+  solving the electrostatic problem for a curved, finite-thickness vesicle with permeable,
   solvent-accessible surfaces.
-counterfactual: Without charge regulation—i.e., fixing surface charge density a priori—the electrostatic
-  free energy shows only a trivial quadratic curvature dependence and cannot capture how curvature reshapes
-  the local pH profile or how surface charging responds to the local potential it creates. Prior linearized
-  treatments miss the non-linear coupling between surface charging and electrostatics entirely.
+counterfactual: Without charge regulation—i.e., fixing surface charge density a priori—the
+  electrostatic free energy shows only a trivial quadratic curvature dependence and
+  cannot capture how curvature reshapes the local pH profile or how surface charging
+  responds to the local potential it creates. Prior linearized treatments miss the
+  non-linear coupling between surface charging and electrostatics entirely.
 enabling_conditions:
-- Spherical vesicle geometry with well-defined inner and outer radii (R and R+w) allowing radial symmetry
-- Proton concentration much lower than salt concentration so protons do not contribute to the electrostatic
-  potential profile
-- Continuum macroscopic electrostatics valid (PB or DH regime) with membrane dielectric constant ε_p ≈
-  5
-- Surface charge-regulation sites describable by a two-parameter Frumkin-Fowler-Guggenheim isotherm (adsorption
-  energy α, inter-site interaction χ)
-- Membrane surfaces permeable to solvent and mobile ions, with no mobile charges inside the hydrophobic
-  core
+- Spherical vesicle geometry with well-defined inner and outer radii (R and R+w) allowing
+  radial symmetry
+- Proton concentration much lower than salt concentration so protons do not contribute
+  to the electrostatic potential profile
+- Continuum macroscopic electrostatics valid (PB or DH regime) with membrane dielectric
+  constant ε_p ≈ 5
+- Surface charge-regulation sites describable by a two-parameter Frumkin-Fowler-Guggenheim
+  isotherm (adsorption energy α, inter-site interaction χ)
+- Membrane surfaces permeable to solvent and mobile ions, with no mobile charges inside
+  the hydrophobic core
 problem_structure:
-  objects: Spherical amphiphilic vesicle with inner radius R, outer radius R+w, and two monolayer surfaces
-    carrying charge densities σ₁ and σ₂ governed by protonation/deprotonation equilibria; radially varying
-    mean-field electrostatic potential ψ(r); bulk salt concentration setting Debye screening length κ_D⁻¹;
-    surface charge-regulation parameters (adsorption energy α, inter-site interaction χ, site density
-    n₀, saturation charge σ₀).
-  unknown: The self-consistent local pH profile pH(r) at and around the curved membrane, specifically
-    the pH shifts ΔpH_out, ΔpH_in, and ΔpH_m at the outer surface, inner surface, and membrane interior
-    relative to bulk pH⁰, as functions of curvature (R), Debye length (κ_D), and charge-regulation parameters
-    (α, χ).
-  constraints: Surface charge density σ_i is not fixed but determined by a non-linear adsorption isotherm
-    coupled to the local potential ψ(R_i); the electrostatic potential must satisfy the PB (or DH) equation
-    in bulk regions and Laplace equation inside the membrane; boundary conditions at each surface link
-    σ_i to ∂ψ/∂r via Gauss's law and to η_i via the FFG isotherm; charge-symmetric model restricts σ ∈
-    [−σ₀, +σ₀], charge-asymmetric model restricts σ ∈ [−σ₀, 0].
-  objective: Minimize the total free energy (electrostatic + charge-regulation) with respect to both the
-    electrostatic field ψ(r) and the surface site occupancies η_i, yielding self-consistent surface charge
-    densities and the full spatial pH profile.
-  regime: Spherical geometry with arbitrary curvature (not restricted to small-curvature expansion); Debye-Hückel
-    limit valid for βe₀ψ ≪ 1 but full PB used for quantitative accuracy; physiological salt concentrations
-    (κ_D⁻¹ ~ 1 nm); pH shifts can be large (several units) when α and χ are large.
-  invariants: Total system electroneutrality (bulk salt concentration sets the screening); the Boltzmann
-    relation pH(r) = pH⁰ + βe₀ψ(r)log₁₀e holds everywhere protons can exist; the membrane interior has
-    no mobile charges so only the dielectric gradient term contributes to free energy there; the FFG isotherm
-    parameters (α, χ) are intensive material properties independent of curvature.
+  objects: Spherical amphiphilic vesicle with inner radius R, outer radius R+w, and
+    two monolayer surfaces carrying charge densities σ₁ and σ₂ governed by protonation/deprotonation
+    equilibria; radially varying mean-field electrostatic potential ψ(r); bulk salt
+    concentration setting Debye screening length κ_D⁻¹; surface charge-regulation
+    parameters (adsorption energy α, inter-site interaction χ, site density n₀, saturation
+    charge σ₀).
+  unknown: The self-consistent local pH profile pH(r) at and around the curved membrane,
+    specifically the pH shifts ΔpH_out, ΔpH_in, and ΔpH_m at the outer surface, inner
+    surface, and membrane interior relative to bulk pH⁰, as functions of curvature
+    (R), Debye length (κ_D), and charge-regulation parameters (α, χ).
+  constraints: Surface charge density σ_i is not fixed but determined by a non-linear
+    adsorption isotherm coupled to the local potential ψ(R_i); the electrostatic potential
+    must satisfy the PB (or DH) equation in bulk regions and Laplace equation inside
+    the membrane; boundary conditions at each surface link σ_i to ∂ψ/∂r via Gauss's
+    law and to η_i via the FFG isotherm; charge-symmetric model restricts σ ∈ [−σ₀,
+    +σ₀], charge-asymmetric model restricts σ ∈ [−σ₀, 0].
+  objective: Minimize the total free energy (electrostatic + charge-regulation) with
+    respect to both the electrostatic field ψ(r) and the surface site occupancies
+    η_i, yielding self-consistent surface charge densities and the full spatial pH
+    profile.
+  regime: Spherical geometry with arbitrary curvature (not restricted to small-curvature
+    expansion); Debye-Hückel limit valid for βe₀ψ ≪ 1 but full PB used for quantitative
+    accuracy; physiological salt concentrations (κ_D⁻¹ ~ 1 nm); pH shifts can be large
+    (several units) when α and χ are large.
+  invariants: Total system electroneutrality (bulk salt concentration sets the screening);
+    the Boltzmann relation pH(r) = pH⁰ + βe₀ψ(r)log₁₀e holds everywhere protons can
+    exist; the membrane interior has no mobile charges so only the dielectric gradient
+    term contributes to free energy there; the FFG isotherm parameters (α, χ) are
+    intensive material properties independent of curvature.
 failed_attempts:
-- approach: Debye-Hückel approximation with small-curvature second-order expansion yielding quadratic
-    curvature dependence of electrostatic free energy
+- approach: Debye-Hückel approximation with small-curvature second-order expansion
+    yielding quadratic curvature dependence of electrostatic free energy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The quadratic curvature expansion was designed for electrostatic renormalization of mechanical
-    membrane properties like surface tension and bending rigidity, but it breaks down for charge-regulated
-    membranes because the surface charge itself responds to the local potential it generates, making the
-    quadratic form invalid.
+  why_it_failed: The quadratic curvature expansion was designed for electrostatic
+    renormalization of mechanical membrane properties like surface tension and bending
+    rigidity, but it breaks down for charge-regulated membranes because the surface
+    charge itself responds to the local potential it generates, making the quadratic
+    form invalid.
   span: s:018
-- approach: Constant-regulation boundary condition expanding charge-potential relationships around the
-    infinite-separation potential
+- approach: Constant-regulation boundary condition expanding charge-potential relationships
+    around the infinite-separation potential
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior treatments that linearized both the electrostatics and the charge-regulation response
-    miss the non-linear coupling between surface charging and electrostatics, so they cannot capture how
-    curvature reshapes the local pH profile or how surface charging responds self-consistently to the
-    potential it creates.
+  why_it_failed: Prior treatments that linearized both the electrostatics and the
+    charge-regulation response miss the non-linear coupling between surface charging
+    and electrostatics, so they cannot capture how curvature reshapes the local pH
+    profile or how surface charging responds self-consistently to the potential it
+    creates.
   span: s:035
 operator_interface:
   requires:
-  - A curved (or planar) interface separating a charged surface from an ionic solution with known bulk
-    salt concentration and Debye screening length
-  - Thermodynamic parameters (adsorption energy, inter-site interaction) governing surface protonation/deprotonation
-    equilibria
-  - A mean-field electrostatic model (PB or DH) applicable at the given potential scale
+  - A curved (or planar) interface separating a charged surface from an ionic solution
+    with known bulk salt concentration and Debye screening length
+  - Thermodynamic parameters (adsorption energy, inter-site interaction) governing
+    surface protonation/deprotonation equilibria
+  - A mean-field electrostatic model (PB or DH) applicable at the given potential
+    scale
   produces:
-  - Self-consistent surface charge density and local electrostatic potential profile as coupled functions
-    of geometry, screening, and adsorption parameters
-  - Spatially resolved local pH (or analogous intensive variable) as a Boltzmann-transformed readout of
-    the potential profile
+  - Self-consistent surface charge density and local electrostatic potential profile
+    as coupled functions of geometry, screening, and adsorption parameters
+  - Spatially resolved local pH (or analogous intensive variable) as a Boltzmann-transformed
+    readout of the potential profile
   conflicts_with:
-  - When the potential scale violates the linearization condition (βe₀ψ ≫ 1) and full nonlinear PB is
-    not solved, the DH approximation yields quantitatively wrong charge densities
-  - When the minority-ion concentration is comparable to the majority-ion concentration, the Boltzmann
-    pH readout becomes invalid because the minority species contributes to the potential profile
+  - When the potential scale violates the linearization condition (βe₀ψ ≫ 1) and full
+    nonlinear PB is not solved, the DH approximation yields quantitatively wrong charge
+    densities
+  - When the minority-ion concentration is comparable to the majority-ion concentration,
+    the Boltzmann pH readout becomes invalid because the minority species contributes
+    to the potential profile
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Couple a nonlinear adsorption isotherm for a discrete surface degree of freedom to a
-    mean-field continuum free energy, then jointly minimize the total free energy to obtain self-consistent
-    boundary conditions where the surface state and the field it generates are determined simultaneously.
+  abstract_form: 'Couple a nonlinear adsorption isotherm for a discrete surface degree
+    of freedom to a mean-field continuum free energy, then jointly minimize the total
+    free energy to obtain self-consistent boundary conditions where the surface state
+    and the field it generates are determined simultaneously.
 
     '
-  before_state: 'A surface with dissociable sites whose charge state is either fixed a priori or linearized
-    around a reference potential, decoupled from the electrostatic field it produces; the field equation
-    is solved with these fixed or linearized boundary conditions, yielding a potential profile that cannot
-    feed back onto the surface charging equilibrium.
+  before_state: 'A surface with dissociable sites whose charge state is either fixed
+    a priori or linearized around a reference potential, decoupled from the electrostatic
+    field it produces; the field equation is solved with these fixed or linearized
+    boundary conditions, yielding a potential profile that cannot feed back onto the
+    surface charging equilibrium.
 
     '
-  obstacle: 'The surface charge depends nonlinearly on the local potential, and the local potential depends
-    on the surface charge, creating a self-consistency loop that a fixed-charge or linearized-regulation
-    boundary condition cannot close; curvature adds a geometric modulation to the coupling that a flat-surface
-    second-order expansion misses.
+  obstacle: 'The surface charge depends nonlinearly on the local potential, and the
+    local potential depends on the surface charge, creating a self-consistency loop
+    that a fixed-charge or linearized-regulation boundary condition cannot close;
+    curvature adds a geometric modulation to the coupling that a flat-surface second-order
+    expansion misses.
 
     '
-  transformation: 'Write the total free energy as the sum of a mean-field electrostatic functional (field
-    gradient + mobile-ion bulk terms + surface-potential-weighted charge terms) and a lattice-gas adsorption
-    free energy (enthalpic adsorption + inter-site interaction + mixing entropy) per unit area. Minimize
-    with respect to both the surface occupation variable and the field, using the identity ∂F_ES/∂σ =
-    ψ(R) at each surface, to derive implicit self-consistent boundary conditions η(ψ) that close the system.
-    Solve the resulting field equation with these boundary conditions to obtain the coupled (σ, ψ) profile,
-    then map ψ to an intensive observable via a Boltzmann factor.
+  transformation: 'Write the total free energy as the sum of a mean-field electrostatic
+    functional (field gradient + mobile-ion bulk terms + surface-potential-weighted
+    charge terms) and a lattice-gas adsorption free energy (enthalpic adsorption +
+    inter-site interaction + mixing entropy) per unit area. Minimize with respect
+    to both the surface occupation variable and the field, using the identity ∂F_ES/∂σ
+    = ψ(R) at each surface, to derive implicit self-consistent boundary conditions
+    η(ψ) that close the system. Solve the resulting field equation with these boundary
+    conditions to obtain the coupled (σ, ψ) profile, then map ψ to an intensive observable
+    via a Boltzmann factor.
 
     '
-  invariant_exploited: 'The variational identity ∂F_ES/∂σ_i = ψ(R_i) at each boundary surface, which links
-    the thermodynamic conjugate of surface charge to the local electrostatic potential, allows the adsorption
-    isotherm equilibrium condition to be imposed as a stationarity condition of the total free energy
-    rather than as an ad hoc boundary rule.
+  invariant_exploited: 'The variational identity ∂F_ES/∂σ_i = ψ(R_i) at each boundary
+    surface, which links the thermodynamic conjugate of surface charge to the local
+    electrostatic potential, allows the adsorption isotherm equilibrium condition
+    to be imposed as a stationarity condition of the total free energy rather than
+    as an ad hoc boundary rule.
 
     '
-  cost_paid: 'The self-consistent boundary conditions are implicit and nonlinear, requiring numerical
-    solution of the coupled field equation with iterative boundary-condition updates; the Debye-Hückel
-    linearization of the field equation is an additional approximation valid only for small potentials;
-    protons are treated as test particles that do not contribute to the ionic strength, restricting validity
-    to regimes where minority-ion concentration is negligible.
+  cost_paid: 'The self-consistent boundary conditions are implicit and nonlinear,
+    requiring numerical solution of the coupled field equation with iterative boundary-condition
+    updates; the Debye-Hückel linearization of the field equation is an additional
+    approximation valid only for small potentials; protons are treated as test particles
+    that do not contribute to the ionic strength, restricting validity to regimes
+    where minority-ion concentration is negligible.
 
     '
   preconditions:
-  - A well-defined interface geometry (spherical, cylindrical, or planar) with known radii and a dielectric
-    discontinuity at the interface
-  - Surface sites with identifiable adsorption energy and inter-site interaction parameters that can be
-    mapped to a lattice-gas model
-  - Bulk ionic screening characterized by a Debye length much smaller than the system size but resolvable
-    at the interface
-  - Minority charged species (e.g., protons) at concentrations low enough not to contribute to the mean-field
-    potential
+  - A well-defined interface geometry (spherical, cylindrical, or planar) with known
+    radii and a dielectric discontinuity at the interface
+  - Surface sites with identifiable adsorption energy and inter-site interaction parameters
+    that can be mapped to a lattice-gas model
+  - Bulk ionic screening characterized by a Debye length much smaller than the system
+    size but resolvable at the interface
+  - Minority charged species (e.g., protons) at concentrations low enough not to contribute
+    to the mean-field potential
   failure_modes:
-  - When the surface potential exceeds the thermal voltage scale, the linearized Debye-Hückel equation
-    fails and the full nonlinear Poisson-Boltzmann equation must be solved, which may lack closed-form
-    solutions for arbitrary geometry
-  - When minority ions (e.g., protons) are present at concentrations comparable to salt ions, they contribute
-    to the potential profile and the Boltzmann pH readout becomes inconsistent
-  - Inside a low-dielectric membrane core where mobile charges cannot penetrate, the mean-field potential
-    is defined but the intensive observable (pH) is physically undefined, creating a domain boundary for
-    the output
-  - At extreme adsorption energies or interaction parameters, the lattice-gas occupation variable saturates
-    at 0 or 1, collapsing the self-consistency loop to a trivial fixed charge and recovering the fixed-charge
-    limit
+  - When the surface potential exceeds the thermal voltage scale, the linearized Debye-Hückel
+    equation fails and the full nonlinear Poisson-Boltzmann equation must be solved,
+    which may lack closed-form solutions for arbitrary geometry
+  - When minority ions (e.g., protons) are present at concentrations comparable to
+    salt ions, they contribute to the potential profile and the Boltzmann pH readout
+    becomes inconsistent
+  - Inside a low-dielectric membrane core where mobile charges cannot penetrate, the
+    mean-field potential is defined but the intensive observable (pH) is physically
+    undefined, creating a domain boundary for the output
+  - At extreme adsorption energies or interaction parameters, the lattice-gas occupation
+    variable saturates at 0 or 1, collapsing the self-consistency loop to a trivial
+    fixed charge and recovering the fixed-charge limit
 sources:
 - id: ARXIV-2305.10981
   title: Curvature effects in interfacial acidity of amphiphilic vesicles
@@ -203,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

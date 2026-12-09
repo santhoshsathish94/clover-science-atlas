@@ -12,137 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 119b793b16396a307146f11914ee49703ca135c82c4740e9dedfb6c6058ad59b
-one_sentence_insight: FFDNet converts the noise level from a fixed model parameter into a spatial input
-  channel, letting one CNN handle noise levels 0–75 and spatially variant noise without retraining.
-the_trick: The scalar noise level σ is stretched into a full-resolution noise level map M and concatenated
-  as an extra input channel alongside the noisy image, so the network learns a single function of both
-  image content and noise intensity. A reversible downsampling operator reshapes the W×H×C input into
-  four W/2×H/2×4C sub-images, tripling inference speed and doubling the effective receptive field to 62×62
-  without adding network depth.
-counterfactual: Without the noise level map, the network parameters must be retrained for every noise
-  level, producing an entire model zoo, and spatially variant noise cannot be handled at all. Without
-  reversible downsampling, a 15-layer network's receptive field shrinks to 31×31 and inference is roughly
-  three times slower.
+one_sentence_insight: FFDNet converts the noise level from a fixed model parameter
+  into a spatial input channel, letting one CNN handle noise levels 0–75 and spatially
+  variant noise without retraining.
+the_trick: The scalar noise level σ is stretched into a full-resolution noise level
+  map M and concatenated as an extra input channel alongside the noisy image, so the
+  network learns a single function of both image content and noise intensity. A reversible
+  downsampling operator reshapes the W×H×C input into four W/2×H/2×4C sub-images,
+  tripling inference speed and doubling the effective receptive field to 62×62 without
+  adding network depth.
+counterfactual: Without the noise level map, the network parameters must be retrained
+  for every noise level, producing an entire model zoo, and spatially variant noise
+  cannot be handled at all. Without reversible downsampling, a 15-layer network's
+  receptive field shrinks to 31×31 and inference is roughly three times slower.
 enabling_conditions:
-- Reversible downsampling operator that rearranges spatial resolution into channels without discarding
-  information
-- Orthogonal initialization of convolutional filters to prevent artifacts when M exceeds the true noise
-  level
+- Reversible downsampling operator that rearranges spatial resolution into channels
+  without discarding information
+- Orthogonal initialization of convolutional filters to prevent artifacts when M exceeds
+  the true noise level
 - Batch normalization in middle layers to accelerate training convergence
-- Sub-pixel convolution layer to reverse the downsampling and reconstruct full-resolution output
+- Sub-pixel convolution layer to reverse the downsampling and reconstruct full-resolution
+  output
 problem_structure:
-  objects: A noisy image y of size W×H×C, a noise level map M (scalar or spatially varying), and a CNN
-    parameterized by Θ that maps the concatenated input to a clean image estimate x̂.
-  unknown: The clean image x̂ given the noisy observation y and the noise level map M, for all noise levels
-    in [0, 75] simultaneously.
-  constraints: Additive white Gaussian noise assumption; fixed network depth and filter count; 3×3 convolution
-    kernels with zero-padding; input tensor must accommodate both image channels and the noise level map
-    channel.
-  objective: Minimize reconstruction error (maximize PSNR) between the estimated clean image x̂ and the
-    ground-truth clean image x, using a single model across all noise levels.
-  regime: Moderate-depth CNN regime (12–15 layers, 64–96 feature maps) operating on standard benchmark
-    datasets (BSD68, Set12) at noise levels σ ∈ [0, 75].
-  invariants: The reversible downsampling is a lossless bijection — no pixel information is discarded,
-    only reorganized into channels. The noise level map M is always available at inference time as a known
-    or estimated input.
+  objects: A noisy image y of size W×H×C, a noise level map M (scalar or spatially
+    varying), and a CNN parameterized by Θ that maps the concatenated input to a clean
+    image estimate x̂.
+  unknown: The clean image x̂ given the noisy observation y and the noise level map
+    M, for all noise levels in [0, 75] simultaneously.
+  constraints: Additive white Gaussian noise assumption; fixed network depth and filter
+    count; 3×3 convolution kernels with zero-padding; input tensor must accommodate
+    both image channels and the noise level map channel.
+  objective: Minimize reconstruction error (maximize PSNR) between the estimated clean
+    image x̂ and the ground-truth clean image x, using a single model across all noise
+    levels.
+  regime: Moderate-depth CNN regime (12–15 layers, 64–96 feature maps) operating on
+    standard benchmark datasets (BSD68, Set12) at noise levels σ ∈ [0, 75].
+  invariants: The reversible downsampling is a lossless bijection — no pixel information
+    is discarded, only reorganized into channels. The noise level map M is always
+    available at inference time as a known or estimated input.
 failed_attempts:
-- approach: 'Per-noise-level CNN training (DnCNN-style): train a separate model Θ_σ for each fixed noise
-    level σ'
+- approach: 'Per-noise-level CNN training (DnCNN-style): train a separate model Θ_σ
+    for each fixed noise level σ'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each CNN learns a direct mapping x = F(y; Θ_σ) where parameters are trained for one fixed
-    noise level, requiring an entire model zoo for different noise conditions and making spatially variant
-    noise impossible to handle.
+  why_it_failed: Each CNN learns a direct mapping x = F(y; Θ_σ) where parameters are
+    trained for one fixed noise level, requiring an entire model zoo for different
+    noise conditions and making spatially variant noise impossible to handle.
   span: s:006
-- approach: 'Model-based MAP optimization (BM3D-style): solve argmin_x (1/2σ²)||y−x||² + λΦ(x) with hand-crafted
-    priors'
+- approach: 'Model-based MAP optimization (BM3D-style): solve argmin_x (1/2σ²)||y−x||²
+    + λΦ(x) with hand-crafted priors'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: BM3D was flexible across noise levels but suffered from slow optimization and hand-crafted
-    priors that could not capture complex image structures or handle spatially variant noise.
+  why_it_failed: BM3D was flexible across noise levels but suffered from slow optimization
+    and hand-crafted priors that could not capture complex image structures or handle
+    spatially variant noise.
   span: s:005
 - approach: 'Naive network simplification: reduce depth or filter count to save computation'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Reducing network depth or filter count to save computation directly sacrifices modeling
-    capacity and receptive field, degrading denoising quality.
+  why_it_failed: Reducing network depth or filter count to save computation directly
+    sacrifices modeling capacity and receptive field, degrading denoising quality.
   span: s:029
 - approach: Dilated convolution to expand receptive field without adding depth
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Dilated convolution empirically produced visible artifacts around sharp edges in FFDNet's
-    experiments, making it unsuitable for image denoising where edge fidelity matters.
+  why_it_failed: Dilated convolution empirically produced visible artifacts around
+    sharp edges in FFDNet's experiments, making it unsuitable for image denoising
+    where edge fidelity matters.
   span: s:029
 - approach: Concatenating scalar σ directly with 2D image as extra input
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A scalar σ cannot be naively concatenated with a 2D image because they have different
-    dimensionalities, creating a fundamental dimensionality mismatch that blocks single-model multi-noise-level
-    operation.
+  why_it_failed: A scalar σ cannot be naively concatenated with a 2D image because
+    they have different dimensionalities, creating a fundamental dimensionality mismatch
+    that blocks single-model multi-noise-level operation.
   span: s:027
 operator_interface:
   requires:
-  - A noisy input signal of known or estimable noise intensity (scalar or spatially varying map)
-  - A CNN architecture whose spatial resolution can be halved and channels quadrupled without information
-    loss
-  - Orthogonal filter initialization to avoid artifacts when the conditioning map exceeds the true noise
-    level
+  - A noisy input signal of known or estimable noise intensity (scalar or spatially
+    varying map)
+  - A CNN architecture whose spatial resolution can be halved and channels quadrupled
+    without information loss
+  - Orthogonal filter initialization to avoid artifacts when the conditioning map
+    exceeds the true noise level
   produces:
-  - A single-model denoised output covering a continuous range of noise levels (0–75) without retraining
-  - A 2× effective receptive field expansion at ~3× inference speedup relative to same-depth baseline
+  - A single-model denoised output covering a continuous range of noise levels (0–75)
+    without retraining
+  - A 2× effective receptive field expansion at ~3× inference speedup relative to
+    same-depth baseline
   - Support for spatially variant noise via a per-pixel conditioning map
   conflicts_with:
-  - Signal-dependent or non-Gaussian noise without a properly specified noise level map
-  - Architectures that rely on residual parameterization for convergence at depths >20 layers (non-residual
-    design may underperform)
+  - Signal-dependent or non-Gaussian noise without a properly specified noise level
+    map
+  - Architectures that rely on residual parameterization for convergence at depths
+    >20 layers (non-residual design may underperform)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A scalar control parameter is stretched into a full-resolution spatial conditioning
-    map and concatenated as an extra input channel, while a lossless spatial rearrangement (pure reshaping
-    of a W×H×C tensor into (W/2)×(H/2)×4C) simultaneously halves spatial resolution, quadruples channel
-    depth, and doubles the effective receptive field — all without discarding information.
+  abstract_form: 'A scalar control parameter is stretched into a full-resolution spatial
+    conditioning map and concatenated as an extra input channel, while a lossless
+    spatial rearrangement (pure reshaping of a W×H×C tensor into (W/2)×(H/2)×4C) simultaneously
+    halves spatial resolution, quadruples channel depth, and doubles the effective
+    receptive field — all without discarding information.
 
     '
-  before_state: 'A learned mapping F(y; Θ_σ) whose parameters are hard-coded to a single noise level σ;
-    the network cannot adapt to different noise intensities or spatially varying conditions without retraining
-    a separate model per σ.
+  before_state: 'A learned mapping F(y; Θ_σ) whose parameters are hard-coded to a
+    single noise level σ; the network cannot adapt to different noise intensities
+    or spatially varying conditions without retraining a separate model per σ.
 
     '
-  obstacle: 'Dimensionality mismatch — a scalar noise level cannot be directly concatenated with a multi-dimensional
-    input tensor, so the network has no mechanism to condition its behavior on the noise intensity at
-    inference time.
+  obstacle: 'Dimensionality mismatch — a scalar noise level cannot be directly concatenated
+    with a multi-dimensional input tensor, so the network has no mechanism to condition
+    its behavior on the noise intensity at inference time.
 
     '
-  transformation: '(1) Stretch the scalar σ into a full-resolution noise level map M (uniform or spatially
-    varying) and concatenate as an extra channel. (2) Apply a bijective spatial rearrangement that reshapes
-    W×H×C into (W/2)×(H/2)×4C, then process through the CNN, then invert the rearrangement via sub-pixel
-    convolution to recover the full-resolution output.
+  transformation: '(1) Stretch the scalar σ into a full-resolution noise level map
+    M (uniform or spatially varying) and concatenate as an extra channel. (2) Apply
+    a bijective spatial rearrangement that reshapes W×H×C into (W/2)×(H/2)×4C, then
+    process through the CNN, then invert the rearrangement via sub-pixel convolution
+    to recover the full-resolution output.
 
     '
-  invariant_exploited: 'The spatial rearrangement is a pure permutation of pixel indices — it is bijective
-    and information-lossless, so no data is discarded; the network''s learned filters operate on the reshaped
-    tensor identically to the original, but with doubled receptive field coverage per layer.
+  invariant_exploited: 'The spatial rearrangement is a pure permutation of pixel indices
+    — it is bijective and information-lossless, so no data is discarded; the network''s
+    learned filters operate on the reshaped tensor identically to the original, but
+    with doubled receptive field coverage per layer.
 
     '
-  cost_paid: 'The conditioning map M must be supplied externally (no automatic noise estimation); orthogonal
-    initialization of filters is required to prevent artifacts when M exceeds the true noise level; the
-    method assumes additive white Gaussian noise and does not generalize to signal-dependent noise without
-    proper map specification.
+  cost_paid: 'The conditioning map M must be supplied externally (no automatic noise
+    estimation); orthogonal initialization of filters is required to prevent artifacts
+    when M exceeds the true noise level; the method assumes additive white Gaussian
+    noise and does not generalize to signal-dependent noise without proper map specification.
 
     '
   preconditions:
-  - Input signal is corrupted by additive noise whose intensity (scalar or spatial map) is known or estimable
-  - Network depth is moderate (<20 layers) so that non-residual training converges adequately
+  - Input signal is corrupted by additive noise whose intensity (scalar or spatial
+    map) is known or estimable
+  - Network depth is moderate (<20 layers) so that non-residual training converges
+    adequately
   - Convolutional filters are initialized orthogonally to decorrelate feature maps
   failure_modes:
-  - Without orthogonal initialization, setting M higher than the true noise level produces visible artifacts
-    in smooth regions
-  - The model does not handle Poisson or signal-dependent noise without a correctly specified noise level
-    map
-  - On real-world complex noise, perceptual quality degrades unless an accurate spatial noise map is provided;
-    no built-in noise estimation exists
+  - Without orthogonal initialization, setting M higher than the true noise level
+    produces visible artifacts in smooth regions
+  - The model does not handle Poisson or signal-dependent noise without a correctly
+    specified noise level map
+  - On real-world complex noise, perceptual quality degrades unless an accurate spatial
+    noise map is provided; no built-in noise estimation exists
 sources:
 - id: ARXIV-1710.04026
   title: 'FFDNet: Toward a Fast and Flexible Solution for CNN-Based Image Denoising'
@@ -186,6 +202,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

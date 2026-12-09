@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5451195
 kind: solved_problem
-title: Van der Waals engineering of ferromagnetic semiconductor heterostructures for spin and valleytronics
+title: Van der Waals engineering of ferromagnetic semiconductor heterostructures for
+  spin and valleytronics
 year: 2017
 streams:
 - materials
@@ -12,153 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: fc27a561fe1782ac4f9375df8f89aeb08b4aacb8710790efb9a7db989b3505c9
-one_sentence_insight: Stacking monolayer WSe₂ on ferromagnetic CrI₃ via van der Waals assembly produces
-  a 13 T proximity exchange field that lifts valley degeneracy without any external magnetic field.
-the_trick: Replace polycrystalline 3D magnets with a layered ferromagnetic semiconductor (CrI₃) so that
-  both materials are van der Waals-bonded single crystals, eliminating lattice mismatch and interfacial
-  damage. The atomically clean interface allows proximity exchange to fundamentally alter the electronic
-  structure of the 2D semiconductor—splitting valley degeneracy by 3.5 meV—rather than acting as a weak
-  perturbative correction.
-counterfactual: With polycrystalline 3D magnets, small grain size and interfacial damage degrade the exchange
-  coupling so that external magnetic fields are still required to polarize the ferromagnet, and valley
-  polarization remains modest with no observable exchange field effect.
+one_sentence_insight: Stacking monolayer WSe₂ on ferromagnetic CrI₃ via van der Waals
+  assembly produces a 13 T proximity exchange field that lifts valley degeneracy without
+  any external magnetic field.
+the_trick: Replace polycrystalline 3D magnets with a layered ferromagnetic semiconductor
+  (CrI₃) so that both materials are van der Waals-bonded single crystals, eliminating
+  lattice mismatch and interfacial damage. The atomically clean interface allows proximity
+  exchange to fundamentally alter the electronic structure of the 2D semiconductor—splitting
+  valley degeneracy by 3.5 meV—rather than acting as a weak perturbative correction.
+counterfactual: With polycrystalline 3D magnets, small grain size and interfacial
+  damage degrade the exchange coupling so that external magnetic fields are still
+  required to polarize the ferromagnet, and valley polarization remains modest with
+  no observable exchange field effect.
 enabling_conditions:
-- Both materials are layered single crystals enabling clean van der Waals stacking without lattice-mismatch
-  strain
-- CrI₃ is a ferromagnetic semiconductor (not a metal), allowing spin-dependent charge hopping across the
-  interface
+- Both materials are layered single crystals enabling clean van der Waals stacking
+  without lattice-mismatch strain
+- CrI₃ is a ferromagnetic semiconductor (not a metal), allowing spin-dependent charge
+  hopping across the interface
 - h-BN encapsulation protects the air-sensitive CrI₃ from hydration and decomposition
-- Operating temperature below the CrI₃ Curie temperature (~61 K) to maintain ferromagnetic order
-- Monolayer WSe₂ provides spin-valley locking with circularly polarized optical selection rules for readout
+- Operating temperature below the CrI₃ Curie temperature (~61 K) to maintain ferromagnetic
+  order
+- Monolayer WSe₂ provides spin-valley locking with circularly polarized optical selection
+  rules for readout
 problem_structure:
-  objects: Two-dimensional van der Waals heterostructure composed of monolayer WSe₂ (semiconductor with
-    spin-valley locking), ultrathin CrI₃ (~10 nm ferromagnetic semiconductor), and h-BN encapsulation
-    layers. The key physical objects are the valley pseudospin states (K and −K valleys) in WSe₂ and the
-    magnetization vector of CrI₃.
-  unknown: The magnitude and sign of the proximity-induced valley Zeeman splitting ΔE in WSe₂ as a function
-    of CrI₃ magnetization direction, and the photoluminescence polarization ratio ρ as a readout of magnetization
-    state.
-  constraints: Time-reversal symmetry is broken only below T_C of CrI₃; valley degeneracy must be restored
-    above T_C. The heterostructure must remain encapsulated in h-BN because bare CrI₃ decomposes in ambient
-    air. Spin-valley locking in WSe₂ couples circular polarization helicity to valley index, constraining
-    which optical transitions probe which valley.
-  objective: Maximize the zero-field valley splitting ΔE (equivalent effective magnetic field B_eff) and
-    the magnetization-dependent switching rate dΔE/dB, while enabling all-optical electrical readout of
-    ferromagnetic domain state via circularly polarized photoluminescence.
-  regime: Atomically thin 2D limit (monolayer semiconductor on few-layer ferromagnetic insulator), temperatures
-    below 61 K, zero to moderate external magnetic fields (|B| < 1 T), and the weak-proximity-coupling
-    regime where the exchange interaction is strong enough to fundamentally reshape band structure rather
-    than perturb it.
-  invariants: Valley degeneracy is restored above T_C (time-reversal symmetry recovered). The valley Zeeman
-    coefficient of bare WSe₂ (~0.22 meV/T) is unchanged; the proximity effect adds an additional exchange
-    field on top. Spin-valley locking in WSe₂ is intrinsic and preserved in the heterostructure. The coercive
-    field and hysteresis loop shape of CrI₃ are reflected identically in valley splitting and polarization
+  objects: Two-dimensional van der Waals heterostructure composed of monolayer WSe₂
+    (semiconductor with spin-valley locking), ultrathin CrI₃ (~10 nm ferromagnetic
+    semiconductor), and h-BN encapsulation layers. The key physical objects are the
+    valley pseudospin states (K and −K valleys) in WSe₂ and the magnetization vector
+    of CrI₃.
+  unknown: The magnitude and sign of the proximity-induced valley Zeeman splitting
+    ΔE in WSe₂ as a function of CrI₃ magnetization direction, and the photoluminescence
+    polarization ratio ρ as a readout of magnetization state.
+  constraints: Time-reversal symmetry is broken only below T_C of CrI₃; valley degeneracy
+    must be restored above T_C. The heterostructure must remain encapsulated in h-BN
+    because bare CrI₃ decomposes in ambient air. Spin-valley locking in WSe₂ couples
+    circular polarization helicity to valley index, constraining which optical transitions
+    probe which valley.
+  objective: Maximize the zero-field valley splitting ΔE (equivalent effective magnetic
+    field B_eff) and the magnetization-dependent switching rate dΔE/dB, while enabling
+    all-optical electrical readout of ferromagnetic domain state via circularly polarized
+    photoluminescence.
+  regime: Atomically thin 2D limit (monolayer semiconductor on few-layer ferromagnetic
+    insulator), temperatures below 61 K, zero to moderate external magnetic fields
+    (|B| < 1 T), and the weak-proximity-coupling regime where the exchange interaction
+    is strong enough to fundamentally reshape band structure rather than perturb it.
+  invariants: Valley degeneracy is restored above T_C (time-reversal symmetry recovered).
+    The valley Zeeman coefficient of bare WSe₂ (~0.22 meV/T) is unchanged; the proximity
+    effect adds an additional exchange field on top. Spin-valley locking in WSe₂ is
+    intrinsic and preserved in the heterostructure. The coercive field and hysteresis
+    loop shape of CrI₃ are reflected identically in valley splitting and polarization
     readout.
 failed_attempts:
-- approach: Proximity exchange from polycrystalline 3D ferromagnets (e.g., EuS) deposited on 2D materials
-    like graphene or TMDs
+- approach: Proximity exchange from polycrystalline 3D ferromagnets (e.g., EuS) deposited
+    on 2D materials like graphene or TMDs
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Polycrystalline 3D magnets have small grain sizes that cause lattice mismatch, chemical
-    modification, and interfacial damage at the junction with 2D materials, degrading the clean interface
-    needed for optimal exchange interactions and reducing the proximity effect to a weak perturbation.
+  why_it_failed: Polycrystalline 3D magnets have small grain sizes that cause lattice
+    mismatch, chemical modification, and interfacial damage at the junction with 2D
+    materials, degrading the clean interface needed for optimal exchange interactions
+    and reducing the proximity effect to a weak perturbation.
   span: s:004
-- approach: External-field-dependent valley polarization in 2D semiconductor/magnet heterostructures
+- approach: External-field-dependent valley polarization in 2D semiconductor/magnet
+    heterostructures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior demonstrations required external magnetic fields to polarize the ferromagnet before
-    any magnetic functionality could be observed, and the degree of valley polarization remained modest
-    with no observable exchange field effect—defeating the goal of zero-field operation and optical magnetometry.
+  why_it_failed: Prior demonstrations required external magnetic fields to polarize
+    the ferromagnet before any magnetic functionality could be observed, and the degree
+    of valley polarization remained modest with no observable exchange field effect—defeating
+    the goal of zero-field operation and optical magnetometry.
   span: s:004
-- approach: Treating proximity exchange as a perturbative correction to the 2D semiconductor band structure
+- approach: Treating proximity exchange as a perturbative correction to the 2D semiconductor
+    band structure
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When the proximity exchange interaction was treated as a perturbative effect rather than
-    a regime-changing interaction, it could not fundamentally alter the electronic structure of the 2D
-    material, yielding only modest valley polarization insufficient for practical spintronic control or
-    optical probing of magnetization dynamics.
+  why_it_failed: When the proximity exchange interaction was treated as a perturbative
+    effect rather than a regime-changing interaction, it could not fundamentally alter
+    the electronic structure of the 2D material, yielding only modest valley polarization
+    insufficient for practical spintronic control or optical probing of magnetization
+    dynamics.
   span: s:004
 operator_interface:
   requires:
-  - A 2D quantum material with degenerate symmetry-resolved subspaces (e.g., valley pseudospin doublet)
-    that can be spectrally resolved
-  - A layered ferromagnetic insulator or semiconductor with a Curie temperature above the operating temperature
-    and a clean van der Waals surface
-  - Atomically clean, damage-free interface assembly (no polycrystalline grain boundaries or chemical
-    interdiffusion)
-  - Environmental encapsulation to prevent surface degradation of the ferromagnetic layer
+  - A 2D quantum material with degenerate symmetry-resolved subspaces (e.g., valley
+    pseudospin doublet) that can be spectrally resolved
+  - A layered ferromagnetic insulator or semiconductor with a Curie temperature above
+    the operating temperature and a clean van der Waals surface
+  - Atomically clean, damage-free interface assembly (no polycrystalline grain boundaries
+    or chemical interdiffusion)
+  - Environmental encapsulation to prevent surface degradation of the ferromagnetic
+    layer
   produces:
-  - Zero-field lifting of degeneracy in the 2D material's symmetry-resolved subspaces, proportional to
-    the ferromagnet's magnetization
-  - Optical readout channel for ferromagnetic magnetization direction and domain structure via polarization-resolved
-    spectroscopy
-  - Magnetization-switching sensitivity enhanced by ~3 orders of magnitude over bare Zeeman response
+  - Zero-field lifting of degeneracy in the 2D material's symmetry-resolved subspaces,
+    proportional to the ferromagnet's magnetization
+  - Optical readout channel for ferromagnetic magnetization direction and domain structure
+    via polarization-resolved spectroscopy
+  - Magnetization-switching sensitivity enhanced by ~3 orders of magnitude over bare
+    Zeeman response
   conflicts_with:
-  - Operating temperature above the ferromagnet's Curie temperature (restores degeneracy by time-reversal
-    symmetry)
-  - Polycrystalline or disordered magnetic layers (introduces grain-boundary states that degrade proximity
-    coupling to perturbative level)
-  - Ambient exposure for air-sensitive ferromagnetic layers (chemical decomposition destroys the interface)
+  - Operating temperature above the ferromagnet's Curie temperature (restores degeneracy
+    by time-reversal symmetry)
+  - Polycrystalline or disordered magnetic layers (introduces grain-boundary states
+    that degrade proximity coupling to perturbative level)
+  - Ambient exposure for air-sensitive ferromagnetic layers (chemical decomposition
+    destroys the interface)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: proximity_exchange_degeneracy_lifting
-  abstract_form: 'Stack two atomically thin crystalline layers with a clean van der Waals interface so
-    that an intrinsic symmetry-breaking order parameter in one layer is transferred via interfacial exchange
-    coupling to lift a degeneracy in the other layer''s spectrum, converting a passive probe into an active
-    readout of the order parameter.
+  abstract_form: 'Stack two atomically thin crystalline layers with a clean van der
+    Waals interface so that an intrinsic symmetry-breaking order parameter in one
+    layer is transferred via interfacial exchange coupling to lift a degeneracy in
+    the other layer''s spectrum, converting a passive probe into an active readout
+    of the order parameter.
 
     '
-  before_state: 'Two decoupled 2D crystalline layers: one with a degenerate two-fold symmetric subspace
-    (e.g., valley doublet) and one with an internal order parameter (e.g., ferromagnetic magnetization)
-    but no mechanism to project that order onto the other layer''s degrees of freedom. The degeneracy
-    is intact; the order parameter is invisible to spectroscopic probes of the first layer.
+  before_state: 'Two decoupled 2D crystalline layers: one with a degenerate two-fold
+    symmetric subspace (e.g., valley doublet) and one with an internal order parameter
+    (e.g., ferromagnetic magnetization) but no mechanism to project that order onto
+    the other layer''s degrees of freedom. The degeneracy is intact; the order parameter
+    is invisible to spectroscopic probes of the first layer.
 
     '
-  obstacle: 'Conventional 3D polycrystalline magnets introduce grain boundaries, lattice mismatch, chemical
-    interdiffusion, and interfacial damage that reduce exchange coupling to a weak perturbative correction,
-    insufficient to fundamentally alter the electronic structure of the 2D layer. External magnetic fields
-    are required to polarize the magnet, defeating zero-field operation.
+  obstacle: 'Conventional 3D polycrystalline magnets introduce grain boundaries, lattice
+    mismatch, chemical interdiffusion, and interfacial damage that reduce exchange
+    coupling to a weak perturbative correction, insufficient to fundamentally alter
+    the electronic structure of the 2D layer. External magnetic fields are required
+    to polarize the magnet, defeating zero-field operation.
 
     '
-  transformation: 'Replace the polycrystalline 3D magnet with a layered van der Waals ferromagnetic crystal,
-    mechanically stack it against the 2D quantum material via dry transfer to form an atomically sharp,
-    damage-free interface, and encapsulate in inert layers. The clean interface enables non-perturbative
-    proximity exchange coupling that lifts the degeneracy by an effective field proportional to the ferromagnet''s
+  transformation: 'Replace the polycrystalline 3D magnet with a layered van der Waals
+    ferromagnetic crystal, mechanically stack it against the 2D quantum material via
+    dry transfer to form an atomically sharp, damage-free interface, and encapsulate
+    in inert layers. The clean interface enables non-perturbative proximity exchange
+    coupling that lifts the degeneracy by an effective field proportional to the ferromagnet''s
     magnetization, with no external field required.
 
     '
-  invariant_exploited: 'Time-reversal symmetry of the 2D material''s degenerate subspace is broken by
-    the interfacial exchange field from the ordered layer; the valley-selective optical selection rules
-    (helicity-dependent transition matrix elements) provide a direct spectroscopic readout of the broken
-    symmetry. The layered crystal growth of both materials eliminates lattice-mismatch strain, preserving
-    the ideal band structure.
+  invariant_exploited: 'Time-reversal symmetry of the 2D material''s degenerate subspace
+    is broken by the interfacial exchange field from the ordered layer; the valley-selective
+    optical selection rules (helicity-dependent transition matrix elements) provide
+    a direct spectroscopic readout of the broken symmetry. The layered crystal growth
+    of both materials eliminates lattice-mismatch strain, preserving the ideal band
+    structure.
 
     '
-  cost_paid: 'Requires atomically clean dry-transfer assembly in inert atmosphere (O₂ and H₂O < 0.5 ppm);
-    the ferromagnetic layer must be encapsulated immediately because it degrades in seconds in ambient
-    conditions; operation is restricted to temperatures below the Curie temperature of the ferromagnetic
-    layer (~61 K for CrI₃); domain dynamics of weak domains under field cycling are not fully controlled.
+  cost_paid: 'Requires atomically clean dry-transfer assembly in inert atmosphere
+    (O₂ and H₂O < 0.5 ppm); the ferromagnetic layer must be encapsulated immediately
+    because it degrades in seconds in ambient conditions; operation is restricted
+    to temperatures below the Curie temperature of the ferromagnetic layer (~61 K
+    for CrI₃); domain dynamics of weak domains under field cycling are not fully controlled.
 
     '
   preconditions:
-  - Both materials must be layered van der Waals crystals (single-crystal, no polycrystalline grains)
-    to guarantee lattice-mismatch-free stacking
-  - The ferromagnetic layer must possess a nonzero Curie temperature above the operating temperature
-  - The 2D material must have a spectrally resolvable degenerate subspace with symmetry-selective optical
-    selection rules
-  - The interface must be assembled without chemical reaction, doping, or structural damage
+  - Both materials must be layered van der Waals crystals (single-crystal, no polycrystalline
+    grains) to guarantee lattice-mismatch-free stacking
+  - The ferromagnetic layer must possess a nonzero Curie temperature above the operating
+    temperature
+  - The 2D material must have a spectrally resolvable degenerate subspace with symmetry-selective
+    optical selection rules
+  - The interface must be assembled without chemical reaction, doping, or structural
+    damage
   failure_modes:
-  - Above the Curie temperature of the ferromagnetic layer, the order parameter vanishes, time-reversal
-    symmetry is restored, and the degeneracy is recovered
-  - Polycrystalline or chemically degraded interfaces reduce exchange coupling to perturbative regime,
-    yielding negligible degeneracy lifting
-  - Ambient exposure causes rapid chemical decomposition of air-sensitive ferromagnetic layers, destroying
-    the interface
-  - Multiple flipping of weak magnetic domains under field cycling introduces ambiguity in magnetization
-    readout
+  - Above the Curie temperature of the ferromagnetic layer, the order parameter vanishes,
+    time-reversal symmetry is restored, and the degeneracy is recovered
+  - Polycrystalline or chemically degraded interfaces reduce exchange coupling to
+    perturbative regime, yielding negligible degeneracy lifting
+  - Ambient exposure causes rapid chemical decomposition of air-sensitive ferromagnetic
+    layers, destroying the interface
+  - Multiple flipping of weak magnetic domains under field cycling introduces ambiguity
+    in magnetization readout
 sources:
 - id: PMC-5451195
-  title: Van der Waals engineering of ferromagnetic semiconductor heterostructures for spin and valleytronics
+  title: Van der Waals engineering of ferromagnetic semiconductor heterostructures
+    for spin and valleytronics
   url: https://doi.org/10.1126/sciadv.1603113
 solves:
 - P-van-der-waals-engineering-of-ferromagnetic-semiconductor
@@ -171,12 +197,14 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1703.05753
   span: s:005
-  reason: Explicitly relies on intrinsic 2D ferromagnetism in layered van der Waals crystals (Cr₂Ge₂Te₆
-    / CrI₃ family) as the prerequisite for lattice-mismatch-free magnetic interfaces.
+  reason: Explicitly relies on intrinsic 2D ferromagnetism in layered van der Waals
+    crystals (Cr₂Ge₂Te₆ / CrI₃ family) as the prerequisite for lattice-mismatch-free
+    magnetic interfaces.
 - id: ARXIV-1112.3144
   span: s:006
-  reason: Explicitly relies on spin-valley locking and circularly polarized valley optical selection rules
-    in monolayer group-VI dichalcogenides as the readout mechanism for proximity exchange.
+  reason: Explicitly relies on spin-valley locking and circularly polarized valley
+    optical selection rules in monolayer group-VI dichalcogenides as the readout mechanism
+    for proximity exchange.
 combines_with:
 - ARXIV-2309.10985
 provenance:
@@ -209,6 +237,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

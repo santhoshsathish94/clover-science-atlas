@@ -12,136 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bf43871787b1a9b58ee02a449f5d19cb546262d82075d8402147f83a0752f064
-one_sentence_insight: Adding graphene sheets to a PT-symmetric gain-loss slab lowers the lasing threshold
-  gain and sharpens coherent perfect absorption by exploiting graphene's tunable surface conductivity.
-the_trick: Graphene sheets are placed at the vacuum boundaries of a PT-symmetric bilayer slab, modifying
-  the electromagnetic boundary conditions through a complex surface conductivity that depends on chemical
-  potential and temperature. This lets the transfer-matrix spectral-singularity condition (M₂₂ = 0) be
-  satisfied at a much lower gain coefficient, and CPA conditions follow by time-reversal of the same analytic
-  expressions.
-counterfactual: Without graphene, the PT-symmetric slab still supports spectral singularities and CPA,
-  but demands substantially higher gain values and offers no independent knob to tune absorption amplitude
-  and phase contrast at the boundaries. The parameter space for optimal CPA becomes narrow and experimentally
-  fragile.
+one_sentence_insight: Adding graphene sheets to a PT-symmetric gain-loss slab lowers
+  the lasing threshold gain and sharpens coherent perfect absorption by exploiting
+  graphene's tunable surface conductivity.
+the_trick: Graphene sheets are placed at the vacuum boundaries of a PT-symmetric bilayer
+  slab, modifying the electromagnetic boundary conditions through a complex surface
+  conductivity that depends on chemical potential and temperature. This lets the transfer-matrix
+  spectral-singularity condition (M₂₂ = 0) be satisfied at a much lower gain coefficient,
+  and CPA conditions follow by time-reversal of the same analytic expressions.
+counterfactual: Without graphene, the PT-symmetric slab still supports spectral singularities
+  and CPA, but demands substantially higher gain values and offers no independent
+  knob to tune absorption amplitude and phase contrast at the boundaries. The parameter
+  space for optimal CPA becomes narrow and experimentally fragile.
 enabling_conditions:
-- PT-symmetry constraint n₂ = n₃* (complex-conjugate refractive indices for gain and loss regions)
-- Graphene chemical potential μ tuned below resonance μ = ℏω/2 (optimal near μ ≲ 3 meV)
+- PT-symmetry constraint n₂ = n₃* (complex-conjugate refractive indices for gain and
+  loss regions)
+- Graphene chemical potential μ tuned below resonance μ = ℏω/2 (optimal near μ ≲ 3
+  meV)
 - Low temperature regime (T → 0 maximizes graphene's conductivity contrast)
 - TE-mode linear homogeneous materials with exact analytic solvability preserved
 problem_structure:
-  objects: 'A four-region planar optical system: vacuum (I), gain slab (II) with refractive index n₂ =
-    η + iκ, loss slab (III) with n₃ = η − iκ, and vacuum (IV), with graphene sheets at interfaces z =
-    0 and z = 2L contributing complex surface conductivities u₊ and u₋.'
-  unknown: The exact analytic conditions on gain coefficient g, slab thickness L, incidence angle θ, graphene
-    chemical potential μ, and temperature T at which spectral singularities (lasing threshold) and coherent
-    perfect absorption occur.
-  constraints: PT-symmetry requires n₂ = n₃* and σ_g^(2) = −σ_g^(3)*; graphene conductivity depends on
-    μ, T, and scattering rate Γ; Maxwell's equations for TE-mode oblique incidence must hold with graphene-modified
-    boundary conditions at both interfaces.
-  objective: Derive closed-form expressions for the lasing threshold (zero of transfer-matrix component
-    M₂₂) and CPA conditions (time-reversed spectral singularity solutions), then minimize the required
-    gain coefficient g by tuning graphene parameters.
-  regime: Monochromatic TE-mode coherent illumination at near-infrared wavelengths (λ ≈ 808 nm) on centimeter-scale
-    Nd:YAG-based PT-symmetric slabs at room temperature or below, with graphene chemical potentials in
-    the meV range.
-  invariants: PT-symmetry of the refractive index profile (n₂ = n₃*) is preserved throughout; the total
-    transfer matrix composition M = M₂M₁ remains exact; graphene surface conductivity enters only through
-    boundary-condition modification, never altering the bulk wave equations inside each slab.
+  objects: 'A four-region planar optical system: vacuum (I), gain slab (II) with refractive
+    index n₂ = η + iκ, loss slab (III) with n₃ = η − iκ, and vacuum (IV), with graphene
+    sheets at interfaces z = 0 and z = 2L contributing complex surface conductivities
+    u₊ and u₋.'
+  unknown: The exact analytic conditions on gain coefficient g, slab thickness L,
+    incidence angle θ, graphene chemical potential μ, and temperature T at which spectral
+    singularities (lasing threshold) and coherent perfect absorption occur.
+  constraints: PT-symmetry requires n₂ = n₃* and σ_g^(2) = −σ_g^(3)*; graphene conductivity
+    depends on μ, T, and scattering rate Γ; Maxwell's equations for TE-mode oblique
+    incidence must hold with graphene-modified boundary conditions at both interfaces.
+  objective: Derive closed-form expressions for the lasing threshold (zero of transfer-matrix
+    component M₂₂) and CPA conditions (time-reversed spectral singularity solutions),
+    then minimize the required gain coefficient g by tuning graphene parameters.
+  regime: Monochromatic TE-mode coherent illumination at near-infrared wavelengths
+    (λ ≈ 808 nm) on centimeter-scale Nd:YAG-based PT-symmetric slabs at room temperature
+    or below, with graphene chemical potentials in the meV range.
+  invariants: PT-symmetry of the refractive index profile (n₂ = n₃*) is preserved
+    throughout; the total transfer matrix composition M = M₂M₁ remains exact; graphene
+    surface conductivity enters only through boundary-condition modification, never
+    altering the bulk wave equations inside each slab.
 failed_attempts:
 - approach: Standard PT-symmetric optical slabs without graphene boundary layers
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without graphene, the system requires unrealistically high gain values to reach spectral
-    singularities, and the amplitude ratio |ρ| and phase difference δφ needed for CPA cannot be independently
-    tuned, making the optimal operating point narrow and experimentally inaccessible.
+  why_it_failed: Without graphene, the system requires unrealistically high gain values
+    to reach spectral singularities, and the amplitude ratio |ρ| and phase difference
+    δφ needed for CPA cannot be independently tuned, making the optimal operating
+    point narrow and experimentally inaccessible.
   span: s:017
-- approach: Bare PT-symmetric slab with fixed boundary conditions (no tunable surface element)
+- approach: Bare PT-symmetric slab with fixed boundary conditions (no tunable surface
+    element)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The gain coefficient, slab thickness, incidence angle, and material properties all shift
-    the spectral singularity simultaneously, so there is no mechanism to independently control absorption
-    enhancement and phase contrast at the boundaries where waves enter and exit.
+  why_it_failed: The gain coefficient, slab thickness, incidence angle, and material
+    properties all shift the spectral singularity simultaneously, so there is no mechanism
+    to independently control absorption enhancement and phase contrast at the boundaries
+    where waves enter and exit.
   span: s:038
-- approach: Integrating graphene into PT-symmetric framework without preserving analytic solvability
+- approach: Integrating graphene into PT-symmetric framework without preserving analytic
+    solvability
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Graphene's surface conductivity introduces additional complex parameters (μ, T, Γ) into
-    boundary conditions, and naively incorporating them destroys the exact analytic tractability of the
-    transfer-matrix method, leaving only numerical exploration with no closed-form design rules.
+  why_it_failed: Graphene's surface conductivity introduces additional complex parameters
+    (μ, T, Γ) into boundary conditions, and naively incorporating them destroys the
+    exact analytic tractability of the transfer-matrix method, leaving only numerical
+    exploration with no closed-form design rules.
   span: s:005
 operator_interface:
   requires:
-  - A bilayer system with complex-conjugate material parameters in the two halves (gain/loss symmetry)
-  - Boundary interfaces that admit a tunable complex surface-response function parameterized by at least
-    two external control knobs
-  - Linear response regime in all layers (no nonlinear or dispersive corrections beyond leading order)
-  - Oblique-incidence geometry with known wavenumber and angle for transfer-matrix construction
+  - A bilayer system with complex-conjugate material parameters in the two halves
+    (gain/loss symmetry)
+  - Boundary interfaces that admit a tunable complex surface-response function parameterized
+    by at least two external control knobs
+  - Linear response regime in all layers (no nonlinear or dispersive corrections beyond
+    leading order)
+  - Oblique-incidence geometry with known wavenumber and angle for transfer-matrix
+    construction
   produces:
-  - Exact analytic spectral-singularity (lasing-threshold) condition as a zero of a transfer-matrix component
-  - Exact analytic coherent-perfect-absorption condition obtained by time-reversal conjugation of the
-    lasing condition
-  - Reduced gain coefficient relative to the uncoated system, with tunability over absorption amplitude
-    and phase contrast
+  - Exact analytic spectral-singularity (lasing-threshold) condition as a zero of
+    a transfer-matrix component
+  - Exact analytic coherent-perfect-absorption condition obtained by time-reversal
+    conjugation of the lasing condition
+  - Reduced gain coefficient relative to the uncoated system, with tunability over
+    absorption amplitude and phase contrast
   conflicts_with:
-  - When the tunable interface parameter crosses its resonance condition, the gain-reduction effect reverses
-    and gain rises
-  - When temperature or chemical potential of the interface layer are too high, the tunable response becomes
-    negligible
-  - When the host medium exhibits significant dispersion beyond leading order, the analytic expressions
-    lose validity
-  - When polarization or material nonlinearity falls outside the assumed linear TE-mode framework
+  - When the tunable interface parameter crosses its resonance condition, the gain-reduction
+    effect reverses and gain rises
+  - When temperature or chemical potential of the interface layer are too high, the
+    tunable response becomes negligible
+  - When the host medium exhibits significant dispersion beyond leading order, the
+    analytic expressions lose validity
+  - When polarization or material nonlinearity falls outside the assumed linear TE-mode
+    framework
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A symmetric two-region wave system with complex-conjugate material parameters is bounded
-    by tunable complex surface-response layers; composing transfer matrices and imposing the symmetry
-    constraint yields exact analytic conditions for a spectral singularity whose zero determines a threshold,
-    and time-reversal conjugation of that condition yields a dual perfect-absorption state, with the tunable
-    boundary layers reducing the threshold magnitude.
+  abstract_form: 'A symmetric two-region wave system with complex-conjugate material
+    parameters is bounded by tunable complex surface-response layers; composing transfer
+    matrices and imposing the symmetry constraint yields exact analytic conditions
+    for a spectral singularity whose zero determines a threshold, and time-reversal
+    conjugation of that condition yields a dual perfect-absorption state, with the
+    tunable boundary layers reducing the threshold magnitude.
 
     '
-  before_state: 'A two-region wave system with complex-conjugate material parameters (gain and loss) in
-    a homogeneous surrounding medium, where the threshold for a spectral singularity (or its dual absorption
-    state) requires high gain and offers narrow, experimentally inaccessible tuning of amplitude and phase.
+  before_state: 'A two-region wave system with complex-conjugate material parameters
+    (gain and loss) in a homogeneous surrounding medium, where the threshold for a
+    spectral singularity (or its dual absorption state) requires high gain and offers
+    narrow, experimentally inaccessible tuning of amplitude and phase.
 
     '
-  obstacle: 'The parameter space for achieving exact destructive interference (perfect absorption) or
-    exact lasing threshold is narrow and sensitive; no independent boundary-level control exists to simultaneously
-    adjust amplitude ratio and phase difference, making experimental realization impractical.
+  obstacle: 'The parameter space for achieving exact destructive interference (perfect
+    absorption) or exact lasing threshold is narrow and sensitive; no independent
+    boundary-level control exists to simultaneously adjust amplitude ratio and phase
+    difference, making experimental realization impractical.
 
     '
-  transformation: 'Insert tunable complex surface-response layers at both boundaries of the symmetric
-    slab, parameterized by external control variables (e.g., chemical potential, temperature). These modify
-    the boundary conditions in the transfer-matrix composition, shifting the zero of a specific matrix
-    component (spectral singularity condition) to lower threshold values and widening the accessible parameter
-    space for the dual absorption condition obtained by conjugation.
+  transformation: 'Insert tunable complex surface-response layers at both boundaries
+    of the symmetric slab, parameterized by external control variables (e.g., chemical
+    potential, temperature). These modify the boundary conditions in the transfer-matrix
+    composition, shifting the zero of a specific matrix component (spectral singularity
+    condition) to lower threshold values and widening the accessible parameter space
+    for the dual absorption condition obtained by conjugation.
 
     '
-  invariant_exploited: 'The complex-conjugate symmetry of the two-region material parameters (PT-symmetry)
-    ensures that the transfer matrix factorizes into a product of region matrices whose components admit
-    exact analytic zeros; time-reversal conjugation maps spectral-singularity solutions to perfect-absorption
-    solutions, exploiting the algebraic duality between gain and loss under conjugation.
+  invariant_exploited: 'The complex-conjugate symmetry of the two-region material
+    parameters (PT-symmetry) ensures that the transfer matrix factorizes into a product
+    of region matrices whose components admit exact analytic zeros; time-reversal
+    conjugation maps spectral-singularity solutions to perfect-absorption solutions,
+    exploiting the algebraic duality between gain and loss under conjugation.
 
     '
-  cost_paid: 'Additional boundary-layer parameters (two external control knobs per interface) must be
-    characterized and stabilized; analytic tractability is preserved only within the linear, non-dispersive,
-    single-polarization regime; the tunable response function itself has a resonance beyond which the
-    beneficial effect inverts.
+  cost_paid: 'Additional boundary-layer parameters (two external control knobs per
+    interface) must be characterized and stabilized; analytic tractability is preserved
+    only within the linear, non-dispersive, single-polarization regime; the tunable
+    response function itself has a resonance beyond which the beneficial effect inverts.
 
     '
   preconditions:
-  - Two-region slab with exactly complex-conjugate material parameters (gain = conjugate of loss)
-  - Boundary surface-response functions are complex-valued, tunable, and depend on at least two independent
-    external parameters
+  - Two-region slab with exactly complex-conjugate material parameters (gain = conjugate
+    of loss)
+  - Boundary surface-response functions are complex-valued, tunable, and depend on
+    at least two independent external parameters
   - Linear, homogeneous, non-magnetic material response in all bulk regions
   - Known wavenumber and incidence angle for transfer-matrix construction
   failure_modes:
-  - Tunable boundary parameter crosses its resonance, causing the threshold-reduction effect to reverse
-    (gain increases)
-  - External control parameters (temperature, chemical potential) exceed the regime where the boundary
-    response is significant, rendering the insertion ineffective
-  - Host medium dispersion beyond leading order invalidates the analytic transfer-matrix expressions
-  - Extension to multiple polarizations or nonlinear materials breaks the single-mode transfer-matrix
-    factorization
+  - Tunable boundary parameter crosses its resonance, causing the threshold-reduction
+    effect to reverse (gain increases)
+  - External control parameters (temperature, chemical potential) exceed the regime
+    where the boundary response is significant, rendering the insertion ineffective
+  - Host medium dispersion beyond leading order invalidates the analytic transfer-matrix
+    expressions
+  - Extension to multiple polarizations or nonlinear materials breaks the single-mode
+    transfer-matrix factorization
 sources:
 - id: ARXIV-1812.11443
   title: $\mathcal{P}\mathcal{T}$-Symmetric Coherent Perfect Absorber with Graphene
@@ -187,6 +209,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

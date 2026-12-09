@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W3122199124
 kind: solved_problem
-title: Using Experimental Economics to Measure Social Capital and Predict Financial Decisions
+title: Using Experimental Economics to Measure Social Capital and Predict Financial
+  Decisions
 year: 2005
 streams:
 - economics
@@ -12,143 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 227389c7810bb4434cb73051f58e05819e2420dc79e07242ef1b94ccddfac91e
-one_sentence_insight: How much a stranger returns money in a lab Trust game directly predicts real loan
-  repayment and savings in Peruvian microfinance one year later.
-the_trick: Karlan linked controlled experimental game behavior (Player B's return percentage in a Trust
-  game) to actual financial outcomes—default, dropout, and voluntary savings—observed one year later in
-  a real microfinance program, completing a causal chain from game to real decision that prior literature
-  had never closed. The critical move was treating the game not as the final outcome of interest but as
-  a measurement instrument whose predictive validity could be tested against independently observed real-world
-  behavior.
-counterfactual: Without the direct link to real financial outcomes, experimental economics remains confined
-  to testing theories in controlled laboratory environments where game behavior is the final outcome,
-  with no proof of real-world predictive validity. The field cannot distinguish whether the Trust game
-  measures genuine individual trustworthiness or merely laboratory-specific behavior patterns.
+one_sentence_insight: How much a stranger returns money in a lab Trust game directly
+  predicts real loan repayment and savings in Peruvian microfinance one year later.
+the_trick: Karlan linked controlled experimental game behavior (Player B's return
+  percentage in a Trust game) to actual financial outcomes—default, dropout, and voluntary
+  savings—observed one year later in a real microfinance program, completing a causal
+  chain from game to real decision that prior literature had never closed. The critical
+  move was treating the game not as the final outcome of interest but as a measurement
+  instrument whose predictive validity could be tested against independently observed
+  real-world behavior.
+counterfactual: Without the direct link to real financial outcomes, experimental economics
+  remains confined to testing theories in controlled laboratory environments where
+  game behavior is the final outcome, with no proof of real-world predictive validity.
+  The field cannot distinguish whether the Trust game measures genuine individual
+  trustworthiness or merely laboratory-specific behavior patterns.
 enabling_conditions:
 - Real-money stakes in the experimental game (three nuevos soles per participant)
 - One-year longitudinal tracking of actual loan repayment, dropout, and savings outcomes
-- Random pairing with anonymous partners to isolate individual-specific trustworthiness from group dynamics
-- Access to a real microfinance program (FINCA) with observable default and savings data
-- Multiple game variants (Trust game and Public Goods game) enabling differential validity testing
+- Random pairing with anonymous partners to isolate individual-specific trustworthiness
+  from group dynamics
+- Access to a real microfinance program (FINCA) with observable default and savings
+  data
+- Multiple game variants (Trust game and Public Goods game) enabling differential
+  validity testing
 problem_structure:
-  objects: Individual-level behavioral measurements from controlled economic games (Trust game return
-    percentages, Public Goods contributions) mapped against real-world financial decision outcomes (loan
-    default probability, dropout probability, voluntary savings accumulation) observed over a one-year
-    horizon.
-  unknown: Whether and how strongly game-measured trustworthiness (Player B's return rate) predicts real
-    financial decisions (default, dropout, savings) outside the laboratory, and which game mechanics capture
-    individual-specific traits versus group-dynamics artifacts.
-  constraints: Participants are randomly paired with anonymous partners who may or may not be in the same
-    lending group; the game environment triples the value of sent money but caps return at less than 1:1
-    on average (0.89 coins back per coin sent), creating a suboptimal investment structure. No communication
-    or observation between partners is permitted.
-  objective: Establish predictive validity of experimental game behavior as a measure of individual trustworthiness
-    that overcomes real-world market failures (credit default, program dropout), and identify which game
-    components carry genuine signal versus noise.
-  regime: Individual-level cross-sectional prediction in a developing-country microfinance context with
-    moderate sample size; outcomes are binary (default yes/no, dropout yes/no) and continuous (savings
-    amount), observed one year after the experimental intervention.
-  invariants: Individual trustworthiness as measured by Player B's return is stable enough to predict
-    behavior across a one-year gap; the interaction between game behavior and same-group membership is
-    zero, confirming the measure captures individual-specific traits rather than sensitivity to social
-    sanctions from continued interaction.
+  objects: Individual-level behavioral measurements from controlled economic games
+    (Trust game return percentages, Public Goods contributions) mapped against real-world
+    financial decision outcomes (loan default probability, dropout probability, voluntary
+    savings accumulation) observed over a one-year horizon.
+  unknown: Whether and how strongly game-measured trustworthiness (Player B's return
+    rate) predicts real financial decisions (default, dropout, savings) outside the
+    laboratory, and which game mechanics capture individual-specific traits versus
+    group-dynamics artifacts.
+  constraints: Participants are randomly paired with anonymous partners who may or
+    may not be in the same lending group; the game environment triples the value of
+    sent money but caps return at less than 1:1 on average (0.89 coins back per coin
+    sent), creating a suboptimal investment structure. No communication or observation
+    between partners is permitted.
+  objective: Establish predictive validity of experimental game behavior as a measure
+    of individual trustworthiness that overcomes real-world market failures (credit
+    default, program dropout), and identify which game components carry genuine signal
+    versus noise.
+  regime: Individual-level cross-sectional prediction in a developing-country microfinance
+    context with moderate sample size; outcomes are binary (default yes/no, dropout
+    yes/no) and continuous (savings amount), observed one year after the experimental
+    intervention.
+  invariants: Individual trustworthiness as measured by Player B's return is stable
+    enough to predict behavior across a one-year gap; the interaction between game
+    behavior and same-group membership is zero, confirming the measure captures individual-specific
+    traits rather than sensitivity to social sanctions from continued interaction.
 failed_attempts:
-- approach: Laboratory-only experimental economics testing theories where game behavior is the final outcome
-    of interest
+- approach: Laboratory-only experimental economics testing theories where game behavior
+    is the final outcome of interest
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Studies found that Trust game behaviors correlated intuitively with individual attitudes
-    and relationships between players, but these correlations were proxies for the ability to overcome
-    market failures, not the outcomes themselves, leaving the field unable to determine whether the game
-    measured anything beyond laboratory behavior.
+  why_it_failed: Studies found that Trust game behaviors correlated intuitively with
+    individual attitudes and relationships between players, but these correlations
+    were proxies for the ability to overcome market failures, not the outcomes themselves,
+    leaving the field unable to determine whether the game measured anything beyond
+    laboratory behavior.
   span: s:003
-- approach: General Social Survey (GSS) proxy questions and cross-country regressions linking trust measures
-    to growth, crime, and civic involvement
+- approach: General Social Survey (GSS) proxy questions and cross-country regressions
+    linking trust measures to growth, crime, and civic involvement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: GSS survey questions and cross-country correlations produced proxies or correlates of
-    social capital rather than direct tests of the ability to overcome market failures, and cross-cultural
-    studies produced inconsistent results supporting the view that trust and fairness norms are culture-specific
-    constructs rather than universally measurable traits.
+  why_it_failed: GSS survey questions and cross-country correlations produced proxies
+    or correlates of social capital rather than direct tests of the ability to overcome
+    market failures, and cross-cultural studies produced inconsistent results supporting
+    the view that trust and fairness norms are culture-specific constructs rather
+    than universally measurable traits.
   span: s:008
-- approach: Separate linking of Trust game behavior and real-life outcomes without completing the direct
-    causal chain between them
+- approach: Separate linking of Trust game behavior and real-life outcomes without
+    completing the direct causal chain between them
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The GSS survey questions and the Trust game were each separately linked to real-life
-    outcomes, but no study completed the circle by linking the Trust game directly to real-life decisions,
-    leaving the predictive validity of the game as a measurement instrument untested.
+  why_it_failed: The GSS survey questions and the Trust game were each separately
+    linked to real-life outcomes, but no study completed the circle by linking the
+    Trust game directly to real-life decisions, leaving the predictive validity of
+    the game as a measurement instrument untested.
   span: s:005
 operator_interface:
   requires:
-  - A controlled strategic interaction whose behavioral output is a scalar or low-dimensional summary
-    statistic per individual
+  - A controlled strategic interaction whose behavioral output is a scalar or low-dimensional
+    summary statistic per individual
   - A real-world outcome variable observable at a later time point for the same individuals
-  - A third-party variable (e.g., group membership) enabling a placebo-style interaction test to rule
-    out confounds
+  - A third-party variable (e.g., group membership) enabling a placebo-style interaction
+    test to rule out confounds
   produces:
-  - A validated predictive mapping from controlled behavioral metric to real-world outcome, with statistical
-    significance and effect size
-  - A decomposition of which strategic roles carry predictive signal versus which do not
+  - A validated predictive mapping from controlled behavioral metric to real-world
+    outcome, with statistical significance and effect size
+  - A decomposition of which strategic roles carry predictive signal versus which
+    do not
   conflicts_with:
-  - When the behavioral game measures a latent trait orthogonal to the target real-world outcome (e.g.,
-    Public Goods game failing to predict financial decisions)
-  - When the interaction test reveals the measure is driven by group-level social sanctions rather than
-    individual-specific traits
+  - When the behavioral game measures a latent trait orthogonal to the target real-world
+    outcome (e.g., Public Goods game failing to predict financial decisions)
+  - When the interaction test reveals the measure is driven by group-level social
+    sanctions rather than individual-specific traits
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A controlled strategic interaction is administered to individuals, and the behavioral
-    output is linked to a temporally separated real-world outcome to establish whether the controlled
-    measure possesses external predictive validity, with an interaction-based placebo test ruling out
-    confounding group-level mechanisms.
+  abstract_form: 'A controlled strategic interaction is administered to individuals,
+    and the behavioral output is linked to a temporally separated real-world outcome
+    to establish whether the controlled measure possesses external predictive validity,
+    with an interaction-based placebo test ruling out confounding group-level mechanisms.
 
     '
-  before_state: 'A behavioral metric is collected in a controlled setting and correlates with other proxies,
-    but no evidence exists that it predicts any real-world outcome; the metric''s external validity is
-    unknown.
+  before_state: 'A behavioral metric is collected in a controlled setting and correlates
+    with other proxies, but no evidence exists that it predicts any real-world outcome;
+    the metric''s external validity is unknown.
 
     '
-  obstacle: 'The structural gap between a controlled behavioral measurement and a real-world outcome variable:
-    prior work establishes internal correlations (metric ↔ proxy) but never closes the causal chain (metric
-    → actual decision), leaving the measurement''s validity untested.
+  obstacle: 'The structural gap between a controlled behavioral measurement and a
+    real-world outcome variable: prior work establishes internal correlations (metric
+    ↔ proxy) but never closes the causal chain (metric → actual decision), leaving
+    the measurement''s validity untested.
 
     '
-  transformation: 'Administer a controlled strategic interaction to extract a scalar behavioral summary
-    per individual; observe real-world outcomes for the same individuals at a later time; regress outcome
-    on behavioral summary; apply an interaction test with a third-party grouping variable to isolate individual-specific
-    signal from group-level confounds.
+  transformation: 'Administer a controlled strategic interaction to extract a scalar
+    behavioral summary per individual; observe real-world outcomes for the same individuals
+    at a later time; regress outcome on behavioral summary; apply an interaction test
+    with a third-party grouping variable to isolate individual-specific signal from
+    group-level confounds.
 
     '
-  invariant_exploited: 'Individual-specific trait invariance: if the behavioral summary captures a stable
-    individual characteristic rather than a context-dependent response, its predictive power should be
-    robust to whether the interaction partner is from the same social group or a stranger—the interaction
-    term with group membership should be insignificant while the main effect remains.
+  invariant_exploited: 'Individual-specific trait invariance: if the behavioral summary
+    captures a stable individual characteristic rather than a context-dependent response,
+    its predictive power should be robust to whether the interaction partner is from
+    the same social group or a stranger—the interaction term with group membership
+    should be insignificant while the main effect remains.
 
     '
-  cost_paid: 'One-year temporal lag between measurement and outcome observation; reliance on a single
-    institutional context for external validation; the behavioral game must be economically meaningful
-    enough to elicit genuine strategic behavior (real stakes required).
+  cost_paid: 'One-year temporal lag between measurement and outcome observation; reliance
+    on a single institutional context for external validation; the behavioral game
+    must be economically meaningful enough to elicit genuine strategic behavior (real
+    stakes required).
 
     '
   preconditions:
-  - The controlled interaction must involve genuine strategic decision-making with real stakes (not hypothetical)
-  - The same individuals must be observable in both the controlled setting and the real-world outcome
-    setting
-  - A third-party variable must exist that distinguishes repeated-interaction from one-shot contexts,
-    enabling the interaction placebo test
-  - The real-world outcome must be binary or count-valued and observable at sufficient granularity for
-    regression
+  - The controlled interaction must involve genuine strategic decision-making with
+    real stakes (not hypothetical)
+  - The same individuals must be observable in both the controlled setting and the
+    real-world outcome setting
+  - A third-party variable must exist that distinguishes repeated-interaction from
+    one-shot contexts, enabling the interaction placebo test
+  - The real-world outcome must be binary or count-valued and observable at sufficient
+    granularity for regression
   failure_modes:
-  - The behavioral game measures a latent trait (e.g., risk tolerance) that is orthogonal to the target
-    outcome, yielding near-zero predictive power (as with the Public Goods game)
-  - The interaction test reveals the measure is driven by anticipated social sanctions within a group
-    rather than an individual-specific trait, invalidating the individual-level interpretation
-  - The temporal gap is too long, introducing unobserved confounders that contaminate the predictive link
-  - The controlled setting lacks real stakes, causing behavior to reflect hypothetical rather than genuine
-    strategic reasoning
+  - The behavioral game measures a latent trait (e.g., risk tolerance) that is orthogonal
+    to the target outcome, yielding near-zero predictive power (as with the Public
+    Goods game)
+  - The interaction test reveals the measure is driven by anticipated social sanctions
+    within a group rather than an individual-specific trait, invalidating the individual-level
+    interpretation
+  - The temporal gap is too long, introducing unobserved confounders that contaminate
+    the predictive link
+  - The controlled setting lacks real stakes, causing behavior to reflect hypothetical
+    rather than genuine strategic reasoning
 sources:
 - id: W3122199124
-  title: Using Experimental Economics to Measure Social Capital and Predict Financial Decisions
+  title: Using Experimental Economics to Measure Social Capital and Predict Financial
+    Decisions
   url: https://doi.org/10.1257/000282805775014407
 solves:
 - P-using-experimental-economics-to-measure-social-capital-a
@@ -188,6 +211,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

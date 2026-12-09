@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2169107902
 kind: solved_problem
-title: LAG Length Selection and the Construction of Unit Root Tests with Good Size and Power
+title: LAG Length Selection and the Construction of Unit Root Tests with Good Size
+  and Power
 year: 2001
 streams:
 - economics
@@ -12,145 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e231bd86241e4f6e5854995b3aaf5db43ac6034701649a085800683aa98de3dd
-one_sentence_insight: Standard information criteria underfit unit root tests with negatively autocorrelated
-  errors because their linear lag penalty misses the true nonlinear bias cost.
-the_trick: Replace the fixed linear penalty k in AIC and BIC with a data-dependent penalty τ_T(k) + k,
-  where τ_T(k) measures the actual bias in the sum of autoregressive coefficients at each candidate lag.
-  Because τ_T(k) diverges at rate T/k² when k is too small, the criterion automatically selects much larger
-  lags precisely when negative MA errors make underfitting most damaging.
-counterfactual: Without the MIC penalty, BIC-selected lags are far too short when the MA root is near
-  −0.8, producing rejection rates as high as 100% for the Z̄_α test at a 5% nominal size. Even the improved
-  DFGLS test shows 30–50% rejection rates under the same conditions.
+one_sentence_insight: Standard information criteria underfit unit root tests with
+  negatively autocorrelated errors because their linear lag penalty misses the true
+  nonlinear bias cost.
+the_trick: Replace the fixed linear penalty k in AIC and BIC with a data-dependent
+  penalty τ_T(k) + k, where τ_T(k) measures the actual bias in the sum of autoregressive
+  coefficients at each candidate lag. Because τ_T(k) diverges at rate T/k² when k
+  is too small, the criterion automatically selects much larger lags precisely when
+  negative MA errors make underfitting most damaging.
+counterfactual: Without the MIC penalty, BIC-selected lags are far too short when
+  the MA root is near −0.8, producing rejection rates as high as 100% for the Z̄_α
+  test at a 5% nominal size. Even the improved DFGLS test shows 30–50% rejection rates
+  under the same conditions.
 enabling_conditions:
-- The bias in β̂₀ must be expressible as a function of the truncation lag k through the observable quantity
-  τ_T(k).
-- A local-to-unity asymptotic framework (MA root θ_T = −1 + c/T) must hold so that Theorem 2's divergence
-  rate T/k² is valid.
-- GLS detrending must be applied to enable a more precise autoregressive spectral density estimator invariant
-  to trend parameters.
-- The maximum candidate lag k_max must be large enough to allow the criterion to reach sufficiently long
-  lags.
+- The bias in β̂₀ must be expressible as a function of the truncation lag k through
+  the observable quantity τ_T(k).
+- A local-to-unity asymptotic framework (MA root θ_T = −1 + c/T) must hold so that
+  Theorem 2's divergence rate T/k² is valid.
+- GLS detrending must be applied to enable a more precise autoregressive spectral
+  density estimator invariant to trend parameters.
+- The maximum candidate lag k_max must be large enough to allow the criterion to reach
+  sufficiently long lags.
 problem_structure:
-  objects: A univariate time series y_t tested for a unit root, an augmented autoregression with truncation
-    lag k, estimated residual variance σ̂_k², estimated sum of AR coefficients β̂₀, and the GLS-detrended
-    series ỹ_t.
-  unknown: The optimal truncation lag k that eliminates size distortion in unit root test statistics while
-    preserving power.
-  constraints: Errors in the first-differenced series may have a large negative moving-average root (θ
-    near −1). The data-generating process is near-unit-root (local-to-unity), so standard asymptotic approximations
-    for lag selection break down. The penalty must remain computable from observable quantities without
-    knowing the true MA parameter.
-  objective: Select a lag length k that minimizes size distortion (rejection rate under the null matches
-    nominal level) while maintaining adequate power against local alternatives.
-  regime: Finite-sample regime with T between 100 and 250 observations, under a local-to-unity asymptotic
-    framework where k scales as T^{1/2} and the MA root approaches −1 at rate 1/T.
-  invariants: The divergence rate of τ_T(k) as T/k² is invariant to the specific MA parameter θ; the proportionality
-    constant κ_mic in the selected lag k = κ_mic · T^{1/2} depends only on the local-to-unity parameter
-    δ and the criterion constant C_T.
+  objects: A univariate time series y_t tested for a unit root, an augmented autoregression
+    with truncation lag k, estimated residual variance σ̂_k², estimated sum of AR
+    coefficients β̂₀, and the GLS-detrended series ỹ_t.
+  unknown: The optimal truncation lag k that eliminates size distortion in unit root
+    test statistics while preserving power.
+  constraints: Errors in the first-differenced series may have a large negative moving-average
+    root (θ near −1). The data-generating process is near-unit-root (local-to-unity),
+    so standard asymptotic approximations for lag selection break down. The penalty
+    must remain computable from observable quantities without knowing the true MA
+    parameter.
+  objective: Select a lag length k that minimizes size distortion (rejection rate
+    under the null matches nominal level) while maintaining adequate power against
+    local alternatives.
+  regime: Finite-sample regime with T between 100 and 250 observations, under a local-to-unity
+    asymptotic framework where k scales as T^{1/2} and the MA root approaches −1 at
+    rate 1/T.
+  invariants: The divergence rate of τ_T(k) as T/k² is invariant to the specific MA
+    parameter θ; the proportionality constant κ_mic in the selected lag k = κ_mic
+    · T^{1/2} depends only on the local-to-unity parameter δ and the criterion constant
+    C_T.
 failed_attempts:
 - approach: Standard AIC lag selection for augmented Dickey-Fuller regressions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The AIC imposes a fixed linear penalty proportional to k, which is a poor approximation
-    to the true cost of underfitting when the data have a unit root and negative MA errors; the actual
-    bias in β̂₀ diverges at rate T/k² for small k, a nonlinear relationship the linear penalty entirely
-    misses.
+  why_it_failed: The AIC imposes a fixed linear penalty proportional to k, which is
+    a poor approximation to the true cost of underfitting when the data have a unit
+    root and negative MA errors; the actual bias in β̂₀ diverges at rate T/k² for
+    small k, a nonlinear relationship the linear penalty entirely misses.
   span: s:008
 - approach: Standard BIC lag selection for augmented Dickey-Fuller regressions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: BIC selects k values far too small when errors have negative MA components; for θ = −0.8
-    and T = 250, BIC selects k = 3 over half the time while the optimal lag is k* = 10, leaving severe
-    residual serial correlation that biases the test statistic.
+  why_it_failed: BIC selects k values far too small when errors have negative MA components;
+    for θ = −0.8 and T = 250, BIC selects k = 3 over half the time while the optimal
+    lag is k* = 10, leaving severe residual serial correlation that biases the test
+    statistic.
   span: s:003
-- approach: DFGLS test from Elliott, Rothenberg and Stock (1996) with standard lag selection
+- approach: DFGLS test from Elliott, Rothenberg and Stock (1996) with standard lag
+    selection
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even the more powerful DFGLS test shows 30% and 50% rejection rates for p = 0 and p =
-    1 respectively at a 5% nominal size when T = 100 and the MA root is large and negative, because standard
-    information criteria still select insufficiently long lags.
+  why_it_failed: Even the more powerful DFGLS test shows 30% and 50% rejection rates
+    for p = 0 and p = 1 respectively at a 5% nominal size when T = 100 and the MA
+    root is large and negative, because standard information criteria still select
+    insufficiently long lags.
   span: s:005
 - approach: Z̄_α test with any fixed lag length
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Z̄_α test suffers severe size distortions regardless of sample size when the MA root
-    is near −0.8, with rejection rates reaching 100%, and no lag length yields acceptable size for the
-    Z̄_α^{GLS} test even at T = 250.
+  why_it_failed: The Z̄_α test suffers severe size distortions regardless of sample
+    size when the MA root is near −0.8, with rejection rates reaching 100%, and no
+    lag length yields acceptable size for the Z̄_α^{GLS} test even at T = 250.
   span: s:004
 operator_interface:
   requires:
-  - A sequential model-selection problem where the penalty for model complexity must account for non-linear
-    bias in a nuisance parameter that diverges at a rate faster than linear in the complexity index
-  - A known or estimable asymptotic bias function τ(k) that quantifies how underfitting at lag k inflates
-    a test statistic
+  - A sequential model-selection problem where the penalty for model complexity must
+    account for non-linear bias in a nuisance parameter that diverges at a rate faster
+    than linear in the complexity index
+  - A known or estimable asymptotic bias function τ(k) that quantifies how underfitting
+    at lag k inflates a test statistic
   - A maximum truncation lag k_max bounding the search space
   produces:
-  - A data-adaptive complexity penalty τ_T(k) + k that replaces the fixed linear penalty k, yielding selected
-    model orders proportional to T^{1/2} with a proportionality constant that inflates precisely when
-    bias is large
-  - Correctly sized hypothesis tests whose rejection rates converge to nominal levels even under adversarial
-    nuisance-parameter configurations
+  - A data-adaptive complexity penalty τ_T(k) + k that replaces the fixed linear penalty
+    k, yielding selected model orders proportional to T^{1/2} with a proportionality
+    constant that inflates precisely when bias is large
+  - Correctly sized hypothesis tests whose rejection rates converge to nominal levels
+    even under adversarial nuisance-parameter configurations
   conflicts_with:
-  - When the nuisance parameter bias is genuinely linear in k (no negative MA root regime), the MIC penalty
-    over-selects lags, reducing test power relative to standard BIC
-  - When the underlying process has a coefficient near −1 in the autoregressive polynomial, the M-test
-    combined with MIC becomes substantially undersized, trading size accuracy for power loss
+  - When the nuisance parameter bias is genuinely linear in k (no negative MA root
+    regime), the MIC penalty over-selects lags, reducing test power relative to standard
+    BIC
+  - When the underlying process has a coefficient near −1 in the autoregressive polynomial,
+    the M-test combined with MIC becomes substantially undersized, trading size accuracy
+    for power loss
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Replace a fixed linear complexity penalty in an information criterion with a data-dependent
-    penalty term that captures the non-linear, k-dependent bias of a nuisance estimator, thereby forcing
-    model-order selection to inflate complexity precisely when underfitting is most costly.
+  abstract_form: 'Replace a fixed linear complexity penalty in an information criterion
+    with a data-dependent penalty term that captures the non-linear, k-dependent bias
+    of a nuisance estimator, thereby forcing model-order selection to inflate complexity
+    precisely when underfitting is most costly.
 
     '
-  before_state: 'A model-selection criterion of the form log(σ̂²_k) + C_T·k / T applied to a sequential
-    fitting problem, where k indexes model complexity and the penalty is linear in k. The nuisance parameter
-    (sum of autoregressive coefficients) carries a bias that is a highly non-linear function of k, diverging
-    at rate T/k² for small k under certain data-generating configurations.
+  before_state: 'A model-selection criterion of the form log(σ̂²_k) + C_T·k / T applied
+    to a sequential fitting problem, where k indexes model complexity and the penalty
+    is linear in k. The nuisance parameter (sum of autoregressive coefficients) carries
+    a bias that is a highly non-linear function of k, diverging at rate T/k² for small
+    k under certain data-generating configurations.
 
     '
-  obstacle: 'The linear penalty k in standard information criteria (AIC, BIC) is a poor approximation
-    to the true cost of underfitting when the bias in a key nuisance parameter diverges super-linearly
-    as k shrinks. This causes systematic under-selection of model order, leaving residual serial correlation
-    that biases downstream test statistics and produces size distortions that do not vanish asymptotically.
+  obstacle: 'The linear penalty k in standard information criteria (AIC, BIC) is a
+    poor approximation to the true cost of underfitting when the bias in a key nuisance
+    parameter diverges super-linearly as k shrinks. This causes systematic under-selection
+    of model order, leaving residual serial correlation that biases downstream test
+    statistics and produces size distortions that do not vanish asymptotically.
 
     '
-  transformation: 'Construct a data-dependent penalty τ_T(k) = (σ̂²_k)^{-1} β̂₀² Σ ỹ²_{t-1} that measures
-    the relative magnitude of the nuisance-parameter bias as a function of k, then replace the linear
-    penalty k with (τ_T(k) + k) in the criterion. The resulting MIC(k) = log(σ̂²_k) + C_T(τ_T(k) + k)/(T
-    − k_max) automatically selects larger k when the bias is large (small k regime with negative MA errors)
+  transformation: 'Construct a data-dependent penalty τ_T(k) = (σ̂²_k)^{-1} β̂₀² Σ
+    ỹ²_{t-1} that measures the relative magnitude of the nuisance-parameter bias as
+    a function of k, then replace the linear penalty k with (τ_T(k) + k) in the criterion.
+    The resulting MIC(k) = log(σ̂²_k) + C_T(τ_T(k) + k)/(T − k_max) automatically
+    selects larger k when the bias is large (small k regime with negative MA errors)
     and reverts to near-standard behavior when bias is negligible.
 
     '
-  invariant_exploited: 'The local-to-unity asymptotic identity showing that (k²/T)·τ_T(k) converges to
-    a well-defined stochastic limit Z₁, establishing that τ_T(k) diverges at exactly rate T/k² when k²/T
-    → 0. This deterministic rate law is what makes the penalty correction both necessary and sufficient:
-    it guarantees the selected k scales as T^{1/2} with a proportionality constant that inflates by a
-    factor governed by ϑ(κ) = 2δ·exp(−2κδ)/(1 − exp(−2κδ)).
+  invariant_exploited: 'The local-to-unity asymptotic identity showing that (k²/T)·τ_T(k)
+    converges to a well-defined stochastic limit Z₁, establishing that τ_T(k) diverges
+    at exactly rate T/k² when k²/T → 0. This deterministic rate law is what makes
+    the penalty correction both necessary and sufficient: it guarantees the selected
+    k scales as T^{1/2} with a proportionality constant that inflates by a factor
+    governed by ϑ(κ) = 2δ·exp(−2κδ)/(1 − exp(−2κδ)).
 
     '
-  cost_paid: 'Computation of τ_T(k) requires evaluating a quadratic form in the GLS-detrended series for
-    each candidate k, adding O(k_max · T) operations per criterion evaluation. The selected lag order
-    is substantially larger than BIC-selected order (e.g., median k = 8 vs. 3), increasing estimation
-    variance in the fitted model. Additionally, the resulting M-test combined with MIC can become undersized
-    for processes with near-unit-negative autoregressive roots, trading some power for size accuracy.
+  cost_paid: 'Computation of τ_T(k) requires evaluating a quadratic form in the GLS-detrended
+    series for each candidate k, adding O(k_max · T) operations per criterion evaluation.
+    The selected lag order is substantially larger than BIC-selected order (e.g.,
+    median k = 8 vs. 3), increasing estimation variance in the fitted model. Additionally,
+    the resulting M-test combined with MIC can become undersized for processes with
+    near-unit-negative autoregressive roots, trading some power for size accuracy.
 
     '
   preconditions:
-  - The nuisance-parameter bias must be a known, estimable function of the complexity index k with a provable
-    divergence rate (here T/k²)
+  - The nuisance-parameter bias must be a known, estimable function of the complexity
+    index k with a provable divergence rate (here T/k²)
   - A maximum truncation lag k_max must be specified to bound the search space
-  - The data-generating process must be well-approximated by a finite-order autoregression after differencing,
-    so that residual serial correlation is the dominant source of bias
+  - The data-generating process must be well-approximated by a finite-order autoregression
+    after differencing, so that residual serial correlation is the dominant source
+    of bias
   failure_modes:
-  - When the true bias is genuinely linear in k (benign error structure), the MIC over-selects lags, inflating
-    estimation variance and reducing test power
-  - When the autoregressive coefficient is near −1 (pure AR with large negative root), the combined M-test
-    becomes substantially undersized, yielding conservative but low-power inference
-  - The local-to-unity asymptotic approximation for τ_T(k) may be poor at very small sample sizes where
-    higher-order terms in the bias expansion are non-negligible
+  - When the true bias is genuinely linear in k (benign error structure), the MIC
+    over-selects lags, inflating estimation variance and reducing test power
+  - When the autoregressive coefficient is near −1 (pure AR with large negative root),
+    the combined M-test becomes substantially undersized, yielding conservative but
+    low-power inference
+  - The local-to-unity asymptotic approximation for τ_T(k) may be poor at very small
+    sample sizes where higher-order terms in the bias expansion are non-negligible
 sources:
 - id: W2169107902
-  title: LAG Length Selection and the Construction of Unit Root Tests with Good Size and Power
+  title: LAG Length Selection and the Construction of Unit Root Tests with Good Size
+    and Power
   url: https://doi.org/10.1111/1468-0262.00256
 solves:
 - P-lag-length-selection-and-the-construction-of-unit-root-t
@@ -190,6 +213,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick
