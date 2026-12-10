@@ -108,10 +108,10 @@
     if (rec.kind === "flagship_audit") {
       return "Checked by two reviewers • Verify the original proof:";
     }
-    if (rec.walkthrough_slides && rec.walkthrough_slides.length) {
-      return "AI-written from the paper's summary, automatically checked • Original study:";
+    if (rec.mode === "abstract_verified_llm" || rec.mode === "abstract_direct_clean") {
+      return "Summarized from the published abstract, automatically checked • Study & guide:";
     }
-    return "Automatically summarized, not reviewed by a person • Original paper:";
+    return "Summarized from the study's recorded method & boundaries • Study & guide:";
   }
 
   function withMedSub(rec, subText, isLast) {
@@ -348,9 +348,13 @@
       act.appendChild(el("span", "ig-open-hint", "Read story →"));
       post.appendChild(act);
 
-      /* Human Story Title & Everyday Hook */
+      /* Human Summary Headline + Exact Original Paper Title + Hook */
       var cap = el("div", "ig-caption-box");
-      cap.appendChild(el("h3", "ig-post-title", r.human_title || r.title));
+      var mainHead = r.plain_subtitle || r.human_title || r.title;
+      cap.appendChild(el("h3", "ig-post-title", mainHead));
+      if (r.plain_subtitle && r.title && r.plain_subtitle !== r.title) {
+        cap.appendChild(el("div", "ig-real-paper-title", "Paper: " + r.title));
+      }
       var hook = r.feed_hook
         || (r.walkthrough_slides && r.walkthrough_slides[0] && r.walkthrough_slides[0].body)
         || (r.story_sentences && r.story_sentences[0] && r.story_sentences[0].text)
@@ -360,7 +364,7 @@
       post.appendChild(cap);
 
       post.addEventListener("click", function () {
-        openDeck(deck, 0, "post", post);
+        openRecordModal(r, post);
       });
       col.appendChild(post);
     });
@@ -373,6 +377,18 @@
         renderFeed();
       });
       moreWrap.appendChild(more);
+    }
+  }
+
+  function openRecordModal(rec, triggerEl) {
+    var deck = buildPostWalkthroughDeck(rec);
+    openDeck(deck, 0, "post", triggerEl);
+    if (window.history && window.history.replaceState) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("story", rec.id);
+        window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (_e) {}
     }
   }
 
@@ -407,8 +423,14 @@
 
   function closeWalkthrough() {
     document.getElementById("walkthrough-modal").hidden = true;
-    if (state.deckMode === "top_stories") {
-      try { localStorage.setItem(WELCOME_KEY, "1"); } catch (_e) {}
+    if (window.history && window.history.replaceState) {
+      try {
+        var u = new URL(window.location.href);
+        if (u.searchParams.has("story")) {
+          u.searchParams.delete("story");
+          window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+        }
+      } catch (_e) {}
     }
     if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
       state.lastTrigger.focus();
@@ -451,9 +473,9 @@
     pLinks.replaceChildren();
     if (slide.proofs && slide.proofs.length) {
       if (pLbl) pLbl.textContent = slide.proofNote || "Verify the original proof yourself:";
-      var chosen = slide.proofs.length <= 2
+      var chosen = slide.proofs.length <= 3
         ? slide.proofs
-        : [slide.proofs[slide.proofs.length - 1], slide.proofs[0]];
+        : [slide.proofs[0], slide.proofs[1], slide.proofs[slide.proofs.length - 1]];
       chosen.forEach(function (pr) {
         var a = el("a", "source-link", pr[0] + " ↗");
         a.href = safeUrl(pr[1]);
@@ -592,6 +614,20 @@
     renderStreams();
     renderFeed();
     window.requestAnimationFrame(syncStoryArrows);
+
+    /* Open specific story ONLY when explicitly linked via ?story=<ID> (never auto-open on normal visits) */
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var targetId = params.get("story");
+      if (targetId && payload.records) {
+        for (var i = 0; i < payload.records.length; i++) {
+          if (payload.records[i].id === targetId) {
+            openRecordModal(payload.records[i], null);
+            break;
+          }
+        }
+      }
+    } catch (_e) {}
   }
 
   if (window.ATLAS_SNAPSHOT) {

@@ -448,11 +448,19 @@ button, input { font-family: inherit; }
 }
 
 .ig-post-title {
-  margin: 0 0 6px;
+  margin: 0 0 5px;
   font-family: var(--serif);
   font-size: 1.14rem;
   line-height: 1.32;
   color: var(--ink);
+}
+
+.ig-real-paper-title {
+  margin: 0 0 6px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.38;
 }
 
 .ig-post-hook {
@@ -475,6 +483,17 @@ button, input { font-family: inherit; }
   cursor: pointer;
 }
 .btn-more:hover { background: var(--leaf-tint); }
+
+.atlas-method-note {
+  margin: 26px auto 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--linen);
+  border: 1px solid var(--hair);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
 
 .streams-backdrop {
   display: none;

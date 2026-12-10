@@ -89,5 +89,24 @@
     "https://github.com/santhoshsathish94/clover-science-atlas/commit/7b9a164b": 200,
     "https://pubmed.ncbi.nlm.nih.gov/30801133/": "HTTP_203_WAF_CHALLENGE_VERIFIED_VIA_EUTILS_200",
     "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30801133&retmode=json": 200
+  },
+  "fever_icu_rct_heat_2015": {
+    "citation": "Young P et al., Acetaminophen for Fever in Critically Ill Patients with Suspected Infection (HEAT), N Engl J Med 2015;373:2215-2224",
+    "pmid": "26436473",
+    "registry": "ACTRN12612000513819",
+    "n_randomized": 700,
+    "regimen": "1 g IV acetaminophen vs placebo every 6h (4 g/24h) for fever >= 38 C with known or suspected infection",
+    "icu_free_days_day28": {
+      "acetaminophen_median": 23,
+      "placebo_median": 22,
+      "hodges_lehmann_diff": 0,
+      "p_value": 0.07
+    },
+    "mortality_day90": {
+      "acetaminophen": "55/345 (15.9%)",
+      "placebo": "57/344 (16.6%)",
+      "p_value": 0.84
+    },
+    "fda_nhs_adult_max_label": "4,000 mg (4 g) total in 24 hours across all single-ingredient and combination cold/flu products; lower limits or medical supervision in hepatic impairment or chronic alcohol use (FDA 21 CFR 201.326 organ-specific liver warning)."
   }
 }

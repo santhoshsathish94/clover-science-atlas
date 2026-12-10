@@ -26,3 +26,8 @@ Querying `ClinicalTrials.gov` API v2 (`query.intr=acetaminophen`, `filter.overal
 
 ## 3. Automated Verification
 Running `python3 tools/audit_paracetamol_416_trials.py` re-fetches all `416` studies from `ClinicalTrials.gov` API v2, asserts exact equality on every quoted statistic, and verifies `HTTP 200` across all external and repository proof URLs in `docs/index.html`.
+
+## 6. Fever Suppression in Suspected Infection (`NEJM` HEAT Trial, `PMID 26436473`) & `4 g/24h` Label Ceiling
+
+- **HEAT Randomized Trial (`Young et al., N Engl J Med 2015;373:2215-2224`, `PMID 26436473`, `N = 700`):** Among 700 ICU patients with fever (`>= 38 °C`) and known or suspected infection randomized to 1 g acetaminophen vs. placebo every 6 hours (`4 g/24h`), ICU-free days to day 28 were **`23` vs. `22` days** (`Hodges-Lehmann difference 0 days; 96.2% CI 0 to 1; p = 0.07`), and 90-day mortality was **`55/345 (15.9%)` vs. `57/344 (16.6%)`** (`p = 0.84`).
+- **Adult Maximum Daily Ceiling & Combination-Product Risk (`FDA 21 CFR 201.326` / `NHS` Guidance):** Labeled adult maximum is **`4,000 mg (4 g)` in 24 hours** across *all* products containing acetaminophen/paracetamol (including multi-symptom cold/flu remedies); exceeding recommended doses can cause severe, potentially fatal acute liver failure, and lower limits apply in liver disease or heavy alcohol use.

@@ -1,23 +1,48 @@
 {
-  "updated_utc": "2026-12-10T03:49:16Z",
-  "architecture": "Clover 4-GPU Clubbed Turtle Cycle + Post-Decode Verifier",
+  "updated_utc": "2026-12-10T10:21:57Z",
+  "architecture": "Clover 12-Stream 4-GPU Turtle Cycles (Text + Bespoke Visuals)",
   "models_used": [
-    "4x qwen4-35b-a3b"
+    "4x qwen4-35b-a3b (Clover HG4 \u2014 2,831 stream stories & visual prompts)",
+    "claude-opus-5.5 (14 everyday truth stories + 11 flagship 4-card decks + final review)",
+    "4x Tongyi-MAI/Z-Image-Turbo (Apache-2.0 \u2014 2,882 unique EXIF-free WebP visuals)"
   ],
   "models_unused": [
     "0 extra nodes"
   ],
   "parallel_instances": 4,
-  "club_size_papers_per_call": 8,
-  "batches_in_last_cycle": 24,
-  "total_retries": 11,
-  "candidates_rejected_by_verifier": 153,
-  "completion_tokens_decoded": 22134,
-  "per_instance_mean_decode_tok_s": 54.61,
-  "combined_4gpu_effective_decode_tok_s": 295.21,
-  "verified_layer1_clubbed_papers": 38,
   "total_atlas_records": 2842,
-  "deterministic_guardrail_filtered": 141,
-  "backtranslation_filtered": 19,
-  "spelled_number_filtered": 1
+  "unique_bespoke_visuals": 2882,
+  "repeated_cover_images": 0,
+  "text_turtle_cycle": {
+    "updated_utc": "2026-12-10T10:21:57Z",
+    "models_used": [
+      "4x qwen4-35b-a3b (Clover HG4)",
+      "claude-opus-5.5 (11 flagships)"
+    ],
+    "models_unused": [
+      "0 idle GPUs"
+    ],
+    "parallel_instances": 4,
+    "club_size": 5,
+    "completed_non_flagship": 2831,
+    "total_non_flagship": 2831,
+    "papers_per_minute": 44.65,
+    "completion_tokens": 857407,
+    "per_instance_decode_tok_s": 69.58,
+    "combined_4gpu_effective_decode_tok_s": 268.43,
+    "total_solver_cycles": 580,
+    "deterministic_fallbacks": 59,
+    "elapsed_wall_s": 3194.21
+  },
+  "visual_turtle_cycle": {
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "hf_sha": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    "license": "Apache-2.0",
+    "parallel_gpus": 4,
+    "resolution": "512x384",
+    "steps": 8,
+    "newly_generated": 2831,
+    "wall_s": 1746.06,
+    "combined_4gpu_img_per_s": 1.62
+  }
 }
