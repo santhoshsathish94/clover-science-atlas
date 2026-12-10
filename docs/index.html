@@ -9,12 +9,6 @@
   <link rel="icon" type="image/svg+xml" href="clover-leaf-favicon.svg" />
   <link rel="stylesheet" href="https://cloverframework.com/botanical-design-system.css?v=6.0.0&amp;r=3" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .ig-stories-bar, .atlas-stage, .modal-overlay { font-size: 15px; line-height: 1.55; }
-    .atlas-stage p, .modal-overlay p { max-width: none; }
-    .atlas-stage { height: calc(100vh - 162px); }
-    @media (max-width: 768px) { .atlas-stage { height: auto; } }
-  </style>
 </head>
 <body>
   <svg class="clover-sprite" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
@@ -64,50 +58,54 @@
     </div>
   </header>
 
-  <!-- 2. Top Story Rings Row — ONLY Everyday "Neither Good Nor Bad" Truth Stories -->
-  <nav class="ig-stories-bar" id="ig-stories-bar" aria-label="Everyday Stories Without Good or Bad Labels"></nav>
+<div class="streams-backdrop" id="streams-backdrop" aria-hidden="true"></div>
+<main class="atlas-stage" id="main" tabindex="-1">
+  <section class="atlas-workspace" id="atlas-workspace">
+    <aside class="sec-streams" aria-label="Topics">
+      <div class="sec-bar">
+        <h2 class="sec-heading">Streams</h2>
+        <span class="count-mono" id="total-count-lbl">0 stories</span>
+        <button type="button" class="streams-drawer-close" id="btn-close-streams">Done &times;</button>
+      </div>
+      <div class="streams-scroll" id="stream-list"></div>
+    </aside>
 
-  <!-- 3. Fixed Left Stream Nav + Genuine Centered Instagram Feed -->
-  <main class="atlas-stage">
-    <section class="atlas-workspace" id="atlas-workspace">
-      <aside class="sec-streams" aria-label="Topics">
-        <div class="sec-bar">
-          <h2 class="sec-heading">Streams</h2>
-          <span class="count-mono" id="total-count-lbl">0 stories</span>
-        </div>
-        <div class="streams-scroll" id="stream-list"></div>
-      </aside>
+    <section class="sec-feed" aria-label="Story Feed">
+      <div class="ig-stories-shell">
+        <button type="button" class="stories-arrow stories-arrow--prev" id="btn-stories-prev" aria-label="Scroll stories left" hidden>&lsaquo;</button>
+        <nav class="ig-stories-bar" id="ig-stories-bar" aria-label="Everyday Stories Without Good or Bad Labels"></nav>
+        <button type="button" class="stories-arrow stories-arrow--next" id="btn-stories-next" aria-label="Scroll stories right">&rsaquo;</button>
+      </div>
 
-      <section class="sec-feed" aria-label="Story Feed">
-        <div class="feed-top-strip">
-          <div class="search-field">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-            </svg>
-            <input
-              type="search"
-              id="paper-search"
-              class="search-box-input"
-              placeholder="Search paracetamol, water, supernovae, batteries, earthquakes…"
-              aria-label="Search stories"
-            />
-          </div>
-          <div class="filter-pills" role="toolbar" aria-label="Story view filter">
-            <button type="button" class="pill-btn is-active" data-kind="all">All Stories</button>
-            <button type="button" class="pill-btn" data-kind="curated">Deep Story Decks</button>
-          </div>
+      <div class="feed-top-strip">
+        <button type="button" class="btn-mobile-topics" id="btn-mobile-topics">All Topics &#9662;</button>
+        <div class="search-field">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            type="search"
+            id="paper-search"
+            class="search-box-input"
+            placeholder="Search paracetamol, water, supernovae, batteries, earthquakes…"
+            aria-label="Search stories"
+          />
         </div>
+        <div class="filter-pills" role="toolbar" aria-label="Story view filter">
+          <button type="button" class="pill-btn is-active" data-kind="all">All Stories</button>
+          <button type="button" class="pill-btn" data-kind="curated">Deep Decks</button>
+        </div>
+      </div>
 
-        <div class="feed-scroll" id="feed-scroll">
-          <div class="ig-column" id="paper-list"></div>
-          <div id="feed-more-wrap"></div>
-        </div>
-      </section>
+      <div class="feed-scroll" id="feed-scroll">
+        <div class="ig-column" id="paper-list"></div>
+        <div id="feed-more-wrap"></div>
+      </div>
     </section>
-  </main>
+  </section>
+</main>
 
-  <!-- 4. Unified "Tiger & Grass" Walkthrough Popup (Used for BOTH Top Truth Stories AND Every Feed Card!) -->
-  <div class="modal-overlay" id="walkthrough-modal" role="dialog" aria-modal="true" aria-labelledby="wt-heading" hidden>
+<div class="modal-overlay" id="walkthrough-modal" role="dialog" aria-modal="true" aria-labelledby="wt-heading" hidden>
     <div class="story-modal-card">
       <div class="story-photo-hero">
         <img id="wt-img" src="assets/visuals/story_0_tiger_grass.webp" alt="Illustration: Bengal tiger and grazing deer in tall sunlit grass" />

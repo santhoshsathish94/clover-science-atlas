@@ -5,11 +5,11 @@
 
   var STREAM_LABELS = {
     "all": "All Topics",
-    "medicine": "Everyday Health & Medicine",
-    "biology-genetics": "Living Nature & Biology",
-    "chemistry": "Clean Energy & Chemistry",
+    "medicine": "Health & Medicine",
+    "biology-genetics": "Nature & Biology",
+    "chemistry": "Energy & Chemistry",
     "physics": "Space & Physics",
-    "earth-climate": "Earth, Quakes & Climate",
+    "earth-climate": "Earth & Climate",
     "neuroscience": "Brain & Mind",
     "mathematics": "Patterns & Math",
     "computer-science": "Computing & Networks",
@@ -241,7 +241,6 @@
       var img = document.createElement("img");
       img.src = safeAsset(st.img);
       img.alt = st.alt || ("Illustration: " + st.ring_label);
-      img.loading = "lazy";
       ring.appendChild(img);
       btn.appendChild(ring);
       btn.appendChild(el("span", "story-ring-lbl", st.ring_label));
@@ -276,12 +275,20 @@
       btn.addEventListener("click", function () {
         state.stream = s.id;
         state.limit = 36;
-        document.getElementById("feed-scroll").scrollTop = 0;
+        setMobileStreamsOpen(false);
+        if (window.scrollY > 180) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
         renderStreams();
         renderFeed();
       });
       box.appendChild(btn);
     });
+
+    var mobBtn = document.getElementById("btn-mobile-topics");
+    if (mobBtn) {
+      mobBtn.textContent = streamLabel(state.stream) + " ▾";
+    }
   }
 
   function renderFeed() {
@@ -298,7 +305,7 @@
       return;
     }
 
-    list.slice(0, state.limit).forEach(function (r) {
+    list.slice(0, state.limit).forEach(function (r, postIdx) {
       var deck = buildPostWalkthroughDeck(r);
       var pics = visualsForRecord(r);
 
@@ -311,7 +318,7 @@
       av.className = "ig-avatar";
       av.src = safeAsset(STREAM_VISUALS[r.stream] || pics[0]);
       av.alt = "Illustration: " + streamLabel(r.stream);
-      av.loading = "lazy";
+      if (postIdx >= 4) av.loading = "lazy";
       head.appendChild(av);
 
       var aWrap = el("div", "ig-author-wrap");
@@ -327,7 +334,7 @@
       var hero = document.createElement("img");
       hero.src = safeAsset(pics[0]);
       hero.alt = "Illustration: " + (r.human_title || r.title);
-      hero.loading = "lazy";
+      if (postIdx >= 4) hero.loading = "lazy";
       pFrame.appendChild(hero);
       post.appendChild(pFrame);
 
@@ -464,11 +471,60 @@
     document.getElementById("btn-wt-next").textContent = isLast ? "Done ✓" : "Next →";
   }
 
+  function setMobileStreamsOpen(open) {
+    var sec = document.querySelector(".sec-streams");
+    var bd = document.getElementById("streams-backdrop");
+    if (sec) sec.classList.toggle("is-open", !!open);
+    if (bd) bd.classList.toggle("is-open", !!open);
+  }
+
+  function syncStoryArrows() {
+    var bar = document.getElementById("ig-stories-bar");
+    var prev = document.getElementById("btn-stories-prev");
+    var next = document.getElementById("btn-stories-next");
+    if (!bar || !prev || !next) return;
+    prev.hidden = bar.scrollLeft <= 6;
+    next.hidden = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 6;
+  }
+
   function bindEvents() {
     var welcomeBtn = document.getElementById("btn-open-welcome");
     if (welcomeBtn) {
       welcomeBtn.addEventListener("click", function (e) {
         openTopStoriesAt(0, e.currentTarget);
+      });
+    }
+
+    var sBar = document.getElementById("ig-stories-bar");
+    var sPrev = document.getElementById("btn-stories-prev");
+    var sNext = document.getElementById("btn-stories-next");
+    if (sBar && sPrev && sNext) {
+      sPrev.addEventListener("click", function () {
+        sBar.scrollBy({ left: -320, behavior: "smooth" });
+      });
+      sNext.addEventListener("click", function () {
+        sBar.scrollBy({ left: 320, behavior: "smooth" });
+      });
+      sBar.addEventListener("scroll", syncStoryArrows, { passive: true });
+      window.addEventListener("resize", syncStoryArrows);
+    }
+
+    var mobBtn = document.getElementById("btn-mobile-topics");
+    var mobClose = document.getElementById("btn-close-streams");
+    var mobBd = document.getElementById("streams-backdrop");
+    if (mobBtn) {
+      mobBtn.addEventListener("click", function () {
+        setMobileStreamsOpen(true);
+      });
+    }
+    if (mobClose) {
+      mobClose.addEventListener("click", function () {
+        setMobileStreamsOpen(false);
+      });
+    }
+    if (mobBd) {
+      mobBd.addEventListener("click", function () {
+        setMobileStreamsOpen(false);
       });
     }
 
@@ -520,7 +576,9 @@
         document.querySelectorAll(".pill-btn").forEach(function (b) {
           b.classList.toggle("is-active", b === btn);
         });
-        document.getElementById("feed-scroll").scrollTop = 0;
+        if (window.scrollY > 180) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
         renderStreams();
         renderFeed();
       });
@@ -533,13 +591,7 @@
     renderTopTruthRow();
     renderStreams();
     renderFeed();
-
-    var seen = false;
-    try { seen = localStorage.getItem(WELCOME_KEY) === "1"; } catch (_e) {}
-    if (!seen && payload.top_stories && payload.top_stories.length) {
-      var firstRing = document.querySelector("#ig-stories-bar .story-bubble") || document.getElementById("btn-open-welcome");
-      openTopStoriesAt(0, firstRing);
-    }
+    window.requestAnimationFrame(syncStoryArrows);
   }
 
   if (window.ATLAS_SNAPSHOT) {

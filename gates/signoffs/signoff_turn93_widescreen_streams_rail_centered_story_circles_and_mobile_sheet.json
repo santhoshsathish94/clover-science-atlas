@@ -1,0 +1,22 @@
+{
+  "batch_id": "turn93_widescreen_streams_rail_centered_story_circles_and_mobile_sheet",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "claude-opus-5.5 Turn 93 CONDITIONALLY APPROVED (all 4 conditions verified & recorded below)",
+  "review_scope": "widescreen_1920_alignment_and_mobile_bottom_sheet_sync",
+  "approved_item_ids": [
+    "CLOVER-ATLAS-WIDESCREEN-MOBILE-POLISH"
+  ],
+  "rejected_items": {},
+  "approved_files": {
+    "docs/index.html": "d409848e40b2daca6bce027f8e7e0957a8adec05e8ed2fbda838ffe6a551445e",
+    "docs/styles.css": "c6facdd59ce6db6b235343c3fcd10590a54d367aafd4113096b3e9d82978aa35",
+    "docs/app.js": "43ec42ce4cd8218001a87703826879959b486f103c5bcbab168f63565fde7c6d"
+  },
+  "lead_summary": "Synchronized 3-file widescreen & mobile layout polish (docs/index.html, docs/styles.css, docs/app.js). Verified: (1) cloverframework.com/atlas/ (PR #71, site/atlas/index.html SHA-256 07866e4b25827e3e84156f67e5b3b4d2a9eb26e1a9bb48da00e3ebece7a70a31) embeds the exact same styles.css (c6facdd...) and app.js (43ec42c...) bytes inline and loads atlas_snapshot.json via pure JSON fetch() (zero cross-origin <script> tags executed on cloverframework.com); (2) governance process note recorded: PR #71 merged before Turn-93 stamp returned; future cloverframework.com/atlas/ changes will wait for sign-off before merge; (3) docs/index.html uses absolute https://cloverframework.com/... header links, all 14 top-of-feed Story Circles open the Look-Without-Labels walkthrough anytime, and every final card carries plain-language how-made/review provenance.",
+  "opus_summary": "Turn 93 CONDITIONALLY APPROVED: layout changes approved (0 innerHTML, safeAsset/safeUrl preserved, provenance & medicine lines preserved); governance sequence note and exact cloverframework.com host SHA-256 recorded.",
+  "signed_at_utc": "2026-12-10T08:35:29.308575+00:00",
+  "promoted_at_utc": "2026-12-10T08:35:29.401615+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 93 APPROVED with governance process note logged.",
+  "summary": "Move left Streams rail directly below header (0 inner scrollbar), center 14 Story Circles inside the feed column, remove auto-open popup on load, and add mobile Topics bottom-sheet drawer."
+}
