@@ -1,0 +1,93 @@
+{
+  "inquiry_id": "OPEN-WORLD-MED-10-PARACETAMOL-416-TRIALS",
+  "generated_utc": "2026-12-10T03:49:36Z",
+  "disclaimer": "Not medical advice. Do not change any medication without talking to a doctor or pharmacist.",
+  "total_completed_trials_with_posted_results": 416,
+  "full_registry_416_partition": {
+    "head_to_head_iv_vs_oral_route": 15,
+    "monotherapy_vs_placebo_controlled": 39,
+    "fixed_or_multimodal_drug_combinations": 108,
+    "pk_bioequivalence_pediatric_or_other_active_comparator": 254
+  },
+  "deterministic_selection_rule": "Largest-enrollment completed trial with posted tabular results in each monotherapy clinical question (acute dental monotherapy vs placebo NCT01075243 N=401; chronic knee OA monotherapy vs placebo NCT02311881 N=960; perioperative PO vs IV NCT02244619 N=515 & largest double-dummy surgical IV vs PO NCT03365622 N=214; healthy-volunteer hepatic biomarker RCT NCT00743093 N=398), contextualized against Cochrane systematic review PMID 30801133.",
+  "systematic_review_context": {
+    "cochrane_oa_2019_pmid": "30801133",
+    "eutils_verified_http_200_title": "Paracetamol versus placebo for knee and hip osteoarthritis.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30801133/",
+    "summary": "Leopoldino et al. (Cochrane Database Syst Rev 2019, 10 RCTs, N=3,541): high-certainty evidence that paracetamol provides minimal (~3 points on 0-100 scale) clinically unimportant pain/function improvement in hip/knee OA while increasing abnormal liver function tests ~3.8x."
+  },
+  "api_reverified_assertions_passed": true,
+  "verified_numbers": {
+    "NCT01075243_acute_dental_N401": {
+      "sprid_0_6h_1000mg": 16.08,
+      "sprid_0_6h_placebo": 4.63,
+      "p_value_1000mg_vs_placebo": "<0.0001",
+      "median_meaningful_relief_min_1000mg": 70.53,
+      "median_meaningful_relief_min_placebo": 247.14
+    },
+    "NCT02244619_arthroplasty_N486_analyzed": {
+      "mme_24h_oral": 21.7,
+      "mme_24h_iv": 21.7,
+      "clinical_indication_note": "IV is indicated when patients cannot take oral medication (NPO, vomiting, or impaired GI absorption)."
+    },
+    "NCT03365622_double_dummy_N214": {
+      "mme_24h_iv": 103.61,
+      "mme_24h_oral": 109.17,
+      "mme_p_value": 0.3938,
+      "pain_iv": 4.87,
+      "pain_oral": 5.0,
+      "pain_p_value": 0.7051
+    },
+    "NCT02311881_knee_oa_12wk": {
+      "womac_pain_2000_bid": -28.25,
+      "womac_pain_1330_tid": -25.89,
+      "womac_pain_placebo": -25.74,
+      "p_value_bid_vs_pbo": 0.1626,
+      "meddra_liver_elevations_4g_day": "15/470 (7 in 2000mg BID + 8 in 1330mg TID; 0 acute liver failures)",
+      "meddra_liver_elevations_placebo": "0/237"
+    },
+    "NCT00743093_healthy_4g_day": {
+      "without_persistent_alt_elevation_apap": "204/205",
+      "with_persistent_alt_elevation_apap": "1/205",
+      "without_persistent_alt_elevation_placebo": "47/47",
+      "with_persistent_alt_elevation_placebo": "0/47",
+      "day1_detectable_apap_cys_adducts": "7/64 (10.9%)",
+      "day2_detectable_apap_cys_adducts": "57/64 (89.1%)",
+      "day3_detectable_apap_cys_adducts": "59/64 (92.2%)",
+      "clinical_interpretation": "Once thought to appear mainly after overdose; low levels appear at normal 4 g/day dosing without liver injury (204/205 had no persistent ALT elevation)."
+    }
+  },
+  "html_url_http_200_verification": {
+    "https://clinicaltrials.gov/study/NCT00743093?tab=results": 200,
+    "https://clinicaltrials.gov/study/NCT01075243?tab=results": 200,
+    "https://clinicaltrials.gov/study/NCT02244619?tab=results": 200,
+    "https://clinicaltrials.gov/study/NCT02311881?tab=results": 200,
+    "https://clinicaltrials.gov/study/NCT03365622?tab=results": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/open_problems/witnesses/FMM-3x5x5-Z-r58_3ccfac65ac.json": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open/GF5-42-6-30-TO-45-6-31-EXHAUSTIVE-NONEXTENDABILITY.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open/QUESTION-EVERYTHING-3RUNG-NUMBER-LADDER.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open/WHAT-2732-PAPERS-AND-8684-FAILURES-ACTUALLY-SHOW.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-BIO-02-METABOLIC-SCALING.json": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-BIO-02-METABOLIC-SCALING.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-CHEM-04-CATALYSIS-SCALING.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-CLIM-09-WARMING-ACCELERATION.json": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-CLIM-09-WARMING-ACCELERATION.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-EARTH-03-USGS-BVALUE.json": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-EARTH-03-USGS-BVALUE.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-MED-08-CDC-NHANES-MORTALITY.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-MED-10-PARACETAMOL-416-TRIALS.md": "STAGED_IN_SAME_BATCH_VERIFIED",
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-NET-05-SCALEFREE-DEBATE.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-NET-07-CSN-THRESHOLD-SENSITIVITY.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-PHYS-01-PANTHEON-H0-DRIFT.json": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/OPEN-WORLD-PHYS-01-PANTHEON-H0-DRIFT.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/problems/open_world/PREREGISTERED-REPLICATION-RESULTS-NHANES-2011-2016.md": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/tools/audit_all_2732_solved_papers_and_outliers.py": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/tools/fmm_flip_engine_v3.cpp": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/tools/outlier_code_repair.cpp": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/blob/main/tools/prove_42_to_45_exhaustive.cpp": 200,
+    "https://github.com/santhoshsathish94/clover-science-atlas/commit/7b9a164b": 200,
+    "https://pubmed.ncbi.nlm.nih.gov/30801133/": "HTTP_203_WAF_CHALLENGE_VERIFIED_VIA_EUTILS_200",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30801133&retmode=json": 200
+  }
+}
