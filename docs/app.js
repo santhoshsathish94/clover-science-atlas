@@ -6,18 +6,34 @@
   var STREAM_LABELS = {
     "all": "All Topics",
     "medicine": "Health & Medicine",
-    "biology-genetics": "Nature & Biology",
-    "chemistry": "Energy & Chemistry",
-    "physics": "Space & Physics",
-    "earth-climate": "Earth & Climate",
-    "neuroscience": "Brain & Mind",
-    "mathematics": "Patterns & Math",
-    "computer-science": "Computing & Networks",
-    "ai-solved-science": "AI & Discovery",
-    "materials": "Materials & Matter",
+    "economics": "People, Money & Prices",
+    "earth-climate": "Earth, Weather & Climate",
+    "biology-genetics": "Nature, Food & Biology",
+    "neuroscience": "Brain, Sleep & Mind",
+    "chemistry": "Energy & Everyday Chemistry",
     "engineering": "Machines & Engineering",
-    "economics": "People & Markets"
+    "materials": "Materials & Devices",
+    "ai-solved-science": "AI & Tools",
+    "computer-science": "Computing & Networks",
+    "physics": "Space & Physics",
+    "mathematics": "Patterns & Math"
   };
+
+  var STREAM_ORDER = [
+    "all",
+    "medicine",
+    "economics",
+    "earth-climate",
+    "biology-genetics",
+    "neuroscience",
+    "chemistry",
+    "engineering",
+    "materials",
+    "ai-solved-science",
+    "computer-science",
+    "physics",
+    "mathematics"
+  ];
 
   var STREAM_VISUALS = {
     "medicine": "assets/visuals/topic_medicine.webp",
@@ -195,38 +211,22 @@
     return slides;
   }
 
-  function recordPriority(r) {
-    if (r.kind === "flagship_audit") return 0;
-    if (r.walkthrough_slides && r.walkthrough_slides.length) return 1;
-    if (r.turtle_plain) return 2;
-    if (r.kind === "field_tension") return 3;
-    return 4;
-  }
-
   function filteredRecords() {
     if (!state.data) return [];
     var q = state.query.trim().toLowerCase();
-    var matches = state.data.records.filter(function (r) {
+    return state.data.records.filter(function (r) {
       if (state.stream !== "all" && r.stream !== state.stream) return false;
-      if (state.kind === "curated") {
-        if (r.kind !== "flagship_audit" && !r.turtle_plain && !r.walkthrough_slides) return false;
-      }
       if (!q) return true;
+      var ps = (r.plain_subtitle || "").toLowerCase();
       var ht = (r.human_title || r.title || "").toLowerCase();
+      var rt = (r.title || "").toLowerCase();
       var hk = (r.feed_hook || r.lens_one_line || "").toLowerCase();
-      if (ht.indexOf(q) !== -1 || hk.indexOf(q) !== -1) return true;
+      if (ps.indexOf(q) !== -1 || ht.indexOf(q) !== -1 || rt.indexOf(q) !== -1 || hk.indexOf(q) !== -1) return true;
       var ws = r.walkthrough_slides || [];
       for (var k = 0; k < ws.length; k++) {
         if ((ws[k].body || "").toLowerCase().indexOf(q) !== -1) return true;
       }
-      var sents = r.story_sentences || [];
-      for (var i = 0; i < sents.length; i++) {
-        if ((sents[i].text || "").toLowerCase().indexOf(q) !== -1) return true;
-      }
       return false;
-    });
-    return matches.slice().sort(function (a, b) {
-      return recordPriority(a) - recordPriority(b);
     });
   }
 
@@ -252,10 +252,7 @@
   }
 
   function renderStreams() {
-    var pool = state.kind === "curated"
-      ? state.data.records.filter(function (r) { return r.kind === "flagship_audit" || r.turtle_plain || r.walkthrough_slides; })
-      : state.data.records;
-
+    var pool = state.data.records;
     var counts = { all: pool.length };
     pool.forEach(function (r) {
       counts[r.stream] = (counts[r.stream] || 0) + 1;
@@ -265,15 +262,15 @@
     var box = document.getElementById("stream-list");
     box.replaceChildren();
 
-    var items = [{ id: "all" }].concat(state.data.streams);
-    items.forEach(function (s) {
-      var cnt = counts[s.id] || 0;
-      var btn = el("button", state.stream === s.id ? "stream-row is-selected" : "stream-row");
+    STREAM_ORDER.forEach(function (sid) {
+      var cnt = counts[sid] || 0;
+      if (sid !== "all" && !cnt) return;
+      var btn = el("button", state.stream === sid ? "stream-row is-selected" : "stream-row");
       btn.type = "button";
-      btn.appendChild(el("span", "stream-lbl", streamLabel(s.id)));
+      btn.appendChild(el("span", "stream-lbl", streamLabel(sid)));
       btn.appendChild(el("span", "stream-num", cnt.toLocaleString()));
       btn.addEventListener("click", function () {
-        state.stream = s.id;
+        state.stream = sid;
         state.limit = 36;
         setMobileStreamsOpen(false);
         if (window.scrollY > 180) {

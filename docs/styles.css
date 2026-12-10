@@ -162,23 +162,24 @@ button, input { font-family: inherit; }
   align-items: center;
 }
 
-/* Centered Story Circles Strip Inside the Center Pane (Like Instagram Web!) */
+/* Story Circles Strip Spans Full Width of Right Pane (Using Left & Right Space), While Feed Cards Stay 600px Centered Below! */
 .ig-stories-shell {
   position: relative;
   width: 100%;
-  max-width: 600px;
-  margin: 0 auto 16px;
+  max-width: 1080px;
+  margin: 0 auto 18px;
   background: var(--paper);
   border: 1px solid var(--hair);
   border-radius: 18px;
-  padding: 12px 14px 10px;
+  padding: 12px 18px 10px;
   box-shadow: var(--shadow-post);
 }
 
 .ig-stories-bar {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 12px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;

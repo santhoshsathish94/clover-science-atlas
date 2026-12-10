@@ -1,0 +1,35 @@
+{
+  "approved_files": {
+    "docs/app.js": "4a30781e380580bce0cafd94130bc0e29ca4e086639d95b1101d79dbe6b47ac2",
+    "docs/assets/visuals/audit_slide1.webp": "cfc52f6db3d4909df1a11b8789344e8c77723dd58246519fc7d767e55e09d2e5",
+    "docs/data/atlas_snapshot.js": "4320f0d2467de78a577d891f5c1bf07540658da83b9815977b9f73ad70df9727",
+    "docs/data/atlas_snapshot.json": "5d526faa9d1a83e8854846555b5dd5643e389c085f959ecf0d96efb3bb28722f",
+    "docs/guides/README.md": "fec1b062e3f3e6d046d967d65858c4e6c2ef93e2f2d1794f4d09dd081ffe6182",
+    "docs/guides/ai-solved-science.md": "71b006546db3a66c14be3d16042529b3f997674ebb52c8a5c918ffd8ee5cb2bf",
+    "docs/guides/biology-genetics.md": "12a96fa6888d64431bec30de617326a5be165f6936d427938deec87733b9a421",
+    "docs/guides/chemistry.md": "dda3e3034ba66c1fa48c58635a0f1ca8af106a7316eeac1208ed7911546f6c92",
+    "docs/guides/computer-science.md": "49e8e2903dd8d81fbf07cf8f277e363a0d805453e8cb992d0e77246f1eab4693",
+    "docs/guides/earth-climate.md": "e582c98e3435d22bca80e69fd786dbe74204cfb9db603920a3fc50a061fcc28b",
+    "docs/guides/economics.md": "2a271bce53dea6844977b4fa65ff73d5ee991d513da9c193ae4f9a756ae44599",
+    "docs/guides/engineering.md": "f4ad5d5b0c7fb0921f4a84cc4c101a99eb6dd37cf543f7456219afa856266bf9",
+    "docs/guides/materials.md": "09d95894107fdc09bfc362474956960278fdc0f82322f61b1ed716a9e7a7bb0b",
+    "docs/guides/mathematics.md": "3dd564967e84cf6cde16ad4c032dfa02fb852277f57bfe13746f936628101267",
+    "docs/guides/medicine.md": "18a05019867216aabc96f634c6577407cf4f524a41eb8810dff6a7e57b276f8e",
+    "docs/guides/neuroscience.md": "7b988078d21273da2f8f4182810da8bafa2cdb27a94c65dfa749974b8d8a39a0",
+    "docs/guides/physics.md": "83c607506157012cb67e500b69667305dd144128cff8c7344e33bd1534795ba3",
+    "docs/index.html": "52c899def92c0f4fa1fc97e66f161663df472c21f324716e6d0bcced3fef9cd4",
+    "docs/styles.css": "8124e2d9a1e389ee768360b4130bb18da62028e5dce2ab0fd39894a5f91b845d"
+  },
+  "approved_item_ids": [
+    "CLOVER-ATLAS-WAVE2-2608-DECKS",
+    "CLOVER-ATLAS-EXACT-IDCONV-197-MEDICINE",
+    "CLOVER-ATLAS-EVERYDAY-FIRST-UI"
+  ],
+  "batch_id": "turn100_wave2_2608_decks_exact_idconv_med_and_everyday_first_ui",
+  "final_reviewer": "claude-opus-5.5",
+  "lead_reviewer": "copilot-lead",
+  "opus_turn_ref": "claude-opus-5.5 Turns 98-100 SIGN-OFF APPROVED (19 Wave-2 hashes locked: 2,608/2,842 4-card decks including 197 exact NCBI-idconv medicine decks, source casing, Card-4 attribution, overclaim/population-word/R-squared gates, full-width story circles, What-is-true button, and everyday-first ordering)",
+  "rejected_items": {},
+  "review_scope": "wave2_complete_2608_4card_decks_and_everyday_first_ui",
+  "promoted_at_utc": "2026-12-10T14:57:59.221256+00:00"
+}
