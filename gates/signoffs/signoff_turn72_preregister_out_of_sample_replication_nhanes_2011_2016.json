@@ -1,0 +1,20 @@
+{
+  "batch_id": "turn72_preregister_out_of_sample_replication_nhanes_2011_2016",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "Turn 72",
+  "review_scope": "preregistration_locked_before_data_download_hashes_and_repro_verified",
+  "approved_item_ids": [
+    "PREREG-NHANES-2011-2016-REPLICATION"
+  ],
+  "rejected_items": [],
+  "approved_files": {
+    "problems/open_world/PREREGISTERED-OUT-OF-SAMPLE-REPLICATION-NHANES-2011-2016.md": "67f1a4b9a2063c6b4dda29cbdc3af6512c8f63e190d2010fac67ca91c32cdff6",
+    "tools/run_locked_preregistered_replication.py": "704e146f1a4950f1a92f589601d4e2f9b44e73faeee77e1d70b9598f7a52c600"
+  },
+  "lead_summary": "Locked pre-registered out-of-sample replication protocol & frozen evaluation script BEFORE downloading NHANES 2011-2016 (0 bytes on disk verified; pinned env; exact 0.881/1.936 derivation reproduction verified).",
+  "opus_summary": "Turn 72 SIGN-OFF APPROVED: pre-registration protocol & frozen script approved; all 3 pre-download checks passed.",
+  "promoted_at_utc": "2026-12-10T00:19:32.282880+00:00",
+  "signed_at_utc": "2026-12-09T19:13:16.294620+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 64 SIGN-OFF APPROVED (packet/hash-manifest scope; all 9 hashes independently verified 64-hex; n_tail verified in NET-07.json; Cox PH permth_int + 24m landmark + ages 20-79 non-top-coded on MED-08; annual + Hansen 2023 knot + El Chichon/Pinatubo masking on CLIM-09; tools experimental)."
+}
