@@ -1,29 +1,22 @@
 (function () {
   "use strict";
 
-  var WELCOME_KEY = "clover_atlas_welcome_seen_v2";
+  var WELCOME_KEY = "clover_atlas_pure_story_seen_v3";
 
-  var WALKTHROUGH_BUBBLES = [
-    { slide: 0, label: "Tiger & Grass", img: "assets/visuals/story_0_tiger_grass.webp" },
-    { slide: 1, label: "Stomach HCl", img: "assets/visuals/story_1_stomach_hcl.webp" },
-    { slide: 2, label: "Pure Water", img: "assets/visuals/story_2_pure_water.webp" },
-    { slide: 3, label: "Bees & Soil", img: "assets/visuals/story_3_microbes_bees.webp" },
-    { slide: 4, label: "1965 Bag", img: "assets/visuals/story_4_reusable_bag.webp" },
-    { slide: 5, label: "How to Read", img: "assets/visuals/story_5_clover_atlas.webp" }
-  ];
-
-  var FLAGSHIP_VISUALS = {
-    "OPEN-WORLD-MED-10": ["assets/visuals/med10_slide1.webp", "assets/visuals/med10_slide2.webp"],
-    "OPEN-WORLD-MED-08": ["assets/visuals/med08_slide1.webp", "assets/visuals/med08_slide2.webp"],
-    "OPEN-WORLD-CHEM-04": ["assets/visuals/chem04_slide1.webp", "assets/visuals/chem04_slide2.webp"],
-    "OPEN-WORLD-PHYS-01": ["assets/visuals/phys01_slide1.webp", "assets/visuals/phys01_slide2.webp"],
-    "FMM-3RUNG-LADDER": ["assets/visuals/fmm_slide1.webp", "assets/visuals/fmm_slide2.webp"],
-    "GF5-45-6-EXHAUSTIVE": ["assets/visuals/gf5_slide1.webp", "assets/visuals/gf5_slide2.webp"],
-    "OPEN-WORLD-EARTH-03": ["assets/visuals/earth03_slide1.webp", "assets/visuals/earth03_slide2.webp"],
-    "OPEN-WORLD-CLIM-09": ["assets/visuals/clim09_slide2.webp", "assets/visuals/clim09_slide1.webp"],
-    "OPEN-WORLD-BIO-02": ["assets/visuals/bio02_slide1.webp", "assets/visuals/bio02_slide2.webp"],
-    "OPEN-WORLD-NET-07": ["assets/visuals/net07_slide1.webp", "assets/visuals/net07_slide2.webp"],
-    "AUDIT-2732-PAPERS": ["assets/visuals/audit_slide1.webp", "assets/visuals/audit_slide2.webp"]
+  var STREAM_LABELS = {
+    "all": "All Topics",
+    "medicine": "Everyday Health & Medicine",
+    "biology-genetics": "Living Nature & Biology",
+    "chemistry": "Clean Energy & Chemistry",
+    "physics": "Space & Physics",
+    "earth-climate": "Earth, Quakes & Climate",
+    "neuroscience": "Brain & Mind",
+    "mathematics": "Patterns & Math",
+    "computer-science": "Computing & Networks",
+    "ai-solved-science": "AI & Discovery",
+    "materials": "Materials & Matter",
+    "engineering": "Machines & Engineering",
+    "economics": "People & Markets"
   };
 
   var STREAM_VISUALS = {
@@ -41,18 +34,30 @@
     "economics": "assets/visuals/topic_economics.webp"
   };
 
+  var FLAGSHIP_VISUALS = {
+    "OPEN-WORLD-MED-10": ["assets/visuals/med10_slide1.webp", "assets/visuals/med10_slide2.webp"],
+    "OPEN-WORLD-MED-08": ["assets/visuals/med08_slide1.webp", "assets/visuals/med08_slide2.webp"],
+    "OPEN-WORLD-CHEM-04": ["assets/visuals/chem04_slide1.webp", "assets/visuals/chem04_slide2.webp"],
+    "OPEN-WORLD-PHYS-01": ["assets/visuals/phys01_slide1.webp", "assets/visuals/phys01_slide2.webp"],
+    "FMM-3RUNG-LADDER": ["assets/visuals/fmm_slide1.webp", "assets/visuals/fmm_slide2.webp"],
+    "GF5-45-6-EXHAUSTIVE": ["assets/visuals/gf5_slide1.webp", "assets/visuals/gf5_slide2.webp"],
+    "OPEN-WORLD-EARTH-03": ["assets/visuals/earth03_slide1.webp", "assets/visuals/earth03_slide2.webp"],
+    "OPEN-WORLD-CLIM-09": ["assets/visuals/clim09_slide2.webp", "assets/visuals/clim09_slide1.webp"],
+    "OPEN-WORLD-BIO-02": ["assets/visuals/bio02_slide1.webp", "assets/visuals/bio02_slide2.webp"],
+    "OPEN-WORLD-NET-07": ["assets/visuals/net07_slide1.webp", "assets/visuals/net07_slide2.webp"],
+    "AUDIT-2732-PAPERS": ["assets/visuals/audit_slide1.webp", "assets/visuals/audit_slide2.webp"]
+  };
+
   var state = {
     data: null,
     stream: "all",
     kind: "all",
     query: "",
-    limit: 48,
-    openPostId: null,
-    postSlideIdx: 0,
-    lastPostTrigger: null,
-    telemetryOpen: false,
-    slideIndex: 0,
-    slideCount: 6
+    limit: 36,
+    deck: [],
+    deckIndex: 0,
+    deckMode: "top_stories",
+    lastTrigger: null
   };
 
   function el(tag, cls, text) {
@@ -75,160 +80,195 @@
     return "assets/robo_clover.png";
   }
 
-  function visualsForRecord(r) {
-    if (r.visual_slides && r.visual_slides.length) {
-      return r.visual_slides;
-    }
-    if (FLAGSHIP_VISUALS[r.id]) {
-      return FLAGSHIP_VISUALS[r.id];
-    }
-    var low = (r.title || "").toLowerCase();
-    if (low.indexOf("protein") !== -1 || low.indexOf("enzyme") !== -1 || low.indexOf("peptide") !== -1) {
-      return ["assets/visuals/topic_protein.webp", STREAM_VISUALS[r.stream] || "assets/visuals/topic_biology.webp"];
-    }
-    if (low.indexOf("optic") !== -1 || low.indexOf("photon") !== -1 || low.indexOf("laser") !== -1 || low.indexOf("waveguide") !== -1) {
-      return ["assets/visuals/topic_optics.webp", STREAM_VISUALS[r.stream] || "assets/visuals/topic_physics.webp"];
-    }
-    return [STREAM_VISUALS[r.stream] || "assets/visuals/story_5_clover_atlas.webp"];
+  function streamLabel(id) {
+    return STREAM_LABELS[id] || id;
   }
 
-  function reviewBadgeSpec(status) {
-    if (status === "dual_reviewer_signed_off") {
-      return {
-        cls: "tag-chip tag-signed",
-        shortText: "Dual-Reviewer Signed Off",
-        longText: "Dual-Reviewer Signed Off"
-      };
+  function visualsForRecord(r) {
+    if (r.visual_slides && r.visual_slides.length) return r.visual_slides;
+    if (FLAGSHIP_VISUALS[r.id]) return FLAGSHIP_VISUALS[r.id];
+    var low = (r.human_title || r.title || "").toLowerCase();
+    if (low.indexOf("protein") !== -1 || low.indexOf("enzyme") !== -1 || low.indexOf("cell") !== -1) {
+      return ["assets/visuals/topic_protein.webp", STREAM_VISUALS[r.stream] || "assets/visuals/topic_biology.webp"];
     }
-    if (status === "automated_gate_sampled_review") {
-      return {
-        cls: "tag-chip",
-        shortText: "4-Pillar Gate (Sampled Review)",
-        longText: "4-Pillar Automated Gate (Sampled Audit)"
-      };
+    if (low.indexOf("light") !== -1 || low.indexOf("optic") !== -1 || low.indexOf("laser") !== -1 || low.indexOf("photon") !== -1) {
+      return ["assets/visuals/topic_optics.webp", STREAM_VISUALS[r.stream] || "assets/visuals/topic_physics.webp"];
     }
-    return {
-      cls: "tag-chip tag-unrev",
-      shortText: "Machine-generated, unreviewed",
-      longText: "Machine-generated plain translation (unreviewed — verify Layer 2 & source)"
-    };
+    return [STREAM_VISUALS[r.stream] || "assets/visuals/story_5_clover_atlas.webp", "assets/visuals/story_5_clover_atlas.webp"];
+  }
+
+  function plainCheckNote(rec) {
+    if (rec.kind === "flagship_audit") {
+      return "Checked by two reviewers • Verify the original proof:";
+    }
+    if (rec.walkthrough_slides && rec.walkthrough_slides.length) {
+      return "AI-written from the paper's summary, automatically checked • Original study:";
+    }
+    return "Automatically summarized, not reviewed by a person • Original paper:";
+  }
+
+  function withMedSub(rec, subText, isLast) {
+    var base = String(subText || "");
+    if (!isLast) return base;
+    if (rec.stream === "medicine" || rec.medical_notice) {
+      if (base.toLowerCase().indexOf("doctor or pharmacist") === -1) {
+        var medLine = "Shared for everyday understanding. Always talk with a doctor or pharmacist before changing any medicine.";
+        return base ? (base + " " + medLine) : medLine;
+      }
+    }
+    return base;
+  }
+
+  function buildPostWalkthroughDeck(rec) {
+    var pics = visualsForRecord(rec);
+    var stName = streamLabel(rec.stream);
+    var pNote = plainCheckNote(rec);
+    if (rec.walkthrough_slides && rec.walkthrough_slides.length) {
+      return rec.walkthrough_slides.map(function (sl, idx) {
+        var isLast = idx === rec.walkthrough_slides.length - 1;
+        return {
+          kicker: stName,
+          stepLabel: "Card " + (idx + 1) + " of " + rec.walkthrough_slides.length,
+          img: sl.img || pics[idx % pics.length],
+          alt: "Illustration: " + (rec.human_title || rec.title),
+          heading: sl.heading,
+          body: sl.body,
+          sub: withMedSub(rec, sl.sub, isLast),
+          proofNote: isLast ? pNote : "",
+          proofs: isLast ? (rec.proofs || []) : []
+        };
+      });
+    }
+
+    var sents = rec.story_sentences || [];
+    var slides = [];
+    var p0 = pics[0];
+    var p1 = pics[1 % pics.length];
+
+    if (sents.length >= 2) {
+      slides.push({
+        kicker: stName,
+        img: p0,
+        alt: "Illustration: " + (rec.human_title || rec.title),
+        heading: rec.human_title || rec.title,
+        body: sents[0].text,
+        sub: "Tap Next to see what changes when the setting shifts.",
+        proofNote: "",
+        proofs: []
+      });
+      for (var i = 1; i < sents.length; i++) {
+        var last = i === sents.length - 1;
+        slides.push({
+          kicker: stName,
+          img: i % 2 === 1 ? p1 : p0,
+          alt: "Illustration: " + (rec.human_title || rec.title),
+          heading: last ? "Looking Without a Single Label" : "The Wider Picture",
+          body: sents[i].text,
+          sub: withMedSub(rec, "", last),
+          proofNote: last ? pNote : "",
+          proofs: last ? (rec.proofs || []) : []
+        });
+      }
+    } else {
+      slides.push({
+        kicker: stName,
+        img: p0,
+        alt: "Illustration: " + (rec.human_title || rec.title),
+        heading: rec.human_title || rec.title,
+        body: (sents[0] && sents[0].text) || rec.lens_one_line || "",
+        sub: withMedSub(rec, "", true),
+        proofNote: pNote,
+        proofs: rec.proofs || []
+      });
+    }
+
+    slides.forEach(function (s, idx) {
+      s.stepLabel = "Card " + (idx + 1) + " of " + slides.length;
+    });
+    return slides;
+  }
+
+  function recordPriority(r) {
+    if (r.kind === "flagship_audit") return 0;
+    if (r.walkthrough_slides && r.walkthrough_slides.length) return 1;
+    if (r.turtle_plain) return 2;
+    if (r.kind === "field_tension") return 3;
+    return 4;
   }
 
   function filteredRecords() {
     if (!state.data) return [];
     var q = state.query.trim().toLowerCase();
-    return state.data.records.filter(function (r) {
+    var matches = state.data.records.filter(function (r) {
       if (state.stream !== "all" && r.stream !== state.stream) return false;
-      if (state.kind === "turtle_only") {
-        if (!r.turtle_plain && r.kind !== "flagship_audit") return false;
-      } else if (state.kind !== "all" && r.kind !== state.kind) {
-        return false;
+      if (state.kind === "curated") {
+        if (r.kind !== "flagship_audit" && !r.turtle_plain && !r.walkthrough_slides) return false;
       }
       if (!q) return true;
-      if (r.title.toLowerCase().indexOf(q) !== -1) return true;
-      if (r.id.toLowerCase().indexOf(q) !== -1) return true;
-      if ((r.lens_one_line || "").toLowerCase().indexOf(q) !== -1) return true;
+      var ht = (r.human_title || r.title || "").toLowerCase();
+      var hk = (r.feed_hook || r.lens_one_line || "").toLowerCase();
+      if (ht.indexOf(q) !== -1 || hk.indexOf(q) !== -1) return true;
+      var ws = r.walkthrough_slides || [];
+      for (var k = 0; k < ws.length; k++) {
+        if ((ws[k].body || "").toLowerCase().indexOf(q) !== -1) return true;
+      }
       var sents = r.story_sentences || [];
       for (var i = 0; i < sents.length; i++) {
         if ((sents[i].text || "").toLowerCase().indexOf(q) !== -1) return true;
       }
-      var evs = r.evidence_items || [];
-      for (var j = 0; j < evs.length; j++) {
-        if ((evs[j].detail || "").toLowerCase().indexOf(q) !== -1) return true;
-      }
       return false;
     });
+    return matches.slice().sort(function (a, b) {
+      return recordPriority(a) - recordPriority(b);
+    });
   }
 
-  function streamLabel(id) {
-    if (id === "all") return "All Research Streams";
-    var list = (state.data && state.data.streams) || [];
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].id === id) return list[i].label;
-    }
-    return id;
-  }
-
-  function renderStoryRings() {
+  function renderTopTruthRow() {
     var bar = document.getElementById("ig-stories-bar");
     bar.replaceChildren();
-
-    WALKTHROUGH_BUBBLES.forEach(function (b) {
+    var stories = (state.data && state.data.top_stories) || [];
+    stories.forEach(function (st, idx) {
       var btn = el("button", "story-bubble");
       btn.type = "button";
       var ring = el("span", "story-ring");
       var img = document.createElement("img");
-      img.src = safeAsset(b.img);
-      img.alt = "Illustration: " + b.label;
+      img.src = safeAsset(st.img);
+      img.alt = st.alt || ("Illustration: " + st.ring_label);
       img.loading = "lazy";
       ring.appendChild(img);
       btn.appendChild(ring);
-      btn.appendChild(el("span", "story-ring-lbl", b.label));
+      btn.appendChild(el("span", "story-ring-lbl", st.ring_label));
       btn.addEventListener("click", function () {
-        openWelcomeAt(b.slide);
-      });
-      bar.appendChild(btn);
-    });
-
-    bar.appendChild(el("span", "stories-divider"));
-
-    var shortNames = {
-      "OPEN-WORLD-MED-10": "Paracetamol",
-      "OPEN-WORLD-MED-08": "BMI & Waist",
-      "OPEN-WORLD-CHEM-04": "Catalysts",
-      "OPEN-WORLD-PHYS-01": "Supernovae",
-      "FMM-3RUNG-LADDER": "Matrix Math",
-      "GF5-45-6-EXHAUSTIVE": "Error Codes",
-      "OPEN-WORLD-EARTH-03": "Earthquakes",
-      "OPEN-WORLD-CLIM-09": "Climate",
-      "OPEN-WORLD-BIO-02": "Animal Scale",
-      "OPEN-WORLD-NET-07": "Networks",
-      "AUDIT-2732-PAPERS": "Self-Audit"
-    };
-
-    state.data.records.forEach(function (r) {
-      if (r.kind !== "flagship_audit") return;
-      var pics = visualsForRecord(r);
-      var lbl = shortNames[r.id] || r.id;
-      var btn = el("button", "story-bubble");
-      btn.type = "button";
-      var ring = el("span", "story-ring");
-      var img = document.createElement("img");
-      img.src = safeAsset(pics[0]);
-      img.alt = "Illustration: " + lbl;
-      img.loading = "lazy";
-      ring.appendChild(img);
-      btn.appendChild(ring);
-      btn.appendChild(el("span", "story-ring-lbl", lbl));
-      btn.addEventListener("click", function () {
-        openPostModal(r.id);
+        openTopStoriesAt(idx, btn);
       });
       bar.appendChild(btn);
     });
   }
 
   function renderStreams() {
-    var counts = { all: state.data.records.length };
-    state.data.records.forEach(function (r) {
+    var pool = state.kind === "curated"
+      ? state.data.records.filter(function (r) { return r.kind === "flagship_audit" || r.turtle_plain || r.walkthrough_slides; })
+      : state.data.records;
+
+    var counts = { all: pool.length };
+    pool.forEach(function (r) {
       counts[r.stream] = (counts[r.stream] || 0) + 1;
     });
-    document.getElementById("total-count-lbl").textContent = counts.all.toLocaleString() + " items";
+    document.getElementById("total-count-lbl").textContent = counts.all.toLocaleString() + " stories";
 
     var box = document.getElementById("stream-list");
     box.replaceChildren();
 
-    var items = [{ id: "all", label: "All Streams" }].concat(state.data.streams);
+    var items = [{ id: "all" }].concat(state.data.streams);
     items.forEach(function (s) {
       var cnt = counts[s.id] || 0;
       var btn = el("button", state.stream === s.id ? "stream-row is-selected" : "stream-row");
       btn.type = "button";
-      btn.setAttribute("data-stream", s.id);
-      btn.appendChild(el("span", "stream-lbl", s.label));
+      btn.appendChild(el("span", "stream-lbl", streamLabel(s.id)));
       btn.appendChild(el("span", "stream-num", cnt.toLocaleString()));
       btn.addEventListener("click", function () {
         state.stream = s.id;
-        state.limit = 48;
-        if (state.telemetryOpen) toggleTelemetry(false);
+        state.limit = 36;
         document.getElementById("feed-scroll").scrollTop = 0;
         renderStreams();
         renderFeed();
@@ -239,482 +279,239 @@
 
   function renderFeed() {
     var list = filteredRecords();
-    document.getElementById("center-stream-title").textContent = streamLabel(state.stream);
-    document.getElementById("filtered-count-lbl").textContent = list.length.toLocaleString() + " posts";
-
-    var grid = document.getElementById("paper-list");
+    var col = document.getElementById("paper-list");
     var moreWrap = document.getElementById("feed-more-wrap");
-    grid.replaceChildren();
+    col.replaceChildren();
     moreWrap.replaceChildren();
 
     if (!list.length) {
-      var empty = el("div", "", "No visual posts match this search.");
-      empty.style.cssText = "padding:36px;text-align:center;color:var(--muted);grid-column:1/-1;";
-      grid.appendChild(empty);
+      var empty = el("div", "", "No stories match that search yet — try switching to All Stories.");
+      empty.style.cssText = "padding:40px 20px;text-align:center;color:var(--muted);";
+      col.appendChild(empty);
       return;
     }
 
-    var slice = list.slice(0, state.limit);
-    slice.forEach(function (r) {
-      var card = el("button", "ig-feed-card");
-      card.type = "button";
-      card.setAttribute("data-record-id", r.id);
-
-      var head = el("div", "ifc-head");
-      head.appendChild(el("span", "ifc-stream", streamLabel(r.stream) + (r.year ? " • " + r.year : "")));
-      head.appendChild(el("span", "count-mono", r.id));
-      card.appendChild(head);
-
+    list.slice(0, state.limit).forEach(function (r) {
+      var deck = buildPostWalkthroughDeck(r);
       var pics = visualsForRecord(r);
-      var slidesCount = pics.length + ((r.story_sentences && r.story_sentences.length) ? 1 : 0);
 
-      var pWrap = el("div", "ifc-photo-wrap");
-      var img = document.createElement("img");
-      img.className = "ifc-photo";
-      img.src = safeAsset(pics[0]);
-      img.alt = "Illustration: " + r.title;
-      img.loading = "lazy";
-      pWrap.appendChild(img);
-      pWrap.appendChild(el("span", "ifc-slides-pill", slidesCount + " slides"));
-      card.appendChild(pWrap);
+      var post = el("button", "ig-post");
+      post.type = "button";
 
-      var body = el("div", "ifc-body");
-      var badges = el("div", "ifc-badges");
-      var revSpec = reviewBadgeSpec(r.l1_review_status || r.review_status);
-      badges.appendChild(el("span", revSpec.cls, revSpec.shortText));
-      badges.appendChild(el("span", "tag-chip", r.badge));
-      body.appendChild(badges);
+      /* Instagram Post Header */
+      var head = el("div", "ig-post-header");
+      var av = document.createElement("img");
+      av.className = "ig-avatar";
+      av.src = safeAsset(STREAM_VISUALS[r.stream] || pics[0]);
+      av.alt = "Illustration: " + streamLabel(r.stream);
+      av.loading = "lazy";
+      head.appendChild(av);
 
-      body.appendChild(el("h3", "ifc-title", r.title));
-      var previewTxt = (r.story_sentences && r.story_sentences.length)
-        ? r.story_sentences[0].text
-        : (r.lens_one_line || "");
-      body.appendChild(el("p", "ifc-story", previewTxt));
+      var aWrap = el("div", "ig-author-wrap");
+      aWrap.appendChild(el("span", "ig-author-name", streamLabel(r.stream)));
+      aWrap.appendChild(el("span", "ig-author-sub", "Look Without Good or Bad Labels"));
+      head.appendChild(aWrap);
 
-      var cta = el("div", "ifc-cta");
-      cta.appendChild(el("span", "", "Open Visual Story & Proof"));
-      cta.appendChild(el("span", "", "→"));
-      body.appendChild(cta);
+      head.appendChild(el("span", "ig-steps-pill", deck.length + "-card story"));
+      post.appendChild(head);
 
-      card.appendChild(body);
-      card.addEventListener("click", function () {
-        openPostModal(r.id);
+      /* Full-Width Crisp Sunlit Photo */
+      var pFrame = el("div", "ig-photo-frame");
+      var hero = document.createElement("img");
+      hero.src = safeAsset(pics[0]);
+      hero.alt = "Illustration: " + (r.human_title || r.title);
+      hero.loading = "lazy";
+      pFrame.appendChild(hero);
+      post.appendChild(pFrame);
+
+      /* Instagram Action Row (Slide Dots + Open Story Cue) */
+      var act = el("div", "ig-action-bar");
+      var dots = el("div", "ig-dots-preview");
+      for (var d = 0; d < deck.length; d++) {
+        dots.appendChild(el("span", d === 0 ? "ig-dot-mini is-first" : "ig-dot-mini"));
+      }
+      act.appendChild(dots);
+      act.appendChild(el("span", "ig-open-hint", "Read story →"));
+      post.appendChild(act);
+
+      /* Human Story Title & Everyday Hook */
+      var cap = el("div", "ig-caption-box");
+      cap.appendChild(el("h3", "ig-post-title", r.human_title || r.title));
+      var hook = r.feed_hook
+        || (r.walkthrough_slides && r.walkthrough_slides[0] && r.walkthrough_slides[0].body)
+        || (r.story_sentences && r.story_sentences[0] && r.story_sentences[0].text)
+        || r.lens_one_line
+        || "";
+      cap.appendChild(el("p", "ig-post-hook", hook));
+      post.appendChild(cap);
+
+      post.addEventListener("click", function () {
+        openDeck(deck, 0, "post", post);
       });
-      grid.appendChild(card);
+      col.appendChild(post);
     });
 
     if (list.length > state.limit) {
-      var more = el("button", "btn-more", "Load More Posts (" + (list.length - state.limit).toLocaleString() + " remaining)");
+      var more = el("button", "btn-more", "Show More Stories (" + (list.length - state.limit).toLocaleString() + " more)");
       more.type = "button";
       more.addEventListener("click", function () {
-        state.limit += 48;
+        state.limit += 36;
         renderFeed();
       });
       moreWrap.appendChild(more);
     }
   }
 
-  function buildCarouselSlides(rec) {
-    var imgs = visualsForRecord(rec);
-    var slides = imgs.map(function (src) {
-      return { type: "image", src: src };
+  function openTopStoriesAt(idx, triggerEl) {
+    var raw = (state.data && state.data.top_stories) || [];
+    var deck = raw.map(function (st, i) {
+      return {
+        kicker: "Neither Good Nor Bad • Everyday Example",
+        stepLabel: "Example " + (i + 1) + " of " + raw.length,
+        img: st.img,
+        alt: st.alt || ("Illustration: " + st.title),
+        heading: st.title,
+        body: st.body,
+        sub: st.sub || "",
+        proofNote: "Learn more from an open reference:",
+        proofs: st.proofs || []
+      };
     });
-    if (rec.story_sentences && rec.story_sentences.length) {
-      slides.push({
-        type: "quote",
-        kicker: streamLabel(rec.stream) + " • Plain Story Card",
-        text: rec.story_sentences[0].text
+    openDeck(deck, idx || 0, "top_stories", triggerEl || document.getElementById("btn-open-welcome"));
+  }
+
+  function openDeck(deck, idx, mode, triggerEl) {
+    if (!deck || !deck.length) return;
+    state.lastTrigger = triggerEl || document.activeElement;
+    state.deck = deck;
+    state.deckIndex = idx || 0;
+    state.deckMode = mode || "post";
+    renderWalkthroughSlide();
+    document.getElementById("walkthrough-modal").hidden = false;
+    document.getElementById("btn-wt-next").focus();
+  }
+
+  function closeWalkthrough() {
+    document.getElementById("walkthrough-modal").hidden = true;
+    if (state.deckMode === "top_stories") {
+      try { localStorage.setItem(WELCOME_KEY, "1"); } catch (_e) {}
+    }
+    if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
+      state.lastTrigger.focus();
+    }
+  }
+
+  function renderWalkthroughSlide() {
+    var slide = state.deck[state.deckIndex];
+    if (!slide) return;
+
+    var img = document.getElementById("wt-img");
+    img.src = safeAsset(slide.img);
+    img.alt = slide.alt || ("Illustration: " + slide.heading);
+
+    var prog = document.getElementById("wt-progress");
+    prog.replaceChildren();
+    state.deck.forEach(function (_s, i) {
+      var seg = el("button", "story-seg");
+      seg.type = "button";
+      seg.classList.toggle("is-done", i < state.deckIndex);
+      seg.classList.toggle("is-current", i === state.deckIndex);
+      seg.setAttribute("aria-label", "Step " + (i + 1));
+      seg.addEventListener("click", function () {
+        state.deckIndex = i;
+        renderWalkthroughSlide();
       });
-    }
-    return slides;
-  }
-
-  function highlightEvidenceRow(refId) {
-    var target = document.getElementById("ev-row-" + refId);
-    if (!target) return;
-    document.querySelectorAll(".ev-row").forEach(function (row) {
-      row.classList.remove("is-highlighted");
+      prog.appendChild(seg);
     });
-    target.classList.add("is-highlighted");
-    target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
 
-  function openPostModal(recordId) {
-    state.lastPostTrigger = document.activeElement;
-    state.openPostId = recordId;
-    state.postSlideIdx = 0;
-    renderPostModal();
-    var modal = document.getElementById("post-modal");
-    modal.hidden = false;
-    document.getElementById("post-modal-body").scrollTop = 0;
-    document.getElementById("btn-close-post").focus();
-  }
+    document.getElementById("wt-step-pill").textContent = slide.stepLabel;
+    document.getElementById("wt-kicker").textContent = slide.kicker;
+    document.getElementById("wt-heading").textContent = slide.heading;
+    document.getElementById("wt-body").textContent = slide.body;
+    document.getElementById("wt-sub").textContent = slide.sub || "";
+    document.getElementById("wt-sub").hidden = !slide.sub;
 
-  function closePostModal() {
-    document.getElementById("post-modal").hidden = true;
-    state.openPostId = null;
-    if (state.lastPostTrigger && typeof state.lastPostTrigger.focus === "function") {
-      state.lastPostTrigger.focus();
-    }
-  }
-
-  function stepPostPaper(delta) {
-    var list = filteredRecords();
-    if (!list.length) return;
-    var curIdx = 0;
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].id === state.openPostId) {
-        curIdx = i;
-        break;
-      }
-    }
-    var nextIdx = curIdx + delta;
-    if (nextIdx >= 0 && nextIdx < list.length) {
-      state.openPostId = list[nextIdx].id;
-      state.postSlideIdx = 0;
-      renderPostModal();
-      document.getElementById("post-modal-body").scrollTop = 0;
-    }
-  }
-
-  function renderPostModal() {
-    var rec = null;
-    for (var i = 0; i < state.data.records.length; i++) {
-      if (state.data.records[i].id === state.openPostId) {
-        rec = state.data.records[i];
-        break;
-      }
-    }
-    var container = document.getElementById("post-modal-body");
-    container.replaceChildren();
-    if (!rec) return;
-
-    document.getElementById("post-modal-id").textContent = rec.id + " • " + streamLabel(rec.stream);
-
-    var l1Rev = reviewBadgeSpec(rec.l1_review_status || rec.review_status);
-    var l2Rev = reviewBadgeSpec(rec.l2_review_status || rec.review_status);
-
-    /* 1. Top Swipeable Visual Carousel */
-    var slides = buildCarouselSlides(rec);
-    if (state.postSlideIdx >= slides.length) state.postSlideIdx = 0;
-    var cur = slides[state.postSlideIdx];
-
-    var stage = el("div", "ig-post-stage");
-    if (cur.type === "image") {
-      var heroImg = document.createElement("img");
-      heroImg.src = safeAsset(cur.src);
-      heroImg.alt = "Illustration: " + rec.title;
-      stage.appendChild(heroImg);
+    var pBox = document.getElementById("wt-proof-box");
+    var pLbl = pBox.querySelector(".wt-proof-label");
+    var pLinks = document.getElementById("wt-proof-links");
+    pLinks.replaceChildren();
+    if (slide.proofs && slide.proofs.length) {
+      if (pLbl) pLbl.textContent = slide.proofNote || "Verify the original proof yourself:";
+      var chosen = slide.proofs.length <= 2
+        ? slide.proofs
+        : [slide.proofs[slide.proofs.length - 1], slide.proofs[0]];
+      chosen.forEach(function (pr) {
+        var a = el("a", "source-link", pr[0] + " ↗");
+        a.href = safeUrl(pr[1]);
+        a.target = "_blank";
+        a.rel = "noopener";
+        pLinks.appendChild(a);
+      });
+      pBox.hidden = false;
     } else {
-      var qSlide = el("div", "ig-quote-slide");
-      qSlide.appendChild(el("span", "ig-quote-kicker", cur.kicker));
-      qSlide.appendChild(el("p", "ig-quote-text", cur.text));
-      stage.appendChild(qSlide);
+      pBox.hidden = true;
     }
 
-    stage.appendChild(el("span", "ig-counter-pill", (state.postSlideIdx + 1) + " / " + slides.length));
-
-    if (slides.length > 1) {
-      if (state.postSlideIdx > 0) {
-        var prevBtn = el("button", "ig-nav-arrow ig-nav-prev", "‹");
-        prevBtn.type = "button";
-        prevBtn.setAttribute("aria-label", "Previous visual slide");
-        prevBtn.addEventListener("click", function () {
-          state.postSlideIdx -= 1;
-          renderPostModal();
-        });
-        stage.appendChild(prevBtn);
-      }
-      if (state.postSlideIdx < slides.length - 1) {
-        var nextBtn = el("button", "ig-nav-arrow ig-nav-next", "›");
-        nextBtn.type = "button";
-        nextBtn.setAttribute("aria-label", "Next visual slide");
-        nextBtn.addEventListener("click", function () {
-          state.postSlideIdx += 1;
-          renderPostModal();
-        });
-        stage.appendChild(nextBtn);
-      }
-    }
-    container.appendChild(stage);
-
-    var igFoot = el("div", "ig-post-foot");
-    var dots = el("div", "ig-dots");
-    slides.forEach(function (_s, idx) {
-      var dot = el("button", idx === state.postSlideIdx ? "ig-dot is-active" : "ig-dot");
-      dot.type = "button";
-      dot.setAttribute("aria-label", "Slide " + (idx + 1));
-      dot.addEventListener("click", function () {
-        state.postSlideIdx = idx;
-        renderPostModal();
-      });
-      dots.appendChild(dot);
-    });
-    igFoot.appendChild(dots);
-    igFoot.appendChild(el("span", "ig-credit", "Illustrative visual • Z-Image-Turbo (Apache-2.0)"));
-    container.appendChild(igFoot);
-
-    /* 2. Story & Proof Below the Image */
-    var body = el("div", "post-content-body");
-
-    var kicker = el("div", "ifc-badges");
-    kicker.appendChild(el("span", "tag-chip", rec.badge));
-    kicker.appendChild(el("span", l1Rev.cls, l1Rev.longText));
-    body.appendChild(kicker);
-
-    var h1 = el("h2", "reader-title", rec.title);
-    h1.id = "post-modal-heading";
-    body.appendChild(h1);
-
-    if (rec.medical_notice || rec.stream === "medicine") {
-      body.appendChild(el("div", "med-safety-note", "Important Notice: " + state.data.disclaimer));
-    }
-
-    var l1 = el("section", "layer-story");
-    var l1Head = el("div", "layer-head");
-    l1Head.appendChild(el("h3", "", "Plain Everyday Story (Without Good/Bad Labels)"));
-    l1Head.appendChild(el("span", l1Rev.cls, l1Rev.shortText));
-    l1.appendChild(l1Head);
-
-    var sList = el("div", "story-para-list");
-    (rec.story_sentences || []).forEach(function (s) {
-      var p = el("p", "story-line", s.text);
-      if (s.ref) {
-        var jump = el("button", "ev-jump", "See #" + s.ref);
-        jump.type = "button";
-        jump.addEventListener("click", function () {
-          highlightEvidenceRow(s.ref);
-        });
-        p.appendChild(jump);
-      }
-      sList.appendChild(p);
-    });
-    l1.appendChild(sList);
-    body.appendChild(l1);
-
-    if (rec.metrics && rec.metrics.length) {
-      var nGrid = el("section", "numbers-grid");
-      rec.metrics.forEach(function (m) {
-        var tile = el("div", "num-tile");
-        tile.appendChild(el("span", "num-lbl", m[0]));
-        tile.appendChild(el("span", "num-val", m[1]));
-        nGrid.appendChild(tile);
-      });
-      body.appendChild(nGrid);
-    }
-
-    var l2 = el("section", "layer-evidence");
-    var l2Head = el("div", "layer-head");
-    l2Head.appendChild(el("h3", "", "Exact Assumptions, Perspectives & Researcher-Verifiable Evidence"));
-    l2Head.appendChild(el("span", l2Rev.cls, l2Rev.shortText));
-    l2.appendChild(l2Head);
-
-    var evList = el("div", "ev-list");
-    (rec.evidence_items || []).forEach(function (ev) {
-      var row = el("div", "ev-row");
-      row.id = "ev-row-" + ev.id;
-      var top = el("div", "ev-row-top");
-      top.appendChild(el("span", "ev-code", "#" + ev.id));
-      top.appendChild(el("span", "ev-title", ev.label));
-      row.appendChild(top);
-      row.appendChild(el("p", "ev-detail", ev.detail));
-      evList.appendChild(row);
-    });
-    l2.appendChild(evList);
-    body.appendChild(l2);
-
-    var srcBox = el("section", "sources-card");
-    srcBox.appendChild(el("h4", "", "Primary Data & Source Documents"));
-    var srcRow = el("div", "sources-row");
-    (rec.proofs || []).forEach(function (p) {
-      var a = el("a", "source-link", p[0] + " ↗");
-      a.href = safeUrl(p[1]);
-      a.target = "_blank";
-      a.rel = "noopener";
-      srcRow.appendChild(a);
-    });
-    srcBox.appendChild(srcRow);
-    body.appendChild(srcBox);
-
-    container.appendChild(body);
-  }
-
-  function renderTelemetry() {
-    var t = state.data.telemetry || {};
-    document.getElementById("gpu-pill-text").textContent =
-      "4× Qwen4-35B (" + (t.combined_4gpu_effective_decode_tok_s || "—") + " tok/s) + Z-Image";
-
-    var wrap = document.getElementById("telemetry-body");
-    wrap.replaceChildren();
-
-    var card = el("div", "telemetry-box");
-    var h2 = el("h2", "", "Clover AI & Open Visual Studio Telemetry");
-    h2.style.cssText = "font-family:var(--serif);margin:0 0 8px;";
-    card.appendChild(h2);
-
-    var sub = el(
-      "p",
-      "",
-      "Aggregate execution metrics across 4× Qwen4-35B-A3B text instances (clubbed prompts + post-decode & back-translation verifier) and Tongyi-MAI/Z-Image-Turbo (Apache-2.0) visual generation."
-    );
-    sub.style.cssText = "color:var(--ink-2);margin:0 0 16px;";
-    card.appendChild(sub);
-
-    var grid = el("div", "numbers-grid");
-    var rows = [
-      ["Text Models Active", "4× Qwen4-35B-A3B"],
-      ["Visual Model Used", "Z-Image-Turbo (Apache-2.0)"],
-      ["Unused Extra Nodes", "0 (Kept Off)"],
-      ["Club Size / Prompt", String(t.club_size_papers_per_call || 8) + " Papers"],
-      ["Combined 4-GPU Decode", String(t.combined_4gpu_effective_decode_tok_s || "—") + " tok/s"],
-      ["Bespoke Visuals Generated", "42 Sunlit WebP Cards"],
-      ["Verified Layer-1 Stories", String(t.verified_layer1_clubbed_papers || 0)],
-      ["Total Atlas Items", Number(t.total_atlas_records || 0).toLocaleString()]
-    ];
-    rows.forEach(function (pair) {
-      var tile = el("div", "num-tile");
-      tile.appendChild(el("span", "num-lbl", pair[0]));
-      tile.appendChild(el("span", "num-val", pair[1]));
-      grid.appendChild(tile);
-    });
-    card.appendChild(grid);
-    wrap.appendChild(card);
-  }
-
-  function renderSlide() {
-    var idx = state.slideIndex;
-    document.getElementById("story-step-pill").textContent = "Story " + (idx + 1) + " of " + state.slideCount + " • Look Without Labels";
-
-    document.querySelectorAll("[data-slide-panel]").forEach(function (panel) {
-      var pIdx = Number(panel.getAttribute("data-slide-panel"));
-      var active = pIdx === idx;
-      panel.hidden = !active;
-      if (active) {
-        var imgPath = panel.getAttribute("data-img");
-        var altText = panel.getAttribute("data-alt");
-        var hero = document.getElementById("story-hero-img");
-        if (imgPath) hero.src = safeAsset(imgPath);
-        if (altText) hero.alt = altText;
-      }
-    });
-
-    document.querySelectorAll(".story-seg").forEach(function (seg) {
-      var sIdx = Number(seg.getAttribute("data-slide"));
-      seg.classList.toggle("is-done", sIdx < idx);
-      seg.classList.toggle("is-current", sIdx === idx);
-    });
-
-    document.getElementById("btn-story-prev").hidden = idx === 0;
-    document.getElementById("btn-story-next").textContent =
-      idx === state.slideCount - 1 ? "Explore the Visual Feed →" : "Next Story →";
-  }
-
-  function openWelcomeAt(idx) {
-    state.slideIndex = idx || 0;
-    renderSlide();
-    var modal = document.getElementById("welcome-modal");
-    modal.hidden = false;
-    document.getElementById("btn-story-next").focus();
-  }
-
-  function closeWelcome() {
-    var modal = document.getElementById("welcome-modal");
-    modal.hidden = true;
-    try {
-      localStorage.setItem(WELCOME_KEY, "1");
-    } catch (_e) {}
-    document.getElementById("btn-open-welcome").focus();
-  }
-
-  function toggleTelemetry(forceState) {
-    state.telemetryOpen = forceState !== undefined ? forceState : !state.telemetryOpen;
-    document.getElementById("atlas-workspace").hidden = state.telemetryOpen;
-    document.getElementById("view-telemetry").hidden = !state.telemetryOpen;
-    document.getElementById("btn-toggle-telemetry").classList.toggle("is-active", state.telemetryOpen);
+    var isLast = state.deckIndex === state.deck.length - 1;
+    document.getElementById("btn-wt-prev").hidden = state.deckIndex === 0;
+    document.getElementById("btn-wt-next").textContent = isLast ? "Done ✓" : "Next →";
   }
 
   function bindEvents() {
-    document.getElementById("btn-open-welcome").addEventListener("click", function () {
-      openWelcomeAt(0);
+    document.getElementById("btn-open-welcome").addEventListener("click", function (e) {
+      openTopStoriesAt(0, e.currentTarget);
     });
-    document.getElementById("btn-close-welcome-x").addEventListener("click", closeWelcome);
 
-    document.getElementById("btn-story-prev").addEventListener("click", function () {
-      if (state.slideIndex > 0) {
-        state.slideIndex -= 1;
-        renderSlide();
+    document.getElementById("btn-wt-close").addEventListener("click", closeWalkthrough);
+
+    document.getElementById("btn-wt-prev").addEventListener("click", function () {
+      if (state.deckIndex > 0) {
+        state.deckIndex -= 1;
+        renderWalkthroughSlide();
       }
     });
 
-    document.getElementById("btn-story-next").addEventListener("click", function () {
-      if (state.slideIndex < state.slideCount - 1) {
-        state.slideIndex += 1;
-        renderSlide();
+    document.getElementById("btn-wt-next").addEventListener("click", function () {
+      if (state.deckIndex < state.deck.length - 1) {
+        state.deckIndex += 1;
+        renderWalkthroughSlide();
       } else {
-        closeWelcome();
+        closeWalkthrough();
       }
     });
 
-    document.querySelectorAll(".story-seg").forEach(function (seg) {
-      seg.addEventListener("click", function () {
-        state.slideIndex = Number(seg.getAttribute("data-slide"));
-        renderSlide();
-      });
-    });
-
-    document.getElementById("welcome-modal").addEventListener("click", function (e) {
-      if (e.target.id === "welcome-modal") closeWelcome();
-    });
-
-    document.getElementById("btn-close-post").addEventListener("click", closePostModal);
-    document.getElementById("btn-prev-paper").addEventListener("click", function () {
-      stepPostPaper(-1);
-    });
-    document.getElementById("btn-next-paper").addEventListener("click", function () {
-      stepPostPaper(1);
-    });
-    document.getElementById("post-modal").addEventListener("click", function (e) {
-      if (e.target.id === "post-modal") closePostModal();
+    document.getElementById("walkthrough-modal").addEventListener("click", function (e) {
+      if (e.target.id === "walkthrough-modal") closeWalkthrough();
     });
 
     document.addEventListener("keydown", function (e) {
-      if (!document.getElementById("welcome-modal").hidden) {
-        if (e.key === "Escape") {
-          closeWelcome();
-        } else if (e.key === "ArrowRight" && state.slideIndex < state.slideCount - 1) {
-          state.slideIndex += 1;
-          renderSlide();
-        } else if (e.key === "ArrowLeft" && state.slideIndex > 0) {
-          state.slideIndex -= 1;
-          renderSlide();
-        }
-        return;
+      if (document.getElementById("walkthrough-modal").hidden) return;
+      if (e.key === "Escape") {
+        closeWalkthrough();
+      } else if (e.key === "ArrowRight" && state.deckIndex < state.deck.length - 1) {
+        state.deckIndex += 1;
+        renderWalkthroughSlide();
+      } else if (e.key === "ArrowLeft" && state.deckIndex > 0) {
+        state.deckIndex -= 1;
+        renderWalkthroughSlide();
       }
-      if (!document.getElementById("post-modal").hidden) {
-        if (e.key === "Escape") {
-          closePostModal();
-        }
-      }
-    });
-
-    document.getElementById("btn-toggle-telemetry").addEventListener("click", function () {
-      toggleTelemetry();
     });
 
     document.getElementById("paper-search").addEventListener("input", function (e) {
       state.query = e.target.value;
-      state.limit = 48;
+      state.limit = 36;
       renderFeed();
     });
 
     document.querySelectorAll(".pill-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.kind = btn.getAttribute("data-kind");
-        state.limit = 48;
+        state.limit = 36;
         document.querySelectorAll(".pill-btn").forEach(function (b) {
           b.classList.toggle("is-active", b === btn);
         });
         document.getElementById("feed-scroll").scrollTop = 0;
+        renderStreams();
         renderFeed();
       });
     });
@@ -723,17 +520,14 @@
   function boot(payload) {
     state.data = payload;
     bindEvents();
-    renderStoryRings();
+    renderTopTruthRow();
     renderStreams();
     renderFeed();
-    renderTelemetry();
 
     var seen = false;
-    try {
-      seen = localStorage.getItem(WELCOME_KEY) === "1";
-    } catch (_e) {}
-    if (!seen) {
-      openWelcomeAt(0);
+    try { seen = localStorage.getItem(WELCOME_KEY) === "1"; } catch (_e) {}
+    if (!seen && payload.top_stories && payload.top_stories.length) {
+      openTopStoriesAt(0, document.getElementById("btn-open-welcome"));
     }
   }
 

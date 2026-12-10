@@ -1,0 +1,35 @@
+{
+  "batch_id": "turn91_pure_story_instagram_walkthrough_and_multidevice_responsive",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "claude-opus-5.5 Turn 91 SIGN-OFF APPROVED (14 files: 14 top everyday truth stories with open-access references, 48 Opus-scripted multi-card walkthroughs, genuine Instagram feed, unified Tiger-and-Grass walkthrough modal, and responsive Phone/Tablet/Desktop layout)",
+  "review_scope": "pure_story_scripts_62_verified_and_multidevice_playwright_verified",
+  "approved_item_ids": [
+    "CLOVER-PURE-STORY-INSTAGRAM-ATLAS-V3"
+  ],
+  "rejected_items": {
+    "ARXIV-2304.07619": "Excluded from verified plain-story decks pending primary-paper verification"
+  },
+  "approved_files": {
+    "docs/index.html": "2e2675c4a38fa697ee6a6594e0ad2b6a8d587e2cf2bee414aeb0a440506b1a4e",
+    "docs/styles.css": "4fae251ba7193976ea95c09511eb471171bdd0fa91e2ce1a37cbe1555c734c90",
+    "docs/app.js": "9e95ca761a4ab6ed052597a82c240337e1abc1d73b1c0a46678b409120d692f6",
+    "docs/data/atlas_snapshot.json": "9b531a05d5b09baa84713dfdb3514b7ced5a394801c5bd608ed730f6e8343347",
+    "docs/data/atlas_snapshot.js": "c6fb78295340092fad61a74c1184ff0832bdc126f9b574d9754f752315f9fc8f",
+    "docs/assets/visuals/story_6_hearth_fire.webp": "c0c3bf249efd556e12a3c61301891a60424d577ad5a11c276f6c85f15192faca",
+    "docs/assets/visuals/story_7_morning_sun.webp": "099eb4a578f2fad680b566ed0526887c4bd683fb4a28b65262c1a0623196ae5d",
+    "docs/assets/visuals/story_8_warm_tea_rest.webp": "97d191ae0488c7625ba32d2aa78e031a83a107cbf7f3628a6767ce9a7ef5ffc0",
+    "docs/assets/visuals/story_9_sea_salt.webp": "0d549561b71c8866d2b764958808e063e2352f8ddadd7eb021b500796238a022",
+    "docs/assets/visuals/story_10_hot_kettle.webp": "3eeb4fb34881f838bd11e199d1b2c280e2c26e6ef1ea9d6f372e9e6675a0e428",
+    "docs/assets/visuals/story_11_viper_leaf.webp": "d7a51ab037b698d7e2a8b7f9aecdb40eb2069aed096839555e90d52a1346d1d3",
+    "docs/assets/visuals/story_12_bread_penicillin.webp": "72145069d4380b1e74099c4b31207efbfff8d6cfadc41f75f0f0f9ed528ea5e6",
+    "docs/assets/visuals/story_13_river_valley.webp": "a6982e6fa6b81ce515d99c2d1e27d44f9756668f66fe0ffc39c5de71357cf796",
+    "docs/assets/visuals/story_14_chef_knife.webp": "1d8c8eb1103bbe3d77ab3e997edee057cd0344db12801a4020dca29471479fc9"
+  },
+  "lead_summary": "Implemented Santhosh's pure-story Instagram feed + unified 1-card-at-a-time Tiger-and-Grass walkthrough across all 2,842 items: 14 top-row everyday truth stories with 9 new EXIF-stripped Apache-2.0 Z-Image-Turbo visuals and HTTP-200 open-access references, Claude Opus 5.5 (2,055 Elo EQ-Bench Creative Writing v3) scripts across all 14 top stories + 11 flagship 4-card decks + 37 verified stream 3-card decks, plain-language review provenance and medicine guidance on final cards only, and responsive Phone (360px/390px) + Tablet (768px/820px) + Desktop CSS.",
+  "opus_summary": "Turn 91 SIGN-OFF APPROVED for all 14 files. ARXIV-2304.07619 excluded, ARXIV-2108.11462 R^4 title fixed, PMC-10320063 'from 500 to 10,000 kilobases' preserved with comma/SI handling in verifier across all 62 scripts, plain-language check notes and 229-item medicine doctor/pharmacist guidance verified on final cards, and 9 new story visuals + responsive Phone/Tablet/Desktop layouts verified by Lead in Playwright.",
+  "signed_at_utc": "2026-12-10T07:07:52.984590+00:00",
+  "promoted_at_utc": "2026-12-10T07:09:29.444220+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 91 SIGN-OFF APPROVED (14 files).",
+  "summary": "Upgrade Clover Science Atlas (docs/) to pure-story Instagram feed + unified Tiger-and-Grass 1-card-at-a-time walkthrough across Phone, Tablet & Desktop, with 14 everyday Look-Without-Labels top stories, 51 EXIF-stripped Apache-2.0 Z-Image-Turbo visuals, and 2,055-Elo plain-human story scripts."
+}

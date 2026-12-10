@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clover Science Atlas — Look Without Predefined Lenses</title>
-  <meta name="description" content="Visual everyday stories paired with researcher-verifiable primary evidence across 12 streams of science — without good or bad labels." />
+  <title>Clover Science Atlas — Look Without Labels</title>
+  <meta name="description" content="Simple, memorable visual stories showing what things actually do without good or bad labels — with original proof on the final card." />
   <meta name="theme-color" content="#faf8f2" />
   <link rel="icon" type="image/svg+xml" href="clover-leaf-favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
@@ -16,7 +16,7 @@
     </defs>
   </svg>
 
-  <!-- 1. Frosted Sunlit-Parchment Clover Header -->
+  <!-- 1. Clean Sunlit Clover Header -->
   <header class="atlas-head" role="banner">
     <div class="brand-cluster">
       <img src="assets/robo_clover.png" alt="Illustration: Robo Clover mascot" class="brand-avatar" />
@@ -37,178 +37,86 @@
       <button type="button" class="btn-why-popup" id="btn-open-welcome">
         Why Look Without Labels?
       </button>
-      <button type="button" class="btn-subtle hide-narrow" id="btn-toggle-telemetry">
-        <span class="live-dot"></span>
-        <span id="gpu-pill-text">4&times; Qwen4-35B + Z-Image</span>
-      </button>
-      <span class="pill-notice" title="Not medical advice. Do not change any medication without talking to a doctor or pharmacist.">
-        Not Medical Advice
-      </span>
       <a class="btn-subtle hide-narrow" href="https://github.com/santhoshsathish94/clover-science-atlas" target="_blank" rel="noopener">
         GitHub &nearr;
       </a>
     </div>
   </header>
 
-  <!-- 2. Instagram-Style Visual Stories Bar -->
-  <nav class="ig-stories-bar" id="ig-stories-bar" aria-label="Visual Stories"></nav>
+  <!-- 2. Top Story Rings Row — ONLY Everyday "Neither Good Nor Bad" Truth Stories -->
+  <nav class="ig-stories-bar" id="ig-stories-bar" aria-label="Everyday Stories Without Good or Bad Labels"></nav>
 
-  <!-- 3. Fixed Left Stream Nav + Spacious Instagram Visual Feed -->
+  <!-- 3. Fixed Left Stream Nav + Genuine Centered Instagram Feed -->
   <main class="atlas-stage">
     <section class="atlas-workspace" id="atlas-workspace">
-      <!-- Fixed Left Stream Navigation -->
-      <aside class="sec-streams" aria-label="Research Streams">
+      <aside class="sec-streams" aria-label="Topics">
         <div class="sec-bar">
           <h2 class="sec-heading">Streams</h2>
-          <span class="count-mono" id="total-count-lbl">0 items</span>
+          <span class="count-mono" id="total-count-lbl">0 stories</span>
         </div>
         <div class="streams-scroll" id="stream-list"></div>
-        <div class="streams-note">
-          Context, dose, and how something is used decide what it does. Click any visual card to read its story and primary proof.
-        </div>
       </aside>
 
-      <!-- Spacious Instagram Visual Feed -->
-      <section class="sec-feed" aria-label="Visual Research Feed">
-        <div class="sec-bar">
-          <h2 class="sec-heading" id="center-stream-title">All Research Streams</h2>
-          <span class="count-mono" id="filtered-count-lbl">0 matching</span>
-        </div>
-        <div class="feed-toolbar">
+      <section class="sec-feed" aria-label="Story Feed">
+        <div class="feed-top-strip">
           <div class="search-field">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
             </svg>
             <input
               type="search"
               id="paper-search"
               class="search-box-input"
-              placeholder="Search paracetamol, supernovae, catalysts, arXiv/PMC/NCT ID…"
-              aria-label="Search papers and inquiries"
+              placeholder="Search paracetamol, water, supernovae, batteries, earthquakes…"
+              aria-label="Search stories"
             />
           </div>
-          <div class="filter-pills" role="toolbar" aria-label="Filter items">
-            <button type="button" class="pill-btn is-active" data-kind="all">All</button>
-            <button type="button" class="pill-btn" data-kind="flagship_audit">11 Deep Inquiries</button>
-            <button type="button" class="pill-btn" data-kind="turtle_only">Plain Story (auto-checked)</button>
-            <button type="button" class="pill-btn" data-kind="paper_audit">2,732 Papers</button>
-            <button type="button" class="pill-btn" data-kind="field_tension">Cross-Field Views</button>
+          <div class="filter-pills" role="toolbar" aria-label="Story view filter">
+            <button type="button" class="pill-btn is-active" data-kind="all">All Stories</button>
+            <button type="button" class="pill-btn" data-kind="curated">Deep Story Decks</button>
           </div>
         </div>
+
         <div class="feed-scroll" id="feed-scroll">
-          <div class="ig-feed-grid" id="paper-list"></div>
+          <div class="ig-column" id="paper-list"></div>
           <div id="feed-more-wrap"></div>
         </div>
       </section>
     </section>
-
-    <!-- 4-GPU Turtle-Cycle & Visual Studio Telemetry Panel -->
-    <section class="telemetry-panel" id="view-telemetry" hidden>
-      <div class="telemetry-inner" id="telemetry-body"></div>
-    </section>
   </main>
 
-  <!-- 4. Welcome Story Popup ("Why Look Without Labels?" — 1 Story at a Time) -->
-  <div class="modal-overlay" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="story-slide-heading" hidden>
+  <!-- 4. Unified "Tiger & Grass" Walkthrough Popup (Used for BOTH Top Truth Stories AND Every Feed Card!) -->
+  <div class="modal-overlay" id="walkthrough-modal" role="dialog" aria-modal="true" aria-labelledby="wt-heading" hidden>
     <div class="story-modal-card">
       <div class="story-photo-hero">
-        <img id="story-hero-img" src="assets/visuals/story_0_tiger_grass.webp" alt="Illustration: Bengal tiger and grazing deer in tall sunlit grass" />
+        <img id="wt-img" src="assets/visuals/story_0_tiger_grass.webp" alt="Illustration: Bengal tiger and grazing deer in tall sunlit grass" />
         <div class="story-top-overlay">
-          <div class="story-progress-bars" id="story-progress-bars" role="tablist" aria-label="Walkthrough stories">
-            <button type="button" class="story-seg is-current" data-slide="0" aria-label="Story 1: Tiger, Deer and Grass"></button>
-            <button type="button" class="story-seg" data-slide="1" aria-label="Story 2: Stomach Acid"></button>
-            <button type="button" class="story-seg" data-slide="2" aria-label="Story 3: Drinking Water"></button>
-            <button type="button" class="story-seg" data-slide="3" aria-label="Story 4: Bacteria and Insects"></button>
-            <button type="button" class="story-seg" data-slide="4" aria-label="Story 5: The Reusable Bag"></button>
-            <button type="button" class="story-seg" data-slide="5" aria-label="Story 6: How to Read This Atlas"></button>
-          </div>
+          <div class="story-progress-bars" id="wt-progress" role="tablist" aria-label="Story steps"></div>
           <div class="story-modal-head">
-            <span class="story-step-pill" id="story-step-pill">Story 1 of 6 &bull; Look Without Labels</span>
-            <button type="button" class="story-skip-btn" id="btn-close-welcome-x">Skip &times;</button>
+            <span class="story-step-pill" id="wt-step-pill">Story 1 of 14</span>
+            <button type="button" class="story-skip-btn" id="btn-wt-close">Close &times;</button>
           </div>
         </div>
       </div>
 
-      <div class="story-text-sheet" data-slide-panel="0" data-img="assets/visuals/story_0_tiger_grass.webp" data-alt="Illustration: Bengal tiger and grazing deer in tall sunlit grass">
-        <h2 class="story-slide-title" id="story-slide-heading">The Tiger, the Deer &amp; the Grass</h2>
-        <p class="story-slide-body">
-          To a grazing deer, a tiger is danger. From the perspective of overgrazed grass, predators keeping herds moving can let plants recover.
-        </p>
-        <p class="story-slide-sub">
-          Illustration note: ecologists still debate how large predator cascades are in ecosystems like Yellowstone &mdash; neither &ldquo;monster&rdquo; nor &ldquo;hero&rdquo; describes the whole picture. <em>(Illustrative art: Z-Image-Turbo &bull; Apache-2.0)</em>
-        </p>
-      </div>
+      <div class="story-text-sheet">
+        <span class="wt-kicker" id="wt-kicker">Look Without Good or Bad Labels</span>
+        <h2 class="story-slide-title" id="wt-heading">The Tiger, the Deer &amp; the Grass</h2>
+        <p class="story-slide-body" id="wt-body"></p>
+        <p class="story-slide-sub" id="wt-sub"></p>
 
-      <div class="story-text-sheet" data-slide-panel="1" data-img="assets/visuals/story_1_stomach_hcl.webp" data-alt="Illustration: Laboratory glass beaker beside botanical digestion droplets" hidden>
-        <h2 class="story-slide-title">Stomach Acid (HCl) Is Not &ldquo;Bad&rdquo;</h2>
-        <p class="story-slide-body">
-          Concentrated hydrochloric acid burns skin on contact. Yet dilute HCl inside your stomach (<code>pH 1.5&ndash;3.5</code>, behind a protective mucus lining) <strong>helps digest</strong> meals by unfolding proteins, switching on the enzyme pepsin, and killing swallowed microbes.
-        </p>
-        <p class="story-slide-sub">
-          Same molecule &mdash; concentration and place decide what it does. <em>(Illustrative art: Z-Image-Turbo &bull; Apache-2.0)</em>
-        </p>
-      </div>
-
-      <div class="story-text-sheet" data-slide-panel="2" data-img="assets/visuals/story_2_pure_water.webp" data-alt="Illustration: Sunlit glass of pure drinking water on wooden table" hidden>
-        <h2 class="story-slide-title">Even Pure Water (H&#8322;O) Depends on Measure</h2>
-        <p class="story-slide-body">
-          Every cell in your body needs water every day. Yet drinking <strong>very large amounts in a short time</strong> &mdash; for example during marathon races &mdash; can dangerously dilute blood sodium (<em>hyponatremia</em>).
-        </p>
-        <p class="story-slide-sub">
-          Calling water simply &ldquo;good&rdquo; or &ldquo;safe at any amount&rdquo; misses how dose works in biology. <em>(Illustrative art: Z-Image-Turbo &bull; Apache-2.0)</em>
-        </p>
-      </div>
-
-      <div class="story-text-sheet" data-slide-panel="3" data-img="assets/visuals/story_3_microbes_bees.webp" data-alt="Illustration: Honeybee pollinating sunlit flower above living garden soil" hidden>
-        <h2 class="story-slide-title">Bacteria &amp; Insects Are Farmers Too</h2>
-        <p class="story-slide-body">
-          Some bacteria and insects cause serious disease or spoil stored grain &mdash; while gut microbes help break down fiber and make vitamins, soil microbes fix nitrogen, and insects pollinate crops and turn waste back into soil.
-        </p>
-        <p class="story-slide-sub">
-          Holding <strong>both</strong> realities together lets us work with living systems instead of fighting everything under one label. <em>(Illustrative art: Z-Image-Turbo &bull; Apache-2.0)</em>
-        </p>
-      </div>
-
-      <div class="story-text-sheet" data-slide-panel="4" data-img="assets/visuals/story_4_reusable_bag.webp" data-alt="Illustration: Reusable bag on wooden bench in a sunlit pine forest" hidden>
-        <h2 class="story-slide-title">Was Plastic the Problem &mdash; Or How We Used It?</h2>
-        <p class="story-slide-body">
-          Swedish engineer Sten Gustaf Thulin (Celloplast, patented 1965) designed the strong one-piece polyethylene bag &mdash; according to his son Raoul&rsquo;s account, meant to be reused repeatedly so fewer trees were cut for single-use paper bags.
-        </p>
-        <p class="story-slide-sub">
-          A 2011 UK Environment Agency lifecycle study likewise found a reused plastic bag outperforms a single-use paper bag. Much of the waste problem comes from using a durable material once for five minutes. <em>(Illustrative art: Z-Image-Turbo &bull; Apache-2.0)</em>
-        </p>
-      </div>
-
-      <div class="story-text-sheet" data-slide-panel="5" data-img="assets/visuals/story_5_clover_atlas.webp" data-alt="Illustration: Open sunlit science notebook with a green clover leaf and magnifier" hidden>
-        <h2 class="story-slide-title">Read Every Research Paper the Same Way</h2>
-        <p class="story-slide-body">
-          Context, dose, and how something is used decide what it does &mdash; for example, Paracetamol eases short-term tooth pain at label doses while overdose <strong>can cause</strong> acute liver failure.
-        </p>
-        <p class="story-slide-sub">
-          We never call papers &ldquo;false.&rdquo; Click any visual card in the feed to read its <strong>Plain Everyday Story</strong> alongside <strong>Exact Researcher-Verifiable Evidence &amp; Primary Links</strong>. <em>(Not medical advice.)</em>
-        </p>
+        <!-- Shown ONLY on the final card of a research story -->
+        <div class="wt-proof-box" id="wt-proof-box" hidden>
+          <span class="wt-proof-label">Verify the original proof yourself:</span>
+          <div class="wt-proof-links" id="wt-proof-links"></div>
+        </div>
       </div>
 
       <div class="story-modal-foot">
-        <button type="button" class="btn-subtle" id="btn-story-prev" hidden>&larr; Previous</button>
+        <button type="button" class="btn-subtle" id="btn-wt-prev">&larr; Back</button>
         <span style="flex:1"></span>
-        <button type="button" class="btn-why-popup" id="btn-story-next">Next Story &rarr;</button>
+        <button type="button" class="btn-why-popup" id="btn-wt-next">Next &rarr;</button>
       </div>
-    </div>
-  </div>
-
-  <!-- 5. Click-to-Open Research Post Popup (Image Carousel + Story & Proof Below) -->
-  <div class="modal-overlay" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-heading" hidden>
-    <div class="post-modal-card">
-      <div class="post-modal-topbar">
-        <span class="count-mono" id="post-modal-id">OPEN-WORLD-MED-10</span>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="btn-subtle" id="btn-prev-paper">&larr; Prev</button>
-          <button type="button" class="btn-subtle" id="btn-next-paper">Next &rarr;</button>
-          <button type="button" class="btn-why-popup" id="btn-close-post">&times; Close</button>
-        </div>
-      </div>
-      <div class="post-modal-scroll" id="post-modal-body"></div>
     </div>
   </div>
 
