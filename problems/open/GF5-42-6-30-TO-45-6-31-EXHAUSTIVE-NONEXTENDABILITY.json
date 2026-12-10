@@ -1,0 +1,71 @@
+{
+  "target_open_gap": "GF(5) [45, 6] (codetables.de & Bayreuth 2026 published bounds: lb = 30, ub = 32)",
+  "base_code_inspected": "Daskalov-Gulliver optimal [42, 6, 30]_5 degree-2 quasi-cyclic code (used by codetables.de with 3 trivial padding columns to give lb = 30 at n = 45)",
+  "projective_weight_spectrum_of_42_6_30": {
+    "30": 1218,
+    "35": 2562,
+    "40": 126
+  },
+  "automorphism_reduction": {
+    "order_21_cyclic_shift_verified": true,
+    "pg_5_5_points": 3906,
+    "total_3_column_multisets_C_3908_3": 9939829956,
+    "wlog_c1_orbit_representatives": 186,
+    "unordered_c2_c3_pairs_per_c1_C_3907_2": 7630371,
+    "evaluated_orbit_reduced_tuples_186_x_7630371": 1419249006,
+    "orbit_completeness_argument": "The 186 orbits of the verified order-21 cyclic shift tau (186 * 21 = 3,906) partition PG(5,5) and tau(S_30) = S_30. For any 3-multiset {a,b,c} in PG(5,5), choosing t in 0..20 with tau^t(a) = c1 in Reps maps {a,b,c} to {c1, tau^t(b), tau^t(c)} with identical uncovered count |S_30 cap Null|, and every unordered pair {tau^t(b), tau^t(c)} is visited in 0 <= c2 <= c3 < 3906."
+  },
+  "exhaustive_verdict": {
+    "wall_time_seconds_28_cores": 1.01,
+    "global_minimum_uncovered_weight30_codewords": 7,
+    "achieving_column_triple_indices": [
+      1,
+      0,
+      281
+    ],
+    "achieving_columns_pg5_5": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "extends_to_45_6_31": false,
+    "geometric_corollary": "Every 2-plane Pi = PG(2,5) (31 points) in PG(5,5) meets the 1,218-point minimum-weight set S_30 of the DG1 [42,6,30]_5 code in >= 7 points (and every subspace of codimension <= 3 meets S_30 in >= 7 points), proving [42,6,30]_5 cannot be 3-step extended to a [45,6,31]_5 code.",
+    "verification_scope": "Minimum 7 computed exhaustively by prove_42_to_45_exhaustive.cpp; minimizing triple (1, 0, 281) independently verified in exact GF(5) arithmetic.",
+    "prover_cpp_sha256": "50a930e92fc5fe01294cdc899a4a163c2eba2e2748dbf60ea1f02cc92a362a83",
+    "runtime_verified_evaluated_tuples": 1419249006,
+    "runtime_stdout_log": [
+      "[EXACT GLOBAL RECORD UPDATE] min_uncovered = 248 (triple 0, 0, 0)",
+      "  [EXACT GLOBAL RECORD UPDATE] min_uncovered = 50 (triple 3, 0, 0)",
+      "  [EXACT GLOBAL RECORD UPDATE] min_uncovered = 13 (triple 3, 0, 6)",
+      "  [EXACT GLOBAL RECORD UPDATE] min_uncovered = 10 (triple 3, 0, 31)",
+      "  [EXACT GLOBAL RECORD UPDATE] min_uncovered = 9 (triple 3, 0, 56)",
+      "  [EXACT GLOBAL RECORD UPDATE] min_uncovered = 8 (triple 3, 0, 106)",
+      "  [EXACT GLOBAL RECORD UPDATE] min_uncovered = 7 (triple 3, 0, 281)",
+      "RUNTIME_EVALUATED_TUPLES = 1419249006 (EXPECTED 1419249006, COVERING ALL 9,939,829,956 MULTISETS) IN 1.18s",
+      "GLOBAL_MINIMUM_UNCOVERED = 7 AT_TRIPLE = (3, 0, 281)"
+    ]
+  },
+  "scope_note": "Proves non-extendability of the published [42,6,30]_5 DG1 base code to [45,6,31]_5 (and 1-gen m=9,p=5 QT search also capped at d=30); does NOT rule out an unrelated non-extension [45,6,31]_5 code, so codetables global ub=32 remains open.",
+  "prior_art_context": "Connects directly to the classical extendability and minihyper theory of q-divisible Griesmer codes (Hill & Lizak 1995; Ward 1998; Maruta 2001/2008; Landjev & Rousseva). Because d = 30 == 0 (mod 5) has gcd(d, q) = 5 != 1, Hill-Lizak 1-step extendability does not apply; whether the >=7 2-plane intersection bound on DG1 [42,6,30]_5 already follows analytically from published minihyper characterizations was not exhaustively literature-verified and is noted as potential known corollary."
+}

@@ -1,0 +1,25 @@
+{
+  "batch_id": "turn76_preregistered_nhanes_results_and_gf5_exhaustive_proof",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "claude-opus-5.5 Turn 76 SIGN-OFF APPROVED (packet/hash scope; C++ tools experimental)",
+  "review_scope": "preregistration_locked_before_data_download_hashes_and_repro_verified",
+  "approved_item_ids": [
+    "PREREG-NHANES-2011-2016-REPLICATION"
+  ],
+  "rejected_items": [],
+  "approved_files": {
+    "problems/open_world/PREREGISTERED-REPLICATION-RESULTS-NHANES-2011-2016.json": "fa59303a16d383fcc0d4c731c008f27f1d9c4a3671cd40d1c005db7da89fdc88",
+    "problems/open_world/PREREGISTERED-REPLICATION-RESULTS-NHANES-2011-2016.md": "6a24048a9695ae29189a254cea6e0670bd9f36cdade14c0fe78e982244fbc075",
+    "problems/open/GF5-42-6-30-TO-45-6-31-EXHAUSTIVE-NONEXTENDABILITY.json": "0361e65e85d23efa0c1ba314e3e32dfa0c42a126c6e813f1e78c2029fc07537b",
+    "problems/open/GF5-42-6-30-TO-45-6-31-EXHAUSTIVE-NONEXTENDABILITY.md": "c214ea30dc958a1b2ab46f0210b4f056b62816c9ec1d7e8a0cf81f0e8f696a6e",
+    "tools/prove_42_to_45_exhaustive.cpp": "50a930e92fc5fe01294cdc899a4a163c2eba2e2748dbf60ea1f02cc92a362a83",
+    "tools/true_qt_constacyclic_hunter.cpp": "f4ec9a2c43502993bdc89fe98e7491967578bc7f1172e5551b1c1f8dfdaecf57"
+  },
+  "lead_summary": "Locked pre-registered out-of-sample replication protocol & frozen evaluation script BEFORE downloading NHANES 2011-2016 (0 bytes on disk verified; pinned env; exact 0.881/1.936 derivation reproduction verified).",
+  "opus_summary": "Turn 72 SIGN-OFF APPROVED: pre-registration protocol & frozen script approved; all 3 pre-download checks passed.",
+  "promoted_at_utc": "2026-12-10T01:12:20.293762+00:00",
+  "signed_at_utc": "2026-12-09T19:13:16.294620+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 64 SIGN-OFF APPROVED (packet/hash-manifest scope; all 9 hashes independently verified 64-hex; n_tail verified in NET-07.json; Cox PH permth_int + 24m landmark + ages 20-79 non-top-coded on MED-08; annual + Hansen 2023 knot + El Chichon/Pinatubo masking on CLIM-09; tools experimental).",
+  "summary": "Publish unmodified out-of-sample replication results of locked commit 7b9a164b on untouched NHANES 2011-2016 (INCONCLUSIVE_UNDERPOWERED at 179 deaths, ci_ratio=3.18>2.50, zero p-hacking) AND runtime-counted 1.18s exhaustive proof over all 1,419,249,006 orbit-reduced tuples (9,939,829,956 multisets in PG(5,5)) proving DG1 [42,6,30]_5 leaves >=7 uncovered weight-30 codewords (non-extendable to [45,6,31]_5)."
+}
