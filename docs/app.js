@@ -67,6 +67,11 @@
     return node;
   }
 
+  var ASSET_BASE = "";
+  if (typeof window.CLOVER_ATLAS_BASE === "string" && /^https:\/\/[A-Za-z0-9_.:/-]+$/.test(window.CLOVER_ATLAS_BASE)) {
+    ASSET_BASE = window.CLOVER_ATLAS_BASE.replace(/\/?$/, "/");
+  }
+
   function safeUrl(u) {
     var s = String(u || "");
     if (s.indexOf("https://") === 0) return s;
@@ -75,9 +80,11 @@
 
   function safeAsset(p) {
     var s = String(p || "");
-    if (/^assets\/[A-Za-z0-9_./-]+$/.test(s) && s.indexOf("..") === -1) return s;
+    if (/^assets\/[A-Za-z0-9_./-]+$/.test(s) && s.indexOf("..") === -1) {
+      return ASSET_BASE ? (ASSET_BASE + s) : s;
+    }
     if (s.indexOf("https://") === 0) return s;
-    return "assets/robo_clover.png";
+    return ASSET_BASE ? (ASSET_BASE + "assets/robo_clover.png") : "assets/robo_clover.png";
   }
 
   function streamLabel(id) {
@@ -458,9 +465,12 @@
   }
 
   function bindEvents() {
-    document.getElementById("btn-open-welcome").addEventListener("click", function (e) {
-      openTopStoriesAt(0, e.currentTarget);
-    });
+    var welcomeBtn = document.getElementById("btn-open-welcome");
+    if (welcomeBtn) {
+      welcomeBtn.addEventListener("click", function (e) {
+        openTopStoriesAt(0, e.currentTarget);
+      });
+    }
 
     document.getElementById("btn-wt-close").addEventListener("click", closeWalkthrough);
 
@@ -527,14 +537,15 @@
     var seen = false;
     try { seen = localStorage.getItem(WELCOME_KEY) === "1"; } catch (_e) {}
     if (!seen && payload.top_stories && payload.top_stories.length) {
-      openTopStoriesAt(0, document.getElementById("btn-open-welcome"));
+      var firstRing = document.querySelector("#ig-stories-bar .story-bubble") || document.getElementById("btn-open-welcome");
+      openTopStoriesAt(0, firstRing);
     }
   }
 
   if (window.ATLAS_SNAPSHOT) {
     boot(window.ATLAS_SNAPSHOT);
   } else {
-    fetch("data/atlas_snapshot.json")
+    fetch((ASSET_BASE || "") + "data/atlas_snapshot.json")
       .then(function (r) { return r.json(); })
       .then(boot);
   }

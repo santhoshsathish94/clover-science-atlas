@@ -1,0 +1,21 @@
+{
+  "batch_id": "turn92_cross_origin_asset_base_and_unified_clover_atlas_header",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "claude-opus-5.5 Turn 92 APPROVED (docs/app.js APPROVED; docs/index.html absolute https://cloverframework.com/ header links + 14 top story-ring walkthrough triggers verified; cloverframework.com/atlas/ uses pure JSON fetch with zero cross-origin script execution)",
+  "review_scope": "cross_origin_asset_base_and_header_links_verified",
+  "approved_item_ids": [
+    "CLOVER-ATLAS-UNIFIED-MENU-MOUNT"
+  ],
+  "rejected_items": {},
+  "approved_files": {
+    "docs/index.html": "f37922d665e2a7b3e1c3d0a6663ef32d554e407061d4e4b8e29bbc4c2da47fdb",
+    "docs/app.js": "82c1069f9a4de302258249aa2fa85f3884b9841ff55095630d530a607e32f6c5"
+  },
+  "lead_summary": "Added validated https-only CLOVER_ATLAS_BASE asset resolution in docs/app.js and unified absolute https://cloverframework.com/ Atlas header navigation in docs/index.html.",
+  "opus_summary": "Turn 92 APPROVED: https-only ASSET_BASE and whitelisted assets/... paths verified with 0 innerHTML; cloverframework.com host uses pure JSON fetch so zero cross-origin JS executes on cloverframework.com.",
+  "signed_at_utc": "2026-12-10T07:49:55.585566+00:00",
+  "promoted_at_utc": "2026-12-10T07:49:55.678603+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 92 APPROVED (2 files).",
+  "summary": "Unify Clover Framework top navigation ('Atlas' menu item) on docs/index.html and add https-only CLOVER_ATLAS_BASE asset resolution in docs/app.js."
+}

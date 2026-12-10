@@ -7,39 +7,60 @@
   <meta name="description" content="Simple, memorable visual stories showing what things actually do without good or bad labels — with original proof on the final card." />
   <meta name="theme-color" content="#faf8f2" />
   <link rel="icon" type="image/svg+xml" href="clover-leaf-favicon.svg" />
+  <link rel="stylesheet" href="https://cloverframework.com/botanical-design-system.css?v=6.0.0&amp;r=3" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .ig-stories-bar, .atlas-stage, .modal-overlay { font-size: 15px; line-height: 1.55; }
+    .atlas-stage p, .modal-overlay p { max-width: none; }
+    .atlas-stage { height: calc(100vh - 162px); }
+    @media (max-width: 768px) { .atlas-stage { height: auto; } }
+  </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <svg class="clover-sprite" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <path id="clover-leaf" d="M50 44C48 35 38 31 38 21C38 12 46 9 50 17C54 9 62 12 62 21C62 31 52 35 50 44Z"/>
     </defs>
   </svg>
 
-  <!-- 1. Clean Sunlit Clover Header -->
-  <header class="atlas-head" role="banner">
-    <div class="brand-cluster">
-      <img src="assets/robo_clover.png" alt="Illustration: Robo Clover mascot" class="brand-avatar" />
-      <svg class="brand-leaf" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 48C50 68 50 80 50 94" fill="none" stroke="#8bb7a4" stroke-width="5" stroke-linecap="round"/>
-        <g fill="#1b5e46">
-          <use href="#clover-leaf"/>
-          <use href="#clover-leaf" transform="rotate(72 50 44)"/>
-          <use href="#clover-leaf" transform="rotate(144 50 44)"/>
-          <use href="#clover-leaf" transform="rotate(216 50 44)"/>
-          <use href="#clover-leaf" transform="rotate(288 50 44)"/>
-        </g>
-      </svg>
-      <span class="brand-wordmark">Clover <span>Science Atlas</span></span>
-    </div>
-
-    <div class="head-actions">
-      <button type="button" class="btn-why-popup" id="btn-open-welcome">
-        Why Look Without Labels?
-      </button>
-      <a class="btn-subtle hide-narrow" href="https://github.com/santhoshsathish94/clover-science-atlas" target="_blank" rel="noopener">
-        GitHub &nearr;
+  <!-- 1. Unified Clover Framework Header -->
+  <header class="site-head" role="banner">
+    <div class="wrap">
+      <a class="brand-icon" href="https://cloverframework.com/" aria-label="Clover">
+        <svg class="clover clover--brand" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path class="clover__stem" d="M50 48C50 68 50 80 50 95"/>
+          <use class="clover__leaf is-filled" href="#clover-leaf"/>
+          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(72 50 44)"/>
+          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(144 50 44)"/>
+          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(216 50 44)"/>
+          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(288 50 44)"/>
+        </svg>
       </a>
+      <a class="brand" href="https://cloverframework.com/">Clover <span>Framework</span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__box" aria-hidden="true"><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="https://cloverframework.com/">Framework</a>
+        <a href="https://cloverframework.com/hg-format/">HG Engine</a>
+        <a href="https://cloverframework.com/ai-system/">AI System</a>
+        <a href="https://cloverframework.com/atlas/" aria-current="page">Atlas</a>
+        <div class="nav-item has-sub">
+          <button type="button" class="nav-trigger" aria-expanded="false">Security</button>
+          <ul class="subnav">
+            <li><a href="https://cloverframework.com/governance/">Governance</a></li>
+            <li><a href="https://cloverframework.com/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="nav-item has-sub">
+          <button type="button" class="nav-trigger" aria-expanded="false">About</button>
+          <ul class="subnav">
+            <li><a href="https://cloverframework.com/glossary/">Glossary</a></li>
+            <li><a href="https://cloverframework.com/author/">Author</a></li>
+            <li><a href="https://github.com/santhoshsathish94/clover-framework">GitHub</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -120,6 +141,7 @@
     </div>
   </div>
 
+  <script src="https://cloverframework.com/website-interaction-controllers.js?v=6.0.0"></script>
   <script src="data/atlas_snapshot.js"></script>
   <script src="app.js"></script>
 </body>
