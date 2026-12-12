@@ -946,6 +946,22 @@
       if (lc) lifecycleHost.appendChild(lc);
     }
 
+    const speedHost = document.getElementById("team-speed-chart");
+    if (speedHost) {
+      const sc = buildDataChart({
+        kind: "bars",
+        title: "Why the Turtle Wins: Wall-Clock Time to Deliver 2,842 Verified Articles",
+        subtitle: "Starting slow with 1 -> 10 Clover Cycles and deterministic 0B gates lets the continuous non-batched GPU stream finish ~7x-9x faster than frontier multi-agent pools.",
+        bars: [
+          { label: "Clover Team Continuous Stream (12x Qwen4-HG4 @ 40.3 papers/min, 2m 52s mid-run node onboarding)", value: 71, display: "~71 min (~1.2 hrs)", color: "#1b5e46" },
+          { label: "Clover Visual Specialist Phase (Z-Image-Turbo rendering ~3,000 custom visuals @ ~1.2s/image)", value: 60, display: "~60 min (~1.0 hr)", color: "#2d7a5e" },
+          { label: "Frontier Multi-Agents (single 2,842-paper pass w/ tool handoffs & org OTPM rate limits)", value: 570, display: "7.5 – 11+ hrs (450–660m)", color: "#c26d27" }
+        ],
+        maxVal: 660
+      });
+      if (sc) speedHost.appendChild(sc);
+    }
+
     const costHost = document.getElementById("team-cost-chart");
     if (costHost) {
       const cc = buildDataChart({

@@ -1275,20 +1275,32 @@ body {
   gap: 0.75rem;
 }
 
-.btn-primary-link {
+.btn-primary-link,
+a.btn-primary-link,
+.article-body a.btn-primary-link,
+.btn-primary-link:visited {
   display: inline-flex;
   align-items: center;
   background: var(--clover);
-  color: #fffefb;
+  color: #ffffff !important;
   border-radius: 999px;
   padding: 0.52rem 1.1rem;
   font-size: 0.86rem;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
-.btn-primary-link:hover {
+.btn-primary-link:hover,
+a.btn-primary-link:hover,
+.article-body a.btn-primary-link:hover {
   background: var(--clover-hover);
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.article-body a.back-link {
+  color: var(--clover);
+  text-decoration: none;
 }
 
 /* View 3: 14 Context Examples Grid */
