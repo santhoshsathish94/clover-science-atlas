@@ -66,6 +66,7 @@
   const viewBrowseEl = document.getElementById("view-browse");
   const viewArticleEl = document.getElementById("view-article");
   const viewIndexEl = document.getElementById("view-index");
+  const viewTeamEl = document.getElementById("view-team");
   const leftSidebarEl = document.getElementById("left-sidebar");
   const mobileNavToggleEl = document.getElementById("mobile-nav-toggle");
   const welcomeBackdropEl = document.getElementById("welcome-backdrop");
@@ -923,6 +924,45 @@
     renderCatalogRows();
   }
 
+  let teamInitialized = false;
+  function renderTeamView() {
+    if (teamInitialized) return;
+    teamInitialized = true;
+
+    const lifecycleHost = document.getElementById("team-lifecycle-chart");
+    if (lifecycleHost) {
+      const lc = buildDataChart({
+        kind: "bars",
+        title: "End-to-End Clover Team Journey Across 11,416 Papers & 6 Rented 4x RTX 3090 Servers",
+        subtitle: "Started on 1 server, scaled mid-flight up to 24 engineers as throughput proved out, hired an image specialist, learned from an unaccepted story pass, and shipped 2,842 plain-research articles.",
+        bars: [
+          { label: "Phase 1 — Open-Access Papers Screened & Grounded (scaled mid-flight up to 24 engineers / 6x 4x3090)", value: 11416, display: "11,416 screened", color: "#8c7b65" },
+          { label: "Phase 2 — Dedicated Z-Image-Turbo Specialist (~1.2s per image, loaded only for visual phase)", value: 2882, display: "2,882 visuals", color: "#2d7a5e" },
+          { label: "Phase 3 — Story-Writer Attempt (not accepted -> Growth: rework with simplified real paper content)", value: 2842, display: "Reworked ($0 tok fee)", color: "#c26d27" },
+          { label: "Phase 4 — Final Plain-Research Articles + Charts (1 -> 10 -> 12 engineers @ 965.1 decode tok/s)", value: 2842, display: "2,842 shipped", color: "#1b5e46" }
+        ],
+        maxVal: 12000
+      });
+      if (lc) lifecycleHost.appendChild(lc);
+    }
+
+    const costHost = document.getElementById("team-cost-chart");
+    if (costHost) {
+      const cc = buildDataChart({
+        kind: "bars",
+        title: "All-In Cost Comparison: Full Multi-Phase Project (11k Screened, 3k Visuals, Pivot & 2,842 Articles)",
+        subtitle: "Includes rented 4x RTX 3090 GPU servers ($0.80-$1.20/hr, $0/1M token fee) plus O(1) Carbon Lead & Opus 5.5 Gatekeeper credits vs. metered frontier multi-agents.",
+        bars: [
+          { label: "Today's 2,842-Article Rewrite Pass (3x 4x3090 GPU rent ~$3.20 + Carbon & Opus O(1) credits)", value: 22, display: "~$7 – $36 all-in", color: "#1b5e46" },
+          { label: "Full 11k -> 3k Lifecycle Across All 6 Rented 4x3090 Nodes + Specialists + Story Pivot", value: 55, display: "~$25 – $60 all-in", color: "#2d7a5e" },
+          { label: "Metered Frontier Multi-Agents Alone (150M-250M+ multi-turn tokens + 3k image API calls)", value: 2200, display: "$1,200 – $3,500+", color: "#c26d27" }
+        ],
+        maxVal: 2500
+      });
+      if (costHost) costHost.appendChild(cc);
+    }
+  }
+
   function syncUrlToState() {
     const params = new URLSearchParams(window.location.search);
     const paper = params.get("paper");
@@ -933,6 +973,8 @@
       state.activePaperId = paper;
     } else if (view === "index") {
       state.view = "index";
+    } else if (view === "team") {
+      state.view = "team";
     } else {
       state.view = "browse";
       if (stream) state.activeStream = stream;
@@ -943,6 +985,7 @@
     viewBrowseEl.hidden = state.view !== "browse";
     viewArticleEl.hidden = state.view !== "article";
     if (viewIndexEl) viewIndexEl.hidden = state.view !== "index";
+    if (viewTeamEl) viewTeamEl.hidden = state.view !== "team";
 
     if (state.view === "article") {
       renderArticle(state.activePaperId);
@@ -951,6 +994,9 @@
     } else if (state.view === "index") {
       renderIndexView();
       document.title = "How We Built This (2,842 Index) — Clover Science Atlas";
+    } else if (state.view === "team") {
+      renderTeamView();
+      document.title = "The Clover Team — Inclusion Over Hype — Clover Science Atlas";
     } else {
       document.title = "Clover Science Atlas";
       renderBrowseFeed();
@@ -967,6 +1013,8 @@
         url += "?paper=" + encodeURIComponent(state.activePaperId);
       } else if (targetView === "index") {
         url += "?view=index";
+      } else if (targetView === "team") {
+        url += "?view=team";
       } else if (state.activeStream && state.activeStream !== "all") {
         url += "?stream=" + encodeURIComponent(state.activeStream);
       }
@@ -1060,6 +1108,19 @@
   const indexBackTop = document.getElementById("index-back-top");
   if (indexBackTop) {
     indexBackTop.addEventListener("click", function () {
+      navigateTo("browse", null, true);
+    });
+  }
+
+  const openTeamBtn = document.getElementById("open-team-btn");
+  if (openTeamBtn) {
+    openTeamBtn.addEventListener("click", function () {
+      navigateTo("team", null, true);
+    });
+  }
+  const teamBackTop = document.getElementById("team-back-top");
+  if (teamBackTop) {
+    teamBackTop.addEventListener("click", function () {
       navigateTo("browse", null, true);
     });
   }

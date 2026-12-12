@@ -73,6 +73,9 @@
             <button type="button" class="btn-subtle" id="open-index-btn">
               How we built this
             </button>
+            <button type="button" class="btn-subtle" id="open-team-btn">
+              The Clover Team
+            </button>
           </div>
         </div>
         <div id="paper-list" class="paper-list"></div>
@@ -156,43 +159,6 @@
             <li><strong>2,842 studies accepted and 100% live across 12 balanced streams:</strong> Comprising <strong>2,732</strong> 4-pillar-verified research papers, <strong>99</strong> cross-field assumption/tension inquiries, and <strong>11</strong> multi-dataset re-analyses (226 to 269 studies in every stream) — all <strong>2,842</strong> now carry full plain-English articles alongside direct links to their original peer-reviewed papers.</li>
           </ul>
 
-          <h2>Real-Work Production Telemetry: Clover Hybrid Team vs. Frontier Multi-Agents</h2>
-          <p>
-            After perfecting 1 paper (<em>Paracetamol</em>) with the Architect and validating 10 cross-stream pilot papers with our Gatekeeper, all remaining 2,832 articles were generated in a continuous non-batched stream across rented on-demand <code>4&times; RTX 3090</code> nodes running <code>Santhoshsathish94/Qwen4-35B-A3B-HG4-16R-OP</code>:
-          </p>
-          <div class="evidence-table-wrap">
-            <table class="evidence-table">
-              <thead>
-                <tr>
-                  <th>Team Role / Metric</th>
-                  <th>Measured Workload (`2,842` Papers)</th>
-                  <th>Throughput / Wall-Clock</th>
-                  <th>Audited Cost</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Qwen4-35B-A3B-HG4 Engineers</strong><br /><span class="muted">Up to 12&times; RTX 3090 clubbed servers</span></td>
-                  <td>~7.09M prefill + ~4.34M decode = <strong>~11.43M tokens</strong> (~4,005 calls incl. 0B retries)</td>
-                  <td><strong>965.1 decode tok/s</strong> (~2,530 total tok/s; <strong>40.3 papers/min</strong>)</td>
-                  <td><strong>$0.00 token fee</strong> &middot; ~$3.20 total GPU lease</td>
-                </tr>
-                <tr>
-                  <td><strong>Carbon (Lead, 1&times;) + Opus 5.5 (Gatekeeper, 15&times;)</strong><br /><span class="muted">O(1) constant oversight on pilots &amp; wave audits</span></td>
-                  <td>33 Lead turns + 4 Gatekeeper audits (codified into 7 deterministic 0B checks)</td>
-                  <td>Continuous non-blocking oversight</td>
-                  <td><strong>O(1) fixed credits</strong> (~$4–$32 depending on plan)</td>
-                </tr>
-                <tr>
-                  <td><strong>Comparison: Frontier Multi-Agents Alone</strong><br /><span class="muted">Running all 2,842 papers through API subagents</span></td>
-                  <td>35M–70M+ multi-turn agent tokens (or 11.4M direct API tokens)</td>
-                  <td>7.5–11+ hrs (multi-agent) or OTPM rate-limited</td>
-                  <td><strong>$86 – $1,200+</strong> (scales linearly with retries)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
           <h2>2. Browse or Search All 2,842 Indexed Papers</h2>
           <div class="catalog-controls">
             <select id="catalog-stream-select" class="catalog-select" aria-label="Filter index by stream"></select>
@@ -227,6 +193,153 @@ python add_paper_to_atlas.py --id 2506.08945 --stream computer-science
 python add_paper_to_atlas.py --id 26436473 --stream medicine --endpoint http://127.0.0.1:8791/v1/chat/completions</code></pre>
             <p class="script-note">
               <strong>What the script enforces automatically:</strong> (1) Resolves exact paper metadata from official NCBI <code>idconv</code>/<code>efetch</code> or <code>arXiv</code> APIs so IDs are never guessed, (2) drafts the plain-English card brief, 3 bullets, evidence table, and scope box without fictional metaphors or “good/bad” bias, and (3) runs all 7 deterministic <code>0B</code> quality gates before saving <code>&lt;paper-slug&gt;.json</code> ready for a Pull Request.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: THE CLOVER TEAM (INCLUSION OVER HYPE, REAL WORK, ROLES & ADOPTION PLAYBOOK) -->
+      <section id="view-team" class="stage-view article-page" hidden>
+        <div class="article-topbar">
+          <button type="button" class="back-link" id="team-back-top">
+            &larr; Back to papers
+          </button>
+          <div class="article-topbar-right">
+            <a href="#adopt-clover-team" class="topbar-paper-jump">Adopt this setup &darr;</a>
+          </div>
+        </div>
+
+        <header class="article-header">
+          <h1 class="article-title">
+            The Clover Team — Inclusion Over Hype
+          </h1>
+          <p class="article-dek">
+            We do not treat humans as obsolete, and we do not treat frontier AI as superintelligence. We know the honest truth of what expertise each member of a team delivers — human judgment, frontier planning and gatekeeping, deterministic verification scripts, and on-demand specialist GPUs — working together to deliver real work faster and at a fraction of the cost any single system could achieve alone.
+          </p>
+        </header>
+
+        <div class="article-body">
+          <h2>1. Who Takes Which Role — Hiring the Right Expertise for Each Job</h2>
+          <p>
+            Most teams fall into one of two traps: either routing every repetitive task through expensive metered frontier APIs, or expecting one small self-hosted model to handle product taste, edge-case judgment, images, and bulk writing all by itself. A <strong>Clover Team</strong> includes both worlds plus human direction — assigning each organ only the work it is genuinely best at:
+          </p>
+
+          <div class="evidence-table-wrap">
+            <table class="evidence-table">
+              <thead>
+                <tr>
+                  <th>Team Member</th>
+                  <th>Core Strength</th>
+                  <th>Role on Clover Science Atlas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Human Architect</strong><br /><span class="muted">Santhosh</span></td>
+                  <td>Real-world purpose, taste, simplicity, accountability, and knowing when an approach misses the mark</td>
+                  <td>Set the zero-bias philosophy, shaped the single-paper Paracetamol layout directly, rejected the earlier story-based framing when it distracted from science, and supplied on-demand GPU nodes as throughput proved ready.</td>
+                </tr>
+                <tr>
+                  <td><strong>Team Lead</strong><br /><span class="muted">Carbon &middot; Frontier Lead</span></td>
+                  <td>System orchestration, deterministic verification tooling, and live queue management</td>
+                  <td>Built the 7 deterministic <code>0B</code> API/text gates (<em>using deterministic code where LLMs shouldn’t guess</em>), managed the PostgreSQL + continuous non-batched stream, and hot-onboarded new GPU servers in under 3 minutes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Final Gatekeeper</strong><br /><span class="muted">Claude Opus 5.5</span></td>
+                  <td>Independent deep critique on small pilot &amp; wave samples at constant <code>O(1)</code> cost</td>
+                  <td>Audited pilot rounds and wave samples without ever blocking the production line — catching subtle citation-role mix-ups, acronym leaks, and unit edge cases that were immediately codified into permanent <code>0B</code> checks.</td>
+                </tr>
+                <tr>
+                  <td><strong>Core GPU Engineers</strong><br /><span class="muted">Up to 24 &times; Qwen4-HG4<br />(6 rented 4&times;3090 servers)</span></td>
+                  <td>High-throughput reading, extraction, and structured writing at <strong>$0.00 per million tokens</strong></td>
+                  <td>Each <code>24 GB</code> GPU ran as an independent clubbed <code>HG</code> server (<code>$0.80–$1.20/hr</code> per 4-GPU node) — screening <strong>11,416</strong> candidate papers and solving the <strong>2,842</strong> verified studies across the full project.</td>
+                </tr>
+                <tr>
+                  <td><strong>On-Demand Specialists</strong><br /><span class="muted">Loaded only for their phase, then released</span></td>
+                  <td>Domain speed &amp; precision without overloading general text engineers</td>
+                  <td><strong>Image Specialist (<code>Z-Image-Turbo</code>):</strong> Generated ~3,000 text-free editorial visuals (2,882 final) at <strong>~1.2 seconds per image</strong>.<br /><strong>Context Story Writer:</strong> Tested for narrative stories — not accepted once real review showed plain research facts worked far better.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Clover Framework in Action — Don’t Judge, Understand</h2>
+          <p>
+            Real engineering is never a straight line, and hiding what didn’t work hides how a team actually learns. Across the full lifecycle from <strong>11,416 screened papers</strong> to <strong>2,842 finished articles</strong>, every stage followed Clover Cycles (<em>Context &rarr; Direction &rarr; Execution &rarr; Outcome &rarr; Growth</em>):
+          </p>
+
+          <div id="team-lifecycle-chart"></div>
+
+          <ul>
+            <li><strong>Never scaling blindly at the start (<code>1 &rarr; 10 &rarr; Observe &rarr; Scale up to 24 Engineers</code>):</strong> We did not rent 6 GPU servers on Day 1. We started with 1 item, then a 10-paper cross-stream pilot on a single machine, watched real throughput and bottlenecks, and added <code>4&times; RTX 3090</code> machines <em>in-between</em> based on observed progress — reaching <strong>24 concurrent engineers across 6 rented <code>4&times; RTX 3090</code> servers</strong> during peak screening/solving and releasing every machine the moment its queue finished.</li>
+            <li><strong>Hiring the right specialist instead of overloading one model:</strong> When ~3,000 illustrations were needed, we loaded our dedicated image specialist (<code>Z-Image-Turbo</code>), completing ~3,000 visuals at <strong>~1.2s per image</strong> like a walk in the park, then unloaded it cleanly.</li>
+            <li><strong>When the Story Writer’s work was not accepted (<em>Growth without judgment</em>):</strong> We initially brought in a context story writer to present papers through everyday fictionalized stories and 14 “circle stories.” When we read the outcome honestly, <strong>stories didn’t work</strong> — narrative invention got in the way of the science. Instead of judging the attempt or forcing sunk work into production, we understood <em>why</em> it missed and reworked the entire Atlas around <strong>actual research paper content simplified without bias</strong>. Because GPU tokens cost <strong>$0.00 marginal fee</strong>, pivoting all 2,842 articles cost only ~$3.20 in GPU rent rather than hundreds of dollars in wasted API bills.</li>
+          </ul>
+
+          <h2>3. Observed Real-Work Metrics — Today’s Captured Pass &amp; Full Lifecycle</h2>
+          <p>
+            While our live per-call telemetry table below was captured on today’s final <strong>2,842-paper plain-research rewrite pass</strong> (12 engineers across 3 rented <code>4&times; RTX 3090</code> servers), the full end-to-end journey covered <strong>11,416 papers screened</strong>, <strong>~3,000 visuals</strong>, the unaccepted story pass, and the complete <strong>2,842-study v2 release</strong> across up to <strong>6 rented <code>4&times; RTX 3090</code> servers (24 engineers)</strong>:
+          </p>
+
+          <div id="team-cost-chart"></div>
+
+          <div class="evidence-table-wrap">
+            <table class="evidence-table">
+              <thead>
+                <tr>
+                  <th>Phase / Comparison</th>
+                  <th>Compute &amp; Token Volume</th>
+                  <th>Observed Speed</th>
+                  <th>Total Cost (Incl. Frontier Credits)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Today’s Instrumented Pass</strong><br /><span class="muted">2,842 full plain-research articles + SVG charts (3 &times; <code>4&times;3090</code> = 12 engineers)</span></td>
+                  <td><strong>~11.43M GPU tokens</strong> (~7.09M prefill + ~4.34M decode across ~4,005 <code>0B</code>-gated calls) + 33 Carbon Lead turns + 4 Opus 5.5 audits</td>
+                  <td><strong>965.1 decode tok/s</strong> (~2,530 total tok/s &middot; <strong>40.3 papers/min</strong> &middot; 2m 52s hot node onboarding)</td>
+                  <td><strong>~$3.20 GPU rent</strong> ($0 token fee) + <strong>~$4–$32</strong> Carbon &amp; Opus credits = <strong>~$7 – $36 all-in</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Full End-to-End Atlas Lifecycle</strong><br /><span class="muted">11,416 screened &rarr; ~3,000 solved + ~3,000 images + story pivot + 2,842 final v2 (up to 6 &times; <code>4&times;3090</code> = 24 engineers)</span></td>
+                  <td><strong>~60M–90M+ cumulative GPU tokens</strong> + ~3,000 <code>Z-Image-Turbo</code> renders, scaled elastically mid-flight &amp; released immediately after each phase</td>
+                  <td><strong>~1.2s / image</strong> for visuals &middot; non-batched async production line where fast jobs never wait on slow ones</td>
+                  <td><strong>~$18 – $28 total GPU rent</strong> across all 6 rented servers + constant <code>O(1)</code> Lead/Gatekeeper oversight</td>
+                </tr>
+                <tr>
+                  <td><strong>Frontier Multi-Agents Alone</strong><br /><span class="muted">Running 11k screenings, 3k images, a full creative pivot, and 2,842 rewrites on metered APIs</span></td>
+                  <td>150M–250M+ multi-turn agent tokens + 3,000 commercial image API calls</td>
+                  <td>Throttled by org OTPM rate limits &amp; multi-agent handoff latency (days across iterations)</td>
+                  <td><strong>$1,200 – $3,500+</strong> (every pivot or retry multiplies metered token bills)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="adopt-clover-team">4. How Any Organization Can Set Up &amp; Run a Clover Team</h2>
+          <p>
+            Science Atlas is just one example. The exact same production line applies to <strong>enterprise codebase migrations, clinical/legal document review, security &amp; compliance audits, catalog localization, and media pipelines</strong> across any organization:
+          </p>
+          <ol>
+            <li><strong>Define the 4 Clear Roles:</strong> Assign 1 <strong>Human Architect</strong> (direction &amp; acceptance), 1 <strong>Frontier Lead</strong> (orchestration &amp; deterministic test scripts), 1 <strong>Independent Gatekeeper</strong> (pilot &amp; sample review), and <strong>On-Demand GPU Specialists</strong> (<code>Qwen4-35B-A3B-HG4</code> for reasoning/code/text; task specialists like <code>Z-Image-Turbo</code> only when needed).</li>
+            <li><strong>Run <code>N = 1</code>, Then <code>N = 10</code> Before Scaling:</strong> Perfect <strong>1</strong> item with the Human Architect. Run <strong>10</strong> items across categories on 1 GPU server and let the Gatekeeper audit them — turning every flaw into a fast deterministic <code>0B</code> check.</li>
+            <li><strong>Run a Non-Batched Continuous Stream:</strong> Never lock workers into synchronized waves where fast items wait behind a slow item. Let every GPU slot pull the next item immediately.</li>
+            <li><strong>Scale Elastically Mid-Flight, Then Release to $0/hr:</strong> Observe real throughput first. If a queue will take 6 hours on 1 rented <code>4&times; RTX 3090</code> (<code>~$1/hr</code>) and you want it done in 1 hour, rent 5 more nodes mid-flight walking from opposite slices of the queue — you pay the <strong>same ~$6 total GPU cost</strong> while saving 5 hours of wall-clock time, then destroy the instances the minute the work lands.</li>
+          </ol>
+
+          <div class="script-box">
+            <div class="script-box-head">
+              <strong>Copy &amp; Run Your Own Clover Team</strong>
+              <div class="script-box-actions">
+                <a href="TEAM_CONTEXT.md" download="TEAM_CONTEXT.md" class="btn-primary-link">Download Clover Team Playbook (.md)</a>
+                <a href="https://cloverframework.com/ai-system/#clover-team" target="_blank" rel="noopener noreferrer" class="back-link">Clover AI System Guide &#8599;</a>
+                <a href="https://github.com/santhoshsathish94/clover-framework" target="_blank" rel="noopener noreferrer" class="back-link">Clover Framework Repo &#8599;</a>
+              </div>
+            </div>
+            <pre class="code-snippet"><code># Boot 4 independent Qwen4-35B-A3B-HG4 engineers on any rented 4x RTX 3090 ($0.80-$1.20/hr, $0/1M tokens)
+curl -fsSL https://raw.githubusercontent.com/santhoshsathish94/clover-framework/main/clover-ai-system/scripts/start_host.sh | bash</code></pre>
+            <p class="script-note">
+              <strong>Remember the Golden Rule:</strong> Do not pre-judge outcomes or blindly rent a giant cluster on Day 1. Start with 1, learn from what works <em>and</em> what doesn’t, hire specialists only for the hours they are needed, and scale based on real observed work.
             </p>
           </div>
         </div>

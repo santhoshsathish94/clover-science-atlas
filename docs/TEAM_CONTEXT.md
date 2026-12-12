@@ -1,10 +1,10 @@
 # Clover Team Structure, On-Demand Recruitment & Production-Line Playbook
 
-> **Core Philosophy — Best of All Three Worlds, Never Blind Scaling:**
-> Clover rejects both extremes — relying *only* on expensive per-token frontier APIs for bulk work, or relying *only* on self-hosted models where deep judgment is needed. Instead, we unite **three distinct kinds of intelligence** in one team:
-> 1. **Human Intelligence (`Santhosh — Architect`):** Sets purpose, simplicity, and real-world taste — spotting what feels off on the very first piece before a thousand copies are made.
-> 2. **Frontier Coordination & Gatekeeping (`Carbon — Lead` + `Claude Opus 5.5 — Gatekeeper`):** Carbon leads orchestration, deterministic tooling, and `0B` code gates; Opus 5.5 serves as the independent final quality gatekeeper.
-> 3. **Core GPU Engineers & On-Demand Specialists (`Qwen4-35B-A3B-HG4` + Right Expert per Job @ `$0.80–$1.20/hr`, `$0` per million tokens):** `Qwen4-HG4` engineers are the core workhorses on GPU, while dedicated specialists (such as `Z-Image-Turbo` rendering ~3,000 sunlit visuals at `~1.2s/image` across 4 GPUs) are recruited strictly when their craft is needed. **We hire the right expert for each job — never handing work to just anyone or overloading one model simply because it can.**
+> **Core Philosophy — Inclusion Over Hype, Never Blind Scaling:**
+> We do not believe humans are obsolete, and we do not treat frontier AI as superintelligence. Neither extreme works alone. Instead, **inclusion** is what makes a Clover Team deliver faster and at a fraction of the cost of any single system:
+> 1. **Human Intelligence (`Santhosh — Architect`):** Sets purpose, simplicity, accountability, and real-world taste — spotting what feels off on the very first piece and deciding honestly when an approach (like narrative stories) should be set aside in favor of plain truth.
+> 2. **Frontier Coordination & Gatekeeping (`Carbon — Lead` + `Claude Opus 5.5 — Gatekeeper`):** Carbon leads orchestration, deterministic tooling (*using deterministic API/math checks where LLMs shouldn't guess*), and `0B` code gates; Opus 5.5 serves as the independent final quality gatekeeper at constant `O(1)` oversight cost.
+> 3. **Core GPU Engineers & On-Demand Specialists (`Up to 24 × Qwen4-35B-A3B-HG4` across `6` rented `4× RTX 3090` nodes @ `$0.80–$1.20/hr`, `$0` per million tokens):** `Qwen4-HG4` engineers carry bulk screening and writing across GPUs added mid-flight based on observed progress, while dedicated specialists (such as `Z-Image-Turbo` rendering ~3,000 visuals at `~1.2s/image`) are recruited strictly for their phase and released immediately after. **We hire the right expert for each job — never handing work to just anyone or overloading one model simply because it can.**
 
 ---
 
@@ -80,6 +80,19 @@ Honest accounting must include **every** member of the Clover Team — not just 
 | **TRUE CLOVER FULL-TEAM TOTAL** | **Complete UI + 10-Stream Pilot + All `2,842` Verified Articles** | **`~11.43M` GPU tokens + Lead & Gatekeeper oversight** | **`~$7 – $36` all-in** *(vs. **`$430 – $1,200+`** or **`420,000+` Opus credit units** if all `2,842` papers ran through Frontier multi-agents!)* |
 
 Notice the scaling law in that table: **Carbon + Opus credits are $O(1)$ constant** (spent once on Pilot-1, Pilot-10, and small spot-samples), while **100% of the $O(N)$ volume (`2,842` $\to$ `28,000` papers) runs on `Qwen4-HG4` GPUs at `$0.00` per million tokens.**
+
+### Full End-to-End Atlas Journey (`11,416` Screened $\to$ `2,842` Solved Across `6` Rented `4× RTX 3090` Servers = `24` Engineers, Plus What Didn't Work)
+
+Today's instrumented table above reflects the final `2,842`-article rewrite pass (`12` engineers on `3` nodes), while the complete Atlas journey followed Clover Cycles across four real stages — **including an approach that did not work (`don't judge, understand`)**:
+
+1. **Screening `11,416` Open-Access Papers & Solving `~3,000` (`2,842` Verified Index) — Up to `24` Engineers Across `6` Rented `4× RTX 3090` Machines:**
+   - We never blindly rented 6 machines at the beginning. We started on 1 machine, observed real throughput and verification bottlenecks, and **added machines mid-flight based on actual progress** — reaching `24` concurrent engineers across `6` rented `4× RTX 3090` boxes and releasing them immediately when done.
+2. **Dedicated Image Specialist (`Z-Image-Turbo`, `~3,000` Visuals at `~1.2s / image`):**
+   - Loaded strictly for the visual phase (`2,882` final `.webp` illustrations), completing ~3,000 images effortlessly in ~1 hour of GPU wall-clock before unloading.
+3. **The Unaccepted Story-Writer Pass (`Clover Growth Without Judgment`):**
+   - We recruited a context story writer role to frame papers as everyday narrative stories (`14` circle stories). Looking honestly at the result, **stories didn't work** — fictional framing got in the way of real discovery. Under Clover Framework, unaccepted work is understood rather than judged: it taught us to present **actual research paper content simplified without bias**, paired with data graphs and primary links.
+4. **Fearless Rework (`~$18–$28` Total GPU Compute Across All `6` Rented Nodes Over the Entire Lifecycle vs. `$1,200–$3,500+` on Metered Frontier APIs):**
+   - Because marginal GPU token cost is `$0.00`, reworking all `2,842` articles after setting aside the story approach cost only `~$3.20` in GPU lease rather than punishing the team with thousands of dollars in wasted API bills.
 
 ---
 
