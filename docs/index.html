@@ -291,9 +291,9 @@ python add_paper_to_atlas.py --id 26436473 --stream medicine --endpoint http://1
 
           <div id="team-speed-chart"></div>
 
-          <h2>4. Observed Real-Work Metrics — Speed &amp; Cost Across Today’s Pass and Full Lifecycle</h2>
+          <h2>4. Direct 1-to-1 Cost &amp; Speed Comparison (Exact Same Token &amp; Image Counts)</h2>
           <p>
-            While our per-call telemetry table below was captured on today’s final <strong>2,842-paper plain-research rewrite pass</strong> (12 engineers across 3 rented <code>4&times; RTX 3090</code> servers), the full end-to-end journey covered <strong>11,416 papers screened</strong>, <strong>~3,000 visuals</strong>, the unaccepted story pass, and the complete <strong>2,842-study v2 release</strong> across up to <strong>6 rented <code>4&times; RTX 3090</code> servers (24 engineers)</strong>:
+            To keep the comparison 100% fair and direct, we compare the <strong>exact same token volume and image count</strong> side-by-side — <strong>11.43M tokens</strong> measured on today’s 2,842-article pass plus <strong>~66M tokens and ~3,000 visuals</strong> from yesterday’s screening, solving, and story rework (<strong>~78M tokens + 3,000 images total</strong>):
           </p>
 
           <div id="team-cost-chart"></div>
@@ -302,30 +302,30 @@ python add_paper_to_atlas.py --id 26436473 --stream medicine --endpoint http://1
             <table class="evidence-table">
               <thead>
                 <tr>
-                  <th>Phase / Comparison</th>
-                  <th>Compute &amp; Token Volume</th>
-                  <th>Observed Speed</th>
-                  <th>Total Cost (Incl. Frontier Credits)</th>
+                  <th>Workload (Identical Tokens &amp; Images)</th>
+                  <th>Exact Volume</th>
+                  <th>Clover Team Cost (Incl. Carbon &amp; Opus Credits)</th>
+                  <th>Frontier API Cost on the Exact Same Tokens</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Today’s Instrumented Pass</strong><br /><span class="muted">2,842 full plain-research articles + SVG charts (3 &times; <code>4&times;3090</code> = 12 engineers)</span></td>
-                  <td><strong>~11.43M GPU tokens</strong> (~7.09M prefill + ~4.34M decode across ~4,005 <code>0B</code>-gated calls) + 33 Carbon Lead turns + 4 Opus 5.5 audits</td>
-                  <td><strong>965.1 decode tok/s</strong> (~2,530 total tok/s &middot; <strong>40.3 papers/min</strong> &middot; 2m 52s hot node onboarding)</td>
-                  <td><strong>~$3.20 GPU rent</strong> ($0 token fee) + <strong>~$4–$32</strong> Carbon &amp; Opus credits = <strong>~$7 – $36 all-in</strong></td>
+                  <td><strong>Today’s Pass (2,842 Final Articles + Charts)</strong><br /><span class="muted">12 engineers on 3 rented <code>4&times;3090</code> servers (~71 min @ 965.1 decode tok/s)</span></td>
+                  <td><strong>11.43M tokens</strong><br /><span class="muted">(7.09M input + 4.34M output)</span></td>
+                  <td><strong>~$3.20 GPU rent</strong> ($0 token fee) + ~$4–$32 Carbon &amp; Opus <code>O(1)</code> credits = <strong>~$7 – $36 all-in</strong></td>
+                  <td><strong>~$86</strong> at mid-tier ($3/$15 per 1M)<br /><strong>~$432</strong> at flagship ($15/$75 per 1M)</td>
                 </tr>
                 <tr>
-                  <td><strong>Full End-to-End Atlas Lifecycle</strong><br /><span class="muted">11,416 screened &rarr; ~3,000 solved + ~3,000 images + story pivot + 2,842 final v2 (up to 6 &times; <code>4&times;3090</code> = 24 engineers)</span></td>
-                  <td><strong>~60M–90M+ cumulative GPU tokens</strong> + ~3,000 <code>Z-Image-Turbo</code> renders, scaled elastically mid-flight &amp; released immediately after each phase</td>
-                  <td><strong>~1.2s / image</strong> for visuals &middot; non-batched async production line where fast jobs never wait on slow ones</td>
-                  <td><strong>~$18 – $28 total GPU rent</strong> across all 6 rented servers + constant <code>O(1)</code> Lead/Gatekeeper oversight</td>
+                  <td><strong>Yesterday’s Screening, Solving &amp; Visuals</strong><br /><span class="muted">11,416 screened &rarr; ~3,000 solved + story pass + <code>Z-Image-Turbo</code> (up to 24 engineers / 6 &times; <code>4&times;3090</code>)</span></td>
+                  <td><strong>~66M tokens + ~3,000 images</strong><br /><span class="muted">(~43M input + ~23M output; ~1.2s/image)</span></td>
+                  <td><strong>~$18 – $24 GPU rent</strong> ($0 token &amp; $0 per-image fee) + ~$8–$16 oversight = <strong>~$26 – $40 all-in</strong></td>
+                  <td><strong>~$594</strong> at mid-tier ($474 tokens + $120 images @ $0.04/img)<br /><strong>~$2,550</strong> at flagship ($2,370 tokens + $180 images)</td>
                 </tr>
                 <tr>
-                  <td><strong>Frontier Multi-Agents Alone</strong><br /><span class="muted">Running 11k screenings, 3k images, a full creative pivot, and 2,842 rewrites on metered APIs</span></td>
-                  <td>150M–250M+ multi-turn agent tokens + 3,000 commercial image API calls</td>
-                  <td>Throttled by org OTPM rate limits &amp; multi-agent handoff latency (days across iterations)</td>
-                  <td><strong>$1,200 – $3,500+</strong> (every pivot or retry multiplies metered token bills)</td>
+                  <td><strong>Combined Project Total (Direct 1-to-1)</strong><br /><span class="muted">Same ~78M tokens + 3,000 images delivered end-to-end</span></td>
+                  <td><strong>~78M tokens + ~3,000 images</strong><br /><span class="muted">(~50M input + ~28M output total)</span></td>
+                  <td><strong>~$21 – $28 total GPU rent</strong> + <code>O(1)</code> frontier oversight = <strong>~$33 – $76 all-in</strong></td>
+                  <td><strong>~$680 (mid-tier) to ~$2,980 (flagship)</strong><br /><span class="muted">on the exact same ~78M tokens + 3,000 images</span></td>
                 </tr>
               </tbody>
             </table>

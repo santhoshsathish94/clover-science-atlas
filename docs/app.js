@@ -966,14 +966,14 @@
     if (costHost) {
       const cc = buildDataChart({
         kind: "bars",
-        title: "All-In Cost Comparison: Full Multi-Phase Project (11k Screened, 3k Visuals, Pivot & 2,842 Articles)",
-        subtitle: "Includes rented 4x RTX 3090 GPU servers ($0.80-$1.20/hr, $0/1M token fee) plus O(1) Carbon Lead & Opus 5.5 Gatekeeper credits vs. metered frontier multi-agents.",
+        title: "Direct 1-to-1 Cost on the Exact Same ~78M Tokens (11.4M Today + ~66M Yesterday) + 3,000 Images",
+        subtitle: "Identical token and image volume across every bar — no inflated token assumptions.",
         bars: [
-          { label: "Today's 2,842-Article Rewrite Pass (3x 4x3090 GPU rent ~$3.20 + Carbon & Opus O(1) credits)", value: 22, display: "~$7 – $36 all-in", color: "#1b5e46" },
-          { label: "Full 11k -> 3k Lifecycle Across All 6 Rented 4x3090 Nodes + Specialists + Story Pivot", value: 55, display: "~$25 – $60 all-in", color: "#2d7a5e" },
-          { label: "Metered Frontier Multi-Agents Alone (150M-250M+ multi-turn tokens + 3k image API calls)", value: 2200, display: "$1,200 – $3,500+", color: "#c26d27" }
+          { label: "Clover Team All-In (~$21-$28 GPU rent across 6x 4x3090 + Carbon & Opus O(1) oversight credits)", value: 55, display: "~$33 – $76 all-in", color: "#1b5e46" },
+          { label: "Mid-Tier Frontier API on the Exact Same ~78M Tokens ($3/$15 per 1M) + 3,000 Images ($0.04/img)", value: 680, display: "~$680", color: "#8c7b65" },
+          { label: "Flagship Frontier API on the Exact Same ~78M Tokens ($15/$75 per 1M) + 3,000 Images ($0.06/img)", value: 2980, display: "~$2,980", color: "#c26d27" }
         ],
-        maxVal: 2500
+        maxVal: 3200
       });
       if (costHost) costHost.appendChild(cc);
     }
