@@ -1,148 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clover Science Atlas — Look Without Labels</title>
-  <meta name="description" content="Simple, memorable visual stories showing what things actually do without good or bad labels — with original proof on the final card." />
-  <meta name="theme-color" content="#faf8f2" />
-  <link rel="icon" type="image/svg+xml" href="clover-leaf-favicon.svg" />
-  <link rel="stylesheet" href="https://cloverframework.com/botanical-design-system.css?v=6.0.0&amp;r=3" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clover Science Atlas</title>
+  <meta name="description" content="Bridging dense scientific papers and everyday reading across research streams, with every summary paired directly with the primary peer-reviewed papers." />
+  <link rel="icon" href="clover-leaf-favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="botanical.css" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
-  <svg class="clover-sprite" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
-    <defs>
-      <path id="clover-leaf" d="M50 44C48 35 38 31 38 21C38 12 46 9 50 17C54 9 62 12 62 21C62 31 52 35 50 44Z"/>
-    </defs>
-  </svg>
-
-  <!-- 1. Unified Clover Framework Header -->
-  <header class="site-head" role="banner">
-    <div class="wrap">
-      <a class="brand-icon" href="https://cloverframework.com/" aria-label="Clover">
-        <svg class="clover clover--brand" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <path class="clover__stem" d="M50 48C50 68 50 80 50 95"/>
-          <use class="clover__leaf is-filled" href="#clover-leaf"/>
-          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(72 50 44)"/>
-          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(144 50 44)"/>
-          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(216 50 44)"/>
-          <use class="clover__leaf is-filled" href="#clover-leaf" transform="rotate(288 50 44)"/>
-        </svg>
+  <!-- Top Brand Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="?view=browse" class="brand" id="brand-home">
+        <img src="assets/robo_clover.png" alt="Clover mascot" class="brand-logo" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Clover Science Atlas</span>
+          <span class="brand-tag" id="brand-tag">Bridging Real Papers &amp; Plain Reading</span>
+        </span>
       </a>
-      <a class="brand" href="https://cloverframework.com/">Clover <span>Framework</span></a>
-      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle__box" aria-hidden="true"><span></span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="https://cloverframework.com/">Framework</a>
-        <a href="https://cloverframework.com/hg-format/">HG Engine</a>
-        <a href="https://cloverframework.com/ai-system/">AI System</a>
-        <a href="https://cloverframework.com/atlas/" aria-current="page">Atlas</a>
-        <div class="nav-item has-sub">
-          <button type="button" class="nav-trigger" aria-expanded="false">Security</button>
-          <ul class="subnav">
-            <li><a href="https://cloverframework.com/governance/">Governance</a></li>
-            <li><a href="https://cloverframework.com/privacy/">Privacy</a></li>
-          </ul>
-        </div>
-        <div class="nav-item has-sub">
-          <button type="button" class="nav-trigger" aria-expanded="false">About</button>
-          <ul class="subnav">
-            <li><a href="https://cloverframework.com/glossary/">Glossary</a></li>
-            <li><a href="https://cloverframework.com/author/">Author</a></li>
-            <li><a href="https://github.com/santhoshsathish94/clover-framework">GitHub</a></li>
-          </ul>
-        </div>
-      </nav>
+
+      <div class="topbar-actions"></div>
     </div>
   </header>
 
-<div class="streams-backdrop" id="streams-backdrop" aria-hidden="true"></div>
-<main class="atlas-stage" id="main" tabindex="-1">
-  <section class="atlas-workspace" id="atlas-workspace">
-    <aside class="sec-streams" aria-label="Topics">
-      <div class="sec-bar">
-        <h2 class="sec-heading">Streams</h2>
-        <span class="count-mono" id="total-count-lbl">0 stories</span>
-        <button type="button" class="streams-drawer-close" id="btn-close-streams">Done &times;</button>
-      </div>
-      <div class="streams-scroll" id="stream-list"></div>
-    </aside>
-
-    <section class="sec-feed" aria-label="Story Feed">
-      <div class="ig-stories-shell">
-        <button type="button" class="stories-arrow stories-arrow--prev" id="btn-stories-prev" aria-label="Scroll stories left" hidden>&lsaquo;</button>
-        <nav class="ig-stories-bar" id="ig-stories-bar" aria-label="Everyday Stories Without Good or Bad Labels"></nav>
-        <button type="button" class="stories-arrow stories-arrow--next" id="btn-stories-next" aria-label="Scroll stories right">&rsaquo;</button>
-      </div>
-
-      <div class="feed-top-strip">
-        <button type="button" class="btn-mobile-topics" id="btn-mobile-topics">All Topics &#9662;</button>
-        <div class="search-field">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-          </svg>
+  <!-- Two-Column App Shell: Left Nav (Search + Streams) | Free Center Reading Area -->
+  <div class="layout-shell">
+    <aside class="left-nav" id="left-sidebar" aria-label="Search and Streams">
+      <div class="nav-search-block">
+        <label for="nav-search-input" class="nav-section-label">Search Papers</label>
+        <div class="nav-search-wrap">
           <input
             type="search"
-            id="paper-search"
-            class="search-box-input"
-            placeholder="Search paracetamol, water, supernovae, batteries, earthquakes…"
-            aria-label="Search stories"
+            id="nav-search-input"
+            class="nav-search-input"
+            placeholder="Search 2,842 indexed papers…"
+            autocomplete="off"
           />
+          <button type="button" id="nav-search-clear" class="nav-search-clear" hidden aria-label="Clear search">&times;</button>
         </div>
-        <div class="filter-pills" role="toolbar" aria-label="Story guide">
-          <button type="button" class="btn-why-popup" id="btn-open-welcome">What is true?</button>
-        </div>
+        <button type="button" class="nav-index-helper" id="nav-open-index">
+          How we built this (2,842 index &amp; script) &rarr;
+        </button>
       </div>
 
-      <div class="feed-scroll" id="feed-scroll">
-        <div class="ig-column" id="paper-list"></div>
-        <div id="feed-more-wrap"></div>
-        <p class="atlas-method-note">
-          <strong>How these stories are made:</strong> Each 4-card deck summarizes the study&rsquo;s recorded prior approaches, findings, and tested boundaries using AI with automated number &amp; faithfulness checks, paired with bespoke Z-Image-Turbo (Apache-2.0) illustrations. Always check the original study link on Card 4.
-        </p>
-      </div>
-    </section>
-  </section>
-</main>
+      <nav class="nav-streams-block" aria-label="Research Streams">
+        <div class="nav-streams-head">
+          <span class="nav-section-label">Streams</span>
+          <span class="pilot-pill" id="pilot-count-pill">Pilot</span>
+        </div>
+        <ul class="stream-list" id="stream-list"></ul>
+      </nav>
+    </aside>
 
-<div class="modal-overlay" id="walkthrough-modal" role="dialog" aria-modal="true" aria-labelledby="wt-heading" hidden>
-    <div class="story-modal-card">
-      <div class="story-photo-hero">
-        <img id="wt-img" src="assets/visuals/story_0_tiger_grass.webp" alt="Illustration: Bengal tiger and grazing deer in tall sunlit grass" />
-        <div class="story-top-overlay">
-          <div class="story-progress-bars" id="wt-progress" role="tablist" aria-label="Story steps"></div>
-          <div class="story-modal-head">
-            <span class="story-step-pill" id="wt-step-pill">Story 1 of 14</span>
-            <button type="button" class="story-skip-btn" id="btn-wt-close">Close &times;</button>
+    <!-- Free Center Workspace -->
+    <main class="center-stage" id="center-stage" tabindex="-1">
+      <!-- VIEW 1: BROWSE VIEW (Page 1) -->
+      <section id="view-browse" class="stage-view">
+        <div class="feed-header" id="feed-header">
+          <h1 class="feed-title" id="feed-title">All Streams</h1>
+          <div class="feed-header-actions">
+            <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="left-sidebar">
+              Streams &amp; Search
+            </button>
+            <button type="button" class="btn-subtle" id="open-why-btn">
+              Why we built this
+            </button>
+            <button type="button" class="btn-subtle" id="open-index-btn">
+              How we built this
+            </button>
           </div>
         </div>
-      </div>
+        <div id="paper-list" class="paper-list"></div>
+      </section>
 
-      <div class="story-text-sheet">
-        <span class="wt-kicker" id="wt-kicker">Look Without Good or Bad Labels</span>
-        <h2 class="story-slide-title" id="wt-heading">The Tiger, the Deer &amp; the Grass</h2>
-        <p class="story-slide-body" id="wt-body"></p>
-        <p class="story-slide-sub" id="wt-sub"></p>
-
-        <!-- Shown ONLY on the final card of a research story -->
-        <div class="wt-proof-box" id="wt-proof-box" hidden>
-          <span class="wt-proof-label">Verify the original proof yourself:</span>
-          <div class="wt-proof-links" id="wt-proof-links"></div>
+      <!-- VIEW 2: FULL READ BLOG VIEW (Page 2 — Web Page, NO Popup) -->
+      <article id="view-article" class="stage-view article-page" hidden>
+        <div class="article-topbar">
+          <button type="button" class="back-link" id="article-back-top">
+            &larr; Back to papers
+          </button>
+          <div class="article-topbar-right">
+            <span class="article-stream-tag" id="article-stream-tag"></span>
+            <span class="meta-sep">&middot;</span>
+            <a href="#original-papers-end" class="topbar-paper-jump" id="article-top-jump">Original papers &darr;</a>
+          </div>
         </div>
+
+        <header class="article-header">
+          <h1 class="article-title" id="article-title"></h1>
+          <p class="article-dek" id="article-dek"></p>
+        </header>
+
+        <figure class="article-hero-figure">
+          <img id="article-hero-img" src="" alt="" width="768" height="576" />
+          <figcaption id="article-hero-caption"></figcaption>
+        </figure>
+
+        <div class="article-body" id="article-body"></div>
+
+        <!-- Original Scientific Papers & Trial Records cleanly at the end of the article -->
+        <div class="original-papers-box" id="original-papers-end" aria-label="Original scientific papers and records">
+          <div class="original-papers-head">
+            <strong>Original Scientific Papers &amp; Primary Records</strong>
+            <span>Verify the primary research directly</span>
+          </div>
+          <div class="original-papers-links" id="article-original-links"></div>
+        </div>
+
+        <footer class="article-footer">
+          <button type="button" class="back-link" id="article-back-bottom">
+            &larr; Back to papers
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-link" id="article-primary-btn">
+            Open Original Paper &#8599;
+          </a>
+        </footer>
+      </article>
+
+      <!-- VIEW 3: WHAT'S INSIDE (2,842 INDEX + SELECTION FUNNEL + ADD PAPER SCRIPT) -->
+      <section id="view-index" class="stage-view article-page" hidden>
+        <div class="article-topbar">
+          <button type="button" class="back-link" id="index-back-top">
+            &larr; Back to papers
+          </button>
+          <div class="article-topbar-right">
+            <a href="#contribute-script" class="topbar-paper-jump">Add a solved paper &darr;</a>
+          </div>
+        </div>
+
+        <header class="article-header">
+          <h1 class="article-title">
+            How We Built This — Selection Funnel, 2,842-Paper Index, and Open Contributor Script
+          </h1>
+          <p class="article-dek">
+            Science has over 200 million published papers, so searching blindly without knowing what is indexed here can feel confusing. Below is the exact breakdown of how 11,416 screened candidates became our 2,842-paper index across 12 streams, the full searchable catalog, and an open Python script to contribute new papers in the exact same verified format.
+          </p>
+        </header>
+
+        <div class="article-body">
+          <h2>1. How We Came to 2,842 Papers</h2>
+          <p>
+            Rather than scraping every abstract indiscriminately, we ran an automated verification pipeline across open-access scientific archives (<em>PubMed Central</em>, <em>Europe PMC</em>, <em>arXiv</em>, <em>ClinicalTrials.gov</em>, and public observational datasets such as <em>NASA GISTEMP</em>, <em>USGS</em>, <em>Pantheon+</em>, <em>Catalysis-Hub</em>, and <em>AnAge</em>):
+          </p>
+
+          <div id="index-funnel-chart"></div>
+
+          <ul>
+            <li><strong>11,416 candidate paper evaluations screened:</strong> Automated readers extracted exact text spans, sample sizes, and quantitative measurements from primary research sections (never relying on introduction claims alone).</li>
+            <li><strong>8,684 candidate evaluations filtered out:</strong> Quarantined automatically when claims relied only on introduction summaries, lacked quantitative outcomes, or came from unmeasured commentary/guidelines rather than primary data.</li>
+            <li><strong>2,842 studies accepted and 100% live across 12 balanced streams:</strong> Comprising <strong>2,732</strong> 4-pillar-verified research papers, <strong>99</strong> cross-field assumption/tension inquiries, and <strong>11</strong> multi-dataset re-analyses (226 to 269 studies in every stream) — all <strong>2,842</strong> now carry full plain-English articles alongside direct links to their original peer-reviewed papers.</li>
+          </ul>
+
+          <h2>Real-Work Production Telemetry: Clover Hybrid Team vs. Frontier Multi-Agents</h2>
+          <p>
+            After perfecting 1 paper (<em>Paracetamol</em>) with the Architect and validating 10 cross-stream pilot papers with our Gatekeeper, all remaining 2,832 articles were generated in a continuous non-batched stream across rented on-demand <code>4&times; RTX 3090</code> nodes running <code>Santhoshsathish94/Qwen4-35B-A3B-HG4-16R-OP</code>:
+          </p>
+          <div class="evidence-table-wrap">
+            <table class="evidence-table">
+              <thead>
+                <tr>
+                  <th>Team Role / Metric</th>
+                  <th>Measured Workload (`2,842` Papers)</th>
+                  <th>Throughput / Wall-Clock</th>
+                  <th>Audited Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Qwen4-35B-A3B-HG4 Engineers</strong><br /><span class="muted">Up to 12&times; RTX 3090 clubbed servers</span></td>
+                  <td>~7.09M prefill + ~4.34M decode = <strong>~11.43M tokens</strong> (~4,005 calls incl. 0B retries)</td>
+                  <td><strong>965.1 decode tok/s</strong> (~2,530 total tok/s; <strong>40.3 papers/min</strong>)</td>
+                  <td><strong>$0.00 token fee</strong> &middot; ~$3.20 total GPU lease</td>
+                </tr>
+                <tr>
+                  <td><strong>Carbon (Lead, 1&times;) + Opus 5.5 (Gatekeeper, 15&times;)</strong><br /><span class="muted">O(1) constant oversight on pilots &amp; wave audits</span></td>
+                  <td>33 Lead turns + 4 Gatekeeper audits (codified into 7 deterministic 0B checks)</td>
+                  <td>Continuous non-blocking oversight</td>
+                  <td><strong>O(1) fixed credits</strong> (~$4–$32 depending on plan)</td>
+                </tr>
+                <tr>
+                  <td><strong>Comparison: Frontier Multi-Agents Alone</strong><br /><span class="muted">Running all 2,842 papers through API subagents</span></td>
+                  <td>35M–70M+ multi-turn agent tokens (or 11.4M direct API tokens)</td>
+                  <td>7.5–11+ hrs (multi-agent) or OTPM rate-limited</td>
+                  <td><strong>$86 – $1,200+</strong> (scales linearly with retries)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Browse or Search All 2,842 Indexed Papers</h2>
+          <div class="catalog-controls">
+            <select id="catalog-stream-select" class="catalog-select" aria-label="Filter index by stream"></select>
+            <input type="search" id="catalog-filter-input" class="catalog-search" placeholder="Filter 2,842 titles or IDs (e.g. AlphaFold, glymphatic, CAR-T, quantum)…" />
+          </div>
+          <div class="catalog-count-bar" id="catalog-count-bar"></div>
+          <div class="catalog-list" id="catalog-list"></div>
+          <div class="catalog-more-wrap">
+            <button type="button" class="back-link" id="catalog-load-more" hidden>Show 50 more papers</button>
+          </div>
+
+          <h2 id="contribute-script">3. How to Add a Solved Research Paper Yourself</h2>
+          <p>
+            If you search for a peer-reviewed discovery and it isn’t among the 2,842 studies yet, you can generate and verify a new Atlas entry in the exact same format using our standalone zero-dependency Python 3 script (<strong><code>add_paper_to_atlas.py</code></strong>). It works with a local Clover <code>Qwen4-HG4</code> server, Ollama, or any OpenAI-compatible endpoint:
+          </p>
+
+          <div class="script-box">
+            <div class="script-box-head">
+              <strong>Open Contributor CLI · <code>add_paper_to_atlas.py</code></strong>
+              <div class="script-box-actions">
+                <a href="add_paper_to_atlas.py" download="add_paper_to_atlas.py" class="btn-primary-link">Download script (.py)</a>
+                <a href="TEAM_CONTEXT.md" download="TEAM_CONTEXT.md" class="back-link">Team &amp; GPU Playbook (.md)</a>
+                <a href="https://github.com/santhoshsathish94/clover-science-atlas" target="_blank" rel="noopener noreferrer" class="back-link">GitHub Repo &#8599;</a>
+              </div>
+            </div>
+            <pre class="code-snippet"><code># 1. Verify the built-in 7-gate deterministic verifier
+python add_paper_to_atlas.py --self-test
+
+# 2. Generate a verified Atlas JSON entry from any PubMed ID, PMCID, or arXiv ID
+python add_paper_to_atlas.py --id PMC11446842 --stream neuroscience
+python add_paper_to_atlas.py --id 2506.08945 --stream computer-science
+python add_paper_to_atlas.py --id 26436473 --stream medicine --endpoint http://127.0.0.1:8791/v1/chat/completions</code></pre>
+            <p class="script-note">
+              <strong>What the script enforces automatically:</strong> (1) Resolves exact paper metadata from official NCBI <code>idconv</code>/<code>efetch</code> or <code>arXiv</code> APIs so IDs are never guessed, (2) drafts the plain-English card brief, 3 bullets, evidence table, and scope box without fictional metaphors or “good/bad” bias, and (3) runs all 7 deterministic <code>0B</code> quality gates before saving <code>&lt;paper-slug&gt;.json</code> ready for a Pull Request.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SIMPLE WELCOME POPUP ON LANDING -->
+  <div class="welcome-backdrop" id="welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-dialog">
+      <div class="welcome-top">
+        <div class="welcome-brand">
+          <img src="assets/robo_clover.png" alt="Clover mascot" width="36" height="36" />
+          <span>Our Approach</span>
+        </div>
+        <button type="button" class="welcome-close" id="welcome-close" aria-label="Close welcome note">&times;</button>
       </div>
 
-      <div class="story-modal-foot">
-        <button type="button" class="btn-subtle" id="btn-wt-prev">&larr; Back</button>
-        <span style="flex:1"></span>
-        <button type="button" class="btn-why-popup" id="btn-wt-next">Next &rarr;</button>
+      <h2 id="welcome-title" class="welcome-title">
+        Bridging the Gap Between Dense Papers and Everyday Reading
+      </h2>
+
+      <div class="welcome-copy">
+        <p>
+          Why are scientific papers almost always hard to understand? They should have been easy enough for everyone to read — what is the use of knowledge when we cannot explain discoveries in the simplest way so anyone can understand them?
+        </p>
+        <p>
+          Yet it goes the other way around as well: what if papers were really easy to understand, and people still didn’t spend time reading important discoveries — or simply didn’t find them interesting the way gossip or a movie would be?
+        </p>
+        <p class="welcome-highlight">
+          Read them without bias — things are neither good nor bad; the tiger is danger to a deer and a blessing to the grass.
+        </p>
+      </div>
+
+      <div class="welcome-actions">
+        <button type="button" class="btn-enter" id="welcome-enter">
+          Explore the papers &rarr;
+        </button>
       </div>
     </div>
   </div>
 
-  <script src="https://cloverframework.com/website-interaction-controllers.js?v=6.0.0"></script>
-  <script src="data/atlas_snapshot.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
