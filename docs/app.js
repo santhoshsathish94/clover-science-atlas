@@ -625,12 +625,13 @@
         svg.appendChild(svgEl("path", pathAttrs));
 
         if (!s.dashed) {
+          const pLabels = Array.isArray(s.pointLabels) ? s.pointLabels : null;
           pts.forEach(function (p, idx) {
             svg.appendChild(svgEl("circle", {
               cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: "4",
               fill: "#fffefb", stroke: s.color || "#1b5e46", "stroke-width": "2.2"
             }));
-            if (nX <= 4 || idx === 0 || idx === pts.length - 1) {
+            if (pLabels || nX <= 4 || idx === 0 || idx === pts.length - 1) {
               const vt = svgEl("text", {
                 x: p.x.toFixed(1),
                 y: (p.y - 9).toFixed(1),
@@ -640,7 +641,7 @@
                 "font-weight": "600",
                 "font-family": "Plus Jakarta Sans, sans-serif"
               });
-              vt.textContent = String(p.v);
+              vt.textContent = pLabels && pLabels[idx] !== undefined ? String(pLabels[idx]) : String(p.v);
               svg.appendChild(vt);
             }
           });
@@ -932,16 +933,20 @@
     const lifecycleHost = document.getElementById("team-lifecycle-chart");
     if (lifecycleHost) {
       const lc = buildDataChart({
-        kind: "bars",
-        title: "End-to-End Clover Team Journey Across 11,416 Papers & 6 Rented 4x RTX 3090 Servers",
-        subtitle: "Started on 1 server, scaled mid-flight up to 24 engineers as throughput proved out, hired an image specialist, learned from an unaccepted story pass, and shipped 2,842 plain-research articles.",
-        bars: [
-          { label: "Phase 1 — Open-Access Papers Screened & Grounded (scaled mid-flight up to 24 engineers / 6x 4x3090)", value: 11416, display: "11,416 screened", color: "#8c7b65" },
-          { label: "Phase 2 — Dedicated Z-Image-Turbo Specialist (~1.2s per image, loaded only for visual phase)", value: 2882, display: "2,882 visuals", color: "#2d7a5e" },
-          { label: "Phase 3 — Story-Writer Attempt (not accepted -> Growth: rework with simplified real paper content)", value: 2842, display: "Reworked ($0 tok fee)", color: "#c26d27" },
-          { label: "Phase 4 — Final Plain-Research Articles + Charts (1 -> 10 -> 12 engineers @ 965.1 decode tok/s)", value: 2842, display: "2,842 shipped", color: "#1b5e46" }
-        ],
-        maxVal: 12000
+        kind: "line",
+        title: "On-Demand Elastic GPU Scaling (Rented 4x RTX 3090 Servers Over Project Phases)",
+        subtitle: "Never 6 servers at the start: Day 1 began on 1 server, added up to 6 on demand only for the 11k screening peak, and dropped back to 0 ($0/hr). Today began on 1 server and added +2 extra mid-run (3 total = 12 engineers) based on need, then dropped to 0.",
+        xLabels: ["Day 1 Start", "11k Peak", "Released", "3k Images", "Today Start", "Today +2", "Done"],
+        yMin: 0,
+        yMax: 7,
+        series: [
+          {
+            name: "Active Rented 4x RTX 3090 Servers (4 Engineers per Server · $0/hr When Released)",
+            values: [1, 6, 0, 1, 1, 3, 0],
+            pointLabels: ["1 srv", "6 srv peak", "0 ($0/hr)", "1 srv", "1 srv", "3 srv (+2)", "0 ($0/hr)"],
+            color: "#1b5e46"
+          }
+        ]
       });
       if (lc) lifecycleHost.appendChild(lc);
     }
