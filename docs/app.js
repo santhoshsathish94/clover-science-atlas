@@ -637,6 +637,10 @@
                 y: (p.y - 9).toFixed(1),
                 "text-anchor": idx === 0 ? "start" : (idx === pts.length - 1 ? "end" : "middle"),
                 fill: s.color || "#14231b",
+                stroke: "#fffefb",
+                "stroke-width": "4.5",
+                "stroke-linejoin": "round",
+                "paint-order": "stroke",
                 "font-size": "11",
                 "font-weight": "600",
                 "font-family": "Plus Jakarta Sans, sans-serif"
@@ -938,7 +942,7 @@
         subtitle: "Never 6 servers at the start: Day 1 began on 1 server, added up to 6 on demand only for the 11k screening peak, and dropped back to 0 ($0/hr). Today began on 1 server and added +2 extra mid-run (3 total = 12 engineers) based on need, then dropped to 0.",
         xLabels: ["Day 1 Start", "11k Peak", "Released", "3k Images", "Today Start", "Today +2", "Done"],
         yMin: 0,
-        yMax: 7,
+        yMax: 8,
         series: [
           {
             name: "Active Rented 4x RTX 3090 Servers (4 Engineers per Server · $0/hr When Released)",
@@ -974,7 +978,7 @@
         title: "Direct 1-to-1 Cost on the Exact Same ~78M Tokens (11.4M Today + ~66M Yesterday) + 3,000 Images",
         subtitle: "Identical token and image volume across every bar — no inflated token assumptions.",
         bars: [
-          { label: "Clover Team All-In (~$21-$28 GPU rent across 6x 4x3090 + Carbon & Opus O(1) oversight credits)", value: 55, display: "~$33 – $76 all-in", color: "#1b5e46" },
+          { label: "Clover Team All-In (~$21-$28 on-demand 4x3090 rent + Carbon & Opus O(1) oversight credits)", value: 55, display: "~$33 – $76 all-in", color: "#1b5e46" },
           { label: "Mid-Tier Frontier API on the Exact Same ~78M Tokens ($3/$15 per 1M) + 3,000 Images ($0.04/img)", value: 680, display: "~$680", color: "#8c7b65" },
           { label: "Flagship Frontier API on the Exact Same ~78M Tokens ($15/$75 per 1M) + 3,000 Images ($0.06/img)", value: 2980, display: "~$2,980", color: "#c26d27" }
         ],
