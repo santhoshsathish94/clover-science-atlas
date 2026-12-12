@@ -1078,19 +1078,28 @@
   });
 
   // Navigation Events
-  document.getElementById("brand-home").addEventListener("click", function (e) {
-    e.preventDefault();
-    state.activeStream = "all";
-    navigateTo("browse", null, true);
-    closeMobileNav();
-  });
+  const brandHomeEl = document.getElementById("brand-home");
+  if (brandHomeEl) {
+    brandHomeEl.addEventListener("click", function (e) {
+      e.preventDefault();
+      state.activeStream = "all";
+      navigateTo("browse", null, true);
+      closeMobileNav();
+    });
+  }
 
-  document.getElementById("article-back-top").addEventListener("click", function () {
-    navigateTo("browse", null, true);
-  });
-  document.getElementById("article-back-bottom").addEventListener("click", function () {
-    navigateTo("browse", null, true);
-  });
+  const articleBackTopEl = document.getElementById("article-back-top");
+  if (articleBackTopEl) {
+    articleBackTopEl.addEventListener("click", function () {
+      navigateTo("browse", null, true);
+    });
+  }
+  const articleBackBottomEl = document.getElementById("article-back-bottom");
+  if (articleBackBottomEl) {
+    articleBackBottomEl.addEventListener("click", function () {
+      navigateTo("browse", null, true);
+    });
+  }
 
   const openIndexBtn = document.getElementById("open-index-btn");
   if (openIndexBtn) {
@@ -1143,7 +1152,7 @@
       seenWelcome = sessionStorage.getItem("clover_pilot_welcome_seen") === "1";
     } catch (_) {}
 
-    if (state.view === "article" && !params.has("welcome")) {
+    if ((state.view === "article" || state.view === "team" || state.view === "index") && !params.has("welcome")) {
       welcomeBackdropEl.hidden = true;
     } else if (seenWelcome && !params.has("welcome")) {
       welcomeBackdropEl.hidden = true;
